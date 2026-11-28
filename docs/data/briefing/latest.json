@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1795811503204,
+ "createdAt": 1795898008538,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,272 +14,249 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 103.62,
-  "bytes": 829440
+  "seconds": 104.91,
+  "bytes": 839808
  },
  "counts": {
-  "records": 690,
-  "sources": 68,
-  "clusters": 590,
-  "multiSource": 42
+  "records": 446,
+  "sources": 53,
+  "clusters": 375,
+  "multiSource": 30
  },
  "intro": {
   "start": 0,
-  "text": "東アジア情勢観測、11月28日。過去24時間の主な出来事、8件です。"
+  "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 98.16,
+  "start": 99.45,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
-   "start": 8.39,
-   "end": 20.14,
-   "category": "conflict",
-   "label": "紛争 · クウェート",
-   "country": "KW",
+   "start": 3.22,
+   "end": 15.47,
+   "category": "military",
+   "label": "軍事 · オマーン湾",
+   "country": "IR",
    "countries": [
-    "KW",
-    "IR"
+    "IR",
+    "US"
    ],
-   "place": null,
+   "place": {
+    "name": "オマーン湾",
+    "lon": 58.5,
+    "lat": 24.6
+   },
    "anim": {
     "kind": "strike"
    },
-   "headline": "クウェートで攻撃 イタリア人2人死亡",
+   "headline": "米軍、イラン封鎖破りの商船を攻撃",
    "lines": [
     {
-     "start": 8.39,
+     "start": 3.22,
      "sub": "",
-     "text": "クウェートの防空関連施設がドローンで攻撃され、イタリア人の技術者2人が死亡しました。"
+     "text": "アメリカ軍は、イランへの封鎖を破ろうとした商船をオマーン湾で攻撃し、航行不能にしたと発表しました。"
     },
     {
-     "start": 14.57,
+     "start": 11.06,
      "sub": "",
-     "text": "クウェート政府はイランによる攻撃だとし、イランの外相は関与していないと述べました。"
-    }
-   ],
-   "sources": {
-    "count": 9,
-    "countries": 7,
-    "names": [
-     "アフリカニュース",
-     "アルジャジーラ",
-     "フランス24"
-    ],
-    "items": [
-     {
-      "source": "africanews",
-      "title": "Iran denies involvement in Kuwait strike that killed two Italians",
-      "url": "http://www.africanews.com/2026/11/27/iran-denies-involvement-in-kuwait-strike-that-killed-two-italians/"
-     },
-     {
-      "source": "aj",
-      "title": "Italians killed in Kuwait: Why is Iran denying responsibility?",
-      "url": "https://www.aljazeera.com/news/2026/11/27/italians-killed-in-kuwait-why-is-iran-denying-responsibility?traffic_source=rss"
-     },
-     {
-      "source": "f24",
-      "title": "Kuwait: Two Italians killed in drone attack",
-      "url": "https://www.france24.com/en/video/20261127-kuwait-two-italians-killed-in-drone-attack"
-     },
-     {
-      "source": "thehindu",
-      "title": "Two Italians killed in drone attack in Kuwait",
-      "url": "https://www.thehindu.com/news/international/drone-attack-kuwait-us-iran-war-death-november-27-2026/article71748337.ece"
-     },
-     {
-      "source": "nhk",
-      "title": "クウェートが攻撃を受け外国人2人死亡 イランは関与否定",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261127de82197"
-     },
-     {
-      "source": "jiji",
-      "title": "クウェートに無人機攻撃 イタリア人２人死亡、イランは関与否定",
-      "url": "https://www.jiji.com/jc/article?k=2026112700154&g=int&m=rss"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 1,
-    "families": [
-     "africanews",
-     "aj",
-     "bbc",
-     "france24",
-     "jiji",
-     "nhk",
-     "rti",
-     "ru-state",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 21.04,
-   "end": 35.04,
-   "category": "military",
-   "label": "軍事 · 中国",
-   "country": "CN",
-   "countries": [
-    "CN",
-    "TW"
-   ],
-   "place": {
-    "name": "ダーチェン湾",
-    "lon": 117.15,
-    "lat": 23.6
-   },
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "中国軍 福建省で新たな上陸演習",
-   "lines": [
-    {
-     "start": 21.04,
-     "sub": "",
-     "text": "中国軍が福建省のダーチェン湾で、数週間にわたる上陸演習を実施しているとロイター通信が伝えました。"
-    },
-    {
-     "start": 28.67,
-     "sub": "",
-     "text": "民間の船をつないで浮き橋にし、部隊を上陸させる新しい方法を試しているということです。"
+     "text": "イラン最高指導者の顧問は、アメリカの封鎖を破ると述べました。"
     }
    ],
    "sources": {
     "count": 6,
     "countries": 5,
     "names": [
-     "ザ・ヒンドゥー 国際",
-     "gCaptain",
-     "中央通訊社"
+     "中央通訊社",
+     "ジャパンタイムズ",
+     "アルジャジーラ"
     ],
     "items": [
      {
-      "source": "thehindu",
-      "title": "Chinese Military tests new Taiwan landing tactics in coastal drills",
-      "url": "https://www.thehindu.com/news/international/chinese-military-tests-new-taiwan-landing-tactics-in-coastal-drills/article71752063.ece"
-     },
-     {
-      "source": "gcaptain",
-      "title": "Chinese Military Tests New Taiwan Landing Tactics in Coastal Drills",
-      "url": "https://gcaptain.com/chinese-military-tests-new-taiwan-landing-tactics-in-coastal-drills/"
-     },
-     {
-      "source": "cna",
-      "title": "路透：解放軍福建大埕灣演習 測試利用民船支援對台登陸",
-      "url": "https://www.cna.com.tw/news/aipl/202611270135.aspx"
-     },
-     {
-      "source": "rti",
-      "title": "[國際] 路透：中國福建大埕灣執行兩棲演習 測試對台登陸新戰術",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1054058"
+      "source": "cna-intl",
+      "title": "美軍擊癱試圖駛離伊朗商船 德黑蘭誓言突破美國封鎖",
+      "url": "https://www.cna.com.tw/news/aopl/202611280013.aspx"
      },
      {
       "source": "japantimes",
-      "title": "Chinese military tests new Taiwan landing tactics in coastal drills",
-      "url": "https://www.japantimes.co.jp/news/2026/11/27/asia-pacific/china-taiwan-landing-tactics/"
+      "title": "U.S. military fires on ship violating Iran blockade",
+      "url": "https://www.japantimes.co.jp/news/2026/11/28/world/us-military-fires-ship-iran-blockade/"
+     },
+     {
+      "source": "aj",
+      "title": "US disables ship attempting to breach Iran blockade",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/11/27/us-disables-ship-attempting-to-breach-iran-blockade?traffic_source=rss"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 美軍打擊違反伊朗封鎖商船 德黑蘭誓言突破禁運",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1054214"
+     },
+     {
+      "source": "almonitor",
+      "title": "US military fires on ship violating Iran blockade",
+      "url": "https://www.al-monitor.com/originals/2026/11/us-military-fires-ship-violating-iran-blockade"
+     },
+     {
+      "source": "rt",
+      "title": "US strikes alleged Iran blockade runner (VIDEO)",
+      "url": "https://rt-english.com/news/649442-us-strike-iran-blockade-runner/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "aj",
+     "almonitor",
+     "cna-tw",
+     "japantimes",
+     "rti",
+     "ru-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 16.37,
+   "end": 24.06,
+   "category": "conflict",
+   "label": "紛争 · ミャンマー",
+   "country": "MM",
+   "countries": [
+    "MM"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "strike"
+   },
+   "headline": "ミャンマー軍の空爆で数十人死亡",
+   "lines": [
+    {
+     "start": 16.37,
+     "sub": "",
+     "text": "目撃者らによると、ミャンマー軍の空爆が結婚式の会場や学校に相次ぎ、数十人が死亡しました。"
+    }
+   ],
+   "sources": {
+    "count": 5,
+    "countries": 5,
+    "names": [
+     "アルジャジーラ",
+     "ザ・ヒンドゥー 国際",
+     "英国公共放送 国際"
+    ],
+    "items": [
+     {
+      "source": "aj",
+      "title": "Dozens reported killed in series of Myanmar air attacks",
+      "url": "https://www.aljazeera.com/news/2026/11/28/dozens-reported-killed-in-series-of-myanmar-air-attacks?traffic_source=rss"
+     },
+     {
+      "source": "thehindu",
+      "title": "Airstrike on Myanmar wedding venue kills around 20, say witnesses",
+      "url": "https://www.thehindu.com/news/international/airstrike-on-myanmar-wedding-venue-kills-around-20-say-witnesses/article71755393.ece"
+     },
+     {
+      "source": "bbc",
+      "title": "Dozens killed in Myanmar military strikes on wedding venue and school",
+      "url": "https://www.bbc.co.uk/news/articles/cm752q30q5leo"
+     },
+     {
+      "source": "scmp-asia",
+      "title": "Myanmar air strike on wedding venue kills 20, including children: witnesses",
+      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3376152/myanmar-air-strike-wedding-venue-kills-20-including-children-witnesses"
      },
      {
       "source": "straitstimes",
-      "title": "Chinese military tests new Taiwan landing tactics in coastal drills",
-      "url": "https://www.straitstimes.com/asia/east-asia/chinese-military-tests-new-taiwan-landing-tactics-in-coastal-drills"
+      "title": "Myanmar military airstrike on village school kills at least 30 people, opposition says",
+      "url": "https://www.straitstimes.com/asia/myanmar-military-airstrike-on-village-school-kills-at-least-30-people-opposition-says"
      }
     ]
    },
    "debug": {
     "rank": 2,
     "families": [
-     "cna-tw",
-     "gcaptain",
-     "japantimes",
-     "rti",
+     "aj",
+     "bbc",
+     "scmp",
      "straitstimes",
      "thehindu"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": []
+    "numberConflicts": [
+     {
+      "class": "people",
+      "values": {
+       "100000": [
+        "thehindu"
+       ],
+       "20": [
+        "scmp"
+       ],
+       "30": [
+        "straitstimes"
+       ]
+      }
+     }
+    ]
    }
   },
   {
-   "start": 35.94,
-   "end": 47.22,
-   "category": "diplomacy",
-   "label": "外交 · 韓国",
-   "country": "KR",
+   "start": 24.96,
+   "end": 37.97,
+   "category": "conflict",
+   "label": "紛争 · ウクライナ",
+   "country": "UA",
    "countries": [
-    "KR",
-    "KP"
+    "UA",
+    "RU"
    ],
-   "place": {
-    "name": "鬱陵島",
-    "lon": 130.87,
-    "lat": 37.5
-   },
+   "place": null,
    "anim": {
-    "kind": "ship"
+    "kind": "strike"
    },
-   "headline": "韓国 漂流の北朝鮮の6人を送還",
+   "headline": "ロシアとウクライナ、エネルギー施設を攻撃",
    "lines": [
     {
-     "start": 35.94,
+     "start": 24.96,
      "sub": "",
-     "text": "韓国は、日本海で漂流していた漁船から救助した北朝鮮の7人のうち、6人を海路で送還しました。"
+     "text": "アルジャジーラによると、ロシアとウクライナが互いのエネルギー施設を攻撃し、10人が死亡しました。"
     },
     {
-     "start": 44.15,
+     "start": 32.2,
      "sub": "",
-     "text": "残る1人は韓国にとどまることを選びました。"
+     "text": "ロシア国防省は、ウクライナ軍の輸送や燃料の供給を攻撃したと発表しました。"
     }
    ],
    "sources": {
-    "count": 5,
-    "countries": 4,
+    "count": 2,
+    "countries": 2,
     "names": [
-     "ザ・ヒンドゥー 国際",
-     "ジャパンタイムズ",
-     "聯合ニュース 北朝鮮"
+     "アルジャジーラ",
+     "スプートニク"
     ],
     "items": [
      {
-      "source": "thehindu",
-      "title": "South Korea repatriates six North Koreans rescued from drifting boat",
-      "url": "https://www.thehindu.com/news/international/south-korea-repatriates-six-north-koreans-rescued-from-drifting-boat/article71749495.ece"
+      "source": "aj",
+      "title": "Russia and Ukraine strike energy infrastructure, as attacks kill 10",
+      "url": "https://www.aljazeera.com/news/2026/11/28/russia-and-ukraine-strike-energy-infrastructure-as-attacks-kill-10?traffic_source=rss"
      },
      {
-      "source": "japantimes",
-      "title": "Seoul repatriates six North Koreans found on drifting fishing boat",
-      "url": "https://www.japantimes.co.jp/news/2026/11/27/asia-pacific/south-korea-north-fishing-boat/"
-     },
-     {
-      "source": "yonhap-nk",
-      "title": "(2nd LD) N. Korean fishing boat repatriated, with 1 crewman opting to stay in S. Korea",
-      "url": "https://en.yna.co.kr/view/AEN20261127003652315"
-     },
-     {
-      "source": "straitstimes",
-      "title": "South Korea repatriates six North Koreans rescued from drifting boat",
-      "url": "https://www.straitstimes.com/asia/east-asia/south-korea-repatriates-six-north-koreans-rescued-from-drifting-boat"
-     },
-     {
-      "source": "nknews",
-      "title": "6 rescued North Koreans repatriated by sea, 1 chooses to stay in South",
-      "url": "https://www.nknews.org/2026/11/6-rescued-north-koreans-repatriated-by-sea-1-chooses-to-stay-in-south/"
+      "source": "sputnik",
+      "title": "Russian Forces Strike Ukrainian Military Logistics, Fuel Supplies and Energy Infrastructure – MoD",
+      "url": "https://sputnikglobe.com/20261128/russian-forces-strike-ukrainian-military-logistics-fuel-supplies-and-energy-infrastructure--mod-1125154712.html"
      }
     ]
    },
    "debug": {
     "rank": 3,
     "families": [
-     "japantimes",
-     "nknews",
-     "straitstimes",
-     "thehindu",
-     "yonhap"
+     "aj",
+     "ru-state"
     ],
     "notes": [],
     "tries": [],
@@ -287,70 +264,141 @@
    }
   },
   {
-   "start": 48.12,
-   "end": 59.76,
-   "category": "military",
-   "label": "軍事 · 北朝鮮",
-   "country": "KP",
+   "start": 38.87,
+   "end": 52.44,
+   "category": "conflict",
+   "label": "紛争 · リビア",
+   "country": "LY",
    "countries": [
-    "KP",
-    "RU",
-    "UA"
+    "LY",
+    "RU"
    ],
-   "place": null,
-   "anim": {
-    "kind": "none"
+   "place": {
+    "name": "ベンガジ",
+    "lon": 20.07,
+    "lat": 32.12
    },
-   "headline": "北朝鮮がロシア支援を停止 ウクライナ発表",
+   "anim": {
+    "kind": "ship"
+   },
+   "headline": "ロシア船団、リビア行きを引き返す",
    "lines": [
     {
-     "start": 48.12,
+     "start": 38.87,
      "sub": "",
-     "text": "ウクライナの情報総局は、北朝鮮がロシアへの弾道ミサイルの供給などを一時停止したと発表しました。"
+     "text": "ウクライナ軍の情報当局者らによると、リビアへ向かっていたロシア軍の船団が引き返しました。"
     },
     {
-     "start": 55.59,
+     "start": 45.58,
      "sub": "",
-     "text": "ロシアが求める北朝鮮部隊の増員も保留しているとしています。"
+     "text": "ベンガジ港でウクライナの海上ドローンがロシア海軍のコルベットを攻撃し、軍艦が沈んだ後の動きです。"
     }
    ],
    "sources": {
-    "count": 4,
+    "count": 2,
     "countries": 2,
     "names": [
-     "新頭殼",
-     "ジャパンタイムズ",
-     "日本放送協会 国際"
+     "アフリカニュース",
+     "ジャパンタイムズ"
     ],
     "items": [
      {
-      "source": "newtalk",
-      "title": "「一句話」惹毛金正恩 傳北韓暫停對俄軍援",
-      "url": "https://newtalk.tw/news/view/2026-11-27/1074094"
+      "source": "africanews",
+      "title": "Russian flotilla heading to Libya turns around after warship sunk in Benghazi",
+      "url": "http://www.africanews.com/2026/11/28/russian-flotilla-heading-to-libya-turns-around-after-warship-sunk-in-benghazi/"
      },
      {
       "source": "japantimes",
-      "title": "Ukraine says North Korea temporarily halted missile shipments to ally Russia",
-      "url": "https://www.japantimes.co.jp/news/2026/11/27/asia-pacific/ukraine-north-korea-missiles/"
-     },
-     {
-      "source": "nhk",
-      "title": "北朝鮮がロシアへの軍事支援を一時停止か ウクライナが分析",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261127de82198"
-     },
-     {
-      "source": "rti",
-      "title": "[國際] 烏情報機構：俄朝外交現裂痕 北韓暫停向俄運送飛彈",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1053968"
+      "title": "Russian military flotilla bound for Libya turns around after sinking of warship",
+      "url": "https://www.japantimes.co.jp/news/2026/11/28/world/russian-military-flotilla-libya-turns-around/"
      }
     ]
    },
    "debug": {
     "rank": 4,
     "families": [
-     "japantimes",
-     "newtalk",
-     "nhk",
+     "africanews",
+     "japantimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 53.34,
+   "end": 65.24,
+   "category": "conflict",
+   "label": "紛争 · ガザ",
+   "country": "PS",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "place": {
+    "name": "ガザ市",
+    "lon": 34.46,
+    "lat": 31.51
+   },
+   "anim": {
+    "kind": "strike"
+   },
+   "headline": "ガザで国境なき医師団の職員2人死亡",
+   "lines": [
+    {
+     "start": 53.34,
+     "sub": "",
+     "text": "国境なき医師団は、ガザ市の診療所でイスラエル軍の攻撃により職員2人が死亡したと発表しました。"
+    },
+    {
+     "start": 60.57,
+     "sub": "",
+     "text": "イスラエル軍は攻撃を認め、ハマスの「テロリスト」を狙ったと述べました。"
+    }
+   ],
+   "sources": {
+    "count": 5,
+    "countries": 4,
+    "names": [
+     "ミドル・イースト・アイ",
+     "中央広播電台",
+     "英国公共放送 国際"
+    ],
+    "items": [
+     {
+      "source": "mee",
+      "title": "Israeli army acknowledges Gaza strike that killed two MSF workers",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-army-acknowledges-gaza-strike-killed-two-msf-workers"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] MSF加薩2名工作人員喪命 以色列國防軍：恐怖分子",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1054334"
+     },
+     {
+      "source": "bbc",
+      "title": "Two staff killed in Israeli strike on Gaza medical clinic, MSF says",
+      "url": "https://www.bbc.co.uk/news/articles/cm5y10yydln3o"
+     },
+     {
+      "source": "almonitor",
+      "title": "MSF charity condemns Israeli drone strike that killed two staff outside Gaza clinic",
+      "url": "https://www.al-monitor.com/originals/2026/11/msf-charity-condemns-israeli-drone-strike-killed-two-staff-outside-gaza-clinic"
+     },
+     {
+      "source": "aj",
+      "title": "Israeli ‘direct hit ‘on Doctors Without Borders Gaza clinic kills 2 staff",
+      "url": "https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff?traffic_source=rss"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "aj",
+     "almonitor",
+     "bbc",
+     "mee",
      "rti"
     ],
     "notes": [],
@@ -359,55 +407,64 @@
    }
   },
   {
-   "start": 60.66,
-   "end": 69.43,
-   "category": "military",
-   "label": "軍事 · ラトビア",
-   "country": "LV",
+   "start": 66.14,
+   "end": 78.84,
+   "category": "conflict",
+   "label": "紛争 · サウジアラビア",
+   "country": "SA",
    "countries": [
-    "LV",
-    "RU"
+    "SA",
+    "YE"
    ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
+   "place": {
+    "name": "リヤド",
+    "lon": 46.72,
+    "lat": 24.69
    },
-   "headline": "ラトビア領空にドローン NATO機が発進",
+   "anim": {
+    "kind": "missile"
+   },
+   "headline": "サウジとフーシ派、互いの首都を攻撃",
    "lines": [
     {
-     "start": 60.66,
+     "start": 66.14,
      "sub": "",
-     "text": "ラトビア軍は、ドローン1機がロシアとの国境に近い領空を短時間飛行し、NATOの戦闘機が緊急発進したと発表しました。"
+     "text": "サウジアラビア主導の連合軍は、首都リヤドへ向けてフーシ派が撃った巡航ミサイルを迎撃したと発表しました。"
+    },
+    {
+     "start": 73.49,
+     "sub": "",
+     "text": "フーシ派系のメディアは、サウジアラビアがイエメンの首都サヌアを空爆したと伝えました。"
     }
    ],
    "sources": {
     "count": 3,
     "countries": 2,
     "names": [
-     "ザ・ヒンドゥー 国際",
      "中央広播電台",
-     "中央通訊社"
+     "中央通訊社",
+     "ザ・ヒンドゥー 国際"
     ],
     "items": [
      {
-      "source": "thehindu",
-      "title": "NATO jets scrambled after drone enters Latvian airspace",
-      "url": "https://www.thehindu.com/news/international/nato-jets-scrambled-after-drone-enters-latvian-airspace/article71752112.ece"
-     },
-     {
       "source": "rti",
-      "title": "[國際] 無人機闖拉脫維亞領空 北約戰機緊急出動",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1054153"
+      "title": "[國際] 中東戰火不止 沙烏地阿拉伯與葉門叛軍互攻首都",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1054352"
      },
      {
       "source": "cna-intl",
-      "title": "拉脫維亞領空再遭無人機侵犯 北約戰機緊急升空",
-      "url": "https://www.cna.com.tw/news/aopl/202611270215.aspx"
+      "title": "中東戰火不止 沙烏地阿拉伯與葉門叛軍互攻首都",
+      "url": "https://www.cna.com.tw/news/aopl/202611280133.aspx"
+     },
+     {
+      "source": "thehindu",
+      "title": "Saudi Arabia, Houthis trade attacks on rival capitals",
+      "url": "https://www.thehindu.com/news/international/saudi-arabia-houthis-trade-attacks-on-rival-capitals/article71753601.ece"
      }
     ]
    },
    "debug": {
-    "rank": 5,
+    "rank": 6,
     "families": [
      "cna-tw",
      "rti",
@@ -415,188 +472,135 @@
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 70.33,
-   "end": 79.7,
-   "category": "conflict",
-   "label": "紛争 · アメリカ",
-   "country": "US",
-   "countries": [
-    "US",
-    "UA",
-    "RU"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "トランプ氏 NATOとの共同声明を変更",
-   "lines": [
-    {
-     "start": 70.33,
-     "sub": "",
-     "text": "ポリティコによると、トランプ大統領は、NATOの事務総長との共同声明を一方的に書き換え、ウクライナにも自制を求めました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 3,
-    "names": [
-     "メドゥーザ 英語版",
-     "RT",
-     "ウクルインフォルム"
-    ],
-    "items": [
+    "numberConflicts": [
      {
-      "source": "meduza",
-      "title": "Trump unilaterally changes joint statement with NATO chief, adding warning for Ukraine not to escalate war, Politico reports",
-      "url": "https://meduza.io/en/news/2026/11/27/trump-unilaterally-changes-joint-statement-with-nato-chief-adding-warning-for-ukraine-not-to-escalate-war-politico-reports"
-     },
-     {
-      "source": "rt",
-      "title": "NATO chief ‘surprised’ by Trump adding Ukraine to joint statement",
-      "url": "https://rt-english.com/news/649422-trump-ukraine-responsiblity-escalation/"
-     },
-     {
-      "source": "ukrinform",
-      "title": "Trump adds Ukraine to joint statement with NATO chief urging restraint in war escalation",
-      "url": "https://www.ukrinform.net/rubric-polytics/4189083-trump-adds-ukraine-to-joint-statement-with-nato-chief-urging-restraint-in-war-escalation.html"
+      "class": "people",
+      "values": {
+       "13": [
+        "rti"
+       ],
+       "15": [
+        "africanews"
+       ]
+      }
      }
     ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "meduza",
-     "ru-state",
-     "ua-state"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
    }
   },
   {
-   "start": 80.6,
-   "end": 88.39,
+   "start": 79.74,
+   "end": 86.69,
    "category": "military",
    "label": "軍事 · アメリカ",
    "country": "US",
    "countries": [
-    "US",
-    "RU"
+    "US"
    ],
    "place": null,
    "anim": {
-    "kind": "none"
+    "kind": "alert"
    },
-   "headline": "トランプ氏 「軍事侵略」の停止求める",
+   "headline": "米空軍のクラウドに侵入の報道",
    "lines": [
     {
-     "start": 80.6,
+     "start": 79.74,
      "sub": "",
-     "text": "トランプ大統領は、プーチン大統領と会談した際、ヨーロッパへの「軍事侵略」をすべてやめるよう求めたと述べました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 3,
-    "names": [
-     "フランス24",
-     "ザ・ヒンドゥー 国際",
-     "ジャパンタイムズ"
-    ],
-    "items": [
-     {
-      "source": "f24",
-      "title": "Live: Trump calls on Putin to end all 'military aggression' against Europe",
-      "url": "https://www.france24.com/en/europe/20261127-live-trump-calls-on-putin-to-end-all-military-aggression-against-europe"
-     },
-     {
-      "source": "thehindu",
-      "title": "Donald Trump urges Vladimir Putin to end ‘military aggression’ in Europe",
-      "url": "https://www.thehindu.com/news/international/donald-trump-urges-vladimir-putin-to-end-military-aggression-in-europe/article71749343.ece"
-     },
-     {
-      "source": "japantimes",
-      "title": "Trump urges Putin to end ‘military aggression’ in Europe",
-      "url": "https://www.japantimes.co.jp/news/2026/11/27/world/trump-putin-military-aggression/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 7,
-    "families": [
-     "france24",
-     "japantimes",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 89.29,
-   "end": 97.26,
-   "category": "military",
-   "label": "軍事 · コンゴ民主共和国",
-   "country": "CD",
-   "countries": [
-    "CD",
-    "UG"
-   ],
-   "place": {
-    "name": "ルベロ",
-    "lon": 29.24,
-    "lat": -0.16
-   },
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "ウガンダ軍 コンゴ東部の町から撤退へ",
-   "lines": [
-    {
-     "start": 89.29,
-     "sub": "",
-     "text": "ウガンダ軍は、コンゴ民主共和国東部の北キブ州の町、ルベロから部隊を撤退させる計画だと発表しました。"
+     "text": "アメリカ空軍のクラウド基盤が侵入を受けたと報じられ、米国防総省はシステムは安全だと述べました。"
     }
    ],
    "sources": {
     "count": 3,
     "countries": 2,
     "names": [
-     "フランス24",
-     "アフリカニュース",
-     "英国公共放送 国際"
+     "中央広播電台",
+     "中央通訊社",
+     "フランス24"
     ],
     "items": [
      {
+      "source": "rti",
+      "title": "[國際] 美空軍雲端傳遭駭 五角大廈稱軍事網路系統安全",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1054294"
+     },
+     {
+      "source": "cna-intl",
+      "title": "美空軍雲端傳遭駭 五角大廈稱軍事網路系統安全",
+      "url": "https://www.cna.com.tw/news/aopl/202611280074.aspx"
+     },
+     {
       "source": "f24",
-      "title": "Uganda to withdraw troops from DR Congo town after army chief's threat sparks row",
-      "url": "https://www.france24.com/en/africa/20261127-uganda-withdraw-troops-dr-congo-town-after-army-chief-threat-row"
+      "title": "US military cloud platform reportedly hacked as Pentagon insists systems are secure",
+      "url": "https://www.france24.com/en/americas/20261128-us-military-cloud-platform-reportedly-hacked-as-pentagon-insists-systems-are-secure"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "cna-tw",
+     "france24",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 87.59,
+   "end": 98.55,
+   "category": "diplomacy",
+   "label": "外交 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": {
+    "name": "台北",
+    "lon": 121.56,
+    "lat": 25.04
+   },
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "台湾で統一地方選挙と住民投票",
+   "lines": [
+    {
+     "start": 87.59,
+     "sub": "",
+     "text": "台湾で統一地方選挙と、原子力発電をめぐる住民投票が行われました。"
+    },
+    {
+     "start": 93.67,
+     "sub": "",
+     "text": "台北市長選挙では、中国に批判的なシェン氏が敗北を認めました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "ストレーツ・タイムズ アジア",
+     "香港フリープレス"
+    ],
+    "items": [
+     {
+      "source": "straitstimes",
+      "title": "China critic Puma Shen concedes defeat in Taipei mayor election",
+      "url": "https://www.straitstimes.com/asia/taiwan-ruling-party-says-its-candidate-puma-shen-lost-taipei-mayoral-election"
      },
      {
-      "source": "africanews",
-      "title": "Uganda to withdraw troops from eastern DR Congo town amid diplomatic spat",
-      "url": "http://www.africanews.com/2026/11/27/uganda-to-withdraw-troops-from-eastern-dr-congo-town-amid-diplomatic-spat/"
-     },
-     {
-      "source": "bbc",
-      "title": "Uganda to withdraw troops from DR Congo town amid diplomatic row",
-      "url": "https://www.bbc.co.uk/news/articles/cq4gnj2ldkyzo"
+      "source": "hkfp",
+      "title": "China critic Puma Shen in close election race for Taipei mayor",
+      "url": "https://hongkongfp.com/2026/11/28/china-critic-puma-shen-in-close-election-race-for-taipei-mayor/"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "africanews",
-     "bbc",
-     "france24"
+     "hkfp",
+     "straitstimes"
     ],
     "notes": [],
     "tries": [],
@@ -610,27 +614,28 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.06,
+   "clusterSec": 0.03,
    "scriptSec": 0.1,
-   "audioSec": 36.6,
-   "totalSec": 37.9
+   "audioSec": 33.2,
+   "totalSec": 34.1
   },
   "candidates": 0,
   "kana": {
-   "intro": "ヒガシア'ジア/ジョオセエカ'ンソク、ジュウイチガツ'/ニ'ジュウ/ハチ'ニチ",
-   "intro+1": "カ'コ/ニ'ジュウ/ヨジ'カンノ/オ'モナ/デキ'ゴト、ハッ'ケンデ_ス",
-   "0.0": "クウェ'エトノ/ボオクウカンレンシ'セツガ/ドロ'オンデ/コオゲ_キ'/サレ'、イタリア'ジンノ/ギジュ_ツ'シャ/_フタリ'ガ/シボオ'/シマ'_シタ",
-   "0.1": "クウェエトセ'エフワ/イ'ランニ/ヨル'/コオゲキダト'/シ'、イ'ランノ/ガイショオワ'/カ'ンヨ/_シテ'/イナイト'/ノベマ'_シタ",
-   "1.0": "チュウゴク'グンガ/フッケ'ンショオノ/ダアチェ'ンワンデ、スウシュ'ウカンニ/ワタル'/ジョオリクエ'ンシュウオ/ジッシ'/_シテ'/イルト'/ロイタアツ'ウシンガ/_ツタエマ'_シタ",
-   "1.1": "ミンカンノ'/フ'ネオ/ツナイデ'/ウ_キハシニ'/シ'、ブ'タイオ/ジョオリ_ク'/サセル'/アタラシ'イ/ホオホオオ'/タメ'シテ/イルト'/イウ'/コト'デ_ス",
-   "2.0": "カ'ンコクワ、ニホ'ンカイデ/ヒョオリュウ'/_シテ'/イタ'/ギョセンカラ'/キュ'ウジョ/_シタ'/_キタチョオセ'ンノ/_シチ'ニンノ/ウチ'、ロク'ニンオ/カ'イロデ/ソオカン'/シマ'_シタ",
-   "2.1": "ノコ'ル/_ヒト'リワ/カ'ンコクニ/トドマ'ル/コト'オ/エラビマ'_シタ",
-   "3.0": "ウクラ'イナノ/ジョオホオソ'オキョクワ、_キタチョオセ'ンガ/ロ'シアエノ/ダンドオミサ'イルノ/キョオキュウナ'ドオ/イチ'ジ/テエシ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "3.1": "ロ'シアガ/モトメ'ル/_キタチョオセンブ'タイノ/ゾオインモ'/ホリュウ'/_シテ'/イルト'/_シテ'/イマ'_ス",
-   "4.0": "ラトビア'グンワ、ドロ'オン/イッ'キガ/ロ'シアトノ/コッキョオニ'/_チカ'イ/リョオクウオ'/タンジ'カン/_ヒコオ'/シ'、ナ'トオノ/セントオ'キガ/キンキュウ'/ハッシン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "5.0": "ポ'リ_ティコニ/ヨルト'、トランプダイト'オリョオワ、ナ'トオノ/ジムソ'オチョオトノ/キョオドオセ'エメエオ/イッポオテキニ'/カ_キカエ'、ウクラ'イナニモ/ジセエオ'/モトメマ'_シタ",
-   "6.0": "トランプダイト'オリョオワ、プ'ウチン/ダイト'オリョオト/カイダン'/_シタ'/サ'イ、ヨオロ'ッパエノ/グンジシ'ンリャクオ/ス'ベテ/ヤメル'/ヨ'オ/モトメ'タト/ノベマ'_シタ",
-   "7.0": "ウガンダ'グンワ、コンゴミン_シュキョオワ'コ_ク/ト'オブノ/_キタキブ'シュウノ/マチ'、ルベ'ロカラ/ブ'タイオ/テッタイ'/サセル'/ケエカクダト'/ハッピョオ'/シマ'_シタ",
+   "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
+   "0.0": "アメリカ'グンワ、イ'ランエノ/フウサオ'/ヤブロ'オト/_シタ'/ショオセンオ'/オマアン'ワンデ/コオゲ_キシ'、コオコオ'/フノオニ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "0.1": "イ'ラン/サイコオシド'オシャノ/コ'モンワ、アメリカノ'/フウサオ'/ヤブ'ルト/ノベマ'_シタ",
+   "1.0": "モクゲキ'シャラニ/ヨルト'、ミャンマア'グンノ/クウバクガ'/ケッコ'ン_シキノ/カイジョオヤ'/ガッコオニ'/ア'イツギ、スウジュ'ウニンガ/シボオ'/シマ'_シタ",
+   "2.0": "アルジャジ'イラニ/ヨルト'、ロ'シアト/ウクラ'イナガ/タガイノ'/エネルギイシ'セツオ/コオゲ_キシ'、ジュ'ウニンガ/シボオ'/シマ'_シタ",
+   "2.1": "ロシアコクボ'オショオワ、ウクライナ'グンノ/ユソオヤ'/ネンリョ'オノ/キョオキュウオ'/コオゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "3.0": "ウクライナ'グンノ/ジョオホオトオキョク'シャラニ/ヨルト'、リ'ビアエ/ムカッテ'/イタ'/ロシア'グンノ/センダンガ'/_ヒキカエシマ'_シタ",
+   "3.1": "ベンガジコ'オデ/ウクラ'イナノ/カイジョオドロ'オンガ/ロシアカ'イグンノ/コルベ'ットオ/コオゲ_キシ'、グンカンガ'/シズンダ'/ア'トノ/ウゴキ'デ_ス",
+   "4.0": "コッキョオ'/ナ'キ/イシ'ダンワ、ガザ'シノ/シンリョオショ'デ/イスラエル'グンノ/コオゲキニ'/ヨリ'/ショク'イン/_フタリ'ガ/シボオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "4.1": "イスラエル'グンワ/コオゲキオ'/ミトメ'、ハ'マスノ/テロリ'_ストオ/ネラッタ'ト/ノベマ'_シタ",
+   "5.0": "サウジアラビアシュ'ドオノ/レンゴ'オグンワ、シュ'ト/リ'ヤドエ/ムケテ'/フウ_シハガ'/ウ'ッタ/ジュンコオミサ'イルオ/ゲエゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "5.1": "フウ_シハケエノ'/メ'ディアワ、サウジアラ'ビアガ/イエ'メンノ/シュ'ト/サ'ヌアオ/クウバク'/_シタ'ト/_ツタエマ'_シタ",
+   "6.0": "アメリカク'ウグンノ/クラウドキ'バンガ/シンニュウオ'/ウ'ケタト/ホオジラレ'、ベエコクボオソ'オショオワ/シ'_ステムワ/アンゼンダト'/ノベマ'_シタ",
+   "7.0": "タイワ'ンデ/トオイ_ツチホオセ'ンキョト、ゲンシリョ_クハ'ツデンオ/メグル'/ジュウミント'オヒョオガ/オコナワレマ'_シタ",
+   "7.1": "タイペエ_シチョオセ'ンキョデワ、チュ'ウゴクニ/ヒハンテキナ'/シェ'ンシガ/ハイボクオ'/ミトメマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
