@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T14:35:30Z",
+ "generated_utc": "2026-11-29T17:15:24Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -944,16 +944,16 @@
    "window_end_utc": "2026-12-21T09:00Z",
    "areas": [
     [
-     8.635,
-     124.95
+     8.628,
+     124.944
     ],
     [
      6.272,
      108.719
     ],
     [
-     21.138,
-     112.667
+     21.133,
+     112.683
     ]
    ],
    "notices": [
@@ -968,8 +968,8 @@
    "window_end_utc": "2026-12-01T03:30Z",
    "areas": [
     [
-     36.727,
-     97.134
+     36.69,
+     97.265
     ]
    ],
    "notices": [
@@ -978,15 +978,15 @@
    "method": "nearest-only",
    "site": "酒泉",
    "country": "CN",
-   "distance_km": 544
+   "distance_km": 542
   },
   {
    "window_start_utc": "2026-12-02T11:48Z",
    "window_end_utc": "2026-12-02T12:33Z",
    "areas": [
     [
-     36.364,
-     122.234
+     36.352,
+     122.118
     ]
    ],
    "notices": [
@@ -995,7 +995,7 @@
    "method": "nearest-only",
    "site": "海陽（海上発射）",
    "country": "CN",
-   "distance_km": 153
+   "distance_km": 151
   },
   {
    "window_start_utc": "2026-12-10T07:00Z",
