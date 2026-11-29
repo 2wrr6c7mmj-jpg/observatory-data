@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T03:58:09Z",
+ "generated_utc": "2026-11-29T13:28:34Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -488,121 +488,17 @@
    ]
   },
   {
-   "id": "2026-11-29T03:46Z:太原",
-   "window_start_utc": "2026-11-29T03:46Z",
-   "window_end_utc": "2026-11-29T04:19Z",
-   "site": {
-    "name": "太原",
-    "lat": 38.85,
-    "lon": 111.61,
-    "country": "CN",
-    "method": "aligned",
-    "azimuth_deg": 193.9,
-    "bearing_spread_deg": 0.0,
-    "inclination_deg": 100.8
-   },
-   "orbit": "太陽同期軌道",
-   "vehicle": {
-    "basis": "ll2",
-    "name": "長征6C号",
-    "rocket_ll2": "Long March 6C",
-    "mission": "Long March 6C | Unknown Payload",
-    "orbit": "N/A",
-    "status": "Go",
-    "net_utc": "2026-11-29T03:50:00Z",
-    "pad": "Launch Complex 9A"
-   },
-   "notices": [
-    {
-     "key": "aviation:A6105/26",
-     "id": "A6105/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZPKM）",
-     "country": "CN",
-     "start_utc": "2026-11-29T03:46:00Z",
-     "end_utc": "2026-11-29T04:15:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        28.45,
-        108.5667
-       ],
-       [
-        28.4,
-        108.8833
-       ],
-       [
-        27.9833,
-        108.7833
-       ],
-       [
-        28.05,
-        108.4667
-       ],
-       [
-        28.45,
-        108.5667
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6105/26 NOTAMN\r\nQ)ZPKM/QRDCA/IV/BO/W/000/999/2813N10840E016\r\nA)ZPKM B)2611290346 C)2611290415 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN282700E1083400-N282400E1085300-N275900E1084700-N280300E1082800, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
-    },
-    {
-     "key": "aviation:A6106/26",
-     "id": "A6106/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZPKM）",
-     "country": "CN",
-     "start_utc": "2026-11-29T03:47:00Z",
-     "end_utc": "2026-11-29T04:19:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        27.9333,
-        108.4167
-       ],
-       [
-        27.85,
-        108.7833
-       ],
-       [
-        27.2167,
-        108.6333
-       ],
-       [
-        27.2833,
-        108.2667
-       ],
-       [
-        27.9333,
-        108.4167
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6106/26 NOTAMN\r\nQ)ZPKM/QRDCA/IV/BO/W/000/999/2734N10831E022\r\nA)ZPKM B)2611290347 C)2611290419 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN275600E1082500-N275100E1084700-N271300E1083800-N271700E1081600\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-29T21:06Z:酒泉",
-   "window_start_utc": "2026-11-29T21:06Z",
-   "window_end_utc": "2026-11-29T21:36Z",
+   "id": "2026-11-29T16:00Z:酒泉",
+   "window_start_utc": "2026-11-29T16:00Z",
+   "window_end_utc": "2026-12-01T04:00Z",
    "site": {
     "name": "酒泉",
     "lat": 40.96,
     "lon": 100.29,
     "country": "CN",
-    "method": "stated",
-    "azimuth_deg": 16.2,
-    "inclination_deg": 77.9
+    "method": "stated"
    },
-   "orbit": "低軌道",
+   "orbit": null,
    "vehicle": {
     "basis": "site",
     "candidates": [
@@ -637,6 +533,31 @@
     ]
    },
    "notices": [
+    {
+     "key": "maritime:粤航警874/2026",
+     "id": "粤航警874/2026",
+     "dataset": "maritime",
+     "kind": "rocket",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-11-29T16:00:00Z",
+     "end_utc": "2026-12-01T04:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         21.1367,
+         112.6867
+        ]
+       ],
+       "radius": 2500
+      }
+     ],
+     "text": "粤航警874/26，南海，2026年11月30日0000时至12月1日1200时，在以21-08.2N 112-41.2E为圆心，半径2.5千米的圆形海域内和以21-08.2N 112-41.2E为圆心，方位175.2度至211.2度，半径10千米的扇形的海域进行火箭发射。禁止驶入。"
+    },
     {
      "key": "aviation:A6096/26",
      "id": "A6096/26",
@@ -681,6 +602,171 @@
      ],
      "circles": [],
      "text": "A6096/26 NOTAMN\r\nQ)ZLHW/QRTCA/IV/BO/W/000/999/4115N10034E055\r\nA)ZLHW B)2611292106 C)2611292136 \r\nE) A TEMPORARY RESTRICTED AREA ESTABLISHED BOUNDED BY:\r\nN412111E0993947-N415038E0993947-N414959E1013000-N404001E1013000-N40\r\n4001E1002422-N410000E1002422, BACK TO START.VERTICAL \r\nLIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
+    },
+    {
+     "key": "aviation:A6238/26",
+     "id": "A6238/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-01T02:15:00Z",
+     "end_utc": "2026-12-01T03:30:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        37.299,
+        97.1167
+       ],
+       [
+        37.29,
+        97.2438
+       ],
+       [
+        37.2636,
+        97.3669
+       ],
+       [
+        37.2204,
+        97.4823
+       ],
+       [
+        37.1618,
+        97.5863
+       ],
+       [
+        37.0896,
+        97.6759
+       ],
+       [
+        37.0061,
+        97.7481
+       ],
+       [
+        36.9139,
+        97.801
+       ],
+       [
+        36.8156,
+        97.833
+       ],
+       [
+        36.7145,
+        97.8431
+       ],
+       [
+        36.6134,
+        97.8311
+       ],
+       [
+        36.5156,
+        97.7975
+       ],
+       [
+        36.4239,
+        97.7434
+       ],
+       [
+        36.3411,
+        97.6704
+       ],
+       [
+        36.2697,
+        97.5809
+       ],
+       [
+        36.2118,
+        97.4775
+       ],
+       [
+        36.1692,
+        97.3634
+       ],
+       [
+        36.1432,
+        97.2419
+       ],
+       [
+        36.1344,
+        97.1167
+       ],
+       [
+        36.1432,
+        96.9915
+       ],
+       [
+        36.1692,
+        96.87
+       ],
+       [
+        36.2118,
+        96.7558
+       ],
+       [
+        36.2697,
+        96.6524
+       ],
+       [
+        36.3411,
+        96.5629
+       ],
+       [
+        36.4239,
+        96.49
+       ],
+       [
+        36.5156,
+        96.4358
+       ],
+       [
+        36.6134,
+        96.4022
+       ],
+       [
+        36.7145,
+        96.3903
+       ],
+       [
+        36.8156,
+        96.4004
+       ],
+       [
+        36.9139,
+        96.4323
+       ],
+       [
+        37.0061,
+        96.4852
+       ],
+       [
+        37.0896,
+        96.5575
+       ],
+       [
+        37.1618,
+        96.647
+       ],
+       [
+        37.2204,
+        96.7511
+       ],
+       [
+        37.2636,
+        96.8664
+       ],
+       [
+        37.29,
+        96.9896
+       ],
+       [
+        37.299,
+        97.1167
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6238/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3643N09707E035\r\nA)ZLHW B)2612010215 C)2612010330 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN363629E0974947-N364410E0962418-N365033E0962522-N363838E0975011, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
     }
    ]
   },
@@ -1094,220 +1180,6 @@
       }
      ],
      "text": "A6142/26 NOTAMN\r\nQ)ZGZU/QRDCA/IV/BO/W/000/999/2108N11240E011\r\nA)ZGZU B)2612010138 C)2612010203 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED,THE AREA WITHIN A CIRCLE \r\nCENTERED AT N210800E1124100 WITH RADIUS OF 20KM.\r\nVERTICAL LIMITS:SFC-UNL.RELATED HONGKONG ATC OPERATION.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-01T02:15Z:酒泉",
-   "window_start_utc": "2026-12-01T02:15Z",
-   "window_end_utc": "2026-12-01T03:30Z",
-   "site": {
-    "name": "酒泉",
-    "lat": 40.96,
-    "lon": 100.29,
-    "country": "CN",
-    "method": "nearest-only",
-    "distance_km": 544
-   },
-   "orbit": null,
-   "vehicle": {
-    "basis": "site",
-    "candidates": [
-     {
-      "name": "長征2C/2D/4C号",
-      "orbit": "低軌道・太陽同期"
-     },
-     {
-      "name": "長征2F号（有人）",
-      "orbit": "宇宙ステーション（約41度）"
-     },
-     {
-      "name": "快舟1A/11号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "谷神星1号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "朱雀2E/3号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "力箭1号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "双曲線1号",
-      "orbit": "太陽同期"
-     }
-    ]
-   },
-   "notices": [
-    {
-     "key": "aviation:A6238/26",
-     "id": "A6238/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZLHW）",
-     "country": "CN",
-     "start_utc": "2026-12-01T02:15:00Z",
-     "end_utc": "2026-12-01T03:30:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        37.299,
-        97.1167
-       ],
-       [
-        37.29,
-        97.2438
-       ],
-       [
-        37.2636,
-        97.3669
-       ],
-       [
-        37.2204,
-        97.4823
-       ],
-       [
-        37.1618,
-        97.5863
-       ],
-       [
-        37.0896,
-        97.6759
-       ],
-       [
-        37.0061,
-        97.7481
-       ],
-       [
-        36.9139,
-        97.801
-       ],
-       [
-        36.8156,
-        97.833
-       ],
-       [
-        36.7145,
-        97.8431
-       ],
-       [
-        36.6134,
-        97.8311
-       ],
-       [
-        36.5156,
-        97.7975
-       ],
-       [
-        36.4239,
-        97.7434
-       ],
-       [
-        36.3411,
-        97.6704
-       ],
-       [
-        36.2697,
-        97.5809
-       ],
-       [
-        36.2118,
-        97.4775
-       ],
-       [
-        36.1692,
-        97.3634
-       ],
-       [
-        36.1432,
-        97.2419
-       ],
-       [
-        36.1344,
-        97.1167
-       ],
-       [
-        36.1432,
-        96.9915
-       ],
-       [
-        36.1692,
-        96.87
-       ],
-       [
-        36.2118,
-        96.7558
-       ],
-       [
-        36.2697,
-        96.6524
-       ],
-       [
-        36.3411,
-        96.5629
-       ],
-       [
-        36.4239,
-        96.49
-       ],
-       [
-        36.5156,
-        96.4358
-       ],
-       [
-        36.6134,
-        96.4022
-       ],
-       [
-        36.7145,
-        96.3903
-       ],
-       [
-        36.8156,
-        96.4004
-       ],
-       [
-        36.9139,
-        96.4323
-       ],
-       [
-        37.0061,
-        96.4852
-       ],
-       [
-        37.0896,
-        96.5575
-       ],
-       [
-        37.1618,
-        96.647
-       ],
-       [
-        37.2204,
-        96.7511
-       ],
-       [
-        37.2636,
-        96.8664
-       ],
-       [
-        37.29,
-        96.9896
-       ],
-       [
-        37.299,
-        97.1167
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6238/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3643N09707E035\r\nA)ZLHW B)2612010215 C)2612010330 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN363629E0974947-N364410E0962418-N365033E0962522-N363838E0975011, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
     }
    ]
   },
@@ -2045,119 +1917,7 @@
    ]
   },
   {
-   "id": "ll2:13270554-4bdb-42ae-916f-1bb54492204f",
-   "basis": "ll2",
-   "name": "Long March 6C | Unknown Payload",
-   "rocket": "Long March 6C",
-   "rocket_ja": "長征6C号",
-   "provider": "China Aerospace Science and Technology Corporation",
-   "status": "Go",
-   "net_utc": "2026-11-29T03:50:00Z",
-   "window_start_utc": "2026-11-29T03:46:00Z",
-   "window_end_utc": "2026-11-29T04:15:00Z",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/",
-   "site": {
-    "name": "太原",
-    "lat": 38.8583,
-    "lon": 111.5802,
-    "country": "CN",
-    "inland": true,
-    "pad": "Launch Complex 9A"
-   },
-   "estimated_window": {
-    "start_utc": "2026-11-29T03:47:00Z",
-    "end_utc": "2026-11-29T04:15:00Z"
-   },
-   "notice_state": "matched",
-   "notices": [
-    {
-     "key": "aviation:A6105/26",
-     "id": "A6105/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZPKM）",
-     "country": "CN",
-     "start_utc": "2026-11-29T03:46:00Z",
-     "end_utc": "2026-11-29T04:15:00Z",
-     "slot_start_utc": "2026-11-29T03:46:00Z",
-     "slot_end_utc": "2026-11-29T04:15:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "polygons": [
-      [
-       [
-        28.45,
-        108.5667
-       ],
-       [
-        28.4,
-        108.8833
-       ],
-       [
-        27.9833,
-        108.7833
-       ],
-       [
-        28.05,
-        108.4667
-       ],
-       [
-        28.45,
-        108.5667
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6105/26 NOTAMN\r\nQ)ZPKM/QRDCA/IV/BO/W/000/999/2813N10840E016\r\nA)ZPKM B)2611290346 C)2611290415 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN282700E1083400-N282400E1085300-N275900E1084700-N280300E1082800, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
-    },
-    {
-     "key": "aviation:A6106/26",
-     "id": "A6106/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZPKM）",
-     "country": "CN",
-     "start_utc": "2026-11-29T03:47:00Z",
-     "end_utc": "2026-11-29T04:19:00Z",
-     "slot_start_utc": "2026-11-29T03:47:00Z",
-     "slot_end_utc": "2026-11-29T04:19:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "polygons": [
-      [
-       [
-        27.9333,
-        108.4167
-       ],
-       [
-        27.85,
-        108.7833
-       ],
-       [
-        27.2167,
-        108.6333
-       ],
-       [
-        27.2833,
-        108.2667
-       ],
-       [
-        27.9333,
-        108.4167
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6106/26 NOTAMN\r\nQ)ZPKM/QRDCA/IV/BO/W/000/999/2734N10831E022\r\nA)ZPKM B)2611290347 C)2611290419 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN275600E1082500-N275100E1084700-N271300E1083800-N271700E1081600\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
-    }
-   ]
-  },
-  {
-   "id": "notice:2026-11-29T21:06Z:酒泉",
+   "id": "notice:2026-11-29T16:00Z:酒泉",
    "basis": "notices",
    "name": null,
    "rocket": null,
@@ -2165,9 +1925,9 @@
    "provider": null,
    "status": null,
    "net_utc": null,
-   "window_start_utc": "2026-11-29T21:06:00Z",
-   "window_end_utc": "2026-11-29T21:36:00Z",
-   "orbit": "低軌道",
+   "window_start_utc": "2026-11-29T16:00:00Z",
+   "window_end_utc": "2026-12-01T04:00:00Z",
+   "orbit": null,
    "mission_type": null,
    "url": null,
    "site": {
@@ -2178,8 +1938,6 @@
     "inland": true,
     "pad": null
    },
-   "azimuth_deg": 16.2,
-   "inclination_deg": 77.9,
    "vehicle_candidates": [
     {
      "name": "長征2C/2D/4C号",
@@ -2216,6 +1974,35 @@
    },
    "notice_state": "matched",
    "notices": [
+    {
+     "key": "maritime:粤航警874/2026",
+     "id": "粤航警874/2026",
+     "dataset": "maritime",
+     "kind": "rocket",
+     "kind_ja": "ロケット打上げ",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-11-29T16:00:00Z",
+     "end_utc": "2026-12-01T04:00:00Z",
+     "slot_start_utc": "2026-11-29T16:00:00Z",
+     "slot_end_utc": "2026-12-01T04:00:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         21.1367,
+         112.6867
+        ]
+       ],
+       "radius": 2500
+      }
+     ],
+     "text": "粤航警874/26，南海，2026年11月30日0000时至12月1日1200时，在以21-08.2N 112-41.2E为圆心，半径2.5千米的圆形海域内和以21-08.2N 112-41.2E为圆心，方位175.2度至211.2度，半径10千米的扇形的海域进行火箭发射。禁止驶入。"
+    },
     {
      "key": "aviation:A6096/26",
      "id": "A6096/26",

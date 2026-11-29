@@ -1,6 +1,6 @@
 {
- "last_retrieved_utc": "2026-11-29T03:58:09Z",
- "last_snapshot": "snapshot-c4d4d1eace920ea6.json",
+ "last_retrieved_utc": "2026-11-29T13:28:34Z",
+ "last_snapshot": "snapshot-5bc87be442963272.json",
  "notices": {
   "aviation:A6094/26": {
    "authority": "ZLHW",
@@ -109,7 +109,7 @@
    "first_seen_utc": "2026-11-24T00:55:55Z",
    "id": "A6096/26",
    "key": "aviation:A6096/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -363,7 +363,7 @@
    "first_seen_utc": "2026-11-24T00:55:55Z",
    "id": "A6142/26",
    "key": "aviation:A6142/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -1045,7 +1045,7 @@
    "first_seen_utc": "2026-11-27T15:38:36Z",
    "id": "A6234/26",
    "key": "aviation:A6234/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -1239,7 +1239,7 @@
    "first_seen_utc": "2026-11-27T15:38:36Z",
    "id": "A6238/26",
    "key": "aviation:A6238/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -1433,7 +1433,7 @@
    "first_seen_utc": "2026-11-27T15:38:36Z",
    "id": "A6239/26",
    "key": "aviation:A6239/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -2114,7 +2114,7 @@
    "first_seen_utc": "2026-11-19T14:43:28Z",
    "id": "B6158/26",
    "key": "aviation:B6158/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -2155,7 +2155,7 @@
    "first_seen_utc": "2026-11-24T00:55:55Z",
    "id": "B6230/26",
    "key": "aviation:B6230/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -2976,7 +2976,7 @@
    "first_seen_utc": "2026-11-14T07:42:59Z",
    "id": "P5732/26",
    "key": "aviation:P5732/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -3029,7 +3029,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "P5747/26",
    "key": "aviation:P5747/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -3145,7 +3145,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "P5748/26",
    "key": "aviation:P5748/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -3197,7 +3197,7 @@
    "first_seen_utc": "2026-11-19T04:34:16Z",
    "id": "P5819/26",
    "key": "aviation:P5819/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -3234,7 +3234,7 @@
    "first_seen_utc": "2026-11-20T14:24:26Z",
    "id": "P5833/26",
    "key": "aviation:P5833/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -3271,7 +3271,7 @@
    "first_seen_utc": "2026-11-26T22:38:15Z",
    "id": "P5987/26",
    "key": "aviation:P5987/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4132,6 +4132,31 @@
    "start_utc": "2026-11-13T04:00:00Z",
    "text": "Z0857/26 NOTAMN  \r\nQ)RKRR/QARCH/IV/BO/E/000/999/3535N12700E999\r\nA)RKRR B)2611130400 C)2611130910\r\nE)ALTN RTE ESTABLISHED(REF TO Z0856/26 AND D3546/26)\r\n\r\n1. DUE TO SPACE LAUNCH, REROUTING WILL BE IMPLEMENTED. FLT ON\r\n   AFFECTED RTE SHOULD FILE FPL VIA ALTN RTE\r\n\r\n2. ALTN RTE ARE AS FLW. FOR DCT SEGMENT, FOLLOW ATC INSTRUCTION\r\n  - Y711 ELPOS PONIK\r\n    ALTN RTE : Y711 ELPOS DCT 3336N12536E DCT PONIK\r\n  - Y572 POVOR CJU Z82 PANSI Y711 PONIK\r\n    ALTN RTE : Y572 POVOR DCT 3336N12536E DCT PONIK\r\n  - Y722 NIRAT SAMUL Y722\r\n    ALTN RTE : Y722 NIRAT DCT LIMDI DCT SAMUL Y722\r\n  - Y722 NIRAT SOSDO Y571 AKPON\r\n    ALTN RTE : Y722 NIRAT DCT LIMDI DCT AKPON \r\n  - Y722 SOSDO RKPC\r\n    ALTN RTE : Y722 NIRAT DCT LIMDI DCT RKPC\r\n  - RKPC PANSI Y711\r\n    ALTN RTE : RKPC DCT LIMDI DCT PONIK \r\n  - Y572/A586 RUGMA\r\n    ALTN RTE : PONIK Y711 IKEDO Y590 BEDAR\r\n  - RUGMA Y572/A586 \r\n    ALTN RTE : ONIKU A593 NIRAT DCT LIMDI \r\n\r\nRMK: \r\n1. DRG AIRSPACE RESTRICTION, INBOUND/OUTBOUND VIA RUGMA ARE \r\n   PROHIBITED FOR SAFETY\r\n2. TEMPO PROHIBITED AIRSPACE AND REROUTE NOTAM WILL BE CNL \r\n   WITHIN 10MIN AFTER LAUNCH. UPON CNL, ACFT OPERATOR SHOULD \r\n   REFILE FPL VIA ORIGINAL RTE(EXC : FLT ALREADY PUSHED-BACK/\r\n   AIRBORNE OR ATC CLR ISSUED. REFILE REQUIRED ONLY FOR FLT WITH \r\n   EOBT 30MIN OR MORE AFTER NOTAM CNL TIME)\r\n3. FOR INQUIRIES, CONTACT JAEHYUN8912(A)KOREA.KR"
   },
+  "maritime:GD750/2026": {
+   "authority": "中国沿海",
+   "end_utc": null,
+   "evidence": [
+    "ROCKET FIRING"
+   ],
+   "first_seen_utc": "2026-11-29T13:28:34Z",
+   "id": "GD750/2026",
+   "key": "maritime:GD750/2026",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
+   "shapes": [
+    {
+     "kind": "point",
+     "points": [
+      [
+       21.1367,
+       112.6867
+      ]
+     ]
+    }
+   ],
+   "source": "maritime",
+   "start_utc": null,
+   "text": "GD750/26 SOUTH CHINA SEA ROCKET FIRING AT SEA IN WITHIN  2.5 KM  RADIUS  OF  21-08.2N 112-41.2E , WITHIN BETWEEN THE TRUE BEARING 175.2DEGREE AND 211.2DEGREE FROM 21-08.2N 112-41.2E,10KM  RADIUS.FROM  291600 UTC NOV TO 010400 UTC DEC . ENTERING PROHIBITED GUANGDONG MSA CHINA."
+  },
   "maritime:HN177/2026": {
    "authority": "中国沿海",
    "end_utc": null,
@@ -4141,7 +4166,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN177/2026",
    "key": "maritime:HN177/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4166,7 +4191,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN182/2026",
    "key": "maritime:HN182/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4191,7 +4216,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN192/2026",
    "key": "maritime:HN192/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4216,7 +4241,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN202/2026",
    "key": "maritime:HN202/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4241,7 +4266,7 @@
    "first_seen_utc": "2026-10-31T08:30:43Z",
    "id": "HN213/2026",
    "key": "maritime:HN213/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4266,7 +4291,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "HN217/2026",
    "key": "maritime:HN217/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4318,7 +4343,7 @@
    "first_seen_utc": "2026-11-06T08:04:54Z",
    "id": "HN220/2026",
    "key": "maritime:HN220/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4343,7 +4368,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "HN231/2026",
    "key": "maritime:HN231/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -4368,7 +4393,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "NAVAREA XI 26-0439",
    "key": "maritime:NAVAREA XI 26-0439",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4426,7 +4451,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "NAVAREA XI 26-0486",
    "key": "maritime:NAVAREA XI 26-0486",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4484,7 +4509,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "NAVAREA XI 26-0494",
    "key": "maritime:NAVAREA XI 26-0494",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4537,7 +4562,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "NAVAREA XI 26-0496",
    "key": "maritime:NAVAREA XI 26-0496",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4595,7 +4620,7 @@
    "first_seen_utc": "2026-11-07T07:25:36Z",
    "id": "NAVAREA XI 26-0498",
    "key": "maritime:NAVAREA XI 26-0498",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4653,7 +4678,7 @@
    "first_seen_utc": "2026-11-10T08:32:25Z",
    "id": "NAVAREA XI 26-0504",
    "key": "maritime:NAVAREA XI 26-0504",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4774,7 +4799,7 @@
    "first_seen_utc": "2026-11-11T07:53:01Z",
    "id": "NAVAREA XI 26-0507",
    "key": "maritime:NAVAREA XI 26-0507",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4895,7 +4920,7 @@
    "first_seen_utc": "2026-11-11T07:53:01Z",
    "id": "NAVAREA XI 26-0508",
    "key": "maritime:NAVAREA XI 26-0508",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -4953,7 +4978,7 @@
    "first_seen_utc": "2026-11-14T07:42:59Z",
    "id": "NAVAREA XI 26-0511",
    "key": "maritime:NAVAREA XI 26-0511",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [],
    "source": "maritime",
    "start_utc": null,
@@ -4968,7 +4993,7 @@
    "first_seen_utc": "2026-11-15T08:28:32Z",
    "id": "NAVAREA XI 26-0513",
    "key": "maritime:NAVAREA XI 26-0513",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [],
    "source": "maritime",
    "start_utc": null,
@@ -4983,7 +5008,7 @@
    "first_seen_utc": "2026-11-15T22:07:27Z",
    "id": "NAVAREA XI 26-0515",
    "key": "maritime:NAVAREA XI 26-0515",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5062,7 +5087,7 @@
    "first_seen_utc": "2026-11-26T22:38:15Z",
    "id": "NAVAREA XI 26-0528",
    "key": "maritime:NAVAREA XI 26-0528",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5111,6 +5136,31 @@
    "start_utc": "2026-12-01T00:00:00Z",
    "text": "NO.26-0528 　　　発表日時：2026年11月26日 21時\n\n\nSOUTH CHINA SEA, SOUTHERN PART.\nSPACE DEBRIS. 010000Z TO 010600Z DEC. \nAREAS BOUNDED BY\nA. 06-55.18N 108-38.95E\n   06-48.60N 109-05.30E\n   05-45.81N 108-49.39E\n   05-52.38N 108-23.09E.\nB. 06-46.82N 108-36.86E\n   06-40.24N 109-03.20E\n   05-37.45N 108-47.30E\n   05-44.02N 108-21.01E.\nCANCEL THIS MSG 010700Z DEC."
   },
+  "maritime:NAVAREA XI 26-0533": {
+   "authority": "八丈島南東、ロケット射撃",
+   "end_utc": null,
+   "evidence": [
+    "ROCKET FIRING"
+   ],
+   "first_seen_utc": "2026-11-29T13:28:34Z",
+   "id": "NAVAREA XI 26-0533",
+   "key": "maritime:NAVAREA XI 26-0533",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
+   "shapes": [
+    {
+     "kind": "point",
+     "points": [
+      [
+       31.2372,
+       144.4467
+      ]
+     ]
+    }
+   ],
+   "source": "maritime",
+   "start_utc": null,
+   "text": "NO.26-0533 　　　発表日時：2026年11月29日 21時\n\n\nNORTH PACIFIC, NANPO SHOTO.\nROCKET FIRING. 052100Z TO 060800Z DEC,\nALTERNATE 2100Z TO 0800Z COMMENCING\nDAILY 03 AND 04 DEC. WITHIN 25 MILES OF\n31-14-14N 144-26-48E.\nCANCEL THIS MSG 050900Z DEC."
+  },
   "maritime:NAVPHIL-2026-240": {
    "authority": "NAVPHIL_240/26 - Hazardous Operations in Sulu Sea ",
    "end_utc": "2026-11-08T20:47:00Z",
@@ -5120,7 +5170,7 @@
    "first_seen_utc": "2026-11-20T04:22:12Z",
    "id": "NAVPHIL-2026-240",
    "key": "maritime:NAVPHIL-2026-240",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [],
    "source": "maritime",
    "start_utc": "2026-11-08T20:17:00Z",
@@ -5136,7 +5186,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "SD827/2026",
    "key": "maritime:SD827/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -5215,7 +5265,7 @@
    "first_seen_utc": "2026-11-12T08:31:05Z",
    "id": "SD907/2026",
    "key": "maritime:SD907/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -5267,7 +5317,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ272/26",
    "key": "maritime:ZJ272/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -5319,7 +5369,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ332/26",
    "key": "maritime:ZJ332/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -5371,7 +5421,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ350/26",
    "key": "maritime:ZJ350/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -5423,7 +5473,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ385/2026",
    "key": "maritime:ZJ385/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -5475,7 +5525,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ385/26",
    "key": "maritime:ZJ385/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "point",
@@ -5527,7 +5577,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "云航警51/25",
    "key": "maritime:云航警51/25",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5564,7 +5614,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "沪航警561/26",
    "key": "maritime:沪航警561/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -5679,7 +5729,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "沪航警722/26",
    "key": "maritime:沪航警722/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -5794,7 +5844,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警627/26",
    "key": "maritime:浙航警627/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5831,7 +5881,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警807/26",
    "key": "maritime:浙航警807/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5868,7 +5918,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警841/26",
    "key": "maritime:浙航警841/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5905,7 +5955,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警960/2026",
    "key": "maritime:浙航警960/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5942,7 +5992,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警960/26",
    "key": "maritime:浙航警960/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -5979,7 +6029,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警130/26",
    "key": "maritime:琼航警130/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6005,7 +6055,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警138/26",
    "key": "maritime:琼航警138/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6031,7 +6081,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警148/26",
    "key": "maritime:琼航警148/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6057,7 +6107,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警174/26",
    "key": "maritime:琼航警174/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6083,7 +6133,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警182/2026",
    "key": "maritime:琼航警182/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -6120,7 +6170,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警185/2026",
    "key": "maritime:琼航警185/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6146,7 +6196,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警190/2026",
    "key": "maritime:琼航警190/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6172,7 +6222,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警200/2026",
    "key": "maritime:琼航警200/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6198,7 +6248,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警210/2026",
    "key": "maritime:琼航警210/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6224,7 +6274,7 @@
    "first_seen_utc": "2026-10-31T08:30:43Z",
    "id": "琼航警221/2026",
    "key": "maritime:琼航警221/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6250,7 +6300,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "琼航警225/2026",
    "key": "maritime:琼航警225/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -6287,7 +6337,7 @@
    "first_seen_utc": "2026-11-06T08:04:54Z",
    "id": "琼航警228/2026",
    "key": "maritime:琼航警228/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6313,7 +6363,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "琼航警239/2026",
    "key": "maritime:琼航警239/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6339,7 +6389,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警259/25",
    "key": "maritime:琼航警259/25",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6356,6 +6406,41 @@
    "start_utc": "2025-12-30T22:30:00Z",
    "text": "琼航警259/25，南海，自12月31日至2026年1月1日，每日0630时至0710时，在以19-37.12N 110-57.32E为中心，6海里为半径的圆形区域内进行火箭发射，禁止驶入。"
   },
+  "maritime:粤航警874/2026": {
+   "authority": "南海",
+   "end_utc": "2026-12-01T04:00:00Z",
+   "evidence": [
+    "火箭发射"
+   ],
+   "first_seen_utc": "2026-11-29T13:28:34Z",
+   "id": "粤航警874/2026",
+   "key": "maritime:粤航警874/2026",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
+   "shapes": [
+    {
+     "kind": "point",
+     "points": [
+      [
+       21.1367,
+       112.6867
+      ]
+     ]
+    },
+    {
+     "kind": "circle",
+     "points": [
+      [
+       21.1367,
+       112.6867
+      ]
+     ],
+     "radius": 2500
+    }
+   ],
+   "source": "maritime",
+   "start_utc": "2026-11-29T16:00:00Z",
+   "text": "粤航警874/26，南海，2026年11月30日0000时至12月1日1200时，在以21-08.2N 112-41.2E为圆心，半径2.5千米的圆形海域内和以21-08.2N 112-41.2E为圆心，方位175.2度至211.2度，半径10千米的扇形的海域进行火箭发射。禁止驶入。"
+  },
   "maritime:鲁航警629/26": {
    "authority": "黄海",
    "end_utc": "2026-08-05T04:00:00Z",
@@ -6366,7 +6451,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "鲁航警629/26",
    "key": "maritime:鲁航警629/26",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
@@ -6430,7 +6515,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "鲁航警906/2026",
    "key": "maritime:鲁航警906/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "circle",
@@ -6494,7 +6579,7 @@
    "first_seen_utc": "2026-11-12T08:31:05Z",
    "id": "鲁航警993/2026",
    "key": "maritime:鲁航警993/2026",
-   "last_seen_utc": "2026-11-29T03:58:09Z",
+   "last_seen_utc": "2026-11-29T13:28:34Z",
    "shapes": [
     {
      "kind": "polygon",
