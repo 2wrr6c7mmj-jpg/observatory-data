@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T13:28:32Z",
+ "generated_utc": "2026-11-29T14:35:28Z",
  "snapshot": "snapshot-5bc87be442963272.json",
  "items": [
   {
@@ -644,7 +644,10 @@
     "id": "NAVAREA XI 26-0533",
     "snapshot": "snapshot-5bc87be442963272.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "maritime:NAVAREA XI 26-0533",
+    "event_index": null
+   }
   },
   {
    "key": "maritime:SD907/2026",
@@ -1080,7 +1083,10 @@
     "id": "GD750/2026",
     "snapshot": "snapshot-5bc87be442963272.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "maritime:GD750/2026",
+    "event_index": null
+   }
   },
   {
    "key": "maritime:粤航警874/2026",
@@ -1158,7 +1164,14 @@
     "id": "粤航警874/2026",
     "snapshot": "snapshot-5bc87be442963272.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "maritime:粤航警874/2026",
+    "event_index": 39,
+    "site": "酒泉",
+    "method": "touching",
+    "window_start_utc": "2026-11-29T16:00Z",
+    "window_end_utc": "2026-12-01T04:00Z"
+   }
   },
   {
    "key": "aviation:P5819/26",
@@ -96764,8 +96777,8 @@
     "event_index": 39,
     "site": "酒泉",
     "method": "touching",
-    "window_start_utc": "2026-11-29T21:06Z",
-    "window_end_utc": "2026-11-29T21:36Z"
+    "window_start_utc": "2026-11-29T16:00Z",
+    "window_end_utc": "2026-12-01T04:00Z"
    }
   },
   {
