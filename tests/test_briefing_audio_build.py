@@ -450,6 +450,9 @@ class Priority(unittest.TestCase):
         # 上位 3 件（US・IL・RU）に、その外の重み 1〜4（KP・TW・CN）を 3 件足し、重みの順に並べる。その他は順位の順で後ろ
         self.assertEqual([(o['priority'], o['rank']) for o in out], [(1, 9), (2, 8), (3, 6), (4, 3), (5, 1), (5, 2)])
         self.assertEqual([o['meta']['countries'] for o in out], [['CN'], ['TW'], ['KP'], ['RU'], ['US'], ['IL']])
+        # 国が 2 つ以上の束は、先頭の国の重みで並ぶ（先頭が重みの国でなければ、関係する国のうち重い方）
+        out, _, _ = self.pick(5, 0, [['US'], ['TW', 'CN'], ['KP', 'CN'], ['CN', 'TW'], ['JP', 'KP']])
+        self.assertEqual([(o['priority'], o['rank']) for o in out], [(1, 4), (2, 2), (3, 3), (3, 5), (5, 1)])
 
     def test_other_candidates_outside_the_top_are_not_added(self):
         out, _, _ = self.pick(3, 8)
