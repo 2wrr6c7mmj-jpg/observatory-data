@@ -221,6 +221,16 @@ class DatesTest(unittest.TestCase):
         self.assertEqual((v["start"], v["end"], v["datePrecision"]), ("2026-11-01", "2026-11-20", "part"))
 
 
+class DatesYearTest(unittest.TestCase):
+    def test_a_month_far_ahead_is_the_past_one(self):
+        from exercises.dates import parse
+        # 2026-11-19 report of an accident on "4月21日": April 2026, not April 2027
+        self.assertEqual(parse("4月21日", "2026-11-19")[0], "2026-04-21")
+        # a coming month within AHEAD_DAYS is still the next one
+        self.assertEqual(parse("1月10日", "2026-11-29")[0], "2027-01-10")
+        self.assertEqual(parse("12月5日から", "2026-11-19")[0], "2026-12-05")
+
+
 class RunFilesTest(unittest.TestCase):
     def test_stale_year_files_are_removed(self):
         import json

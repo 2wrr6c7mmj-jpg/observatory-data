@@ -93,6 +93,24 @@ exercises_kick() {
   else echo "::warning title=site clock::exercises.yml を起動できなかった（HTTP $code）"; fi
 }
 
+# NOTAM military notices and launch zones (notam-military.yml) are due every 2 hours, but GitHub ran its schedule
+# only 2 or 3 times a day (2026-11-29: 03:57, 22:14, 14:33 UTC; the 区域 screen was 9 hours old). Start it from here
+# when the newest main's notices were read NOTAM_DUE seconds ago or more. Checked every NOTAM_CHECK seconds.
+NOTAM_DUE=${NOTAM_DUE:-6300}       # 105 min
+NOTAM_CHECK=${NOTAM_CHECK:-900}    # 15 min
+notam_kick() {
+  can_dispatch || return 0
+  git fetch -q origin main 2>/dev/null || true   # unreadable: the notices count as overdue (one run reads them again)
+  local last age code
+  last=$(git show origin/main:docs/data/notam/meta.json 2>/dev/null \
+         | python3 -c 'import json,sys,datetime; print(int(datetime.datetime.fromisoformat(json.load(sys.stdin)["retrieved_utc"].replace("Z","+00:00")).timestamp()))' 2>/dev/null) || last=0
+  age=$(( $(date +%s) - ${last:-0} ))
+  [ "$age" -ge "$NOTAM_DUE" ] || return 0
+  code=$(dispatch notam-military.yml '{"ref":"main"}')
+  if [ "$code" = 204 ]; then echo "notam: last read $((age/60)) min ago, started notam-military.yml"
+  else echo "::warning title=site clock::notam-military.yml を起動できなかった（HTTP $code）"; fi
+}
+
 # The Joint Staff's releases (jso-update.yml) come out in the JST day, at any hour, and its schedule (twice a day)
 # ran hours late (2026-11-24: the 12:17 JST run started at 22:48). Start it from here every JSO_DAY_EVERY seconds
 # from 08:00 to 23:59 JST and every JSO_NIGHT_EVERY seconds at night. One run reads the list page once (and the PDF
@@ -148,6 +166,11 @@ while :; do
     [ $translate_streak -gt $worst_translate ] && worst_translate=$translate_streak
     exercises_kick
     next_translate=$((now + TRANSLATE_EVERY))
+  fi
+  now=$(date +%s)
+  if [ "$now" -ge "${next_notam:-0}" ]; then
+    notam_kick
+    next_notam=$((now + NOTAM_CHECK))
   fi
   now=$(date +%s)
   if [ "$now" -ge "$next_jso" ]; then
