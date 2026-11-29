@@ -421,13 +421,20 @@ class Priority(unittest.TestCase):
     def test_priority_of(self):
         tier = lambda *codes: B.priority_of({'country': codes[0] if codes else None, 'countries': list(codes)})  # noqa: E731
         self.assertEqual([tier('CN'), tier('TW'), tier('KP'), tier('RU'), tier('US', 'IR'), tier()], [1, 2, 3, 4, 5, 5])
-        self.assertEqual(tier('TW', 'CN'), 1)          # 2 つ以上に当たれば重い方
-        self.assertEqual(tier('JP', 'KP'), 3)          # 関係する国のどれか
+        self.assertEqual(tier('TW', 'CN'), 2)          # 主な国（先頭）が重みの国なら、その重み
+        self.assertEqual(tier('KP', 'CN', 'KR'), 3)
+        self.assertEqual(tier('CN', 'TW'), 1)
+        self.assertEqual(tier('JP', 'CN'), 1)          # 先頭が重みの国でなければ、関係する国のどれか
+        self.assertEqual(tier('KR', 'TW', 'CN'), 1)    # 2 つ以上に当たれば重い方
+        self.assertEqual(tier('JP', 'KP'), 3)
         self.assertEqual(tier('RU', 'UA'), 5)          # ウクライナ情勢はその他
         self.assertEqual(tier('UA', 'RU'), 5)
-        self.assertEqual(tier('UA', 'RU', 'CN'), 1)    # ウクライナ情勢でも、中国がかかわれば中国
+        self.assertEqual(tier('RU', 'UA', 'CN'), 1)    # ウクライナ情勢でも、中国がかかわれば中国
+        self.assertEqual(tier('UA', 'RU', 'KP'), 3)
         self.assertEqual(tier('RU', 'JP'), 4)          # ウクライナの出ないロシア
         self.assertEqual(B.priority_of({'country': 'RU', 'countries': ['UA']}), 5)
+        self.assertEqual(B.priority_of({'country': None, 'countries': ['TW', 'CN']}), 2)   # country が無ければ countries の先頭
+        self.assertEqual(B.priority_of({'country': None, 'countries': None}), 5)
         self.assertEqual(len(B.PRIORITY_JA), B.OTHER)  # どの重みにも名前がある
 
     def test_focus_of(self):

@@ -242,12 +242,13 @@ FOCUS_EXTRA = 8           # 上位 limit 件に入らなかった重み 1〜4 �
 
 def priority_of(meta):
     """候補の重み：1 中国、2 台湾、3 北朝鮮、4 ロシア（ウクライナ情勢を除く）、5 その他。
-    記事に出る国（主体の国・関係する国のどれか）から決める目安で、2 つ以上に当たれば重い方。"""
-    codes = {c for c in [meta.get('country')] + list(meta.get('countries') or []) if c}
-    for tier, code in enumerate(PRIORITY, 1):
-        if code in codes and not any(x in codes for x in PRIORITY_EXCEPT.get(code, ())):
-            return tier
-    return OTHER
+    記事に出る国から決める目安：主な国（先頭）が重みの国ならその重み、違えば関係する国のうち重い方。
+    見るのは event_meta の国（最大 3）。台本を書く側が、記事を読んで決め直す。"""
+    codes = [c for c in [meta.get('country')] + list(meta.get('countries') or []) if c]
+    live = [c for c in PRIORITY if c in codes and not any(x in codes for x in PRIORITY_EXCEPT.get(c, ()))]
+    if not live:
+        return OTHER
+    return PRIORITY.index(codes[0] if codes[0] in live else live[0]) + 1
 
 
 def focus_of(meta):
