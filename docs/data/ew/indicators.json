@@ -1,7 +1,7 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-11-28T15:48:56Z",
- "as_of": "2026-11-28",
+ "generated_utc": "2026-11-29T00:35:55Z",
+ "as_of": "2026-11-29",
  "verdict": "normal",
  "layers": [
   {
@@ -313,7 +313,7 @@
    "z": null,
    "score": null,
    "reason": "直近 7 日のデータが足りない",
-   "as_of": "2026-11-28",
+   "as_of": "2026-11-29",
    "group": "taiwan",
    "note": "国防部の日報の自動取得を 2026-10-31 に止め、PLA Tracker は 2026-03 下旬から公務船と合わせた数しか無いため、それ以降は値が無い（過去事例の検証用）",
    "series": [
@@ -843,14 +843,14 @@
    "source": "JODI-Oil World Database",
    "kind": "monthly",
    "status": "collected",
-   "value": 8435.9,
-   "month": "2026-07",
+   "value": 8955.9,
+   "month": "2026-08",
    "baseline_median": 11432.8,
    "band": [
-    9386.9,
+    8435.9,
     12074.0
    ],
-   "z": -1.75,
+   "z": -1.44,
    "score": 0,
    "months": 24,
    "note": "中国は原油の在庫を出していないため、備蓄の積み増しの代わりに輸入を見る。公表は約 3 か月後とみなす"
