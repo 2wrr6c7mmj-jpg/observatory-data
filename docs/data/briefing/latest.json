@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1795898008538,
+ "createdAt": 1795984436373,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,93 +14,78 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 104.91,
-  "bytes": 839808
+  "seconds": 100.95,
+  "bytes": 808128
  },
  "counts": {
-  "records": 446,
-  "sources": 53,
-  "clusters": 375,
-  "multiSource": 30
+  "records": 429,
+  "sources": 54,
+  "clusters": 351,
+  "multiSource": 28
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 99.45,
+  "start": 95.49,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 3.22,
-   "end": 15.47,
-   "category": "military",
-   "label": "軍事 · オマーン湾",
-   "country": "IR",
+   "end": 17.74,
+   "category": "conflict",
+   "label": "紛争 · ロシア",
+   "country": "RU",
    "countries": [
-    "IR",
-    "US"
+    "RU",
+    "UA"
    ],
    "place": {
-    "name": "オマーン湾",
-    "lon": 58.5,
-    "lat": 24.6
+    "name": "サマラ州",
+    "lon": 50.2,
+    "lat": 53.2
    },
    "anim": {
     "kind": "strike"
    },
-   "headline": "米軍、イラン封鎖破りの商船を攻撃",
+   "headline": "ウクライナ、ロシアの化学工場を攻撃と発表",
    "lines": [
     {
      "start": 3.22,
      "sub": "",
-     "text": "アメリカ軍は、イランへの封鎖を破ろうとした商船をオマーン湾で攻撃し、航行不能にしたと発表しました。"
+     "text": "ウクライナは、国防省情報総局のドローンがロシアのサマラ州の化学工場を攻撃したと発表しました。"
     },
     {
-     "start": 11.06,
+     "start": 10.49,
      "sub": "",
-     "text": "イラン最高指導者の顧問は、アメリカの封鎖を破ると述べました。"
+     "text": "ロシア国防省は、一晩でウクライナのドローンを1000機以上、合わせて1017機撃墜したと発表しました。"
     }
    ],
    "sources": {
-    "count": 6,
-    "countries": 5,
+    "count": 3,
+    "countries": 3,
     "names": [
-     "中央通訊社",
-     "ジャパンタイムズ",
-     "アルジャジーラ"
+     "ザ・ヒンドゥー 国際",
+     "アルジャジーラ",
+     "キーウ・インディペンデント"
     ],
     "items": [
      {
-      "source": "cna-intl",
-      "title": "美軍擊癱試圖駛離伊朗商船 德黑蘭誓言突破美國封鎖",
-      "url": "https://www.cna.com.tw/news/aopl/202611280013.aspx"
-     },
-     {
-      "source": "japantimes",
-      "title": "U.S. military fires on ship violating Iran blockade",
-      "url": "https://www.japantimes.co.jp/news/2026/11/28/world/us-military-fires-ship-iran-blockade/"
+      "source": "thehindu",
+      "title": "Attacks kill at least 4 in Ukraine, Russia as Moscow says it downed over 1,000 drones",
+      "url": "https://www.thehindu.com/news/international/attacks-kill-at-least-4-in-ukraine-russia-as-moscow-says-it-downed-over-1000-drones/article71758318.ece"
      },
      {
       "source": "aj",
-      "title": "US disables ship attempting to breach Iran blockade",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/11/27/us-disables-ship-attempting-to-breach-iran-blockade?traffic_source=rss"
+      "title": "Russian strikes on Ukraine kill three as Moscow claims to capture village",
+      "url": "https://www.aljazeera.com/news/2026/11/29/russian-strikes-on-ukraine-kill-three-as-moscow-claims-to-capture-village?traffic_source=rss"
      },
      {
-      "source": "rti",
-      "title": "[國際] 美軍打擊違反伊朗封鎖商船 德黑蘭誓言突破禁運",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1054214"
-     },
-     {
-      "source": "almonitor",
-      "title": "US military fires on ship violating Iran blockade",
-      "url": "https://www.al-monitor.com/originals/2026/11/us-military-fires-ship-violating-iran-blockade"
-     },
-     {
-      "source": "rt",
-      "title": "US strikes alleged Iran blockade runner (VIDEO)",
-      "url": "https://rt-english.com/news/649442-us-strike-iran-blockade-runner/"
+      "source": "kyivindependent",
+      "title": "Russia claims over 1,000 Ukrainian drones downed in one night as fires rage across industrial towns",
+      "url": "https://kyivindependent.com/russia-claims-over-1-000-ukrainian-drones-downed-in-one-night-as-fires-rage-across-industrial-towns/"
      }
     ]
    },
@@ -108,20 +93,30 @@
     "rank": 1,
     "families": [
      "aj",
-     "almonitor",
-     "cna-tw",
-     "japantimes",
-     "rti",
-     "ru-state"
+     "kyivindependent",
+     "thehindu"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": []
+    "numberConflicts": [
+     {
+      "class": "aircraft",
+      "values": {
+       "1000": [
+        "kyivindependent",
+        "thehindu"
+       ],
+       "1017": [
+        "kyivindependent"
+       ]
+      }
+     }
+    ]
    }
   },
   {
-   "start": 16.37,
-   "end": 24.06,
+   "start": 18.64,
+   "end": 26.04,
    "category": "conflict",
    "label": "紛争 · ミャンマー",
    "country": "MM",
@@ -132,58 +127,64 @@
    "anim": {
     "kind": "strike"
    },
-   "headline": "ミャンマー軍の空爆で数十人死亡",
+   "headline": "ミャンマー軍の空爆、結婚式場や市場に",
    "lines": [
     {
-     "start": 16.37,
+     "start": 18.64,
      "sub": "",
-     "text": "目撃者らによると、ミャンマー軍の空爆が結婚式の会場や学校に相次ぎ、数十人が死亡しました。"
+     "text": "目撃者らによると、ミャンマー軍の空爆が結婚式の会場や市場に及び、数十人が死亡しました。"
     }
    ],
    "sources": {
-    "count": 5,
+    "count": 6,
     "countries": 5,
     "names": [
-     "アルジャジーラ",
-     "ザ・ヒンドゥー 国際",
-     "英国公共放送 国際"
+     "サウスチャイナ・モーニング・ポスト アジア",
+     "ストレーツ・タイムズ アジア",
+     "フランス24"
     ],
     "items": [
      {
-      "source": "aj",
-      "title": "Dozens reported killed in series of Myanmar air attacks",
-      "url": "https://www.aljazeera.com/news/2026/11/28/dozens-reported-killed-in-series-of-myanmar-air-attacks?traffic_source=rss"
-     },
-     {
-      "source": "thehindu",
-      "title": "Airstrike on Myanmar wedding venue kills around 20, say witnesses",
-      "url": "https://www.thehindu.com/news/international/airstrike-on-myanmar-wedding-venue-kills-around-20-say-witnesses/article71755393.ece"
-     },
-     {
-      "source": "bbc",
-      "title": "Dozens killed in Myanmar military strikes on wedding venue and school",
-      "url": "https://www.bbc.co.uk/news/articles/cm752q30q5leo"
-     },
-     {
       "source": "scmp-asia",
-      "title": "Myanmar air strike on wedding venue kills 20, including children: witnesses",
-      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3376152/myanmar-air-strike-wedding-venue-kills-20-including-children-witnesses"
+      "title": "50 dead following Myanmar weekend air strikes on wedding venue, market",
+      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3376190/50-dead-following-myanmar-weekend-air-strikes-wedding-venue-market"
      },
      {
       "source": "straitstimes",
-      "title": "Myanmar military airstrike on village school kills at least 30 people, opposition says",
-      "url": "https://www.straitstimes.com/asia/myanmar-military-airstrike-on-village-school-kills-at-least-30-people-opposition-says"
+      "title": "Death toll from Myanmar weekend air strikes rises to 50",
+      "url": "https://www.straitstimes.com/asia/se-asia/death-toll-from-myanmar-weekend-air-strikes-rises-to-50"
+     },
+     {
+      "source": "f24",
+      "title": "More than 50 dead after military air strikes in Myanmar, including on market and wedding",
+      "url": "https://www.france24.com/en/asia-pacific/20261129-more-than-50-people-dead-after-military-air-strikes-in-myanmar-including-market-and-wedding"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 緬甸軍方3起空襲至少30死 婚禮場地、市場遇襲",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1054453"
+     },
+     {
+      "source": "cna-intl",
+      "title": "緬甸軍方3起空襲至少30死 婚禮場地、市場遇襲",
+      "url": "https://www.cna.com.tw/news/aopl/202611290018.aspx"
+     },
+     {
+      "source": "ukrinform",
+      "title": "Injury toll in Russian airstrike on Zaporizhzhia: rises to four, one dead",
+      "url": "https://www.ukrinform.net/rubric-ato/4189735-injury-toll-in-russian-airstrike-on-zaporizhzhia-rises-to-four-one-dead.html"
      }
     ]
    },
    "debug": {
     "rank": 2,
     "families": [
-     "aj",
-     "bbc",
+     "cna-tw",
+     "france24",
+     "rti",
      "scmp",
      "straitstimes",
-     "thehindu"
+     "ua-state"
     ],
     "notes": [],
     "tries": [],
@@ -191,14 +192,23 @@
      {
       "class": "people",
       "values": {
-       "100000": [
-        "thehindu"
-       ],
        "20": [
+        "rti"
+       ],
+       "21": [
+        "rti",
         "scmp"
        ],
+       "29": [
+        "rti"
+       ],
        "30": [
-        "straitstimes"
+        "cna-tw",
+        "rti"
+       ],
+       "50": [
+        "france24",
+        "scmp"
        ]
       }
      }
@@ -206,56 +216,60 @@
    }
   },
   {
-   "start": 24.96,
-   "end": 37.97,
-   "category": "conflict",
-   "label": "紛争 · ウクライナ",
-   "country": "UA",
+   "start": 26.94,
+   "end": 39.99,
+   "category": "military",
+   "label": "軍事 · ホルムズ海峡",
+   "country": "IR",
    "countries": [
-    "UA",
-    "RU"
+    "IR",
+    "OM"
    ],
-   "place": null,
-   "anim": {
-    "kind": "strike"
+   "place": {
+    "name": "ホルムズ海峡",
+    "lon": 56.4,
+    "lat": 26.6
    },
-   "headline": "ロシアとウクライナ、エネルギー施設を攻撃",
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "ホルムズ海峡でタンカー2隻が機雷に接触",
    "lines": [
     {
-     "start": 24.96,
+     "start": 26.94,
      "sub": "",
-     "text": "アルジャジーラによると、ロシアとウクライナが互いのエネルギー施設を攻撃し、10人が死亡しました。"
+     "text": "イラン革命防衛隊の海軍は、ホルムズ海峡でタンカー2隻が機雷に接触したと発表しました。"
     },
     {
-     "start": 32.2,
+     "start": 33.61,
      "sub": "",
-     "text": "ロシア国防省は、ウクライナ軍の輸送や燃料の供給を攻撃したと発表しました。"
+     "text": "1隻は200万バレルを超える原油を積み、オマーンのハサブ港の北で接触したと伝えられています。"
     }
    ],
    "sources": {
     "count": 2,
     "countries": 2,
     "names": [
-     "アルジャジーラ",
+     "ミドル・イースト・アイ",
      "スプートニク"
     ],
     "items": [
      {
-      "source": "aj",
-      "title": "Russia and Ukraine strike energy infrastructure, as attacks kill 10",
-      "url": "https://www.aljazeera.com/news/2026/11/28/russia-and-ukraine-strike-energy-infrastructure-as-attacks-kill-10?traffic_source=rss"
+      "source": "mee",
+      "title": "Iran says two tankers hit naval mines in Strait of Hormuz",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-two-tankers-hit-naval-mines-strait-hormuz"
      },
      {
       "source": "sputnik",
-      "title": "Russian Forces Strike Ukrainian Military Logistics, Fuel Supplies and Energy Infrastructure – MoD",
-      "url": "https://sputnikglobe.com/20261128/russian-forces-strike-ukrainian-military-logistics-fuel-supplies-and-energy-infrastructure--mod-1125154712.html"
+      "title": "Oil Tanker Strikes Mine in Strait of Hormuz - Iranian Army",
+      "url": "https://sputnikglobe.com/20261129/oil-tanker-strikes-mine-in-strait-of-hormuz---iranian-army-1125157669.html"
      }
     ]
    },
    "debug": {
     "rank": 3,
     "families": [
-     "aj",
+     "mee",
      "ru-state"
     ],
     "notes": [],
@@ -264,61 +278,84 @@
    }
   },
   {
-   "start": 38.87,
-   "end": 52.44,
+   "start": 40.89,
+   "end": 51.94,
    "category": "conflict",
-   "label": "紛争 · リビア",
-   "country": "LY",
+   "label": "紛争 · イラン",
+   "country": "IR",
    "countries": [
-    "LY",
-    "RU"
+    "IR",
+    "US"
    ],
-   "place": {
-    "name": "ベンガジ",
-    "lon": 20.07,
-    "lat": 32.12
-   },
+   "place": null,
    "anim": {
-    "kind": "ship"
+    "kind": "none"
    },
-   "headline": "ロシア船団、リビア行きを引き返す",
+   "headline": "イランがスターリンクを攻撃に利用と報道",
    "lines": [
     {
-     "start": 38.87,
+     "start": 40.89,
      "sub": "",
-     "text": "ウクライナ軍の情報当局者らによると、リビアへ向かっていたロシア軍の船団が引き返しました。"
+     "text": "ワシントン・ポストは、イランがアメリカ軍への攻撃に衛星インターネットのスターリンクを利用したと報じました。"
     },
     {
-     "start": 45.58,
+     "start": 47.67,
      "sub": "",
-     "text": "ベンガジ港でウクライナの海上ドローンがロシア海軍のコルベットを攻撃し、軍艦が沈んだ後の動きです。"
+     "text": "スペースXは、この報道は明らかな誤りだと述べました。"
     }
    ],
    "sources": {
-    "count": 2,
-    "countries": 2,
+    "count": 8,
+    "countries": 6,
     "names": [
-     "アフリカニュース",
-     "ジャパンタイムズ"
+     "アルジャジーラ",
+     "時事通信",
+     "ラップラー"
     ],
     "items": [
      {
-      "source": "africanews",
-      "title": "Russian flotilla heading to Libya turns around after warship sunk in Benghazi",
-      "url": "http://www.africanews.com/2026/11/28/russian-flotilla-heading-to-libya-turns-around-after-warship-sunk-in-benghazi/"
+      "source": "aj",
+      "title": "Did Iran use Musk’s Starlink in attacks against US forces?",
+      "url": "https://www.aljazeera.com/news/2026/11/29/did-iran-use-musks-starlink-in-attacks-against-us-forces?traffic_source=rss"
      },
      {
-      "source": "japantimes",
-      "title": "Russian military flotilla bound for Libya turns around after sinking of warship",
-      "url": "https://www.japantimes.co.jp/news/2026/11/28/world/russian-military-flotilla-libya-turns-around/"
+      "source": "jiji",
+      "title": "イランがスターリンク利用 中東の米軍基地攻撃で―報道",
+      "url": "https://www.jiji.com/jc/article?k=2026112900204&g=int&m=rss"
+     },
+     {
+      "source": "rappler",
+      "title": "Iran used Starlink in attacks on US forces, Washington Post reports",
+      "url": "https://www.rappler.com/world/middle-east/iran-used-starlink-attacks-usa-forces/"
+     },
+     {
+      "source": "nhk",
+      "title": "“イランが「スターリンク」を米軍基地攻撃に利用”米有力紙",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261129de83175"
+     },
+     {
+      "source": "mee",
+      "title": "Iran used Musk's Starlink system in attacks on US forces, report says",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-used-musks-starlink-system-attacks-us-forces-report-says"
+     },
+     {
+      "source": "almonitor",
+      "title": "SpaceX says Washington Post reporting Iran used Starlink to attacks US forces is 'patently false'",
+      "url": "https://www.al-monitor.com/originals/2026/11/spacex-says-washington-post-reporting-iran-used-starlink-attacks-us-forces"
      }
     ]
    },
    "debug": {
     "rank": 4,
     "families": [
-     "africanews",
-     "japantimes"
+     "aj",
+     "almonitor",
+     "japantimes",
+     "jiji",
+     "mee",
+     "nhk",
+     "rappler",
+     "ru-state"
     ],
     "notes": [],
     "tries": [],
@@ -326,69 +363,69 @@
    }
   },
   {
-   "start": 53.34,
-   "end": 65.24,
-   "category": "conflict",
-   "label": "紛争 · ガザ",
-   "country": "PS",
+   "start": 52.84,
+   "end": 66.5,
+   "category": "military",
+   "label": "軍事 · サウジアラビア",
+   "country": "SA",
    "countries": [
-    "PS",
-    "IL"
+    "SA",
+    "PK"
    ],
    "place": {
-    "name": "ガザ市",
-    "lon": 34.46,
-    "lat": 31.51
+    "name": "サウジアラビア",
+    "lon": 45.0,
+    "lat": 24.0
    },
    "anim": {
-    "kind": "strike"
+    "kind": "alert"
    },
-   "headline": "ガザで国境なき医師団の職員2人死亡",
+   "headline": "パキスタンがサウジアラビアに部隊を派遣",
    "lines": [
     {
-     "start": 53.34,
+     "start": 52.84,
      "sub": "",
-     "text": "国境なき医師団は、ガザ市の診療所でイスラエル軍の攻撃により職員2人が死亡したと発表しました。"
+     "text": "パキスタン軍は、サウジアラビアの防衛を強化するため、部隊を派遣したと発表しました。"
     },
     {
-     "start": 60.57,
+     "start": 59.1,
      "sub": "",
-     "text": "イスラエル軍は攻撃を認め、ハマスの「テロリスト」を狙ったと述べました。"
+     "text": "イエメンのフーシ派による攻撃に備えるもので、出発の式典には国防相とサウジアラビアの大使が出席しました。"
     }
    ],
    "sources": {
     "count": 5,
-    "countries": 4,
+    "countries": 5,
     "names": [
+     "フランス24",
      "ミドル・イースト・アイ",
-     "中央広播電台",
-     "英国公共放送 国際"
+     "アルジャジーラ"
     ],
     "items": [
      {
+      "source": "f24",
+      "title": "Pakistan will send troops to Saudi Arabia to strengthen defenses",
+      "url": "https://www.france24.com/en/pakistan-will-send-troops-to-saudi-arabia-to-strengthen-defenses"
+     },
+     {
       "source": "mee",
-      "title": "Israeli army acknowledges Gaza strike that killed two MSF workers",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-army-acknowledges-gaza-strike-killed-two-msf-workers"
-     },
-     {
-      "source": "rti",
-      "title": "[國際] MSF加薩2名工作人員喪命 以色列國防軍：恐怖分子",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1054334"
-     },
-     {
-      "source": "bbc",
-      "title": "Two staff killed in Israeli strike on Gaza medical clinic, MSF says",
-      "url": "https://www.bbc.co.uk/news/articles/cm5y10yydln3o"
-     },
-     {
-      "source": "almonitor",
-      "title": "MSF charity condemns Israeli drone strike that killed two staff outside Gaza clinic",
-      "url": "https://www.al-monitor.com/originals/2026/11/msf-charity-condemns-israeli-drone-strike-killed-two-staff-outside-gaza-clinic"
+      "title": "Pakistan sends troops to Saudi Arabia as Houthi attacks test new defence pact",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pakistan-sends-troops-saudi-arabia-houthi-attacks-test-new-defence-pact"
      },
      {
       "source": "aj",
-      "title": "Israeli ‘direct hit ‘on Doctors Without Borders Gaza clinic kills 2 staff",
-      "url": "https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff?traffic_source=rss"
+      "title": "Pakistan sends troops to Saudi Arabia to boost defences against Houthis",
+      "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis?traffic_source=rss"
+     },
+     {
+      "source": "cna-intl",
+      "title": "麥加共同防禦協定簽署後 巴基斯坦派兵進駐沙烏地",
+      "url": "https://www.cna.com.tw/news/aopl/202611290143.aspx"
+     },
+     {
+      "source": "thehindu",
+      "title": "Pakistan troops sent to Saudi Arabia to bolster defence ties",
+      "url": "https://www.thehindu.com/news/international/pakistan-troops-sent-to-saudi-arabia-to-bolster-defence-ties/article71757182.ece"
      }
     ]
    },
@@ -396,211 +433,127 @@
     "rank": 5,
     "families": [
      "aj",
-     "almonitor",
-     "bbc",
-     "mee",
-     "rti"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 66.14,
-   "end": 78.84,
-   "category": "conflict",
-   "label": "紛争 · サウジアラビア",
-   "country": "SA",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "place": {
-    "name": "リヤド",
-    "lon": 46.72,
-    "lat": 24.69
-   },
-   "anim": {
-    "kind": "missile"
-   },
-   "headline": "サウジとフーシ派、互いの首都を攻撃",
-   "lines": [
-    {
-     "start": 66.14,
-     "sub": "",
-     "text": "サウジアラビア主導の連合軍は、首都リヤドへ向けてフーシ派が撃った巡航ミサイルを迎撃したと発表しました。"
-    },
-    {
-     "start": 73.49,
-     "sub": "",
-     "text": "フーシ派系のメディアは、サウジアラビアがイエメンの首都サヌアを空爆したと伝えました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 2,
-    "names": [
-     "中央広播電台",
-     "中央通訊社",
-     "ザ・ヒンドゥー 国際"
-    ],
-    "items": [
-     {
-      "source": "rti",
-      "title": "[國際] 中東戰火不止 沙烏地阿拉伯與葉門叛軍互攻首都",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1054352"
-     },
-     {
-      "source": "cna-intl",
-      "title": "中東戰火不止 沙烏地阿拉伯與葉門叛軍互攻首都",
-      "url": "https://www.cna.com.tw/news/aopl/202611280133.aspx"
-     },
-     {
-      "source": "thehindu",
-      "title": "Saudi Arabia, Houthis trade attacks on rival capitals",
-      "url": "https://www.thehindu.com/news/international/saudi-arabia-houthis-trade-attacks-on-rival-capitals/article71753601.ece"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
      "cna-tw",
-     "rti",
+     "france24",
+     "mee",
      "thehindu"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": [
-     {
-      "class": "people",
-      "values": {
-       "13": [
-        "rti"
-       ],
-       "15": [
-        "africanews"
-       ]
-      }
-     }
-    ]
-   }
-  },
-  {
-   "start": 79.74,
-   "end": 86.69,
-   "category": "military",
-   "label": "軍事 · アメリカ",
-   "country": "US",
-   "countries": [
-    "US"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "米空軍のクラウドに侵入の報道",
-   "lines": [
-    {
-     "start": 79.74,
-     "sub": "",
-     "text": "アメリカ空軍のクラウド基盤が侵入を受けたと報じられ、米国防総省はシステムは安全だと述べました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 2,
-    "names": [
-     "中央広播電台",
-     "中央通訊社",
-     "フランス24"
-    ],
-    "items": [
-     {
-      "source": "rti",
-      "title": "[國際] 美空軍雲端傳遭駭 五角大廈稱軍事網路系統安全",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1054294"
-     },
-     {
-      "source": "cna-intl",
-      "title": "美空軍雲端傳遭駭 五角大廈稱軍事網路系統安全",
-      "url": "https://www.cna.com.tw/news/aopl/202611280074.aspx"
-     },
-     {
-      "source": "f24",
-      "title": "US military cloud platform reportedly hacked as Pentagon insists systems are secure",
-      "url": "https://www.france24.com/en/americas/20261128-us-military-cloud-platform-reportedly-hacked-as-pentagon-insists-systems-are-secure"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 7,
-    "families": [
-     "cna-tw",
-     "france24",
-     "rti"
-    ],
-    "notes": [],
-    "tries": [],
     "numberConflicts": []
    }
   },
   {
-   "start": 87.59,
-   "end": 98.55,
+   "start": 67.4,
+   "end": 79.14,
    "category": "diplomacy",
-   "label": "外交 · 台湾",
-   "country": "TW",
+   "label": "外交 · 中国・台湾",
+   "country": "CN",
    "countries": [
+    "CN",
     "TW"
    ],
-   "place": {
-    "name": "台北",
-    "lon": 121.56,
-    "lat": 25.04
-   },
+   "place": null,
    "anim": {
     "kind": "none"
    },
-   "headline": "台湾で統一地方選挙と住民投票",
+   "headline": "中国、台湾の地方選挙を受け「統一」を主張",
    "lines": [
     {
-     "start": 87.59,
+     "start": 67.4,
      "sub": "",
-     "text": "台湾で統一地方選挙と、原子力発電をめぐる住民投票が行われました。"
+     "text": "中国は、台湾の地方選挙を受けて、「統一」は止められないと述べました。"
     },
     {
-     "start": 93.67,
+     "start": 72.94,
      "sub": "",
-     "text": "台北市長選挙では、中国に批判的なシェン氏が敗北を認めました。"
+     "text": "台湾の主流の民意は、平和と発展、交流と協力を望んでいるとも述べました。"
     }
    ],
    "sources": {
     "count": 2,
     "countries": 2,
     "names": [
-     "ストレーツ・タイムズ アジア",
-     "香港フリープレス"
+     "ザ・ヒンドゥー 国際",
+     "ストレーツ・タイムズ アジア"
     ],
     "items": [
      {
-      "source": "straitstimes",
-      "title": "China critic Puma Shen concedes defeat in Taipei mayor election",
-      "url": "https://www.straitstimes.com/asia/taiwan-ruling-party-says-its-candidate-puma-shen-lost-taipei-mayoral-election"
+      "source": "thehindu",
+      "title": "China says ‘reunification' cannot be stopped, after Taiwan election",
+      "url": "https://www.thehindu.com/news/international/china-says-reunification-cannot-be-stopped-after-taiwan-election/article71756917.ece"
      },
      {
-      "source": "hkfp",
-      "title": "China critic Puma Shen in close election race for Taipei mayor",
-      "url": "https://hongkongfp.com/2026/11/28/china-critic-puma-shen-in-close-election-race-for-taipei-mayor/"
+      "source": "straitstimes",
+      "title": "China responds to Taiwan local elections with new call for ‘reunification’",
+      "url": "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election"
      }
     ]
    },
    "debug": {
-    "rank": 8,
+    "rank": 6,
     "families": [
-     "hkfp",
-     "straitstimes"
+     "straitstimes",
+     "thehindu"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 80.04,
+   "end": 94.59,
+   "category": "diplomacy",
+   "label": "外交 · 韓国",
+   "country": "KR",
+   "countries": [
+    "KR",
+    "KP",
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "韓国大統領、中朝首脳会談は「予測困難」",
+   "lines": [
+    {
+     "start": 80.04,
+     "sub": "",
+     "text": "韓国のイ・ジェミョン大統領は、北朝鮮と中国の首脳会談について、予測は難しいが望ましいと述べました。"
+    },
+    {
+     "start": 88.13,
+     "sub": "",
+     "text": "キム・ジョンウン総書記が12月上旬に中国の複数の都市を訪れる可能性があると報じられています。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "聯合ニュース 英語版",
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
+     {
+      "source": "yonhap",
+      "title": "(LEAD) Lee says difficult to predict N. Korea-China summit",
+      "url": "https://en.yna.co.kr/view/AEN20261129002351315"
+     },
+     {
+      "source": "straitstimes",
+      "title": "South Korea’s Lee says North Korea-China summit hard to predict, though desirable",
+      "url": "https://www.straitstimes.com/asia/east-asia/south-koreas-lee-says-north-korea-china-summit-hard-to-predict-though-desirable"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "straitstimes",
+     "yonhap"
     ],
     "notes": [],
     "tries": [],
@@ -616,26 +569,25 @@
   "timing": {
    "clusterSec": 0.03,
    "scriptSec": 0.1,
-   "audioSec": 33.2,
-   "totalSec": 34.1
+   "audioSec": 31.0,
+   "totalSec": 32.2
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "アメリカ'グンワ、イ'ランエノ/フウサオ'/ヤブロ'オト/_シタ'/ショオセンオ'/オマアン'ワンデ/コオゲ_キシ'、コオコオ'/フノオニ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "0.1": "イ'ラン/サイコオシド'オシャノ/コ'モンワ、アメリカノ'/フウサオ'/ヤブ'ルト/ノベマ'_シタ",
-   "1.0": "モクゲキ'シャラニ/ヨルト'、ミャンマア'グンノ/クウバクガ'/ケッコ'ン_シキノ/カイジョオヤ'/ガッコオニ'/ア'イツギ、スウジュ'ウニンガ/シボオ'/シマ'_シタ",
-   "2.0": "アルジャジ'イラニ/ヨルト'、ロ'シアト/ウクラ'イナガ/タガイノ'/エネルギイシ'セツオ/コオゲ_キシ'、ジュ'ウニンガ/シボオ'/シマ'_シタ",
-   "2.1": "ロシアコクボ'オショオワ、ウクライナ'グンノ/ユソオヤ'/ネンリョ'オノ/キョオキュウオ'/コオゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "3.0": "ウクライナ'グンノ/ジョオホオトオキョク'シャラニ/ヨルト'、リ'ビアエ/ムカッテ'/イタ'/ロシア'グンノ/センダンガ'/_ヒキカエシマ'_シタ",
-   "3.1": "ベンガジコ'オデ/ウクラ'イナノ/カイジョオドロ'オンガ/ロシアカ'イグンノ/コルベ'ットオ/コオゲ_キシ'、グンカンガ'/シズンダ'/ア'トノ/ウゴキ'デ_ス",
-   "4.0": "コッキョオ'/ナ'キ/イシ'ダンワ、ガザ'シノ/シンリョオショ'デ/イスラエル'グンノ/コオゲキニ'/ヨリ'/ショク'イン/_フタリ'ガ/シボオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "4.1": "イスラエル'グンワ/コオゲキオ'/ミトメ'、ハ'マスノ/テロリ'_ストオ/ネラッタ'ト/ノベマ'_シタ",
-   "5.0": "サウジアラビアシュ'ドオノ/レンゴ'オグンワ、シュ'ト/リ'ヤドエ/ムケテ'/フウ_シハガ'/ウ'ッタ/ジュンコオミサ'イルオ/ゲエゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "5.1": "フウ_シハケエノ'/メ'ディアワ、サウジアラ'ビアガ/イエ'メンノ/シュ'ト/サ'ヌアオ/クウバク'/_シタ'ト/_ツタエマ'_シタ",
-   "6.0": "アメリカク'ウグンノ/クラウドキ'バンガ/シンニュウオ'/ウ'ケタト/ホオジラレ'、ベエコクボオソ'オショオワ/シ'_ステムワ/アンゼンダト'/ノベマ'_シタ",
-   "7.0": "タイワ'ンデ/トオイ_ツチホオセ'ンキョト、ゲンシリョ_クハ'ツデンオ/メグル'/ジュウミント'オヒョオガ/オコナワレマ'_シタ",
-   "7.1": "タイペエ_シチョオセ'ンキョデワ、チュ'ウゴクニ/ヒハンテキナ'/シェ'ンシガ/ハイボクオ'/ミトメマ'_シタ",
+   "0.0": "ウクラ'イナワ、コクボ'オショオ/ジョオホオソ'オキョクノ/ドロ'オンガ/ロ'シアノ/サマラ'シュウノ/カガ_クコオジョ'オオ/コオゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "0.1": "ロシアコクボ'オショオワ、_ヒト'バンデ/ウクラ'イナノ/ドロ'オンオ/セ'ンキ/イ'ジョオ、アワ'セテ/セ'ン/ジュウナナ'キ/ゲ_キツイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "1.0": "モクゲキ'シャラニ/ヨルト'、ミャンマア'グンノ/クウバクガ'/ケッコ'ン_シキノ/カイジョオヤ'/イ'チバニ/オヨビ'、スウジュ'ウニンガ/シボオ'/シマ'_シタ",
+   "2.0": "イランカクメエボオエエタイノ'/カ'イグンワ、ホルムズカ'イキョオデ/タ'ンカア/ニ'セキガ/キライニ'/セッショク'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "2.1": "イッ'セキワ/ニヒャクマンバ'レルオ/コエル'/ゲンユオ'/ツミ'、オマ'アンノ/ハサブ'コウノ/_キタデ'/セッショク'/_シタ'ト/_ツタエラレテ'/イマ'_ス",
+   "3.0": "ワシントンポ'_ストワ、イ'ランガ/アメリカ'グンエノ/コオゲキニ'/エエセエインタアネ'ットノ/_スタアリ'ンクオ/リヨオ'/_シタ'ト/ホオジマ'_シタ",
+   "3.1": "_スペエスエ'ッ_クスワ、コノホオドオワ'/アキ'ラカナ/アヤマリ'ダト/ノベマ'_シタ",
+   "4.0": "パ_キスタン'グンワ、サウジア'ラビアノ/ボオエエオ'/キョ'オカ/スル'/タメ'、ブ'タイオ/ハケン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "4.1": "イエ'メンノ/フウ_シハニ'/ヨル'/コオゲキニ'/ソナエ'ル/モノ'デ、シュッパツノ'/_シキテンニワ'/コクボオ'ショオト/サウジア'ラビアノ/タ'イシガ/シュッセ_キ'/シマ'_シタ",
+   "5.0": "チュ'ウゴクワ、タイワ'ンノ/_チホオセ'ンキョオ/ウ'ケテ、トオイツワ'/トメラレナイト'/ノベマ'_シタ",
+   "5.1": "タイワ'ンノ/シュリュウノ'/ミ'ンイワ、ヘエワト'/ハッテン'、コオリュウト'/キョオリョクオ'/ノゾンデ'/イルトモ'/ノベマ'_シタ",
+   "6.0": "カ'ンコクノ/イ'/ジェミョンダイト'オリョオワ、_キタチョオセ'ント/チュ'ウゴクノ/シュノオカ'イダンニ/ツ'イテ、ヨソクワ'/ムズカシ'イガ/ノゾマシ'イト/ノベマ'_シタ",
+   "6.1": "キ'ム/ジョンウンソオショ'キガ/ジュウニガツ'/ジョオジュンニ'/チュ'ウゴクノ/_フクス'ウノ/ト'シオ/オトズレ'ル/カノオセエガ'/ア'ルト/ホオジラレテ'/イマ'_ス",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
