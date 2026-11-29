@@ -41,17 +41,24 @@ def _day(y, m, d):
         return None
 
 
+# A month without a year is placed at most this many days after the report: reports name coming exercises weeks ahead,
+# while a month further on is nearly always a past one (2026-11-19: an accident of "4月21日" was placed in April 2027).
+AHEAD_DAYS = 120
+
+
 def _year_for(m, published):
-    """The year of a month without a year: the publication year, or the one before/after when that is closer."""
+    """The year of a month without a year: the closest to the publication, never more than AHEAD_DAYS after it."""
     if not published:
         return None
     p = date.fromisoformat(published)
     best = None
     for y in (p.year - 1, p.year, p.year + 1):
         d = _day(y, m, 15)
-        if d and (best is None or abs((d - p).days) < abs((best - p).days)):
+        if not d or (d - p).days > AHEAD_DAYS:
+            continue
+        if best is None or abs((d - p).days) < abs((best - p).days):
             best = d
-    return best.year
+    return best.year if best else p.year
 
 
 def _clean(text):

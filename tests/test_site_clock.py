@@ -112,7 +112,7 @@ class SiteClockPace(ClockRun, unittest.TestCase):
 class SiteClockStartsJso(ClockRun, unittest.TestCase):
     """jso-update.yml is started from the clock (workflow_dispatch on main), at the start and then every JSO_*_EVERY."""
 
-    def run_with_token(self, seconds, every, code=204):
+    def run_with_token(self, seconds, every, code=204, notam_due="99999999"):
         import tempfile
         site = Site({"upkeep": 2, "lastRunAt": None})
         site.dispatch_code = code
@@ -120,7 +120,7 @@ class SiteClockStartsJso(ClockRun, unittest.TestCase):
             tok = Path(d) / "push"
             tok.write_text("t0ken")
             extra = dict(PUSH_TOKEN_FILE=str(tok), GITHUB_REPOSITORY="o/r", GITHUB_API_URL=site.url,
-                         JSO_DAY_EVERY=str(every), JSO_NIGHT_EVERY=str(every))
+                         JSO_DAY_EVERY=str(every), JSO_NIGHT_EVERY=str(every), NOTAM_DUE=notam_due)
             return self.run_clock(None, seconds=seconds, extra=extra, site=site)
 
     def test_started_at_once_and_then_at_the_interval(self):
@@ -143,6 +143,14 @@ class SiteClockStartsJso(ClockRun, unittest.TestCase):
         site, out = self.run_with_token(seconds=3, every=1800, code=403)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertIn("jso-update.yml を起動できなかった（HTTP 403）", out.stdout)
+
+    def test_overdue_notices_start_notam_military_once_per_check(self):
+        # NOTAM_DUE=0: always overdue; NOTAM_CHECK (15 min) keeps it to one start in a short run
+        site, out = self.run_with_token(seconds=4, every=1800, notam_due="0")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        paths = [p for p, _, _ in site.dispatches]
+        self.assertEqual(paths.count("/repos/o/r/actions/workflows/notam-military.yml/dispatches"), 1, paths)
+        self.assertIn("started notam-military.yml", out.stdout)
 
     def test_without_a_token_nothing_is_started(self):
         site, out = self.run_clock({"upkeep": 2, "lastRunAt": None}, seconds=3)
