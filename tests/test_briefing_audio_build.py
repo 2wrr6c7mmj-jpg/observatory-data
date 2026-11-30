@@ -227,6 +227,8 @@ class Editor(unittest.TestCase):
         self.assertIs(c['focus'], B.focus_of({'country': None, 'countries': c['countries']}))
         self.assertEqual(c['priority'], B.priority_of({'country': None, 'countries': c['countries']}))
         self.assertEqual(c['priorityName'], B.PRIORITY_JA[c['priority'] - 1])
+        self.assertIs(c['single'], False)
+        self.assertEqual((d['counts']['singles'], d['counts']['singlesHeld']), (0, 0))
 
     def test_check_passes_and_fails(self):
         run = lambda path: E.main(['check', '--feed', self.feed, '--script', path, '--now-ms', str(NOW)])
@@ -466,6 +468,143 @@ class Priority(unittest.TestCase):
         out, dropped, _ = self.pick(3, 2, codes, twin)
         self.assertEqual(sorted(o['rank'] for o in out), [1, 2, 3, 4, 6])          # 同じ出来事（5）は枠を使わず、KP が入る
         self.assertEqual(len(dropped), 1)
+
+
+class Single(unittest.TestCase):
+    """独立した出典が 1 つだけの束でも採るもの（2026-11-30）：重み 1〜4 の軍事・紛争・警報で、独立した報道か公的発表。"""
+    STAT = {'families': ['x']}
+
+    def ok(self, source='manilatimes', title='Chinese carrier returns to South China Sea', category='military', codes=('CN',), **kw):
+        recs = [dict({'id': 'a', 'source': source, 'title': title, 'summary': ''}, **kw)]
+        return B.single_ok(recs, self.STAT, {'category': category, 'country': codes[0] if codes else None, 'countries': list(codes)})
+
+    def test_single_ok(self):
+        self.assertTrue(self.ok())                                              # 一般の報道
+        self.assertTrue(self.ok('cna-mainland', '共軍南海民主礁海空戰備警巡'))       # 通信社。英語の語が無くても、部隊の動きの語で通る
+        self.assertTrue(self.ok('navalnews', 'Russian Navy Commissions First Yasen-M Submarine', codes=('RU',)))   # 専門報道
+        self.assertTrue(self.ok('kantei', '弾道ミサイルの発射について', codes=('KP', 'JP')))                          # 政府発表
+        self.assertTrue(self.ok(title='注意喚起', category='alert'))             # 警報は語を問わない
+
+    def test_movement_words_in_the_headline_are_enough(self):
+        for t in ('Chinese vessels surround Scarborough Shoal', 'Chinese ships swarm Philippine island', 'Fleet of Chinese ships sails through Miyako Strait',
+                  'China sends hypersonic test', 'Russian Tu-95 sortie near Alaska', 'Japan scrambles jets after Chinese aircraft',
+                  'China conducts nuclear test', '航空自衛隊が緊急発進', '中国軍用機が接近', '共軍南海民主礁海空戰備警巡', '陸軍無人機評鑑'):
+            self.assertTrue(self.ok(title=t), t)
+        self.assertTrue(self.ok('yonhap', 'North Korea fires ballistic projectile', codes=('KP',)))
+        for t in ('European Commission meets on China', '核電公投通過', '全地域時々雲が多く', '金正恩、祝電'):   # 動きの語でないもの
+            self.assertFalse(self.ok(title=t), t)
+
+    def test_single_is_refused(self):
+        self.assertFalse(self.ok(codes=('IR', 'US')))                           # 重み 5（その他）
+        self.assertFalse(self.ok(codes=('RU', 'UA')))                           # ウクライナ情勢
+        self.assertFalse(self.ok(category='diplomacy'))                         # 軍事・紛争・警報でない
+        self.assertFalse(self.ok('tass', codes=('RU',)))                        # 国営メディア
+        self.assertFalse(self.ok('globaltimes'))                                # 国営・党系メディア
+        self.assertFalse(self.ok('aspi'))                                       # 研究機関
+        self.assertFalse(self.ok('xinhua'))                                     # 種別の分からない配信元
+        self.assertFalse(self.ok(title='[政治] 陳文甲專欄》九合一選後管控臺海風險', summary='共軍'))   # コラム
+        self.assertFalse(self.ok(title='Analysis: what the carrier means'))     # 解説
+        self.assertFalse(self.ok(title='核電公投通過', codes=('TW',)))            # 配信元の分類だけで軍事になっている話
+        recs = [{'id': 'a', 'source': 'manilatimes', 'title': 'Chinese carrier returns'}, {'id': 'b', 'source': 'tass', 'title': 'carrier'}]
+        self.assertFalse(B.single_ok(recs, self.STAT, {'category': 'military', 'country': 'CN', 'countries': ['CN']}))   # 1 本でも国営なら採らない
+        self.assertFalse(B.single_ok(recs[:1], {'families': ['x', 'y']}, {'category': 'military', 'country': 'CN', 'countries': ['CN']}))
+
+    def test_ukrainian_outlets_alone_are_the_ukraine_situation(self):
+        meta = {'country': 'RU', 'countries': ['RU']}
+        ua = [{'source': 'kyivindependent', 'title': 'Russian attack kills 3'}]
+        self.assertEqual(B.priority_of(meta), 4)
+        self.assertEqual(B.priority_of(meta, ua), 5)                                            # ウクライナの配信元だけ
+        self.assertEqual(B.priority_of(meta, [{'source': 'bbc', 'scope': 'UA'}]), 5)            # ウクライナ向けの記事だけ
+        self.assertEqual(B.priority_of(meta, ua + [{'source': 'kyodo'}]), 4)                    # ほかの配信元も報じていれば、ロシアのまま
+        self.assertEqual(B.priority_of({'country': 'RU', 'countries': ['RU', 'KP']}, ua), 3)    # 北朝鮮がかかわれば北朝鮮
+        self.assertEqual(B.priority_of({'country': 'CN', 'countries': ['CN']}, ua), 1)
+
+    def pick(self, clusters, cands=(), single_extra=B.SINGLE_EXTRA):
+        meta = lambda cand, reps: {'category': cand['records'][0].get('cat', 'military'), 'country': cand['records'][0]['cc'][0],  # noqa: E731
+                                   'countries': cand['records'][0]['cc'], 'place': None}
+        with mock.patch.object(B.C, 'cluster', lambda *a: clusters), mock.patch.object(B.C, 'select', lambda c: list(cands)), \
+                mock.patch.object(B.C, 'head', lambda r: r['title']), mock.patch.object(B.C, 'representatives', lambda recs: recs), \
+                mock.patch.object(B, 'event_meta', meta), mock.patch.object(B, 'same_event', lambda a, b, tok: set(a['heads']) == set(b['heads'])):
+            return B.pick_candidates([], (None,), 0.5, 12, single_extra=single_extra)
+
+    def rec(self, i, cc, source='manilatimes', title=None, at=0, **kw):
+        return dict({'id': str(i), 'source': source, 'title': title or f'warship {i}', 'cc': list(cc), 'publishedAt': at}, **kw)
+
+    def test_single_candidates_are_added_in_priority_order(self):
+        two = {'records': [self.rec(0, ['IR']), self.rec(1, ['IR'], 'bbc')], 'stats': {'families': ['a', 'b']}}
+        clusters = [two['records'], [self.rec(2, ['RU'], 'navalnews', at=5)], [self.rec(3, ['CN'], at=1)], [self.rec(4, ['CN'], 'cna', at=9)],
+                    [self.rec(5, ['TW'], 'tass')], [self.rec(6, ['IR'])], [self.rec(7, ['KP'], cat='diplomacy')]]
+        out, _, stats = self.pick(clusters, [two])
+        # 2 源以上の候補（その他）の前に、1 源の中国 2 件（新しい順）とロシア 1 件。国営・その他・外交の束は出ない
+        self.assertEqual([(o['priority'], o['single'], o['reps'][0]['id']) for o in out], [(1, True, '4'), (1, True, '3'), (4, True, '2'), (5, False, '0')])
+        self.assertEqual((stats['singles'], stats['singlesHeld']), (3, 0))
+        self.assertTrue(all(o['rank'] > 1 for o in out if o['single']))
+
+    def test_every_priority_keeps_a_place_when_the_list_is_full(self):
+        clusters = [[self.rec(i, ['CN'], at=i)] for i in range(5)] + [[self.rec(8, ['RU'], 'navalnews')], [self.rec(9, ['TW'], 'cna')]]
+        out, _, stats = self.pick(clusters, single_extra=4)
+        self.assertEqual(sorted(o['priority'] for o in out), [1, 1, 2, 4])      # 中国だけで埋めない
+        self.assertEqual([o['reps'][0]['id'] for o in out if o['priority'] == 1], ['4', '3'])   # 同じ重みの中は新しい順
+        self.assertEqual((stats['singles'], stats['singlesHeld']), (7, 3))
+
+    def test_single_twin_of_a_chosen_candidate_is_dropped(self):
+        two = {'records': [self.rec(0, ['CN'], title='same warship'), self.rec(1, ['CN'], 'bbc', title='same warship')], 'stats': {'families': ['a', 'b']}}
+        out, dropped, stats = self.pick([two['records'], [self.rec(2, ['CN'], title='same warship')]], [two])
+        self.assertEqual(([o['single'] for o in out], len(dropped), stats['singles'], stats['singlesHeld']), ([False], 1, 1, 0))
+
+
+class SinglePublish(unittest.TestCase):
+    """人が書いた台本の公開：1 源の束は、採ってよいものだけ通す。"""
+    def run_script(self, source, title, category='military', summary='A Chinese aircraft carrier returned.'):
+        d = tempfile.mkdtemp()
+        doc = feed()
+        doc['records'].append({'id': 'c1c1c1c1c1c1c1c1', 'source': source, 'title': title, 'titleJa': title, 'summary': summary,
+                               'url': 'https://e.com/s1', 'publishedAt': NOW - HOUR, 'category': category, 'scope': 'CN'})
+        p, sp, out = os.path.join(d, 'feed.json'), os.path.join(d, 'script.json'), os.path.join(d, 'out')
+        with open(p, 'w') as f:
+            json.dump(doc, f)
+        with open(sp, 'w', encoding='utf-8') as f:
+            json.dump({'version': 1, 'events': [{'key': ['c1c1c1c1c1c1'], 'headline': '中国の空母が南シナ海へ', 'lines': ['中国の空母が南シナ海へ戻りました。']}]}, f, ensure_ascii=False)
+        with mock.patch.object(B, 'MIN_EVENTS', 1):
+            rc = B.main(['--feed', p, '--script', sp, '--out', out, '--now-ms', str(NOW), '--no-audio'])
+        with open(os.path.join(out, 'latest.json'), encoding='utf-8') as f:
+            return rc, json.load(f)
+
+    def test_single_source_event_is_published(self):
+        rc, doc = self.run_script('manilatimes', '中国の空母が南シナ海へ戻る')
+        self.assertEqual((rc, doc['hold'], len(doc['events'])), (0, False, 1))
+        self.assertEqual((doc['events'][0]['sources']['count'], doc['events'][0]['category']), (1, 'military'))
+
+    def test_single_source_from_state_media_is_held(self):
+        rc, doc = self.run_script('globaltimes', '中国の空母が南シナ海へ戻る')
+        self.assertEqual((doc['hold'], len(doc['events'])), (True, 0))
+        self.assertIn('満たない', doc['dropped'][0]['reason'])
+
+    def test_single_source_alert_is_published_without_movement_words(self):
+        rc, doc = self.run_script('kantei', '注意の呼びかけ', category='alert', summary='notice')
+        self.assertEqual((doc['hold'], len(doc['events']), doc['events'][0]['category']), (False, 1, 'alert'))
+
+    def test_single_source_of_the_ukraine_situation_or_other_regions_is_held(self):
+        for scope, summary in (('UA', 'A Russian warship was hit near Ukraine.'), ('IR', 'An Iranian warship left port.')):
+            d = tempfile.mkdtemp()
+            doc = feed()
+            doc['records'].append({'id': 'c1c1c1c1c1c1c1c1', 'source': 'manilatimes', 'title': '軍艦の動き', 'titleJa': '軍艦の動き', 'summary': summary,
+                                   'url': 'https://e.com/s1', 'publishedAt': NOW - HOUR, 'category': 'military', 'scope': scope})
+            p, sp, out = os.path.join(d, 'feed.json'), os.path.join(d, 'script.json'), os.path.join(d, 'out')
+            with open(p, 'w') as f:
+                json.dump(doc, f)
+            with open(sp, 'w', encoding='utf-8') as f:
+                json.dump({'version': 1, 'events': [{'key': ['c1c1c1c1c1c1'], 'headline': '軍艦の動き', 'lines': ['軍艦が港を出ました。'],
+                                                     'category': 'military', 'map': {'countries': ['CN']}}]}, f, ensure_ascii=False)
+            with mock.patch.object(B, 'MIN_EVENTS', 1):
+                B.main(['--feed', p, '--script', sp, '--out', out, '--now-ms', str(NOW), '--no-audio'])
+            with open(os.path.join(out, 'latest.json'), encoding='utf-8') as f:
+                got = json.load(f)
+            self.assertEqual((got['hold'], len(got['events'])), (True, 0), scope)   # 台本で国や分類を指定しても、機械の重みで落ちる
+
+    def test_single_source_outside_the_categories_is_held(self):
+        rc, doc = self.run_script('manilatimes', '中国の外相が会談', category='diplomacy', summary='The foreign minister met his counterpart.')
+        self.assertEqual((doc['hold'], len(doc['events'])), (True, 0))
 
 
 if __name__ == '__main__':

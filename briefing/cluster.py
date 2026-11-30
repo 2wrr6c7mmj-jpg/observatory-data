@@ -5,7 +5,7 @@
 （試験用。本番は fugashi を使い、使った方式を json に書く）。
 選び方：独立した出典（系列）の数 → 出典の国の数 → 東アジア → 軍事・紛争 → 記事数 の順。
   - 系列は briefing/sources.py の表。同じ統制下・同じ会社・同じ通信社・同じ発表の再掲は 1 つ。
-  - 系列が MIN_FAMILIES 未満の束は選ばない（1 つの出典だけの話は「まとめ」に入れない）。
+  - 系列が MIN_FAMILIES 未満の束は選ばない（1 つの出典だけの話は、build.single_ok が通すものだけ「まとめ」に入る）。
 """
 import collections
 import math

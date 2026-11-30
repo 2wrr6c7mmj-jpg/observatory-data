@@ -8,6 +8,7 @@
 """
 import argparse
 import collections
+import itertools
 import datetime
 import json
 import os
@@ -238,49 +239,114 @@ PRIORITY_JA = ('中国', '台湾', '北朝鮮', 'ロシア', 'その他')
 PRIORITY_EXCEPT = {'RU': ('UA',)}   # ロシアの重みに入れない組み合わせ：ウクライナが一緒に出る束（ウクライナ情勢）は「その他」
 OTHER = len(PRIORITY) + 1
 FOCUS_EXTRA = 8           # 上位 limit 件に入らなかった重み 1〜4 の候補を、この数まで足す
+# 独立した出典が 1 つだけの束でも採るもの（所有者の指示 2026-11-30「こういう重要そうなニュースはやっぱり入れたい」
+# 「部隊の動きやアラートを見逃すわけにはいかない」）：重み 1〜4 の軍事・紛争・警報で、配信元が独立した報道か公的発表。
+# 国営・党系メディアと研究機関、種別の分からない配信元は、1 源では採らない（ほかの配信元も報じて 2 源になれば出る）。
+SINGLE_CATEGORIES = ('military', 'conflict', 'alert')
+SINGLE_KINDS = ('通信社', '公共放送', '政府発表', '専門報道', '報道', '国際機関')
+SINGLE_EXTRA = 24         # 候補に足す 1 源の束の数（越えたぶんは件数だけ出す。重みごとに順番に取り、どの重みも落とさない）
+# 部隊・艦艇・航空機の動き、演習、発射、配備の語。1 源の束は、機械の分類に加えて、この語が記事に出るものだけ採る
+# （配信元の分類だけで軍事になっている選挙・天気・祝電などを入れない）。警報の束は語を問わない。
+SINGLE_HINT = re.compile(
+    r'\b(?:carriers?|warships?|vessels?|ships?|fleets?|navy|naval|frigates?|destroyers?|submarines?|missiles?|rockets?|ballistic|hypersonic|'
+    r'warheads?|nuclear tests?|nuclear weapons?|drones?|aircraft|jets?|warplanes?|bombers?|sorties?|scrambl\w*|intercept\w*|airspace|'
+    r'troops|military|army|air force|coast guard|drills?|exercises?|war games|live-fire|patrols?|adiz|incursions?|blockades?|artillery|'
+    r'shell(?:s|ed|ing)|fire[sd]|firing|deploy(?:s|ed|ing|ment|ments)?|commission(?:s|ed|ing)|launch(?:es|ed|ing)?)\b|(?-i:\bPLA\b)|'
+    r'共軍|解放軍|解放军|自衛隊|海軍|海军|空軍|空军|陸軍|陆军|艦|舰|潛艦|潜艇|潜水艦|航母|空母|巡視船|戰機|战机|軍機|军机|軍用機|航空機|'
+    r'戦闘機|爆撃|轟炸|轰炸|無人機|无人机|気球|氣球|气球|飛彈|导弹|導彈|ミサイル|弾道|彈道|弹道|極超音速|高超音速|核実験|核試|核试|'
+    r'演習|演习|演訓|军演|軍演|實彈|实弹|射撃|射擊|射击|砲撃|炮擊|炮击|戦車|坦克|上陸|登陸|登陆|戰備|战备|警巡|巡航|巡邏|巡逻|哨戒|偵察|侦察|'
+    r'緊急発進|スクランブル|海警|海巡|領海|领海|領空|领空|防空識別|中間線|中線|中线|封鎖|封锁|水雷|機雷|発射|發射|发射|部隊|部队|配備', re.I)
+# 論評・解説・コラム（出来事の報道でないもの）は、1 源では採らない
+SINGLE_SKIP = re.compile(r'專欄|专栏|觀點|观点|社論|社论|社評|社评|評論|评论|分析|淺析|浅析|解讀|解读|コラム|社説|論説|'
+                         r'\b(?:opinion|commentary|editorial|analysis|explainer)\b|what to watch', re.I)
 
 
-def priority_of(meta):
+def priority_of(meta, recs=()):
     """候補の重み：1 中国、2 台湾、3 北朝鮮、4 ロシア（ウクライナ情勢を除く）、5 その他。
     記事に出る国から決める目安：主な国（先頭）が重みの国ならその重み、違えば関係する国のうち重い方。
-    見るのは event_meta の国（最大 3）。台本を書く側が、記事を読んで決め直す。"""
+    見るのは event_meta の国（最大 3）。台本を書く側が、記事を読んで決め直す。
+    ウクライナ情勢：ウクライナが国に出る束と、束の記事（recs）がウクライナの配信元・ウクライナ向けの記事だけの束。"""
     codes = [c for c in [meta.get('country')] + list(meta.get('countries') or []) if c]
-    live = [c for c in PRIORITY if c in codes and not any(x in codes for x in PRIORITY_EXCEPT.get(c, ()))]
+    recs = list(recs)
+    only = {x for x in {v for vs in PRIORITY_EXCEPT.values() for v in vs}
+            if recs and all(x in (r.get('scope'), S.country(r.get('source'))) for r in recs)}
+    live = [c for c in PRIORITY if c in codes and not any(x in codes or x in only for x in PRIORITY_EXCEPT.get(c, ()))]
     if not live:
         return OTHER
     return PRIORITY.index(codes[0] if codes[0] in live else live[0]) + 1
 
 
-def focus_of(meta):
+def focus_of(meta, recs=()):
     """候補が重み 1〜4 か（その他でないか）。"""
-    return priority_of(meta) < OTHER
+    return priority_of(meta, recs) < OTHER
 
 
-def pick_candidates(records, tok, threshold, limit, focus_extra=FOCUS_EXTRA):
+def single_ok(recs, stat, meta):
+    """独立した出典が 1 つだけの束を採ってよいか：重み 1〜4、機械の分類が軍事・紛争・警報、記事がどれも SINGLE_KINDS の配信元、
+    見出しが論評・解説でなく、部隊の動きの語（SINGLE_HINT）が見出しか要約に出る（警報の束は語を問わない）。"""
+    if len(stat['families']) != 1 or meta.get('category') not in SINGLE_CATEGORIES or not focus_of(meta, recs):
+        return False
+    if not all(S.kind(r.get('source')) in SINGLE_KINDS for r in recs):
+        return False
+    heads = ' '.join(f"{r.get('title') or ''} {r.get('titleJa') or ''}" for r in recs)
+    if SINGLE_SKIP.search(heads):
+        return False
+    return meta['category'] == 'alert' or bool(SINGLE_HINT.search(heads + ' ' + ' '.join(str(r.get('summary') or '') for r in recs)))
+
+
+def pick_candidates(records, tok, threshold, limit, focus_extra=FOCUS_EXTRA, single_extra=SINGLE_EXTRA):
     """台本を書く前の候補：束ね → 2 源以上 → 順位 → 同じ出来事（分類・国・地点・見出しの語）を除く、上から limit 件。
-    その外にある重み 1〜4 の候補を focus_extra 件まで足し、重みの順（同じ重みの中は順位の順）に並べて返す。
-    ([{'rank', 'priority', 'cand', 'reps', 'heads', 'meta'}], 落とした一覧, 統計)。モデルは使わない。"""
+    その外にある重み 1〜4 の候補を focus_extra 件まで、1 源でも採る束（single_ok）を single_extra 件まで足し、
+    重みの順（同じ重みの中は 2 源以上を順位の順に、その後ろに 1 源を新しい順に）に並べて返す。
+    ([{'rank', 'priority', 'single', 'cand', 'reps', 'heads', 'meta'}], 落とした一覧, 統計)。モデルは使わない。"""
     tc = time.time()
     clusters = C.cluster(records, tok[0], threshold)
     cands = C.select(clusters)
     out, dropped = [], []
+    twin_of = lambda meta, heads: next((p for p in out if same_event({'meta': p['meta'], 'heads': p['heads']}, {'meta': meta, 'heads': heads}, tok[0])), None)  # noqa: E731
     for rank, cand in enumerate(cands, 1):
         if len(out) >= limit + focus_extra:
             break
         heads = [C.head(r) for r in cand['records']]
         reps = C.representatives(cand['records'])
         meta = event_meta(cand, reps)
-        prio = priority_of(meta)
+        prio = priority_of(meta, cand['records'])
         if len(out) >= limit and prio == OTHER:
             continue   # 上位 limit 件の外は、重み 1〜4 の候補だけを足す
-        twin = next((p for p in out if same_event({'meta': p['meta'], 'heads': p['heads']}, {'meta': meta, 'heads': heads}, tok[0])), None)
+        twin = twin_of(meta, heads)
         if twin:
             dropped.append({'reason': f'候補 {twin["rank"]} と同じ出来事（分類・国・地点が同じで見出しの語が重なる）', 'headline': heads[0][:40]})
             continue
-        out.append({'rank': rank, 'priority': prio, 'cand': cand, 'reps': reps, 'heads': heads, 'meta': meta})
+        out.append({'rank': rank, 'priority': prio, 'single': False, 'cand': cand, 'reps': reps, 'heads': heads, 'meta': meta})
+    # 1 源の束：重みの順、同じ重みの中は新しい順。2 源以上の候補と同じ出来事は除く。
+    singles = []
+    for recs in clusters:
+        stat = C.describe(recs)
+        if len(stat['families']) != 1 or not all(S.kind(r.get('source')) in SINGLE_KINDS for r in recs):
+            continue
+        reps = C.representatives(recs)
+        meta = event_meta({'records': recs, 'stats': stat}, reps)
+        if single_ok(recs, stat, meta):
+            singles.append({'priority': priority_of(meta, recs), 'single': True, 'cand': {'records': recs, 'stats': stat}, 'reps': reps,
+                            'heads': [C.head(r) for r in recs], 'meta': meta})
+    singles.sort(key=lambda p: (p['priority'], -max((r.get('publishedAt') or 0) for r in p['cand']['records'])))
+    for i, p in enumerate(singles, 1):
+        p['rank'] = len(cands) + i
+    tiers = [[p for p in singles if p['priority'] == t] for t in range(1, OTHER)]
+    added = held = 0
+    for p in (p for row in itertools.zip_longest(*tiers) for p in row if p):   # 重み 1・2・3・4 から 1 件ずつ、順番に
+        twin = twin_of(p['meta'], p['heads'])
+        if twin:
+            dropped.append({'reason': f'候補 {twin["rank"]} と同じ出来事（分類・国・地点が同じで見出しの語が重なる）', 'headline': p['heads'][0][:40]})
+        elif added >= single_extra:
+            held += 1
+        else:
+            added += 1
+            out.append(p)
     out.sort(key=lambda p: (p['priority'], p['rank']))
     stats = {'clusterSec': round(time.time() - tc, 2), 'clusters': len(clusters), 'candidates': len(cands),
-             'multiSource': sum(1 for c in clusters if len(C.describe(c)['families']) >= 2)}
+             'multiSource': sum(1 for c in clusters if len(C.describe(c)['families']) >= 2),
+             'singles': len(singles), 'singlesHeld': held}
     return out, dropped, stats
 
 
@@ -310,13 +376,15 @@ def scripts_from_file(records, doc, args, terms, tok, log):
             continue
         recs = clusters[hit.most_common(1)[0][0]]
         stat = C.describe(recs)
-        if len(stat['families']) < C.MIN_FAMILIES:
-            dropped.append({'reason': f'独立した出典が {C.MIN_FAMILIES} つに満たない', 'headline': head})
+        reps = C.representatives(recs)
+        meta = event_meta({'records': recs, 'stats': stat}, reps)
+        if len(stat['families']) < C.MIN_FAMILIES and not single_ok(recs, stat, meta):
+            # 1 源で採れるのは single_ok の束だけ（機械の分類と重みで決める。下の台本の指定では緩めない）
+            dropped.append({'reason': f'独立した出典が {C.MIN_FAMILIES} つに満たない（1 源で採れるのは、重み 1〜4 の軍事・紛争・警報で、'
+                                      '通信社・報道・公的発表の記事だけ）', 'headline': head})
             log(f'#{rank} hold: 出典が足りない（{head}）')
             continue
-        reps = C.representatives(recs)
         arts = reps + [r for r in named if all(r is not x for x in reps)]
-        meta = event_meta({'records': recs, 'stats': stat}, reps)
         need_attribution = meta['category'] == 'conflict'   # 機械の分類で決める（下の指定では緩めない）
         if ev.get('category') in CAT_JA:
             meta['category'] = ev['category']
