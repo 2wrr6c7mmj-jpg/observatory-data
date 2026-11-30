@@ -205,3 +205,7 @@ class PastAttempts(unittest.TestCase):
         ev = L.events(list(notices.values()))
         after = Z.build_launches(LL2, ev, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
         self.assertNotIn("ll2:tai", [x["id"] for x in after])
+        # postponed: the schedule moves to a later day, so the launch stays while the long notice holds
+        moved = [dict(r, net_utc="2026-11-29T13:00:00Z") if r["ll2_id"] == "tai" else r for r in LL2]
+        later = Z.build_launches(moved, ev, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
+        self.assertIn("ll2:tai", [x["id"] for x in later])
