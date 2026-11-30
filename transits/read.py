@@ -70,6 +70,7 @@ ORG_WORDS = {
 }
 ORG_CODES = tuple(ORG_WORDS)
 TRACKER_WORDS = r"\bAIS\b|MarineTraffic|VesselFinder|ship[- ]tracking|vessel[- ]tracking|tracking data|OSINT|open[- ]source|船舶追跡|船舶自動識別|Sentinel|satellite imagery|衛星画像"
+DERIVED_NOTE = "曜日（または今日・昨日）と記事の日付から日付を求めた"
 OFFICIAL_KINDS = ("政府発表", "公式")
 
 SYSTEM = f"""You read one news article or press release and extract ONE passage of Chinese or Russian military, coast guard, research-ship or maritime-militia vessels through the Taiwan Strait, the Luzon Strait (including the Bashi, Balintang and Babuyan channels) or the waters between Yonaguni and Taiwan, for a Japanese situational-awareness site. Answer with JSON only.
@@ -145,22 +146,42 @@ def has(source: str, pattern: str) -> bool:
     return re.search(pattern, source, re.I) is not None
 
 
+_WEEKDAY_EN = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+_WEEKDAY_CJK = "月火水木金土日"
+_WEEKDAY_ZH = "一二三四五六日"
+
+
+def weekday_of(t: str):
+    """0 (Monday) .. 6 (Sunday) when the words are a weekday only (Wednesday, 水曜日, 週三, 星期三, 周三), else None."""
+    m = re.search(r"\b(" + "|".join(_WEEKDAY_EN) + r")\b", t, re.I)
+    if m:
+        return _WEEKDAY_EN.index(m.group(1).lower())
+    m = re.search(r"([月火水木金土日])曜", t)
+    if m:
+        return _WEEKDAY_CJK.index(m.group(1))
+    m = re.search(r"(?:星期|週|周|礼拜|禮拜)([一二三四五六日天])", t)
+    if m:
+        return 6 if m.group(1) in "日天" else _WEEKDAY_ZH.index(m.group(1))
+    return None
+
+
 def passage_date(evidence, source: str, published: str | None):
-    """(date, date_end, precision) from the quoted words, or None. precision: day / days / month."""
+    """(date, date_end, precision, derived) from the quoted words, or None. precision: day / days / month.
+    derived: the day was worked out from a weekday, today or yesterday and the publication day."""
     if not isinstance(evidence, str) or not evidence.strip() or not extract._contains(source, evidence[:60]):
         return None
     parsed = dates.parse(evidence, published)
     if parsed:
         s, e, prec = parsed
         if prec == "part":
-            return s[:8] + "01", None, "month"
-        return (s, None, "day") if s == e else (s, e, "days")
+            return s[:8] + "01", None, "month", False
+        return (s, None, "day", False) if s == e else (s, e, "days", False)
     if not published:
         return None
     pub = date.fromisoformat(published)
     t = extract._norm(evidence)
     if re.search(r"昨日|昨天|昨晚|yesterday", t):
-        return (pub - timedelta(days=1)).isoformat(), None, "day"
+        return (pub - timedelta(days=1)).isoformat(), None, "day", True
     m = re.search(r"[(（](\d{1,2})[)）]日|^[^\d]{0,3}(\d{1,2})日$", t)
     if m:        # 今(14)日: a day of the publication month (or of the month before)
         d = int(m.group(1) or m.group(2))
@@ -173,10 +194,13 @@ def passage_date(evidence, source: str, published: str | None):
             except ValueError:
                 continue
             if cand <= pub + timedelta(days=1):
-                return cand.isoformat(), None, "day"
+                return cand.isoformat(), None, "day", False
         return None
     if re.search(r"今日|今天|本日|当日|今早|今晨|today|this morning", t):
-        return published, None, "day"
+        return published, None, "day", True
+    wd = weekday_of(t)
+    if wd is not None:   # the latest such weekday up to and including the publication day (at most 6 days before)
+        return (pub - timedelta(days=(pub.weekday() - wd) % 7)).isoformat(), None, "day", True
     return None
 
 
@@ -233,7 +257,7 @@ def validate(value: dict, doc: dict, text: str, published_day: str | None, check
     d = passage_date(v.get("dateText"), source, published_day)
     if not d:
         return no("no passage date in text")
-    start, end, precision = d
+    start, end, precision, derived = d
     if published_day:
         pub = date.fromisoformat(published_day)
         first = date.fromisoformat(start)
@@ -298,6 +322,8 @@ def validate(value: dict, doc: dict, text: str, published_day: str | None, check
     note = v.get("noteJa").strip()[:80] if isinstance(v.get("noteJa"), str) and v["noteJa"].strip() else None
     if note and not extract.numbers_supported(note, source):
         note = None
+    if derived:
+        note = f"{note}／{DERIVED_NOTE}" if note else DERIVED_NOTE
     row = {
         "date": start, "date_end": end, "date_precision": precision, "pub_date": published_day,
         "nation": nation, "force": force, "strait": strait, "channel": channel,

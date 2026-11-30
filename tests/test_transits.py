@@ -303,6 +303,28 @@ class ReadValidateTest(unittest.TestCase):
         res = read.validate(answer(dateText="今(12)日", units=[], nShips=None, dir=None), ARTICLE, t2, PUB)
         self.assertEqual(res["row"]["date"], "2026-11-12")
 
+    def test_weekday_dates(self):
+        def go(date_text, pub, quote=True, **kw):
+            t = f"Taiwan's Ministry of National Defense said Chinese PLA Navy ships sailed through the Taiwan Strait on {date_text}."
+            return read.validate(answer(dateText=date_text, units=[], nShips=None, dir=None, **kw), ARTICLE, t, pub)
+        # 2026-11-12 is a Thursday
+        r = go("Wednesday", "2026-11-12")["row"]
+        self.assertEqual(r["date"], "2026-11-11")
+        self.assertIn("日付を求めた", r["note"])
+        self.assertEqual(go("Thursday", "2026-11-12")["row"]["date"], "2026-11-12")
+        self.assertEqual(go("Friday", "2026-11-12")["row"]["date"], "2026-11-06")     # six days back at most
+        self.assertEqual(go("Monday", "2026-11-12")["row"]["date"], "2026-11-09")
+        self.assertEqual(go("today", "2026-11-12")["row"]["date"], "2026-11-12")
+        self.assertIn("日付を求めた", go("yesterday", "2026-11-12")["row"]["note"])
+        self.assertFalse(go("Wednesday", None)["relevant"])
+        self.assertIn("date", go("noon", "2026-11-12")["reason"])
+        self.assertEqual(read.weekday_of("水曜日"), 2)
+        self.assertEqual(read.weekday_of("星期日"), 6)
+        self.assertEqual(read.weekday_of("周一"), 0)
+        self.assertEqual(read.weekday_of("週三"), 2)
+        self.assertEqual(read.weekday_of("月曜"), 0)
+        self.assertIsNone(read.weekday_of("noon"))
+
     def test_counts(self):
         self.assertTrue(read.count_supported("three ships", 3))
         self.assertTrue(read.count_supported("共艦3艘", 3))
