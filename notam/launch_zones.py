@@ -336,8 +336,8 @@ def build(events: list[dict], notices: dict[str, dict], sites: dict, now: dateti
 LAUNCH_HORIZON_DAYS = 7
 INLAND = {"酒泉", "太原", "西昌"}
 DONE = {"Success", "Failure", "Partial Failure"}
-LONG_SLOT = timedelta(days=3)
-DAY_SLOT = timedelta(hours=24)  # a notice slot no longer than this belongs to one attempt (closing a notice-only launch)     # a notice slot longer than this says "some time in the period", not the launch time
+LONG_SLOT = timedelta(days=3)     # a notice slot longer than this says "some time in the period", not the launch time
+DAY_SLOT = timedelta(hours=24)    # a notice slot no longer than this belongs to one attempt (closing a notice-only launch)
 SLACK = timedelta(hours=6)
 
 
