@@ -219,3 +219,13 @@ class PastAttempts(unittest.TestCase):
         ids = lambda now: [x["id"] for x in Z.build_launches([], ev, notices, L.SITES, now) if "酒泉" in x["id"]]
         self.assertTrue(ids(datetime(2026, 11, 25, 0, 0, tzinfo=timezone.utc)))
         self.assertEqual(ids(datetime(2026, 11, 25, 3, 0, tzinfo=timezone.utc)), [])
+
+    def test_a_later_starting_shorter_notice_does_not_close_the_launch_early(self):
+        # 2026-11-27: A6229/26 12:51-13:37Z and A6107/26 12:53-13:15Z; the launch stays until 13:37Z
+        raw = [closure("A6229/26", "2026-11-25T00:01:00Z", "2026-11-25T00:47:00Z", JIUQUAN_CORRIDOR),
+               closure("A6107/26", "2026-11-25T00:03:00Z", "2026-11-25T00:25:00Z", JIUQUAN_CORRIDOR)]
+        notices = {n["key"]: Z.normalise(n) for n in raw}
+        ev = L.events(list(notices.values()))
+        ids = lambda now: [x["id"] for x in Z.build_launches([], ev, notices, L.SITES, now) if "酒泉" in x["id"]]
+        self.assertTrue(ids(datetime(2026, 11, 25, 0, 30, tzinfo=timezone.utc)))
+        self.assertEqual(ids(datetime(2026, 11, 25, 0, 50, tzinfo=timezone.utc)), [])
