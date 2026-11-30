@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1795997822150,
+ "createdAt": 1796072868297,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,229 +14,79 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 92.64,
-  "bytes": 741696
+  "seconds": 100.66,
+  "bytes": 805632
  },
  "counts": {
-  "records": 435,
-  "sources": 56,
-  "clusters": 353,
-  "multiSource": 32
+  "records": 829,
+  "sources": 79,
+  "clusters": 671,
+  "multiSource": 50
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 87.18,
+  "start": 95.19,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 3.22,
-   "end": 18.02,
+   "end": 17.01,
    "category": "military",
-   "label": "軍事 · 南シナ海",
-   "country": "PH",
+   "label": "軍事 · 台湾の東の海域",
+   "country": "TW",
    "countries": [
-    "PH",
+    "TW",
     "CN"
    ],
    "place": {
-    "name": "ミンドロ海峡",
-    "lon": 120.6,
-    "lat": 12.4
+    "name": "蘭嶼",
+    "lon": 121.55,
+    "lat": 22.05
    },
    "anim": {
     "kind": "ship"
    },
-   "headline": "空母「遼寧」が南シナ海に戻る",
+   "headline": "中国海警、台湾の東で巡視と発表",
    "lines": [
     {
      "start": 3.22,
      "sub": "",
-     "text": "中国海軍の空母「遼寧」が、フィリピン海でひと月近く活動した後、南シナ海に戻りました。"
+     "text": "中国海警局は、台湾の東の海域で、法執行の巡視を続けていると発表しました。"
     },
     {
-     "start": 10.45,
+     "start": 10.07,
      "sub": "",
-     "text": "空母の部隊はミンドロ海峡、スールー海、セレベス海を通り、フィリピン海軍が監視に当たりました。"
+     "text": "台湾の海巡署は、海警の船2隻を東部の沖で確認し、監視を続けていると発表しました。"
     }
    ],
    "sources": {
-    "count": 1,
-    "countries": 1,
+    "count": 2,
+    "countries": 2,
     "names": [
-     "マニラ・タイムズ"
+     "gCaptain",
+     "ストレーツ・タイムズ アジア"
     ],
     "items": [
      {
-      "source": "manilatimes",
-      "title": "Chinese carrier returns to South China Sea",
-      "url": "https://www.manilatimes.net/2026/11/30/news/national/chinese-carrier-returns-to-south-china-sea/2479648"
+      "source": "gcaptain",
+      "title": "Taiwan Condemns Post-election Chinese Coast Guard Patrol",
+      "url": "https://gcaptain.com/taiwan-condemns-post-election-chinese-coast-guard-patrol/"
+     },
+     {
+      "source": "straitstimes",
+      "title": "Taiwan condemns post-election Chinese coast guard patrol",
+      "url": "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-post-election-chinese-coast-guard-patrol"
      }
     ]
    },
    "debug": {
     "rank": 1,
     "families": [
-     "manilatimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 18.92,
-   "end": 29.18,
-   "category": "military",
-   "label": "軍事 · 南シナ海",
-   "country": "PH",
-   "countries": [
-    "PH",
-    "CN"
-   ],
-   "place": {
-    "name": "スカボロー礁",
-    "lon": 117.75,
-    "lat": 15.15
-   },
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "中国軍、スカボロー礁周辺で戦備警戒の巡航",
-   "lines": [
-    {
-     "start": 18.92,
-     "sub": "",
-     "text": "中国国防省は、軍の南部戦区が南シナ海のスカボロー礁の周辺に海と空の兵力を集め、戦備警戒の巡航を行ったと発表しました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "中央通訊社"
-    ],
-    "items": [
-     {
-      "source": "cna-mainland",
-      "title": "共軍南海民主礁海空戰備警巡",
-      "url": "https://www.cna.com.tw/news/acn/202611290158.aspx"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "cna-tw"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 30.08,
-   "end": 35.33,
-   "category": "diplomacy",
-   "label": "外交 · 中国・台湾",
-   "country": "CN",
-   "countries": [
-    "CN",
-    "TW"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "中国、台湾の地方選挙を受け「統一」を主張",
-   "lines": [
-    {
-     "start": 30.08,
-     "sub": "",
-     "text": "中国は、台湾の地方選挙を受けて、「統一」は止められないと述べました。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "ザ・ヒンドゥー 国際",
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "thehindu",
-      "title": "China says ‘reunification' cannot be stopped, after Taiwan election",
-      "url": "https://www.thehindu.com/news/international/china-says-reunification-cannot-be-stopped-after-taiwan-election/article71756917.ece"
-     },
-     {
-      "source": "straitstimes",
-      "title": "China responds to Taiwan local elections with new call for ‘reunification’",
-      "url": "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "straitstimes",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 36.23,
-   "end": 43.19,
-   "category": "diplomacy",
-   "label": "外交 · 韓国",
-   "country": "KR",
-   "countries": [
-    "KR",
-    "CN",
-    "TW"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "韓国情報機関、中国への情報提供を否定",
-   "lines": [
-    {
-     "start": 36.23,
-     "sub": "",
-     "text": "韓国の情報機関は、台湾に関する情報を中国に提供すると申し出たとの報道を否定しました。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "ストレーツ・タイムズ アジア",
-     "ジャパンタイムズ"
-    ],
-    "items": [
-     {
-      "source": "straitstimes",
-      "title": "South Korea spy agency denies offering China intel on Taiwan",
-      "url": "https://www.straitstimes.com/asia/east-asia/south-korea-spy-agency-denies-offering-china-intel-on-taiwan"
-     },
-     {
-      "source": "japantimes",
-      "title": "South Korea spy agency denies offering China intel on Taiwan",
-      "url": "https://www.japantimes.co.jp/news/2026/11/29/asia-pacific/politics/south-korea-china-intelligence-taiwan/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 4,
-    "families": [
-     "japantimes",
+     "gcaptain",
      "straitstimes"
     ],
     "notes": [],
@@ -245,44 +95,50 @@
    }
   },
   {
-   "start": 44.09,
-   "end": 53.55,
+   "start": 17.91,
+   "end": 25.73,
    "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
+   "label": "軍事 · 南シナ海",
+   "country": "CN",
    "countries": [
-    "TW"
+    "CN",
+    "PH",
+    "VN"
    ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
+   "place": {
+    "name": "南シナ海",
+    "lon": 113.0,
+    "lat": 12.0
    },
-   "headline": "台湾陸軍、攻撃型無人機の訓練を評価",
+   "anim": {
+    "kind": "ship"
+   },
+   "headline": "米空母の打撃群が南シナ海に",
    "lines": [
     {
-     "start": 44.09,
+     "start": 17.91,
      "sub": "",
-     "text": "台湾陸軍は無人機の訓練の評価を行い、攻撃型の無人機アルティウス600Mで、機体どうしが連携する攻撃を検証しました。"
+     "text": "アメリカ海軍の空母「ジョージ・ワシントン」と護衛の駆逐艦が、中東での活動のあと、南シナ海で活動しています。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "中央通訊社"
+     "USNI News"
     ],
     "items": [
      {
-      "source": "cna",
-      "title": "陸軍無人機評鑑 Altius-600M驗證雙機協同攻擊",
-      "url": "https://www.cna.com.tw/news/aipl/202611290081.aspx"
+      "source": "usni",
+      "title": "George Washington Carrier Strike Group Now in the South China Sea",
+      "url": "https://news.usni.org/2026/11/30/george-washington-carrier-strike-group-now-in-the-south-china-sea"
      }
     ]
    },
    "debug": {
-    "rank": 5,
+    "rank": 2,
     "families": [
-     "cna-tw"
+     "usni"
     ],
     "notes": [],
     "tries": [],
@@ -290,88 +146,28 @@
    }
   },
   {
-   "start": 54.45,
-   "end": 69.0,
-   "category": "diplomacy",
-   "label": "外交 · 北朝鮮・中国",
-   "country": "KP",
-   "countries": [
-    "KP",
-    "CN",
-    "KR"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "韓国大統領、中朝首脳会談は「予測困難」",
-   "lines": [
-    {
-     "start": 54.45,
-     "sub": "",
-     "text": "韓国のイ・ジェミョン大統領は、北朝鮮と中国の首脳会談について、予測は難しいが望ましいと述べました。"
-    },
-    {
-     "start": 62.54,
-     "sub": "",
-     "text": "キム・ジョンウン総書記が12月上旬に中国の複数の都市を訪れる可能性があると報じられています。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "聯合ニュース 英語版",
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "yonhap",
-      "title": "(LEAD) Lee says difficult to predict N. Korea-China summit",
-      "url": "https://en.yna.co.kr/view/AEN20261129002351315"
-     },
-     {
-      "source": "straitstimes",
-      "title": "South Korea’s Lee says North Korea-China summit hard to predict, though desirable",
-      "url": "https://www.straitstimes.com/asia/east-asia/south-koreas-lee-says-north-korea-china-summit-hard-to-predict-though-desirable"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "straitstimes",
-     "yonhap"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 69.9,
-   "end": 79.42,
+   "start": 26.63,
+   "end": 34.53,
    "category": "military",
-   "label": "軍事 · ロシア",
-   "country": "RU",
+   "label": "軍事 · 中国",
+   "country": "CN",
    "countries": [
-    "RU"
+    "CN"
    ],
-   "place": null,
+   "place": {
+    "name": "上海",
+    "lon": 121.47,
+    "lat": 31.23
+   },
    "anim": {
     "kind": "none"
    },
-   "headline": "ロシア海軍、潜水艦「ペルミ」が就役",
+   "headline": "上海の造船所に三胴船の軍艦",
    "lines": [
     {
-     "start": 69.9,
+     "start": 26.63,
      "sub": "",
-     "text": "ロシア海軍で、ヤーセンM型の潜水艦「ペルミ」が就役しました。"
-    },
-    {
-     "start": 74.77,
-     "sub": "",
-     "text": "極超音速ミサイル「ツィルコン」を撃てるように造られた、最初の艦です。"
+     "text": "上海の江南造船所で、垂直発射装置を備えた三胴船の軍艦が、衛星画像で確認されました。"
     }
    ],
    "sources": {
@@ -383,13 +179,13 @@
     "items": [
      {
       "source": "navalnews",
-      "title": "Russian Navy Commissions First Tsirkon-Capable Yasen-M Submarine Perm",
-      "url": "https://www.navalnews.com/naval-news/2026/11/russian-navy-commissions-yasen-m-submarine-perm/"
+      "title": "Unusual Warship Spotted in Major Chinese Shipyard",
+      "url": "https://www.navalnews.com/naval-news/2026/11/unusual-warship-spotted-chinese-shipyard/"
      }
     ]
    },
    "debug": {
-    "rank": 7,
+    "rank": 3,
     "families": [
      "navalnews"
     ],
@@ -399,81 +195,309 @@
    }
   },
   {
-   "start": 80.32,
-   "end": 86.28,
-   "category": "military",
-   "label": "軍事 · サウジアラビア",
-   "country": "SA",
+   "start": 35.43,
+   "end": 48.55,
+   "category": "diplomacy",
+   "label": "外交 · 中国",
+   "country": "CN",
    "countries": [
-    "SA",
-    "PK"
+    "CN",
+    "KP"
    ],
    "place": {
-    "name": "サウジアラビア",
-    "lon": 45.0,
-    "lat": 24.0
+    "name": "北京",
+    "lon": 116.4,
+    "lat": 39.9
    },
    "anim": {
-    "kind": "alert"
+    "kind": "none"
    },
-   "headline": "パキスタンがサウジアラビアに部隊を派遣",
+   "headline": "キム総書記が中国を国賓訪問へ",
    "lines": [
     {
-     "start": 80.32,
+     "start": 35.43,
      "sub": "",
-     "text": "パキスタン軍は、サウジアラビアの防衛を強化するため、部隊を派遣したと発表しました。"
+     "text": "北朝鮮のキム・ジョンウン総書記が、習近平国家主席の招きで中国を訪問すると、両国の国営メディアが伝えました。"
+    },
+    {
+     "start": 44.13,
+     "sub": "",
+     "text": "キム総書記が国賓として中国を訪問するのは、初めてです。"
     }
    ],
    "sources": {
-    "count": 6,
-    "countries": 6,
+    "count": 15,
+    "countries": 10,
     "names": [
-     "日本放送協会 国際",
-     "フランス24",
-     "ミドル・イースト・アイ"
+     "朝鮮日報 政治",
+     "ガーディアン 中国",
+     "朝日新聞 速報"
     ],
     "items": [
      {
-      "source": "nhk",
-      "title": "パキスタン サウジアラビアに陸軍部隊派遣へ",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261130de83402"
+      "source": "chosun",
+      "title": "핵무기 등에 업고 中 국빈 된 김정은",
+      "url": "https://www.chosun.com/politics/diplomacy-defense/2026/12/01/EP6GZQSDKFBO5DORFKG2TMHMZM/"
      },
      {
-      "source": "f24",
-      "title": "Pakistan will send troops to Saudi Arabia to strengthen defenses",
-      "url": "https://www.france24.com/en/pakistan-will-send-troops-to-saudi-arabia-to-strengthen-defenses"
+      "source": "guardian-china",
+      "title": "Xi Jinping invites Kim Jong-un to China for state visit",
+      "url": "https://www.theguardian.com/world/2026/nov/30/kim-jong-un-china-state-visit-hosted-by-xi-jinping"
      },
      {
-      "source": "mee",
-      "title": "Pakistan sends troops to Saudi Arabia as Houthi attacks test new defence pact",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pakistan-sends-troops-saudi-arabia-houthi-attacks-test-new-defence-pact"
+      "source": "asahi",
+      "title": "北朝鮮の金正恩氏が中国を国賓訪問へ 習近平氏の招きで 新華社報道",
+      "url": "http://www.asahi.com/articles/ASVCZ0FH1VCZUHBI00RM.html?ref=rss"
      },
+     {
+      "source": "scmp-china",
+      "title": "Is North Korean leader Kim Jong-un’s China trip linked to the Xi-Trump summit?",
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3376313/north-korean-leader-kim-jong-uns-china-trip-linked-xi-trump-summit"
+     },
+     {
+      "source": "hkfp",
+      "title": "North Korea leader to visit China for second time in months, as Pyongyang and Beijing draw closer",
+      "url": "https://hongkongfp.com/2026/11/30/north-korea-leader-to-visit-china-for-second-time-in-months-as-pyongyang-and-beijing-draw-closer/"
+     },
+     {
+      "source": "dw",
+      "title": "Kim Jong Un to make first state visit to China's Xi Jinping in bid to strengthen ties",
+      "url": "https://www.dw.com/en/kim-jong-un-to-make-first-state-visit-to-china-s-xi-jinping-in-bid-to-strengthen-ties/a-80095243?maca=en-rss-en-world-4025-rdf"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "asahi",
+     "chosun",
+     "cna-tw",
+     "dw",
+     "france24",
+     "guardian",
+     "hkfp",
+     "japantimes",
+     "mainichi",
+     "nknews",
+     "ru-state",
+     "scmp",
+     "straitstimes",
+     "thehindu",
+     "yonhap"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 49.45,
+   "end": 57.51,
+   "category": "diplomacy",
+   "label": "外交 · パプアニューギニア",
+   "country": "PG",
+   "countries": [
+    "PG",
+    "TW",
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "パプア、台湾の事務所を閉鎖",
+   "lines": [
+    {
+     "start": 49.45,
+     "sub": "",
+     "text": "パプアニューギニアのマラペ氏は、国連安全保障理事会で中国の支持を得るために、台湾の事務所を閉鎖したと述べました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 3,
+    "names": [
+     "アルジャジーラ",
+     "香港フリープレス",
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
      {
       "source": "aj",
-      "title": "Pakistan sends troops to Saudi Arabia to boost defences against Houthis",
-      "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis?traffic_source=rss"
+      "title": "PNG leader says he closed Taiwan office to win China’s UN backing",
+      "url": "https://www.aljazeera.com/news/2026/11/30/png-leader-says-he-closed-taiwan-office-to-win-chinas-un-backing?traffic_source=rss"
      },
      {
-      "source": "cna-intl",
-      "title": "麥加共同防禦協定簽署後 巴基斯坦派兵進駐沙烏地",
-      "url": "https://www.cna.com.tw/news/aopl/202611290143.aspx"
+      "source": "hkfp",
+      "title": "PNG leader says closed Taiwan office to secure China backing",
+      "url": "https://hongkongfp.com/2026/11/30/png-leader-says-closed-taiwan-office-to-secure-china-backing/"
      },
      {
-      "source": "thehindu",
-      "title": "Pakistan troops sent to Saudi Arabia to bolster defence ties",
-      "url": "https://www.thehindu.com/news/international/pakistan-troops-sent-to-saudi-arabia-to-bolster-defence-ties/article71757182.ece"
+      "source": "straitstimes",
+      "title": "Papua New Guinea leader says he closed Taiwan office to secure China backing",
+      "url": "https://www.straitstimes.com/asia/australianz/papua-new-guinea-leader-says-closed-taiwan-office-to-secure-china-backing"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "aj",
+     "hkfp",
+     "straitstimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 58.41,
+   "end": 71.69,
+   "category": "military",
+   "label": "軍事 · 北朝鮮",
+   "country": "KP",
+   "countries": [
+    "KP"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "キム総書記、空軍基地で無人機を視察",
+   "lines": [
+    {
+     "start": 58.41,
+     "sub": "",
+     "text": "北朝鮮の国営メディアは、キム・ジョンウン総書記が空軍の基地を訪れ、無人機の飛行を視察したと伝えました。"
+    },
+    {
+     "start": 66.16,
+     "sub": "",
+     "text": "総書記は、ミサイル総局の学校も訪れ、人材の育成を求めました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "ジ・アビエーショニスト"
+    ],
+    "items": [
+     {
+      "source": "theaviationist",
+      "title": "North Korean Copies of Storm Shadow and Brimstone Missiles Resurface in New Photo",
+      "url": "https://theaviationist.com/2026/11/30/north-korean-missile-copies-resurface/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "theaviationist"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 72.59,
+   "end": 86.59,
+   "category": "conflict",
+   "label": "紛争 · エジプト沖",
+   "country": "EG",
+   "countries": [
+    "EG",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "ロシアの貨物船、エジプト沖で遭難",
+   "lines": [
+    {
+     "start": 72.59,
+     "sub": "",
+     "text": "ロイター通信によると、エジプト沖で11月11日に遭難したロシアの貨物船は、沈没した可能性があります。"
+    },
+    {
+     "start": 81.32,
+     "sub": "",
+     "text": "関係者は、小型の船と無人機による攻撃を受けた形跡があると述べました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "アルモニター",
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
+     {
+      "source": "almonitor",
+      "title": "Exclusive-Russian cargo ship possibly sank off Egypt's coast, three sources say",
+      "url": "https://www.al-monitor.com/originals/2026/11/exclusive-russian-cargo-ship-possibly-sank-egypts-coast-three-sources-say"
+     },
+     {
+      "source": "straitstimes",
+      "title": "Russian cargo ship possibly sank off Egypt's coast, three sources say",
+      "url": "https://www.straitstimes.com/asia/russian-cargo-ship-possibly-sank-off-egypts-coast-three-sources-say"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "almonitor",
+     "straitstimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 87.49,
+   "end": 94.29,
+   "category": "military",
+   "label": "軍事 · ロシア",
+   "country": "RU",
+   "countries": [
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "ロシア海軍、原潜「ペルミ」が就役",
+   "lines": [
+    {
+     "start": 87.49,
+     "sub": "",
+     "text": "ロシア海軍で、ミサイル「ツィルコン」を搭載するヤーセンM級の原子力潜水艦「ペルミ」が就役しました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "ネーバル・テクノロジー"
+    ],
+    "items": [
+     {
+      "source": "navaltech",
+      "title": "Russia commissions Zircon missile-fitted Perm nuclear submarine",
+      "url": "https://www.naval-technology.com/news/russia-perm-submarine-commission/"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "aj",
-     "cna-tw",
-     "france24",
-     "mee",
-     "nhk",
-     "thehindu"
+     "globaldata"
     ],
     "notes": [],
     "tries": [],
@@ -487,25 +511,26 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.03,
-   "scriptSec": 0.0,
-   "audioSec": 27.9,
-   "totalSec": 28.6
+   "clusterSec": 0.06,
+   "scriptSec": 0.1,
+   "audioSec": 31.5,
+   "totalSec": 32.3
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "チュウゴ_クカ'イグンノ/ク'ウボ/リョオニンガ'、フィリピン'カイデ/_ヒト'_ツキ/チ'カ_ク/カツドオ'/_シタ'/ア'ト、ミナミシナ'カイニ/モドリマ'_シタ",
-   "0.1": "ク'ウボノ/ブ'タイワ/ミンドロカ'イキョオ、スウルウ'カイ、セレベス'カイオ/ト'オリ、フィリピンカ'イグンガ/カンシニ'/アタリマ'_シタ",
-   "1.0": "チュウゴ_クコクボ'オショオワ、グ'ンノ/ナンブ'センクガ/ミナミシナ'カイノ/_スカボロオ'ショオノ/シュウヘンニ'/ウ'ミト/ソ'ラノ/ヘ'エリョクオ/アツ'メ、センビケ'エカイノ/ジュンコオオ'/オコナッタト'/ハッピョオ'/シマ'_シタ",
-   "2.0": "チュ'ウゴクワ、タイワ'ンノ/_チホオセ'ンキョオ/ウ'ケテ、トオイツワ'/トメラレナイト'/ノベマ'_シタ",
-   "3.0": "カ'ンコクノ/ジョオホオキ'カンワ、タイワ'ンニ/カンス'ル/ジョオホオオ'/チュ'ウゴクニ/テエキョオ'/スルト'/モオシ'デタトノ/ホオドオオ'/_ヒテエ'/シマ'_シタ",
-   "4.0": "タイワンリク'グンワ/ムジン'キノ/ク'ンレンノ/ヒョ'オカオ/オコナイ'、コオゲキガタノ'/ムジン'キ/アルティ'ウス/ロッピャクエ'ムデ、_キタイド'オシガ/レンケエ'/スル'/コオゲキオ'/ケンショオ'/シマ'_シタ",
-   "5.0": "カ'ンコクノ/イ'/ジェミョンダイト'オリョオワ、_キタチョオセ'ント/チュ'ウゴクノ/シュノオカ'イダンニ/ツ'イテ、ヨソクワ'/ムズカシ'イガ/ノゾマシ'イト/ノベマ'_シタ",
-   "5.1": "キ'ム/ジョンウンソオショ'キガ/ジュウニガツ'/ジョオジュンニ'/チュ'ウゴクノ/_フクス'ウノ/ト'シオ/オトズレ'ル/カノオセエガ'/ア'ルト/ホオジラレテ'/イマ'_ス",
-   "6.0": "ロシアカ'イグンデ、ヤア'セン/エムガタノ'/センスイカン'/ペ'ルミガ/シュウエ_キ'/シマ'_シタ",
-   "6.1": "キョ_クチョウオ'ンソク/ミサ'イル/ツィル'コンオ/ウテ'ル/ヨ'オニ/_ツクラ'レタ、サイショノ'/カ'ンデ_ス",
-   "7.0": "パ_キスタン'グンワ、サウジア'ラビアノ/ボオエエオ'/キョ'オカ/スル'/タメ'、ブ'タイオ/ハケン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "0.0": "チュウゴ_クカイケイキョクワ'、タイワ'ンノ/ヒガシノ'/カイイキデ'、ホオシ'ッコオノ/ジュンシオ'/ツズケテ'/イルト'/ハッピョオ'/シマ'_シタ",
+   "0.1": "タイワ'ンノ/カイジュ'ンショワ、カイケイノ'/フ'ネ/ニ'セキオ/ト'オブノ/オキデ'/カクニン'/シ'、カンシオ'/ツズケテ'/イルト'/ハッピョオ'/シマ'_シタ",
+   "1.0": "アメリカカ'イグンノ/ク'ウボ/ジョ'オジ/ワシ'ントント/ゴエエノ'/_クチ_クカンガ'、チュウトオデノ'/カツドオノ'/ア'ト、ミナミシナ'カイデ/カツドオ'/_シテ'/イマ'_ス",
+   "2.0": "シャ'ンハイノ/コウナンゾウセンジョデ'、スイチョ_クハッシャソ'オチオ/ソナ'エタ/サンドウセンノ'/グンカンガ'、エエセエガ'ゾオデ/カクニン'/サレマ'_シタ",
+   "3.0": "_キタチョオセ'ンノ/キ'ム/ジョン'ウン/ソオショ'キガ、シュウキ'ンペエ/コッカシュ'セキノ/マネキ'デ/チュ'ウゴクオ/ホオモン'/スルト'、リョ'オコクノ/コクエエメ'ディアガ/_ツタエマ'_シタ",
+   "3.1": "キ'ム/ソオショ'キガ/コ_クヒント'/_シテ'/チュ'ウゴクオ/ホオモン'/スルノ'ワ、ハジ'メテデ_ス",
+   "4.0": "パプアニュウギ'ニアノ/マ'ラペシワ、コクレン'/アンゼンホショオ'/リジ'カイデ/チュ'ウゴクノ/シ'ジオ/エ'ル/タメ'ニ、タイワ'ンノ/ジム'ショオ/ヘエサ'/_シタ'ト/ノベマ'_シタ",
+   "5.0": "_キタチョオセ'ンノ/コクエエメ'ディアワ、キ'ム/ジョン'ウン/ソオショ'キガ/クウグンノ'/キ'チオ/オトズ'レ、ムジ'ンキノ/_ヒコオオ'/_シサツ'/_シタ'ト/_ツタエマ'_シタ",
+   "5.1": "ソオショ'キワ、ミサイルソ'オキョクノ/ガッコオモ'/オトズ'レ、ジンザイノ'/イ_クセエオ'/モトメマ'_シタ",
+   "6.0": "ロイタアツ'ウシンニ/ヨルト'、エジ_プトオキデ'/ジュウイチガツ'/ジュウイチニチニ'/ソオナン'/_シタ'/ロ'シアノ/カモツセンワ'、チンボツ'/_シタ'/カノオセエガ'/アリマ'_ス",
+   "6.1": "カンケ'エシャワ、コガタノ'/フ'ネト/ムジ'ンキニ/ヨル'/コオゲキオ'/ウ'ケタ/ケエセキガ'/ア'ルト/ノベマ'_シタ",
+   "7.0": "ロシアカ'イグンデ、ミサ'イル/ツィル'コンオ/トオサイ'/スル'/ヤア'セン/エムキュウノ'/ゲンシ'リョク/センスイカン'/ペ'ルミガ/シュウエ_キ'/シマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
