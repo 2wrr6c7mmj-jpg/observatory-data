@@ -475,10 +475,15 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
     out = []
     for j, (r, net, pad, site) in enumerate(rows):
         evs = [i for i, js in hits.items() if j in js]
-        ns = []
+        ns, short = [], []
         for i in evs:
             for k in live[i]["notices"]:
-                if k in notices and (_t(notices[k].get("end_utc")) or now) >= now and not any(x["key"] == k for x in ns):
+                if k not in notices:
+                    continue
+                slot = slot_for(notices[k], net)[0]
+                if slot and slot[1] - slot[0] <= LONG_SLOT and _holds(slot, net):
+                    short.append(slot)
+                if (_t(notices[k].get("end_utc")) or now) >= now and not any(x["key"] == k for x in ns):
                     ns.append(_notice_out(k, notices[k], net, len(hits[i]) > 1))
         if site in INLAND and not ns:
             continue
@@ -488,6 +493,10 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
         # the window: the short slots that hold the launch time (a notice for another day does not cut it to nothing)
         held = [(_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]]
         win = estimated_window([p for p in held if _holds(p, net)] or held)
+        # the short slots that held the launch time have all closed (expired ones included) and the schedule's time is past:
+        # the attempt is over, even while a long notice still covers its reserve days (a slip brings new day notices)
+        if net < now and short and max(p[1] for p in short) < now:
+            continue
         out.append({
             "id": "ll2:" + str(r.get("ll2_id")), "basis": "ll2", "name": r.get("name"), "rocket": r.get("rocket"), "rocket_ja": rocket_ja(r.get("rocket")),
             "provider": r.get("provider"), "status": r.get("status"), "net_utc": fmt(net),
@@ -506,6 +515,9 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
         ns = [_notice_out(k, notices[k], None, False) for k in e["notices"] if k in notices]
         a, b = _window(e)
         win = estimated_window([(_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]])
+        # the attempt's window has closed (the reserve days of a long notice keep the event, not the launch)
+        if win and win[1] < now:
+            continue
         out.append({
             "id": f"notice:{e['window_start_utc']}:{e['site']}", "basis": "notices", "name": None, "rocket": None, "rocket_ja": None,
             "provider": None, "status": None, "net_utc": None, "window_start_utc": fmt(a), "window_end_utc": fmt(b),

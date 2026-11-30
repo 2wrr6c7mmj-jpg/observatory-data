@@ -169,3 +169,39 @@ class LaunchesFirst(unittest.TestCase):
         sz = next(x for x in out if x["id"] == "ll2:sz24")
         self.assertEqual([n["id"] for n in sz["notices"]], ["A6094/26", "A6095/26"])
         self.assertEqual(sz["estimated_window"]["start_utc"], "2026-11-25T00:08:00Z")
+
+
+class PastAttempts(unittest.TestCase):
+    """済州沖 2026-11: day notices for 11/10, 11/11 and 11/13, each with a long notice whose reserve days run to 11/30."""
+    def raw(self):
+        def kr(nid, day, h):
+            return {"key": "aviation:" + nid, "id": nid, "source": "aviation", "first_seen_utc": "2026-11-09T00:00:00Z",
+                    "start_utc": f"2026-11-{day}T0{h}:00:00Z", "end_utc": f"2026-11-{day}T09:00:00Z", "evidence": ["kr-slv"],
+                    "shapes": [{"kind": "polygon", "points": [[33.085, 126.3089], [33.2361, 126.3831], [33.2361, 126.7919],
+                                                              [32.8928, 127.12], [32.5942, 126.5861]]}],
+                    "text": (f"{nid} NOTAMN Q)RKRR/QWMLW/IV/BO/W/000/999/3535N12700E999 A)RKRR E)SPACE LAUNCH VEHICLE WILL BE LAUNCHED AS FLW "
+                             "- LAUNCH SITE : 330842N1262718E INITIAL LAUNCH STAGE AREA : 1. AREA : "
+                             "330506N1261832E-331410N1262259E-331410N1264731E-325334N1270712E-323539N1263510E-330506N1261832E")}
+        long_ = dict(kr("Z0857/26", 13, 5), end_utc="2026-11-30T09:34:00Z")  # reserve days to 11/30
+        return [kr("Z0834/26", 10, 6), kr("Z0843/26", 11, 5), kr("Z0856/26", 13, 5), long_]
+
+    def ids(self, now):
+        notices = {n["key"]: Z.normalise(n) for n in self.raw()}
+        return [x["id"] for x in Z.build_launches([], L.events(list(notices.values())), notices, L.SITES, now)]
+
+    def test_a_passed_attempt_leaves_the_list(self):
+        before = self.ids(datetime(2026, 11, 12, 0, 0, tzinfo=timezone.utc))
+        self.assertEqual(len(before), 1)
+        self.assertIn("2026-11-13", before[0])
+        self.assertEqual(self.ids(datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)), [])
+
+    def test_an_ll2_launch_past_its_notice_window_leaves_the_list(self):
+        long_ = {"key": "aviation:LONG", "id": "LONG", "source": "aviation", "first_seen_utc": "2026-11-21T00:00:00Z",
+                 "start_utc": "2026-11-27T12:53:00Z", "end_utc": "2026-12-05T13:15:00Z", "evidence": ["cn-closure"],
+                 "shapes": [{"kind": "polygon", "points": [[38.9, 111.7], [38.0, 113.0], [37.8, 112.8]]}],
+                 "text": "LONG NOTAMN Q)ZXXX/QRTCA/IV/BO/W/000/999/3812N11017E516 E) A TEMPORARY RESTRICTED AREA ESTABLISHED"}
+        day = dict(long_, key="aviation:DAY", id="DAY", end_utc="2026-11-27T13:15:00Z", text=long_["text"].replace("LONG", "DAY"))
+        notices = {n["key"]: Z.normalise(n) for n in (long_, day)}
+        ev = L.events(list(notices.values()))
+        after = Z.build_launches(LL2, ev, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
+        self.assertNotIn("ll2:tai", [x["id"] for x in after])
