@@ -515,10 +515,10 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
         ns = [_notice_out(k, notices[k], None, False) for k in e["notices"] if k in notices]
         a, b = _window(e)
         win = estimated_window([(_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]])
-        # every short slot has closed (as for the schedule's launches above): the attempt is over, even while a long notice
-        # still covers its reserve days; a re-issued notice for a later hour of the same day keeps it until that one ends
+        # the latest-starting short slot (the newest attempt: a re-issued notice for a later hour, not a day-and-a-half
+        # warning grouped with it) has closed: the attempt is over, even while a long notice still covers reserve days
         short = [p for p in ((_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]) if p[1] - p[0] <= LONG_SLOT]
-        if short and max(p[1] for p in short) < now:
+        if short and max(short)[1] < now:
             continue
         out.append({
             "id": f"notice:{e['window_start_utc']}:{e['site']}", "basis": "notices", "name": None, "rocket": None, "rocket_ja": None,

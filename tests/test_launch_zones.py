@@ -209,3 +209,13 @@ class PastAttempts(unittest.TestCase):
         moved = [dict(r, net_utc="2026-11-29T13:00:00Z") if r["ll2_id"] == "tai" else r for r in LL2]
         later = Z.build_launches(moved, ev, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
         self.assertIn("ll2:tai", [x["id"] for x in later])
+
+    def test_a_longer_warning_in_the_group_does_not_keep_a_closed_launch(self):
+        # 酒泉 2026-11-30: a 30-minute closure grouped with a 36-hour warning; the launch is over when the closure ends
+        raw = [dict(closure("SHORT", "2026-11-25T00:08:00Z", "2026-11-25T00:38:00Z", JIUQUAN_CORRIDOR)),
+               dict(closure("WIDE", "2026-11-24T16:00:00Z", "2026-11-26T04:00:00Z", JIUQUAN_CORRIDOR))]
+        notices = {n["key"]: Z.normalise(n) for n in raw}
+        ev = L.events(list(notices.values()))
+        ids = lambda now: [x["id"] for x in Z.build_launches([], ev, notices, L.SITES, now) if "酒泉" in x["id"]]
+        self.assertTrue(ids(datetime(2026, 11, 25, 0, 0, tzinfo=timezone.utc)))
+        self.assertEqual(ids(datetime(2026, 11, 25, 3, 0, tzinfo=timezone.utc)), [])
