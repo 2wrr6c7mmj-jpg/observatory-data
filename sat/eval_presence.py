@@ -810,7 +810,7 @@ def meta(res: dict) -> dict:
                   f"../{NAVAL50_FILE}": (f"{NAVAL50_VERSION}：地図の札の数。撮影ごとに、軍の着く線（naval-1）の上の片のうち船の長さが {MIN_LENGTH_M:g} m 以上のものを、"
                                          "艦種の重みや区画の役割で割り引かずに数える（ユーザーの決定 2026-11-11）。warship_50＝Σ (1＋0.5(k−1))×(1＋0.5(c_mean−1))×p_real の四捨五入"
                                          "（k＝縦に並ぶ数、c_mean＝横抱きの列数の期待値、p_real＝にじみでない確率。片の 1 隻目はそのまま、2 隻目からは半分に数える："
-                                         "naval50-3、2026-11-15。撮影時刻の近い S2 との組 66 組で、大きな基地の数が目視の 1.6〜2.9 倍だったため）、stretches_50＝数えた片の数、"
+                                         "naval50-3、2026-11-15。撮影時刻の近い S2 との組 66 組で、大きな基地の数が目視の 1.6〜2.9 倍だったため）。線引き以上の片と同じまとまり（60 m 以内の片の集まり。桟橋の反対面を含む）にある軍の着く線の片は、長さに関わらず数える（naval50-4、ユーザーの決定 2026-11-30）、stretches_50＝数えた片の数、"
                                          "warship_est2＝est-2 の中央値（割り引いた数）、ships_all＝全長・全種の中央値、min_length_m＝その港の長さの線引き"
                                          f"（既定 {MIN_LENGTH_M:g} m。水警区の港 {'・'.join(sorted(NAVAL50_MIN_LEN))} は {min(NAVAL50_MIN_LEN.values()):g} m：022 型ミサイル艇など小型の戦闘艦艇が主のため。列名は warship_50 のまま）"),
                   f"../{BLIND_DIR}/<地点>.csv": (f"{bp.VERSION}：常在の岸壁の加算。撮影ごとに resident_sections（所有者の答えで常在とした区間の数）、resident_seen（そのうち計数が在とした数）、"
@@ -1159,7 +1159,7 @@ def write_blind(out: Path, sites: list[dict] | None = None, fill: dict | None = 
 
 
 NAVAL50_FILE = "quay_naval50.csv"
-NAVAL50_VERSION = "naval50-3"   # naval50-2 + half of the ships beyond the first (NAVAL50_K_DAMP, NAVAL50_C_DAMP)
+NAVAL50_VERSION = "naval50-4"   # naval50-3 + the whole cluster of a stretch of the length line (naval50_counted)
 # naval50-3 (2026-11-15): the count of a stretch keeps the first ship whole and half of the rest, end to end (k) and abreast
 # (c_mean): (1 + K_DAMP (k - 1)) x (1 + C_DAMP (c_mean - 1)) x p_real. The close pairs (close_pairs.csv: 66 pairs of a radar
 # scene and a Sentinel-2 image within 24 h, the AI's count by eye) showed naval50-2 over the eye count at the big bases
@@ -1187,6 +1187,22 @@ def naval50_sum(stretches: list[dict], min_len: float = MIN_LENGTH_M) -> tuple[i
         total += ((1 + NAVAL50_K_DAMP * (k - 1)) * (1 + NAVAL50_C_DAMP * (c - 1))
                   * float(1 if st.get("p_real") is None else st["p_real"]))
     return n, total
+
+
+def naval50_counted(kept: list[dict], fs: dict, min_len: float = MIN_LENGTH_M) -> list[dict]:
+    """naval50-4 (user's decision 2026-11-30): the stretches counted in a scene. A stretch of ``min_len`` or more counts, and so does
+    every other naval stretch of its cluster (sat/quay.cluster: lines within 60 m of each other, a pier's other face included),
+    whatever its length: one ship split into pieces along a quay, or the ship beside a warship, was left out piece by piece (Lushun
+    2026-11-26: a 130 m stretch read as two 42 m ships next to a counted 68 m stretch of the same cluster). ``fs``: {n: quay feature}
+    of the scene (its ``cluster``; no cluster = a cluster of its own)."""
+    def ship_len(st):
+        return float(st.get("ship_length_m") or 0)
+
+    def cl(st):
+        c = (fs.get(st.get("n")) or {}).get("cluster")
+        return ("n", st.get("n")) if c is None else ("c", c)
+    big = {cl(st) for st in kept if ship_len(st) >= min_len}
+    return [st for st in kept if ship_len(st) >= min_len or cl(st) in big]
 
 
 NAVAL50_BOX_DIR = "quay_naval50"   # <site>.json: where the counted stretches are (for the red frames on the colour image)
@@ -1229,12 +1245,13 @@ def naval50_counts(out: Path, sites: list[dict] | None = None, boxes: dict | Non
             kept = [st for st in sc.get("stretches") or []
                     if fs.get(st.get("n")) is not None and berths.feature_ok(b, fs[st.get("n")], fs[st.get("n")]["coords"])]
             min_len = NAVAL50_MIN_LEN.get(sid, MIN_LENGTH_M)
-            n50, total = naval50_sum(kept, min_len)
+            counted = naval50_counted(kept, fs, min_len)
+            n50, total = naval50_sum(counted, 0.0)
             if boxes is not None:
                 boxes.setdefault(sid, {})[acq] = [
                     {"n": st.get("n"), "box_lonlat": stretch_box(fs[st.get("n")]["coords"]),
-                     "ships": round(naval50_sum([st], min_len)[1], 2), "length_m": st.get("ship_length_m")}
-                    for st in kept if naval50_sum([st], min_len)[0]]
+                     "ships": round(naval50_sum([st], 0.0)[1], 2), "length_m": st.get("ship_length_m")}
+                    for st in counted]
             rows.append({"site_id": sid, "acquired_utc": acq, "naval50_version": NAVAL50_VERSION, "stretches_50": n50,
                          "warship_50": int(total + 0.5), "warship_est2": (sc.get("warship") or {}).get("median"),
                          "ships_all": (sc.get("ships") or {}).get("median"), "min_length_m": f"{min_len:g}"})
@@ -1262,8 +1279,8 @@ def naval50_box_doc(site_id: str, rows: list[dict], scenes: dict) -> dict:
     mine = {r["acquired_utc"]: r for r in rows if r["site_id"] == site_id}
     keep = sorted(mine)[-NAVAL50_BOX_SCENES:]
     return {"version": NAVAL50_VERSION, "site_id": site_id, "min_length_m": float(mine[keep[-1]]["min_length_m"]) if keep else None,
-            "note": "box_lonlat は数えた片（軍の着く線の上で、船の長さが線引き以上）の線の範囲を 15 m 広げた四角 [西, 南, 東, 北]。"
-                    "ships はその片の隻数（縦に並ぶ数と横抱きの期待値の、1 隻目はそのまま・2 隻目からは半分 × 実在の確率。naval50-3）。船体の輪郭ではない",
+            "note": "box_lonlat は数えた片（軍の着く線の上で、船の長さが線引き以上の片と、それと同じまとまり〔60 m 以内〕の片）の線の範囲を 15 m 広げた四角 [西, 南, 東, 北]。"
+                    "ships はその片の隻数（縦に並ぶ数と横抱きの期待値の、1 隻目はそのまま・2 隻目からは半分 × 実在の確率。naval50-3）。length_m は船の長さで、まとまりで数えた片は線引き未満のことがある（naval50-4）。船体の輪郭ではない",
             "scenes": {a: {"warship_50": mine[a]["warship_50"], "boxes": scenes.get(a, [])} for a in keep}}
 
 
