@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-11-30T01:41:25Z",
+ "generated_utc": "2026-11-30T08:00:00Z",
  "state": "warn",
  "summary": {
   "ok": 11,
@@ -75,7 +75,7 @@
    "kind": "daily",
    "workflow": "sat-ships.yml",
    "heartbeat_utc": "2026-11-29T14:31:31Z",
-   "heartbeat_age_h": 11.2,
+   "heartbeat_age_h": 17.5,
    "data_date": "2026-11-27",
    "data_date_tz": "UTC",
    "data_age_days": 3,
@@ -110,7 +110,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-11-29T12:35:28Z",
-   "heartbeat_age_h": 13.1,
+   "heartbeat_age_h": 19.4,
    "data_date": "2026-11-26",
    "data_date_tz": "JST",
    "data_age_days": 4,
@@ -139,7 +139,7 @@
    "kind": "daily",
    "workflow": "pla-tracker.yml",
    "heartbeat_utc": "2026-11-29T15:51:17Z",
-   "heartbeat_age_h": 9.8,
+   "heartbeat_age_h": 16.1,
    "data_date": "2026-11-29",
    "data_date_tz": "TWT",
    "data_age_days": 1,
@@ -182,16 +182,16 @@
    "name": "統合幕僚監部（統幕）",
    "kind": "daily",
    "workflow": "jso-update.yml",
-   "heartbeat_utc": "2026-11-29T08:57:48Z",
-   "heartbeat_age_h": 16.7,
-   "data_date": "2026-11-27",
+   "heartbeat_utc": "2026-11-30T02:04:00Z",
+   "heartbeat_age_h": 5.9,
+   "data_date": "2026-11-30",
    "data_date_tz": "JST",
-   "data_age_days": 3,
+   "data_age_days": 0,
    "state": "ok",
    "reasons": [],
    "values": {
     "passages": 1041,
-    "releases": 1591,
+    "releases": 1592,
     "intake": "自動取り込み（jso-update.yml、日本時間 8〜24 時は 30 分ごと・夜は 2 時間ごと。一覧ページと新しい資料の PDF だけを取得）"
    }
   },
@@ -200,16 +200,16 @@
    "name": "発射の予告（NOTAM Watch・LL2）",
    "kind": "daily",
    "workflow": "collect.yml",
-   "heartbeat_utc": "2026-11-30T01:02:04Z",
-   "heartbeat_age_h": 0.7,
+   "heartbeat_utc": "2026-11-30T06:24:21Z",
+   "heartbeat_age_h": 1.6,
    "data_date": "2026-11-30",
    "data_date_tz": "UTC",
    "data_age_days": 0,
    "state": "ok",
    "reasons": [],
    "values": {
-    "notices_last_retrieved_utc": "2026-11-30T01:02:03Z",
-    "notam_watch_last_seen_utc": "2026-11-30T01:02:03Z",
+    "notices_last_retrieved_utc": "2026-11-30T06:24:21Z",
+    "notam_watch_last_seen_utc": "2026-11-30T06:24:21Z",
     "ll2_last_retrieved_utc": "2026-11-29T08:57:43Z"
    }
   },
@@ -219,7 +219,7 @@
    "kind": "derived",
    "workflow": "proto.yml",
    "heartbeat_utc": "2026-11-29T20:37:14Z",
-   "heartbeat_age_h": 5.1,
+   "heartbeat_age_h": 11.4,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -228,13 +228,13 @@
     {
      "level": "warn",
      "code": "older_than_input",
-     "text": "最後の成功 2026-11-29T20:37:14Z が入力の更新 2026-11-30T01:02:04Z より前"
+     "text": "最後の成功 2026-11-29T20:37:14Z が入力の更新 2026-11-30T06:24:21Z より前"
     }
    ],
    "values": {
     "files": 10,
     "computed_utc_max": "2026-11-29T12:37:05Z",
-    "newest_input_utc": "2026-11-30T01:02:04Z"
+    "newest_input_utc": "2026-11-30T06:24:21Z"
    }
   },
   {
@@ -258,16 +258,16 @@
    "name": "演習・訓練（ニュースと公式発表）",
    "kind": "derived",
    "workflow": "exercises.yml",
-   "heartbeat_utc": "2026-11-30T00:47:20Z",
-   "heartbeat_age_h": 0.9,
+   "heartbeat_utc": "2026-11-30T05:10:48Z",
+   "heartbeat_age_h": 2.8,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
    "state": "ok",
    "reasons": [],
    "values": {
-    "events": 49,
-    "current": 31,
+    "events": 48,
+    "current": 30,
     "failed": 0,
     "fetch_failed": 0
    }
@@ -752,7 +752,7 @@
     "window_start_utc": "2026-11-30T22:00Z",
     "window_end_utc": "2026-12-21T09:00Z"
    },
-   "active_notices": 40
+   "active_notices": 41
   }
  },
  "latest_note": "latest.sat[] の trial＝true は試行（publish: trial）。公開画面で数を出すかは表示側で決める",
@@ -857,14 +857,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-11-30T01:31:41Z",
+   "last_success_started_utc": "2026-11-30T07:55:44Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 46335412493,
-    "started_utc": "2026-11-30T01:31:41Z",
+    "id": 46377495914,
+    "started_utc": "2026-11-30T07:55:44Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46335412493"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46377495914"
    },
    "consecutive_failures": 0
   },
