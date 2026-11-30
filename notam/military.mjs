@@ -109,7 +109,7 @@ function shapesOf(item) {
       && s.points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
     .map(s => ({kind: s.kind, points: s.points.map(([a, b]) => [round(a), round(b)]),
       ...(s.kind === 'circle' && Number.isFinite(s.radius) ? {radius_m: s.radius} : {}),
-      ...(s.approx || s.provenance === 'provider' ? {approximate: true} : {})}));
+      ...(s.approx || s.provenance === 'provider' ? {approximate: true} : {}), ...(s.joined ? {joined: true} : {})}));
 }
 
 /** {shapes, basis} when the notice lies in the region, else null. */
@@ -135,6 +135,138 @@ export function timeStatus(item, now) {
 }
 
 const bounded = p => Number.isFinite(p?.start) && Number.isFinite(p?.end) && p.end > p.start;
+
+// ---------- what NOTAM Watch left unread in a maritime warning's text (2026-11-30) ----------
+// NOTAM Watch reads one window of "FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC" (the one next to
+// the month), or none of "FROM 260200UTC TO 261000UTC,270100UTC TO 271000UTC NOV", and gives the vertices of an area
+// "BOUNDED BY THE LINES JOINING …" as separate points. textWindows() reads every "ddhhmm UTC|Z [MON] TO ddhhmm UTC|Z [MON]"
+// window. A window without a month takes the month of the next window's start, or the month before when it would
+// otherwise end after that start ("292300UTC TO 301000UTC,011000UTC TO 011500UTC DEC" is 29-30 Nov). The windows are used
+// only when they are the whole of the text's times (no daily hours, alternate days, UNTIL, clock times, dates or Chinese
+// times left over) and they contain every window NOTAM Watch read; NOTAM Watch's own start/end are left as they are.
+const MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+const MON_RE = MONTHS.join('|');
+const STAMP = String.raw`(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)`;
+const WINDOW = new RegExp(String.raw`(?<![\d.])${STAMP}\s*(?:(${MON_RE})\b\.?\s*)?TO\s*${STAMP}(?:\s*(${MON_RE})\b)?`, 'g');
+const SELF_CANCEL = new RegExp(String.raw`CANCEL\s+THIS\s+(?:MSG|MESSAGE)\s+(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*(${MON_RE})\b`);
+// The Japan Coast Guard's header ("発表日時：2026年11月28日 09時") is the issue time, not a window.
+const JP_HEADER = /発表日時[:：]\s*\d{4}年\d{1,2}月\d{1,2}日\s*\d{1,2}時/g;
+// Times the windows do not cover: hours on their own (daily), alternate / reserve days, open ends, clock times, dates,
+// local / Beijing time, Chinese and Japanese dates and hours.
+const OTHER_TIME = new RegExp([
+  String.raw`\d{4}\s*(?:Z|UTC)\b`, String.raw`\b\d{4}\s*[-–~]\s*\d{4}\b`, String.raw`\d{1,2}:\d{2}`, String.raw`\d{4}-\d{2}-\d{2}`,
+  String.raw`\b(?:DAILY|ALTERNATE|ALTN|RESERVE|BACKUP|SPARE|UNTIL|UFN|H24|EVERY|EXCEPT|LOCAL|LT)\b`,
+  String.raw`\b\d{1,2}\s+(?:${MON_RE})\b`, String.raw`\b(?:${MON_RE})\s+\d{1,2}\b`,
+  String.raw`\d\s*[时時日]`, '备用|顺延|每日|每天|北京时间|当地时间',
+].join('|'));
+const MAX_WINDOW_MS = 62 * 86400e3;
+const MAX_ROLLED_MS = 10 * 86400e3;   // a window whose start month is inferred from "31 … TO 01 … NOV"
+
+// "2400" is the end of the day; a day the month does not have is no time at all.
+const utc = (y, mon, d, h, m) => (d >= 1 && d <= new Date(Date.UTC(y, mon + 1, 0)).getUTCDate() && m < 60 && (h < 24 || (h === 24 && m === 0))
+  ? Date.UTC(y, mon, d, h, m) : NaN);
+const between = (ya, a, yb, b, [d1, h1, n1, d2, h2, n2]) => {
+  const start = utc(ya, a, d1, h1, n1), end = utc(yb, b, d2, h2, n2);
+  return Number.isFinite(start) && Number.isFinite(end) && end > start && end - start <= MAX_WINDOW_MS ? {start, end} : null;
+};
+const span = (y, a, b, n) => between(y, a, b < a ? y + 1 : y, b, n);   // the start in year y, a December-January window runs over
+const nearest = (ref, make) => {
+  const y0 = new Date(ref).getUTCFullYear();
+  return [y0 - 1, y0, y0 + 1].map(make).filter(Boolean).sort((p, q) => Math.abs(p.start - ref) - Math.abs(q.start - ref))[0] ?? null;
+};
+/** The "CANCEL THIS MSG ddhhmmZ MON" time, by the year nearest `ref`, or null. */
+export function selfCancel(text, ref) {
+  const m = SELF_CANCEL.exec(String(text ?? '').toUpperCase().replace(/\s+/g, ' '));
+  if (!m || !Number.isFinite(ref)) return null;
+  const at = nearest(ref, y => { const t = utc(y, MONTHS.indexOf(m[4]), +m[1], +m[2], +m[3]); return Number.isFinite(t) ? {start: t} : null; });
+  return at ? at.start : null;
+}
+/** [{start, end}] of the text's "ddhhmm UTC TO ddhhmm UTC MON" windows, dated by the year nearest `ref`; null when the text has other times. */
+export function textWindows(text, ref) {
+  const t = String(text ?? '').toUpperCase().replace(JP_HEADER, ' ').replace(/\s+/g, ' ');
+  if (!Number.isFinite(ref)) return null;
+  const found = [...t.matchAll(WINDOW)];
+  if (!found.length) return null;
+  let rest = t.replace(new RegExp(SELF_CANCEL.source, 'g'), ' ');
+  for (const m of found) rest = rest.replace(m[0], ' ');
+  if (OTHER_TIME.test(rest)) return null;
+  const out = [];
+  let next = null;   // the following window, already dated (the text is read from the end)
+  for (const m of found.reverse()) {
+    const [, d1, h1, n1, mon1, d2, h2, n2, mon2] = m;
+    const n = [d1, h1, n1, d2, h2, n2].map(Number);
+    const rolled = +d1 > +d2;
+    let w = null;
+    if (mon2) {
+      const b = MONTHS.indexOf(mon2), a = mon1 ? MONTHS.indexOf(mon1) : rolled ? (b + 11) % 12 : b;
+      w = nearest(ref, y => span(y, a, b, n));
+    } else if (mon1) {
+      const a = MONTHS.indexOf(mon1);
+      w = nearest(ref, y => span(y, a, rolled ? (a + 1) % 12 : a, n));
+    } else if (next) {
+      // no month: the month of the next window's start, or the one before, ending by the time the next window starts
+      const ns = new Date(next.start);
+      for (const back of [0, 1]) {
+        const k = ns.getUTCFullYear() * 12 + ns.getUTCMonth() - back;   // months since year 0: the end's month
+        const j = rolled ? k - 1 : k;                                     // the start's month
+        const c = between(Math.floor(j / 12), j % 12, Math.floor(k / 12), k % 12, n);
+        if (c && c.end <= next.start) { w = c; break; }
+      }
+    }
+    if (!w || (rolled && !(mon1 && mon2) && w.end - w.start > MAX_ROLLED_MS)) return null;
+    if (next && w.end > next.start && !(w.start === next.start && w.end === next.end)) return null;   // out of order
+    out.push(w);
+    next = w;
+  }
+  return out.filter((p, i) => out.findIndex(o => o.start === p.start && o.end === p.end) === i).sort((x, y) => x.start - y.start);
+}
+
+// One area whose vertices NOTAM Watch gave as separate points ("AREA BOUNDED BY THE LINES JOINING A、B、C AND D",
+// "以下五点连线水域"): one "BOUNDED BY" or "点连线…水域" in the text, no circle, no numbered areas, no route, 3-40 points,
+// as many points as latitudes in the text, and a ring that does not cross itself.
+const ONE_AREA = /BOUNDED BY|点(?:依次|顺序)?连线(?:围成)?的?(?:水域|海域|区域|范围)/g;
+const NOT_ONE_AREA = /RADIUS|CIRCLE|\bAREAS\b|\bAREA\s*(?:NO\.?\s*)?[0-9]+\b|\bAREA\s+[A-H]\b|\bTRACK\b|\bROUTE\b|\bVIA\b|半径|圆|区域[一二三四五1-9]|[A-H１-９]区/;
+const LATITUDE = /\d(?:\.\d+)?\s*[″"′']?\s*[NS](?![A-Z])/g;
+const ringArea = pts => Math.abs(pts.reduce((s, [la, lo], i) => { const [la2, lo2] = pts[(i + 1) % pts.length]; return s + lo * la2 - lo2 * la; }, 0)) / 2;
+const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+const meets = (p1, p2, q1, q2) => cross(p1, p2, q1) * cross(p1, p2, q2) < 0 && cross(q1, q2, p1) * cross(q1, q2, p2) < 0;
+const selfCrossing = pts => pts.some((p, i) => pts.some((q, j) => j > i + 1 && !(i === 0 && j === pts.length - 1)
+  && meets(p, pts[(i + 1) % pts.length], q, pts[(j + 1) % pts.length])));
+export function joinedArea(item) {
+  const shapes = Array.isArray(item.shapes) ? item.shapes : [];
+  const text = String(item.text ?? '').toUpperCase();
+  if (shapes.length < 3 || shapes.length > 40 || !shapes.every(s => s?.kind === 'point' && Array.isArray(s.points) && s.points.length === 1)) return null;
+  if ((text.match(ONE_AREA) || []).length !== 1 || NOT_ONE_AREA.test(text)) return null;
+  if ((text.match(LATITUDE) || []).length !== shapes.length) return null;
+  const pts = shapes.map(s => s.points[0]);
+  if (!pts.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) return null;
+  const lat = pts.map(p => p[0]), lon = pts.map(p => p[1]);
+  if (Math.max(...lat) - Math.min(...lat) > 15 || Math.max(...lon) - Math.min(...lon) > 15 || ringArea(pts) < 1e-6 || selfCrossing(pts)) return null;
+  return [{kind: 'polygon', points: pts, joined: true}];
+}
+
+/** The warning with the text's windows and its joined area added where NOTAM Watch left them unread (see above). */
+export function readText(item, now = Date.now()) {
+  if (!item || typeof item !== 'object') return item;
+  let out = item;
+  const s = item.staticSchedule || {};
+  if (!Number.isFinite(item.start) && !Number.isFinite(item.end) && !item.permanent && !s.cancelled) {
+    const ref = Number.isFinite(item.issued) ? item.issued : now;
+    const nw = (s.periods || []).filter(bounded);
+    const wins = textWindows(item.text, ref);
+    const covers = wins && nw.every(p => wins.some(w => w.start === p.start && w.end === p.end));
+    if (covers && wins.length > nw.length) {
+      // the text's own "CANCEL THIS MSG" time, when NOTAM Watch did not set it, ends the warning in NOTAM Watch's rule too
+      const cancelAt = Number.isFinite(s.selfCancelAt) ? null : selfCancel(item.text, ref);
+      out = {...out, staticSchedule: {...s, periods: wins.map(w => ({...w, provenance: 'observatory-text'})), textPeriods: wins.length - nw.length,
+        ...(cancelAt !== null ? {selfCancelAt: cancelAt} : {})}};
+    }
+  }
+  const joined = joinedArea(item);
+  if (joined) out = {...out, shapes: joined};
+  return out;
+}
+
 /** Every dated window NOTAM Watch compiled for a maritime warning. */
 export function maritimePeriods(item) {
   const s = item.staticSchedule || {};
@@ -203,8 +335,9 @@ export function launchIndex(notices = {}, events = []) {
 export function build(data, {now = Date.now(), snapshot = {}, launches = new Map()} = {}) {
   const items = [];
   for (const dataset of ['aviation', 'maritime']) {
-    for (const item of data?.[dataset]?.items ?? []) {
-      if (!item || typeof item.id !== 'string') continue;
+    for (const raw of data?.[dataset]?.items ?? []) {
+      if (!raw || typeof raw.id !== 'string') continue;
+      const item = dataset === 'maritime' ? readText(raw, now) : raw;
       const when = dataset === 'aviation' ? (st => st && {status: st, basis: 'item'})(timeStatus(item, now)) : maritimeStatus(item, now);
       if (!when) continue;
       const status = when.status;
@@ -225,6 +358,7 @@ export function build(data, {now = Date.now(), snapshot = {}, launches = new Map
         category: categories[0], categories, basis,
         valid: {start_utc: iso(start), end_utc: iso(endMs), permanent: !!item.permanent, status, basis: when.basis,
           ...(periods.length ? {periods: periods.slice(0, 30).map(p => ({start_utc: iso(p.start), end_utc: iso(p.end)}))} : {}),
+          ...(item.staticSchedule?.textPeriods ? {periods_from_text: item.staticSchedule.textPeriods} : {}),
           schedule: dataset === 'aviation' ? (item.staticSchedule?.diagnostic?.raw || null) : null,
           estimated_end: item.staticSchedule?.estimatedEnd === true || undefined},
         area: where,
@@ -261,8 +395,9 @@ export function build(data, {now = Date.now(), snapshot = {}, launches = new Map
 // first sighting). NOTAM Watch's snapshot still holds past notices (2026-11-24: 419 Chinese ones), which seed the history.
 export const HISTORY_YEARS = 3;
 const r2 = v => Math.round(v * 100) / 100;
-export function historyRecord(item, dataset, now) {
-  if (!item || typeof item.id !== 'string' || item.cancelled) return null;
+export function historyRecord(raw, dataset, now) {
+  if (!raw || typeof raw.id !== 'string' || raw.cancelled) return null;
+  const item = dataset === 'maritime' ? readText(raw, now) : raw;
   const {categories, q} = classify(item, dataset);
   if (!categories.length) return null;
   const where = area(item, q);
@@ -327,10 +462,12 @@ export function meta({items, now, snapshot, retrievedAt, duplicates = 0}) {
     counts: counts(items),
     duplicates_merged: duplicates,
     region: {...REGION, note: '区域の頂点（円は中心）のどれかがこの範囲内にあれば採る。図形がない場合は航空は Q 行の座標、海上は発出元の国（JP・CN・TW・KR・KP・PH・VN）で判断し、area.basis に記す'},
+    joined_areas: '海上の告知で、NOTAM Watch が「AREA BOUNDED BY THE LINES JOINING …」「…点连线水域」の頂点を別々の点で出したものは、本文の区域が 1 つ（BOUNDED BY が 1 回、円・番号付きの区域・航路がない）で 3〜40 点、本文の緯度の数と点の数が同じで、本文の順に結んだ辺が交わらないとき、その順の多角形にする（shape.joined=true）',
     period: `取得時点で有効なもの（status=active）と、${HORIZON_DAYS}日以内に有効になるもの（upcoming）。期間を確定できないもの（unknown）も含める。取消済みと、分かっている期間がすべて過去のものは除く。時刻は UTC`,
     time_rules: {
       aviation: 'B)・C) 欄（NOTAM Watch の start/end）。D) 欄の時間帯は valid.schedule に原文のまま',
       maritime: 'NOTAM Watch が本文から解釈した期間（staticSchedule）を、NOTAM Watch と同じ判定（notam/vendor/maritime-window.mjs）で現在時刻に当てる。start_utc/end_utc は分かっている期間の最初と最後、periods に個別の期間',
+      maritime_text: '本文の「ddhhmm UTC TO ddhhmm UTC 月」の期間を NOTAM Watch が読み残したとき（"FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC" の前の回など）、本文から読んで足す。月のない回は次の回の始まりの月（それでは次の回より後に終わるなら、その前の月）、年は発出日に近い年。本文の時刻がそれで全部のとき（DAILY・ALTERNATE・UNTIL・時だけの時刻・時計の時刻・日付・地方時・中国語の時刻が残らない）で、NOTAM Watch が読んだ期間をすべて含むときだけ。本文の CANCEL THIS MSG の時刻は、NOTAM Watch が読んでいなければ告知の終わりとして当てる。足した数を valid.periods_from_text に記す',
       basis: {item: '告知の開始・終了', 'activity-period': '実施時間の期間内', 'validity-period': '有効期間（告知の効力の範囲）内。実施中とは限らない', period: '今後30日以内に始まる期間がある', 'period-unresolved': '期間の一部しか解釈できず、現在が期間内か確定できない', none: '期間を読み取れない（NOTAM Watch でも「要確認」）'},
     },
     classification: {
