@@ -29,6 +29,15 @@ test('every window of the text, the month taken from the next month named', () =
   // the year nearest the issue: a December notice for January
   assert.deepEqual(at(textWindows('302300Z DEC TO 020100Z JAN', T('2026-12-20T00:00Z'))), [['2026-12-30T23:00', '2027-01-02T01:00']]);
   assert.deepEqual(at(textWindows('FROM 020000Z TO 030000Z JAN', T('2026-12-28T00:00Z'))), [['2027-01-02T00:00', '2027-01-03T00:00']]);
+  // a window without a month before one in the next month (review, 2026-11-30)
+  assert.deepEqual(at(textWindows('FROM 292300UTC TO 301000UTC,302300UTC TO 011000UTC DEC.', T('2026-11-28T00:00Z'))),
+    [['2026-11-29T23:00', '2026-11-30T10:00'], ['2026-11-30T23:00', '2026-12-01T10:00']]);
+  assert.deepEqual(at(textWindows('FROM 292300UTC TO 301000UTC,011000UTC TO 011500UTC DEC', T('2026-11-28T00:00Z'))),
+    [['2026-11-29T23:00', '2026-11-30T10:00'], ['2026-12-01T10:00', '2026-12-01T15:00']]);
+  assert.deepEqual(at(textWindows('FROM 302300UTC TO 311000UTC AND 010100UTC TO 011000UTC JAN', T('2026-12-28T00:00Z'))),
+    [['2026-12-30T23:00', '2026-12-31T10:00'], ['2027-01-01T01:00', '2027-01-01T10:00']]);
+  assert.deepEqual(at(textWindows('FROM 312200UTC TO 010600UTC AND 012200UTC TO 020600UTC JAN', T('2026-12-28T00:00Z'))),
+    [['2026-12-31T22:00', '2027-01-01T06:00'], ['2027-01-01T22:00', '2027-01-02T06:00']]);
   // "CANCEL THIS MSG" is the warning's own end, not a window
   assert.deepEqual(at(textWindows('HAZARDOUS OPERATIONS 290600Z NOV TO \n041930Z DEC. AREAS BETWEEN 16-15N 18-15N.\nCANCEL THIS MSG 042030Z DEC.', T('2026-11-28T00:00Z'))),
     [['2026-11-29T06:00', '2026-12-04T19:30']]);
@@ -44,6 +53,13 @@ test('no windows when the text has times they do not cover', () => {
     'GUNFIRING IN AREA BOUNDED BY 19-50N 108-54E AND 20-00N 108-33E.',
     'FROM 310000Z TO 310800Z NOV',          // November has no 31st
     'FROM 240200 UTC TO 241000 UTC',        // no month anywhere
+    'FROM 260200UTC TO 261000UTC. VESSELS MAY TRANSIT.',   // a month word that is not a window's month
+    'FROM 260200UTC TO 261000UTC NOV 每日 0100-0500 作业',
+    'FROM 260200UTC TO 261000UTC NOV, 北京时间 08:00 至 18:00',
+    'FROM 260200UTC TO 261000UTC NOV, 0100-0500 LOCAL',
+    'FROM 260200UTC TO 261000UTC NOV, 2026-11-30 以后另行通知',
+    '280000Z TO 270000Z NOV',               // the wrong way round
+    'FROM 260000UTC TO 260500UTC DEC AND FROM 240200UTC TO 241000UTC',   // out of order
   ]) assert.equal(textWindows(text, T('2026-11-20T00:00Z')), null, text);
 });
 
@@ -58,6 +74,12 @@ test('readText adds the windows NOTAM Watch left unread, and only those', () => 
   // NOTAM Watch's own start/end stand
   const dated = {...HN240, start: T('2026-12-24T02:00Z'), end: T('2026-12-26T05:00Z')};
   assert.equal(readText(dated).staticSchedule, dated.staticSchedule);
+  // the text's own cancel time becomes NOTAM Watch's selfCancelAt when it had none
+  const navarea = {id: 'NAVAREA XI 26-0530', issued: T('2026-11-28T00:00Z'), start: null, end: null, shapes: [], staticSchedule: {periods: [], requiresReview: true},
+    text: 'NO.26-0530 　　　発表日時：2026年11月28日 09時\n\nNORTH PACIFIC.\nHAZARDOUS OPERATIONS 290600Z NOV TO \n041930Z DEC.\nCANCEL THIS MSG 042030Z DEC.'};
+  const nr = readText(navarea);
+  assert.deepEqual(at(nr.staticSchedule.periods), [['2026-11-29T06:00', '2026-12-04T19:30']]);
+  assert.equal(nr.staticSchedule.selfCancelAt, T('2026-12-04T20:30Z'));
   // nothing new in the text
   const same = {...HN240, text: 'GUNFIRING FROM 260000 UTC TO 260500 UTC DEC.', shapes: []};
   assert.equal(readText(same), same);
@@ -65,7 +87,8 @@ test('readText adds the windows NOTAM Watch left unread, and only those', () => 
 
 test('one bounded area given as points becomes one polygon', () => {
   assert.deepEqual(joinedArea(HN240), [{kind: 'polygon', points: HN240.shapes.map(s => s.points[0]), joined: true}]);
-  const cn = {text: '粤航警871/26，南海，“南洋新船236”在以下五点连线水域范围进行试航活动', shapes: HN240.shapes};
+  const cn = {text: '粤航警871/26，南海，“南洋新船236”在以下五点连线水域范围进行试航活动： （1）21-36-20.59N/113-16-23.39E；'
+    + '（2）21-27-47.83N/112-54-33.27E, （3）21-13-31.38N/113-0-19.33E，（4）21-23-37.03N/113-23-21.13E。希各航船注意。', shapes: HN240.shapes};
   assert.ok(joinedArea(cn));
   for (const text of [
     'MILITARY ACTIVITIES IN AREA A BOUNDED BY THE LINES JOINING 34-55N 119-14E, 34-55N 119-17E, 34-52N 119-17E AND AREA B BOUNDED BY 34-50N 119-10E',
@@ -76,7 +99,12 @@ test('one bounded area given as points becomes one polygon', () => {
   assert.equal(joinedArea({text: HN240.text, shapes: HN240.shapes.slice(0, 2)}), null, 'two points');
   assert.equal(joinedArea({text: HN240.text, shapes: [{kind: 'polygon', points: [[1, 1], [1, 2], [2, 2]]}, ...HN240.shapes]}), null, 'not all points');
   const inLine = [[20, 108], [20, 108.5], [20, 109]].map(p => ({kind: 'point', points: [p]}));
-  assert.equal(joinedArea({text: HN240.text, shapes: inLine}), null, 'no area');
+  assert.equal(joinedArea({text: HN240.text.replace('AND 19-50N 108-33E ', ''), shapes: inLine}), null, 'no area');
+  // a fifth position in the text (here a reference point) that is not one of the four points
+  assert.equal(joinedArea({text: HN240.text.replace('ENTERING', 'CENTRE 19-55N 108-43E. ENTERING'), shapes: HN240.shapes}), null, 'latitudes and points differ');
+  // vertices out of boundary order: the ring crosses itself
+  const bowtie = [[19.8, 108.5], [20.0, 108.9], [20.0, 108.5], [19.9, 108.9]].map(p => ({kind: 'point', points: [p]}));
+  assert.equal(joinedArea({text: HN240.text, shapes: bowtie}), null, 'crossing ring');
 });
 
 test('build: both windows, the polygon and the count of windows read from the text', () => {
