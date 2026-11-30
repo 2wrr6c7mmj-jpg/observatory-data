@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T08:10:59Z",
+ "generated_utc": "2026-11-30T10:25:38Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1202,7 +1202,7 @@
    "lat": 40.81748,
    "lon": 100.21939,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/f3f201cd-0ff9-4ff7-9aaa-1d22c399c75a/",
-   "slug": null,
+   "slug": "kinetica-2-spacesail-polar-group-17",
    "event_index": null
   },
   {
@@ -1220,7 +1220,7 @@
    "lat": 28.247059,
    "lon": 102.029008,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/711de6bc-f755-475b-a12f-ec5240da3a11/",
-   "slug": null,
+   "slug": "long-march-2c-yaogan-51-07-to-09",
    "event_index": 22
   },
   {
@@ -1238,7 +1238,7 @@
    "lat": 40.969117,
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e91d1da2-819b-4523-95bf-39ac7daa871d/",
-   "slug": null,
+   "slug": "ceres-2-4-satellites",
    "event_index": null
   },
   {
@@ -1256,7 +1256,7 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a2423132-f965-423f-8b03-6891b775dc54/",
-   "slug": null,
+   "slug": "long-march-12-satnet-leo-group-29",
    "event_index": null
   },
   {
@@ -1274,7 +1274,7 @@
    "lat": 40.960482,
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/d66590ab-b273-47ff-b85a-608b62851b4b/",
-   "slug": null,
+   "slug": "long-march-2d-cas-pathfinder-1",
    "event_index": null
   },
   {
@@ -1292,7 +1292,7 @@
    "lat": 51.884395,
    "lon": 128.333932,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/bff2fc91-eddd-4dfc-af26-ac0674cfab4d/",
-   "slug": null,
+   "slug": "soyuz-21bfregat-m-mka-kinosputnik-koen-and-others",
    "event_index": null
   },
   {
@@ -1310,7 +1310,7 @@
    "lat": 38.863128,
    "lon": 111.589567,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e0a11eb1-0bda-4872-b36b-140247fd5c60/",
-   "slug": null,
+   "slug": "long-march-2d-shijian-24",
    "event_index": null
   },
   {
@@ -1328,7 +1328,7 @@
    "lat": 19.597275,
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a2975167-7c6f-4403-99e1-b40df17c8140/",
-   "slug": null,
+   "slug": "long-march-8a-satnet-leo-group-30",
    "event_index": null
   },
   {
@@ -1346,7 +1346,7 @@
    "lat": 40.957893,
    "lon": 100.290944,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/c9605b67-8a53-4239-a8ae-577fe3b79799/",
-   "slug": null,
+   "slug": "long-march-2fg-shenzhou-24",
    "event_index": 34
   },
   {
@@ -1364,7 +1364,7 @@
    "lat": 28.247059,
    "lon": 102.029008,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4/",
-   "slug": null,
+   "slug": "long-march-2d-yaogan-49-group-01",
    "event_index": 35
   },
   {
@@ -1382,7 +1382,7 @@
    "lat": 38.8583,
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a6421db3-7c8a-4cf7-a659-cec195140f7f/",
-   "slug": null,
+   "slug": "long-march-6a-yaogan-50-04",
    "event_index": 37
   },
   {
@@ -1400,7 +1400,7 @@
    "lat": 38.86913,
    "lon": 111.57956,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/",
-   "slug": null,
+   "slug": "long-march-6c-4-satellites",
    "event_index": 38
   },
   {
@@ -1418,7 +1418,7 @@
    "lat": 21.133333,
    "lon": 112.683333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/",
-   "slug": null,
+   "slug": "kinetica-1-unknown-payload",
    "event_index": null
   },
   {
@@ -1436,7 +1436,7 @@
    "lat": 40.969117,
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
-   "slug": null,
+   "slug": "kuaizhou-11-unknown-payload",
    "event_index": null
   },
   {
@@ -1454,7 +1454,7 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
-   "slug": null,
+   "slug": "long-march-12-satnet-leo-group-tbd",
    "event_index": 43
   },
   {
@@ -1472,7 +1472,7 @@
    "lat": 36.676794,
    "lon": 121.235103,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/4ca86de3-2ff8-4fd3-a22c-35b7fc618610/",
-   "slug": null,
+   "slug": "gravity-2-demo-flight",
    "event_index": null
   },
   {
@@ -1490,7 +1490,7 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/84f8dd64-8146-45e1-b34c-7df662a59c65/",
-   "slug": null,
+   "slug": "hyperbola-3-demo-flight",
    "event_index": null
   },
   {
@@ -1508,7 +1508,7 @@
    "lat": 19.610019,
    "lon": 110.944443,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/8d2a11e2-51e3-4841-a616-d41589373025/",
-   "slug": null,
+   "slug": "long-march-10a-demo-flight",
    "event_index": null
   },
   {
@@ -1526,7 +1526,7 @@
    "lat": 33.216667,
    "lon": 126.366667,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/9e27a1ed-e81a-4918-b32b-0380cf3a9f8f/",
-   "slug": null,
+   "slug": "mir-demo-flight",
    "event_index": null
   },
   {
@@ -1544,7 +1544,7 @@
    "lat": 36.664312,
    "lon": 121.188333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a8d8d683-3ab0-40ab-beb0-e66bb55afd91/",
-   "slug": null,
+   "slug": "nebula-1-demo-flight",
    "event_index": null
   },
   {
@@ -1598,7 +1598,7 @@
    "lat": 40.891596,
    "lon": 100.217289,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/dc570565-4dcf-4ab9-8174-bf88efef477f/",
-   "slug": null,
+   "slug": "long-march-12a-flight-2",
    "event_index": null
   },
   {
@@ -1616,7 +1616,7 @@
    "lat": 30.400938,
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/",
-   "slug": null,
+   "slug": "h3-30-igs-optical-diversification-1",
    "event_index": null
   },
   {
@@ -1634,7 +1634,7 @@
    "lat": 33.544224,
    "lon": 135.889502,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
-   "slug": null,
+   "slug": "kairos-jsdf-sda-demonstration-satellite",
    "event_index": null
   }
  ]
