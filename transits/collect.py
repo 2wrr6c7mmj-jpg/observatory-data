@@ -143,7 +143,7 @@ def main(argv=None) -> int:
             skipped += 1
             kind = "blocked" if state == "blocked" else "failed"
             stored["items"][key] = {"at": now, "ok": False, "skipped": kind, "url": doc["url"], "why": how[:100]}
-            samples.append((doc, f"skipped ({kind}: {how[:80]})", None))
+            samples.append((doc, f"skipped ({kind}: {how[:80]})", None, None))
             continue
         published = exrun.day_of(doc["publishedAt"]) if doc.get("publishedAt") else None
         t0 = time.time()
@@ -154,7 +154,7 @@ def main(argv=None) -> int:
             print(f"read failed: {doc['url']}: {e}", file=sys.stderr)
             failed += 1
             stored["items"][key] = {"at": now, "ok": False, "skipped": "read", "url": doc["url"], "why": str(e)[:100]}
-            samples.append((doc, f"read failed: {str(e)[:80]}", None))
+            samples.append((doc, f"read failed: {str(e)[:80]}", None, None))
             continue
         read_n += 1
         item = {"at": now, "ok": True, "url": doc["url"], "title": doc["title"][:200], "relevant": bool(res["relevant"])}
@@ -165,7 +165,7 @@ def main(argv=None) -> int:
             item["reason"] = res["reason"]
             reasons[res["reason"]] = reasons.get(res["reason"], 0) + 1
         stored["items"][key] = item
-        samples.append((doc, res, round(time.time() - t0, 1)))
+        samples.append((doc, res, round(time.time() - t0, 1), {k: raw.get(k) for k in ('strait', 'nation', 'dateText', 'dir', 'nShips', 'attributionQuote')}))
 
     cutoff = now - KEEP_ITEMS_DAYS * DAY
     items = {k: v for k, v in stored["items"].items() if v.get("at", 0) >= cutoff}
@@ -180,10 +180,10 @@ def main(argv=None) -> int:
     print(f"::notice title=transits collect::{json.dumps({k: last_run[k] for k in ('feed', 'new', 'read', 'relevant', 'skipped', 'failed', 'not_relevant_reasons', 'left')}, ensure_ascii=False)}")
     if a.probe:
         lines = []
-        for doc, res, secs in samples:
+        for doc, res, secs, rawv in samples:
             if isinstance(res, dict):
                 res = {"relevant": True, **{k: v for k, v in res["row"].items() if v is not None}} if res["relevant"] else res
-            lines.append(f"{doc['sourceName']} | {doc['title'][:80]} | {secs}s | {json.dumps(res, ensure_ascii=False)[:700]}")
+            lines.append(f"{doc['sourceName']} | {doc['title'][:80]} | {secs}s | {json.dumps(res, ensure_ascii=False)[:600]} | model: {json.dumps(rawv, ensure_ascii=False)[:300]}")
         print("::notice title=transits samples::" + "%0A".join(l.replace("\n", " ") for l in lines)[:9000])
     return 0
 
