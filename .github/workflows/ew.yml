@@ -8,7 +8,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['analysis/ew.py', 'analysis/exercises.json', 'docs/data/ew/src/**']
+    paths: ['analysis/ew.py', 'analysis/links.py', 'analysis/exercises.json', 'docs/data/ew/src/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Tests
-        run: python -m unittest tests.test_ew tests.test_ew2
+        run: python -m unittest tests.test_ew tests.test_ew2 tests.test_ew_links
       - name: Build
         run: python -m analysis.ew
       - name: Publish changed results

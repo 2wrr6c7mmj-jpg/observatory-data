@@ -1,6 +1,6 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-11-30T03:33:03Z",
+ "generated_utc": "2026-11-30T04:42:43Z",
  "as_of": "2026-11-30",
  "verdict": "normal",
  "layers": [
@@ -172,6 +172,17 @@
      "2026-11-29",
      46.0
     ]
+   ],
+   "links": [
+    {
+     "label": "台湾国防部の発表の一覧",
+     "url": "https://www.mnd.gov.tw/en/news/plaactlist/1",
+     "at": "2026-11-29"
+    },
+    {
+     "label": "PLA Activity Tracker",
+     "url": "https://pla-tracker.skyfaring.net/"
+    }
    ]
   },
   {
@@ -299,6 +310,12 @@
      "2026-11-29",
      35.0
     ]
+   ],
+   "links": [
+    {
+     "label": "PLA Activity Tracker",
+     "url": "https://pla-tracker.skyfaring.net/"
+    }
    ]
   },
   {
@@ -421,6 +438,17 @@
      "2026-10-30",
      41.0
     ]
+   ],
+   "links": [
+    {
+     "label": "台湾国防部の発表の一覧",
+     "url": "https://www.mnd.gov.tw/en/news/plaactlist/1",
+     "at": "2026-11-30"
+    },
+    {
+     "label": "PLA Activity Tracker",
+     "url": "https://pla-tracker.skyfaring.net/"
+    }
    ]
   },
   {
@@ -549,6 +577,17 @@
      "2026-11-29",
      68.0
     ]
+   ],
+   "links": [
+    {
+     "label": "台湾国防部の発表の一覧",
+     "url": "https://www.mnd.gov.tw/en/news/plaactlist/1",
+     "at": "2026-11-29"
+    },
+    {
+     "label": "PLA Activity Tracker",
+     "url": "https://pla-tracker.skyfaring.net/"
+    }
    ]
   },
   {
@@ -669,6 +708,12 @@
      "2026-11-26",
      22.0
     ]
+   ],
+   "links": [
+    {
+     "label": "海上保安庁の公表資料（2026年11月）",
+     "url": "https://www.kaiho.mlit.go.jp/mission/senkaku/data_R8_11.pdf"
+    }
    ]
   },
   {
@@ -795,6 +840,23 @@
      "2026-11-30",
      4.0
     ]
+   ],
+   "links": [
+    {
+     "label": "統合幕僚監部の公表資料",
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261127_01.pdf",
+     "at": "2026-11-27"
+    },
+    {
+     "label": "統合幕僚監部の公表資料",
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261126_01.pdf",
+     "at": "2026-11-26"
+    },
+    {
+     "label": "統合幕僚監部の公表資料",
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261124_01.pdf",
+     "at": "2026-11-24"
+    }
    ]
   },
   {
@@ -807,7 +869,8 @@
    "status": "collected",
    "score": 0,
    "value": null,
-   "note": "該当なし"
+   "note": "該当なし",
+   "links": []
   },
   {
    "layer": "strategic",
@@ -827,7 +890,14 @@
    "z": 10.32,
    "score": 1,
    "months": 24,
-   "note": "公表は翌月 7 日ごろとみなす。前月からの増えを直近 24 か月と比べる。金だけでは 1 点まで"
+   "note": "公表は翌月 7 日ごろとみなす。前月からの増えを直近 24 か月と比べる。金だけでは 1 点まで",
+   "links": [
+    {
+     "label": "国家外汇管理局「官方储备资产」",
+     "url": "https://www.safe.gov.cn/safe/whcb/index.html",
+     "at": "2026-10"
+    }
+   ]
   },
   {
    "layer": "strategic",
@@ -847,7 +917,14 @@
    "z": -1.44,
    "score": 0,
    "months": 24,
-   "note": "中国は原油の在庫を出していないため、備蓄の積み増しの代わりに輸入を見る。公表は約 3 か月後とみなす"
+   "note": "中国は原油の在庫を出していないため、備蓄の積み増しの代わりに輸入を見る。公表は約 3 か月後とみなす",
+   "links": [
+    {
+     "label": "JODI-Oil World Database",
+     "url": "https://www.jodidata.org/oil/",
+     "at": "2026-08"
+    }
+   ]
   },
   {
    "layer": "strategic",
@@ -974,6 +1051,13 @@
      "2026-11-30",
      1.0
     ]
+   ],
+   "links": [
+    {
+     "label": "推动依法治国和依规治党有机统一（权威访谈·学习贯彻党的二十届五中全会精神）",
+     "url": "https://paper.people.com.cn/rmrb/pc/content/202611/25/content_30192994.html",
+     "at": "2026-11-25"
+    }
    ]
   },
   {
@@ -986,7 +1070,8 @@
    "status": "collected",
    "value": null,
    "score": null,
-   "reason": "報道の語の収集が 30 日の窓を覆っていない（2026-11-25 から集め始めた。途中の穴も不明）"
+   "reason": "報道の語の収集が 30 日の窓を覆っていない（2026-11-25 から集め始めた。途中の穴も不明）",
+   "links": []
   },
   {
    "layer": "mobilization",
@@ -998,7 +1083,8 @@
    "status": "collected",
    "value": null,
    "score": null,
-   "reason": "報道の語の収集が 30 日の窓を覆っていない（2026-11-25 から集め始めた。途中の穴も不明）"
+   "reason": "報道の語の収集が 30 日の窓を覆っていない（2026-11-25 から集め始めた。途中の穴も不明）",
+   "links": []
   },
   {
    "layer": "mobilization",
@@ -1010,7 +1096,18 @@
    "status": "collected",
    "value": null,
    "score": 0,
-   "note": "JWLA-035：東アジアの語なし（料率は公開されないため、指定海域の有無で見る）"
+   "note": "JWLA-035：東アジアの語なし（料率は公開されないため、指定海域の有無で見る）",
+   "links": [
+    {
+     "label": "Joint War Committee JWLA-035（PDF）",
+     "url": "https://lmalloyds.com/wp-content/uploads/2026/09/JWLA-035-Black-Sea.pdf",
+     "at": "2026-11-25"
+    },
+    {
+     "label": "Joint War Committee Listed Areas",
+     "url": "https://lmalloyds.com/specialist-areas/underwriting/listed-areas/"
+    }
+   ]
   },
   {
    "layer": "deployment",
@@ -1137,6 +1234,12 @@
      "2026-11-24",
      6961.0
     ]
+   ],
+   "links": [
+    {
+     "label": "Global Fishing Watch",
+     "url": "https://globalfishingwatch.org/"
+    }
    ]
   },
   {
@@ -1264,6 +1367,12 @@
      "2026-11-24",
      8907.0
     ]
+   ],
+   "links": [
+    {
+     "label": "Global Fishing Watch",
+     "url": "https://globalfishingwatch.org/"
+    }
    ]
   },
   {
@@ -1277,7 +1386,13 @@
    "value": 0,
    "score": 0,
    "note": "7 日の障害 0 件、最長 0.0 時間（連江・金門・澎湖）",
-   "judged": false
+   "judged": false,
+   "links": [
+    {
+     "label": "IODA",
+     "url": "https://ioda.inetintel.cc.gatech.edu/"
+    }
+   ]
   },
   {
    "layer": "deployment",
@@ -1289,7 +1404,8 @@
    "status": "blocked",
    "value": null,
    "score": null,
-   "reason": "airplanes.live の API は事前の連絡（メール）が要り、規約の頁はボット対策で読めない（probe/ew2-robots、2026-11-25）。許可を得るまで集めない"
+   "reason": "airplanes.live の API は事前の連絡（メール）が要り、規約の頁はボット対策で読めない（probe/ew2-robots、2026-11-25）。許可を得るまで集めない",
+   "links": []
   }
  ],
  "category_ja": {

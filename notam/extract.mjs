@@ -15,6 +15,8 @@ import {classifyMaritimeActivity} from './vendor/maritime-activity.mjs';
 import {readSnapshotBytes, SNAPSHOT_LIMIT} from './vendor/snapshot-transport.mjs';
 
 const ORIGIN = 'https://notam-watch.pages.dev';
+// The aviation items have no URL of their own: FAA NOTAM Search is the place to read them (as notam/military.mjs).
+export const FAA_SEARCH = 'https://notams.aim.faa.gov/notamSearch/nsapp.html#/';
 const UA = 'observatory-data/1';
 
 export async function download(url, maxBytes, fetcher = fetch) {
@@ -57,6 +59,13 @@ export function cnClosure(item) {
   return CN_CLOSURE.test(String(item?.text ?? '')) && Number.isFinite(span) && span > 0 && span <= 4 * 3600000;
 }
 
+/** The publisher's page for an item (http(s) only); for aviation FAA NOTAM Search when the item names none. */
+export function sourceUrl(item, source) {
+  const url = typeof item?.sourceUrl === 'string' ? item.sourceUrl.trim() : '';
+  if (/^https?:\/\/[^\s/]+/i.test(url)) return url;
+  return source === 'aviation' ? FAA_SEARCH : null;
+}
+
 export function launchNotices(data) {
   const out = [];
   for (const [source, classify] of [['aviation', classifyAviationActivity], ['maritime', classifyMaritimeActivity]]) {
@@ -68,6 +77,7 @@ export function launchNotices(data) {
       out.push({
         key: `${source}:${item.id}`, source, id: item.id,
         authority: item.location ?? item.source ?? item.sourceId ?? null,
+        url: sourceUrl(item, source), location: item.location ?? null,
         start_utc: iso(item.start), end_utc: iso(item.end),
         evidence: evidence.filter(e => e.tag === 'launch').map(e => e.matched),
         shapes: shapes(item.shapes),

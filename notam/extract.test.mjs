@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {launchNotices} from './extract.mjs';
+import {FAA_SEARCH, launchNotices} from './extract.mjs';
 
 test('keeps launch notices from both sources with the shared rules', () => {
   const data = {
@@ -17,6 +17,26 @@ test('keeps launch notices from both sources with the shared rules', () => {
   assert.equal(out[0].start_utc, '2026-11-01T01:00:00Z');
   assert.deepEqual(out[0].shapes[0].points[0], [30.1235, 125.1]);
   assert.ok(out[0].evidence.length > 0);
+  assert.equal(out[0].location, 'ZSHA');
+  assert.equal(out[1].location, null);
+});
+
+test("keeps the publisher's URL of each notice (FAA NOTAM Search for aviation items without one)", () => {
+  const text = 'E) ROCKET DEBRIS FALL AREA';
+  const data = {
+    aviation: {items: [{id: 'A1', location: 'RJJJ', text, shapes: []}, {id: 'A2', text, shapes: [], sourceUrl: 'javascript:alert(1)'}]},
+    maritime: {items: [
+      {id: 'M1', text, shapes: [], sourceUrl: 'https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260486&LANG=JP'},
+      {id: 'M2', text, shapes: []},
+      {id: 'M3', text, shapes: [], sourceUrl: 'ftp://example.test/x'},
+    ]},
+  };
+  const out = launchNotices(data);
+  assert.deepEqual(out.map(n => [n.id, n.url, n.location]), [
+    ['A1', FAA_SEARCH, 'RJJJ'], ['A2', FAA_SEARCH, null],
+    ['M1', 'https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260486&LANG=JP', null],
+    ['M2', null, null], ['M3', null, null],
+  ]);
 });
 
 test("keeps China's short surface-to-unlimited closures, which name no launch", () => {
