@@ -28,6 +28,24 @@ class Forecast(unittest.TestCase):
         self.assertIn("隔年の機会6回のうち5回", c["basis"])
         self.assertEqual(F.forecast(occ, date(2027, 10, 1)), [], "not in the off year")
 
+    def test_evidence_gives_the_occurrences_used_with_their_urls(self):
+        rs = [{"name": "Keen Sword", "start": "2016-10-30", "sourceUrls": ["https://www.mod.go.jp/2016.html"]},
+              {"name": "Keen Sword", "start": "2018-10-29", "sourceUrls": ["https://observatory-watch.pages.dev/x", "https://www.mod.go.jp/2018.html"]},
+              {"name": "Keen Sword", "start": "2018-11-05", "sourceUrls": ["https://www.mod.go.jp/later.html"]},
+              {"name": "Keen Sword", "start": "2020-10-26", "sources": [{"url": "https://www.navy.mil/2020"}]},
+              {"name": "Keen Sword", "start": "2022-10-28", "sources": [{"url": "javascript:x"}]},
+              {"name": "Keen Sword", "start": "2024-10-23", "sources": ["https://github.com/o/r"]}]
+        urls = {}
+        occ = F.occurrences(rs, urls)
+        self.assertEqual(occ, F.occurrences(rs))
+        c = F.forecast(occ, date(2026, 10, 1), urls)[0]
+        self.assertEqual(c["evidence"], [
+            {"year": 2024, "start": "2024-10-23", "url": None}, {"year": 2022, "start": "2022-10-28", "url": None},
+            {"year": 2020, "start": "2020-10-26", "url": "https://www.navy.mil/2020"},
+            {"year": 2018, "start": "2018-10-29", "url": "https://www.mod.go.jp/2018.html"},
+            {"year": 2016, "start": "2016-10-30", "url": "https://www.mod.go.jp/2016.html"}])
+        self.assertTrue(all(e["url"] is None for e in F.forecast(occ, date(2026, 10, 1))[0]["evidence"]))
+
     def test_too_few_years_or_no_season_is_not_called(self):
         few = F.occurrences(rows("Ulchi Freedom Shield", ["2016-08-22", "2017-08-21", "2018-08-20", "2019-08-19"]))
         self.assertEqual(F.forecast(few, date(2026, 8, 1)), [])

@@ -63,6 +63,31 @@ class Inference(unittest.TestCase):
         self.assertEqual((h["notices"]["k"]["first_seen_utc"], h["notices"]["k"]["last_seen_utc"]),
                          ("2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z"))
 
+    def test_backfill_gives_old_notices_their_publisher_url_and_location(self):
+        kaiho = "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260486&LANG=JP"
+        h = {"notices": {
+            "maritime:NAVAREA XI 26-0486": {"key": "maritime:NAVAREA XI 26-0486", "source": "maritime"},
+            "maritime:M2": {"key": "maritime:M2", "source": "maritime"},
+            "maritime:M3": {"key": "maritime:M3", "source": "maritime", "url": "https://kept.example/"},
+            "maritime:M4": {"key": "maritime:M4", "source": "maritime"},
+            "aviation:P5747/26": {"key": "aviation:P5747/26", "source": "aviation", "authority": "RJJJ"},
+            "aviation:A1": {"key": "aviation:A1", "source": "aviation", "authority": "ZBPE"},
+        }}
+        military = {"items": [
+            {"key": "maritime:NAVAREA XI 26-0486", "issuer": {"code": None}, "source": {"url": kaiho}},
+            {"key": "maritime:M3", "source": {"url": "https://other.example/"}},
+            {"key": "maritime:M4", "source": {"url": "javascript:alert(1)"}},
+            {"key": "aviation:P5747/26", "issuer": {"code": "RJJJ"}, "source": {"url": L.FAA_SEARCH}},
+        ]}
+        n = L.backfill_links(h, military)["notices"]
+        self.assertEqual(n["maritime:NAVAREA XI 26-0486"]["url"], kaiho)
+        self.assertNotIn("url", n["maritime:M2"])
+        self.assertEqual(n["maritime:M3"]["url"], "https://kept.example/")
+        self.assertNotIn("url", n["maritime:M4"])
+        self.assertEqual((n["aviation:P5747/26"]["url"], n["aviation:P5747/26"]["location"]), (L.FAA_SEARCH, "RJJJ"))
+        self.assertEqual((n["aviation:A1"]["url"], n["aviation:A1"]["location"]), (L.FAA_SEARCH, "ZBPE"))
+        self.assertEqual(L.backfill_links({"notices": {}}, None), {"notices": {}})
+
 
 if __name__ == "__main__":
     unittest.main()

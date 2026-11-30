@@ -28,6 +28,17 @@ class Board(unittest.TestCase):
         self.assertEqual([n["id"] for n in g["notices"]], ["LN1", "LN2"])
         self.assertEqual((g["start"], g["end"]), ("2026-11-23", "2026-11-27"))
 
+    def test_notices_carry_their_url_and_the_fir_of_aviation_notams(self):
+        av = notice("aviation:A1/26", None, "CN", "military", "2026-11-23T00:00:00Z", "2026-11-26T00:00:00Z", DL)
+        av["issuer"] = {"code": "ZYSH", "name": None, "country": "CN"}
+        av["source"] = {"url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/"}
+        mar = notice("maritime:LN1", "大连海事局", "CN", "firing", "2026-11-23T00:00:00Z", "2026-11-26T00:00:00Z", DL)
+        mar["source"] = {"url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1.html"}
+        b = B.build({"events": []}, {"items": [av, mar]}, {}, TODAY)
+        got = sorted((n["id"], n["url"], n["location"]) for g in b["items"] for n in g["notices"])
+        self.assertEqual(got, [("A1/26", "https://notams.aim.faa.gov/notamSearch/nsapp.html#/", "ZYSH"),
+                               ("LN1", "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1.html", None)])
+
     def test_events_in_window_with_nearby_notices_and_no_accidents_or_far_areas(self):
         ev = lambda i, **k: {"id": i, "name": i, "countries": ["中国"], "region": "yellow-sea", "lat": 38.5, "lon": 121.0,
                              "start": "2026-11-25", "end": "2026-11-27", **k}
@@ -55,6 +66,10 @@ class Board(unittest.TestCase):
         self.assertEqual(b["items"][0]["kind"], "forecast")
         self.assertEqual(b["items"][0]["countries"], ["日本", "米国"])
         self.assertEqual(b["counts"], {"event": 0, "notice": 0, "forecast": 1})
+        self.assertEqual(b["items"][0]["evidence"], [])
+        ev = [{"year": 2024, "start": "2024-10-23", "url": "https://www.mod.go.jp/2024.html"}]
+        b = B.build({"events": []}, {"items": []}, {"calls": [dict(fc["calls"][0], evidence=ev)]}, TODAY)
+        self.assertEqual(b["items"][0]["evidence"], ev)
 
 
 if __name__ == "__main__":

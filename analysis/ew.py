@@ -18,6 +18,9 @@ import os
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urlsplit
+
+from analysis.links import cap, link
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'docs', 'data')
@@ -251,16 +254,14 @@ def reported_by(e, at):
     return datetime.fromtimestamp(fr / 1000, tz=timezone.utc).date() <= at
 
 
-def exercise_indicator(as_of, named, events):
-    """展開層：演習の告知・報道。名前つきの大規模演習の期間なら 3、確度「高」の中国の演習なら 2、「中」なら 1。
-
-    exercises の公開が始まる前（EXERCISES_SINCE）は確かめていないので null。報道が at より後の事象は使わない。"""
+def exercise_pick(as_of, named, events):
+    """exercise_indicator の点の元：('named', 名前つきの演習) か ('event', 事象)、無ければ (None, None)。"""
     for e in named:
         if d(e['start']) <= as_of <= d(e['end']) + timedelta(days=1):
-            return {'score': 3, 'value': None, 'note': f"名前つきの大規模演習：{e['name']}"}
+            return 'named', e
     if as_of < EXERCISES_SINCE:
-        return {'score': None, 'value': None, 'reason': f'演習の収集は {EXERCISES_SINCE.isoformat()} から'}
-    best, note = 0, '該当なし'
+        return None, None
+    best, pick = 0, None
     for e in events:
         if '中国' not in (e.get('countries') or []) or not e.get('start'):
             continue
@@ -271,8 +272,23 @@ def exercise_indicator(as_of, named, events):
             continue
         s = {'高': 2, '中': 1}.get(e.get('confidence'), 0)
         if s > best:
-            best, note = s, f"{e.get('titleJa') or e.get('name')}（確度 {e.get('confidence')}）"
-    return {'score': best, 'value': None, 'note': note}
+            best, pick = s, e
+    return ('event', pick) if pick else (None, None)
+
+
+def exercise_indicator(as_of, named, events):
+    """展開層：演習の告知・報道。名前つきの大規模演習の期間なら 3、確度「高」の中国の演習なら 2、「中」なら 1。
+
+    exercises の公開が始まる前（EXERCISES_SINCE）は確かめていないので null。報道が at より後の事象は使わない。"""
+    kind, e = exercise_pick(as_of, named, events)
+    if kind == 'named':
+        return {'score': 3, 'value': None, 'note': f"名前つきの大規模演習：{e['name']}"}
+    if as_of < EXERCISES_SINCE:
+        return {'score': None, 'value': None, 'reason': f'演習の収集は {EXERCISES_SINCE.isoformat()} から'}
+    if kind is None:
+        return {'score': 0, 'value': None, 'note': '該当なし'}
+    return {'score': {'高': 2, '中': 1}[e.get('confidence')], 'value': None,
+            'note': f"{e.get('titleJa') or e.get('name')}（確度 {e.get('confidence')}）"}
 
 
 # ---- ew-2：戦略層・動員層・展開層の追加の源（collectors/ew2.py、docs/data/ew/src/）----
@@ -558,6 +574,99 @@ def false_alarms(series, named, events, as_of, days=730, margin=7):
                     '名前の無い演習・示威行動も「演習」に入るので、すべてが誤報とは限らない。「不明」の日は分母に入れない'}
 
 
+# ---- 元の公表元へのリンク（indicators.json の各指標の links）----
+# 各指標の点の元になった公表を、最大 5 件の {label, url, at?} で出す。外部の公表元の URL だけを通す（analysis/links.py）。
+# 項目ごとの URL が無い公表元（金・原油・GFW・IODA）は入口を出す。
+
+PLA_TRACKER = 'https://pla-tracker.skyfaring.net/'
+MND_LIST = 'https://www.mnd.gov.tw/en/news/plaactlist/1'   # collectors/taiwan_mnd.py の一覧。リンクを置くだけで取りに行かない
+
+
+def load_link_refs():
+    """リンクの元：国防部の日報・海保の月の PDF（日ごと）と、統幕の公表資料（航過日・公表日ごと）。"""
+    mnd = {d(r['report_date']): r['source_url'] for r in read_csv('taiwan-mnd/daily.csv')
+           if r.get('format') == 'around-taiwan' and r.get('source_url')}
+    jcg = {d(r['date']): r['source_url'] for r in read_csv('jcg-senkaku/daily.csv') if r.get('source_url')}
+    jso = [(d(r['date']), d(r['pub_date']), r['url']) for r in read_csv('jso/passages.csv')
+           if r.get('nation') == 'CN' and r.get('date') and r.get('pub_date') and r.get('url')]
+    return {'mnd': mnd, 'jcg': jcg, 'jso': jso}
+
+
+def _days(ind, as_of, days=WINDOW):
+    end = d(ind['as_of']) if ind.get('as_of') else as_of
+    return [end - timedelta(days=i) for i in range(days)]
+
+
+SOURCE_NAMES = {'aspi.org.au': 'ASPI'}   # analysis/exercises.json の sources は URL だけ
+
+
+def _source_label(s):
+    url = s.get('url') if isinstance(s, dict) else s
+    host = (urlsplit(str(url or '')).hostname or '').lower()
+    named = next((v for k, v in SOURCE_NAMES.items() if host == k or host.endswith('.' + k)), None)
+    if isinstance(s, dict):
+        return s.get('sourceName') or named or s.get('source') or host, url
+    return named or host, url
+
+
+def _feed_links(doc, key, ind, days):
+    if not ind.get('as_of'):
+        return []
+    end = d(ind['as_of'])
+    items = [i for i in ((doc or {}).get('items') or {}).get(key, []) if end - timedelta(days=days) < d(i['date']) <= end]
+    return [link(i.get('title'), i.get('url'), i['date']) for i in reversed(items)]
+
+
+def indicator_links(ind, src, refs, named, events, as_of):
+    iid, e2 = ind['id'], src.get('ew2') or {}
+    out = []
+    if iid.startswith('pla-'):
+        reports = [link('台湾国防部の日報', refs['mnd'][day], day.isoformat()) for day in _days(ind, as_of) if day in refs['mnd']]
+        tracker = link('PLA Activity Tracker', PLA_TRACKER)
+        if iid == 'pla-crossings':
+            out = [tracker] + reports
+        else:
+            out = reports[:3] + ([] if reports else [link('台湾国防部の発表の一覧', MND_LIST, ind.get('as_of'))]) + [tracker]
+    elif iid == 'senkaku':
+        out = [link(f'海上保安庁の公表資料（{day.year}年{day.month}月）', refs['jcg'][day]) for day in _days(ind, as_of) if day in refs['jcg']]
+    elif iid == 'jso-transits':
+        days = set(_days(ind, as_of))
+        rows = sorted((r for r in refs['jso'] if r[0] in days and r[1] <= as_of), key=lambda r: r[1], reverse=True)
+        out = [link('統合幕僚監部の公表資料', url, pub.isoformat()) for _, pub, url in rows]
+    elif iid == 'exercises':
+        kind, e = exercise_pick(as_of, named, events)
+        if e:
+            out = [link(*_source_label(x)) for x in e.get('sources') or []]
+    elif iid in ('gold', 'oil-imports'):
+        doc = e2.get('gold' if iid == 'gold' else 'oil') or {}
+        name = '国家外汇管理局「官方储备资产」' if iid == 'gold' else 'JODI-Oil World Database'
+        out = [link(name, doc.get('url'), ind.get('month'))]
+    elif iid == 'rhetoric':
+        heads = ((e2.get('rmrb') or {}).get('days') or {})
+        out = [link(h.get('title'), h.get('url'), day.isoformat())
+               for day in _days(ind, as_of) for h in heads.get(day.isoformat(), []) if HOSTILE.search(h.get('title') or '')]
+        out = out or [link('人民日報 電子版', (e2.get('rmrb') or {}).get('url'))]
+    elif iid in ('mobilization-drills', 'conscription'):
+        out = _feed_links(e2.get('feed'), 'mobilization' if iid == 'mobilization-drills' else 'conscription', ind, 30)
+    elif iid == 'war-risk':
+        j = e2.get('jwc') or {}
+        known = sorted(((k, v) for k, v in (j.get('circulars') or {}).items() if d(v['first_seen']) <= as_of), key=lambda x: x[0])
+        out = ([link(f'Joint War Committee {known[-1][0]}（PDF）', known[-1][1].get('url'), known[-1][1].get('first_seen'))] if known else []) + \
+              [link('Joint War Committee Listed Areas', j.get('url'))]
+    elif iid == 'cables':
+        fc = feed_event(e2.get('feed'), 'cables', as_of, days=7)
+        out = [link('IODA', (e2.get('ioda') or {}).get('url'))] + _feed_links(e2.get('feed'), 'cables', fc, 7)
+    elif iid.startswith('ferries-'):
+        out = [link('Global Fishing Watch', (e2.get('ferries') or {}).get('url'))]
+    return cap(out)
+
+
+def add_links(inds, src, refs, named, events, as_of):
+    for i in inds:
+        i['links'] = indicator_links(i, src, refs, named, events, as_of)
+    return inds
+
+
 def write_if_changed(name, payload):
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name)
@@ -584,7 +693,7 @@ def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     series, named, events = load_inputs()
     as_of = d(argv[0]) if argv else datetime.now(timezone.utc).date()
-    inds = build_indicators(series, named, events, as_of)
+    inds = add_links(build_indicators(series, named, events, as_of), series, load_link_refs(), named, events, as_of)
     now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     current = {'version': VERSION, 'generated_utc': now, 'as_of': as_of.isoformat(),
                **judge(inds), 'indicators': inds, 'category_ja': CATEGORY_JA}
