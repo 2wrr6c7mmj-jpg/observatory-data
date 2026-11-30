@@ -88,6 +88,31 @@ class Inference(unittest.TestCase):
         self.assertEqual((n["aviation:A1"]["url"], n["aviation:A1"]["location"]), (L.FAA_SEARCH, "ZBPE"))
         self.assertEqual(L.backfill_links({"notices": {}}, None), {"notices": {}})
 
+    def test_notices_of_a_launching_country_get_only_its_own_sites(self):
+        from notam import launch_zones as Z
+        a = {"key": "aviation:A6229/26", "id": "A6229/26", "source": "aviation", "start_utc": "2026-11-27T12:51:00Z", "end_utc": "2026-11-27T13:37:00Z",
+             "evidence": ["cn-closure"], "first_seen_utc": "2026-11-27T00:00:00Z",
+             "shapes": [{"kind": "polygon", "points": [[36.2308, 101.9236], [35.7197, 102.1872], [35.3953, 101.2483], [35.905, 100.9847]]}],
+             "text": "A6229/26 NOTAMN Q)ZLHW/QRTCA/IV/BO/W/000/999/ A)ZLHW E) ALL ACFT ARE FORBIDDEN TO FLY INTO THE AREA"}
+        b = {"key": "aviation:A6107/26", "id": "A6107/26", "source": "aviation", "start_utc": "2026-11-27T12:53:00Z", "end_utc": "2026-11-27T13:15:00Z",
+             "evidence": ["cn-closure"], "first_seen_utc": "2026-11-27T00:00:00Z",
+             "shapes": [{"kind": "polygon", "points": [[38.1333, 107.9333], [37.95, 108.0], [37.85, 107.55], [38.0333, 107.4833]]}],
+             "text": "A6107/26 NOTAMN Q)ZLHW/QRDCA/IV/BO/W/000/999/3800N10745E012 A)ZLHW E) A TEMPORARY DANGER AREA ESTABLISHED"}
+        ns = [Z.normalise(n) for n in (a, b)]
+        self.assertEqual({n["country"] for n in ns}, {"CN"})
+        ev = L.events(ns)
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(L.SITES[ev[0]["site"]][2], "CN")   # once 西海（東倉里）, North Korea
+        self.assertEqual(ev[0]["site"], "太原")              # Long March 6A, Taiyuan, 2026-11-27 13:05 UTC (Launch Library 2)
+        # one Chinese MSA warning in the East China Sea: the nearest Chinese site, never 済州沖 (South Korea)
+        m = {"key": "maritime:沪航警561/26", "id": "沪航警561/26", "source": "maritime", "country": "CN", **notice("x", (31.2, 123.7))}
+        self.assertEqual(L.infer_site([(31.2, 123.7)], L.site_countries([m]))["site"], "海陽（海上発射）")
+        self.assertEqual(L.infer_site([(31.2, 123.7)])["site"], "済州沖（海上発射）")
+        # Japan and the Philippines publish other countries' downrange areas: they do not decide; two launching countries: none
+        self.assertIsNone(L.site_countries([{"country": "JP"}, {"country": "PH"}, {}]))
+        self.assertEqual(L.site_countries([{"country": "KR"}, {"country": "JP"}]), {"KR"})
+        self.assertEqual(L.infer_site([(31.2, 123.7)], L.site_countries([{"country": "CN"}, {"country": "KR"}])), {"method": "none"})
+
 
 if __name__ == "__main__":
     unittest.main()
