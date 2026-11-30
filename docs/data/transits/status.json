@@ -1,0 +1,44 @@
+{
+ "built_utc": "2026-11-30T19:22:56Z",
+ "events": 0,
+ "by_strait": {},
+ "by_year": {},
+ "by_reporter": {},
+ "by_confidence": {
+  "高": 0,
+  "中": 0,
+  "低": 0
+ },
+ "by_origin": {},
+ "with_jso_before": 0,
+ "with_jso_after": 0,
+ "latest_date": null,
+ "ledger_rows": 0,
+ "ledger_kept": 0,
+ "auto_rows": 0,
+ "auto_kept": 0,
+ "merged": 0,
+ "dropped_as_jso": [],
+ "unknown_classes": {},
+ "dropped_count": 0,
+ "dropped": [],
+ "jso_passages_with_hulls": 1041,
+ "auto_last_run": {
+  "at": 1796066574613,
+  "generated_utc": "2026-11-30T19:22:55Z",
+  "model": "unsloth/Qwen3-8B-GGUF:Q4_K_M",
+  "feed": {
+   "records": 800,
+   "candidates": 0
+  },
+  "new": 0,
+  "read": 0,
+  "relevant": 0,
+  "skipped": 0,
+  "failed": 0,
+  "not_relevant_reasons": {},
+  "bodies": {},
+  "minutes": 0.0,
+  "left": 0
+ }
+}
