@@ -277,11 +277,8 @@ def exercise_indicator(as_of, named, events):
 
 # ---- ew-2：戦略層・動員層・展開層の追加の源（collectors/ew2.py、docs/data/ew/src/）----
 
-YARDS = {'LXD': '広州・龍穴島', 'HDZ': '上海・滬東中華', 'SJN': '上海・長興島'}   # .github/workflows/ew-yards.yml
 MONTHS_BASE = 24      # 月次の平常値に使う月数
 MIN_MONTHS = 12
-SAMPLE_DAYS = 30      # 衛星の数（まばらな標本）を平均する日数
-MIN_SAMPLE_WINDOWS = 6
 HOSTILE = re.compile(r'台独|分裂|外部势力|惩戒|反制|亮剑|备战|打仗|斗争|统一|武力')
 RMRB_SINCE_NOTE = '人民日報 1〜4 版の見出しのうち、台湾・闘争・備戦の語（台独・分裂・外部势力・惩戒・反制・亮剑・备战・打仗・斗争・统一・武力）を含む数'
 
@@ -318,33 +315,6 @@ def assess_monthly(months, as_of, lag_days, diff=False, max_age_days=45):
             'z': round(z, 2), 'score': score_from_z(z), 'months': len(base)}
 
 
-def assess_samples(samples, as_of):
-    """まばらな標本（衛星の撮影ごとの数）。直近 SAMPLE_DAYS 日の平均を、それより前の 1 年の SAMPLE_DAYS 日ごとの平均と比べる。"""
-    def mean_in(end):
-        xs = [v for k, v in samples.items() if end - timedelta(days=SAMPLE_DAYS) < k <= end]
-        return sum(xs) / len(xs) if xs else None
-    v = mean_in(as_of)
-    if v is None:
-        return {'value': None, 'z': None, 'score': None, 'reason': f'直近 {SAMPLE_DAYS} 日の撮影が無い'}
-    base = []
-    end = as_of - timedelta(days=SAMPLE_DAYS)
-    while end > as_of - timedelta(days=BASE_DAYS):
-        m = mean_in(end)
-        if m is not None:
-            base.append(m)
-        end -= timedelta(days=SAMPLE_DAYS)
-    if len(base) < MIN_SAMPLE_WINDOWS:
-        return {'value': round(v, 1), 'z': None, 'score': None, 'reason': f'平常値を作る期間が足りない（{len(base)}、要 {MIN_SAMPLE_WINDOWS}）'}
-    med = median(base)
-    mad = median([abs(b - med) for b in base])
-    scale = max(1.4826 * mad, 0.15 * med, 1.0)
-    z = (v - med) / scale
-    q = sorted(base)
-    return {'value': round(v, 1), 'baseline_median': round(med, 1),
-            'band': [round(q[int(0.1 * (len(q) - 1))], 1), round(q[int(0.9 * (len(q) - 1))], 1)],
-            'z': round(z, 2), 'score': score_from_z(z)}
-
-
 def covered(spans, first_day, last_day):
     """Is every moment of the UTC days first_day..last_day inside the collected spans (ISO times)?
     A span written with dates only counts as whole days."""
@@ -365,31 +335,10 @@ def covered(spans, first_day, last_day):
 
 
 def load_ew2():
-    """docs/data/ew/src/ の各源と、衛星の数（sat/ の ship_counts.csv の馬尾造船所）。"""
+    """docs/data/ew/src/ の各源。"""
     src = {}
     for name in ('gold', 'oil', 'jwc', 'rmrb', 'feed', 'ioda', 'ferries'):
         src[name] = load_json(os.path.join(OUT, 'src', name + '.json'), None)
-    maw = {}
-    for r in read_csv('sat/ship_counts.csv'):
-        if r.get('site_id') == 'MAW' and r.get('acquired_utc') and (r.get('platform') or '').startswith('sentinel-1') \
-                and (float(r.get('coverage') or 0) >= 0.95):
-            a, b = int_or_none(r.get('len_100_200')), int_or_none(r.get('len_ge200'))
-            if a is not None and b is not None:
-                maw[d(r['acquired_utc'])] = a + b
-    src['maw'] = maw
-    yards = {}
-    for y in YARDS:
-        rows = read_csv(f'sat/ports/{y}/s1_scenes.csv')
-        def ver(r):   # (mask n, detector n): the numbers of '…-land-v<n>' and 'cfar-v<n>', compared as numbers
-            nums = [int(m.group(1)) if (m := re.search(r'v(\d+)$', r.get(k) or '')) else -1 for k in ('mask_version', 'detector_version')]
-            return tuple(nums)
-        newest = max(map(ver, rows)) if rows else None
-        rows = [r for r in rows if ver(r) == newest]   # one mask and detector version
-        yards[y] = {d(r['acquired_utc']): int_or_none(r.get('len_100_200')) + int_or_none(r.get('len_ge200'))
-                    for r in rows if r.get('acquired_utc') and r.get('result') == 'counted'
-                    and float(r.get('coverage') or 0) >= 0.95
-                    and int_or_none(r.get('len_100_200')) is not None and int_or_none(r.get('len_ge200')) is not None}
-    src['yards'] = yards
     rm = {}
     for day, heads in ((src.get('rmrb') or {}).get('days') or {}).items():
         rm[d(day)] = sum(1 for h in heads if HOSTILE.search(h.get('title') or ''))
@@ -402,6 +351,7 @@ def load_ew2():
 # 判定に入れない（表示だけの）指標。ew-2 の指標は 2026-11-28 に誤報の目安で確かめた：
 # 過去 730 日を 3 日おきに採点し、名前つきの演習の前後 7 日を除いた日で 2 点以上になった割合は
 # 金・原油・馬尾造船所・渤海の旅客船 0%、人民日報 0.9%、福建の旅客船 3.5%、海底ケーブル 10.1%。
+# 造船所の 100 m 以上の船（amphib-build）は 2026-11-30 に指標から外した（所有者の指示「造船所の欄は削除」）。
 # 兵站系（お金・人員・輸送）のカテゴリーが 2 つ同時に 2 点以上になった日は 0。
 # 海底ケーブルは展開層で「演習」を 1 割の日に出すので表示だけに残す。
 # 国防動員・徴兵・JWC は過去の記録が無く確かめられないが、収集の窓が埋まるまで null（不明）なので判定に入れても誤報にならない
@@ -458,18 +408,6 @@ def ew2_indicators(src, as_of, with_series=True):
         {'value': None, 'score': None, 'reason': 'データが無い'}
     out.append(item('strategic', 'oil-imports', '原油の輸入（千バレル/日）', 'money', 'JODI-Oil World Database', 'monthly', a,
                     note='中国は原油の在庫を出していないため、備蓄の積み増しの代わりに輸入を見る。公表は約 3 か月後とみなす'))
-    parts, notes, best = {}, [], None
-    for sid, name, samples in [('MAW', '福州・馬尾', src.get('maw', {}))] + [(k, v, (src.get('yards') or {}).get(k, {})) for k, v in YARDS.items()]:
-        last, at = lagged(samples, as_of, 35)
-        r = assess_samples(samples, at) if last else {'value': None, 'score': None, 'reason': 'データが無い'}
-        parts[sid] = {'name': name, 'value': r.get('value'), 'score': r.get('score'), 'z': r.get('z')}
-        notes.append(f"{name} {r.get('value') if r.get('value') is not None else '—'}" + (f"（{r['score']} 点）" if r.get('score') is not None else ''))
-        if r.get('score') is not None and (best is None or r['score'] > best['score']):
-            best = {**r, 'site': name}
-    a = best or {'value': None, 'score': None, 'reason': '平常値を作る期間が足りない（造船所 3 か所は 2026-12 から月 1 回）'}
-    out.append(item('strategic', 'amphib-build', '造船所の 100 m 以上の船（撮影ごとの数の 30 日平均、いちばん高い造船所）', 'transport',
-                    'Sentinel-1（sat/ の ship_counts と港のアーカイブ）', 'samples', a, parts=parts,
-                    note='；'.join(notes) + f'。Contains modified Copernicus Sentinel data [{as_of.year - 1}–{as_of.year}]'))
     last, at = lagged(src.get('rmrb_daily', {}), as_of, 2)
     a = assess_count(src.get('rmrb_daily', {}), at) if last else {'value': None, 'score': None, 'reason': 'データが無い'}
     out.append(item('strategic', 'rhetoric', '人民日報の要聞の見出しの台湾・闘争の語（7 日合計）', 'messaging', '人民日報 電子版（1〜4 版）',

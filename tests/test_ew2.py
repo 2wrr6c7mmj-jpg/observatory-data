@@ -140,13 +140,6 @@ class ScoringTest(unittest.TestCase):
         a = ew.assess_monthly({'2026-01': 1, '2026-02': 2}, date(2026, 6, 1), 7)
         self.assertIsNone(a['score'])
 
-    def test_samples(self):
-        s = {date(2026, 6, 30) - timedelta(days=6 * i): 4 for i in range(60)}
-        self.assertEqual(ew.assess_samples(s, date(2026, 6, 30))['score'], 0)
-        s.update({date(2026, 6, 30) - timedelta(days=i): 20 for i in range(0, 25, 6)})
-        self.assertEqual(ew.assess_samples(s, date(2026, 6, 30))['score'], 3)
-        self.assertIsNone(ew.assess_samples({}, date(2026, 6, 30))['score'])
-
     def test_down_direction(self):
         s = {date(2026, 6, 30) - timedelta(days=i): 100 for i in range(400)}
         for i in range(7):
@@ -233,15 +226,10 @@ class ScoringTest(unittest.TestCase):
         self.assertIsNone(ew.assess_monthly(months, date(2026, 6, 1), 7)['score'])
         self.assertIsNotNone(ew.assess_monthly(months, date(2026, 1, 20), 7)['score'])
 
-    def test_amphib_takes_the_highest_yard(self):
-        base = {date(2026, 6, 30) - timedelta(days=6 * i): 4 for i in range(60)}
-        hot = dict(base)
-        hot.update({date(2026, 6, 30) - timedelta(days=i): 20 for i in range(0, 25, 6)})
-        src = {'maw': base, 'yards': {'LXD': hot, 'HDZ': {}, 'SJN': base}}
-        a = {i['id']: i for i in ew.ew2_indicators(src, date(2026, 6, 30))}['amphib-build']
-        self.assertEqual((a['score'], a['site']), (3, '広州・龍穴島'))
-        self.assertIsNone(a['parts']['HDZ']['score'])
-        self.assertNotIn('judged', a)
+    def test_no_shipyard_indicator(self):
+        # 所有者の指示（2026-11-30）「造船所の欄は削除」：戦略層は金・原油・人民日報の 3 つ
+        ids = [i['id'] for i in ew.ew2_indicators({}, date(2026, 6, 30)) if i['layer'] == 'strategic']
+        self.assertEqual(ids, ['gold', 'oil-imports', 'rhetoric'])
 
     def test_alert_from_logistics(self):
         mk = lambda layer, cat, sc: {'layer': layer, 'id': f'{layer}{cat}{sc}', 'category': cat, 'score': sc, 'status': 'collected'}  # noqa: E731
