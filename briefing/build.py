@@ -244,16 +244,18 @@ FOCUS_EXTRA = 8           # 上位 limit 件に入らなかった重み 1〜4 �
 # 国営・党系メディアと研究機関、種別の分からない配信元は、1 源では採らない（ほかの配信元も報じて 2 源になれば出る）。
 SINGLE_CATEGORIES = ('military', 'conflict', 'alert')
 SINGLE_KINDS = ('通信社', '公共放送', '政府発表', '専門報道', '報道', '国際機関')
-SINGLE_EXTRA = 16         # 候補に足す 1 源の束の数（越えたぶんは件数だけ出す。重みごとに順番に取り、どの重みも落とさない）
+SINGLE_EXTRA = 24         # 候補に足す 1 源の束の数（越えたぶんは件数だけ出す。重みごとに順番に取り、どの重みも落とさない）
 # 部隊・艦艇・航空機の動き、演習、発射、配備の語。1 源の束は、機械の分類に加えて、この語が記事に出るものだけ採る
 # （配信元の分類だけで軍事になっている選挙・天気・祝電などを入れない）。警報の束は語を問わない。
 SINGLE_HINT = re.compile(
-    r'\b(?:carriers?|warships?|navy|naval|frigates?|destroyers?|submarines?|missiles?|drones?|fighter jets?|warplanes?|bombers?|'
-    r'troops|military|drills?|exercises?|live-fire|patrols?|coast guard|air force|army|adiz|incursions?|deploy(?:s|ed|ment|ments)?|'
-    r'commission(?:s|ed|ing)?|launch(?:es|ed)?)\b|(?-i:\bPLA\b)|'
-    r'共軍|解放軍|解放军|軍艦|军舰|海軍|海军|空軍|空军|陸軍|陆军|艦|舰|潛艦|潜艇|潜水艦|航母|空母|戰機|战机|軍機|军机|戦闘機|爆撃機|轟炸機|轰炸机|'
-    r'無人機|无人机|飛彈|导弹|導彈|ミサイル|演習|演习|演訓|军演|軍演|實彈|实弹|射撃|戰備|战备|警巡|巡航|哨戒|海警|海巡|領海|领海|領空|领空|'
-    r'防空識別|封鎖|封锁|水雷|機雷|発射|發射|发射|部隊|部队|配備|部署', re.I)
+    r'\b(?:carriers?|warships?|vessels?|ships?|fleets?|navy|naval|frigates?|destroyers?|submarines?|missiles?|rockets?|ballistic|hypersonic|'
+    r'warheads?|nuclear tests?|nuclear weapons?|drones?|aircraft|jets?|warplanes?|bombers?|sorties?|scrambl\w*|intercept\w*|airspace|'
+    r'troops|military|army|air force|coast guard|drills?|exercises?|war games|live-fire|patrols?|adiz|incursions?|blockades?|artillery|'
+    r'shell(?:s|ed|ing)|fire[sd]|firing|deploy(?:s|ed|ing|ment|ments)?|commission(?:s|ed|ing)|launch(?:es|ed|ing)?)\b|(?-i:\bPLA\b)|'
+    r'共軍|解放軍|解放军|自衛隊|海軍|海军|空軍|空军|陸軍|陆军|艦|舰|潛艦|潜艇|潜水艦|航母|空母|巡視船|戰機|战机|軍機|军机|軍用機|航空機|'
+    r'戦闘機|爆撃|轟炸|轰炸|無人機|无人机|気球|氣球|气球|飛彈|导弹|導彈|ミサイル|弾道|彈道|弹道|極超音速|高超音速|核実験|核試|核试|'
+    r'演習|演习|演訓|军演|軍演|實彈|实弹|射撃|射擊|射击|砲撃|炮擊|炮击|戦車|坦克|上陸|登陸|登陆|戰備|战备|警巡|巡航|巡邏|巡逻|哨戒|偵察|侦察|'
+    r'緊急発進|スクランブル|海警|海巡|領海|领海|領空|领空|防空識別|中間線|中線|中线|封鎖|封锁|水雷|機雷|発射|發射|发射|部隊|部队|配備', re.I)
 # 論評・解説・コラム（出来事の報道でないもの）は、1 源では採らない
 SINGLE_SKIP = re.compile(r'專欄|专栏|觀點|观点|社論|社论|社評|社评|評論|评论|分析|淺析|浅析|解讀|解读|コラム|社説|論説|'
                          r'\b(?:opinion|commentary|editorial|analysis|explainer)\b|what to watch', re.I)

@@ -485,6 +485,15 @@ class Single(unittest.TestCase):
         self.assertTrue(self.ok('kantei', '弾道ミサイルの発射について', codes=('KP', 'JP')))                          # 政府発表
         self.assertTrue(self.ok(title='注意喚起', category='alert'))             # 警報は語を問わない
 
+    def test_movement_words_in_the_headline_are_enough(self):
+        for t in ('Chinese vessels surround Scarborough Shoal', 'Chinese ships swarm Philippine island', 'Fleet of Chinese ships sails through Miyako Strait',
+                  'China sends hypersonic test', 'Russian Tu-95 sortie near Alaska', 'Japan scrambles jets after Chinese aircraft',
+                  'China conducts nuclear test', '航空自衛隊が緊急発進', '中国軍用機が接近', '共軍南海民主礁海空戰備警巡', '陸軍無人機評鑑'):
+            self.assertTrue(self.ok(title=t), t)
+        self.assertTrue(self.ok('yonhap', 'North Korea fires ballistic projectile', codes=('KP',)))
+        for t in ('European Commission meets on China', '核電公投通過', '全地域時々雲が多く', '金正恩、祝電'):   # 動きの語でないもの
+            self.assertFalse(self.ok(title=t), t)
+
     def test_single_is_refused(self):
         self.assertFalse(self.ok(codes=('IR', 'US')))                           # 重み 5（その他）
         self.assertFalse(self.ok(codes=('RU', 'UA')))                           # ウクライナ情勢
@@ -570,6 +579,28 @@ class SinglePublish(unittest.TestCase):
         rc, doc = self.run_script('globaltimes', '中国の空母が南シナ海へ戻る')
         self.assertEqual((doc['hold'], len(doc['events'])), (True, 0))
         self.assertIn('満たない', doc['dropped'][0]['reason'])
+
+    def test_single_source_alert_is_published_without_movement_words(self):
+        rc, doc = self.run_script('kantei', '注意の呼びかけ', category='alert', summary='notice')
+        self.assertEqual((doc['hold'], len(doc['events']), doc['events'][0]['category']), (False, 1, 'alert'))
+
+    def test_single_source_of_the_ukraine_situation_or_other_regions_is_held(self):
+        for scope, summary in (('UA', 'A Russian warship was hit near Ukraine.'), ('IR', 'An Iranian warship left port.')):
+            d = tempfile.mkdtemp()
+            doc = feed()
+            doc['records'].append({'id': 'c1c1c1c1c1c1c1c1', 'source': 'manilatimes', 'title': '軍艦の動き', 'titleJa': '軍艦の動き', 'summary': summary,
+                                   'url': 'https://e.com/s1', 'publishedAt': NOW - HOUR, 'category': 'military', 'scope': scope})
+            p, sp, out = os.path.join(d, 'feed.json'), os.path.join(d, 'script.json'), os.path.join(d, 'out')
+            with open(p, 'w') as f:
+                json.dump(doc, f)
+            with open(sp, 'w', encoding='utf-8') as f:
+                json.dump({'version': 1, 'events': [{'key': ['c1c1c1c1c1c1'], 'headline': '軍艦の動き', 'lines': ['軍艦が港を出ました。'],
+                                                     'category': 'military', 'map': {'countries': ['CN']}}]}, f, ensure_ascii=False)
+            with mock.patch.object(B, 'MIN_EVENTS', 1):
+                B.main(['--feed', p, '--script', sp, '--out', out, '--now-ms', str(NOW), '--no-audio'])
+            with open(os.path.join(out, 'latest.json'), encoding='utf-8') as f:
+                got = json.load(f)
+            self.assertEqual((got['hold'], len(got['events'])), (True, 0), scope)   # 台本で国や分類を指定しても、機械の重みで落ちる
 
     def test_single_source_outside_the_categories_is_held(self):
         rc, doc = self.run_script('manilatimes', '中国の外相が会談', category='diplomacy', summary='The foreign minister met his counterpart.')
