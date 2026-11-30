@@ -296,7 +296,35 @@ def exercise_indicator(as_of, named, events):
 MONTHS_BASE = 24      # 月次の平常値に使う月数
 MIN_MONTHS = 12
 HOSTILE = re.compile(r'台独|分裂|外部势力|惩戒|反制|亮剑|备战|打仗|斗争|统一|武力')
-RMRB_SINCE_NOTE = '人民日報 1〜4 版の見出しのうち、台湾・闘争・備戦の語（台独・分裂・外部势力・惩戒・反制・亮剑・备战・打仗・斗争・统一・武力）を含む数'
+# 意味の広い語は、前後 HOSTILE_CTX 字に台湾・軍の語があるときだけ数える（2026-11-30）。保存してある見出し 34,223 本で、
+# 统一は全国统一大市场・统一战线・有机统一・相统一・统一审议・统一俄罗斯党、斗争は反腐败斗争・扫黑除恶斗争・禁毒斗争・斗争精神、
+# 备战は五輪の备战、亮剑は法治亮剑、分裂は巴勒斯坦の结束分裂に当たっていた（164 本のうち 111 本）
+HOSTILE_CTX = 6
+# 统一・斗争 also count anywhere in a headline about the Taiwan question (解决台湾问题、实现统一; 在台湾问题上开展坚决斗争)
+HOSTILE_TAIWAN_WIDE = {'统一', '斗争'}
+HOSTILE_TAIWAN = re.compile(r'台湾|两岸|台海')
+HOSTILE_NEEDS = {
+    '统一': re.compile(r'(祖国|国家|和平|两岸|完全)统一|统一大业|统一进程'),
+    '斗争': re.compile(r'军事斗争|对台|对敌|台独|分裂|外部势力|霸权|反干涉|主权'),
+    '备战': re.compile(r'备战打仗|练兵备战|全军|部队|军队|军事|战备'),
+    '亮剑': re.compile(r'台独|独|敌|军|主权'),
+    '分裂': re.compile(r'台独|反分裂|分裂国家|分裂势力|分裂活动|分裂祖国|分裂行径'),
+}
+
+
+def hostile(title):
+    """見出しが台湾・闘争・備戦の語を含むか。意味の広い語（HOSTILE_NEEDS）は、前後の字に決まった語があるときだけ。"""
+    title = title or ''
+    for m in HOSTILE.finditer(title):
+        need = HOSTILE_NEEDS.get(m.group())
+        if need is None or need.search(title[max(0, m.start() - HOSTILE_CTX):m.end() + HOSTILE_CTX]) \
+                or (m.group() in HOSTILE_TAIWAN_WIDE and HOSTILE_TAIWAN.search(title)):
+            return True
+    return False
+
+
+RMRB_SINCE_NOTE = ('人民日報 1〜4 版の見出しのうち、台湾・闘争・備戦の語（台独・分裂・外部势力・惩戒・反制・亮剑・备战・打仗・斗争・统一・武力）を含む数。'
+                   '统一は祖国・国家・和平・两岸・完全统一と统一大业・统一进程、斗争・备战・亮剑・分裂は前後 6 字に台湾・軍・主権などの語がある見出しだけ')
 
 
 def month_end(ym):
@@ -357,7 +385,7 @@ def load_ew2():
         src[name] = load_json(os.path.join(OUT, 'src', name + '.json'), None)
     rm = {}
     for day, heads in ((src.get('rmrb') or {}).get('days') or {}).items():
-        rm[d(day)] = sum(1 for h in heads if HOSTILE.search(h.get('title') or ''))
+        rm[d(day)] = sum(1 for h in heads if hostile(h.get('title')))
     src['rmrb_daily'] = rm
     for z in ('fujian', 'bohai'):
         src['ferry_' + z] = {d(k): v for k, v in (((src.get('ferries') or {}).get('daily') or {}).get(z) or {}).items()}
@@ -644,15 +672,17 @@ def indicator_links(ind, src, refs, named, events, as_of):
     elif iid == 'rhetoric':
         heads = ((e2.get('rmrb') or {}).get('days') or {})
         out = [link(h.get('title'), h.get('url'), day.isoformat())
-               for day in _days(ind, as_of) for h in heads.get(day.isoformat(), []) if HOSTILE.search(h.get('title') or '')]
+               for day in _days(ind, as_of) for h in heads.get(day.isoformat(), []) if hostile(h.get('title'))]
         out = out or [link('人民日報 電子版', (e2.get('rmrb') or {}).get('url'))]
     elif iid in ('mobilization-drills', 'conscription'):
         out = _feed_links(e2.get('feed'), 'mobilization' if iid == 'mobilization-drills' else 'conscription', ind, 30)
     elif iid == 'war-risk':
         j = e2.get('jwc') or {}
-        known = sorted(((k, v) for k, v in (j.get('circulars') or {}).items() if d(v['first_seen']) <= as_of), key=lambda x: x[0])
-        out = ([link(f'Joint War Committee {known[-1][0]}（PDF）', known[-1][1].get('url'), known[-1][1].get('first_seen'))] if known else []) + \
-              [link('Joint War Committee Listed Areas', j.get('url'))]
+        # the list of Listed Areas first; then only the circulars that name an East Asian area (newest first)
+        asia = sorted(((k, v) for k, v in (j.get('circulars') or {}).items()
+                       if d(v['first_seen']) <= as_of and v.get('east_asia_terms')), key=lambda x: x[0], reverse=True)
+        out = [link('Joint War Committee Listed Areas', j.get('url'))] + \
+              [link(f'Joint War Committee {k}（PDF）', v.get('url'), v.get('first_seen')) for k, v in asia]
     elif iid == 'cables':
         fc = feed_event(e2.get('feed'), 'cables', as_of, days=7)
         out = [link('IODA', (e2.get('ioda') or {}).get('url'))] + _feed_links(e2.get('feed'), 'cables', fc, 7)

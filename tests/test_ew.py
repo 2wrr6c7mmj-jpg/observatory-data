@@ -207,3 +207,11 @@ class RealDataTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HostileTaiwan(unittest.TestCase):
+    def test_taiwan_next_to_a_broad_word_counts(self):
+        from analysis.ew import hostile
+        self.assertTrue(hostile("解决台湾问题、实现统一"))
+        self.assertTrue(hostile("在台湾问题上开展坚决斗争"))
+        self.assertFalse(hostile("推动依法治国和依规治党有机统一"))

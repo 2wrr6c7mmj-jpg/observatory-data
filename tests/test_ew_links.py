@@ -57,8 +57,9 @@ class IndicatorLinksTest(unittest.TestCase):
         src['ew2']['ferries'] = {'url': 'https://globalfishingwatch.org/'}
         src['ew2']['gold'] = {'url': 'https://www.safe.gov.cn/safe/whcb/index.html', 'months': {}}
         src['ew2']['jwc'] = {'url': 'https://lmalloyds.com/specialist-areas/underwriting/listed-areas/',
-                             'circulars': {'JWLA-035': {'first_seen': '2026-11-25', 'url': 'https://lmalloyds.com/wp-content/uploads/2026/09/JWLA-035.pdf'},
-                                           'JWLA-036': {'first_seen': '2026-12-25', 'url': 'https://lmalloyds.com/later.pdf'}}}
+                             'circulars': {'JWLA-035': {'first_seen': '2026-11-25', 'east_asia_terms': [], 'url': 'https://lmalloyds.com/wp-content/uploads/2026/09/JWLA-035.pdf'},
+                                           'JWLA-034': {'first_seen': '2026-11-20', 'east_asia_terms': ['Taiwan'], 'url': 'https://lmalloyds.com/JWLA-034.pdf'},
+                                           'JWLA-036': {'first_seen': '2026-12-25', 'east_asia_terms': ['Taiwan'], 'url': 'https://lmalloyds.com/later.pdf'}}}
         out = self.build(src, {'mnd': {}, 'jcg': {}, 'jso': []})
         for i in out.values():
             self.assertIsInstance(i['links'], list)
@@ -68,8 +69,9 @@ class IndicatorLinksTest(unittest.TestCase):
                 self.assertNotRegex(x['url'], r'github|pages\.dev|workers\.dev|r2\.')
         self.assertEqual([x['url'] for x in out['mobilization-drills']['links']], ['https://www.scmp.com/news/a'])
         self.assertEqual([x['url'] for x in out['cables']['links']], ['https://ioda.inetintel.cc.gatech.edu/', 'https://www.cna.com.tw/x'])
+        # the list first; the Black Sea circular (no East Asian area) and the one not yet seen are left out
         self.assertEqual([x['url'] for x in out['war-risk']['links']],
-                         ['https://lmalloyds.com/wp-content/uploads/2026/09/JWLA-035.pdf', 'https://lmalloyds.com/specialist-areas/underwriting/listed-areas/'])
+                         ['https://lmalloyds.com/specialist-areas/underwriting/listed-areas/', 'https://lmalloyds.com/JWLA-034.pdf'])
         self.assertEqual(out['gold']['links'][0]['url'], 'https://www.safe.gov.cn/safe/whcb/index.html')
         self.assertEqual(out['ferries-fujian']['links'][0]['label'], 'Global Fishing Watch')
         self.assertEqual(out['gnss']['links'], [])
@@ -121,6 +123,7 @@ class IndicatorLinksTest(unittest.TestCase):
         src['rmrb_daily'] = {date.fromisoformat(k): 1 for k in days}
         out = self.build(src, {'mnd': {}, 'jcg': {}, 'jso': []})
         urls = [x['url'] for x in out['rhetoric']['links']]
+        self.assertNotIn('https://paper.people.com.cn/rmrb/pc/content/e0.html', urls)
         self.assertEqual(urls, [f'https://paper.people.com.cn/rmrb/pc/content/{i}.html' for i in range(5)])
 
     def test_real_data_links_are_outside_publishers(self):
@@ -131,6 +134,19 @@ class IndicatorLinksTest(unittest.TestCase):
         for i in inds:
             for x in i['links']:
                 self.assertEqual(L.external(x['url']), x['url'])
+
+
+class HostileTest(unittest.TestCase):
+    def test_broad_words_need_a_taiwan_or_military_context(self):
+        yes = ['坚定守护共同家园，推进祖国统一大业', '中方有关联合演训是捍卫国家主权、维护国家统一的正当必要行动', '为两岸关系和平发展、实现祖国完全统一而努力',
+               '深入推进新时代备战打仗工作', '全面加强练兵备战 提高空降作战能力', '个别国家要停止向“台独”分裂势力发出错误信号（钟声）',
+               '《反分裂国家法》实施20周年座谈会在京举行', '外交部谈反制日本国会众议员古屋圭司', '坚决惩戒赖清德 全力捍卫台海和平']
+        no = ['推动依法治国和依规治党有机统一（权威访谈·学习贯彻党的二十届五中全会精神）', '纵深推进全国统一大市场建设', '发挥统一战线优势作用',
+              '坚持改革和法治相统一', '习近平会见俄罗斯统一俄罗斯党主席梅德韦杰夫', '对代表法修正草案进行统一审议',
+              '坚决打赢反腐败斗争攻坚战持久战', '扎实推进禁毒斗争', '深化扫黑除恶专项斗争第一轮集中收网', '发扬斗争精神 敢于担当作为',
+              '扎实推进洛杉矶奥运会备战工作', '法治亮剑，严惩网络暴力（今日谈）', '巴勒斯坦各派在京签署《关于结束分裂加强巴勒斯坦民族团结的北京宣言》', '', None]
+        self.assertEqual([t for t in yes if not ew.hostile(t)], [])
+        self.assertEqual([t for t in no if ew.hostile(t)], [])
 
 
 if __name__ == '__main__':

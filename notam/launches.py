@@ -44,6 +44,12 @@ SITES = {  # name: (lat, lon, country)
     "ボストーチヌイ": (51.88, 128.33, "RU"),
 }
 MAX_SPREAD_DEG = 8.0
+# A notice issued by one of these countries (its FIR, or its maritime authority: launch_zones.issuer_of) is for that
+# country's own launch: a group holding one is given only a site of the same country (2026-11-30: two Lanzhou FIR
+# closures, A6229/26 and A6107/26, lined up with 西海（東倉里）; Chinese MSA warnings off Zhejiang were put on 済州沖).
+# Japan and the Philippines (and Taiwan) publish the downrange areas of other countries' launches, so their notices
+# do not decide the country.
+OWN_LAUNCH_ONLY = {"CN", "KP", "RU"}  # KR left out: its FIR also gives the drop areas of the North's launches
 EAST_ASIA = (-10.0, 60.0, 90.0, 160.0)  # lat min, lat max, lon min, lon max
 
 
@@ -88,16 +94,30 @@ def inclination(site_lat: float, azimuth: float) -> float:
     return round(math.degrees(math.acos(max(-1.0, min(1.0, v)))), 1)
 
 
-def infer_site(centres: list[tuple[float, float]]) -> dict:
-    if not centres:
+def site_countries(notices: list[dict]) -> set[str] | None:
+    """The countries whose sites a group of notices may be given: None (any), or the one launching country whose own
+    notices are in the group (an empty set when notices of two such countries are mixed)."""
+    own = {n.get("country") for n in notices} & OWN_LAUNCH_ONLY
+    if not own:
+        return None
+    return own if len(own) == 1 else set()
+
+
+def _sites(countries: set[str] | None) -> dict:
+    return SITES if countries is None else {k: v for k, v in SITES.items() if v[2] in countries}
+
+
+def infer_site(centres: list[tuple[float, float]], countries: set[str] | None = None) -> dict:
+    sites = _sites(countries)
+    if not centres or not sites:
         return {"method": "none"}
     if len(centres) == 1:
-        name, d = min(((n, distance_km(s[:2], centres[0])) for n, s in SITES.items()), key=lambda x: x[1])
+        name, d = min(((n, distance_km(s[:2], centres[0])) for n, s in sites.items()), key=lambda x: x[1])
         if d > 1500:
             return {"method": "none"}
         return {"method": "nearest-only", "site": name, "country": SITES[name][2], "distance_km": round(d)}
     best = None
-    for name, (lat, lon, country) in SITES.items():
+    for name, (lat, lon, country) in sites.items():
         ds = [distance_km((lat, lon), c) for c in centres]
         if min(ds) < 30 or max(ds) > 4500:
             continue
@@ -126,10 +146,10 @@ def stated_site_inference(pos: list[float], centres: list[tuple[float, float]]) 
 TOUCH_KM = 80.0
 
 
-def touching_site(notices: list[dict]) -> str | None:
+def touching_site(notices: list[dict], countries: set[str] | None = None) -> str | None:
     """The known site that one of the areas reaches: a corridor drawn from the pad (China's closure A6094/26 runs from
     酒泉 to the Yellow Sea). A vertex within TOUCH_KM of the site, or the site inside a polygon."""
-    for name, (lat, lon, _) in SITES.items():
+    for name, (lat, lon, _) in _sites(countries).items():
         for n in notices:
             for s in n.get("shapes", []):
                 pts = s.get("points") or []
@@ -190,11 +210,12 @@ def _events(notices: list[dict]) -> list[dict]:
             if all(distance_km(c, k) > 20 for k in centres):
                 centres.append(c)
         stated = next((x[3]["stated_site"] for x in g if x[3].get("stated_site")), None)
-        touch = None if stated else touching_site([x[3] for x in g])
+        allowed = site_countries([x[3] for x in g])
+        touch = None if stated else touching_site([x[3] for x in g], allowed)
         if touch:
             inf = {**stated_site_inference(list(SITES[touch][:2]), centres), "method": "touching", "site": touch, "country": SITES[touch][2]}
         else:
-            inf = stated_site_inference(stated, centres) if stated else infer_site(centres)
+            inf = stated_site_inference(stated, centres) if stated else infer_site(centres, allowed)
         out.append({
             "window_start_utc": min(x[0] for x in g).strftime("%Y-%m-%dT%H:%MZ"),
             "window_end_utc": max(x[1] for x in g).strftime("%Y-%m-%dT%H:%MZ"),
