@@ -151,12 +151,16 @@ def check_row(raw: dict, *, ledger: bool, known: set[str] | None = None, unknown
     row["reporter"] = " ".join(dict.fromkeys(reps)) or None
     enum("basis", S.BASES)
     enum("confidence", S.CONFIDENCES)
+    if row["basis"] in S.OFFICIAL_BASES and not [r for r in reps if r not in ("MEDIA", "OSINT")]:
+        why.append("basis official needs the code of a public body in reporter")
+    if row["confidence"] == "中" and 1 + len((raw.get("more_urls") or "").split()) < 2:
+        why.append("confidence 中 needs two or more sources (url + more_urls)")
     if row["basis"] in S.OFFICIAL_BASES and row["confidence"] and row["confidence"] != "高":
         why.append("confidence must be 高 when basis is official / official_via_media")
     if row["basis"] in ("media", "osint") and row["confidence"] == "高":
         why.append("confidence 高 needs an official basis")
-    if row["strait"] == "yonaguni_taiwan" and reps == ["JP_JSO"]:
-        why.append("yonaguni_taiwan: a passage only the 統幕 published is in the 統幕's data, not here")
+    if row["strait"] == "yonaguni_taiwan" and reps and {r for r in reps if r not in ("MEDIA", "OSINT")} == {"JP_JSO"}:
+        why.append("yonaguni_taiwan: a passage only the 統幕 published is in the 統幕's data, not here (yonaguni_taiwan)")
     # sources
     if need("url") and not re.fullmatch(r"https://\S+", row["url"] or ""):
         why.append("url: not an https URL")
@@ -214,22 +218,23 @@ def _order(codes) -> str | None:
 
 
 def merge_rows(a: dict, b: dict) -> dict:
-    """One row from two that report the same passage. The ledger row's values win; between two automatic rows the
-    stronger source wins and empty columns are filled from the other. Sources, reporters, basis and confidence
-    are combined."""
+    """One row from two that report the same passage. Ledger + automatic: every value of the ledger row stays (the
+    confidence, basis, reporters and pub_date too); the automatic row only adds its URLs to more_urls and never
+    raises the confidence. Two automatic rows: the stronger source wins, empty columns are filled from the other,
+    and sources, reporters, basis and confidence are combined."""
+    urls_of = lambda r: [r["url"]] + (r["more_urls"] or "").split()
     if a["origin"] != b["origin"]:
         first, second = (a, b) if a["origin"] == "ledger" else (b, a)
-        fill = False
-    else:
-        first, second = sorted((a, b), key=lambda r: (S.BASIS_RANK[r["basis"]], r["pub_date"] or "9", r["url"]))
-        fill = True
+        out = dict(first)
+        urls = list(dict.fromkeys(urls_of(first) + urls_of(second)))
+        out["url"], out["more_urls"] = urls[0], " ".join(urls[1:]) or None
+        return out
+    first, second = sorted((a, b), key=lambda r: (S.BASIS_RANK[r["basis"]], r["pub_date"] or "9", r["url"]))
     out = dict(first)
-    if fill:
-        for c in S.LEDGER_COLUMNS:
-            if out.get(c) is None and second.get(c) is not None and c not in ("date_end", "date_precision"):
-                out[c] = second[c]
-    urls = [first["url"]] + (first["more_urls"] or "").split() + [second["url"]] + (second["more_urls"] or "").split()
-    urls = list(dict.fromkeys(urls))
+    for c in S.LEDGER_COLUMNS:
+        if out.get(c) is None and second.get(c) is not None and c not in ("date_end", "date_precision"):
+            out[c] = second[c]
+    urls = list(dict.fromkeys(urls_of(first) + urls_of(second)))
     out["url"], out["more_urls"] = urls[0], " ".join(urls[1:]) or None
     out["reporter"] = _order((first["reporter"] or "").split() + (second["reporter"] or "").split())
     out["basis"] = min(first["basis"], second["basis"], key=S.BASIS_RANK.get)
@@ -276,8 +281,18 @@ def read_jso(path: Path) -> list[dict]:
     if not Path(path).exists():
         return []
     with open(path, encoding="utf-8", newline="") as f:
-        return [{"id": r["sighting_id"], "nation": r["nation"], "date": r["date"], "hulls": set((r.get("hulls") or "").split())}
-                for r in csv.DictReader(f) if r.get("hulls") and S.valid_date(r.get("date"))]
+        return [{"id": r["sighting_id"], "nation": r["nation"], "date": r["date"], "strait": r.get("strait"),
+                 "hulls": set((r.get("hulls") or "").split())}
+                for r in csv.DictReader(f) if S.valid_date(r.get("date"))]
+
+
+def same_as_jso(row: dict, passages: list[dict]) -> bool:
+    """The 統幕 published a passage of the same strait on a day of this row, with a hull in common (or the row has
+    no hulls): the row is that passage and is not kept (the 統幕's data has it)."""
+    start, end = span(row)
+    hulls = _hulls(row)
+    return any(p["strait"] == row["strait"] and start <= dt.date.fromisoformat(p["date"]) <= end
+               and p["nation"] in S.NATION_OK[row["nation"]] and (not hulls or hulls & p["hulls"]) for p in passages)
 
 
 JSO_MAX_LINKS = 5
@@ -285,7 +300,7 @@ JSO_MAX_LINKS = 5
 
 def link_jso(row: dict, passages: list[dict]) -> dict:
     """The 統幕's passages with a hull number in common, before and after the event (within 90 days; the event's own
-    days count on both sides). Each side is "<sighting_id>|<YYYY-MM-DD>" joined by a space, the nearest date first
+    day counts for jso_before only). Each side is "<sighting_id>|<YYYY-MM-DD>" joined by a space, the nearest date first
     (ties by sighting_id), at most JSO_MAX_LINKS; None when there is none."""
     out = {"jso_before": None, "jso_after": None}
     hulls = _hulls(row)
@@ -300,7 +315,7 @@ def link_jso(row: dict, passages: list[dict]) -> dict:
         d = dt.date.fromisoformat(p["date"])
         if start - win <= d <= start:
             before.append(((start - d).days, int(p["id"]) if str(p["id"]).isdigit() else 0, p))
-        if end <= d <= end + win:
+        if end < d <= end + win:
             after.append(((d - end).days, int(p["id"]) if str(p["id"]).isdigit() else 0, p))
     fmt = lambda lst: " ".join(f"{p['id']}|{p['date']}" for _, _, p in sorted(lst, key=lambda t: t[:2])[:JSO_MAX_LINKS]) or None
     out["jso_before"], out["jso_after"] = fmt(before), fmt(after)
@@ -366,6 +381,8 @@ def build(out: Path, ledger_path: Path, jso_path: Path, now: dt.datetime | None 
         auto.append(row)
     rows, merges = unify(ledger, auto)
     passages = read_jso(jso_path)
+    same = [r for r in rows if same_as_jso(r, passages)]
+    rows = [r for r in rows if r not in same]
     for r in rows:
         r.update(link_jso(r, passages))
     rows.sort(key=sort_key, reverse=True)
@@ -384,7 +401,7 @@ def build(out: Path, ledger_path: Path, jso_path: Path, now: dt.datetime | None 
         **counts(rows),
         "latest_date": max((r["date"] for r in rows), default=None),
         "ledger_rows": len(raw_ledger), "ledger_kept": len(ledger), "auto_rows": len(raw_auto), "auto_kept": len(auto),
-        "merged": merges,
+        "merged": merges, "dropped_as_jso": [{"id": r["event_id"], "date": r["date"], "strait": r["strait"]} for r in same][:DROPPED_KEPT],
         "unknown_classes": dict(sorted(unknown.items(), key=lambda kv: (-kv[1], kv[0]))),
         "dropped_count": len(dropped), "dropped": dropped[:DROPPED_KEPT],
         "jso_passages_with_hulls": len(passages),
@@ -428,9 +445,9 @@ def meta_doc() -> dict:
             "url / title / more_urls": "いちばん強い出典、その見出し（原文の言語のまま）、ほかの出典",
             "note / checked": "日本語の短い補足（自分の言葉。記事の文を写さない）、出典を開いて確かめた日（台帳）",
             "origin": "ledger＝手で集めて確かめた台帳／auto＝報道一覧から言語モデルで読み取り原文と照合したもの。台帳と同じ通過は台帳の行に統合される",
-            "jso_before / jso_after": "同じ艦番号（と両立する国）が出た統幕の通過（jso/passages）。書式は <sighting_id>|<YYYY-MM-DD>、複数なら半角空白で区切る（例 2921|2026-10-27 2924|2026-10-27）。jso_before は通過日以前、jso_after は通過日（日の幅なら最後の日）以後で、どちらも 90 日以内、通過日と同じ日は両方に入る。それぞれいちばん近い日付のものを先に、同じ日は sighting_id の小さい順、最大 5 件。無ければ空。艦番号の無い行は空。サイトは sighting_id で jso/passages を引いて海峡と向きを出す",
+            "jso_before / jso_after": "同じ艦番号（と両立する国）が出た統幕の通過（jso/passages）。書式は <sighting_id>|<YYYY-MM-DD>、複数なら半角空白で区切る（例 2921|2026-10-27 2924|2026-10-27）。jso_before は通過日以前（同じ日の別の海峡の通過を含む）、jso_after は通過日（日の幅なら最後の日）より後で、どちらも 90 日以内。同じ日・同じ海峡の統幕の通過は同じ通過とみなして、この表の行を載せない（status.json の dropped_as_jso）。それぞれいちばん近い日付のものを先に、同じ日は sighting_id の小さい順、最大 5 件。無ければ空。艦番号の無い行は空。サイトは sighting_id で jso/passages を引いて海峡と向きを出す",
         },
-        "merge": "同じ海峡・通過日が ±1 日（日の幅は重なりで見る。月だけの行はその月全体）・艦番号か艦種（クラス名）が重なる・国が両立する、の全部を満たす行を 1 行にまとめる。台帳の値を優先し、台帳が空欄の列は自動の値で埋めない。自動どうしでは強い出典の値を優先して空欄を補う。出典・公表元・確度は合算する。台帳どうしは統合しない（台帳の中の重複は人が直す）",
+        "merge": "同じ海峡・通過日が ±1 日（日の幅は重なりで見る。月だけの行はその月全体）・艦番号か艦種（クラス名）が重なる・国が両立する、の全部を満たす行を 1 行にまとめる。台帳の値を優先し、自動の分からは URL を more_urls に足すだけで、確度・根拠・公表元・公表日は上げない・変えない。自動どうしでは強い出典の値を優先して空欄を補う。出典・公表元・確度は合算する（自動どうしのとき）。一般名だけの艦種はクラスの重なりに数えない。台帳どうしは統合しない（台帳の中の重複は人が直す）",
         "validation": "台帳と自動の分の全行を検査する：日付、列挙値（海峡・国・種別・向き・海域・公表元・根拠・確度）、チャネルはルソン海峡だけ、艦番号は数字、units は クラス名（vessel_classes.csv）・艦種の一般名・調査船「…」のどれかに ×N と (艦番号) が付いた形だけ（表に無い「○○級＋艦種」は通して unknown_classes に数える）、units の艦番号は hulls に含まれること、隻数が艦番号の数より小さくない、確度と根拠の整合、https の出典。不正な値の行は落とし、理由を status.json の dropped に残す",
         "sources": {
             "stance": {

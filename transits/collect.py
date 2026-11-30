@@ -145,7 +145,7 @@ def main(argv=None) -> int:
             stored["items"][key] = {"at": now, "ok": False, "skipped": kind, "url": doc["url"], "why": how[:100]}
             samples.append((doc, f"skipped ({kind}: {how[:80]})", None, None))
             continue
-        published = exrun.day_of(doc["publishedAt"]) if doc.get("publishedAt") else None
+        published = read.local_day(doc["publishedAt"], doc.get("tzMinutes")) if doc.get("publishedAt") else None
         t0 = time.time()
         try:
             raw = read.ask(a.server, doc, exrun.fit(text), published)
@@ -162,6 +162,7 @@ def main(argv=None) -> int:
             relevant += 1
             events[doc["url"]] = res["row"]
         else:
+            events.pop(doc["url"], None)      # read again and no longer adopted: the earlier row goes
             item["reason"] = res["reason"]
             reasons[res["reason"]] = reasons.get(res["reason"], 0) + 1
         stored["items"][key] = item

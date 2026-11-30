@@ -71,6 +71,34 @@ ORG_WORDS = {
 ORG_CODES = tuple(ORG_WORDS)
 TRACKER_WORDS = r"\bAIS\b|MarineTraffic|VesselFinder|ship[- ]tracking|vessel[- ]tracking|tracking data|OSINT|open[- ]source|船舶追跡|船舶自動識別|Sentinel|satellite imagery|衛星画像"
 DERIVED_NOTE = "曜日（または今日・昨日）と記事の日付から日付を求めた"
+CN_SHIP = (r"共艦|共舰|共軍|共军|中共|解放軍|解放军|中[国國][海军軍艦舰]|中國海警|中国海警|海警|PLA\s*Navy|\bPLAN\b|PLA[^.。]{0,30}(?:ship|vessel|warship|carrier|destroyer|frigate|navy)|"
+           r"Chinese\s+(?:warship|carrier|destroyer|frigate|navy|naval|vessel|ship|coast\s*guard|research|fleet|aircraft\s+carrier|military|submarine|cruiser)|"
+           r"China['’]s\s+(?:navy|aircraft\s+carrier|carrier|warship|coast\s*guard|fleet)|China\s+Coast\s+Guard|\bCCG\b|"
+           r"Liaoning|Shandong|遼寧|辽宁|山東艦|山东舰|福建[艦舰]|航艦|航母|空母|中国の(?:空母|軍艦|艦艇|駆逐艦)|中国艦|"
+           r"Fujian\s+(?:aircraft\s+)?carrier|carrier\s+Fujian")
+RU_SHIP = (r"Russian\s+(?:warship|navy|naval|destroyer|frigate|corvette|ship|vessel|fleet|submarine|cruiser)|ロシア(?:海軍|艦|軍艦)|露(?:海軍|艦)|"
+           r"俄(?:罗斯)?(?:海军|軍艦|军舰|舰)|俄軍艦|俄羅斯海軍")
+SPEECH = (r"\b(?:said|says|stated|states|announced|announces|reported|reports|disclosed|told|confirmed|added)\b|表示|指出|稱|称|宣布|宣佈|通報|通报|発表|公布|表明|發布|发布|说|說|述べ|明らかに")
+_NO_SPLIT = "".join(f"(?<!{m})" for m in ("Nov", "Oct", "Sep", "Sept", "Dec", "Jan", "Feb", "Mar", "Apr", "Aug", "Jun", "Jul", "No", "Mr", "Ms", "Dr", "St"))
+_SENT = re.compile(r"[\n。！？!?；;]+|(?<![A-Z])" + _NO_SPLIT + r"\.\s+(?=[A-Z“\"'])")
+
+
+def sentences(doc: dict, text: str) -> list[str]:
+    return [x.strip() for x in _SENT.split("\n".join([doc.get("title") or "", doc.get("summary") or "", text or ""])) if x and x.strip()]
+
+
+def vessel_sentence(sents: list[str], strait: str, nation: str) -> bool:
+    """Some sentence with a word of the strait also names a Chinese / Russian vessel (a text whose only ships in that
+    sentence are the US Navy's or an ally's do not count)."""
+    pat = {"CN": CN_SHIP, "RU": RU_SHIP, "CNRU": CN_SHIP + "|" + RU_SHIP}[nation]
+    return any(has(x, STRAIT_WORDS[strait]) and has(x, pat) for x in sents)
+
+
+def org_in_speech(sents: list[str], code: str) -> bool:
+    """The organisation's words and a word of saying are in one sentence."""
+    return any(has(x, ORG_WORDS[code]) and has(x, SPEECH) for x in sents)
+
+
 OFFICIAL_KINDS = ("政府発表", "公式")
 
 SYSTEM = f"""You read one news article or press release and extract ONE passage of Chinese or Russian military, coast guard, research-ship or maritime-militia vessels through the Taiwan Strait, the Luzon Strait (including the Bashi, Balintang and Babuyan channels) or the waters between Yonaguni and Taiwan, for a Japanese situational-awareness site. Answer with JSON only.
@@ -90,13 +118,12 @@ Fields:
 - has_cv, has_aor, has_agi, has_sub: true if the text says the group included an aircraft carrier / supply ship / intelligence ship / submarine; otherwise null. Never false.
 - attributedTo: which bodies the text says announced the passage, from this list only: {", ".join(ORG_CODES)}. [] if the text names none.
 - attributionQuote: the exact words in the text that attribute it to that body (e.g. "國防部表示", "the Philippine Navy said"); null if none.
-- tracker: true if the text says it comes from ship tracking, AIS, satellite imagery or OSINT; else false.
-- noteJa: one short Japanese sentence (at most 60 characters) in your own words stating who passed where; facts of the text only."""
+- tracker: true if the text says it comes from ship tracking, AIS, satellite imagery or OSINT; else false."""
 
 SCHEMA = {
     "type": "object",
     "required": ["relevant", "strait", "channel", "nation", "force", "dateText", "dir", "nShips", "units", "names",
-                 "has_cv", "has_aor", "has_agi", "has_sub", "attributedTo", "attributionQuote", "tracker", "noteJa"],
+                 "has_cv", "has_aor", "has_agi", "has_sub", "attributedTo", "attributionQuote", "tracker"],
     "properties": {
         "relevant": {"type": "boolean"},
         "strait": {"enum": list(S.STRAITS) + [None]},
@@ -114,7 +141,6 @@ SCHEMA = {
         "attributedTo": {"type": "array", "items": {"enum": list(ORG_CODES)}},
         "attributionQuote": {"type": ["string", "null"]},
         "tracker": {"type": "boolean"},
-        "noteJa": {"type": ["string", "null"]},
     },
 }
 
@@ -165,9 +191,25 @@ def weekday_of(t: str):
     return None
 
 
+LOCAL_OFFSET_HOURS = 8     # Taiwan, the Philippines, China (an article's time zone, when the page gives none)
+
+
+def local_day(ms, offset_minutes: int | None = None) -> str:
+    """The publication day in the article's local time: the time zone the page gave (offset_minutes), else UTC+8."""
+    from datetime import datetime, timezone
+    off = LOCAL_OFFSET_HOURS * 60 if offset_minutes is None else offset_minutes
+    return (datetime.fromtimestamp((ms or 0) / 1000, timezone.utc) + timedelta(minutes=off)).date().isoformat()
+
+
+_LAST_WEEK = re.compile(r"上週|上周|上星期|上礼拜|上禮拜|先週|last\s+(?:" + "|".join(_WEEKDAY_EN) + ")", re.I)
+_DAY_BEFORE_YESTERDAY = re.compile(r"一昨日|前天|おととい|day\s*before\s*yesterday", re.I)
+
+
 def passage_date(evidence, source: str, published: str | None):
     """(date, date_end, precision, derived) from the quoted words, or None. precision: day / days / month.
-    derived: the day was worked out from a weekday, today or yesterday and the publication day."""
+    `published` is the publication day in local time. derived: the day was worked out from a weekday, today,
+    yesterday (the day before yesterday, last week's weekday) and the publication day. 當日・当日 ("that day") is
+    not taken."""
     if not isinstance(evidence, str) or not evidence.strip() or not extract._contains(source, evidence[:60]):
         return None
     parsed = dates.parse(evidence, published)
@@ -180,10 +222,12 @@ def passage_date(evidence, source: str, published: str | None):
         return None
     pub = date.fromisoformat(published)
     t = extract._norm(evidence)
+    if _DAY_BEFORE_YESTERDAY.search(t):
+        return (pub - timedelta(days=2)).isoformat(), None, "day", True
     if re.search(r"昨日|昨天|昨晚|yesterday", t):
         return (pub - timedelta(days=1)).isoformat(), None, "day", True
     m = re.search(r"[(（](\d{1,2})[)）]日|^[^\d]{0,3}(\d{1,2})日$", t)
-    if m:        # 今(14)日: a day of the publication month (or of the month before)
+    if m:        # 今(14)日: a day of the publication month (or of the month before), local time
         d = int(m.group(1) or m.group(2))
         for back in (0, 1):
             y, mo = pub.year, pub.month - back
@@ -193,13 +237,18 @@ def passage_date(evidence, source: str, published: str | None):
                 cand = date(y, mo, d)
             except ValueError:
                 continue
-            if cand <= pub + timedelta(days=1):
+            if cand <= pub:
                 return cand.isoformat(), None, "day", False
         return None
-    if re.search(r"今日|今天|本日|当日|今早|今晨|today|this morning", t):
+    if re.search(r"今日|今天|本日|today|this morning|今早|今晨", t):
         return published, None, "day", True
-    wd = weekday_of(t)
-    if wd is not None:   # the latest such weekday up to and including the publication day (at most 6 days before)
+    tw = re.sub(r"\s+", " ", evidence.translate(extract._Z2H)).lower()
+    wd = weekday_of(tw)
+    if wd is not None:
+        if _LAST_WEEK.search(tw):    # last week's weekday: the week before the publication day's week (Monday to Sunday)
+            monday = pub - timedelta(days=pub.weekday())
+            return (monday - timedelta(days=7 - wd)).isoformat(), None, "day", True
+        # the latest such weekday up to and including the publication day (at most 6 days before)
         return (pub - timedelta(days=(pub.weekday() - wd) % 7)).isoformat(), None, "day", True
     return None
 
@@ -220,8 +269,32 @@ def count_supported(source: str, n) -> bool:
 
 
 def hull_supported(source: str, h) -> bool:
-    return isinstance(h, str) and re.fullmatch(r"\d{2,5}", h.strip()) is not None and \
-        re.search(rf"(?<!\d){h.strip()}(?!\d)", extract.without_dates(source)) is not None
+    """A hull number only where the text writes it as a hull number: (17), 舷號17, 17號, hull number 17, No. 17, #17,
+    pennant 17, 艦番号17, or right after a ship word (vessel 3301). "17 aircraft" and a bare 17 are not."""
+    if not isinstance(h, str) or not re.fullmatch(r"\d{2,5}", h.strip()):
+        return False
+    h = h.strip()
+    t = source.translate(extract._Z2H)
+    n = rf"(?<!\d){h}(?!\d)"
+    pats = [rf"[(（]\s*{h}\s*[)）](?!\s*日)", rf"舷[號号牌]?\s*[:：]?\s*{n}", rf"(?<!\d){h}\s*[號号](?!\s*(?:颱|台风|颱風|線|线|线路|房|機))",
+            rf"hull\s*(?:number|no\.?|#)?\s*[:：]?\s*{n}", rf"pennant\s*(?:number|no\.?|#)?\s*{n}", rf"\bNo\.?\s*{n}", rf"#\s*{n}",
+            rf"艦番号\s*{n}", rf"番号\s*{n}", rf"(?:vessel|ship|cutter|CCG|coast guard|海警船?|警船|艦|舰|艇)\s*(?:No\.?\s*)?{n}"]
+    return any(re.search(p, t, re.I) for p in pats)
+
+
+_FUJIAN_SHIP = re.compile(r"福建[艦舰號号]|[航空]母[艦舰]?\s*[「『]?福建|空母[「『]?福建|航艦福建|航母福建|carrier\s+(?:the\s+)?Fujian|Fujian\s+(?:aircraft\s+)?carrier|"
+                          r"Fujian\s+warship|Fujian\s+\(", re.I)
+
+
+def fujian_ship(source: str) -> bool:
+    """福建 / Fujian as the carrier (福建艦, 福建號, 航艦福建, carrier Fujian, Fujian aircraft carrier), not the province."""
+    return _FUJIAN_SHIP.search(source) is not None
+
+
+def name_supported(source: str, n: str) -> bool:
+    if re.fullmatch(r"福建|Fujian", n.strip(), re.I):
+        return fujian_ship(source)
+    return extract._contains(source, n)
 
 
 def _norm_nation(v, source: str):
@@ -254,6 +327,9 @@ def validate(value: dict, doc: dict, text: str, published_day: str | None, check
     nation = _norm_nation(v.get("nation"), source)
     if not nation:
         return no("nation not in text")
+    sents = sentences(doc, text)
+    if not vessel_sentence(sents, strait, nation):
+        return no("no Chinese / Russian vessel in the sentence with the strait word")
     d = passage_date(v.get("dateText"), source, published_day)
     if not d:
         return no("no passage date in text")
@@ -274,6 +350,8 @@ def validate(value: dict, doc: dict, text: str, published_day: str | None, check
         hull = u.get("hull").strip() if hull_supported(source, u.get("hull")) else None
         label = u.get("cls") if isinstance(u.get("cls"), str) else None
         cls = S.resolve_class(label, source, rows) if label else None
+        if cls and cls["class_nato"] == "Fujian" and not (fujian_ship(source) or has(source, "フージェン|Type 003")):
+            cls = None     # 福建 as a province
         if cls and cls["nation"] not in S.NATION_OK[nation]:
             cls = None
         if hull and hull not in hulls:
@@ -285,7 +363,7 @@ def validate(value: dict, doc: dict, text: str, published_day: str | None, check
             units.append(f"中国海警船({hull})")
     names = []
     for n in (v.get("names") or [])[:8]:
-        if isinstance(n, str) and 1 < len(n.strip()) <= 30 and extract._contains(source, n) and n.strip() not in names:
+        if isinstance(n, str) and 1 < len(n.strip()) <= 30 and name_supported(source, n) and n.strip() not in names:
             names.append(n.strip())
     if force == "research" and not units and names:
         units = [f"調査船「{n}」" for n in names[:3]]
@@ -305,9 +383,9 @@ def validate(value: dict, doc: dict, text: str, published_day: str | None, check
     # who published it
     quote = v.get("attributionQuote") if isinstance(v.get("attributionQuote"), str) else None
     quote_ok = bool(quote) and len(quote.strip()) >= 3 and extract._contains(source, quote)
-    orgs = [c for c in (v.get("attributedTo") or []) if c in ORG_WORDS and has(source, ORG_WORDS[c])] if quote_ok else []
+    orgs = [c for c in (v.get("attributedTo") or []) if c in ORG_WORDS and org_in_speech(sents, c)] if quote_ok else []
     orgs = list(dict.fromkeys(orgs))
-    if orgs == ["JP_JSO"]:
+    if orgs == ["JP_JSO"] and strait == "yonaguni_taiwan":
         return no("published only by the 統幕 (in the jso data)")
     tracker = v.get("tracker") is True and has(source, TRACKER_WORDS)
     if orgs:
@@ -319,11 +397,7 @@ def validate(value: dict, doc: dict, text: str, published_day: str | None, check
         basis, reporter, confidence = "osint", ["MEDIA", "OSINT"], "低"
     else:
         basis, reporter, confidence = "media", ["MEDIA"], "低"
-    note = v.get("noteJa").strip()[:80] if isinstance(v.get("noteJa"), str) and v["noteJa"].strip() else None
-    if note and not extract.numbers_supported(note, source):
-        note = None
-    if derived:
-        note = f"{note}／{DERIVED_NOTE}" if note else DERIVED_NOTE
+    note = DERIVED_NOTE if derived else None     # a fixed sentence only: the model's own words are not published
     row = {
         "date": start, "date_end": end, "date_precision": precision, "pub_date": published_day,
         "nation": nation, "force": force, "strait": strait, "channel": channel,

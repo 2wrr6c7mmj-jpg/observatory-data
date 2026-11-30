@@ -95,10 +95,18 @@ class LedgerCheckTest(unittest.TestCase):
                             channel="bashi", dir="W", waters_from="太平洋", waters_to="南シナ海")
         self.assertEqual(why, [])
 
-    def test_header_only_ledger_has_the_design_columns(self):
+    def test_ledger_header_has_the_design_columns(self):
+        # only the header is checked: the ledger's rows are replaced by hand and must not stop the Tests step
         with open(S.LEDGER, encoding="utf-8", newline="") as f:
             self.assertEqual(next(csv.reader(f)), S.LEDGER_COLUMNS)
-            self.assertEqual(list(csv.reader(f)), [])
+
+    def test_confidence_and_basis_need_their_evidence(self):
+        r, why = self.check(confidence="中", basis="media", reporter="MEDIA")
+        self.assertTrue(any("two or more sources" in w for w in why), why)
+        r, why = self.check(confidence="中", basis="media", reporter="MEDIA", more_urls="https://example.com/b")
+        self.assertEqual(why, [])
+        r, why = self.check(reporter="MEDIA")
+        self.assertTrue(any("public body" in w for w in why), why)
 
 
 def auto(**kw):
@@ -129,6 +137,15 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(r["basis"], "official_via_media")
         self.assertEqual(r["confidence"], "高")
         self.assertEqual(r["pub_date"], "2026-11-13")
+
+    def test_auto_row_never_raises_the_ledgers_confidence(self):
+        weak = led(basis="media", confidence="低", reporter="MEDIA", pub_date="2026-11-15")
+        strong = auto(date="2026-11-12", url="https://example.com/s", hulls="102", n_units="1", units="")
+        rows, merges = build.unify([weak], [strong])
+        r = rows[0]
+        self.assertEqual(merges, 1)
+        self.assertEqual((r["basis"], r["confidence"], r["reporter"], r["pub_date"]), ("media", "低", "MEDIA", "2026-11-15"))
+        self.assertEqual((r["url"], r["more_urls"]), ("https://example.com/a", "https://example.com/s"))
 
     def test_ledger_blank_is_not_filled(self):
         a = auto(date="2026-11-12", url="https://example.com/auto", hulls="102", n_units="1", units="", names="")
@@ -171,16 +188,25 @@ class JsoLinkTest(unittest.TestCase):
     def test_before_and_after_by_hull(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "passages.csv"
-            p.write_text("sighting_id,nation,date,hulls\n"
+            p.write_text("sighting_id,nation,date,hulls,strait\n"
                          "10,CN,2026-10-20,102 117\n11,CN,2026-11-02,546\n12,CN,2026-11-20,102\n13,CN,2026-11-25,102\n"
-                         "14,RU,2026-11-05,102\n15,CN,2026-06-01,102\n16,CN,2026-11-10,999\n18,CN,2026-11-02,102\n17,CN,2026-10-30,102\n", encoding="utf-8")
+                         "19,CN,2026-11-12,102,tsushima\n14,RU,2026-11-05,102\n15,CN,2026-06-01,102\n16,CN,2026-11-10,999\n18,CN,2026-11-02,102\n17,CN,2026-10-30,102\n", encoding="utf-8")
             r = led()
             link = build.link_jso(r, build.read_jso(p))
-        self.assertEqual(link["jso_before"], "11|2026-11-02 18|2026-11-02 17|2026-10-30 10|2026-10-20")
+        self.assertEqual(link["jso_before"], "19|2026-11-12 11|2026-11-02 18|2026-11-02 17|2026-10-30 10|2026-10-20")
         self.assertEqual(link["jso_after"], "12|2026-11-20 13|2026-11-25")
 
+    def test_same_day_same_strait_passage_is_the_same_passage(self):
+        ps = [{"id": "1", "nation": "CN", "date": "2026-11-12", "strait": "yonaguni_taiwan", "hulls": {"102"}},
+              {"id": "2", "nation": "CN", "date": "2026-11-12", "strait": "tsushima", "hulls": {"102"}}]
+        same = led(strait="yonaguni_taiwan", event_id="2026-11-12-yonaguni_taiwan-1", reporter="TW_MND MEDIA")
+        self.assertTrue(build.same_as_jso(same, ps))
+        self.assertFalse(build.same_as_jso(led(), ps))                                   # another strait
+        self.assertFalse(build.same_as_jso(led(strait="yonaguni_taiwan", event_id="2026-11-12-yonaguni_taiwan-1", hulls="999", units="", n_units=""), ps))
+        self.assertFalse(build.same_as_jso(led(strait="yonaguni_taiwan", event_id="2026-11-14-yonaguni_taiwan-1", date="2026-11-14", date_precision="day"), ps))
+
     def test_no_hulls_no_link(self):
-        link = build.link_jso(led(hulls="", n_units="", units=""), [{"id": "1", "nation": "CN", "date": "2026-11-10", "hulls": {"102"}}])
+        link = build.link_jso(led(hulls="", n_units="", units=""), [{"id": "1", "nation": "CN", "date": "2026-11-10", "hulls": {"102"}, "strait": "x"}])
         self.assertIsNone(link["jso_before"])
 
 
@@ -198,6 +224,17 @@ class BuildTest(unittest.TestCase):
             (out / "auto.json").write_text(json.dumps({"events": list(auto_rows), "last_run": {"read": 3}}), encoding="utf-8")
         status = build.build(out, d / "ledger.csv", d / "jso.csv")
         return out, status
+
+    def test_row_the_jso_already_published_is_dropped(self):
+        y = row(strait="yonaguni_taiwan", event_id="2026-11-12-yonaguni_taiwan-1", reporter="TW_MND MEDIA", url="https://example.com/y")
+        out, status = self.run_build([y, row()], jso="sighting_id,nation,date,hulls,strait\n5,CN,2026-11-12,102,yonaguni_taiwan\n"
+                                                    "6,CN,2026-11-12,546,tsushima\n")
+        ev = json.loads((out / "events.json").read_text(encoding="utf-8"))
+        f = ev["fields"]
+        self.assertEqual([r[f.index("event_id")] for r in ev["rows"]], ["2026-11-12-taiwan_strait-1"])
+        self.assertEqual([d["id"] for d in status["dropped_as_jso"]], ["2026-11-12-yonaguni_taiwan-1"])
+        self.assertEqual(ev["rows"][0][f.index("jso_before")], "5|2026-11-12 6|2026-11-12")
+        self.assertIsNone(ev["rows"][0][f.index("jso_after")])
 
     def test_empty_ledger(self):
         out, status = self.run_build([])
@@ -296,9 +333,33 @@ class ReadValidateTest(unittest.TestCase):
 
     def test_old_date_and_jso_only(self):
         self.assertFalse(read.validate(answer(dateText="Nov. 12"), ARTICLE, TEXT, "2027-02-01")["relevant"])
-        jso_text = TEXT + " The Joint Staff Office said it confirmed them."
-        res = read.validate(answer(attributedTo=["JP_JSO"], attributionQuote="Joint Staff Office said"), ARTICLE, jso_text, PUB)
+        jso_text = ("Japan's Joint Staff Office said a Chinese PLA Navy destroyer sailed between Yonaguni and Taiwan on Nov. 12. "
+                    "The ministry did not name the ship.")
+        a = dict(strait="yonaguni_taiwan", attributedTo=["JP_JSO"], attributionQuote="Joint Staff Office said", units=[], nShips=None, dir=None)
+        self.assertFalse(read.validate(answer(**a), ARTICLE, jso_text, PUB)["relevant"])           # in the jso data
+        res = read.validate(answer(**{**a, "strait": "taiwan_strait"}), ARTICLE, jso_text.replace("between Yonaguni and Taiwan", "through the Taiwan Strait"), PUB)
+        self.assertTrue(res["relevant"])                                                           # other straits stay
+        self.assertEqual(res["row"]["reporter"], "JP_JSO MEDIA")
+
+    def test_the_sentence_with_the_strait_must_name_a_chinese_or_russian_vessel(self):
+        us = ("The USS Higgins destroyer sailed through the Taiwan Strait on Nov. 12, the US Navy said. "
+              "China's government criticised it. Eastern Theater Command said it tracked the ship.")
+        doc = {**ARTICLE, "title": "US destroyer in Taiwan Strait"}
+        res = read.validate(answer(attributedTo=["CN_ETC"], attributionQuote="Eastern Theater Command said", units=[], nShips=None, dir=None), doc, us, PUB)
         self.assertFalse(res["relevant"])
+        self.assertIn("sentence", res["reason"])
+        both = "Chinese warships sailed through the Taiwan Strait on Nov. 12 as the USS Higgins did."
+        self.assertTrue(read.validate(answer(attributedTo=[], attributionQuote=None, units=[], nShips=None, dir=None), doc, both, PUB)["relevant"])
+
+    def test_organisation_must_speak_in_the_same_sentence(self):
+        text = ("Taiwan's Ministry of National Defense is in Taipei. Chinese PLA Navy ships sailed through the Taiwan Strait on Nov. 12, "
+                "officials said.")
+        r = read.validate(answer(units=[], nShips=None, dir=None, attributionQuote="officials said"), ARTICLE, text, PUB)["row"]
+        self.assertEqual((r["basis"], r["reporter"]), ("media", "MEDIA"))
+
+    def test_note_is_a_fixed_sentence_only(self):
+        self.assertIsNone(self.v(noteJa="中国海軍の艦艇3隻が台湾海峡を北上")["row"]["note"])
+        self.assertNotIn("noteJa", read.SCHEMA["properties"])
 
     def test_attribution_needs_quote_and_org_words(self):
         r = self.v(attributionQuote="the Philippine Navy said")["row"]
@@ -345,6 +406,52 @@ class ReadValidateTest(unittest.TestCase):
         self.assertEqual(read.weekday_of("月曜"), 0)
         self.assertIsNone(read.weekday_of("noon"))
 
+    def test_local_publication_day_and_relative_dates(self):
+        # 2026-11-12 23:30 UTC is 2026-11-13 07:30 in Taipei
+        ms = 1794526200000
+        self.assertEqual(read.local_day(ms), "2026-11-13")
+        self.assertEqual(read.local_day(ms, 0), "2026-11-12")
+        self.assertEqual(read.local_day(ms, 540), "2026-11-13")
+
+        def pd(words, pub):
+            r = read.passage_date(words, words, pub)
+            return r[0] if r else None
+        self.assertEqual(pd("today", "2026-11-13"), "2026-11-13")
+        self.assertEqual(pd("Wednesday", "2026-11-13"), "2026-11-11")             # Friday's article
+        self.assertEqual(pd("the day before yesterday", "2026-11-13"), "2026-11-11")
+        self.assertEqual(pd("前天", "2026-11-13"), "2026-11-11")
+        self.assertEqual(pd("一昨日", "2026-11-13"), "2026-11-11")
+        self.assertEqual(pd("yesterday", "2026-11-13"), "2026-11-12")
+        self.assertEqual(pd("last Wednesday", "2026-11-13"), "2026-11-04")        # the week before (Friday's week starts Mon 11-09)
+        self.assertEqual(pd("上週三", "2026-11-13"), "2026-11-04")
+        self.assertEqual(pd("last Friday", "2026-11-13"), "2026-11-06")
+        self.assertEqual(pd("先週水曜日", "2026-11-16"), "2026-11-11")             # Monday's article: the week just ended
+        self.assertIsNone(pd("當日", "2026-11-13"))
+        self.assertIsNone(pd("当日", "2026-11-13"))
+        self.assertEqual(pd("今(1)日", "2026-12-01"), "2026-12-01")              # first of the local month
+        self.assertEqual(pd("今(30)日", "2026-12-01"), "2026-11-30")
+        self.assertIsNone(pd("今(1)日", None))
+
+    def test_hull_numbers_need_a_hull_context(self):
+        self.assertTrue(read.hull_supported("the carrier (17) sailed", "17"))
+        self.assertTrue(read.hull_supported("舷號17", "17"))
+        self.assertTrue(read.hull_supported("17號艦", "17"))
+        self.assertTrue(read.hull_supported("hull number 17", "17"))
+        self.assertTrue(read.hull_supported("No. 17", "17"))
+        self.assertTrue(read.hull_supported("coast guard vessel 3301", "3301"))
+        self.assertFalse(read.hull_supported("17 aircraft were seen", "17"))
+        self.assertFalse(read.hull_supported("今(17)日 ships", "17"))
+        self.assertFalse(read.hull_supported("a total of 17", "17"))
+
+    def test_fujian_the_carrier_not_the_province(self):
+        t = "Chinese PLA Navy ships from Fujian province sailed through the Taiwan Strait on Nov. 12, Taiwan's defense ministry said."
+        r = read.validate(answer(names=["Fujian"], units=[{"cls": "Fujian", "hull": None}], nShips=None, dir=None), ARTICLE, t, PUB)["row"]
+        self.assertIsNone(r["names"])
+        self.assertIsNone(r["units"])
+        t2 = t.replace("from Fujian province", "including the Fujian aircraft carrier")
+        r = read.validate(answer(names=["Fujian"], units=[{"cls": "Fujian", "hull": None}], nShips=None, dir=None), ARTICLE, t2, PUB)["row"]
+        self.assertEqual((r["names"], r["units"], r["has_cv"]), ("Fujian", "フージェン級空母", 1))
+
     def test_counts(self):
         self.assertTrue(read.count_supported("three ships", 3))
         self.assertTrue(read.count_supported("共艦3艘", 3))
@@ -382,6 +489,23 @@ class CollectRunTest(unittest.TestCase):
         self.assertEqual(data["events"][0]["strait"], "taiwan_strait")
         self.assertEqual(data["last_run"]["new"], 0)
         self.assertNotIn("TAIPEI", json.dumps(data, ensure_ascii=False))
+
+    def test_article_read_again_and_not_adopted_loses_its_row(self):
+        feed = {"sources": [], "records": [{"id": "1", "source": "x", "title": "Chinese warships sail through Taiwan Strait",
+                                            "url": ARTICLE["url"], "publishedAt": 1794528000000, "fingerprint": "f"}]}
+        body = (TEXT + " ") * 2
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(collect.sources, "get_json", return_value=feed), \
+                mock.patch.object(collect.exrun, "body_text", return_value=(body, "html", "ok")):
+            with mock.patch.object(collect.read, "ask", return_value=answer()):
+                collect.main(["--out", d])
+            path = Path(d) / "auto.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(len(data["events"]), 1)
+            data["items"] = {}                      # forgotten: the article is read again
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with mock.patch.object(collect.read, "ask", return_value={"relevant": False}):
+                collect.main(["--out", d])
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["events"], [])
 
     def test_blocked_article_is_skipped_not_read(self):
         feed = {"sources": [], "records": [{"id": "1", "source": "x", "title": "Chinese warships sail through Taiwan Strait",
