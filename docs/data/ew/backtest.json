@@ -1,6 +1,6 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-11-30T02:23:57Z",
+ "generated_utc": "2026-11-30T06:17:20Z",
  "note": "各時点で、その日までに公表・報道されていたものだけを使って採点した（統幕は公表日、演習の報道は初報の日で絞る）。名前つきの演習の一覧（analysis/exercises.json）は答えなので、ここと誤報の目安では採点に使わない。台湾周辺の数と海保は後から取得した版で、公表の時点は再現していない",
  "rows": [
   {
@@ -109,7 +109,7 @@
      "as_of": "2024-05-16",
      "verdict": "exercise",
      "layers": {
-      "strategic": 1,
+      "strategic": 0,
       "mobilization": null,
       "deployment": 1,
       "action": 2
@@ -124,7 +124,7 @@
       "exercises": null,
       "gold": 0,
       "oil-imports": 0,
-      "rhetoric": 1,
+      "rhetoric": 0,
       "mobilization-drills": null,
       "conscription": null,
       "war-risk": null,
@@ -394,7 +394,7 @@
      "as_of": "2025-03-25",
      "verdict": "normal",
      "layers": {
-      "strategic": 1,
+      "strategic": 2,
       "mobilization": null,
       "deployment": 2,
       "action": 0
@@ -409,7 +409,7 @@
       "exercises": null,
       "gold": 0,
       "oil-imports": 0,
-      "rhetoric": 1,
+      "rhetoric": 2,
       "mobilization-drills": null,
       "conscription": null,
       "war-risk": null,
@@ -452,7 +452,7 @@
      "as_of": "2025-04-03",
      "verdict": "exercise",
      "layers": {
-      "strategic": 1,
+      "strategic": 2,
       "mobilization": null,
       "deployment": 2,
       "action": 2
@@ -467,7 +467,7 @@
       "exercises": null,
       "gold": 0,
       "oil-imports": 0,
-      "rhetoric": 1,
+      "rhetoric": 2,
       "mobilization-drills": null,
       "conscription": null,
       "war-risk": null,
@@ -518,7 +518,7 @@
      "as_of": "2025-12-28",
      "verdict": "normal",
      "layers": {
-      "strategic": 1,
+      "strategic": 2,
       "mobilization": null,
       "deployment": 0,
       "action": 0
@@ -533,7 +533,7 @@
       "exercises": null,
       "gold": 0,
       "oil-imports": 0,
-      "rhetoric": 1,
+      "rhetoric": 2,
       "mobilization-drills": null,
       "conscription": null,
       "war-risk": null,
@@ -547,7 +547,7 @@
      "as_of": "2026-01-01",
      "verdict": "exercise",
      "layers": {
-      "strategic": 1,
+      "strategic": 2,
       "mobilization": null,
       "deployment": 0,
       "action": 2
@@ -562,7 +562,7 @@
       "exercises": null,
       "gold": 0,
       "oil-imports": 0,
-      "rhetoric": 1,
+      "rhetoric": 2,
       "mobilization-drills": null,
       "conscription": null,
       "war-risk": null,
