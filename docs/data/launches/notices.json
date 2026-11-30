@@ -1,6 +1,6 @@
 {
- "last_retrieved_utc": "2026-11-30T14:07:39Z",
- "last_snapshot": "snapshot-b31699349441e77b.json",
+ "last_retrieved_utc": "2026-11-30T15:55:34Z",
+ "last_snapshot": "snapshot-dbd9a01f4a58b618.json",
  "notices": {
   "aviation:A6094/26": {
    "authority": "ZLHW",
@@ -379,7 +379,7 @@
    "first_seen_utc": "2026-11-24T00:55:55Z",
    "id": "A6142/26",
    "key": "aviation:A6142/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "ZGZU",
    "shapes": [
     {
@@ -920,7 +920,7 @@
    "first_seen_utc": "2026-11-27T15:38:36Z",
    "id": "A6234/26",
    "key": "aviation:A6234/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "ZSHA",
    "shapes": [
     {
@@ -963,7 +963,7 @@
    "first_seen_utc": "2026-11-27T15:38:36Z",
    "id": "A6238/26",
    "key": "aviation:A6238/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "ZLHW",
    "shapes": [
     {
@@ -1006,7 +1006,7 @@
    "first_seen_utc": "2026-11-27T15:38:36Z",
    "id": "A6239/26",
    "key": "aviation:A6239/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "ZWUQ",
    "shapes": [
     {
@@ -1566,7 +1566,7 @@
    "first_seen_utc": "2026-11-19T14:43:28Z",
    "id": "B6158/26",
    "key": "aviation:B6158/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "RPHI",
    "shapes": [
     {
@@ -1609,7 +1609,7 @@
    "first_seen_utc": "2026-11-24T00:55:55Z",
    "id": "B6230/26",
    "key": "aviation:B6230/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "RPHI",
    "shapes": [
     {
@@ -2303,7 +2303,7 @@
    "first_seen_utc": "2026-11-14T07:42:59Z",
    "id": "P5732/26",
    "key": "aviation:P5732/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "RJJJ",
    "shapes": [
     {
@@ -2358,7 +2358,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "P5747/26",
    "key": "aviation:P5747/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "RJJJ",
    "shapes": [
     {
@@ -2476,7 +2476,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "P5748/26",
    "key": "aviation:P5748/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "RJJJ",
    "shapes": [
     {
@@ -2569,7 +2569,7 @@
    "first_seen_utc": "2026-11-20T14:24:26Z",
    "id": "P5833/26",
    "key": "aviation:P5833/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "RJJJ",
    "shapes": [
     {
@@ -2608,7 +2608,7 @@
    "first_seen_utc": "2026-11-26T22:38:15Z",
    "id": "P5987/26",
    "key": "aviation:P5987/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "RJJJ",
    "shapes": [
     {
@@ -3351,7 +3351,7 @@
    "first_seen_utc": "2026-11-29T13:28:34Z",
    "id": "GD750/2026",
    "key": "maritime:GD750/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3378,7 +3378,7 @@
    "first_seen_utc": "2026-11-30T04:05:27Z",
    "id": "GD753/2026",
    "key": "maritime:GD753/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3432,7 +3432,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN177/2026",
    "key": "maritime:HN177/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3459,7 +3459,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN182/2026",
    "key": "maritime:HN182/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3486,7 +3486,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN192/2026",
    "key": "maritime:HN192/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3513,7 +3513,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "HN202/2026",
    "key": "maritime:HN202/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3540,7 +3540,7 @@
    "first_seen_utc": "2026-10-31T08:30:43Z",
    "id": "HN213/2026",
    "key": "maritime:HN213/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3567,7 +3567,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "HN217/2026",
    "key": "maritime:HN217/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3621,7 +3621,7 @@
    "first_seen_utc": "2026-11-06T08:04:54Z",
    "id": "HN220/2026",
    "key": "maritime:HN220/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3648,7 +3648,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "HN231/2026",
    "key": "maritime:HN231/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -3675,7 +3675,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "NAVAREA XI 26-0439",
    "key": "maritime:NAVAREA XI 26-0439",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "東シナ海及び北太平洋西部、ロケット打上げ",
    "shapes": [
     {
@@ -3735,7 +3735,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "NAVAREA XI 26-0486",
    "key": "maritime:NAVAREA XI 26-0486",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "東シナ海、北太平洋西部及び南太平洋、ロケット打上げに伴う危険区域設定",
    "shapes": [
     {
@@ -3795,7 +3795,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "NAVAREA XI 26-0494",
    "key": "maritime:NAVAREA XI 26-0494",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "スールー海、宇宙ゴミ落下",
    "shapes": [
     {
@@ -3850,7 +3850,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "NAVAREA XI 26-0496",
    "key": "maritime:NAVAREA XI 26-0496",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "スールー海、宇宙ゴミ落下",
    "shapes": [
     {
@@ -3910,7 +3910,7 @@
    "first_seen_utc": "2026-11-07T07:25:36Z",
    "id": "NAVAREA XI 26-0498",
    "key": "maritime:NAVAREA XI 26-0498",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "東シナ海、北太平洋西部及び南太平洋、ロケット打上げに伴う危険区域設定",
    "shapes": [
     {
@@ -3970,7 +3970,7 @@
    "first_seen_utc": "2026-11-10T08:32:25Z",
    "id": "NAVAREA XI 26-0504",
    "key": "maritime:NAVAREA XI 26-0504",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "北太平洋、宇宙ゴミ落下",
    "shapes": [
     {
@@ -4093,7 +4093,7 @@
    "first_seen_utc": "2026-11-11T07:53:01Z",
    "id": "NAVAREA XI 26-0507",
    "key": "maritime:NAVAREA XI 26-0507",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "北太平洋、宇宙ゴミ落下",
    "shapes": [
     {
@@ -4216,7 +4216,7 @@
    "first_seen_utc": "2026-11-11T07:53:01Z",
    "id": "NAVAREA XI 26-0508",
    "key": "maritime:NAVAREA XI 26-0508",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "東シナ海、北太平洋西部及び南太平洋、ロケット打上げに伴う危険区域設定",
    "shapes": [
     {
@@ -4276,7 +4276,7 @@
    "first_seen_utc": "2026-11-14T07:42:59Z",
    "id": "NAVAREA XI 26-0511",
    "key": "maritime:NAVAREA XI 26-0511",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "東シナ海、北太平洋西部及び南太平洋、ロケット打上げに伴う危険区域設定解除",
    "shapes": [],
    "source": "maritime",
@@ -4293,7 +4293,7 @@
    "first_seen_utc": "2026-11-15T08:28:32Z",
    "id": "NAVAREA XI 26-0513",
    "key": "maritime:NAVAREA XI 26-0513",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "北太平洋、宇宙ゴミ落下終了",
    "shapes": [],
    "source": "maritime",
@@ -4310,7 +4310,7 @@
    "first_seen_utc": "2026-11-15T22:07:27Z",
    "id": "NAVAREA XI 26-0515",
    "key": "maritime:NAVAREA XI 26-0515",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南シナ海北部及びスールー海、宇宙ゴミ落下",
    "shapes": [
     {
@@ -4391,7 +4391,7 @@
    "first_seen_utc": "2026-11-26T22:38:15Z",
    "id": "NAVAREA XI 26-0528",
    "key": "maritime:NAVAREA XI 26-0528",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南シナ海南部及びインド洋東部、宇宙ゴミ落下",
    "shapes": [
     {
@@ -4451,7 +4451,7 @@
    "first_seen_utc": "2026-11-29T13:28:34Z",
    "id": "NAVAREA XI 26-0533",
    "key": "maritime:NAVAREA XI 26-0533",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "八丈島南東、ロケット射撃",
    "shapes": [
     {
@@ -4478,7 +4478,7 @@
    "first_seen_utc": "2026-11-20T04:22:12Z",
    "id": "NAVPHIL-2026-240",
    "key": "maritime:NAVPHIL-2026-240",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "NAVPHIL_240/26 - Hazardous Operations in Sulu Sea ",
    "shapes": [],
    "source": "maritime",
@@ -4496,7 +4496,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "SD827/2026",
    "key": "maritime:SD827/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -4577,7 +4577,7 @@
    "first_seen_utc": "2026-11-12T08:31:05Z",
    "id": "SD907/2026",
    "key": "maritime:SD907/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -4622,6 +4622,60 @@
    "text": "SD907/26 YELLOW SEA，121400 UTC TO 122100UTC NOV , ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 35-58.38N 122-45.54E,36-18.24N 122-56.10E,36-43.08N 121-44.94E,36-22.86N 121-34.20E. ENTERING PROHIBITED. SHANDONG MSA CHINA.",
    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1ff8c2f7f59cbbf3.html"
   },
+  "maritime:SD958/2026": {
+   "authority": "中国沿海",
+   "end_utc": null,
+   "evidence": [
+    "ROCKET DEBRIS"
+   ],
+   "first_seen_utc": "2026-11-30T15:55:34Z",
+   "id": "SD958/2026",
+   "key": "maritime:SD958/2026",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
+   "location": "中国沿海",
+   "shapes": [
+    {
+     "kind": "point",
+     "points": [
+      [
+       35.973,
+       122.759
+      ]
+     ]
+    },
+    {
+     "kind": "point",
+     "points": [
+      [
+       36.304,
+       122.935
+      ]
+     ]
+    },
+    {
+     "kind": "point",
+     "points": [
+      [
+       36.718,
+       121.749
+      ]
+     ]
+    },
+    {
+     "kind": "point",
+     "points": [
+      [
+       36.381,
+       121.57
+      ]
+     ]
+    }
+   ],
+   "source": "maritime",
+   "start_utc": null,
+   "text": "SD958/26 YELLOW SEA，020900 UTC TO 021220UTC DEC , ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 35-58.38N 122-45.54E,36-18.24N 122-56.10E,36-43.08N 121-44.94E,36-22.86N 121-34.20E. ENTERING PROHIBITED. SHANDONG MSA CHINA.",
+   "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/780ff7fb189cc01f.html"
+  },
   "maritime:ZJ272/26": {
    "authority": "中国沿海",
    "end_utc": null,
@@ -4631,7 +4685,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ272/26",
    "key": "maritime:ZJ272/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -4685,7 +4739,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ332/26",
    "key": "maritime:ZJ332/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -4739,7 +4793,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ350/26",
    "key": "maritime:ZJ350/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -4793,7 +4847,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ385/2026",
    "key": "maritime:ZJ385/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -4847,7 +4901,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "ZJ385/26",
    "key": "maritime:ZJ385/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "中国沿海",
    "shapes": [
     {
@@ -4901,7 +4955,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "云航警51/25",
    "key": "maritime:云航警51/25",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "黄海",
    "shapes": [
     {
@@ -4940,7 +4994,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "沪航警561/26",
    "key": "maritime:沪航警561/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "东海",
    "shapes": [
     {
@@ -5057,7 +5111,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "沪航警722/26",
    "key": "maritime:沪航警722/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "东海",
    "shapes": [
     {
@@ -5174,7 +5228,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警627/26",
    "key": "maritime:浙航警627/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "东海",
    "shapes": [
     {
@@ -5213,7 +5267,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警807/26",
    "key": "maritime:浙航警807/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "东海",
    "shapes": [
     {
@@ -5252,7 +5306,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警841/26",
    "key": "maritime:浙航警841/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "东海",
    "shapes": [
     {
@@ -5291,7 +5345,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警960/2026",
    "key": "maritime:浙航警960/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "东海",
    "shapes": [
     {
@@ -5330,7 +5384,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "浙航警960/26",
    "key": "maritime:浙航警960/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "东海",
    "shapes": [
     {
@@ -5369,7 +5423,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警130/26",
    "key": "maritime:琼航警130/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5397,7 +5451,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警138/26",
    "key": "maritime:琼航警138/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5425,7 +5479,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警148/26",
    "key": "maritime:琼航警148/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5453,7 +5507,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警174/26",
    "key": "maritime:琼航警174/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5481,7 +5535,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警182/2026",
    "key": "maritime:琼航警182/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5520,7 +5574,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警185/2026",
    "key": "maritime:琼航警185/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5548,7 +5602,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警190/2026",
    "key": "maritime:琼航警190/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5576,7 +5630,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警200/2026",
    "key": "maritime:琼航警200/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5604,7 +5658,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警210/2026",
    "key": "maritime:琼航警210/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5632,7 +5686,7 @@
    "first_seen_utc": "2026-10-31T08:30:43Z",
    "id": "琼航警221/2026",
    "key": "maritime:琼航警221/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5660,7 +5714,7 @@
    "first_seen_utc": "2026-11-05T02:17:23Z",
    "id": "琼航警225/2026",
    "key": "maritime:琼航警225/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5699,7 +5753,7 @@
    "first_seen_utc": "2026-11-06T08:04:54Z",
    "id": "琼航警228/2026",
    "key": "maritime:琼航警228/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5727,7 +5781,7 @@
    "first_seen_utc": "2026-11-16T12:06:02Z",
    "id": "琼航警239/2026",
    "key": "maritime:琼航警239/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5755,7 +5809,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "琼航警259/25",
    "key": "maritime:琼航警259/25",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5783,7 +5837,7 @@
    "first_seen_utc": "2026-11-29T13:28:34Z",
    "id": "粤航警874/2026",
    "key": "maritime:粤航警874/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5820,7 +5874,7 @@
    "first_seen_utc": "2026-11-30T04:05:27Z",
    "id": "粤航警879/2026",
    "key": "maritime:粤航警879/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "南海",
    "shapes": [
     {
@@ -5850,6 +5904,45 @@
    "text": "粤航警879/26，南海，12月1日0700时至1230时，在以下四点连线区域有火箭残骸掉落： （1）20-07.9N 112-16.3E； （2）20-04.0N 112-33.1E； （3）19-48.3N 112-28.9E； （4）19-52.2N 112-12.2E。请远离该区域。",
    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/2ca5aa8f90584c958ad4ce5330c7cf96.html"
   },
+  "maritime:鲁航警1050/2026": {
+   "authority": "黄海",
+   "end_utc": "2026-12-02T12:20:00Z",
+   "evidence": [
+    "火箭残骸"
+   ],
+   "first_seen_utc": "2026-11-30T15:55:34Z",
+   "id": "鲁航警1050/2026",
+   "key": "maritime:鲁航警1050/2026",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
+   "location": "黄海",
+   "shapes": [
+    {
+     "kind": "polygon",
+     "points": [
+      [
+       35.973,
+       122.759
+      ],
+      [
+       36.304,
+       122.935
+      ],
+      [
+       36.718,
+       121.749
+      ],
+      [
+       36.381,
+       121.57
+      ]
+     ]
+    }
+   ],
+   "source": "maritime",
+   "start_utc": "2026-12-02T09:00:00Z",
+   "text": "鲁航警1050/26，黄海，青岛，12月2日1700时至2020时，预计有火箭残骸落在35-58.38N 122-45.54E、36-18.24N 122-56.10E、36-43.08N 121-44.94E、36-22.86N 121-34.20E四点连线水域，禁止驶入。",
+   "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/7fa5226a980d4b40a6a6e419106d7f9a.html"
+  },
   "maritime:鲁航警629/26": {
    "authority": "黄海",
    "end_utc": "2026-08-05T04:00:00Z",
@@ -5860,7 +5953,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "鲁航警629/26",
    "key": "maritime:鲁航警629/26",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "黄海",
    "shapes": [
     {
@@ -5926,7 +6019,7 @@
    "first_seen_utc": "2026-10-30T06:38:10Z",
    "id": "鲁航警906/2026",
    "key": "maritime:鲁航警906/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "黄海",
    "shapes": [
     {
@@ -5992,7 +6085,7 @@
    "first_seen_utc": "2026-11-12T08:31:05Z",
    "id": "鲁航警993/2026",
    "key": "maritime:鲁航警993/2026",
-   "last_seen_utc": "2026-11-30T14:07:39Z",
+   "last_seen_utc": "2026-11-30T15:55:34Z",
    "location": "黄海",
    "shapes": [
     {

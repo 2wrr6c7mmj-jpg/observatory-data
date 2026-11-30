@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T14:07:39Z",
+ "generated_utc": "2026-11-30T15:55:34Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -454,8 +454,8 @@
    ]
   },
   {
-   "id": "2026-12-02T11:48Z:海陽（海上発射）",
-   "window_start_utc": "2026-12-02T11:48Z",
+   "id": "2026-12-02T09:00Z:海陽（海上発射）",
+   "window_start_utc": "2026-12-02T09:00Z",
    "window_end_utc": "2026-12-02T12:33Z",
    "site": {
     "name": "海陽（海上発射）",
@@ -488,6 +488,57 @@
     ]
    },
    "notices": [
+    {
+     "key": "maritime:SD958/2026",
+     "id": "SD958/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-02T09:00:00Z",
+     "end_utc": "2026-12-02T12:20:00Z",
+     "period_basis": "text",
+     "polygons": [],
+     "circles": [],
+     "text": "SD958/26 YELLOW SEA，020900 UTC TO 021220UTC DEC , ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 35-58.38N 122-45.54E,36-18.24N 122-56.10E,36-43.08N 121-44.94E,36-22.86N 121-34.20E. ENTERING PROHIBITED. SHANDONG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/780ff7fb189cc01f.html",
+     "location": "中国沿海"
+    },
+    {
+     "key": "maritime:鲁航警1050/2026",
+     "id": "鲁航警1050/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-02T09:00:00Z",
+     "end_utc": "2026-12-02T12:20:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        35.973,
+        122.759
+       ],
+       [
+        36.304,
+        122.935
+       ],
+       [
+        36.718,
+        121.749
+       ],
+       [
+        36.381,
+        121.57
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "鲁航警1050/26，黄海，青岛，12月2日1700时至2020时，预计有火箭残骸落在35-58.38N 122-45.54E、36-18.24N 122-56.10E、36-43.08N 121-44.94E、36-22.86N 121-34.20E四点连线水域，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/7fa5226a980d4b40a6a6e419106d7f9a.html",
+     "location": "黄海"
+    },
     {
      "key": "aviation:A6234/26",
      "id": "A6234/26",

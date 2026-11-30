@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T14:07:39Z",
+ "generated_utc": "2026-11-30T15:55:34Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -997,15 +997,17 @@
    "distance_km": 542
   },
   {
-   "window_start_utc": "2026-12-02T11:48Z",
+   "window_start_utc": "2026-12-02T09:00Z",
    "window_end_utc": "2026-12-02T12:33Z",
    "areas": [
     [
-     36.352,
-     122.118
+     36.346,
+     122.255
     ]
    ],
    "notices": [
+    "maritime:SD958/2026",
+    "maritime:鲁航警1050/2026",
     "aviation:A6234/26"
    ],
    "method": "nearest-only",
