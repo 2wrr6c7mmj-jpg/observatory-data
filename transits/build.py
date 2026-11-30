@@ -45,7 +45,7 @@ def read_ledger(path: Path) -> list[dict]:
         return [dict(x) for x in r if any(not _blank(v) for v in x.values())]
 
 
-def check_row(raw: dict, *, ledger: bool, known: set[str] | None = None) -> tuple[dict | None, list[str]]:
+def check_row(raw: dict, *, ledger: bool, known: set[str] | None = None, unknown: collections.Counter | None = None) -> tuple[dict | None, list[str]]:
     """(normalised row, []) or (None, reasons). Empty values become None; n_units int; has_* 0/1."""
     known = known if known is not None else S.class_names()
     why: list[str] = []
@@ -128,11 +128,19 @@ def check_row(raw: dict, *, ledger: bool, known: set[str] | None = None) -> tupl
                 why.append(f"{c}: {row[c]!r} is not 0 or 1")
     # units
     if row["units"]:
-        for name, hull in S.split_units(row["units"]):
-            if not S.unit_name_ok(name, known):
-                why.append(f"units: {name!r} is not a class of jso/ref/vessel_classes.csv")
+        found = []
+        for tok in row["units"].split(" / "):
+            m = S._UNIT.fullmatch(tok.strip())
+            name, hull = (m.group("name"), m.group("hull")) if m else (tok.strip(), None)
+            kind = S.unit_kind(name, known)
+            if kind is None:
+                why.append(f"units: {tok.strip()!r} is not a class, a ship type, 調査船「…」 (with ×N and (hull) at most)")
+            elif kind == "unknown_class":
+                found.append(name)
             if hull and hulls and hull not in hulls:
                 why.append(f"units: hull {hull} is not in hulls")
+        if unknown is not None and not why:
+            unknown.update(found)
     # reporters, basis, confidence
     reps = row["reporter"].split() if row["reporter"] else []
     if not reps:
@@ -186,7 +194,7 @@ def _hulls(row) -> set[str]:
 
 
 def _classes(row) -> set[str]:
-    return {n for n, _ in S.split_units(row.get("units") or "")}
+    return {n for n, _ in S.split_units(row.get("units") or "") if n not in S.GENERIC_TYPES}
 
 
 def same_event(a: dict, b: dict) -> bool:
@@ -332,11 +340,12 @@ def build(out: Path, ledger_path: Path, jso_path: Path, now: dt.datetime | None 
     now = now or dt.datetime.now(dt.timezone.utc)
     known = S.class_names()
     dropped: list[dict] = []
+    unknown: collections.Counter = collections.Counter()
     seen_ids: set[str] = set()
     ledger: list[dict] = []
     raw_ledger = read_ledger(ledger_path)
     for i, raw in enumerate(raw_ledger, start=2):
-        row, why = check_row(raw, ledger=True, known=known)
+        row, why = check_row(raw, ledger=True, known=known, unknown=unknown)
         if row and row["event_id"] in seen_ids:
             row, why = None, [f"event_id {raw.get('event_id')!r} appears twice"]
         if row is None:
@@ -348,7 +357,7 @@ def build(out: Path, ledger_path: Path, jso_path: Path, now: dt.datetime | None 
     raw_auto, last_run = read_auto(out)
     auto: list[dict] = []
     for raw in raw_auto:
-        row, why = check_row(raw, ledger=False, known=known)
+        row, why = check_row(raw, ledger=False, known=known, unknown=unknown)
         if row is None:
             dropped.append({"origin": "auto", "id": raw.get("url"), "reasons": why})
             continue
@@ -376,6 +385,7 @@ def build(out: Path, ledger_path: Path, jso_path: Path, now: dt.datetime | None 
         "latest_date": max((r["date"] for r in rows), default=None),
         "ledger_rows": len(raw_ledger), "ledger_kept": len(ledger), "auto_rows": len(raw_auto), "auto_kept": len(auto),
         "merged": merges,
+        "unknown_classes": dict(sorted(unknown.items(), key=lambda kv: (-kv[1], kv[0]))),
         "dropped_count": len(dropped), "dropped": dropped[:DROPPED_KEPT],
         "jso_passages_with_hulls": len(passages),
         "auto_last_run": last_run or None,
@@ -409,7 +419,7 @@ def meta_doc() -> dict:
             "pub_date": "いちばん早い公表・報道の日",
             "nation / force": "CN／RU／CNRU、navy／coast_guard／research／militia／other",
             "dir / waters_from / waters_to": "進んだ向きと出発側・行先の海域。向きから地理的に一意に言えるときだけ海域を埋める（台湾海峡の N＝南シナ海→東シナ海、S は逆。ルソン海峡と与那国－台湾は E・W だけ：ルソン海峡の E＝南シナ海→太平洋、与那国－台湾の E＝東シナ海→太平洋）",
-            "units": "統幕の書き方：クラス名(艦番号) を ' / ' でつなぐ。クラス名は jso/ref/vessel_classes.csv の class_jp。海警は 中国海警船(3301)、調査船は 調査船「向陽紅10」",
+            "units": "統幕の書き方：クラス名(艦番号) を ' / ' でつなぐ。クラス名は jso/ref/vessel_classes.csv の class_jp。クラスが分からないときは艦種の一般名（艦艇・駆逐艦・フリゲート・補給艦など）を書き、隻数が分かれば ×N を付ける（例 駆逐艦×2）。表に無い「○○級＋艦種」は通し、status.json の unknown_classes に名前と件数を出す。海警は 中国海警船(3301)、調査船は 調査船「向陽紅10」",
             "names / n_units / hulls": "原文にある艦名、隻数、艦番号（空白区切り）。null は不明、0 は原文に明記されたときだけ",
             "has_cv / has_aor / has_agi / has_sub": "空母・補給艦・情報収集艦・潜水艦を含むなら 1。編成の全体が書いてあり含まないと言えるときだけ 0。それ以外は null（自動の分は 0 を付けない）",
             "reporter": "公表した組織の符号（空白区切り）：" + " ".join(S.REPORTERS),
@@ -421,7 +431,7 @@ def meta_doc() -> dict:
             "jso_before / jso_after": "同じ艦番号（と両立する国）が出た統幕の通過（jso/passages）。書式は <sighting_id>|<YYYY-MM-DD>、複数なら半角空白で区切る（例 2921|2026-10-27 2924|2026-10-27）。jso_before は通過日以前、jso_after は通過日（日の幅なら最後の日）以後で、どちらも 90 日以内、通過日と同じ日は両方に入る。それぞれいちばん近い日付のものを先に、同じ日は sighting_id の小さい順、最大 5 件。無ければ空。艦番号の無い行は空。サイトは sighting_id で jso/passages を引いて海峡と向きを出す",
         },
         "merge": "同じ海峡・通過日が ±1 日（日の幅は重なりで見る。月だけの行はその月全体）・艦番号か艦種（クラス名）が重なる・国が両立する、の全部を満たす行を 1 行にまとめる。台帳の値を優先し、台帳が空欄の列は自動の値で埋めない。自動どうしでは強い出典の値を優先して空欄を補う。出典・公表元・確度は合算する。台帳どうしは統合しない（台帳の中の重複は人が直す）",
-        "validation": "台帳と自動の分の全行を検査する：日付、列挙値（海峡・国・種別・向き・海域・公表元・根拠・確度）、チャネルはルソン海峡だけ、艦番号は数字、units のクラス名は vessel_classes.csv にあるもの、units の艦番号は hulls に含まれること、隻数が艦番号の数より小さくない、確度と根拠の整合、https の出典。不正な値の行は落とし、理由を status.json の dropped に残す",
+        "validation": "台帳と自動の分の全行を検査する：日付、列挙値（海峡・国・種別・向き・海域・公表元・根拠・確度）、チャネルはルソン海峡だけ、艦番号は数字、units は クラス名（vessel_classes.csv）・艦種の一般名・調査船「…」のどれかに ×N と (艦番号) が付いた形だけ（表に無い「○○級＋艦種」は通して unknown_classes に数える）、units の艦番号は hulls に含まれること、隻数が艦番号の数より小さくない、確度と根拠の整合、https の出典。不正な値の行は落とし、理由を status.json の dropped に残す",
         "sources": {
             "stance": {
                 "TW_MND": "台湾国防部（当事国の一方、監視する側）。通過を公表する。ただし台湾の立場からの発表で、公表する通過と書き方は台湾の判断による。robots.txt が Googlebot 以外を拒むため、このサイトは読まず報道経由で扱う",

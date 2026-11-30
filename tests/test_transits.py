@@ -54,7 +54,7 @@ class LedgerCheckTest(unittest.TestCase):
         for kw, word in [({"date": "2026-13-01"}, "date"), ({"strait": "tsushima"}, "strait"), ({"nation": "US"}, "nation"),
                          ({"channel": "bashi"}, "channel"), ({"hulls": "10x"}, "hulls"), ({"has_cv": "2"}, "has_cv"),
                          ({"reporter": "TW_MND XX"}, "reporter"), ({"url": "http://example.com"}, "url"),
-                         ({"units": "謎級駆逐艦(102)"}, "units"), ({"n_units": "1"}, "n_units"),
+                         ({"units": "謎の艦(102)"}, "units"), ({"n_units": "1"}, "n_units"),
                          ({"confidence": "低"}, "confidence"), ({"basis": "media"}, "confidence"),
                          ({"event_id": "2026-11-13-taiwan_strait-1"}, "event_id"), ({"date_precision": "days"}, "date_precision"),
                          ({"waters_to": "南シナ海"}, "waters"), ({"units": "レンハイ級ミサイル駆逐艦(999)"}, "hull 999"),
@@ -69,6 +69,26 @@ class LedgerCheckTest(unittest.TestCase):
         self.assertEqual(why, [])
         r, why = self.check(units="調査船「向陽紅10」", hulls="", n_units="", force="research")
         self.assertEqual(why, [])
+
+    def test_generic_types_counts_and_unknown_classes(self):
+        from collections import Counter
+        u = Counter()
+        ok = ["クズネツォフ級空母 / ミサイル駆逐艦×2 / フリゲート", "艦艇×4", "駆逐艦 / 補給艦 / 護衛艦", "ルーヤンⅢ級ミサイル駆逐艦×2(123)",
+              "調査船「向陽紅10」×1", "海警船×3", "ジン級弾道ミサイル原子力潜水艦 / 艦艇", "ナゾ級駆逐艦×2 / ナゾ級駆逐艦(102)"]
+        for units in ok:
+            r, why = build.check_row(row(units=units, hulls="102 123", n_units="", reporter="TW_MND MEDIA"), ledger=True, unknown=u)
+            self.assertEqual(why, [], units)
+        self.assertEqual(dict(u), {"ナゾ級駆逐艦": 2})
+        for units in ["謎の船", "駆逐艦x2", "×2", "駆逐艦×2×3", "駆逐艦(1 2)", "ナゾ駆逐艦", "艦艇 ×2"]:
+            r, why = build.check_row(row(units=units, hulls="102"), ledger=True)
+            self.assertIsNone(r, units)
+        r, why = build.check_row(row(units="駆逐艦(999)", hulls="102"), ledger=True)
+        self.assertTrue(any("hull 999" in w for w in why))
+
+    def test_generic_types_do_not_merge_rows(self):
+        a = led(units="艦艇×2", hulls="", n_units="2")
+        b = auto(units="艦艇×2", hulls="", n_units="2", url="https://example.com/g")
+        self.assertEqual(build.unify([a], [b])[1], 0)
 
     def test_month_and_luzon_channel(self):
         r, why = self.check(date="2026-11-01", date_precision="month", event_id="2026-11-01-luzon-1", strait="luzon",

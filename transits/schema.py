@@ -99,17 +99,37 @@ def valid_date(s) -> date | None:
         return None
 
 
+GENERIC_TYPES = ("艦艇", "軍艦", "空母", "強襲揚陸艦", "揚陸艦", "ドック型揚陸艦", "駆逐艦", "ミサイル駆逐艦", "巡洋艦", "フリゲート",
+                 "護衛艦", "コルベット", "補給艦", "高速戦闘支援艦", "情報収集艦", "測量艦", "潜水艦", "原子力潜水艦",
+                 "弾道ミサイル原子力潜水艦", "救難艦", "病院船", "練習艦", "中国海警船", "海警船", "調査船", "海上民兵船")
+_UNIT = re.compile(r"(?P<name>.+?)(?:×(?P<n>\d{1,3}))?(?:\((?P<hull>[0-9A-Za-z\-]+)\))?")
+
+
 def split_units(units: str) -> list[tuple[str, str | None]]:
-    """'レンハイ級ミサイル駆逐艦(102) / 中国海警船(3301)' → [(name, hull)]"""
+    """'レンハイ級ミサイル駆逐艦(102) / 駆逐艦×2 / 中国海警船(3301)' → [(name, hull)] (the ×N count is not part of the name)"""
     out = []
     for tok in (units or "").split(" / "):
         tok = tok.strip()
         if not tok:
             continue
-        m = re.fullmatch(r"(.+?)\(([0-9A-Za-z\-]+)\)", tok)
-        out.append((m.group(1), m.group(2)) if m else (tok, None))
+        m = _UNIT.fullmatch(tok)
+        out.append((m.group("name"), m.group("hull")) if m else (tok, None))
     return out
 
 
+def unit_kind(name: str, known: set[str]) -> str | None:
+    """"class" (a class_jp of vessel_classes.csv), "generic" (a ship type only), "research" (調査船「…」),
+    "unknown_class" (「○○級＋艦種」 that the table does not have: kept, counted in status.json), or None (not a unit)."""
+    if name in known:
+        return "class"
+    if name in GENERIC_TYPES:
+        return "generic"
+    if re.fullmatch(r"調査船「[^」]+」", name):
+        return "research"
+    if re.fullmatch(r"[^\s×()/「」]+級[^\s×()/「」]+", name):
+        return "unknown_class"
+    return None
+
+
 def unit_name_ok(name: str, known: set[str]) -> bool:
-    return name in known or name == "中国海警船" or re.fullmatch(r"調査船「[^」]+」", name) is not None
+    return unit_kind(name, known) is not None
