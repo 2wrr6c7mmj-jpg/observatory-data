@@ -43,7 +43,8 @@ def cmd_candidates(a):
             'sources': {'count': meta['sources']['count'], 'countries': meta['sources']['countries']},
             'needAttribution': meta['category'] == 'conflict',
             'priority': p['priority'], 'priorityName': B.PRIORITY_JA[p['priority'] - 1],
-            'focus': B.focus_of(meta),
+            'single': p['single'],
+            'focus': p['priority'] < B.OTHER,
             'articles': [dict(T.article_payload(r), hoursAgo=round((now - (r.get('publishedAt') or now)) / 3600e3, 1)) for r in reps],
             'terms': [dict({'原文': t['src'][:3], '訳': t['ja']}, **({'書かない': t['bad']} if t.get('bad') else {}))
                       for t in T.glossary_for(reps, terms)],
@@ -52,7 +53,7 @@ def cmd_candidates(a):
     out = {
         'version': 1, 'createdAt': now,
         'counts': {'records': len(recs), 'sources': len({r.get('source') for r in recs}), 'clusters': stats['clusters'],
-                   'multiSource': stats['multiSource']},
+                   'multiSource': stats['multiSource'], 'singles': stats['singles'], 'singlesHeld': stats['singlesHeld']},
         'limits': {'events': a.max_events, 'seconds': B.TARGET_SECONDS, 'headline': T.HEADLINE_MAX, 'lines': [T.LINES_MIN, T.LINES_MAX],
                    'lineChars': [T.LINE_MIN, T.LINE_MAX], 'bodyChars': T.BODY_MAX},
         'candidates': cands, 'dropped': dropped,
@@ -61,8 +62,10 @@ def cmd_candidates(a):
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write('\n')
     print(f'記事 {len(recs)}、2 源以上の束 {stats["multiSource"]}、候補 {len(cands)}（同じ出来事として除いた束 {len(dropped)}）、形態素解析 {tok[1]}')
+    print(f'1 源でも採る束（重み 1〜4 の軍事・紛争・警報） {stats["singles"]}、うち一覧に出していない {stats["singlesHeld"]}')
     for c in cands:
-        print(f'重み {c["priority"]} {c["priorityName"]} #{c["rank"]} [{c["label"]}] 出典 {c["sources"]["count"]}・{c["sources"]["countries"]} か国 | {c["articles"][0]["title"][:60]}')
+        src = f'1 源 {c["articles"][0]["source"]}' if c['single'] else f'出典 {c["sources"]["count"]}・{c["sources"]["countries"]} か国'
+        print(f'重み {c["priority"]} {c["priorityName"]} #{c["rank"]} [{c["label"]}] {src} | {c["articles"][0]["title"][:60]}')
     return 0
 
 
