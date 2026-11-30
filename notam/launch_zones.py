@@ -337,6 +337,7 @@ LAUNCH_HORIZON_DAYS = 7
 INLAND = {"酒泉", "太原", "西昌"}
 DONE = {"Success", "Failure", "Partial Failure"}
 LONG_SLOT = timedelta(days=3)     # a notice slot longer than this says "some time in the period", not the launch time
+DAY_SLOT = timedelta(hours=24)    # a notice slot no longer than this belongs to one attempt (closing a notice-only launch)
 SLACK = timedelta(hours=6)
 
 
@@ -515,9 +516,9 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
         ns = [_notice_out(k, notices[k], None, False) for k in e["notices"] if k in notices]
         a, b = _window(e)
         win = estimated_window([(_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]])
-        # every short slot has closed (as for the schedule's launches above): the attempt is over, even while a long notice
-        # still covers its reserve days; a re-issued notice for a later hour of the same day keeps it until that one ends
-        short = [p for p in ((_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]) if p[1] - p[0] <= LONG_SLOT]
+        # every slot of a day or less has closed: the attempt is over, even while a long notice still covers its reserve days
+        # or a warning of a day and more (a 36-hour 粤航警 grouped with a 30-minute closure) is still in force
+        short = [p for p in ((_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]) if p[1] - p[0] <= DAY_SLOT]
         if short and max(p[1] for p in short) < now:
             continue
         out.append({
