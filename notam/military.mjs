@@ -109,7 +109,7 @@ function shapesOf(item) {
       && s.points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
     .map(s => ({kind: s.kind, points: s.points.map(([a, b]) => [round(a), round(b)]),
       ...(s.kind === 'circle' && Number.isFinite(s.radius) ? {radius_m: s.radius} : {}),
-      ...(s.approx || s.provenance === 'provider' ? {approximate: true} : {})}));
+      ...(s.approx || s.provenance === 'provider' ? {approximate: true} : {}), ...(s.joined ? {joined: true} : {})}));
 }
 
 /** {shapes, basis} when the notice lies in the region, else null. */
@@ -135,6 +135,91 @@ export function timeStatus(item, now) {
 }
 
 const bounded = p => Number.isFinite(p?.start) && Number.isFinite(p?.end) && p.end > p.start;
+
+// ---------- what NOTAM Watch left unread in a maritime warning's text (2026-11-30) ----------
+// NOTAM Watch reads one window of "FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC" (the one next to
+// the month), or none of "FROM 260200UTC TO 261000UTC,270100UTC TO 271000UTC NOV", and gives the vertices of an area
+// "BOUNDED BY THE LINES JOINING …" as separate points. textWindows() reads every "ddhhmm UTC|Z [MON] TO ddhhmm UTC|Z [MON]"
+// window, the month taken from the next month in the text when a window has none. The windows are used only when they
+// are the whole of the text's times (no daily hours, alternate days, UNTIL, Chinese times left over) and they contain
+// every window NOTAM Watch read; NOTAM Watch's own start/end, when it gave them, are left as they are.
+const MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+const MON_RE = MONTHS.join('|');
+const STAMP = String.raw`(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)`;
+const WINDOW = new RegExp(String.raw`(?<![\d.])${STAMP}\s*(?:(${MON_RE})\b\.?\s*)?TO\s*${STAMP}(?:\s*(${MON_RE})\b)?`, 'g');
+const SELF_CANCEL = new RegExp(String.raw`CANCEL\s+THIS\s+(?:MSG|MESSAGE)\s+\d{6}\s*(?:Z|UTC)\s*(?:${MON_RE})?\b`, 'g');
+// Times the windows do not cover: hours on their own (daily), alternate / reserve days, open ends, Chinese times.
+const OTHER_TIME = new RegExp(String.raw`\d{4}\s*(?:Z|UTC)\b|\b(?:DAILY|ALTERNATE|ALTN|RESERVE|BACKUP|SPARE|UNTIL|UFN|H24|EVERY|EXCEPT)\b|\d\s*时|备用|顺延|\b\d{1,2}\s+(?:${MON_RE})\b|\b(?:${MON_RE})\s+\d{1,2}\b`);
+const MAX_WINDOW_MS = 62 * 86400e3;
+
+// "2400" is the end of the day; a day the month does not have is no time at all.
+const utc = (y, mon, d, h, m) => (d >= 1 && d <= new Date(Date.UTC(y, mon + 1, 0)).getUTCDate() && m < 60 && (h < 24 || (h === 24 && m === 0))
+  ? Date.UTC(y, mon, d, h, m) : NaN);
+/** [{start, end}] of the text's "ddhhmm UTC TO ddhhmm UTC MON" windows, dated by the year nearest `ref`; null when the text has other times. */
+export function textWindows(text, ref) {
+  const t = String(text ?? '').toUpperCase().replace(/\s+/g, ' ');
+  if (!Number.isFinite(ref)) return null;
+  const out = [];
+  let rest = t.replace(SELF_CANCEL, ' ');
+  for (const m of t.matchAll(WINDOW)) {
+    const [whole, d1, h1, n1, mon1, d2, h2, n2, mon2] = m;
+    const next = new RegExp(String.raw`\b(${MON_RE})\b`).exec(t.slice(m.index + whole.length))?.[1];
+    let b = MONTHS.indexOf(mon2 ?? next);
+    let a = mon1 ? MONTHS.indexOf(mon1) : b;
+    if (b < 0) return null;
+    if (!mon1 && +d1 > +d2) a = (b + 11) % 12;   // "312230UTC TO 011000UTC NOV": the start is in the month before
+    const year0 = new Date(ref).getUTCFullYear();
+    let best = null;
+    for (const y of [year0 - 1, year0, year0 + 1]) {
+      const start = utc(y, a, +d1, +h1, +n1);
+      const end = utc(a > b ? y + 1 : y, b, +d2, +h2, +n2);
+      if (!Number.isFinite(start) || !Number.isFinite(end) || !(end > start) || end - start > MAX_WINDOW_MS) continue;
+      if (!best || Math.abs(start - ref) < Math.abs(best.start - ref)) best = {start, end};
+    }
+    if (!best) return null;
+    out.push(best);
+    rest = rest.replace(whole, ' ');
+  }
+  if (!out.length || OTHER_TIME.test(rest)) return null;
+  return out.filter((p, i) => out.findIndex(o => o.start === p.start && o.end === p.end) === i).sort((x, y) => x.start - y.start);
+}
+
+// One area whose vertices NOTAM Watch gave as separate points ("AREA BOUNDED BY THE LINES JOINING A、B、C AND D",
+// "以下五点连线水域"): one "BOUNDED BY" or "点连线…水域" in the text, no circle, no numbered areas, 3-40 points.
+const ONE_AREA = /BOUNDED BY|点(?:依次|顺序)?连线(?:围成)?的?(?:水域|海域|区域|范围)/g;
+const NOT_ONE_AREA = /RADIUS|CIRCLE|\bAREAS\b|\bAREA\s*(?:NO\.?\s*)?[0-9]+\b|\bAREA\s+[A-H]\b|\bTRACK\b|\bROUTE\b|\bVIA\b|半径|圆|区域[一二三四五1-9]|[A-H１-９]区/;
+const ringArea = pts => Math.abs(pts.reduce((s, [la, lo], i) => { const [la2, lo2] = pts[(i + 1) % pts.length]; return s + lo * la2 - lo2 * la; }, 0)) / 2;
+export function joinedArea(item) {
+  const shapes = Array.isArray(item.shapes) ? item.shapes : [];
+  const text = String(item.text ?? '').toUpperCase();
+  if (shapes.length < 3 || shapes.length > 40 || !shapes.every(s => s?.kind === 'point' && Array.isArray(s.points) && s.points.length === 1)) return null;
+  if ((text.match(ONE_AREA) || []).length !== 1 || NOT_ONE_AREA.test(text)) return null;
+  const pts = shapes.map(s => s.points[0]);
+  if (!pts.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) return null;
+  const lat = pts.map(p => p[0]), lon = pts.map(p => p[1]);
+  if (Math.max(...lat) - Math.min(...lat) > 15 || Math.max(...lon) - Math.min(...lon) > 15 || ringArea(pts) < 1e-6) return null;
+  return [{kind: 'polygon', points: pts, joined: true}];
+}
+
+/** The warning with the text's windows and its joined area added where NOTAM Watch left them unread (see above). */
+export function readText(item, now = Date.now()) {
+  if (!item || typeof item !== 'object') return item;
+  let out = item;
+  const s = item.staticSchedule || {};
+  if (!Number.isFinite(item.start) && !Number.isFinite(item.end) && !item.permanent && !s.cancelled) {
+    const ref = Number.isFinite(item.issued) ? item.issued : now;
+    const nw = (s.periods || []).filter(bounded);
+    const wins = textWindows(item.text, ref);
+    const covers = wins && nw.every(p => wins.some(w => w.start === p.start && w.end === p.end));
+    if (covers && wins.length > nw.length) {
+      out = {...out, staticSchedule: {...s, periods: wins.map(w => ({...w, provenance: 'observatory-text'})), textPeriods: wins.length - nw.length}};
+    }
+  }
+  const joined = joinedArea(item);
+  if (joined) out = {...out, shapes: joined};
+  return out;
+}
+
 /** Every dated window NOTAM Watch compiled for a maritime warning. */
 export function maritimePeriods(item) {
   const s = item.staticSchedule || {};
@@ -203,8 +288,9 @@ export function launchIndex(notices = {}, events = []) {
 export function build(data, {now = Date.now(), snapshot = {}, launches = new Map()} = {}) {
   const items = [];
   for (const dataset of ['aviation', 'maritime']) {
-    for (const item of data?.[dataset]?.items ?? []) {
-      if (!item || typeof item.id !== 'string') continue;
+    for (const raw of data?.[dataset]?.items ?? []) {
+      if (!raw || typeof raw.id !== 'string') continue;
+      const item = dataset === 'maritime' ? readText(raw, now) : raw;
       const when = dataset === 'aviation' ? (st => st && {status: st, basis: 'item'})(timeStatus(item, now)) : maritimeStatus(item, now);
       if (!when) continue;
       const status = when.status;
@@ -225,6 +311,7 @@ export function build(data, {now = Date.now(), snapshot = {}, launches = new Map
         category: categories[0], categories, basis,
         valid: {start_utc: iso(start), end_utc: iso(endMs), permanent: !!item.permanent, status, basis: when.basis,
           ...(periods.length ? {periods: periods.slice(0, 30).map(p => ({start_utc: iso(p.start), end_utc: iso(p.end)}))} : {}),
+          ...(item.staticSchedule?.textPeriods ? {periods_from_text: item.staticSchedule.textPeriods} : {}),
           schedule: dataset === 'aviation' ? (item.staticSchedule?.diagnostic?.raw || null) : null,
           estimated_end: item.staticSchedule?.estimatedEnd === true || undefined},
         area: where,
@@ -261,8 +348,9 @@ export function build(data, {now = Date.now(), snapshot = {}, launches = new Map
 // first sighting). NOTAM Watch's snapshot still holds past notices (2026-11-24: 419 Chinese ones), which seed the history.
 export const HISTORY_YEARS = 3;
 const r2 = v => Math.round(v * 100) / 100;
-export function historyRecord(item, dataset, now) {
-  if (!item || typeof item.id !== 'string' || item.cancelled) return null;
+export function historyRecord(raw, dataset, now) {
+  if (!raw || typeof raw.id !== 'string' || raw.cancelled) return null;
+  const item = dataset === 'maritime' ? readText(raw, now) : raw;
   const {categories, q} = classify(item, dataset);
   if (!categories.length) return null;
   const where = area(item, q);
@@ -327,10 +415,12 @@ export function meta({items, now, snapshot, retrievedAt, duplicates = 0}) {
     counts: counts(items),
     duplicates_merged: duplicates,
     region: {...REGION, note: '区域の頂点（円は中心）のどれかがこの範囲内にあれば採る。図形がない場合は航空は Q 行の座標、海上は発出元の国（JP・CN・TW・KR・KP・PH・VN）で判断し、area.basis に記す'},
+    joined_areas: '海上の告知で、NOTAM Watch が「AREA BOUNDED BY THE LINES JOINING …」「…点连线水域」の頂点を別々の点で出したものは、本文の区域が 1 つ（BOUNDED BY が 1 回、円・番号付きの区域・航路がない）で 3〜40 点のとき、本文の順に結んだ多角形にする（shape.joined=true）',
     period: `取得時点で有効なもの（status=active）と、${HORIZON_DAYS}日以内に有効になるもの（upcoming）。期間を確定できないもの（unknown）も含める。取消済みと、分かっている期間がすべて過去のものは除く。時刻は UTC`,
     time_rules: {
       aviation: 'B)・C) 欄（NOTAM Watch の start/end）。D) 欄の時間帯は valid.schedule に原文のまま',
       maritime: 'NOTAM Watch が本文から解釈した期間（staticSchedule）を、NOTAM Watch と同じ判定（notam/vendor/maritime-window.mjs）で現在時刻に当てる。start_utc/end_utc は分かっている期間の最初と最後、periods に個別の期間',
+      maritime_text: '本文の「ddhhmm UTC TO ddhhmm UTC 月」の期間を NOTAM Watch が読み残したとき（"FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC" の前の回など）、本文から読んで足す。月が後ろにしかない回は次に出る月、年は発出日に近い年。本文の時刻がそれで全部のとき（DAILY・ALTERNATE・UNTIL・時だけの時刻・中国語の時刻が残らない）で、NOTAM Watch が読んだ期間をすべて含むときだけ。足した数を valid.periods_from_text に記す',
       basis: {item: '告知の開始・終了', 'activity-period': '実施時間の期間内', 'validity-period': '有効期間（告知の効力の範囲）内。実施中とは限らない', period: '今後30日以内に始まる期間がある', 'period-unresolved': '期間の一部しか解釈できず、現在が期間内か確定できない', none: '期間を読み取れない（NOTAM Watch でも「要確認」）'},
     },
     classification: {
