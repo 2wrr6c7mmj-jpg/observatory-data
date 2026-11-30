@@ -18,6 +18,7 @@ What is added to the history kept by launches.py:
 """
 from __future__ import annotations
 
+from analysis.links import external  # only an outside publisher's page reaches the site
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -309,7 +310,7 @@ def build(events: list[dict], notices: dict[str, dict], sites: dict, now: dateti
                        "period_basis": n["period_basis"], **({"periods": n["periods"]} if n.get("periods") else {}),
                        **({"alternate": True} if n.get("alternate") else {}), "polygons": polys,
                        "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", ""),
-                       "url": n.get("url"), "location": n.get("location")})
+                       "url": external(n.get("url")), "location": n.get("location")})
         site = None
         if e.get("method") in ("stated", "touching"):
             site = {"name": e.get("site") or "告知に記載の座標", "lat": e["site_latlon"][0], "lon": e["site_latlon"][1],
@@ -443,7 +444,7 @@ def _notice_out(k: str, n: dict, net: datetime | None, candidate: bool) -> dict:
             **({"candidate": True} if candidate else {}), "polygons": polys,
             "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", ""),
             # the publisher's page of the notice (FAA NOTAM Search for aviation) and, for aviation, the FIR of field A
-            "url": n.get("url"), "location": n.get("location")}
+            "url": external(n.get("url")), "location": n.get("location")}
 
 
 def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict], sites: dict, now: datetime) -> list[dict]:

@@ -242,3 +242,11 @@ class PastAttempts(unittest.TestCase):
         ids = lambda now: [x["id"] for x in Z.build_launches([], ev, notices, L.SITES, now) if "酒泉" in x["id"]]
         self.assertTrue(ids(datetime(2026, 11, 25, 0, 30, tzinfo=timezone.utc)))
         self.assertEqual(ids(datetime(2026, 11, 25, 0, 50, tzinfo=timezone.utc)), [])
+
+
+class NoticeUrls(unittest.TestCase):
+    def test_only_an_outside_publisher_url_reaches_the_output(self):
+        from analysis.links import external
+        self.assertIsNone(external("https://notam-watch.pages.dev/n/A6096"))
+        self.assertEqual(external("https://www.msa.gov.cn/x.html"), "https://www.msa.gov.cn/x.html")
+        self.assertIn("external(n.get(\"url\"))", open(Z.__file__, encoding="utf-8").read())
