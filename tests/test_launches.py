@@ -110,8 +110,8 @@ class Inference(unittest.TestCase):
         self.assertEqual(L.infer_site([(31.2, 123.7)])["site"], "済州沖（海上発射）")
         # Japan and the Philippines publish other countries' downrange areas: they do not decide; two launching countries: none
         self.assertIsNone(L.site_countries([{"country": "JP"}, {"country": "PH"}, {}]))
-        self.assertEqual(L.site_countries([{"country": "KR"}, {"country": "JP"}]), {"KR"})
-        self.assertEqual(L.infer_site([(31.2, 123.7)], L.site_countries([{"country": "CN"}, {"country": "KR"}])), {"method": "none"})
+        self.assertIsNone(L.site_countries([{"country": "KR"}, {"country": "JP"}]))  # KR also gives the drop areas of the North's launches
+        self.assertEqual(L.infer_site([(31.2, 123.7)], L.site_countries([{"country": "CN"}, {"country": "KP"}])), {"method": "none"})
 
 
 if __name__ == "__main__":

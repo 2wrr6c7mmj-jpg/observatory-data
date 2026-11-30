@@ -49,7 +49,7 @@ MAX_SPREAD_DEG = 8.0
 # closures, A6229/26 and A6107/26, lined up with 西海（東倉里）; Chinese MSA warnings off Zhejiang were put on 済州沖).
 # Japan and the Philippines (and Taiwan) publish the downrange areas of other countries' launches, so their notices
 # do not decide the country.
-OWN_LAUNCH_ONLY = {"CN", "KP", "KR", "RU"}
+OWN_LAUNCH_ONLY = {"CN", "KP", "RU"}  # KR left out: its FIR also gives the drop areas of the North's launches
 EAST_ASIA = (-10.0, 60.0, 90.0, 160.0)  # lat min, lat max, lon min, lon max
 
 

@@ -300,6 +300,9 @@ HOSTILE = re.compile(r'台独|分裂|外部势力|惩戒|反制|亮剑|备战|�
 # 统一は全国统一大市场・统一战线・有机统一・相统一・统一审议・统一俄罗斯党、斗争は反腐败斗争・扫黑除恶斗争・禁毒斗争・斗争精神、
 # 备战は五輪の备战、亮剑は法治亮剑、分裂は巴勒斯坦の结束分裂に当たっていた（164 本のうち 111 本）
 HOSTILE_CTX = 6
+# 统一・斗争 also count anywhere in a headline about the Taiwan question (解决台湾问题、实现统一; 在台湾问题上开展坚决斗争)
+HOSTILE_TAIWAN_WIDE = {'统一', '斗争'}
+HOSTILE_TAIWAN = re.compile(r'台湾|两岸|台海')
 HOSTILE_NEEDS = {
     '统一': re.compile(r'(祖国|国家|和平|两岸|完全)统一|统一大业|统一进程'),
     '斗争': re.compile(r'军事斗争|对台|对敌|台独|分裂|外部势力|霸权|反干涉|主权'),
@@ -314,7 +317,8 @@ def hostile(title):
     title = title or ''
     for m in HOSTILE.finditer(title):
         need = HOSTILE_NEEDS.get(m.group())
-        if need is None or need.search(title[max(0, m.start() - HOSTILE_CTX):m.end() + HOSTILE_CTX]):
+        if need is None or need.search(title[max(0, m.start() - HOSTILE_CTX):m.end() + HOSTILE_CTX]) \
+                or (m.group() in HOSTILE_TAIWAN_WIDE and HOSTILE_TAIWAN.search(title)):
             return True
     return False
 
