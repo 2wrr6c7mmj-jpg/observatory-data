@@ -231,41 +231,54 @@ def apply_map_hint(meta, hint):
 
 
 INTRO = '本日の主要トピックを紹介します。'
-# 発表の順で少し先にする国（所有者の指示 2026-11-28「中国、北朝鮮、ロシアのものをやや優先」。ほかの国の出来事も出す）
-FOCUS = ('CN', 'KP', 'RU')
-FOCUS_EXTRA = 4           # 上位 limit 件に入らなかった FOCUS の国の候補を、後ろにこの数まで足す
+# 重要度の重み（所有者の指示 2026-11-30「中国、台湾、北朝鮮、ロシア（ウクライナ情勢除く）、その他の順番で重要度に重み付けして」）。
+# 2026-11-28 の「中国、北朝鮮、ロシアのものをやや優先」を置き換える。重みは 1 が最も重く、どれにも当たらない候補は「その他」。
+PRIORITY = ('CN', 'TW', 'KP', 'RU')
+PRIORITY_JA = ('中国', '台湾', '北朝鮮', 'ロシア', 'その他')
+PRIORITY_EXCEPT = {'RU': ('UA',)}   # ロシアの重みに入れない組み合わせ：ウクライナが一緒に出る束（ウクライナ情勢）は「その他」
+OTHER = len(PRIORITY) + 1
+FOCUS_EXTRA = 8           # 上位 limit 件に入らなかった重み 1〜4 の候補を、この数まで足す
+
+
+def priority_of(meta):
+    """候補の重み：1 中国、2 台湾、3 北朝鮮、4 ロシア（ウクライナ情勢を除く）、5 その他。
+    記事に出る国から決める目安：主な国（先頭）が重みの国ならその重み、違えば関係する国のうち重い方。
+    見るのは event_meta の国（最大 3）。台本を書く側が、記事を読んで決め直す。"""
+    codes = [c for c in [meta.get('country')] + list(meta.get('countries') or []) if c]
+    live = [c for c in PRIORITY if c in codes and not any(x in codes for x in PRIORITY_EXCEPT.get(c, ()))]
+    if not live:
+        return OTHER
+    return PRIORITY.index(codes[0] if codes[0] in live else live[0]) + 1
 
 
 def focus_of(meta):
-    """候補が FOCUS の国にかかわるか（主体の国・関係する国のどれか）。"""
-    codes = [meta.get('country')] + list(meta.get('countries') or [])
-    return any(c in FOCUS for c in codes if c)
+    """候補が重み 1〜4 か（その他でないか）。"""
+    return priority_of(meta) < OTHER
 
 
 def pick_candidates(records, tok, threshold, limit, focus_extra=FOCUS_EXTRA):
     """台本を書く前の候補：束ね → 2 源以上 → 順位 → 同じ出来事（分類・国・地点・見出しの語）を除く、上から limit 件。
-    ([{'rank', 'cand', 'reps', 'heads', 'meta'}], 落とした一覧, 統計)。モデルは使わない。"""
+    その外にある重み 1〜4 の候補を focus_extra 件まで足し、重みの順（同じ重みの中は順位の順）に並べて返す。
+    ([{'rank', 'priority', 'cand', 'reps', 'heads', 'meta'}], 落とした一覧, 統計)。モデルは使わない。"""
     tc = time.time()
     clusters = C.cluster(records, tok[0], threshold)
     cands = C.select(clusters)
     out, dropped = [], []
-    extra = 0
     for rank, cand in enumerate(cands, 1):
         if len(out) >= limit + focus_extra:
             break
         heads = [C.head(r) for r in cand['records']]
         reps = C.representatives(cand['records'])
         meta = event_meta(cand, reps)
-        if len(out) >= limit:
-            # 上位 limit 件の後ろは、中国・北朝鮮・ロシアの候補だけを focus_extra 件まで足す
-            if not focus_of(meta) or extra >= focus_extra:
-                continue
-            extra += 1
+        prio = priority_of(meta)
+        if len(out) >= limit and prio == OTHER:
+            continue   # 上位 limit 件の外は、重み 1〜4 の候補だけを足す
         twin = next((p for p in out if same_event({'meta': p['meta'], 'heads': p['heads']}, {'meta': meta, 'heads': heads}, tok[0])), None)
         if twin:
             dropped.append({'reason': f'候補 {twin["rank"]} と同じ出来事（分類・国・地点が同じで見出しの語が重なる）', 'headline': heads[0][:40]})
             continue
-        out.append({'rank': rank, 'cand': cand, 'reps': reps, 'heads': heads, 'meta': meta})
+        out.append({'rank': rank, 'priority': prio, 'cand': cand, 'reps': reps, 'heads': heads, 'meta': meta})
+    out.sort(key=lambda p: (p['priority'], p['rank']))
     stats = {'clusterSec': round(time.time() - tc, 2), 'clusters': len(clusters), 'candidates': len(cands),
              'multiSource': sum(1 for c in clusters if len(C.describe(c)['families']) >= 2)}
     return out, dropped, stats

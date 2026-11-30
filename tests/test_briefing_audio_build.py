@@ -225,6 +225,8 @@ class Editor(unittest.TestCase):
         self.assertEqual(len(c['articles']), 3)
         self.assertIn('bodyChars', d['limits'])
         self.assertIs(c['focus'], B.focus_of({'country': None, 'countries': c['countries']}))
+        self.assertEqual(c['priority'], B.priority_of({'country': None, 'countries': c['countries']}))
+        self.assertEqual(c['priorityName'], B.PRIORITY_JA[c['priority'] - 1])
 
     def test_check_passes_and_fails(self):
         run = lambda path: E.main(['check', '--feed', self.feed, '--script', path, '--now-ms', str(NOW)])
@@ -403,28 +405,67 @@ class Ending(unittest.TestCase):
         self.assertEqual(B.spread('intro', '一文だけ', 0.8), [('intro', '一文だけ', 0.8)])
 
 
-class Focus(unittest.TestCase):
-    """中国・北朝鮮・ロシアの候補をやや優先する（2026-11-28）。ほかの国の候補は上位から出る。"""
+class Priority(unittest.TestCase):
+    """重要度の重み（2026-11-30）：中国 → 台湾 → 北朝鮮 → ロシア（ウクライナ情勢を除く）→ その他。"""
+    CODES = [['US'], ['IL'], ['RU'], ['RU', 'UA'], ['IR'], ['KP'], ['FR'], ['TW'], ['CN'], ['JP'], ['CN']]
+
+    def pick(self, limit, focus_extra, codes=None, same=lambda a, b, tok: False):
+        codes = codes or self.CODES
+        cands = [{'records': [{'id': str(i), 'title': f'h{i}'}], 'stats': {'families': ['a', 'b']}} for i in range(len(codes))]
+        meta = lambda cand, reps: {'country': codes[int(cand['records'][0]['id'])][0], 'countries': codes[int(cand['records'][0]['id'])]}  # noqa: E731
+        with mock.patch.object(B.C, 'cluster', lambda *a: []), mock.patch.object(B.C, 'select', lambda c: cands), \
+                mock.patch.object(B.C, 'head', lambda r: r['title']), mock.patch.object(B.C, 'representatives', lambda recs: recs), \
+                mock.patch.object(B, 'event_meta', meta), mock.patch.object(B, 'same_event', same):
+            return B.pick_candidates([], (None,), 0.5, limit, focus_extra=focus_extra)
+
+    def test_priority_of(self):
+        tier = lambda *codes: B.priority_of({'country': codes[0] if codes else None, 'countries': list(codes)})  # noqa: E731
+        self.assertEqual([tier('CN'), tier('TW'), tier('KP'), tier('RU'), tier('US', 'IR'), tier()], [1, 2, 3, 4, 5, 5])
+        self.assertEqual(tier('TW', 'CN'), 2)          # 主な国（先頭）が重みの国なら、その重み
+        self.assertEqual(tier('KP', 'CN', 'KR'), 3)
+        self.assertEqual(tier('CN', 'TW'), 1)
+        self.assertEqual(tier('JP', 'CN'), 1)          # 先頭が重みの国でなければ、関係する国のどれか
+        self.assertEqual(tier('KR', 'TW', 'CN'), 1)    # 2 つ以上に当たれば重い方
+        self.assertEqual(tier('JP', 'KP'), 3)
+        self.assertEqual(tier('RU', 'UA'), 5)          # ウクライナ情勢はその他
+        self.assertEqual(tier('UA', 'RU'), 5)
+        self.assertEqual(tier('RU', 'UA', 'CN'), 1)    # ウクライナ情勢でも、中国がかかわれば中国
+        self.assertEqual(tier('UA', 'RU', 'KP'), 3)
+        self.assertEqual(tier('RU', 'JP'), 4)          # ウクライナの出ないロシア
+        self.assertEqual(B.priority_of({'country': 'RU', 'countries': ['UA']}), 5)
+        self.assertEqual(B.priority_of({'country': None, 'countries': ['TW', 'CN']}), 2)   # country が無ければ countries の先頭
+        self.assertEqual(B.priority_of({'country': None, 'countries': None}), 5)
+        self.assertEqual(len(B.PRIORITY_JA), B.OTHER)  # どの重みにも名前がある
+
     def test_focus_of(self):
         self.assertTrue(B.focus_of({'country': 'CN', 'countries': ['CN']}))
+        self.assertTrue(B.focus_of({'country': 'TW', 'countries': ['TW']}))
         self.assertTrue(B.focus_of({'country': 'JP', 'countries': ['JP', 'KP']}))
         self.assertTrue(B.focus_of({'country': None, 'countries': ['RU']}))
+        self.assertFalse(B.focus_of({'country': 'RU', 'countries': ['RU', 'UA']}))
         self.assertFalse(B.focus_of({'country': 'US', 'countries': ['US', 'IR']}))
 
-    def test_focus_candidates_are_added_after_the_top(self):
-        codes = ['US', 'IL', 'CN', 'UA', 'IR', 'KP', 'FR', 'RU', 'CN']
-        cands = [{'records': [{'id': str(i), 'title': f'h{i}'}], 'stats': {'families': ['a', 'b']}} for i in range(len(codes))]
-        meta = lambda cand, reps: {'country': codes[int(cand['records'][0]['id'])], 'countries': [codes[int(cand['records'][0]['id'])]]}  # noqa: E731
-        with mock.patch.object(B.C, 'cluster', lambda *a: []), mock.patch.object(B.C, 'select', lambda c: cands), \
-                mock.patch.object(B.C, 'head', lambda r: r['title']), mock.patch.object(B.C, 'representatives', lambda recs: recs), \
-                mock.patch.object(B, 'event_meta', meta), mock.patch.object(B, 'same_event', lambda a, b, tok: False):
-            out, _, _ = B.pick_candidates([], (None,), 0.5, 3, focus_extra=2)
-        self.assertEqual([o['meta']['country'] for o in out], ['US', 'IL', 'CN', 'KP', 'RU'])   # 上位 3 件はそのまま、後ろに 2 件
-        with mock.patch.object(B.C, 'cluster', lambda *a: []), mock.patch.object(B.C, 'select', lambda c: cands), \
-                mock.patch.object(B.C, 'head', lambda r: r['title']), mock.patch.object(B.C, 'representatives', lambda recs: recs), \
-                mock.patch.object(B, 'event_meta', meta), mock.patch.object(B, 'same_event', lambda a, b, tok: False):
-            out, _, _ = B.pick_candidates([], (None,), 0.5, 3, focus_extra=0)
-        self.assertEqual(len(out), 3)
+    def test_candidates_come_out_in_priority_order(self):
+        out, _, _ = self.pick(3, 3)
+        # 上位 3 件（US・IL・RU）に、その外の重み 1〜4（KP・TW・CN）を 3 件足し、重みの順に並べる。その他は順位の順で後ろ
+        self.assertEqual([(o['priority'], o['rank']) for o in out], [(1, 9), (2, 8), (3, 6), (4, 3), (5, 1), (5, 2)])
+        self.assertEqual([o['meta']['countries'] for o in out], [['CN'], ['TW'], ['KP'], ['RU'], ['US'], ['IL']])
+        # 国が 2 つ以上の束は、先頭の国の重みで並ぶ（先頭が重みの国でなければ、関係する国のうち重い方）
+        out, _, _ = self.pick(5, 0, [['US'], ['TW', 'CN'], ['KP', 'CN'], ['CN', 'TW'], ['JP', 'KP']])
+        self.assertEqual([(o['priority'], o['rank']) for o in out], [(1, 4), (2, 2), (3, 3), (3, 5), (5, 1)])
+
+    def test_other_candidates_outside_the_top_are_not_added(self):
+        out, _, _ = self.pick(3, 8)
+        self.assertEqual(sorted(o['rank'] for o in out), [1, 2, 3, 6, 8, 9, 11])   # ウクライナ情勢（4）・IR・FR・JP は出ない
+        out, _, _ = self.pick(3, 0)
+        self.assertEqual([o['rank'] for o in out], [3, 1, 2])                      # 足さないときも、重みの順に並ぶ
+
+    def test_a_twin_does_not_use_an_added_slot(self):
+        codes = [['US'], ['IL'], ['IR'], ['CN'], ['CN'], ['KP'], ['TW']]
+        twin = lambda a, b, tok: a['heads'] == ['h3'] and b['heads'] == ['h4']  # noqa: E731
+        out, dropped, _ = self.pick(3, 2, codes, twin)
+        self.assertEqual(sorted(o['rank'] for o in out), [1, 2, 3, 4, 6])          # 同じ出来事（5）は枠を使わず、KP が入る
+        self.assertEqual(len(dropped), 1)
 
 
 if __name__ == '__main__':
