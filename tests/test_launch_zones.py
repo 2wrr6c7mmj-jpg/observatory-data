@@ -141,6 +141,19 @@ class LaunchesFirst(unittest.TestCase):
         self.assertEqual({n["kind"] for n in sz["notices"]}, {"closure"})
         self.assertEqual(sz["estimated_window"], {"start_utc": "2026-11-25T00:08:00Z", "end_utc": "2026-11-25T00:48:00Z"})
 
+    def test_notices_and_launches_carry_their_links(self):
+        a = dict(closure("A6094/26", "2026-11-25T00:08:00Z", "2026-11-25T00:48:00Z", JIUQUAN_CORRIDOR),
+                 url=L.FAA_SEARCH, location="ZLHW")
+        b = closure("A6095/26", "2026-11-25T00:08:00Z", "2026-11-25T00:50:00Z", YELLOW_SEA)
+        ll2 = [dict(r, url=f"https://ll.thespacedevs.com/2.2.0/launch/{r['ll2_id']}/", slug=f"slug-{r['ll2_id']}") for r in LL2]
+        notices = {n["key"]: Z.normalise(n) for n in (a, b)}
+        ev = L.events(list(notices.values()))
+        sz = next(x for x in Z.build_launches(ll2, ev, notices, L.SITES, NOW) if x["id"] == "ll2:sz24")
+        self.assertEqual((sz["url"], sz["slug"]), ("https://ll.thespacedevs.com/2.2.0/launch/sz24/", "slug-sz24"))
+        self.assertEqual([(n["url"], n["location"]) for n in sz["notices"]], [(L.FAA_SEARCH, "ZLHW"), (None, None)])
+        zone = Z.build(ev, notices, L.SITES, NOW, ll2)["events"][0]["notices"]
+        self.assertEqual([(n["url"], n["location"]) for n in zone], [(L.FAA_SEARCH, "ZLHW"), (None, None)])
+
     def test_inland_without_notice_is_left_out_sea_without_notice_waits_done_and_far_are_out(self):
         out = launches_of([])
         self.assertEqual([x["id"] for x in out], ["ll2:sea"])
@@ -229,3 +242,11 @@ class PastAttempts(unittest.TestCase):
         ids = lambda now: [x["id"] for x in Z.build_launches([], ev, notices, L.SITES, now) if "酒泉" in x["id"]]
         self.assertTrue(ids(datetime(2026, 11, 25, 0, 30, tzinfo=timezone.utc)))
         self.assertEqual(ids(datetime(2026, 11, 25, 0, 50, tzinfo=timezone.utc)), [])
+
+
+class NoticeUrls(unittest.TestCase):
+    def test_only_an_outside_publisher_url_reaches_the_output(self):
+        from analysis.links import external
+        self.assertIsNone(external("https://notam-watch.pages.dev/n/A6096"))
+        self.assertEqual(external("https://www.msa.gov.cn/x.html"), "https://www.msa.gov.cn/x.html")
+        self.assertIn("external(n.get(\"url\"))", open(Z.__file__, encoding="utf-8").read())

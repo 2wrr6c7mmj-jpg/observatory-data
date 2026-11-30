@@ -80,8 +80,16 @@ def _d(s) -> date | None:
         return None
 
 
-def occurrences(rows: list[dict]) -> dict[str, dict[int, date]]:
-    """series -> year -> the earliest dated start that year."""
+def source_url(r: dict) -> str | None:
+    """The first outside publisher's URL of a row: the table's sourceUrls, or the url of the ledger's and the collected
+    events' sources (analysis/links.py drops the site's own back end)."""
+    from analysis.links import external
+    cands = list(r.get("sourceUrls") or []) + [x.get("url") if isinstance(x, dict) else x for x in r.get("sources") or []]
+    return next((u for u in map(external, cands) if u), None)
+
+
+def occurrences(rows: list[dict], urls: dict[str, dict[int, str | None]] | None = None) -> dict[str, dict[int, date]]:
+    """series -> year -> the earliest dated start that year. With ``urls``, also series -> year -> the URL of that row."""
     out: dict[str, dict[int, date]] = {}
     for r in rows:
         start = _d(r.get("start"))
@@ -92,8 +100,10 @@ def occurrences(rows: list[dict]) -> dict[str, dict[int, date]]:
         if not k:
             continue
         y = out.setdefault(k, {})
-        if start.year not in y or start < y[start.year]:
+        if start.year not in y or start < y[start.year] or (urls is not None and start == y[start.year] and not urls[k][start.year]):
             y[start.year] = start
+            if urls is not None:
+                urls.setdefault(k, {})[start.year] = source_url(r)
     return out
 
 
@@ -120,7 +130,9 @@ def _q(vals: list[int], f: float) -> float:
     return v[lo] + (v[hi] - v[lo]) * (i - lo)
 
 
-def forecast(occ: dict[str, dict[int, date]], today: date) -> list[dict]:
+def forecast(occ: dict[str, dict[int, date]], today: date, urls: dict[str, dict[int, str | None]] | None = None) -> list[dict]:
+    """The calls. Each has ``evidence``: the occurrences its window came from (the latest RECENT), newest first, each
+    {year, start, url} (url None when the record has no outside publisher's URL)."""
     out = []
     names = {k: (n, c, a) for k, n, _, c, a in COMPILED}
     for k, years_map in occ.items():
@@ -158,6 +170,8 @@ def forecast(occ: dict[str, dict[int, date]], today: date) -> list[dict]:
                 "probability": p, "years_recorded": len(years), "years_counted": span, "last_year": last,
                 "basis": f"{years[0]}年以降の{'毎年' if per == 1 else '隔年'}の機会{span}回のうち{len(years)}回の記録。"
                          f"開始は例年{start.month}月{start.day}日〜{end.month}月{end.day}日、最近は{last}年",
+                "evidence": [{"year": yr, "start": years_map[yr].isoformat(), "url": (urls or {}).get(k, {}).get(yr)}
+                             for yr in reversed(years[-RECENT:])],
             })
             break
     return sorted(out, key=lambda x: x["window_start"])
@@ -212,8 +226,9 @@ def main(argv=None) -> int:
     except Exception as e:     # the forecast is kept as it was; the rest of the run goes on
         print(f"::warning title=exercises forecast::archive not read ({e}); forecast unchanged")
         return 0
-    occ = occurrences(load_rows(out, archive))
-    calls = forecast(occ, today)
+    urls: dict[str, dict[int, str | None]] = {}
+    occ = occurrences(load_rows(out, archive), urls)
+    calls = forecast(occ, today, urls)
     log_path = out / "forecast-log.json"
     log = json.loads(log_path.read_text()).get("calls", []) if log_path.exists() else []
     seen = {(f["series"], f["year"]) for f in log}

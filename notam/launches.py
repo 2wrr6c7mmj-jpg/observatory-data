@@ -32,6 +32,8 @@ from pathlib import Path
 from notam import launch_zones as Z
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data" / "launches"
+MILITARY = OUT.parent / "notam" / "military.json"
+FAA_SEARCH = "https://notams.aim.faa.gov/notamSearch/nsapp.html#/"  # as notam/extract.mjs
 EARTH_KM = 6371.0
 SITES = {  # name: (lat, lon, country)
     "酒泉": (40.96, 100.29, "CN"), "太原": (38.85, 111.61, "CN"), "西昌": (28.25, 102.03, "CN"),
@@ -246,7 +248,7 @@ def match_launches(ev: list[dict], ll2: list[dict], slack_hours: float = 6) -> l
                 hit = i
                 break
         out.append({**{k: r.get(k) for k in ("ll2_id", "name", "status", "net_utc", "rocket", "provider", "orbit",
-                                             "mission_type", "pad", "location", "country", "lat", "lon", "url")},
+                                             "mission_type", "pad", "location", "country", "lat", "lon", "url", "slug")},
                     "event_index": hit})
         if hit is not None:
             ev[hit].setdefault("recorded_launches", []).append(
@@ -265,12 +267,38 @@ def merge(history: dict, extract: dict) -> dict:
     return history
 
 
+def _http(url) -> str | None:
+    return url if isinstance(url, str) and url.startswith(("https://", "http://")) else None
+
+
+def backfill_links(history: dict, military: dict | None) -> dict:
+    """Give the stored notices kept before the extract carried them their publisher's URL and location.
+
+    The URL and the location (aviation: the FIR of field A) come from docs/data/notam/military.json, which reads the
+    same NOTAM Watch snapshot, so the keys match. An aviation notice without one gets FAA NOTAM Search, the place every
+    aviation item is read at, and its authority (the item's location) as the location. Values already stored stay."""
+    found = {}
+    for it in (military or {}).get("items") or []:
+        if isinstance(it, dict) and it.get("key"):
+            found[it["key"]] = (_http((it.get("source") or {}).get("url")), (it.get("issuer") or {}).get("code"))
+    for k, n in (history.get("notices") or {}).items():
+        url, loc = found.get(k, (None, None))
+        if n.get("source") == "aviation":
+            url, loc = url or FAA_SEARCH, loc or n.get("authority")
+        if not n.get("url") and url:
+            n["url"] = url
+        if not n.get("location") and loc:
+            n["location"] = loc
+    return history
+
+
 def main(path: str) -> int:
     extract = json.loads(Path(path).read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     hist_path = OUT / "notices.json"
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {}
     history = merge(history, extract)
+    history = backfill_links(history, json.loads(MILITARY.read_text(encoding="utf-8")) if MILITARY.exists() else None)
     hist_path.write_text(json.dumps(history, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     gone = Z.cancelled_keys(list(history["notices"].values()))
     notices = {k: Z.normalise(n) for k, n in history["notices"].items() if k not in gone}

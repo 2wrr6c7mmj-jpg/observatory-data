@@ -52,7 +52,7 @@ def compact(x: dict) -> dict:
         "pad": pad.get("name"), "location": (pad.get("location") or {}).get("name"),
         "country": (pad.get("location") or {}).get("country_code") or pad.get("country_code"),
         "lat": num(pad.get("latitude")), "lon": num(pad.get("longitude")),
-        "url": x.get("url"),
+        "url": x.get("url"), "slug": x.get("slug"),
     }
 
 

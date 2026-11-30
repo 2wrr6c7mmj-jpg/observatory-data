@@ -61,7 +61,9 @@ def _notice_out(n: dict) -> dict:
     return {"key": n["key"], "id": n["id"], "issuer": n["issuer"].get("name") or n["issuer"].get("code"), "country": n["issuer"].get("country"),
             "category": n["category"], "start_utc": n["valid"].get("start_utc"), "end_utc": n["valid"].get("end_utc"),
             "polygons": [s["points"] for s in n["area"]["shapes"] if s.get("kind") == "polygon"],
-            "text": n.get("original", {}).get("text", "")[:1200], "url": n.get("source", {}).get("url")}
+            "text": n.get("original", {}).get("text", "")[:1200], "url": n.get("source", {}).get("url"),
+            # where the notice is read: the FIR of field A for an aviation NOTAM (FAA NOTAM Search has no page per notice)
+            "location": n["issuer"].get("code")}
 
 
 def in_board(start, end, today) -> bool:
@@ -131,7 +133,7 @@ def forecast_part(fc: dict) -> list[dict]:
     from exercises.regions import REGIONS
     return [{"id": f"forecast:{c['series']}:{c['year']}", "kind": "forecast", "name": c["name"], "countries": c["countries"].split("・"),
              "start": c["window_start"], "end": c["window_end"], "lat": None, "lon": None, "region": c["area"],
-             "basis": c["basis"], "probability": c["probability"]} for c in fc.get("calls", [])]
+             "basis": c["basis"], "probability": c["probability"], "evidence": c.get("evidence", [])} for c in fc.get("calls", [])]
 
 
 def build(current: dict, military: dict, fc: dict, today: date) -> dict:

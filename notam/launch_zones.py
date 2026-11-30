@@ -18,6 +18,7 @@ What is added to the history kept by launches.py:
 """
 from __future__ import annotations
 
+from analysis.links import external  # only an outside publisher's page reaches the site
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -308,7 +309,8 @@ def build(events: list[dict], notices: dict[str, dict], sites: dict, now: dateti
                        "country": n["country"], "start_utc": n["start_utc"], "end_utc": n["end_utc"],
                        "period_basis": n["period_basis"], **({"periods": n["periods"]} if n.get("periods") else {}),
                        **({"alternate": True} if n.get("alternate") else {}), "polygons": polys,
-                       "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", "")})
+                       "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", ""),
+                       "url": external(n.get("url")), "location": n.get("location")})
         site = None
         if e.get("method") in ("stated", "touching"):
             site = {"name": e.get("site") or "告知に記載の座標", "lat": e["site_latlon"][0], "lon": e["site_latlon"][1],
@@ -440,7 +442,9 @@ def _notice_out(k: str, n: dict, net: datetime | None, candidate: bool) -> dict:
             "slot_start_utc": fmt(slot[0]) if slot else None, "slot_end_utc": fmt(slot[1]) if slot else None,
             "role": "long" if long_ else ("main" if slot else "unknown"), "reserve_slots": reserve,
             **({"candidate": True} if candidate else {}), "polygons": polys,
-            "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", "")}
+            "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", ""),
+            # the publisher's page of the notice (FAA NOTAM Search for aviation) and, for aviation, the FIR of field A
+            "url": external(n.get("url")), "location": n.get("location")}
 
 
 def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict], sites: dict, now: datetime) -> list[dict]:
@@ -502,7 +506,7 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
             "id": "ll2:" + str(r.get("ll2_id")), "basis": "ll2", "name": r.get("name"), "rocket": r.get("rocket"), "rocket_ja": rocket_ja(r.get("rocket")),
             "provider": r.get("provider"), "status": r.get("status"), "net_utc": fmt(net),
             "window_start_utc": r.get("window_start_utc"), "window_end_utc": r.get("window_end_utc"),
-            "orbit": r.get("orbit"), "mission_type": r.get("mission_type"), "url": r.get("url"),
+            "orbit": r.get("orbit"), "mission_type": r.get("mission_type"), "url": r.get("url"), "slug": r.get("slug"),
             "site": {"name": site or r.get("location"), "lat": pad[0], "lon": pad[1], "country": sites[site][2] if site else r.get("country"),
                      "inland": site in INLAND, "pad": r.get("pad")},
             "estimated_window": {"start_utc": fmt(win[0]), "end_utc": fmt(win[1])} if win else None,
@@ -524,7 +528,7 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
         out.append({
             "id": f"notice:{e['window_start_utc']}:{e['site']}", "basis": "notices", "name": None, "rocket": None, "rocket_ja": None,
             "provider": None, "status": None, "net_utc": None, "window_start_utc": fmt(a), "window_end_utc": fmt(b),
-            "orbit": orbit_hint(e.get("inclination_deg")), "mission_type": None, "url": None,
+            "orbit": orbit_hint(e.get("inclination_deg")), "mission_type": None, "url": None, "slug": None,
             "site": {"name": e["site"], "lat": lat, "lon": lon, "country": cc, "inland": e["site"] in INLAND, "pad": None},
             **{k: e[k] for k in ("azimuth_deg", "inclination_deg") if k in e},
             "vehicle_candidates": [{"name": a_, "orbit": b_} for a_, b_ in SITE_VEHICLES.get(e["site"], [])],
