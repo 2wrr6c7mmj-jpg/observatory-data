@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-11-30T16:36:44Z",
+ "built_utc": "2026-11-30T16:49:34Z",
  "events": 2,
  "by_strait": {
   "luzon": 1,
@@ -11,12 +11,13 @@
  },
  "by_reporter": {
   "MEDIA": 2,
+  "PH_PCG": 1,
   "TW_MND": 1
  },
  "by_confidence": {
-  "高": 1,
+  "高": 2,
   "中": 0,
-  "低": 1
+  "低": 0
  },
  "by_origin": {
   "auto": 2
@@ -33,8 +34,8 @@
  "dropped": [],
  "jso_passages_with_hulls": 948,
  "auto_last_run": {
-  "at": 1796055893292,
-  "generated_utc": "2026-11-30T16:36:44Z",
+  "at": 1796056866012,
+  "generated_utc": "2026-11-30T16:49:33Z",
   "model": "unsloth/Qwen3-8B-GGUF:Q4_K_M",
   "feed": {
    "urls": 8
@@ -50,7 +51,7 @@
   "bodies": {
    "blocked": 2
   },
-  "minutes": 11.9,
+  "minutes": 8.5,
   "left": 0
  }
 }
