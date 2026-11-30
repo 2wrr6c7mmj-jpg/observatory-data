@@ -1,20 +1,46 @@
 {
- "built_utc": "2026-11-30T21:21:19Z",
- "events": 0,
- "by_strait": {},
- "by_year": {},
- "by_reporter": {},
- "by_confidence": {
-  "高": 0,
-  "中": 0,
-  "低": 0
+ "built_utc": "2026-11-30T21:26:06Z",
+ "events": 40,
+ "by_strait": {
+  "luzon": 17,
+  "taiwan_strait": 23
  },
- "by_origin": {},
- "with_jso_before": 0,
- "with_jso_after": 0,
- "latest_date": null,
- "ledger_rows": 0,
- "ledger_kept": 0,
+ "by_year": {
+  "2013": 1,
+  "2015": 1,
+  "2016": 1,
+  "2017": 4,
+  "2018": 6,
+  "2019": 3,
+  "2020": 3,
+  "2022": 1,
+  "2023": 9,
+  "2024": 3,
+  "2025": 4,
+  "2026": 4
+ },
+ "by_reporter": {
+  "TW_MND": 31,
+  "MEDIA": 6,
+  "CN_NAVY": 4,
+  "CN_MND": 1,
+  "OSINT": 1,
+  "PH_AFP": 1,
+  "PH_NAVY": 1
+ },
+ "by_confidence": {
+  "高": 33,
+  "中": 0,
+  "低": 7
+ },
+ "by_origin": {
+  "ledger": 40
+ },
+ "with_jso_before": 4,
+ "with_jso_after": 5,
+ "latest_date": "2026-10-15",
+ "ledger_rows": 40,
+ "ledger_kept": 40,
  "auto_rows": 0,
  "auto_kept": 0,
  "merged": 0,
@@ -24,11 +50,11 @@
  "dropped": [],
  "jso_passages_with_hulls": 1041,
  "auto_last_run": {
-  "at": 1796073677771,
-  "generated_utc": "2026-11-30T21:21:19Z",
+  "at": 1796073965481,
+  "generated_utc": "2026-11-30T21:26:06Z",
   "model": "unsloth/Qwen3-8B-GGUF:Q4_K_M",
   "feed": {
-   "records": 860,
+   "records": 861,
    "candidates": 0
   },
   "new": 0,
