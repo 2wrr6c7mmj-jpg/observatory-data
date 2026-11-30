@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T02:50:27Z",
+ "generated_utc": "2026-11-30T04:05:27Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -674,6 +674,39 @@
       }
      ],
      "text": "B6230/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/050/0838N12457E005\r\nA) RPHI B) 2611302200 C) 2612210900\r\nD) 2200-0900\r\nE) SMALL ROCKET LAUNCH ACT WILL TAKE PLACE WI:\r\n5NM RADIUS CENTERED ON 083739.56N 1245637.76E\r\n(HIRAYA FARM ESCAPE, CLAVERIA, MISAMIS ORIENTAL).\r\n\r\nRMK: EDUCATIONAL ROCKETRY ONLY.\r\n     VFR FLT AVOID THE AREA.\r\nF) SFC G) 5000FT AMSL"
+    },
+    {
+     "key": "maritime:粤航警879/2026",
+     "id": "粤航警879/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-11-30T23:00:00Z",
+     "end_utc": "2026-12-01T04:30:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        20.1317,
+        112.2717
+       ],
+       [
+        20.0667,
+        112.5517
+       ],
+       [
+        19.805,
+        112.4817
+       ],
+       [
+        19.87,
+        112.2033
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "粤航警879/26，南海，12月1日0700时至1230时，在以下四点连线区域有火箭残骸掉落： （1）20-07.9N 112-16.3E； （2）20-04.0N 112-33.1E； （3）19-48.3N 112-28.9E； （4）19-52.2N 112-12.2E。请远离该区域。"
     },
     {
      "key": "maritime:NAVAREA XI 26-0528",

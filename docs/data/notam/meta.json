@@ -2,16 +2,16 @@
  "dataset": "notam",
  "version": "military-1",
  "title": "東アジアの軍事演習・射撃・発射・危険区域の NOTAM と航行警報（NOTAM Watch 経由）",
- "retrieved_utc": "2026-11-30T02:50:26Z",
- "evaluated_at_utc": "2026-11-30T02:50:25Z",
+ "retrieved_utc": "2026-11-30T04:05:26Z",
+ "evaluated_at_utc": "2026-11-30T04:05:25Z",
  "source_snapshot": {
   "site": "https://notam-watch.pages.dev/",
-  "file": "snapshot-e2a29370e1e347f1.json",
-  "sha256": "e2a29370e1e347f122798bad8f9693081a188ee6d9d07ebe3c673dab1f1462e6",
-  "built_utc": "2026-11-30T01:16:05.052Z",
+  "file": "snapshot-865e1c254dc4dffd.json",
+  "sha256": "865e1c254dc4dffdaca6767ca87daeb5fbee9a8e15f180e8a2ce5ef9d1ccf4dc",
+  "built_utc": "2026-11-30T03:14:33.679Z",
   "counts": {
-   "aviation": 3202,
-   "maritime": 6502
+   "aviation": 3245,
+   "maritime": 6511
   },
   "via": "gzip, 1 file(s)"
  },
@@ -25,25 +25,25 @@
   "history.json": "分類済みの告知の履歴（過去分も含む、3年、中心と範囲と原文の先頭）"
  },
  "counts": {
-  "total": 1119,
+  "total": 1120,
   "by_category": {
    "launch": 20,
-   "firing": 425,
+   "firing": 426,
    "exercise": 167,
-   "military": 105,
+   "military": 107,
    "gnss": 1,
-   "danger_area": 401
+   "danger_area": 399
   },
   "by_dataset": {
    "aviation": 711,
-   "maritime": 408
+   "maritime": 409
   },
   "by_status": {
-   "active": 467,
-   "upcoming": 279,
-   "unknown": 373
+   "active": 474,
+   "upcoming": 275,
+   "unknown": 371
   },
-  "with_launch_ref": 20
+  "with_launch_ref": 18
  },
  "duplicates_merged": 0,
  "region": {
@@ -53,10 +53,12 @@
   "lon_max": 150,
   "note": "区域の頂点（円は中心）のどれかがこの範囲内にあれば採る。図形がない場合は航空は Q 行の座標、海上は発出元の国（JP・CN・TW・KR・KP・PH・VN）で判断し、area.basis に記す"
  },
+ "joined_areas": "海上の告知で、NOTAM Watch が「AREA BOUNDED BY THE LINES JOINING …」「…点连线水域」の頂点を別々の点で出したものは、本文の区域が 1 つ（BOUNDED BY が 1 回、円・番号付きの区域・航路がない）で 3〜40 点、本文の緯度の数と点の数が同じで、本文の順に結んだ辺が交わらないとき、その順の多角形にする（shape.joined=true）",
  "period": "取得時点で有効なもの（status=active）と、30日以内に有効になるもの（upcoming）。期間を確定できないもの（unknown）も含める。取消済みと、分かっている期間がすべて過去のものは除く。時刻は UTC",
  "time_rules": {
   "aviation": "B)・C) 欄（NOTAM Watch の start/end）。D) 欄の時間帯は valid.schedule に原文のまま",
   "maritime": "NOTAM Watch が本文から解釈した期間（staticSchedule）を、NOTAM Watch と同じ判定（notam/vendor/maritime-window.mjs）で現在時刻に当てる。start_utc/end_utc は分かっている期間の最初と最後、periods に個別の期間",
+  "maritime_text": "本文の「ddhhmm UTC TO ddhhmm UTC 月」の期間を NOTAM Watch が読み残したとき（\"FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC\" の前の回など）、本文から読んで足す。月のない回は次の回の始まりの月（それでは次の回より後に終わるなら、その前の月）、年は発出日に近い年。本文の時刻がそれで全部のとき（DAILY・ALTERNATE・UNTIL・時だけの時刻・時計の時刻・日付・地方時・中国語の時刻が残らない）で、NOTAM Watch が読んだ期間をすべて含むときだけ。本文の CANCEL THIS MSG の時刻は、NOTAM Watch が読んでいなければ告知の終わりとして当てる。足した数を valid.periods_from_text に記す",
   "basis": {
    "item": "告知の開始・終了",
    "activity-period": "実施時間の期間内",
