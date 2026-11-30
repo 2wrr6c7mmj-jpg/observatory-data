@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1795996461301,
+ "createdAt": 1795997822150,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,13 +14,13 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 107.72,
-  "bytes": 862272
+  "seconds": 92.64,
+  "bytes": 741696
  },
  "counts": {
   "records": 435,
   "sources": 56,
-  "clusters": 354,
+  "clusters": 353,
   "multiSource": 32
  },
  "intro": {
@@ -28,13 +28,118 @@
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 102.25,
+  "start": 87.18,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 3.22,
-   "end": 19.27,
+   "end": 18.02,
+   "category": "military",
+   "label": "軍事 · 南シナ海",
+   "country": "PH",
+   "countries": [
+    "PH",
+    "CN"
+   ],
+   "place": {
+    "name": "ミンドロ海峡",
+    "lon": 120.6,
+    "lat": 12.4
+   },
+   "anim": {
+    "kind": "ship"
+   },
+   "headline": "空母「遼寧」が南シナ海に戻る",
+   "lines": [
+    {
+     "start": 3.22,
+     "sub": "",
+     "text": "中国海軍の空母「遼寧」が、フィリピン海でひと月近く活動した後、南シナ海に戻りました。"
+    },
+    {
+     "start": 10.45,
+     "sub": "",
+     "text": "空母の部隊はミンドロ海峡、スールー海、セレベス海を通り、フィリピン海軍が監視に当たりました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "マニラ・タイムズ"
+    ],
+    "items": [
+     {
+      "source": "manilatimes",
+      "title": "Chinese carrier returns to South China Sea",
+      "url": "https://www.manilatimes.net/2026/11/30/news/national/chinese-carrier-returns-to-south-china-sea/2479648"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "manilatimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 18.92,
+   "end": 29.18,
+   "category": "military",
+   "label": "軍事 · 南シナ海",
+   "country": "PH",
+   "countries": [
+    "PH",
+    "CN"
+   ],
+   "place": {
+    "name": "スカボロー礁",
+    "lon": 117.75,
+    "lat": 15.15
+   },
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "中国軍、スカボロー礁周辺で戦備警戒の巡航",
+   "lines": [
+    {
+     "start": 18.92,
+     "sub": "",
+     "text": "中国国防省は、軍の南部戦区が南シナ海のスカボロー礁の周辺に海と空の兵力を集め、戦備警戒の巡航を行ったと発表しました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "cna-mainland",
+      "title": "共軍南海民主礁海空戰備警巡",
+      "url": "https://www.cna.com.tw/news/acn/202611290158.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "cna-tw"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 30.08,
+   "end": 35.33,
    "category": "diplomacy",
    "label": "外交 · 中国・台湾",
    "country": "CN",
@@ -49,14 +154,9 @@
    "headline": "中国、台湾の地方選挙を受け「統一」を主張",
    "lines": [
     {
-     "start": 3.22,
+     "start": 30.08,
      "sub": "",
      "text": "中国は、台湾の地方選挙を受けて、「統一」は止められないと述べました。"
-    },
-    {
-     "start": 8.77,
-     "sub": "",
-     "text": "国務院台湾事務弁公室の報道官は、台湾の主流の民意は平和と発展、交流と協力だとして、両岸の交流を深めると述べました。"
     }
    ],
    "sources": {
@@ -80,7 +180,7 @@
     ]
    },
    "debug": {
-    "rank": 1,
+    "rank": 3,
     "families": [
      "straitstimes",
      "thehindu"
@@ -91,8 +191,8 @@
    }
   },
   {
-   "start": 20.17,
-   "end": 35.68,
+   "start": 36.23,
+   "end": 43.19,
    "category": "diplomacy",
    "label": "外交 · 韓国",
    "country": "KR",
@@ -108,14 +208,9 @@
    "headline": "韓国情報機関、中国への情報提供を否定",
    "lines": [
     {
-     "start": 20.17,
+     "start": 36.23,
      "sub": "",
      "text": "韓国の情報機関は、台湾に関する情報を中国に提供すると申し出たとの報道を否定しました。"
-    },
-    {
-     "start": 27.43,
-     "sub": "",
-     "text": "放送局は、拘束された韓国人の解放を得るため、情報機関が中国に情報の提供を申し出たと報じていました。"
     }
    ],
    "sources": {
@@ -139,7 +234,7 @@
     ]
    },
    "debug": {
-    "rank": 2,
+    "rank": 4,
     "families": [
      "japantimes",
      "straitstimes"
@@ -150,8 +245,53 @@
    }
   },
   {
-   "start": 36.58,
-   "end": 51.13,
+   "start": 44.09,
+   "end": 53.55,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "台湾陸軍、攻撃型無人機の訓練を評価",
+   "lines": [
+    {
+     "start": 44.09,
+     "sub": "",
+     "text": "台湾陸軍は無人機の訓練の評価を行い、攻撃型の無人機アルティウス600Mで、機体どうしが連携する攻撃を検証しました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "cna",
+      "title": "陸軍無人機評鑑 Altius-600M驗證雙機協同攻擊",
+      "url": "https://www.cna.com.tw/news/aipl/202611290081.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "cna-tw"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 54.45,
+   "end": 69.0,
    "category": "diplomacy",
    "label": "外交 · 北朝鮮・中国",
    "country": "KP",
@@ -167,12 +307,12 @@
    "headline": "韓国大統領、中朝首脳会談は「予測困難」",
    "lines": [
     {
-     "start": 36.58,
+     "start": 54.45,
      "sub": "",
      "text": "韓国のイ・ジェミョン大統領は、北朝鮮と中国の首脳会談について、予測は難しいが望ましいと述べました。"
     },
     {
-     "start": 44.66,
+     "start": 62.54,
      "sub": "",
      "text": "キム・ジョンウン総書記が12月上旬に中国の複数の都市を訪れる可能性があると報じられています。"
     }
@@ -198,7 +338,7 @@
     ]
    },
    "debug": {
-    "rank": 3,
+    "rank": 6,
     "families": [
      "straitstimes",
      "yonhap"
@@ -209,8 +349,58 @@
    }
   },
   {
-   "start": 52.03,
-   "end": 65.68,
+   "start": 69.9,
+   "end": 79.42,
+   "category": "military",
+   "label": "軍事 · ロシア",
+   "country": "RU",
+   "countries": [
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "ロシア海軍、潜水艦「ペルミ」が就役",
+   "lines": [
+    {
+     "start": 69.9,
+     "sub": "",
+     "text": "ロシア海軍で、ヤーセンM型の潜水艦「ペルミ」が就役しました。"
+    },
+    {
+     "start": 74.77,
+     "sub": "",
+     "text": "極超音速ミサイル「ツィルコン」を撃てるように造られた、最初の艦です。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "Naval News"
+    ],
+    "items": [
+     {
+      "source": "navalnews",
+      "title": "Russian Navy Commissions First Tsirkon-Capable Yasen-M Submarine Perm",
+      "url": "https://www.navalnews.com/naval-news/2026/11/russian-navy-commissions-yasen-m-submarine-perm/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "navalnews"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 80.32,
+   "end": 86.28,
    "category": "military",
    "label": "軍事 · サウジアラビア",
    "country": "SA",
@@ -229,14 +419,9 @@
    "headline": "パキスタンがサウジアラビアに部隊を派遣",
    "lines": [
     {
-     "start": 52.03,
+     "start": 80.32,
      "sub": "",
      "text": "パキスタン軍は、サウジアラビアの防衛を強化するため、部隊を派遣したと発表しました。"
-    },
-    {
-     "start": 58.29,
-     "sub": "",
-     "text": "イエメンのフーシ派による攻撃に備えるもので、出発の式典には国防相とサウジアラビアの大使が出席しました。"
     }
    ],
    "sources": {
@@ -281,7 +466,7 @@
     ]
    },
    "debug": {
-    "rank": 4,
+    "rank": 8,
     "families": [
      "aj",
      "cna-tw",
@@ -289,250 +474,6 @@
      "mee",
      "nhk",
      "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 66.58,
-   "end": 73.98,
-   "category": "conflict",
-   "label": "紛争 · ミャンマー",
-   "country": "MM",
-   "countries": [
-    "MM"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "strike"
-   },
-   "headline": "ミャンマー軍の空爆、結婚式場や市場に",
-   "lines": [
-    {
-     "start": 66.58,
-     "sub": "",
-     "text": "目撃者らによると、ミャンマー軍の空爆が結婚式の会場や市場に及び、数十人が死亡しました。"
-    }
-   ],
-   "sources": {
-    "count": 4,
-    "countries": 4,
-    "names": [
-     "サウスチャイナ・モーニング・ポスト アジア",
-     "ストレーツ・タイムズ アジア",
-     "フランス24"
-    ],
-    "items": [
-     {
-      "source": "scmp-asia",
-      "title": "50 dead following Myanmar weekend air strikes on wedding venue, market",
-      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3376190/50-dead-following-myanmar-weekend-air-strikes-wedding-venue-market"
-     },
-     {
-      "source": "straitstimes",
-      "title": "Death toll from Myanmar weekend air strikes rises to 50",
-      "url": "https://www.straitstimes.com/asia/se-asia/death-toll-from-myanmar-weekend-air-strikes-rises-to-50"
-     },
-     {
-      "source": "f24",
-      "title": "More than 50 dead after military air strikes in Myanmar, including on market and wedding",
-      "url": "https://www.france24.com/en/asia-pacific/20261129-more-than-50-people-dead-after-military-air-strikes-in-myanmar-including-market-and-wedding"
-     },
-     {
-      "source": "ukrinform",
-      "title": "Injury toll in Russian airstrike on Zaporizhzhia: rises to four, one dead",
-      "url": "https://www.ukrinform.net/rubric-ato/4189735-injury-toll-in-russian-airstrike-on-zaporizhzhia-rises-to-four-one-dead.html"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 5,
-    "families": [
-     "france24",
-     "scmp",
-     "straitstimes",
-     "ua-state"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": [
-     {
-      "class": "people",
-      "values": {
-       "21": [
-        "scmp"
-       ],
-       "50": [
-        "france24",
-        "scmp"
-       ]
-      }
-     }
-    ]
-   }
-  },
-  {
-   "start": 74.88,
-   "end": 89.4,
-   "category": "conflict",
-   "label": "紛争 · ロシア",
-   "country": "RU",
-   "countries": [
-    "RU",
-    "UA"
-   ],
-   "place": {
-    "name": "サマラ州",
-    "lon": 50.2,
-    "lat": 53.2
-   },
-   "anim": {
-    "kind": "strike"
-   },
-   "headline": "ウクライナ、ロシアの化学工場を攻撃と発表",
-   "lines": [
-    {
-     "start": 74.88,
-     "sub": "",
-     "text": "ウクライナは、国防省情報総局のドローンがロシアのサマラ州の化学工場を攻撃したと発表しました。"
-    },
-    {
-     "start": 82.15,
-     "sub": "",
-     "text": "ロシア国防省は、一晩でウクライナのドローンを1000機以上、合わせて1017機撃墜したと発表しました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 3,
-    "names": [
-     "ザ・ヒンドゥー 国際",
-     "アルジャジーラ",
-     "キーウ・インディペンデント"
-    ],
-    "items": [
-     {
-      "source": "thehindu",
-      "title": "Attacks kill at least 4 in Ukraine, Russia as Moscow says it downed over 1,000 drones",
-      "url": "https://www.thehindu.com/news/international/attacks-kill-at-least-4-in-ukraine-russia-as-moscow-says-it-downed-over-1000-drones/article71758318.ece"
-     },
-     {
-      "source": "aj",
-      "title": "Russian strikes on Ukraine kill three as Moscow claims to capture village",
-      "url": "https://www.aljazeera.com/news/2026/11/29/russian-strikes-on-ukraine-kill-three-as-moscow-claims-to-capture-village?traffic_source=rss"
-     },
-     {
-      "source": "kyivindependent",
-      "title": "Russia claims over 1,000 Ukrainian drones downed in one night as fires rage across industrial towns",
-      "url": "https://kyivindependent.com/russia-claims-over-1-000-ukrainian-drones-downed-in-one-night-as-fires-rage-across-industrial-towns/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "aj",
-     "kyivindependent",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": [
-     {
-      "class": "aircraft",
-      "values": {
-       "1000": [
-        "kyivindependent",
-        "thehindu"
-       ],
-       "1017": [
-        "kyivindependent"
-       ]
-      }
-     }
-    ]
-   }
-  },
-  {
-   "start": 90.3,
-   "end": 101.35,
-   "category": "conflict",
-   "label": "紛争 · イラン",
-   "country": "IR",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "イランがスターリンクを攻撃に利用と報道",
-   "lines": [
-    {
-     "start": 90.3,
-     "sub": "",
-     "text": "ワシントン・ポストは、イランがアメリカ軍への攻撃に衛星インターネットのスターリンクを利用したと報じました。"
-    },
-    {
-     "start": 97.09,
-     "sub": "",
-     "text": "スペースXは、この報道は明らかな誤りだと述べました。"
-    }
-   ],
-   "sources": {
-    "count": 7,
-    "countries": 6,
-    "names": [
-     "日本放送協会 国際",
-     "アルジャジーラ",
-     "時事通信"
-    ],
-    "items": [
-     {
-      "source": "nhk",
-      "title": "スペースX “イランが攻撃に「スターリンク」利用”報道を否定",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261130de83421"
-     },
-     {
-      "source": "aj",
-      "title": "Did Iran use Musk’s Starlink in attacks against US forces?",
-      "url": "https://www.aljazeera.com/news/2026/11/29/did-iran-use-musks-starlink-in-attacks-against-us-forces?traffic_source=rss"
-     },
-     {
-      "source": "jiji",
-      "title": "イランがスターリンク利用 中東の米軍基地攻撃で―報道",
-      "url": "https://www.jiji.com/jc/article?k=2026112900204&g=int&m=rss"
-     },
-     {
-      "source": "rappler",
-      "title": "Iran used Starlink in attacks on US forces, Washington Post reports",
-      "url": "https://www.rappler.com/world/middle-east/iran-used-starlink-attacks-usa-forces/"
-     },
-     {
-      "source": "mee",
-      "title": "Iran used Musk's Starlink system in attacks on US forces, report says",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-used-musks-starlink-system-attacks-us-forces-report-says"
-     },
-     {
-      "source": "almonitor",
-      "title": "SpaceX says Washington Post reporting Iran used Starlink to attacks US forces is 'patently false'",
-      "url": "https://www.al-monitor.com/originals/2026/11/spacex-says-washington-post-reporting-iran-used-starlink-attacks-us-forces"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 7,
-    "families": [
-     "aj",
-     "almonitor",
-     "jiji",
-     "mee",
-     "nhk",
-     "rappler",
-     "ru-state"
     ],
     "notes": [],
     "tries": [],
@@ -547,26 +488,24 @@
   "threshold": 0.45,
   "timing": {
    "clusterSec": 0.03,
-   "scriptSec": 0.1,
-   "audioSec": 31.1,
-   "totalSec": 31.5
+   "scriptSec": 0.0,
+   "audioSec": 27.9,
+   "totalSec": 28.6
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "チュ'ウゴクワ、タイワ'ンノ/_チホオセ'ンキョオ/ウ'ケテ、トオイツワ'/トメラレナイト'/ノベマ'_シタ",
-   "0.1": "コクム'イン/タイワンジムベンコオ'_シツノ/ホオド'オカンワ、タイワ'ンノ/シュリュウノ'/ミ'ンイワ/ヘエワト'/ハッテン'、コオリュウト'/キョオリョクダト'/_シテ'、リョウガンノ'/コオリュウオ'/_フカメ'ルト/ノベマ'_シタ",
-   "1.0": "カ'ンコクノ/ジョオホオキ'カンワ、タイワ'ンニ/カンス'ル/ジョオホオオ'/チュ'ウゴクニ/テエキョオ'/スルト'/モオシ'デタトノ/ホオドオオ'/_ヒテエ'/シマ'_シタ",
-   "1.1": "ホオソオ'キョクワ、コオソ_ク'/サレタ'/カンコク'ジンノ/カイホオオ'/エ'ル/タメ'、ジョオホオキ'カンガ/チュ'ウゴクニ/ジョオホオノ'/テエキョオオ'/モオシ'デタト/ホオジテ'/イマ'_シタ",
-   "2.0": "カ'ンコクノ/イ'/ジェミョンダイト'オリョオワ、_キタチョオセ'ント/チュ'ウゴクノ/シュノオカ'イダンニ/ツ'イテ、ヨソクワ'/ムズカシ'イガ/ノゾマシ'イト/ノベマ'_シタ",
-   "2.1": "キ'ム/ジョンウンソオショ'キガ/ジュウニガツ'/ジョオジュンニ'/チュ'ウゴクノ/_フクス'ウノ/ト'シオ/オトズレ'ル/カノオセエガ'/ア'ルト/ホオジラレテ'/イマ'_ス",
-   "3.0": "パ_キスタン'グンワ、サウジア'ラビアノ/ボオエエオ'/キョ'オカ/スル'/タメ'、ブ'タイオ/ハケン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "3.1": "イエ'メンノ/フウ_シハニ'/ヨル'/コオゲキニ'/ソナエ'ル/モノ'デ、シュッパツノ'/_シキテンニワ'/コクボオ'ショオト/サウジア'ラビアノ/タ'イシガ/シュッセ_キ'/シマ'_シタ",
-   "4.0": "モクゲキ'シャラニ/ヨルト'、ミャンマア'グンノ/クウバクガ'/ケッコ'ン_シキノ/カイジョオヤ'/イ'チバニ/オヨビ'、スウジュ'ウニンガ/シボオ'/シマ'_シタ",
-   "5.0": "ウクラ'イナワ、コクボ'オショオ/ジョオホオソ'オキョクノ/ドロ'オンガ/ロ'シアノ/サマラ'シュウノ/カガ_クコオジョ'オオ/コオゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "5.1": "ロシアコクボ'オショオワ、_ヒト'バンデ/ウクラ'イナノ/ドロ'オンオ/セ'ンキ/イ'ジョオ、アワ'セテ/セ'ン/ジュウナナ'キ/ゲ_キツイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "6.0": "ワシントンポ'_ストワ、イ'ランガ/アメリカ'グンエノ/コオゲキニ'/エエセエインタアネ'ットノ/_スタアリ'ンクオ/リヨオ'/_シタ'ト/ホオジマ'_シタ",
-   "6.1": "_スペエスエ'ッ_クスワ、コノホオドオワ'/アキ'ラカナ/アヤマリ'ダト/ノベマ'_シタ",
+   "0.0": "チュウゴ_クカ'イグンノ/ク'ウボ/リョオニンガ'、フィリピン'カイデ/_ヒト'_ツキ/チ'カ_ク/カツドオ'/_シタ'/ア'ト、ミナミシナ'カイニ/モドリマ'_シタ",
+   "0.1": "ク'ウボノ/ブ'タイワ/ミンドロカ'イキョオ、スウルウ'カイ、セレベス'カイオ/ト'オリ、フィリピンカ'イグンガ/カンシニ'/アタリマ'_シタ",
+   "1.0": "チュウゴ_クコクボ'オショオワ、グ'ンノ/ナンブ'センクガ/ミナミシナ'カイノ/_スカボロオ'ショオノ/シュウヘンニ'/ウ'ミト/ソ'ラノ/ヘ'エリョクオ/アツ'メ、センビケ'エカイノ/ジュンコオオ'/オコナッタト'/ハッピョオ'/シマ'_シタ",
+   "2.0": "チュ'ウゴクワ、タイワ'ンノ/_チホオセ'ンキョオ/ウ'ケテ、トオイツワ'/トメラレナイト'/ノベマ'_シタ",
+   "3.0": "カ'ンコクノ/ジョオホオキ'カンワ、タイワ'ンニ/カンス'ル/ジョオホオオ'/チュ'ウゴクニ/テエキョオ'/スルト'/モオシ'デタトノ/ホオドオオ'/_ヒテエ'/シマ'_シタ",
+   "4.0": "タイワンリク'グンワ/ムジン'キノ/ク'ンレンノ/ヒョ'オカオ/オコナイ'、コオゲキガタノ'/ムジン'キ/アルティ'ウス/ロッピャクエ'ムデ、_キタイド'オシガ/レンケエ'/スル'/コオゲキオ'/ケンショオ'/シマ'_シタ",
+   "5.0": "カ'ンコクノ/イ'/ジェミョンダイト'オリョオワ、_キタチョオセ'ント/チュ'ウゴクノ/シュノオカ'イダンニ/ツ'イテ、ヨソクワ'/ムズカシ'イガ/ノゾマシ'イト/ノベマ'_シタ",
+   "5.1": "キ'ム/ジョンウンソオショ'キガ/ジュウニガツ'/ジョオジュンニ'/チュ'ウゴクノ/_フクス'ウノ/ト'シオ/オトズレ'ル/カノオセエガ'/ア'ルト/ホオジラレテ'/イマ'_ス",
+   "6.0": "ロシアカ'イグンデ、ヤア'セン/エムガタノ'/センスイカン'/ペ'ルミガ/シュウエ_キ'/シマ'_シタ",
+   "6.1": "キョ_クチョウオ'ンソク/ミサ'イル/ツィル'コンオ/ウテ'ル/ヨ'オニ/_ツクラ'レタ、サイショノ'/カ'ンデ_ス",
+   "7.0": "パ_キスタン'グンワ、サウジア'ラビアノ/ボオエエオ'/キョ'オカ/スル'/タメ'、ブ'タイオ/ハケン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
