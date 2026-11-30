@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T00:30:42Z",
+ "generated_utc": "2026-11-30T01:02:02Z",
  "snapshot": "snapshot-af066f0316fd5b45.json",
  "items": [
   {
@@ -40954,7 +40954,7 @@
     "start_utc": "2026-11-30T01:00:00Z",
     "end_utc": "2026-11-30T03:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -84706,7 +84706,7 @@
     "start_utc": "2026-11-30T01:00:00Z",
     "end_utc": "2026-12-04T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0100-0900"
    },
