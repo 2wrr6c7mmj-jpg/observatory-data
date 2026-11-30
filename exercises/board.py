@@ -57,9 +57,23 @@ def _span(n: dict):
     return _d(v.get("start_utc")), _d(v.get("end_utc"))
 
 
+def _windows(n: dict) -> list[list[str]]:
+    """The notice's separate windows ([start_utc, end_utc]) when it gives more than its first start and last end
+    (HN240/2026: 12/24 and 12/26, not 12/24-12/26). Empty when there is one window or none, and when the list is not
+    the whole of the notice: military.json keeps the first 30 windows, so a list of 30, or one that does not reach the
+    notice's own end (a daily notice of 48 days), is left out and the screen shows the start and the end."""
+    v = n.get("valid", {})
+    ps = sorted([p.get("start_utc"), p.get("end_utc")] for p in (v.get("periods") or []) if p.get("start_utc") and p.get("end_utc"))
+    if not 2 <= len(ps) < 30 or ps[0][0] != v.get("start_utc") or max(p[1] for p in ps) != v.get("end_utc"):
+        return []
+    return ps
+
+
 def _notice_out(n: dict) -> dict:
+    w = _windows(n)
     return {"key": n["key"], "id": n["id"], "issuer": n["issuer"].get("name") or n["issuer"].get("code"), "country": n["issuer"].get("country"),
             "category": n["category"], "start_utc": n["valid"].get("start_utc"), "end_utc": n["valid"].get("end_utc"),
+            **({"periods": w} if w else {}),
             "polygons": [s["points"] for s in n["area"]["shapes"] if s.get("kind") == "polygon"],
             "text": n.get("original", {}).get("text", "")[:1200], "url": n.get("source", {}).get("url")}
 

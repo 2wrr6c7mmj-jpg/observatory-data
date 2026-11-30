@@ -28,6 +28,23 @@ class Board(unittest.TestCase):
         self.assertEqual([n["id"] for n in g["notices"]], ["LN1", "LN2"])
         self.assertEqual((g["start"], g["end"]), ("2026-11-23", "2026-11-27"))
 
+    def test_a_notice_with_separate_windows_carries_them(self):
+        """HN240/2026 (2026-11-30): two windows, 12/24 and 12/26; the screen shows them apart, not 12/24-12/26."""
+        n = notice("maritime:HN240/2026", "洋浦海事局", "CN", "firing", "2026-12-24T02:00:00Z", "2026-12-26T05:00:00Z", DL)
+        n["valid"]["periods"] = [{"start_utc": "2026-12-24T02:00:00Z", "end_utc": "2026-12-24T10:00:00Z"},
+                                 {"start_utc": "2026-12-26T00:00:00Z", "end_utc": "2026-12-26T05:00:00Z"}]
+        one = notice("maritime:LN3", "大连海事局", "CN", "firing", "2026-12-05T00:00:00Z", "2026-12-06T00:00:00Z", DL)
+        one["valid"]["periods"] = [{"start_utc": "2026-12-05T00:00:00Z", "end_utc": "2026-12-06T00:00:00Z"}]
+        # a daily notice whose list military.json cut at 30 windows: the list does not reach the notice's end
+        daily = notice("maritime:LYG149/2026", "盐城海事局", "CN", "firing", "2026-10-14T16:00:00Z", "2026-12-01T16:00:00Z", [[34.0, 120.4], [34.2, 120.5], [34.1, 120.6]])
+        daily["valid"]["periods"] = [{"start_utc": "2026-10-14T16:00:00Z", "end_utc": "2026-10-15T16:00:00Z"},
+                                     {"start_utc": "2026-10-15T16:00:00Z", "end_utc": "2026-10-16T16:00:00Z"}]
+        b = B.build({"events": []}, {"items": [n, one, daily]}, {}, date(2026, 11, 30))
+        out = {x["notices"][0]["id"]: x["notices"][0] for x in b["items"]}
+        self.assertEqual(out["HN240/2026"]["periods"], [["2026-12-24T02:00:00Z", "2026-12-24T10:00:00Z"], ["2026-12-26T00:00:00Z", "2026-12-26T05:00:00Z"]])
+        self.assertNotIn("periods", out["LN3"], "one window: start and end already say it")
+        self.assertNotIn("periods", out["LYG149/2026"], "a cut list is not the whole notice")
+
     def test_events_in_window_with_nearby_notices_and_no_accidents_or_far_areas(self):
         ev = lambda i, **k: {"id": i, "name": i, "countries": ["中国"], "region": "yellow-sea", "lat": 38.5, "lon": 121.0,
                              "start": "2026-11-25", "end": "2026-11-27", **k}
