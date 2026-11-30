@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T04:32:05Z",
+ "generated_utc": "2026-11-30T06:24:21Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -110,9 +110,9 @@
     "maritime:沪航警561/26"
    ],
    "method": "nearest-only",
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "distance_km": 339
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "distance_km": 455
   },
   {
    "window_start_utc": "2026-07-22T01:30Z",
@@ -127,9 +127,9 @@
     "maritime:浙航警627/26"
    ],
    "method": "nearest-only",
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "distance_km": 605
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "distance_km": 772
   },
   {
    "window_start_utc": "2026-07-29T11:30Z",
@@ -247,9 +247,9 @@
     "maritime:浙航警807/26"
    ],
    "method": "nearest-only",
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "distance_km": 328
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "distance_km": 644
   },
   {
    "window_start_utc": "2026-09-13T22:00Z",
@@ -264,9 +264,9 @@
     "maritime:沪航警722/26"
    ],
    "method": "nearest-only",
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "distance_km": 339
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "distance_km": 455
   },
   {
    "window_start_utc": "2026-09-15T16:00Z",
@@ -281,9 +281,9 @@
     "maritime:浙航警841/26"
    ],
    "method": "nearest-only",
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "distance_km": 625
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "distance_km": 780
   },
   {
    "window_start_utc": "2026-09-16T23:30Z",
@@ -447,9 +447,9 @@
     "maritime:浙航警960/26"
    ],
    "method": "nearest-only",
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "distance_km": 328
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "distance_km": 644
   },
   {
    "window_start_utc": "2026-10-25T01:00Z",
@@ -873,11 +873,22 @@
     "aviation:A6107/26"
    ],
    "method": "aligned",
-   "site": "西海（東倉里）",
-   "country": "KP",
-   "azimuth_deg": 267.0,
-   "bearing_spread_deg": 2.7,
-   "inclination_deg": 140.2
+   "site": "太原",
+   "country": "CN",
+   "azimuth_deg": 254.2,
+   "bearing_spread_deg": 3.1,
+   "inclination_deg": 138.5,
+   "recorded_launches": [
+    {
+     "ll2_id": "a6421db3-7c8a-4cf7-a659-cec195140f7f",
+     "name": "Long March 6A | Yaogan 50-04",
+     "status": "Success",
+     "net_utc": "2026-11-27T13:05:00Z",
+     "rocket": "Long March 6A",
+     "orbit": "LEO",
+     "pad": "Launch Complex 9A"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-11-29T03:46Z",
@@ -1047,6 +1058,7 @@
    "lat": 34.431867,
    "lon": 127.535069,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e0741415-6c63-4236-9736-24a6c04485bc/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1064,6 +1076,7 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a1bb0984-19d4-4b47-9bba-706d225573e2/",
+   "slug": null,
    "event_index": 17
   },
   {
@@ -1081,6 +1094,7 @@
    "lat": 40.91491,
    "lon": 100.245488,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/dfcabb3c-078b-4f5b-a47c-0161f248cee9/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1098,6 +1112,7 @@
    "lat": 30.400938,
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/69ebbcd2-b257-4070-9ef9-21e7d1f8a883/",
+   "slug": null,
    "event_index": 18
   },
   {
@@ -1115,6 +1130,7 @@
    "lat": 35.391667,
    "lon": 119.598667,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/c6f8b6b0-6bae-460a-99bb-c12a3d29effd/",
+   "slug": null,
    "event_index": 18
   },
   {
@@ -1132,6 +1148,7 @@
    "lat": 38.8583,
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/9648124f-8568-46d2-86d7-4b4d6f12187f/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1149,6 +1166,7 @@
    "lat": 40.960482,
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/3621085f-deae-4f89-bd54-c0f96ee44421/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1166,6 +1184,7 @@
    "lat": 19.597275,
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/6b95bcc8-1f88-4539-84fe-f63630138766/",
+   "slug": null,
    "event_index": 21
   },
   {
@@ -1183,6 +1202,7 @@
    "lat": 40.81748,
    "lon": 100.21939,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/f3f201cd-0ff9-4ff7-9aaa-1d22c399c75a/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1200,6 +1220,7 @@
    "lat": 28.247059,
    "lon": 102.029008,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/711de6bc-f755-475b-a12f-ec5240da3a11/",
+   "slug": null,
    "event_index": 22
   },
   {
@@ -1217,6 +1238,7 @@
    "lat": 40.969117,
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e91d1da2-819b-4523-95bf-39ac7daa871d/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1234,6 +1256,7 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a2423132-f965-423f-8b03-6891b775dc54/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1251,6 +1274,7 @@
    "lat": 40.960482,
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/d66590ab-b273-47ff-b85a-608b62851b4b/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1268,6 +1292,7 @@
    "lat": 51.884395,
    "lon": 128.333932,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/bff2fc91-eddd-4dfc-af26-ac0674cfab4d/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1285,6 +1310,7 @@
    "lat": 38.863128,
    "lon": 111.589567,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e0a11eb1-0bda-4872-b36b-140247fd5c60/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1302,6 +1328,7 @@
    "lat": 19.597275,
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a2975167-7c6f-4403-99e1-b40df17c8140/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1319,6 +1346,7 @@
    "lat": 40.957893,
    "lon": 100.290944,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/c9605b67-8a53-4239-a8ae-577fe3b79799/",
+   "slug": null,
    "event_index": 34
   },
   {
@@ -1336,6 +1364,7 @@
    "lat": 28.247059,
    "lon": 102.029008,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4/",
+   "slug": null,
    "event_index": 35
   },
   {
@@ -1353,7 +1382,8 @@
    "lat": 38.8583,
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a6421db3-7c8a-4cf7-a659-cec195140f7f/",
-   "event_index": null
+   "slug": null,
+   "event_index": 37
   },
   {
    "ll2_id": "13270554-4bdb-42ae-916f-1bb54492204f",
@@ -1370,6 +1400,7 @@
    "lat": 38.86913,
    "lon": 111.57956,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/",
+   "slug": null,
    "event_index": 38
   },
   {
@@ -1387,6 +1418,7 @@
    "lat": 21.133333,
    "lon": 112.683333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1404,6 +1436,7 @@
    "lat": 40.969117,
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1421,6 +1454,7 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+   "slug": null,
    "event_index": 43
   },
   {
@@ -1438,6 +1472,7 @@
    "lat": 36.676794,
    "lon": 121.235103,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/4ca86de3-2ff8-4fd3-a22c-35b7fc618610/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1455,6 +1490,7 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/84f8dd64-8146-45e1-b34c-7df662a59c65/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1472,6 +1508,7 @@
    "lat": 19.610019,
    "lon": 110.944443,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/8d2a11e2-51e3-4841-a616-d41589373025/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1489,6 +1526,7 @@
    "lat": 33.216667,
    "lon": 126.366667,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/9e27a1ed-e81a-4918-b32b-0380cf3a9f8f/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1506,6 +1544,7 @@
    "lat": 36.664312,
    "lon": 121.188333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a8d8d683-3ab0-40ab-beb0-e66bb55afd91/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1523,6 +1562,7 @@
    "lat": 30.400938,
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1540,6 +1580,7 @@
    "lat": 31.2509794,
    "lon": 131.0821319,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1557,6 +1598,7 @@
    "lat": 40.891596,
    "lon": 100.217289,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/dc570565-4dcf-4ab9-8174-bf88efef477f/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1574,6 +1616,7 @@
    "lat": 30.400938,
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/",
+   "slug": null,
    "event_index": null
   },
   {
@@ -1591,6 +1634,7 @@
    "lat": 33.544224,
    "lon": 135.889502,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
+   "slug": null,
    "event_index": null
   }
  ]
