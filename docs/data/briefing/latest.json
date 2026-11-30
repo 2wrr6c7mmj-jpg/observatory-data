@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1795984436373,
+ "createdAt": 1795996461301,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,27 +14,368 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 100.95,
-  "bytes": 808128
+  "seconds": 107.72,
+  "bytes": 862272
  },
  "counts": {
-  "records": 429,
-  "sources": 54,
-  "clusters": 351,
-  "multiSource": 28
+  "records": 435,
+  "sources": 56,
+  "clusters": 354,
+  "multiSource": 32
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 95.49,
+  "start": 102.25,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 3.22,
-   "end": 17.74,
+   "end": 19.27,
+   "category": "diplomacy",
+   "label": "外交 · 中国・台湾",
+   "country": "CN",
+   "countries": [
+    "CN",
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "中国、台湾の地方選挙を受け「統一」を主張",
+   "lines": [
+    {
+     "start": 3.22,
+     "sub": "",
+     "text": "中国は、台湾の地方選挙を受けて、「統一」は止められないと述べました。"
+    },
+    {
+     "start": 8.77,
+     "sub": "",
+     "text": "国務院台湾事務弁公室の報道官は、台湾の主流の民意は平和と発展、交流と協力だとして、両岸の交流を深めると述べました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "ザ・ヒンドゥー 国際",
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
+     {
+      "source": "thehindu",
+      "title": "China says ‘reunification' cannot be stopped, after Taiwan election",
+      "url": "https://www.thehindu.com/news/international/china-says-reunification-cannot-be-stopped-after-taiwan-election/article71756917.ece"
+     },
+     {
+      "source": "straitstimes",
+      "title": "China responds to Taiwan local elections with new call for ‘reunification’",
+      "url": "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "straitstimes",
+     "thehindu"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 20.17,
+   "end": 35.68,
+   "category": "diplomacy",
+   "label": "外交 · 韓国",
+   "country": "KR",
+   "countries": [
+    "KR",
+    "CN",
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "韓国情報機関、中国への情報提供を否定",
+   "lines": [
+    {
+     "start": 20.17,
+     "sub": "",
+     "text": "韓国の情報機関は、台湾に関する情報を中国に提供すると申し出たとの報道を否定しました。"
+    },
+    {
+     "start": 27.43,
+     "sub": "",
+     "text": "放送局は、拘束された韓国人の解放を得るため、情報機関が中国に情報の提供を申し出たと報じていました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "ストレーツ・タイムズ アジア",
+     "ジャパンタイムズ"
+    ],
+    "items": [
+     {
+      "source": "straitstimes",
+      "title": "South Korea spy agency denies offering China intel on Taiwan",
+      "url": "https://www.straitstimes.com/asia/east-asia/south-korea-spy-agency-denies-offering-china-intel-on-taiwan"
+     },
+     {
+      "source": "japantimes",
+      "title": "South Korea spy agency denies offering China intel on Taiwan",
+      "url": "https://www.japantimes.co.jp/news/2026/11/29/asia-pacific/politics/south-korea-china-intelligence-taiwan/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "japantimes",
+     "straitstimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 36.58,
+   "end": 51.13,
+   "category": "diplomacy",
+   "label": "外交 · 北朝鮮・中国",
+   "country": "KP",
+   "countries": [
+    "KP",
+    "CN",
+    "KR"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "韓国大統領、中朝首脳会談は「予測困難」",
+   "lines": [
+    {
+     "start": 36.58,
+     "sub": "",
+     "text": "韓国のイ・ジェミョン大統領は、北朝鮮と中国の首脳会談について、予測は難しいが望ましいと述べました。"
+    },
+    {
+     "start": 44.66,
+     "sub": "",
+     "text": "キム・ジョンウン総書記が12月上旬に中国の複数の都市を訪れる可能性があると報じられています。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "聯合ニュース 英語版",
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
+     {
+      "source": "yonhap",
+      "title": "(LEAD) Lee says difficult to predict N. Korea-China summit",
+      "url": "https://en.yna.co.kr/view/AEN20261129002351315"
+     },
+     {
+      "source": "straitstimes",
+      "title": "South Korea’s Lee says North Korea-China summit hard to predict, though desirable",
+      "url": "https://www.straitstimes.com/asia/east-asia/south-koreas-lee-says-north-korea-china-summit-hard-to-predict-though-desirable"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "straitstimes",
+     "yonhap"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 52.03,
+   "end": 65.68,
+   "category": "military",
+   "label": "軍事 · サウジアラビア",
+   "country": "SA",
+   "countries": [
+    "SA",
+    "PK"
+   ],
+   "place": {
+    "name": "サウジアラビア",
+    "lon": 45.0,
+    "lat": 24.0
+   },
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "パキスタンがサウジアラビアに部隊を派遣",
+   "lines": [
+    {
+     "start": 52.03,
+     "sub": "",
+     "text": "パキスタン軍は、サウジアラビアの防衛を強化するため、部隊を派遣したと発表しました。"
+    },
+    {
+     "start": 58.29,
+     "sub": "",
+     "text": "イエメンのフーシ派による攻撃に備えるもので、出発の式典には国防相とサウジアラビアの大使が出席しました。"
+    }
+   ],
+   "sources": {
+    "count": 6,
+    "countries": 6,
+    "names": [
+     "日本放送協会 国際",
+     "フランス24",
+     "ミドル・イースト・アイ"
+    ],
+    "items": [
+     {
+      "source": "nhk",
+      "title": "パキスタン サウジアラビアに陸軍部隊派遣へ",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261130de83402"
+     },
+     {
+      "source": "f24",
+      "title": "Pakistan will send troops to Saudi Arabia to strengthen defenses",
+      "url": "https://www.france24.com/en/pakistan-will-send-troops-to-saudi-arabia-to-strengthen-defenses"
+     },
+     {
+      "source": "mee",
+      "title": "Pakistan sends troops to Saudi Arabia as Houthi attacks test new defence pact",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pakistan-sends-troops-saudi-arabia-houthi-attacks-test-new-defence-pact"
+     },
+     {
+      "source": "aj",
+      "title": "Pakistan sends troops to Saudi Arabia to boost defences against Houthis",
+      "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis?traffic_source=rss"
+     },
+     {
+      "source": "cna-intl",
+      "title": "麥加共同防禦協定簽署後 巴基斯坦派兵進駐沙烏地",
+      "url": "https://www.cna.com.tw/news/aopl/202611290143.aspx"
+     },
+     {
+      "source": "thehindu",
+      "title": "Pakistan troops sent to Saudi Arabia to bolster defence ties",
+      "url": "https://www.thehindu.com/news/international/pakistan-troops-sent-to-saudi-arabia-to-bolster-defence-ties/article71757182.ece"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "aj",
+     "cna-tw",
+     "france24",
+     "mee",
+     "nhk",
+     "thehindu"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 66.58,
+   "end": 73.98,
+   "category": "conflict",
+   "label": "紛争 · ミャンマー",
+   "country": "MM",
+   "countries": [
+    "MM"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "strike"
+   },
+   "headline": "ミャンマー軍の空爆、結婚式場や市場に",
+   "lines": [
+    {
+     "start": 66.58,
+     "sub": "",
+     "text": "目撃者らによると、ミャンマー軍の空爆が結婚式の会場や市場に及び、数十人が死亡しました。"
+    }
+   ],
+   "sources": {
+    "count": 4,
+    "countries": 4,
+    "names": [
+     "サウスチャイナ・モーニング・ポスト アジア",
+     "ストレーツ・タイムズ アジア",
+     "フランス24"
+    ],
+    "items": [
+     {
+      "source": "scmp-asia",
+      "title": "50 dead following Myanmar weekend air strikes on wedding venue, market",
+      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3376190/50-dead-following-myanmar-weekend-air-strikes-wedding-venue-market"
+     },
+     {
+      "source": "straitstimes",
+      "title": "Death toll from Myanmar weekend air strikes rises to 50",
+      "url": "https://www.straitstimes.com/asia/se-asia/death-toll-from-myanmar-weekend-air-strikes-rises-to-50"
+     },
+     {
+      "source": "f24",
+      "title": "More than 50 dead after military air strikes in Myanmar, including on market and wedding",
+      "url": "https://www.france24.com/en/asia-pacific/20261129-more-than-50-people-dead-after-military-air-strikes-in-myanmar-including-market-and-wedding"
+     },
+     {
+      "source": "ukrinform",
+      "title": "Injury toll in Russian airstrike on Zaporizhzhia: rises to four, one dead",
+      "url": "https://www.ukrinform.net/rubric-ato/4189735-injury-toll-in-russian-airstrike-on-zaporizhzhia-rises-to-four-one-dead.html"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "france24",
+     "scmp",
+     "straitstimes",
+     "ua-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": [
+     {
+      "class": "people",
+      "values": {
+       "21": [
+        "scmp"
+       ],
+       "50": [
+        "france24",
+        "scmp"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "start": 74.88,
+   "end": 89.4,
    "category": "conflict",
    "label": "紛争 · ロシア",
    "country": "RU",
@@ -53,12 +394,12 @@
    "headline": "ウクライナ、ロシアの化学工場を攻撃と発表",
    "lines": [
     {
-     "start": 3.22,
+     "start": 74.88,
      "sub": "",
      "text": "ウクライナは、国防省情報総局のドローンがロシアのサマラ州の化学工場を攻撃したと発表しました。"
     },
     {
-     "start": 10.49,
+     "start": 82.15,
      "sub": "",
      "text": "ロシア国防省は、一晩でウクライナのドローンを1000機以上、合わせて1017機撃墜したと発表しました。"
     }
@@ -90,7 +431,7 @@
     ]
    },
    "debug": {
-    "rank": 1,
+    "rank": 6,
     "families": [
      "aj",
      "kyivindependent",
@@ -115,171 +456,8 @@
    }
   },
   {
-   "start": 18.64,
-   "end": 26.04,
-   "category": "conflict",
-   "label": "紛争 · ミャンマー",
-   "country": "MM",
-   "countries": [
-    "MM"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "strike"
-   },
-   "headline": "ミャンマー軍の空爆、結婚式場や市場に",
-   "lines": [
-    {
-     "start": 18.64,
-     "sub": "",
-     "text": "目撃者らによると、ミャンマー軍の空爆が結婚式の会場や市場に及び、数十人が死亡しました。"
-    }
-   ],
-   "sources": {
-    "count": 6,
-    "countries": 5,
-    "names": [
-     "サウスチャイナ・モーニング・ポスト アジア",
-     "ストレーツ・タイムズ アジア",
-     "フランス24"
-    ],
-    "items": [
-     {
-      "source": "scmp-asia",
-      "title": "50 dead following Myanmar weekend air strikes on wedding venue, market",
-      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3376190/50-dead-following-myanmar-weekend-air-strikes-wedding-venue-market"
-     },
-     {
-      "source": "straitstimes",
-      "title": "Death toll from Myanmar weekend air strikes rises to 50",
-      "url": "https://www.straitstimes.com/asia/se-asia/death-toll-from-myanmar-weekend-air-strikes-rises-to-50"
-     },
-     {
-      "source": "f24",
-      "title": "More than 50 dead after military air strikes in Myanmar, including on market and wedding",
-      "url": "https://www.france24.com/en/asia-pacific/20261129-more-than-50-people-dead-after-military-air-strikes-in-myanmar-including-market-and-wedding"
-     },
-     {
-      "source": "rti",
-      "title": "[國際] 緬甸軍方3起空襲至少30死 婚禮場地、市場遇襲",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1054453"
-     },
-     {
-      "source": "cna-intl",
-      "title": "緬甸軍方3起空襲至少30死 婚禮場地、市場遇襲",
-      "url": "https://www.cna.com.tw/news/aopl/202611290018.aspx"
-     },
-     {
-      "source": "ukrinform",
-      "title": "Injury toll in Russian airstrike on Zaporizhzhia: rises to four, one dead",
-      "url": "https://www.ukrinform.net/rubric-ato/4189735-injury-toll-in-russian-airstrike-on-zaporizhzhia-rises-to-four-one-dead.html"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "cna-tw",
-     "france24",
-     "rti",
-     "scmp",
-     "straitstimes",
-     "ua-state"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": [
-     {
-      "class": "people",
-      "values": {
-       "20": [
-        "rti"
-       ],
-       "21": [
-        "rti",
-        "scmp"
-       ],
-       "29": [
-        "rti"
-       ],
-       "30": [
-        "cna-tw",
-        "rti"
-       ],
-       "50": [
-        "france24",
-        "scmp"
-       ]
-      }
-     }
-    ]
-   }
-  },
-  {
-   "start": 26.94,
-   "end": 39.99,
-   "category": "military",
-   "label": "軍事 · ホルムズ海峡",
-   "country": "IR",
-   "countries": [
-    "IR",
-    "OM"
-   ],
-   "place": {
-    "name": "ホルムズ海峡",
-    "lon": 56.4,
-    "lat": 26.6
-   },
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "ホルムズ海峡でタンカー2隻が機雷に接触",
-   "lines": [
-    {
-     "start": 26.94,
-     "sub": "",
-     "text": "イラン革命防衛隊の海軍は、ホルムズ海峡でタンカー2隻が機雷に接触したと発表しました。"
-    },
-    {
-     "start": 33.61,
-     "sub": "",
-     "text": "1隻は200万バレルを超える原油を積み、オマーンのハサブ港の北で接触したと伝えられています。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "ミドル・イースト・アイ",
-     "スプートニク"
-    ],
-    "items": [
-     {
-      "source": "mee",
-      "title": "Iran says two tankers hit naval mines in Strait of Hormuz",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-two-tankers-hit-naval-mines-strait-hormuz"
-     },
-     {
-      "source": "sputnik",
-      "title": "Oil Tanker Strikes Mine in Strait of Hormuz - Iranian Army",
-      "url": "https://sputnikglobe.com/20261129/oil-tanker-strikes-mine-in-strait-of-hormuz---iranian-army-1125157669.html"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "mee",
-     "ru-state"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 40.89,
-   "end": 51.94,
+   "start": 90.3,
+   "end": 101.35,
    "category": "conflict",
    "label": "紛争 · イラン",
    "country": "IR",
@@ -294,25 +472,30 @@
    "headline": "イランがスターリンクを攻撃に利用と報道",
    "lines": [
     {
-     "start": 40.89,
+     "start": 90.3,
      "sub": "",
      "text": "ワシントン・ポストは、イランがアメリカ軍への攻撃に衛星インターネットのスターリンクを利用したと報じました。"
     },
     {
-     "start": 47.67,
+     "start": 97.09,
      "sub": "",
      "text": "スペースXは、この報道は明らかな誤りだと述べました。"
     }
    ],
    "sources": {
-    "count": 8,
+    "count": 7,
     "countries": 6,
     "names": [
+     "日本放送協会 国際",
      "アルジャジーラ",
-     "時事通信",
-     "ラップラー"
+     "時事通信"
     ],
     "items": [
+     {
+      "source": "nhk",
+      "title": "スペースX “イランが攻撃に「スターリンク」利用”報道を否定",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261130de83421"
+     },
      {
       "source": "aj",
       "title": "Did Iran use Musk’s Starlink in attacks against US forces?",
@@ -329,11 +512,6 @@
       "url": "https://www.rappler.com/world/middle-east/iran-used-starlink-attacks-usa-forces/"
      },
      {
-      "source": "nhk",
-      "title": "“イランが「スターリンク」を米軍基地攻撃に利用”米有力紙",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261129de83175"
-     },
-     {
       "source": "mee",
       "title": "Iran used Musk's Starlink system in attacks on US forces, report says",
       "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-used-musks-starlink-system-attacks-us-forces-report-says"
@@ -346,214 +524,15 @@
     ]
    },
    "debug": {
-    "rank": 4,
+    "rank": 7,
     "families": [
      "aj",
      "almonitor",
-     "japantimes",
      "jiji",
      "mee",
      "nhk",
      "rappler",
      "ru-state"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 52.84,
-   "end": 66.5,
-   "category": "military",
-   "label": "軍事 · サウジアラビア",
-   "country": "SA",
-   "countries": [
-    "SA",
-    "PK"
-   ],
-   "place": {
-    "name": "サウジアラビア",
-    "lon": 45.0,
-    "lat": 24.0
-   },
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "パキスタンがサウジアラビアに部隊を派遣",
-   "lines": [
-    {
-     "start": 52.84,
-     "sub": "",
-     "text": "パキスタン軍は、サウジアラビアの防衛を強化するため、部隊を派遣したと発表しました。"
-    },
-    {
-     "start": 59.1,
-     "sub": "",
-     "text": "イエメンのフーシ派による攻撃に備えるもので、出発の式典には国防相とサウジアラビアの大使が出席しました。"
-    }
-   ],
-   "sources": {
-    "count": 5,
-    "countries": 5,
-    "names": [
-     "フランス24",
-     "ミドル・イースト・アイ",
-     "アルジャジーラ"
-    ],
-    "items": [
-     {
-      "source": "f24",
-      "title": "Pakistan will send troops to Saudi Arabia to strengthen defenses",
-      "url": "https://www.france24.com/en/pakistan-will-send-troops-to-saudi-arabia-to-strengthen-defenses"
-     },
-     {
-      "source": "mee",
-      "title": "Pakistan sends troops to Saudi Arabia as Houthi attacks test new defence pact",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pakistan-sends-troops-saudi-arabia-houthi-attacks-test-new-defence-pact"
-     },
-     {
-      "source": "aj",
-      "title": "Pakistan sends troops to Saudi Arabia to boost defences against Houthis",
-      "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis?traffic_source=rss"
-     },
-     {
-      "source": "cna-intl",
-      "title": "麥加共同防禦協定簽署後 巴基斯坦派兵進駐沙烏地",
-      "url": "https://www.cna.com.tw/news/aopl/202611290143.aspx"
-     },
-     {
-      "source": "thehindu",
-      "title": "Pakistan troops sent to Saudi Arabia to bolster defence ties",
-      "url": "https://www.thehindu.com/news/international/pakistan-troops-sent-to-saudi-arabia-to-bolster-defence-ties/article71757182.ece"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 5,
-    "families": [
-     "aj",
-     "cna-tw",
-     "france24",
-     "mee",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 67.4,
-   "end": 79.14,
-   "category": "diplomacy",
-   "label": "外交 · 中国・台湾",
-   "country": "CN",
-   "countries": [
-    "CN",
-    "TW"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "中国、台湾の地方選挙を受け「統一」を主張",
-   "lines": [
-    {
-     "start": 67.4,
-     "sub": "",
-     "text": "中国は、台湾の地方選挙を受けて、「統一」は止められないと述べました。"
-    },
-    {
-     "start": 72.94,
-     "sub": "",
-     "text": "台湾の主流の民意は、平和と発展、交流と協力を望んでいるとも述べました。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "ザ・ヒンドゥー 国際",
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "thehindu",
-      "title": "China says ‘reunification' cannot be stopped, after Taiwan election",
-      "url": "https://www.thehindu.com/news/international/china-says-reunification-cannot-be-stopped-after-taiwan-election/article71756917.ece"
-     },
-     {
-      "source": "straitstimes",
-      "title": "China responds to Taiwan local elections with new call for ‘reunification’",
-      "url": "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "straitstimes",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 80.04,
-   "end": 94.59,
-   "category": "diplomacy",
-   "label": "外交 · 韓国",
-   "country": "KR",
-   "countries": [
-    "KR",
-    "KP",
-    "CN"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "韓国大統領、中朝首脳会談は「予測困難」",
-   "lines": [
-    {
-     "start": 80.04,
-     "sub": "",
-     "text": "韓国のイ・ジェミョン大統領は、北朝鮮と中国の首脳会談について、予測は難しいが望ましいと述べました。"
-    },
-    {
-     "start": 88.13,
-     "sub": "",
-     "text": "キム・ジョンウン総書記が12月上旬に中国の複数の都市を訪れる可能性があると報じられています。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "聯合ニュース 英語版",
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "yonhap",
-      "title": "(LEAD) Lee says difficult to predict N. Korea-China summit",
-      "url": "https://en.yna.co.kr/view/AEN20261129002351315"
-     },
-     {
-      "source": "straitstimes",
-      "title": "South Korea’s Lee says North Korea-China summit hard to predict, though desirable",
-      "url": "https://www.straitstimes.com/asia/east-asia/south-koreas-lee-says-north-korea-china-summit-hard-to-predict-though-desirable"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 7,
-    "families": [
-     "straitstimes",
-     "yonhap"
     ],
     "notes": [],
     "tries": [],
@@ -569,25 +548,25 @@
   "timing": {
    "clusterSec": 0.03,
    "scriptSec": 0.1,
-   "audioSec": 31.0,
-   "totalSec": 32.2
+   "audioSec": 31.1,
+   "totalSec": 31.5
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "ウクラ'イナワ、コクボ'オショオ/ジョオホオソ'オキョクノ/ドロ'オンガ/ロ'シアノ/サマラ'シュウノ/カガ_クコオジョ'オオ/コオゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "0.1": "ロシアコクボ'オショオワ、_ヒト'バンデ/ウクラ'イナノ/ドロ'オンオ/セ'ンキ/イ'ジョオ、アワ'セテ/セ'ン/ジュウナナ'キ/ゲ_キツイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "1.0": "モクゲキ'シャラニ/ヨルト'、ミャンマア'グンノ/クウバクガ'/ケッコ'ン_シキノ/カイジョオヤ'/イ'チバニ/オヨビ'、スウジュ'ウニンガ/シボオ'/シマ'_シタ",
-   "2.0": "イランカクメエボオエエタイノ'/カ'イグンワ、ホルムズカ'イキョオデ/タ'ンカア/ニ'セキガ/キライニ'/セッショク'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "2.1": "イッ'セキワ/ニヒャクマンバ'レルオ/コエル'/ゲンユオ'/ツミ'、オマ'アンノ/ハサブ'コウノ/_キタデ'/セッショク'/_シタ'ト/_ツタエラレテ'/イマ'_ス",
-   "3.0": "ワシントンポ'_ストワ、イ'ランガ/アメリカ'グンエノ/コオゲキニ'/エエセエインタアネ'ットノ/_スタアリ'ンクオ/リヨオ'/_シタ'ト/ホオジマ'_シタ",
-   "3.1": "_スペエスエ'ッ_クスワ、コノホオドオワ'/アキ'ラカナ/アヤマリ'ダト/ノベマ'_シタ",
-   "4.0": "パ_キスタン'グンワ、サウジア'ラビアノ/ボオエエオ'/キョ'オカ/スル'/タメ'、ブ'タイオ/ハケン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "4.1": "イエ'メンノ/フウ_シハニ'/ヨル'/コオゲキニ'/ソナエ'ル/モノ'デ、シュッパツノ'/_シキテンニワ'/コクボオ'ショオト/サウジア'ラビアノ/タ'イシガ/シュッセ_キ'/シマ'_シタ",
-   "5.0": "チュ'ウゴクワ、タイワ'ンノ/_チホオセ'ンキョオ/ウ'ケテ、トオイツワ'/トメラレナイト'/ノベマ'_シタ",
-   "5.1": "タイワ'ンノ/シュリュウノ'/ミ'ンイワ、ヘエワト'/ハッテン'、コオリュウト'/キョオリョクオ'/ノゾンデ'/イルトモ'/ノベマ'_シタ",
-   "6.0": "カ'ンコクノ/イ'/ジェミョンダイト'オリョオワ、_キタチョオセ'ント/チュ'ウゴクノ/シュノオカ'イダンニ/ツ'イテ、ヨソクワ'/ムズカシ'イガ/ノゾマシ'イト/ノベマ'_シタ",
-   "6.1": "キ'ム/ジョンウンソオショ'キガ/ジュウニガツ'/ジョオジュンニ'/チュ'ウゴクノ/_フクス'ウノ/ト'シオ/オトズレ'ル/カノオセエガ'/ア'ルト/ホオジラレテ'/イマ'_ス",
+   "0.0": "チュ'ウゴクワ、タイワ'ンノ/_チホオセ'ンキョオ/ウ'ケテ、トオイツワ'/トメラレナイト'/ノベマ'_シタ",
+   "0.1": "コクム'イン/タイワンジムベンコオ'_シツノ/ホオド'オカンワ、タイワ'ンノ/シュリュウノ'/ミ'ンイワ/ヘエワト'/ハッテン'、コオリュウト'/キョオリョクダト'/_シテ'、リョウガンノ'/コオリュウオ'/_フカメ'ルト/ノベマ'_シタ",
+   "1.0": "カ'ンコクノ/ジョオホオキ'カンワ、タイワ'ンニ/カンス'ル/ジョオホオオ'/チュ'ウゴクニ/テエキョオ'/スルト'/モオシ'デタトノ/ホオドオオ'/_ヒテエ'/シマ'_シタ",
+   "1.1": "ホオソオ'キョクワ、コオソ_ク'/サレタ'/カンコク'ジンノ/カイホオオ'/エ'ル/タメ'、ジョオホオキ'カンガ/チュ'ウゴクニ/ジョオホオノ'/テエキョオオ'/モオシ'デタト/ホオジテ'/イマ'_シタ",
+   "2.0": "カ'ンコクノ/イ'/ジェミョンダイト'オリョオワ、_キタチョオセ'ント/チュ'ウゴクノ/シュノオカ'イダンニ/ツ'イテ、ヨソクワ'/ムズカシ'イガ/ノゾマシ'イト/ノベマ'_シタ",
+   "2.1": "キ'ム/ジョンウンソオショ'キガ/ジュウニガツ'/ジョオジュンニ'/チュ'ウゴクノ/_フクス'ウノ/ト'シオ/オトズレ'ル/カノオセエガ'/ア'ルト/ホオジラレテ'/イマ'_ス",
+   "3.0": "パ_キスタン'グンワ、サウジア'ラビアノ/ボオエエオ'/キョ'オカ/スル'/タメ'、ブ'タイオ/ハケン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "3.1": "イエ'メンノ/フウ_シハニ'/ヨル'/コオゲキニ'/ソナエ'ル/モノ'デ、シュッパツノ'/_シキテンニワ'/コクボオ'ショオト/サウジア'ラビアノ/タ'イシガ/シュッセ_キ'/シマ'_シタ",
+   "4.0": "モクゲキ'シャラニ/ヨルト'、ミャンマア'グンノ/クウバクガ'/ケッコ'ン_シキノ/カイジョオヤ'/イ'チバニ/オヨビ'、スウジュ'ウニンガ/シボオ'/シマ'_シタ",
+   "5.0": "ウクラ'イナワ、コクボ'オショオ/ジョオホオソ'オキョクノ/ドロ'オンガ/ロ'シアノ/サマラ'シュウノ/カガ_クコオジョ'オオ/コオゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "5.1": "ロシアコクボ'オショオワ、_ヒト'バンデ/ウクラ'イナノ/ドロ'オンオ/セ'ンキ/イ'ジョオ、アワ'セテ/セ'ン/ジュウナナ'キ/ゲ_キツイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "6.0": "ワシントンポ'_ストワ、イ'ランガ/アメリカ'グンエノ/コオゲキニ'/エエセエインタアネ'ットノ/_スタアリ'ンクオ/リヨオ'/_シタ'ト/ホオジマ'_シタ",
+   "6.1": "_スペエスエ'ッ_クスワ、コノホオドオワ'/アキ'ラカナ/アヤマリ'ダト/ノベマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
