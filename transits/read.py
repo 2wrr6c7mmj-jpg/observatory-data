@@ -72,7 +72,7 @@ ORG_CODES = tuple(ORG_WORDS)
 TRACKER_WORDS = r"\bAIS\b|MarineTraffic|VesselFinder|ship[- ]tracking|vessel[- ]tracking|tracking data|OSINT|open[- ]source|船舶追跡|船舶自動識別|Sentinel|satellite imagery|衛星画像"
 DERIVED_NOTE = "曜日（または今日・昨日）と記事の日付から日付を求めた"
 CN_SHIP = (r"共艦|共舰|共軍|共军|中共|解放軍|解放军|中[国國][海军軍艦舰]|中國海警|中国海警|海警|PLA\s*Navy|\bPLAN\b|PLA[^.。]{0,30}(?:ship|vessel|warship|carrier|destroyer|frigate|navy)|"
-           r"Chinese\s+(?:warship|carrier|destroyer|frigate|navy|naval|vessel|ship|coast\s*guard|research|fleet|aircraft\s+carrier|military|submarine|cruiser)|"
+           r"Chinese\s+(?:warship|carrier|destroyer|frigate|navy|naval|vessel|ship|coast\s*guard|research|fleet|aircraft\s+carrier|submarine|cruiser)|Chinese\s+military\s+(?:ship|vessel|warship|aircraft\s+carrier)|"
            r"China['’]s\s+(?:navy|aircraft\s+carrier|carrier|warship|coast\s*guard|fleet)|China\s+Coast\s+Guard|\bCCG\b|"
            r"Liaoning|Shandong|遼寧|辽宁|山東艦|山东舰|福建[艦舰]|航艦|航母|空母|中国の(?:空母|軍艦|艦艇|駆逐艦)|中国艦|"
            r"Fujian\s+(?:aircraft\s+)?carrier|carrier\s+Fujian")
@@ -201,7 +201,10 @@ def local_day(ms, offset_minutes: int | None = None) -> str:
     return (datetime.fromtimestamp((ms or 0) / 1000, timezone.utc) + timedelta(minutes=off)).date().isoformat()
 
 
-_LAST_WEEK = re.compile(r"上週|上周|上星期|上礼拜|上禮拜|先週|last\s+(?:" + "|".join(_WEEKDAY_EN) + ")", re.I)
+# 上週三・先週の水曜: the weekday of the calendar week before the publication day's week (Monday to Sunday).
+_LAST_WEEK = re.compile(r"上週|上周|上星期|上礼拜|上禮拜|先週")
+# English "last Wednesday": the latest Wednesday before the publication day (1 to 7 days back), as in news writing.
+_LAST_EN = re.compile(r"\blast\s+(?:" + "|".join(_WEEKDAY_EN) + r")\b", re.I)
 _DAY_BEFORE_YESTERDAY = re.compile(r"一昨日|前天|おととい|day\s*before\s*yesterday", re.I)
 
 
@@ -245,9 +248,12 @@ def passage_date(evidence, source: str, published: str | None):
     tw = re.sub(r"\s+", " ", evidence.translate(extract._Z2H)).lower()
     wd = weekday_of(tw)
     if wd is not None:
-        if _LAST_WEEK.search(tw):    # last week's weekday: the week before the publication day's week (Monday to Sunday)
+        if _LAST_WEEK.search(tw):    # 上週三: the week before the publication day's week (Monday to Sunday)
             monday = pub - timedelta(days=pub.weekday())
             return (monday - timedelta(days=7 - wd)).isoformat(), None, "day", True
+        if _LAST_EN.search(tw):      # "last Wednesday": the latest such weekday before the publication day
+            back = (pub.weekday() - wd) % 7 or 7
+            return (pub - timedelta(days=back)).isoformat(), None, "day", True
         # the latest such weekday up to and including the publication day (at most 6 days before)
         return (pub - timedelta(days=(pub.weekday() - wd) % 7)).isoformat(), None, "day", True
     return None

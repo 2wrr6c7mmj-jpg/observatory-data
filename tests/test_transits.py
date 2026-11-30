@@ -422,7 +422,9 @@ class ReadValidateTest(unittest.TestCase):
         self.assertEqual(pd("前天", "2026-11-13"), "2026-11-11")
         self.assertEqual(pd("一昨日", "2026-11-13"), "2026-11-11")
         self.assertEqual(pd("yesterday", "2026-11-13"), "2026-11-12")
-        self.assertEqual(pd("last Wednesday", "2026-11-13"), "2026-11-04")        # the week before (Friday's week starts Mon 11-09)
+        self.assertEqual(pd("last Wednesday", "2026-11-13"), "2026-11-11")        # English: the latest Wednesday before Friday 11-13
+        self.assertEqual(pd("last Friday", "2026-11-13"), "2026-11-06")           # the same weekday as the publication day: a week back
+        self.assertEqual(pd("last Thursday", "2026-11-13"), "2026-11-12")
         self.assertEqual(pd("上週三", "2026-11-13"), "2026-11-04")
         self.assertEqual(pd("last Friday", "2026-11-13"), "2026-11-06")
         self.assertEqual(pd("先週水曜日", "2026-11-16"), "2026-11-11")             # Monday's article: the week just ended
@@ -523,3 +525,15 @@ class CollectRunTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VesselSentenceTest(unittest.TestCase):
+    def test_us_ship_with_chinese_military_comment(self):
+        from transits import read
+        sents = ["The USS Ralph Johnson sailed through the Taiwan Strait on Wednesday, the Chinese military said"]
+        self.assertFalse(read.vessel_sentence(sents, "taiwan_strait", "CN"))
+
+    def test_chinese_military_vessel(self):
+        from transits import read
+        sents = ["Two Chinese military vessels sailed through the Taiwan Strait"]
+        self.assertTrue(read.vessel_sentence(sents, "taiwan_strait", "CN"))
