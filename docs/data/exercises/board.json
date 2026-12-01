@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-01T12:14:57Z",
- "today": "2026-12-01",
+ "generated_utc": "2026-12-01T15:40:19Z",
+ "today": "2026-12-02",
  "days": 31,
  "counts": {
   "event": 0,
-  "notice": 6,
+  "notice": 5,
   "forecast": 0
  },
  "rules": {
@@ -13,49 +13,6 @@
   "forecast": "定例の演習の見込み（forecast.json）。根拠は過去の記録"
  },
  "items": [
-  {
-   "id": "notice:maritime:LYG149/2026",
-   "kind": "notice",
-   "name": "射撃（盐城海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-10-14",
-   "end": "2026-12-01",
-   "lat": 34.09,
-   "lon": 120.41,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:LYG149/2026",
-     "id": "LYG149/2026",
-     "issuer": "盐城海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-10-14T16:00:00Z",
-     "end_utc": "2026-12-01T16:00:00Z",
-     "polygons": [
-      [
-       [
-        34.0282,
-        120.3692
-       ],
-       [
-        34.162,
-        120.3475
-       ],
-       [
-        34.0717,
-        120.5253
-       ]
-      ]
-     ],
-     "text": "LYG149/26 SOUTH YELLOW SEA GUN FIRING 1600UTC TO 1600UTC DAILY FROM 14 OCT TO 30 NOV IN AREA BOUNDED BY THE LINES JOINING 34-01.69N120-22.15E，34-09.72N120-20.85E，34-04.30N120-31.52E, ENTERING PROHIBITED. LYGMSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/e5387c6dc4025132.html",
-     "location": null
-    }
-   ]
-  },
   {
    "id": "notice:maritime:LYG153/2026",
    "kind": "notice",
