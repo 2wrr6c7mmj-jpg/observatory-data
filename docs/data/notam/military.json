@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T11:40:42Z",
+ "generated_utc": "2026-12-01T12:04:09Z",
  "snapshot": "snapshot-dd5be5e7b70871f1.json",
  "items": [
   {
@@ -30778,84 +30778,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "U2384/26",
-    "snapshot": "snapshot-dd5be5e7b70871f1.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:U2531/26",
-   "id": "U2531/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RCAA",
-    "name": null,
-    "country": "TW"
-   },
-   "q_code": "QWULW",
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "exercise",
-     "matched": "MIL TRAINING"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-10-12T01:00:00Z",
-    "end_utc": "2026-12-01T12:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0100-1200"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        23.165,
-        120.2833
-       ],
-       [
-        23.1739,
-        120.3397
-       ],
-       [
-        23.1158,
-        120.3597
-       ],
-       [
-        23.1,
-        120.3069
-       ],
-       [
-        23.165,
-        120.2833
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "U2531/26 NOTAMN\r\nQ) RCAA/QWULW/IV/BO/W/000/023/2308N12019E003\r\nA) RCAA\r\nB) 2610120100 C) 2612011200\r\nD) 0100-1200\r\nE) UNMANNED ACFT WILL BE RELEASED:\r\n1.CASE NR:AB260917001501\r\n2.LCA:SHANHUA DISTRICT, TAINAN CITY\r\n3.THE AREA OVERLAPS PART OF GUEIREN MIL TRAINING AREA AND \r\n  PART OF VFR CORRIDOR C35, ACFT ARE CTN ADZ.\r\n4.COOR TEL:0929-633377, 0928-729004\r\n5.AREA AS FLW:\r\n230954N 1201700E\r\n231026N 1202023E\r\n230657N 1202135E\r\n230600N 1201825E\r\n230954N 1201700E\r\nF) SFC G) 2300FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "U2531/26",
     "snapshot": "snapshot-dd5be5e7b70871f1.json"
    },
    "launch": null
@@ -77904,84 +77826,6 @@
    "launch": null
   },
   {
-   "key": "aviation:D3690/26",
-   "id": "D3690/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRRCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RR",
-     "matched": "QRRCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-01T04:00:00Z",
-    "end_utc": "2026-12-01T12:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        37.6961,
-        125.72
-       ],
-       [
-        37.6592,
-        125.7008
-       ],
-       [
-        37.5881,
-        125.9033
-       ],
-       [
-        37.6297,
-        125.9194
-       ],
-       [
-        37.6961,
-        125.72
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "D3690/26 NOTAMN  \r\nQ)RKRR/QRRCA/IV/BO/W/000/100/3739N12549E008\r\nA)RKRR B)2612010400 C)2612011200\r\nE)RESTRICTED AREA RK R154 ACT\r\nF)SFC G)10000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3690/26",
-    "snapshot": "snapshot-dd5be5e7b70871f1.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:E5361/26",
    "id": "E5361/26",
    "dataset": "aviation",
@@ -79024,84 +78868,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "E5415/26",
-    "snapshot": "snapshot-dd5be5e7b70871f1.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:E5506/26",
-   "id": "E5506/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-01T09:00:00Z",
-    "end_utc": "2026-12-01T12:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        36.5828,
-        124.6886
-       ],
-       [
-        36.5833,
-        125.6
-       ],
-       [
-        35.6667,
-        125.6019
-       ],
-       [
-        35.6667,
-        124.6903
-       ],
-       [
-        36.5828,
-        124.6886
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "E5506/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/140/250/3607N12509E037\r\nA)RKRR B)2612010900 C)2612011200\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nAREA BOUNDED BY THE FOLLOWING\r\n363458N1244119E-363500N1253600E-354000N1253607E-354000N1244125E-36345\r\n8N1244119E\r\nF)FL140 G)FL250"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "E5506/26",
     "snapshot": "snapshot-dd5be5e7b70871f1.json"
    },
    "launch": null
