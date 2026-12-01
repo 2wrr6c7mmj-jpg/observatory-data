@@ -650,7 +650,7 @@
   {
    "area": "TSM",
    "acquired_utc": "2026-11-24T10:08:56Z",
-   "checked_utc": "2026-11-30T14:28:33Z",
+   "checked_utc": "2026-12-01T21:58:03Z",
    "gfw_cells_ais": 72,
    "gfw_cells_no_ais": 15,
    "status": "done",
@@ -665,7 +665,7 @@
   {
    "area": "TSN",
    "acquired_utc": "2026-11-24T10:08:56Z",
-   "checked_utc": "2026-11-30T14:28:33Z",
+   "checked_utc": "2026-12-01T21:58:03Z",
    "gfw_cells_ais": 72,
    "gfw_cells_no_ais": 18,
    "status": "done",
@@ -680,7 +680,7 @@
   {
    "area": "TSW",
    "acquired_utc": "2026-11-24T10:08:56Z",
-   "checked_utc": "2026-11-30T14:28:33Z",
+   "checked_utc": "2026-12-01T21:58:03Z",
    "gfw_cells_ais": 111,
    "gfw_cells_no_ais": 6,
    "status": "done",
@@ -695,7 +695,7 @@
   {
    "area": "BASHI",
    "acquired_utc": "2026-11-25T09:59:50Z",
-   "checked_utc": "2026-11-30T14:28:33Z",
+   "checked_utc": "2026-12-01T21:58:03Z",
    "gfw_cells_ais": 9,
    "gfw_cells_no_ais": 1,
    "status": "done",
@@ -710,7 +710,7 @@
   {
    "area": "TWE_S",
    "acquired_utc": "2026-11-25T09:59:50Z",
-   "checked_utc": "2026-11-30T14:28:33Z",
+   "checked_utc": "2026-12-01T21:58:03Z",
    "gfw_cells_ais": 26,
    "gfw_cells_no_ais": 5,
    "status": "done",
