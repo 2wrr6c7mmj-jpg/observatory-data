@@ -2,7 +2,7 @@
  "covered": [
   [
    "2023-08-13T03:02Z",
-   "2026-11-30T03:32Z"
+   "2026-12-01T10:58Z"
   ]
  ],
  "events": [
@@ -831,7 +831,7 @@
   "4209": "金門",
   "4210": "連江（馬祖）"
  },
- "retrieved_utc": "2026-11-30T03:32:42Z",
+ "retrieved_utc": "2026-12-01T10:58:51Z",
  "source": "IODA（Internet Outage Detection and Analysis, Georgia Tech）地域の障害の事象",
  "url": "https://ioda.inetintel.cc.gatech.edu/",
  "verified": {
