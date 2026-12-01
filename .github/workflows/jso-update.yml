@@ -16,6 +16,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # proto.yml を起動する（公開したときだけ）
 # collect.yml rebuilds docs/data/jso too (the Taiwan MND counts, and the built_utc that analysis/health.py reads as
 # the heartbeat): on main this run joins its group "collect", so the two never write docs/data/jso at the same time;
 # each starts from the newest main (checkout ref: main). Probe branches keep a group of their own.
@@ -49,6 +50,7 @@ jobs:
       - name: Check the rebuilt data
         run: python -m jso.update check 2> "$RUNNER_TEMP/err.log" || { tail -c 1500 "$RUNNER_TEMP/err.log" | tr '\n' ' ' | sed 's/^/::error title=jso-check::/'; echo; exit 1; }
       - name: Publish
+        id: publish
         if: ${{ github.event_name != 'push' && github.ref == 'refs/heads/main' }}
         run: |
           git add jso/source/updates.jsonl docs/data/jso
@@ -58,6 +60,14 @@ jobs:
           git commit -q -m "データ更新: 統幕 艦艇・軍機の動向 ($(date -u +%Y-%m-%d))"
           # rebase onto main; a failed rebase is aborted and tried again (tools/push_retry.sh)
           bash tools/push_retry.sh --tries 3 --title jso-update
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the analysis prototypes (proto.yml)
+        # proto.yml の workflow_run は、site-clock から GITHUB_TOKEN で起動された回の完了や、bot の push では起動しない
+        # （2026-11-30〜12-01、この公開が試作に届かず health.json の proto が warn のままだった）。公開したときだけ起動する。
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/proto.yml/dispatches" -f ref=main || echo "::warning title=proto-dispatch::proto.yml を起動できませんでした"
       - name: Cloudflare D1
         if: ${{ github.event_name != 'push' && github.ref == 'refs/heads/main' }}
         env:
