@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T01:07:56Z",
+ "generated_utc": "2026-12-01T02:57:46Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -647,33 +647,5 @@
   }
  ],
  "launch_horizon_days": 7,
- "launches": [
-  {
-   "id": "ll2:8b46d360-6b3b-423f-9036-d5568e485624",
-   "basis": "ll2",
-   "name": "Kinetica 1 | Unknown Payload",
-   "rocket": "Kinetica 1",
-   "rocket_ja": "力箭1号",
-   "provider": "CAS Space",
-   "status": "Go",
-   "net_utc": "2026-12-01T01:45:00Z",
-   "window_start_utc": "2026-12-01T01:38:00Z",
-   "window_end_utc": "2026-12-01T02:03:00Z",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/",
-   "slug": "kinetica-1-unknown-payload",
-   "site": {
-    "name": "文昌",
-    "lat": 21.133333,
-    "lon": 112.683333,
-    "country": "CN",
-    "inland": false,
-    "pad": "South China Sea (launch location 4)"
-   },
-   "estimated_window": null,
-   "notice_state": "waiting",
-   "notices": []
-  }
- ]
+ "launches": []
 }
