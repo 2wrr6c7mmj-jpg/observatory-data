@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T23:18:19Z",
+ "generated_utc": "2026-12-01T01:07:55Z",
  "snapshot": "snapshot-45de19d13a86211d.json",
  "items": [
   {
@@ -1456,7 +1456,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-01T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "periods": [
      {
@@ -25391,7 +25391,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-31T04:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DEC 01-03 08-10 29 30 0000-0400 0600-0900 1000-1300,\r\nDEC 04 11 31 0000-0400,\r\nDEC 07 28 0600-0900 1000-1300"
    },
@@ -25469,7 +25469,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-31T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DEC 01-04 07-11 14-18 21-24 28-31 0000-0900"
    },
@@ -25547,7 +25547,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-29T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "periods": [
      {
@@ -25667,7 +25667,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-31T14:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "periods": [
      {
@@ -38703,70 +38703,6 @@
    "launch": null
   },
   {
-   "key": "aviation:M0641/26",
-   "id": "M0641/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJTA",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWELW",
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "exercise",
-     "rule": "Q-WE",
-     "matched": "QWELW"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-11-30T21:30:00Z",
-    "end_utc": "2026-12-01T00:01:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        35.45,
-        139.45
-       ]
-      ],
-      "radius_m": 9260,
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "M0641/26 NOTAMN \r\nQ) RJJJ/QWELW/IV/NBO/A/000/999/3527N13927E005 \r\nA) RJTA \r\nB) 2611302130 \r\nC) 2612010001 \r\nE) CARGO DROP: PLACE: ATSUGI AD (AYASE-SHI IN KANAGAWA) ACFT: P1 F)SFC G)1200FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "M0641/26",
-    "snapshot": "snapshot-45de19d13a86211d.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:P4969/26",
    "id": "P4969/26",
    "dataset": "aviation",
@@ -39818,7 +39754,7 @@
     "start_utc": "2026-11-30T23:30:00Z",
     "end_utc": "2026-12-31T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "NOV 30 2330-2359,\r\nDEC 01-30 0000-0400 0530-0900 2330-2359, \r\nDEC 31 0000-0400 0530-0900"
    },
@@ -39881,7 +39817,7 @@
     "start_utc": "2026-11-30T23:30:00Z",
     "end_utc": "2026-12-31T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "NOV 30 2330-2359,\r\nDEC 01-30 0000-0400 0600-0900 2330-2359, \r\nDEC 31 0000-0400 0600-0900"
    },
@@ -39944,7 +39880,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-31T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0400 0530-0900"
    },
@@ -40007,7 +39943,7 @@
     "start_utc": "2026-12-01T00:30:00Z",
     "end_utc": "2026-12-31T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0030-0900"
    },
@@ -79754,7 +79690,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2027-02-20T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0600"
    },
@@ -79817,7 +79753,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-04T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0900"
    },
@@ -79880,7 +79816,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-06T11:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "01-04 0000-1100, 05 06 0100-1100"
    },
@@ -79958,7 +79894,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-04T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "01 0000-0900, 02 03 0000-1200, 04 0000-0900"
    },
@@ -80036,7 +79972,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-05T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0900"
    },
@@ -80099,7 +80035,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-06T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "01-02 06 0000-0900"
    },
@@ -80162,7 +80098,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-05T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "01 0000-0900, 02 0600-1000, 03 0300-1000, 04 05 0600-1000"
    },
@@ -80225,7 +80161,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-04T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-1000"
    },
@@ -80288,7 +80224,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-06T13:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-1300"
    },
@@ -80351,7 +80287,7 @@
     "start_utc": "2026-12-01T00:00:00Z",
     "end_utc": "2026-12-07T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0900"
    },
@@ -80429,7 +80365,7 @@
     "start_utc": "2026-12-01T01:00:00Z",
     "end_utc": "2026-12-31T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DAILY 0100-0800"
    },
@@ -80492,7 +80428,7 @@
     "start_utc": "2026-12-01T01:00:00Z",
     "end_utc": "2026-12-31T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DAILY 0100-0800"
    },
@@ -80555,7 +80491,7 @@
     "start_utc": "2026-12-01T01:00:00Z",
     "end_utc": "2026-12-04T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "01-04 0100-0600"
    },
