@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # proto.yml を起動する（公開したときだけ）
 concurrency:
   group: notam-military
   cancel-in-progress: false
@@ -40,6 +41,7 @@ jobs:
           node notam/extract.mjs /tmp/launch-extract.json
           python -m notam.launches /tmp/launch-extract.json
       - name: Publish changed data (docs/data/notam and docs/data/launches only)
+        id: publish
         run: |
           git add docs/data/notam docs/data/launches/notices.json docs/data/launches/events.json docs/data/launches/zones.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
@@ -48,3 +50,11 @@ jobs:
           # Other workflows push to main (other directories); rebase onto them.
           # rebase onto main; a failed rebase is aborted and tried again (tools/push_retry.sh)
           bash tools/push_retry.sh --tries 4 --title notam-military
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the analysis prototypes (proto.yml)
+        # proto.yml の workflow_run は、site-clock から GITHUB_TOKEN で起動された回の完了や、bot の push では起動しない
+        # （2026-11-30〜12-01、この公開が試作に届かず health.json の proto が warn のままだった）。公開したときだけ起動する。
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/proto.yml/dispatches" -f ref=main || echo "::warning title=proto-dispatch::proto.yml を起動できませんでした"
