@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1796072868297,
+ "createdAt": 1796157109042,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,27 +14,82 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 100.66,
-  "bytes": 805632
+  "seconds": 110.07,
+  "bytes": 881088
  },
  "counts": {
-  "records": 829,
-  "sources": 79,
-  "clusters": 671,
-  "multiSource": 50
+  "records": 1066,
+  "sources": 82,
+  "clusters": 824,
+  "multiSource": 54
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 95.19,
+  "start": 104.61,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 3.22,
-   "end": 17.01,
+   "end": 19.5,
+   "category": "military",
+   "label": "軍事 · スカボロー礁",
+   "country": "PH",
+   "countries": [
+    "PH",
+    "CN"
+   ],
+   "place": {
+    "name": "スカボロー礁",
+    "lon": 117.76,
+    "lat": 15.15
+   },
+   "anim": {
+    "kind": "ship"
+   },
+   "headline": "中国、スカボロー礁周辺に艦艇と軍用機",
+   "lines": [
+    {
+     "start": 3.22,
+     "sub": "",
+     "text": "中国は11月、スカボロー礁の周辺に、駆逐艦やフリゲート、戦闘機、爆撃機、無人機を展開しました。"
+    },
+    {
+     "start": 12.95,
+     "sub": "",
+     "text": "フィリピン軍は展開を確認し、この海域で軍事演習が行われたとの主張は否定しました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "マニラ・タイムズ"
+    ],
+    "items": [
+     {
+      "source": "manilatimes",
+      "title": "China deploys advanced military assets in patrols",
+      "url": "https://www.manilatimes.net/2026/12/02/news/national/china-deploys-advanced-military-assets-in-patrols/2480835"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "manilatimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 20.4,
+   "end": 31.89,
    "category": "military",
    "label": "軍事 · 台湾の東の海域",
    "country": "TW",
@@ -42,51 +97,85 @@
     "TW",
     "CN"
    ],
-   "place": {
-    "name": "蘭嶼",
-    "lon": 121.55,
-    "lat": 22.05
-   },
+   "place": null,
    "anim": {
     "kind": "ship"
    },
-   "headline": "中国海警、台湾の東で巡視と発表",
+   "headline": "中国海警局、台湾の東の海域で巡視",
    "lines": [
     {
-     "start": 3.22,
+     "start": 20.4,
      "sub": "",
-     "text": "中国海警局は、台湾の東の海域で、法執行の巡視を続けていると発表しました。"
+     "text": "中国海警局は、台湾の東の海域で、艦艇の編隊が巡視をしていると発表しました。"
     },
     {
-     "start": 10.07,
+     "start": 27.43,
      "sub": "",
-     "text": "台湾の海巡署は、海警の船2隻を東部の沖で確認し、監視を続けていると発表しました。"
+     "text": "台湾の海巡署は、艦艇の動きを監視していると説明しました。"
     }
    ],
    "sources": {
-    "count": 2,
-    "countries": 2,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "gCaptain",
-     "ストレーツ・タイムズ アジア"
+     "中央広播電台"
     ],
     "items": [
      {
-      "source": "gcaptain",
-      "title": "Taiwan Condemns Post-election Chinese Coast Guard Patrol",
-      "url": "https://gcaptain.com/taiwan-condemns-post-election-chinese-coast-guard-patrol/"
-     },
-     {
-      "source": "straitstimes",
-      "title": "Taiwan condemns post-election Chinese coast guard patrol",
-      "url": "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-post-election-chinese-coast-guard-patrol"
+      "source": "rti",
+      "title": "[政治] 中國海警侵擾台灣東部 顧立雄批法律戰混淆認知",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1054869"
      }
     ]
    },
    "debug": {
-    "rank": 1,
+    "rank": 2,
     "families": [
-     "gcaptain",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 32.79,
+   "end": 39.32,
+   "category": "conflict",
+   "label": "紛争 · 中国",
+   "country": "CN",
+   "countries": [
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "中国、10月に軌道上で宇宙兵器を試験と報道",
+   "lines": [
+    {
+     "start": 32.79,
+     "sub": "",
+     "text": "関係者によると、中国は10月に、軌道上で新しい宇宙兵器の試験を行いました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
+     {
+      "source": "straitstimes",
+      "title": "China tested new space weapon in orbit in October, sources say",
+      "url": "https://www.straitstimes.com/asia/east-asia/china-tested-new-space-weapon-in-orbit-in-october-sources-say"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
      "straitstimes"
     ],
     "notes": [],
@@ -95,108 +184,8 @@
    }
   },
   {
-   "start": 17.91,
-   "end": 25.73,
-   "category": "military",
-   "label": "軍事 · 南シナ海",
-   "country": "CN",
-   "countries": [
-    "CN",
-    "PH",
-    "VN"
-   ],
-   "place": {
-    "name": "南シナ海",
-    "lon": 113.0,
-    "lat": 12.0
-   },
-   "anim": {
-    "kind": "ship"
-   },
-   "headline": "米空母の打撃群が南シナ海に",
-   "lines": [
-    {
-     "start": 17.91,
-     "sub": "",
-     "text": "アメリカ海軍の空母「ジョージ・ワシントン」と護衛の駆逐艦が、中東での活動のあと、南シナ海で活動しています。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "USNI News"
-    ],
-    "items": [
-     {
-      "source": "usni",
-      "title": "George Washington Carrier Strike Group Now in the South China Sea",
-      "url": "https://news.usni.org/2026/11/30/george-washington-carrier-strike-group-now-in-the-south-china-sea"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "usni"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 26.63,
-   "end": 34.53,
-   "category": "military",
-   "label": "軍事 · 中国",
-   "country": "CN",
-   "countries": [
-    "CN"
-   ],
-   "place": {
-    "name": "上海",
-    "lon": 121.47,
-    "lat": 31.23
-   },
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "上海の造船所に三胴船の軍艦",
-   "lines": [
-    {
-     "start": 26.63,
-     "sub": "",
-     "text": "上海の江南造船所で、垂直発射装置を備えた三胴船の軍艦が、衛星画像で確認されました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "Naval News"
-    ],
-    "items": [
-     {
-      "source": "navalnews",
-      "title": "Unusual Warship Spotted in Major Chinese Shipyard",
-      "url": "https://www.navalnews.com/naval-news/2026/11/unusual-warship-spotted-chinese-shipyard/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "navalnews"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 35.43,
-   "end": 48.55,
+   "start": 40.22,
+   "end": 52.82,
    "category": "diplomacy",
    "label": "外交 · 中国",
    "country": "CN",
@@ -212,72 +201,72 @@
    "anim": {
     "kind": "none"
    },
-   "headline": "キム総書記が中国を国賓訪問へ",
+   "headline": "キム総書記が国賓で訪中、習主席と会談",
    "lines": [
     {
-     "start": 35.43,
+     "start": 40.22,
      "sub": "",
-     "text": "北朝鮮のキム・ジョンウン総書記が、習近平国家主席の招きで中国を訪問すると、両国の国営メディアが伝えました。"
+     "text": "北朝鮮のキム・ジョンウン総書記が国賓として中国を訪問し、北京で習近平国家主席と首脳会談を行いました。"
     },
     {
-     "start": 44.13,
+     "start": 48.6,
      "sub": "",
-     "text": "キム総書記が国賓として中国を訪問するのは、初めてです。"
+     "text": "習主席は、キム総書記への確固とした支持を表明しました。"
     }
    ],
    "sources": {
     "count": 15,
-    "countries": 10,
+    "countries": 9,
     "names": [
-     "朝鮮日報 政治",
-     "ガーディアン 中国",
-     "朝日新聞 速報"
+     "アフリカニュース",
+     "フランス24",
+     "ガーディアン 中国"
     ],
     "items": [
      {
-      "source": "chosun",
-      "title": "핵무기 등에 업고 中 국빈 된 김정은",
-      "url": "https://www.chosun.com/politics/diplomacy-defense/2026/12/01/EP6GZQSDKFBO5DORFKG2TMHMZM/"
+      "source": "africanews",
+      "title": "Kim Jong Un arrives in Beijing for first state visit to China",
+      "url": "http://www.africanews.com/2026/12/01/kim-jong-un-arrives-in-beijing-for-first-state-visit-to-china/"
+     },
+     {
+      "source": "f24",
+      "title": "North Korea's Kim meets Xi on China state visit",
+      "url": "https://www.france24.com/en/video/20261201-north-korea-s-kim-meets-xi-on-china-state-visit"
      },
      {
       "source": "guardian-china",
-      "title": "Xi Jinping invites Kim Jong-un to China for state visit",
-      "url": "https://www.theguardian.com/world/2026/nov/30/kim-jong-un-china-state-visit-hosted-by-xi-jinping"
+      "title": "Kim Jong-un holds talks with Xi Jinping during first state visit to China",
+      "url": "https://www.theguardian.com/world/2026/dec/01/kim-jong-un-arrives-in-beijing-on-armoured-train-for-first-state-visit-to-china"
      },
      {
-      "source": "asahi",
-      "title": "北朝鮮の金正恩氏が中国を国賓訪問へ 習近平氏の招きで 新華社報道",
-      "url": "http://www.asahi.com/articles/ASVCZ0FH1VCZUHBI00RM.html?ref=rss"
+      "source": "nhk",
+      "title": "北朝鮮キム総書記 国賓として中国を訪問 習主席と首脳会談",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261201de84303"
      },
      {
-      "source": "scmp-china",
-      "title": "Is North Korean leader Kim Jong-un’s China trip linked to the Xi-Trump summit?",
-      "url": "https://www.scmp.com/news/china/diplomacy/article/3376313/north-korean-leader-kim-jong-uns-china-trip-linked-xi-trump-summit"
+      "source": "bbc",
+      "title": "China's Xi vows 'firm support' to Kim on first day of North Korean leader's state visit",
+      "url": "https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo"
      },
      {
-      "source": "hkfp",
-      "title": "North Korea leader to visit China for second time in months, as Pyongyang and Beijing draw closer",
-      "url": "https://hongkongfp.com/2026/11/30/north-korea-leader-to-visit-china-for-second-time-in-months-as-pyongyang-and-beijing-draw-closer/"
-     },
-     {
-      "source": "dw",
-      "title": "Kim Jong Un to make first state visit to China's Xi Jinping in bid to strengthen ties",
-      "url": "https://www.dw.com/en/kim-jong-un-to-make-first-state-visit-to-china-s-xi-jinping-in-bid-to-strengthen-ties/a-80095243?maca=en-rss-en-world-4025-rdf"
+      "source": "aj",
+      "title": "Kim Jong Un arrives in China for state visit",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/1/kim-jong-un-arrives-in-china-for-state-visit?traffic_source=rss"
      }
     ]
    },
    "debug": {
     "rank": 4,
     "families": [
+     "africanews",
+     "aj",
      "asahi",
-     "chosun",
-     "cna-tw",
-     "dw",
+     "bbc",
      "france24",
      "guardian",
      "hkfp",
      "japantimes",
-     "mainichi",
+     "nhk",
      "nknews",
      "ru-state",
      "scmp",
@@ -291,167 +280,55 @@
    }
   },
   {
-   "start": 49.45,
-   "end": 57.51,
-   "category": "diplomacy",
-   "label": "外交 · パプアニューギニア",
-   "country": "PG",
+   "start": 53.72,
+   "end": 67.88,
+   "category": "military",
+   "label": "軍事 · 中国",
+   "country": "CN",
    "countries": [
-    "PG",
-    "TW",
     "CN"
    ],
    "place": null,
    "anim": {
     "kind": "none"
    },
-   "headline": "パプア、台湾の事務所を閉鎖",
+   "headline": "中国、脚式ロボットの輸出を規制",
    "lines": [
     {
-     "start": 49.45,
+     "start": 53.72,
      "sub": "",
-     "text": "パプアニューギニアのマラペ氏は、国連安全保障理事会で中国の支持を得るために、台湾の事務所を閉鎖したと述べました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 3,
-    "names": [
-     "アルジャジーラ",
-     "香港フリープレス",
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "aj",
-      "title": "PNG leader says he closed Taiwan office to win China’s UN backing",
-      "url": "https://www.aljazeera.com/news/2026/11/30/png-leader-says-he-closed-taiwan-office-to-win-chinas-un-backing?traffic_source=rss"
-     },
-     {
-      "source": "hkfp",
-      "title": "PNG leader says closed Taiwan office to secure China backing",
-      "url": "https://hongkongfp.com/2026/11/30/png-leader-says-closed-taiwan-office-to-secure-china-backing/"
-     },
-     {
-      "source": "straitstimes",
-      "title": "Papua New Guinea leader says he closed Taiwan office to secure China backing",
-      "url": "https://www.straitstimes.com/asia/australianz/papua-new-guinea-leader-says-closed-taiwan-office-to-secure-china-backing"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 5,
-    "families": [
-     "aj",
-     "hkfp",
-     "straitstimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 58.41,
-   "end": 71.69,
-   "category": "military",
-   "label": "軍事 · 北朝鮮",
-   "country": "KP",
-   "countries": [
-    "KP"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "キム総書記、空軍基地で無人機を視察",
-   "lines": [
-    {
-     "start": 58.41,
-     "sub": "",
-     "text": "北朝鮮の国営メディアは、キム・ジョンウン総書記が空軍の基地を訪れ、無人機の飛行を視察したと伝えました。"
+     "text": "中国の商務部は、人型など脚で移動するロボットの一部について、輸出を許可制にすると発表しました。"
     },
     {
-     "start": 66.16,
+     "start": 61.3,
      "sub": "",
-     "text": "総書記は、ミサイル総局の学校も訪れ、人材の育成を求めました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "ジ・アビエーショニスト"
-    ],
-    "items": [
-     {
-      "source": "theaviationist",
-      "title": "North Korean Copies of Storm Shadow and Brimstone Missiles Resurface in New Photo",
-      "url": "https://theaviationist.com/2026/11/30/north-korean-missile-copies-resurface/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "theaviationist"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 72.59,
-   "end": 86.59,
-   "category": "conflict",
-   "label": "紛争 · エジプト沖",
-   "country": "EG",
-   "countries": [
-    "EG",
-    "RU"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "ロシアの貨物船、エジプト沖で遭難",
-   "lines": [
-    {
-     "start": 72.59,
-     "sub": "",
-     "text": "ロイター通信によると、エジプト沖で11月11日に遭難したロシアの貨物船は、沈没した可能性があります。"
-    },
-    {
-     "start": 81.32,
-     "sub": "",
-     "text": "関係者は、小型の船と無人機による攻撃を受けた形跡があると述べました。"
+     "text": "偵察や爆発物の処理など軍事に使えるためと説明していて、12月29日に実施します。"
     }
    ],
    "sources": {
     "count": 2,
     "countries": 2,
     "names": [
-     "アルモニター",
-     "ストレーツ・タイムズ アジア"
+     "ストレーツ・タイムズ アジア",
+     "中央広播電台"
     ],
     "items": [
      {
-      "source": "almonitor",
-      "title": "Exclusive-Russian cargo ship possibly sank off Egypt's coast, three sources say",
-      "url": "https://www.al-monitor.com/originals/2026/11/exclusive-russian-cargo-ship-possibly-sank-egypts-coast-three-sources-say"
+      "source": "straitstimes",
+      "title": "China curbs humanoid robot exports over security concerns",
+      "url": "https://www.straitstimes.com/asia/east-asia/china-curbs-humanoid-robot-exports-over-security-concerns"
      },
      {
-      "source": "straitstimes",
-      "title": "Russian cargo ship possibly sank off Egypt's coast, three sources say",
-      "url": "https://www.straitstimes.com/asia/russian-cargo-ship-possibly-sank-off-egypts-coast-three-sources-say"
+      "source": "rti",
+      "title": "[兩岸] 中國管制人形、帶腿機器人出口 強化科技戰略布局",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1054791"
      }
     ]
    },
    "debug": {
-    "rank": 7,
+    "rank": 5,
     "families": [
-     "almonitor",
+     "rti",
      "straitstimes"
     ],
     "notes": [],
@@ -460,48 +337,221 @@
    }
   },
   {
-   "start": 87.49,
-   "end": 94.29,
+   "start": 68.78,
+   "end": 83.43,
    "category": "military",
-   "label": "軍事 · ロシア",
-   "country": "RU",
+   "label": "軍事 · 台湾",
+   "country": "TW",
    "countries": [
-    "RU"
+    "TW",
+    "CN"
    ],
    "place": null,
    "anim": {
-    "kind": "none"
+    "kind": "alert"
    },
-   "headline": "ロシア海軍、原潜「ペルミ」が就役",
+   "headline": "台湾国防部「中国軍の演習の兆候なし」",
    "lines": [
     {
-     "start": 87.49,
+     "start": 68.78,
      "sub": "",
-     "text": "ロシア海軍で、ミサイル「ツィルコン」を搭載するヤーセンM級の原子力潜水艦「ペルミ」が就役しました。"
+     "text": "台湾の国防部は、中国軍が大規模な軍事演習を準備している兆候は見られないと発表しました。"
+    },
+    {
+     "start": 75.91,
+     "sub": "",
+     "text": "中国軍が福建の湾で民間の船を使い、仮設の浮き橋を架ける訓練をしたことは把握しているとしています。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "ネーバル・テクノロジー"
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "navaltech",
-      "title": "Russia commissions Zircon missile-fitted Perm nuclear submarine",
-      "url": "https://www.naval-technology.com/news/russia-perm-submarine-commission/"
+      "source": "focustaiwan",
+      "title": "Taiwan military sees no immediate sign of PLA planning major drills",
+      "url": "https://focustaiwan.tw/politics/202612010012"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "cna-tw"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 84.33,
+   "end": 95.15,
+   "category": "military",
+   "label": "軍事 · ロシア",
+   "country": "RU",
+   "countries": [
+    "RU",
+    "DK"
+   ],
+   "place": {
+    "name": "モスクワ",
+    "lon": 37.62,
+    "lat": 55.75
+   },
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "ロシア、デンマークの駐在武官を追放",
+   "lines": [
+    {
+     "start": 84.33,
+     "sub": "",
+     "text": "ロシア外務省は、デンマークの駐在武官を追放すると発表しました。"
+    },
+    {
+     "start": 89.48,
+     "sub": "",
+     "text": "デンマークがロシア大使館の駐在武官を追放したことへの対抗措置だと説明しています。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 3,
+    "names": [
+     "モスクワ・タイムズ",
+     "タス通信",
+     "英国外務省 渡航情報"
+    ],
+    "items": [
+     {
+      "source": "moscowtimes",
+      "title": "Moscow Expels Denmark’s Defense Attaché in Tit-for-Tat Move",
+      "url": "https://www.themoscowtimes.com/2026/12/01/moscow-expels-denmark-s-defense-attache-in-tit-for-tat-move-a812422"
+     },
+     {
+      "source": "tass",
+      "title": "Russian Foreign Ministry says calls in Denmark’s charge d'affaires",
+      "url": "https://tass.com/politics/2227571"
+     },
+     {
+      "source": "fcdo",
+      "title": "Palestine",
+      "url": "https://www.gov.uk/foreign-travel-advice/palestine"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "gb-gov",
+     "moscowtimes",
+     "ru-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 96.05,
+   "end": 103.71,
+   "category": "conflict",
+   "label": "紛争 · ウクライナ",
+   "country": "UA",
+   "countries": [
+    "UA",
+    "RU"
+   ],
+   "place": {
+    "name": "キーウ",
+    "lon": 30.52,
+    "lat": 50.45
+   },
+   "anim": {
+    "kind": "missile"
+   },
+   "headline": "ロシア軍、日中にキーウをミサイル攻撃",
+   "lines": [
+    {
+     "start": 96.05,
+     "sub": "",
+     "text": "ウクライナ当局によると、ロシア軍が日中に首都キーウをミサイルで攻撃し、少なくとも5人が死亡しました。"
+    }
+   ],
+   "sources": {
+    "count": 10,
+    "countries": 8,
+    "names": [
+     "ザ・ヒンドゥー 国際",
+     "英国公共放送 国際",
+     "朝日新聞 速報"
+    ],
+    "items": [
+     {
+      "source": "thehindu",
+      "title": "Russian day-time missile strikes on Kyiv kill at least five",
+      "url": "https://www.thehindu.com/news/international/russian-day-time-missile-strikes-on-kyiv-kill-at-least-five/article71766601.ece"
+     },
+     {
+      "source": "bbc",
+      "title": "Russia strikes key Ukrainian bridge in major daytime attack",
+      "url": "https://www.bbc.co.uk/news/articles/cxj0514zge6yo"
+     },
+     {
+      "source": "asahi",
+      "title": "ウクライナに日中の攻撃 5人死亡、58人負傷 英大使公邸にも被害",
+      "url": "http://www.asahi.com/articles/ASVD14R60VD1SFVU1K3M.html?ref=rss"
+     },
+     {
+      "source": "moscowtimes",
+      "title": "Russian Drone and Missile Strikes Kill 4 in Kyiv",
+      "url": "https://www.themoscowtimes.com/2026/12/01/russian-drone-and-missile-strikes-kill-4-in-kyiv-a812419"
+     },
+     {
+      "source": "guardian-russia",
+      "title": "UK ambassador’s Kyiv residence damaged amid Russian missile and drone strikes",
+      "url": "https://www.theguardian.com/world/2026/dec/01/russia-launches-mass-missile-and-drone-strikes-on-ukraine"
+     },
+     {
+      "source": "cna-intl",
+      "title": "俄軍寒冬射彈攻擊基輔 澤倫斯基：至少5死數十傷",
+      "url": "https://www.cna.com.tw/news/aopl/202612010329.aspx"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "globaldata"
+     "aj",
+     "asahi",
+     "bbc",
+     "cna-tw",
+     "france24",
+     "guardian",
+     "kyivindependent",
+     "moscowtimes",
+     "thehindu",
+     "ua-state"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": []
+    "numberConflicts": [
+     {
+      "class": "people",
+      "values": {
+       "50": [
+        "bbc"
+       ],
+       "58": [
+        "asahi"
+       ]
+      }
+     }
+    ]
    }
   }
  ],
@@ -511,26 +561,28 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.06,
+   "clusterSec": 0.1,
    "scriptSec": 0.1,
-   "audioSec": 31.5,
-   "totalSec": 32.3
+   "audioSec": 45.7,
+   "totalSec": 47.4
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "チュウゴ_クカイケイキョクワ'、タイワ'ンノ/ヒガシノ'/カイイキデ'、ホオシ'ッコオノ/ジュンシオ'/ツズケテ'/イルト'/ハッピョオ'/シマ'_シタ",
-   "0.1": "タイワ'ンノ/カイジュ'ンショワ、カイケイノ'/フ'ネ/ニ'セキオ/ト'オブノ/オキデ'/カクニン'/シ'、カンシオ'/ツズケテ'/イルト'/ハッピョオ'/シマ'_シタ",
-   "1.0": "アメリカカ'イグンノ/ク'ウボ/ジョ'オジ/ワシ'ントント/ゴエエノ'/_クチ_クカンガ'、チュウトオデノ'/カツドオノ'/ア'ト、ミナミシナ'カイデ/カツドオ'/_シテ'/イマ'_ス",
-   "2.0": "シャ'ンハイノ/コウナンゾウセンジョデ'、スイチョ_クハッシャソ'オチオ/ソナ'エタ/サンドウセンノ'/グンカンガ'、エエセエガ'ゾオデ/カクニン'/サレマ'_シタ",
-   "3.0": "_キタチョオセ'ンノ/キ'ム/ジョン'ウン/ソオショ'キガ、シュウキ'ンペエ/コッカシュ'セキノ/マネキ'デ/チュ'ウゴクオ/ホオモン'/スルト'、リョ'オコクノ/コクエエメ'ディアガ/_ツタエマ'_シタ",
-   "3.1": "キ'ム/ソオショ'キガ/コ_クヒント'/_シテ'/チュ'ウゴクオ/ホオモン'/スルノ'ワ、ハジ'メテデ_ス",
-   "4.0": "パプアニュウギ'ニアノ/マ'ラペシワ、コクレン'/アンゼンホショオ'/リジ'カイデ/チュ'ウゴクノ/シ'ジオ/エ'ル/タメ'ニ、タイワ'ンノ/ジム'ショオ/ヘエサ'/_シタ'ト/ノベマ'_シタ",
-   "5.0": "_キタチョオセ'ンノ/コクエエメ'ディアワ、キ'ム/ジョン'ウン/ソオショ'キガ/クウグンノ'/キ'チオ/オトズ'レ、ムジ'ンキノ/_ヒコオオ'/_シサツ'/_シタ'ト/_ツタエマ'_シタ",
-   "5.1": "ソオショ'キワ、ミサイルソ'オキョクノ/ガッコオモ'/オトズ'レ、ジンザイノ'/イ_クセエオ'/モトメマ'_シタ",
-   "6.0": "ロイタアツ'ウシンニ/ヨルト'、エジ_プトオキデ'/ジュウイチガツ'/ジュウイチニチニ'/ソオナン'/_シタ'/ロ'シアノ/カモツセンワ'、チンボツ'/_シタ'/カノオセエガ'/アリマ'_ス",
-   "6.1": "カンケ'エシャワ、コガタノ'/フ'ネト/ムジ'ンキニ/ヨル'/コオゲキオ'/ウ'ケタ/ケエセキガ'/ア'ルト/ノベマ'_シタ",
-   "7.0": "ロシアカ'イグンデ、ミサ'イル/ツィル'コンオ/トオサイ'/スル'/ヤア'セン/エムキュウノ'/ゲンシ'リョク/センスイカン'/ペ'ルミガ/シュウエ_キ'/シマ'_シタ",
+   "0.0": "チュ'ウゴクワ/ジュウイチガツ'、_スカボロオ'ショオノ/シュウヘンニ'、_クチ_クカンヤ'/フリゲ'エト、セントオ'キ、バクゲキ'キ、ムジン'キオ/テンカイ'/シマ'_シタ",
+   "0.1": "フィリピン'グンワ/テンカイオ'/カクニン'/シ'、コノ'/カイイキデ'/グンジエ'ンシュウガ/オコナワレタ'トノ/_シュチョオワ'/_ヒテエ'/シマ'_シタ",
+   "1.0": "チュウゴ_クカイケイキョクワ'、タイワ'ンノ/ヒガシノ'/カイイキデ'、カンテエノ'/ヘンタイガ'/ジュンシオ'/_シテ'/イルト'/ハッピョオ'/シマ'_シタ",
+   "1.1": "タイワ'ンノ/カイジュン'ショワ、カンテエノ'/ウゴキ'オ/カンシ'/_シテ'/イルト'/セツメエ'/シマ'_シタ",
+   "2.0": "カンケ'エシャニ/ヨルト'、チュ'ウゴクワ/ジュウガツ'ニ、キドオジョオデ'/アタラシ'イ/ウチュウヘ'エキノ/_シケ'ンオ/オコナイマ'_シタ",
+   "3.0": "_キタチョオセ'ンノ/キ'ム/ジョン'ウン/ソオ'ショキガ/コ_クヒント'/_シテ'/チュ'ウゴクオ/ホオモン'/シ'、ペ'キンデ/シュウキ'ンペエ/コッカシュ'セ_キト/シュノオカ'イダンオ/オコナイマ'_シタ",
+   "3.1": "シュ'ウ/_シュセキワ'、キ'ム/ソオ'ショキエノ/カ'ッコト/_シタ'/シ'ジオ/ヒョオメエ'/シマ'_シタ",
+   "4.0": "チュ'ウゴクノ/ショオム'ブワ、_ヒトガタナ'ド/アシ'デ/イドオ'/スル'/ロ'ボットノ/イチ'ブニ/ツ'イテ、ユ_シュツオ'/キョカセエニ'/スルト'/ハッピョオ'/シマ'_シタ",
+   "4.1": "テエサツヤ'/バ_クハツ'ブツノ/ショ'リナド/グ'ンジニ/_ツカエ'ル/タメ'ト/セツメエ'/_シテ'/イテ'、ジュウニガツ'/ニ'ジュウ/ク'ニチニ/ジッ_シ'/シマ'_ス",
+   "5.0": "タイワ'ンノ/コク'ボオブワ、チュウゴク'グンガ/ダイキ'ボナ/グンジエ'ンシュウオ/ジュ'ンビ/_シテ'/イル'/チョオコオワ'/ミラレ'ナイト/ハッピョオ'/シマ'_シタ",
+   "5.1": "チュウゴク'グンガ/フ'ッケンノ/ワ'ンデ/ミンカンノ'/フ'ネオ/_ツカイ'、カセツノ'/ウ_キハシオ'/カケ'ル/ク'ンレンオ/_シタ'/コト'ワ/ハアク'/_シテ'/イルト'/_シテ'/イマ'_ス",
+   "6.0": "ロシアガイム'ショオワ、デンマ'アクノ/チュウザイブ'カンオ/ツイホオ'/スルト'/ハッピョオ'/シマ'_シタ",
+   "6.1": "デンマ'アクガ/ロシアタイシ'カンノ/チュウザイブ'カンオ/ツイホオ'/_シタ'/コト'エノ/タイコオ'ソチダト/セツメエ'/_シテ'/イマ'_ス",
+   "7.0": "ウクライナト'オキョクニ/ヨルト'、ロシア'グンガ/ニッチュウニ'/シュ'ト/キ'イウオ/ミサ'イルデ/コオゲ_キ'/シ'、_スクナ'_クトモ/ゴニ'ンガ/シボオ'/シマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
