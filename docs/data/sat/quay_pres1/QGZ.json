@@ -15,41 +15,41 @@
   {
    "acquired_utc": "2026-10-09T09:55:42Z",
    "relative_orbit": "171",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 4,
    "change_flags": 6,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 1.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 17,
-     "p_pres1": 0.149,
+     "p_pres1": 0.415,
      "change_flag": 1
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 0.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 17,
-     "p_pres1": 0.966,
+     "p_pres1": 0.918,
      "change_flag": 1
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 17,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -110,12 +110,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 17,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -154,12 +154,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 17,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -167,41 +167,41 @@
   {
    "acquired_utc": "2026-10-14T10:03:53Z",
    "relative_orbit": "69",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 4,
    "change_flags": 6,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 1.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 22,
-     "p_pres1": 0.149,
+     "p_pres1": 0.415,
      "change_flag": 1
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 0.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 22,
-     "p_pres1": 0.966,
+     "p_pres1": 0.918,
      "change_flag": 1
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 22,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -262,12 +262,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 22,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -306,12 +306,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 1.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 22,
-     "p_pres1": 0.968,
+     "p_pres1": 0.979,
      "change_flag": 0
     }
    ]
@@ -319,41 +319,41 @@
   {
    "acquired_utc": "2026-10-21T09:55:42Z",
    "relative_orbit": "171",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 3,
    "change_flags": 5,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 0.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 29,
-     "p_pres1": 0.039,
+     "p_pres1": 0.143,
      "change_flag": 0
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 1.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 29,
-     "p_pres1": 0.992,
+     "p_pres1": 0.979,
      "change_flag": 0
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 29,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -414,12 +414,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 29,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -458,12 +458,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 29,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -471,41 +471,41 @@
   {
    "acquired_utc": "2026-10-26T10:03:53Z",
    "relative_orbit": "69",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 5,
    "change_flags": 7,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 1.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 34,
-     "p_pres1": 0.149,
+     "p_pres1": 0.415,
      "change_flag": 1
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 1.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 34,
-     "p_pres1": 0.992,
+     "p_pres1": 0.979,
      "change_flag": 0
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 34,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -566,12 +566,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 34,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -610,12 +610,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 34,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -623,41 +623,41 @@
   {
    "acquired_utc": "2026-11-02T09:55:42Z",
    "relative_orbit": "171",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 6,
    "change_flags": 6,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 1.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 41,
-     "p_pres1": 0.149,
+     "p_pres1": 0.415,
      "change_flag": 1
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 1.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 41,
-     "p_pres1": 0.992,
+     "p_pres1": 0.979,
      "change_flag": 0
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 41,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -718,12 +718,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 41,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -762,12 +762,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 41,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -775,41 +775,41 @@
   {
    "acquired_utc": "2026-11-07T10:03:53Z",
    "relative_orbit": "69",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 4,
    "change_flags": 4,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 1.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 46,
-     "p_pres1": 0.149,
+     "p_pres1": 0.415,
      "change_flag": 1
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 1.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 46,
-     "p_pres1": 0.992,
+     "p_pres1": 0.979,
      "change_flag": 0
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 46,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -870,12 +870,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 46,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -914,12 +914,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 46,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -927,41 +927,41 @@
   {
    "acquired_utc": "2026-11-14T09:55:42Z",
    "relative_orbit": "171",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 3,
    "change_flags": 5,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 0.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 53,
-     "p_pres1": 0.039,
+     "p_pres1": 0.143,
      "change_flag": 0
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 1.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 53,
-     "p_pres1": 0.992,
+     "p_pres1": 0.979,
      "change_flag": 0
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 53,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -1022,12 +1022,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 53,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -1066,12 +1066,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 53,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -1079,41 +1079,41 @@
   {
    "acquired_utc": "2026-11-19T10:03:52Z",
    "relative_orbit": "69",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 4,
    "change_flags": 6,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 0.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 58,
-     "p_pres1": 0.039,
+     "p_pres1": 0.143,
      "change_flag": 0
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 0.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 58,
-     "p_pres1": 0.966,
+     "p_pres1": 0.918,
      "change_flag": 1
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 58,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -1174,12 +1174,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 58,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -1218,12 +1218,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 58,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -1231,41 +1231,41 @@
   {
    "acquired_utc": "2026-11-26T09:55:41Z",
    "relative_orbit": "171",
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 3,
    "change_flags": 7,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 0.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 65,
-     "p_pres1": 0.039,
+     "p_pres1": 0.143,
      "change_flag": 0
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 0.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 65,
-     "p_pres1": 0.966,
+     "p_pres1": 0.918,
      "change_flag": 1
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 65,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -1326,12 +1326,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 65,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -1370,12 +1370,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 65,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]
@@ -1383,41 +1383,41 @@
   {
    "acquired_utc": "2026-12-01T10:03:51Z",
    "relative_orbit": 69,
-   "present_pres1": 6,
+   "present_pres1": 7,
    "present_current": 3,
    "change_flags": 5,
    "sections": [
     {
      "section_id": "15388243:L:15",
      "p_current": 0.0,
-     "res_rate": 0.062,
+     "res_rate": 0.25,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 70,
-     "p_pres1": 0.039,
+     "p_pres1": 0.143,
      "change_flag": 0
     },
     {
      "section_id": "1564921419:L:00",
      "p_current": 0.0,
-     "res_rate": 0.938,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 70,
-     "p_pres1": 0.966,
+     "p_pres1": 0.918,
      "change_flag": 1
     },
     {
      "section_id": "1564921421:R:00",
      "p_current": 0.0,
-     "res_rate": 0.438,
-     "res_n": 14,
+     "res_rate": 0.067,
+     "res_n": 13,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 70,
-     "p_pres1": 0.403,
+     "p_pres1": 0.038,
      "change_flag": 0
     },
     {
@@ -1478,12 +1478,12 @@
     {
      "section_id": "527583619:R:01",
      "p_current": 0.0,
-     "res_rate": 0.438,
+     "res_rate": 0.5,
      "res_n": 14,
      "prev_y": 0,
      "prev_date": "2026-09-22",
      "prev_age_days": 70,
-     "p_pres1": 0.403,
+     "p_pres1": 0.519,
      "change_flag": 0
     },
     {
@@ -1522,12 +1522,12 @@
     {
      "section_id": "694211538:L:04",
      "p_current": 0.0,
-     "res_rate": 0.75,
+     "res_rate": 0.812,
      "res_n": 14,
      "prev_y": 1,
      "prev_date": "2026-09-22",
      "prev_age_days": 70,
-     "p_pres1": 0.875,
+     "p_pres1": 0.918,
      "change_flag": 1
     }
    ]

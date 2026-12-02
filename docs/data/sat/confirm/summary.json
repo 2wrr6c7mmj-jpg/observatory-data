@@ -1,6 +1,6 @@
 {
  "version": "confirm-1",
- "generated_utc": "2026-12-02T05:02:57Z",
+ "generated_utc": "2026-12-02T16:18:08Z",
  "rule_version": "confirm-v1x",
  "frozen_utc": "2026-11-22T00:00:00Z",
  "auto_display": false,
@@ -1353,47 +1353,56 @@
     "cells": 703,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 132,
+     "human": 30,
+     "pending": 95,
      "unconfirmed": 136,
-     "unsure": 0,
+     "unsure": 7,
      "no_image": 82,
      "excluded": 353
     },
     "composition": {
      "of_cells_with_image": {
       "auto": 0.0,
-      "human": 0.0,
-      "pending": 0.4925,
+      "human": 0.1119,
+      "pending": 0.3545,
       "unconfirmed": 0.5075,
-      "unsure": 0.0
+      "unsure": 0.0261
      },
      "no_image_of_all": 0.1166,
      "excluded_of_all": 0.5021,
      "judgeable_of_all": 0.3812
     },
-    "answered": 0,
+    "answered": 30,
     "A_auto_accuracy": {
-     "n": 0,
+     "n": 2,
      "agree": 0,
-     "rate": null,
-     "ci95": null,
-     "scenes": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "scenes": 1,
      "basis": "shadow operation: the cells rule v1 would have made automatic, all answered by the owner"
     },
     "A_auto_accuracy_last_12_weeks": {
-     "n": 0,
+     "n": 2,
      "agree": 0,
-     "rate": null,
-     "ci95": null,
-     "scenes": 0
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "scenes": 1
     },
     "would_be_auto": {
-     "n": 0,
+     "n": 2,
      "agree": 0,
-     "rate": null,
-     "ci95": null,
-     "scenes": 0
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "scenes": 1
     },
     "audit": {
      "n": 0,
@@ -1425,23 +1434,23 @@
      "out_of_image": 0
     },
     "routed_judge_accuracy": {
-     "n": 0,
-     "agree": 0,
-     "rate": null
+     "n": 28,
+     "agree": 13,
+     "rate": 0.4643
     },
     "changed": {
-     "n": 0,
-     "routed": 0
+     "n": 11,
+     "routed": 11
     },
-    "C_total_owner_counted_correct": null
+    "C_total_owner_counted_correct": 0.5611
    },
    "by_site": {
     "LSN": {
      "cells": 120,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 20,
+      "human": 1,
+      "pending": 19,
       "unconfirmed": 47,
       "unsure": 0,
       "no_image": 33,
@@ -1450,8 +1459,8 @@
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 0.2985,
+       "human": 0.0149,
+       "pending": 0.2836,
        "unconfirmed": 0.7015,
        "unsure": 0.0
       },
@@ -1459,7 +1468,7 @@
       "excluded_of_all": 0.1667,
       "judgeable_of_all": 0.5583
      },
-     "answered": 0,
+     "answered": 1,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -1508,22 +1517,22 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
+      "n": 1,
       "agree": 0,
-      "rate": null
+      "rate": 0.0
      },
      "changed": {
       "n": 0,
       "routed": 0
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 0.0208
     },
     "QDH": {
      "cells": 96,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 19,
+      "human": 4,
+      "pending": 15,
       "unconfirmed": 57,
       "unsure": 0,
       "no_image": 0,
@@ -1532,8 +1541,8 @@
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 0.25,
+       "human": 0.0526,
+       "pending": 0.1974,
        "unconfirmed": 0.75,
        "unsure": 0.0
       },
@@ -1541,28 +1550,37 @@
       "excluded_of_all": 0.2083,
       "judgeable_of_all": 0.7917
      },
-     "answered": 0,
+     "answered": 4,
      "A_auto_accuracy": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1,
       "basis": "shadow operation: the cells rule v1 would have made automatic, all answered by the owner"
      },
      "A_auto_accuracy_last_12_weeks": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1
      },
      "would_be_auto": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1
      },
      "audit": {
       "n": 0,
@@ -1590,22 +1608,22 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 2,
+      "agree": 1,
+      "rate": 0.5
      },
      "changed": {
       "n": 0,
       "routed": 0
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 0.5328
     },
     "QGZ": {
      "cells": 76,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 25,
+      "human": 5,
+      "pending": 20,
       "unconfirmed": 13,
       "unsure": 0,
       "no_image": 22,
@@ -1614,8 +1632,8 @@
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 0.6579,
+       "human": 0.1316,
+       "pending": 0.5263,
        "unconfirmed": 0.3421,
        "unsure": 0.0
       },
@@ -1623,7 +1641,7 @@
       "excluded_of_all": 0.2105,
       "judgeable_of_all": 0.5
      },
-     "answered": 0,
+     "answered": 5,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -1676,22 +1694,22 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 5,
+      "agree": 2,
+      "rate": 0.4
      },
      "changed": {
-      "n": 0,
-      "routed": 0
+      "n": 2,
+      "routed": 2
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 0.5667
     },
     "QJG": {
      "cells": 96,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 7,
+      "human": 1,
+      "pending": 6,
       "unconfirmed": 19,
       "unsure": 0,
       "no_image": 2,
@@ -1700,8 +1718,8 @@
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 0.2692,
+       "human": 0.0385,
+       "pending": 0.2308,
        "unconfirmed": 0.7308,
        "unsure": 0.0
       },
@@ -1709,7 +1727,7 @@
       "excluded_of_all": 0.7083,
       "judgeable_of_all": 0.2708
      },
-     "answered": 0,
+     "answered": 1,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -1758,22 +1776,22 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
+      "n": 1,
       "agree": 0,
-      "rate": null
+      "rate": 0.0
      },
      "changed": {
       "n": 0,
       "routed": 0
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 0.05
     },
     "SLP": {
      "cells": 24,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 12,
+      "human": 2,
+      "pending": 10,
       "unconfirmed": 0,
       "unsure": 0,
       "no_image": 5,
@@ -1782,8 +1800,8 @@
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 1.0,
+       "human": 0.1667,
+       "pending": 0.8333,
        "unconfirmed": 0.0,
        "unsure": 0.0
       },
@@ -1791,7 +1809,7 @@
       "excluded_of_all": 0.2917,
       "judgeable_of_all": 0.5
      },
-     "answered": 0,
+     "answered": 2,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -1840,15 +1858,15 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null
+      "rate": 0.0
      },
      "changed": {
       "n": 0,
       "routed": 0
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 1.0
     },
     "SYL": {
      "cells": 27,
@@ -1936,26 +1954,26 @@
      "cells": 28,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 14,
+      "human": 5,
+      "pending": 8,
       "unconfirmed": 0,
-      "unsure": 0,
+      "unsure": 1,
       "no_image": 0,
       "excluded": 14
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 1.0,
+       "human": 0.3571,
+       "pending": 0.5714,
        "unconfirmed": 0.0,
-       "unsure": 0.0
+       "unsure": 0.0714
       },
       "no_image_of_all": 0.0,
       "excluded_of_all": 0.5,
       "judgeable_of_all": 0.5
      },
-     "answered": 0,
+     "answered": 5,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -2006,22 +2024,22 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 5,
+      "agree": 2,
+      "rate": 0.4
      },
      "changed": {
-      "n": 0,
-      "routed": 0
+      "n": 2,
+      "routed": 2
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 1.0
     },
     "ZDH": {
      "cells": 54,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 4,
+      "human": 3,
+      "pending": 1,
       "unconfirmed": 0,
       "unsure": 0,
       "no_image": 10,
@@ -2030,8 +2048,8 @@
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 1.0,
+       "human": 0.75,
+       "pending": 0.25,
        "unconfirmed": 0.0,
        "unsure": 0.0
       },
@@ -2039,7 +2057,7 @@
       "excluded_of_all": 0.7407,
       "judgeable_of_all": 0.0741
      },
-     "answered": 0,
+     "answered": 3,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -2088,40 +2106,40 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 3,
+      "agree": 2,
+      "rate": 0.6667
      },
      "changed": {
-      "n": 0,
-      "routed": 0
+      "n": 1,
+      "routed": 1
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 1.0
     },
     "ZJG": {
      "cells": 182,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 31,
+      "human": 9,
+      "pending": 16,
       "unconfirmed": 0,
-      "unsure": 0,
+      "unsure": 6,
       "no_image": 0,
       "excluded": 151
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 1.0,
+       "human": 0.2903,
+       "pending": 0.5161,
        "unconfirmed": 0.0,
-       "unsure": 0.0
+       "unsure": 0.1935
       },
       "no_image_of_all": 0.0,
       "excluded_of_all": 0.8297,
       "judgeable_of_all": 0.1703
      },
-     "answered": 0,
+     "answered": 9,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -2170,15 +2188,15 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 9,
+      "agree": 6,
+      "rate": 0.6667
      },
      "changed": {
-      "n": 0,
-      "routed": 0
+      "n": 6,
+      "routed": 6
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 1.0
     }
    },
    "by_version": {
@@ -2186,47 +2204,56 @@
      "cells": 671,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 114,
+      "human": 30,
+      "pending": 77,
       "unconfirmed": 132,
-      "unsure": 0,
+      "unsure": 7,
       "no_image": 72,
       "excluded": 353
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 0.4634,
+       "human": 0.122,
+       "pending": 0.313,
        "unconfirmed": 0.5366,
-       "unsure": 0.0
+       "unsure": 0.0285
       },
       "no_image_of_all": 0.1073,
       "excluded_of_all": 0.5261,
       "judgeable_of_all": 0.3666
      },
-     "answered": 0,
+     "answered": 30,
      "A_auto_accuracy": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1,
       "basis": "shadow operation: the cells rule v1 would have made automatic, all answered by the owner"
      },
      "A_auto_accuracy_last_12_weeks": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1
      },
      "would_be_auto": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1
      },
      "audit": {
       "n": 0,
@@ -2254,15 +2281,15 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 28,
+      "agree": 13,
+      "rate": 0.4643
      },
      "changed": {
-      "n": 0,
-      "routed": 0
+      "n": 11,
+      "routed": 11
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 0.5635
     },
     "confirm-v1x|pres3o-202611|sections-2": {
      "cells": 32,
@@ -2356,26 +2383,26 @@
      "cells": 466,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 43,
+      "human": 11,
+      "pending": 26,
       "unconfirmed": 100,
-      "unsure": 0,
+      "unsure": 6,
       "no_image": 64,
       "excluded": 259
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 0.3007,
+       "human": 0.0769,
+       "pending": 0.1818,
        "unconfirmed": 0.6993,
-       "unsure": 0.0
+       "unsure": 0.042
       },
       "no_image_of_all": 0.1373,
       "excluded_of_all": 0.5558,
       "judgeable_of_all": 0.3069
      },
-     "answered": 0,
+     "answered": 11,
      "A_auto_accuracy": {
       "n": 0,
       "agree": 0,
@@ -2427,61 +2454,70 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 11,
+      "agree": 6,
+      "rate": 0.5455
      },
      "changed": {
-      "n": 0,
-      "routed": 0
+      "n": 6,
+      "routed": 6
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 0.5905
     },
     "2026-W49": {
      "cells": 237,
      "states": {
       "auto": 0,
-      "human": 0,
-      "pending": 89,
+      "human": 19,
+      "pending": 69,
       "unconfirmed": 36,
-      "unsure": 0,
+      "unsure": 1,
       "no_image": 18,
       "excluded": 94
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0,
-       "pending": 0.712,
+       "human": 0.152,
+       "pending": 0.552,
        "unconfirmed": 0.288,
-       "unsure": 0.0
+       "unsure": 0.008
       },
       "no_image_of_all": 0.0759,
       "excluded_of_all": 0.3966,
       "judgeable_of_all": 0.5274
      },
-     "answered": 0,
+     "answered": 19,
      "A_auto_accuracy": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1,
       "basis": "shadow operation: the cells rule v1 would have made automatic, all answered by the owner"
      },
      "A_auto_accuracy_last_12_weeks": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1
      },
      "would_be_auto": {
-      "n": 0,
+      "n": 2,
       "agree": 0,
-      "rate": null,
-      "ci95": null,
-      "scenes": 0
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scenes": 1
      },
      "audit": {
       "n": 0,
@@ -2511,28 +2547,17 @@
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
-      "n": 0,
-      "agree": 0,
-      "rate": null
+      "n": 17,
+      "agree": 7,
+      "rate": 0.4118
      },
      "changed": {
-      "n": 0,
-      "routed": 0
+      "n": 5,
+      "routed": 5
      },
-     "C_total_owner_counted_correct": null
+     "C_total_owner_counted_correct": 0.615
     }
    }
   }
- },
- "pictures": {
-  "as_of": "2026-12-02T05:02:57Z",
-  "needed": 4,
-  "drawn_from_this_run": 4,
-  "drawn_again": 0,
-  "left_for_the_limits": 0,
-  "not_found": [],
-  "held_days": [],
-  "held_cells": 0,
-  "note": "画像の無い日の升はキューに出さず、画像ができた次の実行で出す。上限で残った画像は次の実行で取り直す（Earth Search の同じ撮影）"
  }
 }
