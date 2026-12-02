@@ -30,6 +30,7 @@
 - 札の母集団は est-2 の片（`quay_est2/<港>.json`）で、毎日の実行が保存済みの片から作り直す。区分（`sat/berth_class/`）を変えた PR の時点の隻数は、次の毎日の実行の後の数と違う。
 - 区分を変えると、以前の決定を固定している試験が落ちる。事実が変わったのなら試験を直す。
 - 評価に効く変更：`python -m sat.eval_presence` → `python -m sat.eval_presence --snapshot` → 全試験。
+- 艦種の重み（`ship_classes.json`）を見直すときは、版名（例：est-1b-YYYYMM）を付けて別の PR にする。
 - 生データ（npz）は main に入れない。Esri の画像は目で見るだけで、保存・公開しない。
 
 ## 報道のまとめ（`briefing/`）
