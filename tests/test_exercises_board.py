@@ -24,9 +24,25 @@ class Board(unittest.TestCase):
         b = B.build({"events": []}, {"items": ns}, {}, TODAY)
         self.assertEqual([x["kind"] for x in b["items"]], ["notice"])
         g = b["items"][0]
-        self.assertEqual(g["name"], "射撃（大连海事局）")
+        self.assertEqual(g["name"], "射撃（大連海事局）")
         self.assertEqual([n["id"] for n in g["notices"]], ["LN1", "LN2"])
         self.assertEqual((g["start"], g["end"]), ("2026-11-23", "2026-11-27"))
+
+    def test_a_chinese_issuer_is_written_in_the_characters_used_in_japanese(self):
+        """2026-12-02: the list read 演習（连云港海事局）, 軍事活動（葫芦岛海事局）, 軍事活動（大连海事局）, while the 衛星 screen
+        writes the same ports 連雲港, 大連. The name on the list and the issuer of each notice are written the same way;
+        the stored notice is not changed, and another country's issuer stays as it is."""
+        for cn, ja in [("连云港海事局", "連雲港海事局"), ("葫芦岛海事局", "葫芦島海事局"), ("大连海事局", "大連海事局"),
+                       ("三亚海事局", "三亜海事局"), ("青岛海事局", "青島海事局"), ("汕头海事局", "汕頭海事局"),
+                       ("厦门海事局", "廈門海事局"), ("宁德海事局", "寧徳海事局"), ("广州海事局", "広州海事局"),
+                       ("洋浦海事局", "洋浦海事局"), ("珠海海事局", "珠海海事局"), ("曹妃甸海事局", "曹妃甸海事局")]:
+            self.assertEqual(B.issuer_ja({"name": cn, "country": "CN"}), ja)
+        self.assertEqual(B.issuer_ja({"name": "台湾漁業署 射擊通報", "country": "TW"}), "台湾漁業署 射擊通報")
+        self.assertIsNone(B.issuer_ja({"code": "ZGZU", "country": "CN"}))
+        n = notice("maritime:LYG153/2026", "连云港海事局", "CN", "exercise", "2026-11-23T00:00:00Z", "2026-11-26T00:00:00Z", DL)
+        g = B.build({"events": []}, {"items": [n]}, {}, TODAY)["items"][0]
+        self.assertEqual((g["name"], g["notices"][0]["issuer"]), ("演習（連雲港海事局）", "連雲港海事局"))
+        self.assertEqual(n["issuer"]["name"], "连云港海事局")
 
     def test_a_notice_with_separate_windows_carries_them(self):
         """HN240/2026 (2026-11-30): two windows, 12/24 and 12/26; the screen shows them apart, not 12/24-12/26."""

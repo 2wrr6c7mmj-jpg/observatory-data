@@ -31,6 +31,23 @@ FAR = {"hawaii", "australia-north", "australia", "indonesia", "southeast-asia", 
        "russia", "north-pacific", "other"}
 NOT_EXERCISE = re.compile(r"事故|死傷|殉職|墜落|災害派遣|防災|医療活動|救難|捜索|爆発事故")
 
+# The name of a Chinese issuer (a maritime safety administration: 连云港海事局, 葫芦岛海事局) is written on the screen in
+# the characters used in Japanese (連雲港海事局, 葫芦島海事局), the same as the port names of the 衛星 screen (sat/sites.json:
+# 連雲港, 大連, 亜龍湾, 姜哥荘). One simplified character per Japanese one, for the place names of the coastal bureaus and
+# their offices; a character that is not here stays as it is. The stored notice (notam/military.json) and the text of the
+# notice are not changed.
+_CN_JA = str.maketrans(
+    "连云岛亚头东营锦盘沧骅烟潍滨盐宁兴厦门德惠广阳揭钦澜辽苏长黑龙庄顺绥乐荣岚胶丰启仓张镇扬阴芜吴仑环苍罗马红栏电闻涠铁琼临处"
+    "鱼圈涟赣响滩桥鳌泽汉渔关钓屿岭绍钱闽贵华辖鸭绿庙浏闸陆达杆鹏贺调乌铺莺崂吕瓯狮围诏饶鲅",
+    "連雲島亜頭東営錦盤滄驊煙濰浜塩寧興廈門徳恵広陽掲欽瀾遼蘇長黒龍荘順綏楽栄嵐膠豊啓倉張鎮揚陰蕪呉侖環蒼羅馬紅欄電聞潿鉄瓊臨処"
+    "魚圏漣贛響灘橋鰲沢漢漁関釣嶼嶺紹銭閩貴華轄鴨緑廟瀏閘陸達桿鵬賀調烏鋪鶯嶗呂甌獅囲詔饒鮁")
+
+
+def issuer_ja(issuer: dict) -> str | None:
+    """The issuer's name as the screen writes it: a Chinese issuer's name in the characters used in Japanese."""
+    name = issuer.get("name")
+    return name.translate(_CN_JA) if name and issuer.get("country") == "CN" else name
+
 
 def _d(s):
     try:
@@ -71,7 +88,7 @@ def _windows(n: dict) -> list[list[str]]:
 
 def _notice_out(n: dict) -> dict:
     w = _windows(n)
-    return {"key": n["key"], "id": n["id"], "issuer": n["issuer"].get("name") or n["issuer"].get("code"), "country": n["issuer"].get("country"),
+    return {"key": n["key"], "id": n["id"], "issuer": issuer_ja(n["issuer"]) or n["issuer"].get("code"), "country": n["issuer"].get("country"),
             "category": n["category"], "start_utc": n["valid"].get("start_utc"), "end_utc": n["valid"].get("end_utc"),
             **({"periods": w} if w else {}),
             "polygons": [s["points"] for s in n["area"]["shapes"] if s.get("kind") == "polygon"],
@@ -135,7 +152,7 @@ def notices_part(notices: list[dict], today: date) -> list[dict]:
         cc = g[0]["issuer"].get("country")
         cats = sorted({n["category"] for n in g}, key=["firing", "exercise", "military"].index)
         word = {"firing": "射撃", "exercise": "演習", "military": "軍事活動"}[cats[0]]
-        out.append({"id": "notice:" + g[0]["key"], "kind": "notice", "name": f"{word}（{g[0]['issuer'].get('name') or g[0]['issuer'].get('code') or OWN[cc]}）",
+        out.append({"id": "notice:" + g[0]["key"], "kind": "notice", "name": f"{word}（{issuer_ja(g[0]['issuer']) or g[0]['issuer'].get('code') or OWN[cc]}）",
                     "countries": [OWN[cc]], "start": min(starts).isoformat() if starts else None, "end": max(ends).isoformat() if ends else None,
                     "lat": round(sum(c[0] for c in cs) / len(cs), 2), "lon": round(sum(c[1] for c in cs) / len(cs), 2),
                     "region": None, "notices": [_notice_out(n) for n in g][:12]})
