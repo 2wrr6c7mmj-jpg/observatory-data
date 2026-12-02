@@ -12,7 +12,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Fetch NGA broadcast warnings
@@ -28,12 +28,34 @@ jobs:
             echo "::notice title=$name::$code"
             sleep 3
           }
-          for f in PAC IV XII LAN ARC; do
-            curl -sS -A "$ua" --max-time 90 -D "probe-out/nga/DailyMem$f.headers" -o "probe-out/nga/DailyMem$f.txt" -w "DailyMem$f %{http_code} %{size_download}\n" "https://msi.nga.mil/apology_objects/DailyMem$f.txt" | tee -a probe-out/nga/summary.txt
+          # Internet Archive snapshots of the daily in-force file (history for the count)
+          for u in 'msi.nga.mil/apology_objects/DailyMemPAC.txt' 'msi.nga.mil/api/publications/download*DailyMemPAC*'; do
+            curl -sS --max-time 90 "https://web.archive.org/cdx/search/cdx?url=$u&output=json&filter=statuscode:200&collapse=digest&from=20251101" >> probe-out/nga/cdx.jsonl; echo >> probe-out/nga/cdx.jsonl
             sleep 3
           done
-          fetch p-active   "$base?navArea=P&status=active&output=json"
-          fetch p-all      "$base?navArea=P&status=all&output=json"
+          python3 - <<'PY'
+          import json,urllib.request,time,os,re
+          seen=[]
+          for line in open('probe-out/nga/cdx.jsonl'):
+              line=line.strip()
+              if not line: continue
+              try: rows=json.loads(line)
+              except Exception as e: print('cdx parse',e,line[:200]); continue
+              for r in rows[1:]: seen.append((r[1],r[2]))
+          print('snapshots',len(seen))
+          os.makedirs('probe-out/nga/wb',exist_ok=True)
+          n=0
+          for ts,orig in sorted(set(seen)):
+              url=f'https://web.archive.org/web/{ts}id_/{orig}'
+              try:
+                  b=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+                  open(f'probe-out/nga/wb/{ts}.txt','wb').write(b); n+=1
+              except Exception as e: print('fail',ts,e)
+              time.sleep(1.5)
+              if n>=400: break
+          print('saved',n)
+          PY
+          curl -sS -A "$ua" --max-time 60 -o /dev/null -w "pac-today %{http_code}\n" "https://msi.nga.mil/apology_objects/DailyMemPAC.txt" | tee -a probe-out/nga/summary.txt
           ls -la probe-out/nga
       - name: Commit results to the probe branch
         run: |
