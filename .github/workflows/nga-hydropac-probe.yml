@@ -1,6 +1,6 @@
 name: nga-hydropac-probe
-# 一度だけの確かめ：GitHub の実行環境から NGA MSI の航行警報 API に届くか、
-# HYDROPAC の過去 1 年分が取れるか。結果は probe ブランチの probe-out/nga/ に置く。
+# 一度だけの確かめ：GitHub の実行環境（米国）から、航行警報の取得元の候補に届くか。
+# 結果は probe ブランチの probe-out/navsrc/ に置く。1 サイトへの要求は数秒おきに少数。
 on:
   push:
     branches: ['probe/nga-hydropac']
@@ -15,29 +15,60 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch NGA broadcast warnings
+      - name: Probe navigational warning sources
         run: |
           set -u
-          rm -rf probe-out/nga; mkdir -p probe-out/nga
-          base='https://msi.nga.mil/api/publications/broadcast-warn'
+          o=probe-out/navsrc; rm -rf "$o"; mkdir -p "$o"
           ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-          fetch() {
-            name=$1; url=$2
-            code=$(curl -sS -A "$ua" -H 'Accept: application/json' --max-time 90 -o "probe-out/nga/$name.json" -w '%{http_code} %{size_download} %{time_total}' "$url" 2>"probe-out/nga/$name.err" || echo "curl-failed")
-            echo "$name $code $url" | tee -a probe-out/nga/summary.txt
-            echo "::notice title=$name::$code"
-            sleep 3
+          get() { # name url [extra curl args...]
+            name=$1; url=$2; shift 2
+            r=$(curl -sS -L --max-redirs 5 -A "$ua" --max-time 60 -o "$o/$name" -w '%{http_code} %{size_download} %{time_total} %{url_effective}' "$@" "$url" 2>"$o/$name.err" || echo "curl-failed $(tail -c 200 "$o/$name.err" | tr '\n' ' ')")
+            echo "$name $r $url" | tee -a "$o/summary.txt"
+            sleep 4
           }
-          for i in $(seq 1 20); do
-            echo "$(date -u +%T) dns=$(getent hosts msi.nga.mil | awk '{print $1}' | head -1) $(curl -sS -A "$ua" --max-time 30 -o /dev/null -w '%{http_code} %{size_download}' https://msi.nga.mil/apology_objects/DailyMemPAC.txt 2>&1 | tr '\n' ' ')" | tee -a probe-out/nga/summary.txt
-            sleep 6
-          done
-          cat /etc/resolv.conf >> probe-out/nga/summary.txt
-          ls -la probe-out/nga
+          # 1. KHOA navigational warning board (JSON endpoints used by the board itself)
+          K=https://www.khoa.go.kr/nwb
+          get khoa-robots.txt https://www.khoa.go.kr/robots.txt
+          get khoa-main.html "$K/mainPage.do?lang=ko" -c "$o/khoa.cj" -b "$o/khoa.cj"
+          get khoa-list.json "$K/getDocList.do" -c "$o/khoa.cj" -b "$o/khoa.cj" -H 'X-Requested-With: XMLHttpRequest' --data 'doctype=&appcat=&noticat=&searchArea=&searchtext=&ordertype=desc&lang=ko&menuType=navWarning&startdate=20261201&enddate=20261231&startnum=1&endnum=50'
+          get khoa-area-9340.json "$K/getDocAreaPoint.do" -c "$o/khoa.cj" -b "$o/khoa.cj" -H 'X-Requested-With: XMLHttpRequest' --data 'id=9340&startdate=20261201&enddate=20261231&searchArea='
+          get datagokr-nw-nokey.xml 'https://apis.data.go.kr/1192136/NavigationalWarning/getNavigationalWarningInfo'
+          # 2. Taiwan Coast Guard Administration
+          get cga-robots.txt https://www.cga.gov.tw/robots.txt
+          get cga-mp999.html 'https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999'
+          get cga-example.pdf https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf
+          # follow up to 4 menu links whose text mentions firing / exercises / notices
+          if [ -s "$o/cga-mp999.html" ]; then
+            python3 - "$o/cga-mp999.html" > "$o/cga-links.txt" <<'PY'
+          import re,sys,html
+          s=open(sys.argv[1],encoding='utf-8',errors='replace').read()
+          for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',s,re.S):
+              t=re.sub(r'<[^>]+>','',m.group(2)).strip()
+              if re.search(r'射擊|演訓|操演|公告|通報|航行',t):
+                  print(html.unescape(m.group(1))+'\t'+t)
+          PY
+            grep -E '射擊|演訓|通報' "$o/cga-links.txt" | cut -f1 | head -4 > "$o/cga-follow.txt" || true
+            n=0
+            while read -r u; do
+              n=$((n+1)); case "$u" in http*) full=$u;; /*) full="https://www.cga.gov.tw$u";; *) full="https://www.cga.gov.tw/GipOpen/wSite/$u";; esac
+              get "cga-link$n.html" "$full"
+            done < "$o/cga-follow.txt"
+          fi
+          # 3. Vietnam maritime safety / administration
+          get vimawa-robots.txt https://vimawa.gov.vn/robots.txt
+          get vimawa-home.html https://vimawa.gov.vn/
+          get vms-north-home.html https://vms-north.vn/
+          get vms-home.html https://vms.vn/
+          get vishipel-home.html https://vishipel.vn/
+          # 4. third-party aggregator
+          get nautoshark-robots.txt https://nautoshark.com/robots.txt
+          get nautoshark-navarea.html https://nautoshark.com/navarea
+          ls -la "$o"
       - name: Commit results to the probe branch
         run: |
           git config user.name "probe"
           git config user.email "probe@users.noreply.github.com"
-          git add probe-out/nga
-          git commit -q -m "probe: NGA broadcast warnings" || exit 0
-          git push -q origin HEAD:${GITHUB_REF_NAME}
+          find probe-out/navsrc -name '*.cj' -delete
+          git add probe-out/navsrc
+          git commit -q -m "probe: navigational warning sources" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:${GITHUB_REF_NAME} && break; git pull -q --no-rebase origin ${GITHUB_REF_NAME}; done
