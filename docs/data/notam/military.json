@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T01:20:22Z",
+ "generated_utc": "2026-12-02T03:08:29Z",
  "snapshot": "snapshot-5d494f283dda839b.json",
  "items": [
   {
@@ -39390,70 +39390,6 @@
    "launch": null
   },
   {
-   "key": "aviation:M0654/26",
-   "id": "M0654/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJTA",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWELW",
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "exercise",
-     "rule": "Q-WE",
-     "matched": "QWELW"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-02T00:15:00Z",
-    "end_utc": "2026-12-02T02:15:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        35.45,
-        139.45
-       ]
-      ],
-      "radius_m": 9260,
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "M0654/26 NOTAMN \r\nQ) RJJJ/QWELW/IV/NBO/A/000/999/3527N13927E005 \r\nA) RJTA \r\nB) 2612020015 \r\nC) 2612020215 \r\nE) CARGO DROP: PLACE: ATSUGI AD. (AYASE-SHI IN KANAGAWA) ACFT: P1 F) SFC G) 1200FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "M0654/26",
-    "snapshot": "snapshot-5d494f283dda839b.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:A4117/26",
    "id": "A4117/26",
    "dataset": "aviation",
@@ -39539,213 +39475,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "A4117/26",
-    "snapshot": "snapshot-5d494f283dda839b.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:L5203/26",
-   "id": "L5203/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJAH",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWELW",
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "exercise",
-     "rule": "Q-WE",
-     "matched": "QWELW"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-02T02:00:00Z",
-    "end_utc": "2026-12-02T02:40:00Z",
-    "permanent": false,
-    "status": "upcoming",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        36.1983,
-        140.4147
-       ],
-       [
-        36.1981,
-        140.4183
-       ],
-       [
-        36.1973,
-        140.4218
-       ],
-       [
-        36.1961,
-        140.425
-       ],
-       [
-        36.1944,
-        140.428
-       ],
-       [
-        36.1924,
-        140.4305
-       ],
-       [
-        36.19,
-        140.4326
-       ],
-       [
-        36.1874,
-        140.4341
-       ],
-       [
-        36.1846,
-        140.435
-       ],
-       [
-        36.1817,
-        140.4353
-       ],
-       [
-        36.1788,
-        140.435
-       ],
-       [
-        36.176,
-        140.4341
-       ],
-       [
-        36.1733,
-        140.4326
-       ],
-       [
-        36.171,
-        140.4305
-       ],
-       [
-        36.1689,
-        140.428
-       ],
-       [
-        36.1673,
-        140.425
-       ],
-       [
-        36.166,
-        140.4218
-       ],
-       [
-        36.1653,
-        140.4183
-       ],
-       [
-        36.165,
-        140.4147
-       ],
-       [
-        36.1653,
-        140.4111
-       ],
-       [
-        36.166,
-        140.4077
-       ],
-       [
-        36.1673,
-        140.4044
-       ],
-       [
-        36.1689,
-        140.4015
-       ],
-       [
-        36.171,
-        140.3989
-       ],
-       [
-        36.1733,
-        140.3969
-       ],
-       [
-        36.176,
-        140.3954
-       ],
-       [
-        36.1788,
-        140.3944
-       ],
-       [
-        36.1817,
-        140.3941
-       ],
-       [
-        36.1846,
-        140.3944
-       ],
-       [
-        36.1874,
-        140.3954
-       ],
-       [
-        36.19,
-        140.3969
-       ],
-       [
-        36.1924,
-        140.3989
-       ],
-       [
-        36.1944,
-        140.4015
-       ],
-       [
-        36.1961,
-        140.4044
-       ],
-       [
-        36.1973,
-        140.4077
-       ],
-       [
-        36.1981,
-        140.4111
-       ],
-       [
-        36.1983,
-        140.4147
-       ]
-      ],
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "L5203/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/AW/000/010/3611N14025E001\r\nA)RJAH B)2612020200 C)2612020240\r\nE)CARGO DROP:\r\nPLACE     : HYAKURI AD\r\n            (OMITAMA-SHI IN IBARAKI)\r\nACFT      : 1H25B 1H60\r\nWX COND   : VMC ONLY\r\nF)SFC G)1000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "L5203/26",
     "snapshot": "snapshot-5d494f283dda839b.json"
    },
    "launch": null
@@ -80522,7 +80251,7 @@
     "start_utc": "2026-12-02T01:30:00Z",
     "end_utc": "2026-12-02T03:40:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -80596,7 +80325,7 @@
     "start_utc": "2026-12-02T01:40:00Z",
     "end_utc": "2026-12-03T07:40:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0140-0240 0640-0740"
    },
@@ -80633,69 +80362,6 @@
    "launch": null
   },
   {
-   "key": "aviation:E5472/26",
-   "id": "E5472/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-02T01:45:00Z",
-    "end_utc": "2026-12-02T02:30:00Z",
-    "permanent": false,
-    "status": "upcoming",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        35.1264,
-        126.8089
-       ]
-      ],
-      "radius_m": 9260
-     }
-    ]
-   },
-   "original": {
-    "text": "E5472/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/000/090/3508N12649E006\r\nA)RKRR B)2612020145 C)2612020230\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nA CIRCLE RADIUS 5NM CENTERED ON 350735N1264832E\r\nF)SFC G)9000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "E5472/26",
-    "snapshot": "snapshot-5d494f283dda839b.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:Y0689/26",
    "id": "Y0689/26",
    "dataset": "aviation",
@@ -80722,7 +80388,7 @@
     "start_utc": "2026-12-02T02:00:00Z",
     "end_utc": "2026-12-05T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DAILY 0200-1000"
    },
