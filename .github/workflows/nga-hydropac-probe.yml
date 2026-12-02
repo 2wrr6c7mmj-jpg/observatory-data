@@ -12,37 +12,24 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Compare name resolution (shell vs Node)
+      - name: Measure name resolution over time
         run: |
           set +e
           mkdir -p probe-out/nga
-          o=probe-out/nga/dns.txt; : > $o
-          { echo "== ahostsv4"; getent ahostsv4 msi.nga.mil; echo "== ahostsv6"; getent ahostsv6 msi.nga.mil;
-            echo "== dig A"; dig +short A msi.nga.mil; echo "== dig AAAA"; dig +short AAAA msi.nga.mil;
-            for r in 8.8.8.8 1.1.1.1 9.9.9.9; do echo "== dig @$r"; dig +short +time=5 @$r A msi.nga.mil; dig +short +time=5 @$r CNAME msi.nga.mil; done;
-            echo "== NS nga.mil"; dig +short +time=5 @8.8.8.8 NS nga.mil;
-            echo "== ip -6 addr"; ip -6 addr show scope global;
-            echo "== curl -4"; curl -4 -sS -o /dev/null -w '%{http_code}\n' --max-time 30 https://msi.nga.mil/apology_objects/DailyMemPAC.txt;
-            echo "== curl -6"; curl -6 -sS -o /dev/null -w '%{http_code}\n' --max-time 30 https://msi.nga.mil/apology_objects/DailyMemPAC.txt; } >> $o 2>&1
-          cat > /tmp/t.mjs <<'JS'
-          import dns from 'node:dns';
-          const host='msi.nga.mil', url='https://msi.nga.mil/apology_objects/DailyMemPAC.txt';
-          for (const opts of [{}, {family:4}, {family:6}, {all:true}, {hints:dns.ADDRCONFIG}]) {
-            try { console.log('lookup', JSON.stringify(opts), JSON.stringify(await dns.promises.lookup(host, opts))); }
-            catch (e) { console.log('lookup', JSON.stringify(opts), 'ERR', e.code); }
-          }
-          try { console.log('resolve4', await dns.promises.resolve4(host)); } catch (e) { console.log('resolve4 ERR', e.code); }
-          try { console.log('resolve6', await dns.promises.resolve6(host)); } catch (e) { console.log('resolve6 ERR', e.code); }
-          for (let i=0;i<3;i++) { try { const r=await fetch(url,{headers:{Accept:'text/plain'}}); console.log('fetch',r.status,(await r.text()).length); } catch (e) { console.log('fetch ERR', e.cause?.code||e.message); } }
-          JS
-          node /tmp/t.mjs >> $o 2>&1
-          cat $o
+          o=probe-out/nga/dns-series.txt; : > $o
+          for i in $(seq 1 40); do
+            ip=$(getent ahostsv4 msi.nga.mil | awk 'NR==1{print $1}')
+            g=$(dig +short +time=3 +tries=1 @8.8.8.8 A msi.nga.mil | tail -1)
+            code=-; [ -n "$ip" ] && code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://msi.nga.mil/apology_objects/DailyMemPAC.txt)
+            echo "$(date -u +%T) sys=${ip:-FAIL} google=${g:-FAIL} http=$code" | tee -a $o
+            sleep 25
+          done
       - name: Commit results to the probe branch
         run: |
           git config user.name "probe"
