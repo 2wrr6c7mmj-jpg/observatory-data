@@ -18,7 +18,7 @@ jobs:
       - name: Fetch NGA broadcast warnings
         run: |
           set -u
-          mkdir -p probe-out/nga
+          rm -rf probe-out/nga; mkdir -p probe-out/nga
           base='https://msi.nga.mil/api/publications/broadcast-warn'
           ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
           fetch() {
@@ -28,14 +28,12 @@ jobs:
             echo "::notice title=$name::$code"
             sleep 3
           }
+          for f in PAC IV XII LAN ARC; do
+            curl -sS -A "$ua" --max-time 90 -D "probe-out/nga/DailyMem$f.headers" -o "probe-out/nga/DailyMem$f.txt" -w "DailyMem$f %{http_code} %{size_download}\n" "https://msi.nga.mil/apology_objects/DailyMem$f.txt" | tee -a probe-out/nga/summary.txt
+            sleep 3
+          done
           fetch p-active   "$base?navArea=P&status=active&output=json"
           fetch p-all      "$base?navArea=P&status=all&output=json"
-          fetch p-cancel   "$base?navArea=P&status=cancelled&output=json"
-          fetch p-2026     "$base?navArea=P&msgYear=2026&output=json"
-          fetch p-2025     "$base?navArea=P&msgYear=2025&output=json"
-          fetch a-active   "$base?navArea=A&status=active&output=json"
-          fetch 12-active  "$base?navArea=12&status=active&output=json"
-          fetch 4-active   "$base?navArea=4&status=active&output=json"
           ls -la probe-out/nga
       - name: Commit results to the probe branch
         run: |
