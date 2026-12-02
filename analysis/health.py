@@ -80,22 +80,11 @@ THRESHOLDS = {
 JST = timezone(timedelta(hours=9))
 TWT = timezone(timedelta(hours=8))
 
-# 監視するワークフロー。cron はワークフローのファイルから読む（二重に持たない）
-WORKFLOWS = [
-    {"file": "collect.yml", "label": "台湾国防部・発射・統幕の再構築", "event": "schedule",
-     "sources": ["taiwan-mnd", "launches", "jso"]},
-    {"file": "jcg-senkaku.yml", "label": "海上保安庁 尖閣", "event": "schedule", "sources": ["jcg-senkaku"]},
-    {"file": "sat-ships.yml", "label": "Sentinel-1 艦船候補", "event": "schedule", "sources": ["sat"]},
-    {"file": "pla-tracker.yml", "label": "PLA Activity Tracker", "event": "schedule", "sources": ["pla-tracker"]},
-    # 統幕の新しい公表の自動取り込み（2026-11-14 から。それまでは手作業で追加し、collect.yml で再構築していた）
-    # 2026-11-25 から主な起動は site clock の workflow_dispatch（日本時間 8〜24 時は 30 分ごと・夜は 2 時間ごと）。
-    # schedule（1 日 2 回）は予備で、直近 30 件の窓から出入りするので見ない。dispatch の連鎖の心拍を短い閾値で見る。
-    {"file": "jso-update.yml", "label": "統幕の公表の取り込み", "event": "workflow_dispatch", "sources": ["jso"],
-     "heartbeat_h": {"warn": 4, "alert": 30}},
-    {"file": "proto.yml", "label": "分析の試作", "event": "workflow_run", "sources": ["proto"]},
-    # 外洋の定期監視：実行の記録（schedule の起動と結論）だけで判定する（データの鮮度は撮影の有無で変わるので見ない）
-    {"file": "ocean-monitor.yml", "label": "外洋の定期監視（Sentinel-1）", "event": "schedule", "sources": ["ocean"]},
-]
+# 監視するワークフロー。起動関係の図の正本（ops/triggers.yml の monitor: {health: ...}）から
+# `python -m tools.triggers render` が analysis/health_workflows.json に書く（手で直さない。正本を直す）。
+# event は主な起動の一覧（proto は bot の dispatch と workflow_run、notam-military は時計の dispatch と schedule）。
+# jso-update は時計の dispatch だけを見る（schedule は予備で直近 30 件の窓から出入りする）。cron はワークフローのファイルから読む。
+WORKFLOWS = json.loads((Path(__file__).resolve().parent / "health_workflows.json").read_text(encoding="utf-8"))
 FAILED = {"failure", "timed_out", "startup_failure", "action_required", "stale"}
 # 源の取得をやめた（robots の拒否・ボット対策・403）を表す文。PLA・尖閣で共用
 BLOCKED_RE = re.compile(r"robots|disallow|403|challenge|チャレンジ", re.I)
@@ -798,8 +787,16 @@ def github_fetcher(token: str | None, repo_slug: str, api: str):
     return fetch
 
 
+def wf_events(wf: dict) -> list[str]:
+    """監視表の event（主な起動）。一覧でも 1 つの文字列でもよい。"""
+    ev = wf.get("event")
+    return list(ev) if isinstance(ev, (list, tuple)) else [ev]
+
+
 def check_workflow(now: datetime, wf: dict, runs: list[dict], cron: str | None) -> dict:
     th = wf.get("heartbeat_h") or THRESHOLDS["heartbeat_h"]
+    events = wf_events(wf)
+    ev_text = "・".join(events)
     fth = THRESHOLDS["workflow_failures"]
     out = {"file": wf["file"], "label": wf["label"], "event": wf["event"], "cron_utc": cron,
            "sources": wf["sources"], "state": "ok", "reasons": []}
@@ -810,7 +807,7 @@ def check_workflow(now: datetime, wf: dict, runs: list[dict], cron: str | None) 
         levels.append(level)
 
     runs = sorted((r for r in runs if isinstance(r, dict)), key=lambda r: r.get("created_at") or "", reverse=True)
-    sched = [r for r in runs if r.get("event") == wf["event"]]
+    sched = [r for r in runs if r.get("event") in events]
     # cancelled（取り消し・concurrency の置き換え）・skipped・neutral は失敗にも成功にも数えない
     done = [r for r in sched if r.get("status") == "completed"
             and r.get("conclusion") not in (None, "skipped", "neutral", "cancelled")]
@@ -822,17 +819,17 @@ def check_workflow(now: datetime, wf: dict, runs: list[dict], cron: str | None) 
         started = parse_utc(last.get("run_started_at")) or parse_utc(last.get("created_at"))
         out["last_scheduled"] = {"id": last.get("id"), "started_utc": iso(started), "status": last.get("status"),
                                  "conclusion": last.get("conclusion"), "html_url": last.get("html_url")}
-        nominal = cron_nominal(cron, started) if wf["event"] == "schedule" else None
+        nominal = cron_nominal(cron, started) if last.get("event") == "schedule" else None
         if nominal:
             out["last_scheduled"]["delay_h"] = hours(started, nominal)
         age = hours(now, started)
         if age is not None and age > th["alert"]:
-            add("alert", "not_started", f"{wf['event']} の実行が {age:.0f} h 起動していない（>{th['alert']} h）")
+            add("alert", "not_started", f"{ev_text} の実行が {age:.0f} h 起動していない（>{th['alert']} h）")
         elif age is not None and age > th["warn"]:
-            add("warn", "not_started", f"{wf['event']} の実行が {age:.0f} h 起動していない（>{th['warn']} h）")
+            add("warn", "not_started", f"{ev_text} の実行が {age:.0f} h 起動していない（>{th['warn']} h）")
     else:
         out["last_scheduled"] = None
-        add("warn", "never_scheduled", f"最近の記録に {wf['event']} の実行が無い（未実行）")
+        add("warn", "never_scheduled", f"最近の記録に {ev_text} の実行が無い（未実行）")
     fails = 0
     for r in done:
         if r.get("conclusion") in FAILED:
@@ -846,7 +843,7 @@ def check_workflow(now: datetime, wf: dict, runs: list[dict], cron: str | None) 
         recovered = success_any and (success_any.get("created_at") or "") > (r.get("created_at") or "")
         tail = "（その後の手動等の実行で成功）" if recovered else ""
         level = "alert" if fails >= fth["alert"] else "warn"
-        add(level, "failed", f"{wf['event']} の実行 {when} が {r.get('conclusion')}"
+        add(level, "failed", f"{ev_text} の実行 {when} が {r.get('conclusion')}"
                              + (f"（{fails} 回続けて）" if fails > 1 else "") + tail)
     out["state"] = worst(levels)
     return out

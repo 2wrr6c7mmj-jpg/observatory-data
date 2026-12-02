@@ -50,6 +50,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC = os.path.join(ROOT, "ops", "triggers.yml")
 OUT_MD = os.path.join(ROOT, "ops", "TRIGGERS.md")
 OUT_JSON = os.path.join(ROOT, "ops", "triggers.json")
+OUT_HEALTH = os.path.join(ROOT, "analysis", "health_workflows.json")  # health.py の監視表（WORKFLOWS）
 THIS_REPO = "observatory-data"
 
 ERROR_RULES = {"E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "W1", "W3", "W5", "S"}
@@ -1221,7 +1222,8 @@ def to_markdown(spec) -> str:
             mtxt = []
             if mon.get("health"):
                 h = mon["health"]
-                mtxt.append(f"health.py（{h.get('event')}）")
+                ev = h.get("event")
+                mtxt.append(f"health.py（{'・'.join(ev) if isinstance(ev, list) else ev}）")
             for k in ("data", "by", "none"):
                 if mon.get(k):
                     mtxt.append({"data": "データ：", "by": "", "none": "なし："}[k] + str(mon[k]))
@@ -1250,15 +1252,19 @@ def to_markdown(spec) -> str:
     return "\n".join(lines)
 
 
+def health_json(spec) -> str:
+    return json.dumps(health_table(spec), ensure_ascii=False, indent=1) + "\n"
+
+
 def render(spec, write=True):
+    """生成物（図と表・機械が読む形・health.py の監視表）。"""
     md = to_markdown(spec)
     js = json.dumps(to_json(spec), ensure_ascii=False, indent=1, sort_keys=False) + "\n"
     if write:
         os.makedirs(os.path.dirname(OUT_MD), exist_ok=True)
-        with open(OUT_MD, "w", encoding="utf-8") as f:
-            f.write(md)
-        with open(OUT_JSON, "w", encoding="utf-8") as f:
-            f.write(js)
+        for path, text in ((OUT_MD, md), (OUT_JSON, js), (OUT_HEALTH, health_json(spec))):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
     return md, js
 
 
@@ -1301,13 +1307,14 @@ def main(argv=None) -> int:
     if a.cmd == "render":
         md, js = render(spec, write=not a.check)
         if a.check:
-            stale = [p for p, want in ((OUT_MD, md), (OUT_JSON, js)) if read_text(p) != want]
+            stale = [p for p, want in ((OUT_MD, md), (OUT_JSON, js), (OUT_HEALTH, health_json(spec)))
+                     if read_text(p) != want]
             for p in stale:
                 print(f"{os.path.relpath(p, ROOT)} が正本と合わない。python -m tools.triggers render で作り直す")
             return 1 if stale else 0
         return 0
     if a.cmd == "health-table":
-        txt = json.dumps(health_table(spec), ensure_ascii=False, indent=1) + "\n"
+        txt = health_json(spec)
         if a.out:
             with open(a.out, "w", encoding="utf-8") as f:
                 f.write(txt)

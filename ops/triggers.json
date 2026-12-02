@@ -87,6 +87,22 @@
     "tests.test_translate_headlines"
    ],
    "note": "5 時間半の 1 本の実行。終わりに自分を dispatch する。jso-update は JST 8〜24 時 30 分ごと・夜 2 時間ごと、notam-military は前回から 105 分超、exercises は 150 分超（force=false）。",
+   "monitor": {
+    "health": {
+     "label": "時計（背景更新・翻訳・起動の鎖）",
+     "event": [
+      "workflow_dispatch",
+      "schedule"
+     ],
+     "sources": [
+      "translations"
+     ],
+     "heartbeat_h": {
+      "warn": 8,
+      "alert": 24
+     }
+    }
+   },
    "started_by": [
     "od/site-clock"
    ]
@@ -115,6 +131,19 @@
     "tools/site_upkeep.sh"
    ],
    "note": "site-clock が動いていない時だけ /api/maintenance を叩く（予備）。",
+   "monitor": {
+    "health": {
+     "label": "背景更新の予備",
+     "event": [
+      "schedule"
+     ],
+     "sources": [],
+     "heartbeat_h": {
+      "warn": 30,
+      "alert": 72
+     }
+    }
+   },
    "started_by": []
   },
   "od/jso-update": {
@@ -163,7 +192,9 @@
    "monitor": {
     "health": {
      "label": "統幕の公表の取り込み",
-     "event": "workflow_dispatch",
+     "event": [
+      "workflow_dispatch"
+     ],
      "sources": [
       "jso"
      ],
@@ -216,6 +247,22 @@
     "tests.test_launch_zones",
     "tests.test_launches"
    ],
+   "monitor": {
+    "health": {
+     "label": "NOTAM・航行警報（軍事・発射）",
+     "event": [
+      "workflow_dispatch",
+      "schedule"
+     ],
+     "sources": [
+      "launches"
+     ],
+     "heartbeat_h": {
+      "warn": 6,
+      "alert": 24
+     }
+    }
+   },
    "started_by": [
     "od/site-clock"
    ]
@@ -256,7 +303,9 @@
    "monitor": {
     "health": {
      "label": "台湾国防部・発射・統幕の再構築",
-     "event": "schedule",
+     "event": [
+      "schedule"
+     ],
      "sources": [
       "taiwan-mnd",
       "launches",
@@ -303,7 +352,9 @@
    "monitor": {
     "health": {
      "label": "海上保安庁 尖閣",
-     "event": "schedule",
+     "event": [
+      "schedule"
+     ],
      "sources": [
       "jcg-senkaku"
      ]
@@ -347,7 +398,9 @@
    "monitor": {
     "health": {
      "label": "PLA Activity Tracker",
-     "event": "schedule",
+     "event": [
+      "schedule"
+     ],
      "sources": [
       "pla-tracker"
      ]
@@ -405,7 +458,10 @@
    "monitor": {
     "health": {
      "label": "分析の試作",
-     "event": "workflow_run",
+     "event": [
+      "workflow_dispatch",
+      "workflow_run"
+     ],
      "sources": [
       "proto"
      ]
@@ -563,6 +619,21 @@
    "gate": [
     "tests.test_ew2"
    ],
+   "monitor": {
+    "health": {
+     "label": "警戒の源の収集",
+     "event": [
+      "schedule"
+     ],
+     "sources": [
+      "ew"
+     ],
+     "heartbeat_h": {
+      "warn": 36,
+      "alert": 72
+     }
+    }
+   },
    "started_by": []
   },
   "od/ew": {
@@ -625,6 +696,23 @@
     "tests.test_ew2",
     "tests.test_ew_links"
    ],
+   "monitor": {
+    "health": {
+     "label": "警戒の指標",
+     "event": [
+      "workflow_run",
+      "push",
+      "workflow_dispatch"
+     ],
+     "sources": [
+      "ew"
+     ],
+     "heartbeat_h": {
+      "warn": 30,
+      "alert": 72
+     }
+    }
+   },
    "started_by": []
   },
   "od/sat-ships": {
@@ -665,7 +753,9 @@
    "monitor": {
     "health": {
      "label": "Sentinel-1 艦船候補",
-     "event": "schedule",
+     "event": [
+      "schedule"
+     ],
      "sources": [
       "sat"
      ]
@@ -704,6 +794,17 @@
    "gate": [
     "unittest discover"
    ],
+   "monitor": {
+    "health": {
+     "label": "確認回し（confirm-1）",
+     "event": [
+      "schedule"
+     ],
+     "sources": [
+      "sat"
+     ]
+    }
+   },
    "started_by": []
   },
   "od/ocean-monitor": {
@@ -739,7 +840,9 @@
    "monitor": {
     "health": {
      "label": "外洋の定期監視（Sentinel-1）",
-     "event": "schedule",
+     "event": [
+      "schedule"
+     ],
      "sources": [
       "ocean"
      ]
@@ -771,6 +874,17 @@
    "gate": [
     "tests.test_ocean_gfw_match"
    ],
+   "monitor": {
+    "health": {
+     "label": "外洋の GFW 照合",
+     "event": [
+      "schedule"
+     ],
+     "sources": [
+      "ocean"
+     ]
+    }
+   },
    "started_by": []
   },
   "od/ais-record": {
@@ -793,6 +907,21 @@
    "writes": [
     "artifact:ais"
    ],
+   "monitor": {
+    "health": {
+     "label": "AIS の記録",
+     "event": [
+      "schedule"
+     ],
+     "sources": [
+      "ocean"
+     ],
+     "heartbeat_h": {
+      "warn": 30,
+      "alert": 72
+     }
+    }
+   },
    "started_by": []
   },
   "od/ais-eval": {
@@ -821,6 +950,18 @@
    "gate": [
     "tests.test_ocean_ais_eval"
    ],
+   "monitor": {
+    "health": {
+     "label": "AIS の照合",
+     "event": [
+      "workflow_run",
+      "workflow_dispatch"
+     ],
+     "sources": [
+      "ocean"
+     ]
+    }
+   },
    "started_by": []
   },
   "od/briefing-publish": {
@@ -847,6 +988,17 @@
    "gate": [
     "unittest discover -p test_briefing_*.py"
    ],
+   "monitor": {
+    "health": {
+     "label": "報道のまとめの公開",
+     "event": [
+      "workflow_dispatch"
+     ],
+     "sources": [
+      "briefing"
+     ]
+    }
+   },
    "started_by": [
     "claude/briefing"
    ]
@@ -881,6 +1033,9 @@
    "gate": [
     "unittest discover"
    ],
+   "monitor": {
+    "none": "手動の予備（probe 枝への push と手動だけ）。見出しの訳は od/site-clock が 1 時間ごとに作り、その監視で見る"
+   },
    "started_by": []
   },
   "od/test": {
@@ -2334,72 +2489,6 @@
  ],
  "known": [
   {
-   "rule": "E7",
-   "node": "od/site-clock",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/site-upkeep",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/notam-military",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/ew2-collect",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/ew",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/sat-confirm",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/ocean-gfw",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/ais-record",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/ais-eval",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/briefing-publish",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
-   "rule": "E7",
-   "node": "od/translate",
-   "reason": "K3。監視表（health.py の WORKFLOWS）に無い",
-   "until": "2026-12-17"
-  },
-  {
    "rule": "W1",
    "node": "od/collect",
    "reason": "K6。unittest discover を収集の前に回す。門を絞る PR は別",
@@ -2495,9 +2584,38 @@
  ],
  "health_table": [
   {
+   "file": "site-clock.yml",
+   "label": "時計（背景更新・翻訳・起動の鎖）",
+   "event": [
+    "workflow_dispatch",
+    "schedule"
+   ],
+   "sources": [
+    "translations"
+   ],
+   "heartbeat_h": {
+    "warn": 8,
+    "alert": 24
+   }
+  },
+  {
+   "file": "site-upkeep.yml",
+   "label": "背景更新の予備",
+   "event": [
+    "schedule"
+   ],
+   "sources": [],
+   "heartbeat_h": {
+    "warn": 30,
+    "alert": 72
+   }
+  },
+  {
    "file": "jso-update.yml",
    "label": "統幕の公表の取り込み",
-   "event": "workflow_dispatch",
+   "event": [
+    "workflow_dispatch"
+   ],
    "sources": [
     "jso"
    ],
@@ -2507,9 +2625,26 @@
    }
   },
   {
+   "file": "notam-military.yml",
+   "label": "NOTAM・航行警報（軍事・発射）",
+   "event": [
+    "workflow_dispatch",
+    "schedule"
+   ],
+   "sources": [
+    "launches"
+   ],
+   "heartbeat_h": {
+    "warn": 6,
+    "alert": 24
+   }
+  },
+  {
    "file": "collect.yml",
    "label": "台湾国防部・発射・統幕の再構築",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "sources": [
     "taiwan-mnd",
     "launches",
@@ -2519,7 +2654,9 @@
   {
    "file": "jcg-senkaku.yml",
    "label": "海上保安庁 尖閣",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "sources": [
     "jcg-senkaku"
    ]
@@ -2527,7 +2664,9 @@
   {
    "file": "pla-tracker.yml",
    "label": "PLA Activity Tracker",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "sources": [
     "pla-tracker"
    ]
@@ -2535,15 +2674,60 @@
   {
    "file": "proto.yml",
    "label": "分析の試作",
-   "event": "workflow_run",
+   "event": [
+    "workflow_dispatch",
+    "workflow_run"
+   ],
    "sources": [
     "proto"
    ]
   },
   {
+   "file": "ew2-collect.yml",
+   "label": "警戒の源の収集",
+   "event": [
+    "schedule"
+   ],
+   "sources": [
+    "ew"
+   ],
+   "heartbeat_h": {
+    "warn": 36,
+    "alert": 72
+   }
+  },
+  {
+   "file": "ew.yml",
+   "label": "警戒の指標",
+   "event": [
+    "workflow_run",
+    "push",
+    "workflow_dispatch"
+   ],
+   "sources": [
+    "ew"
+   ],
+   "heartbeat_h": {
+    "warn": 30,
+    "alert": 72
+   }
+  },
+  {
    "file": "sat-ships.yml",
    "label": "Sentinel-1 艦船候補",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
+   "sources": [
+    "sat"
+   ]
+  },
+  {
+   "file": "sat-confirm.yml",
+   "label": "確認回し（confirm-1）",
+   "event": [
+    "schedule"
+   ],
    "sources": [
     "sat"
    ]
@@ -2551,9 +2735,56 @@
   {
    "file": "ocean-monitor.yml",
    "label": "外洋の定期監視（Sentinel-1）",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "sources": [
     "ocean"
+   ]
+  },
+  {
+   "file": "ocean-gfw.yml",
+   "label": "外洋の GFW 照合",
+   "event": [
+    "schedule"
+   ],
+   "sources": [
+    "ocean"
+   ]
+  },
+  {
+   "file": "ais-record.yml",
+   "label": "AIS の記録",
+   "event": [
+    "schedule"
+   ],
+   "sources": [
+    "ocean"
+   ],
+   "heartbeat_h": {
+    "warn": 30,
+    "alert": 72
+   }
+  },
+  {
+   "file": "ais-eval.yml",
+   "label": "AIS の照合",
+   "event": [
+    "workflow_run",
+    "workflow_dispatch"
+   ],
+   "sources": [
+    "ocean"
+   ]
+  },
+  {
+   "file": "briefing-publish.yml",
+   "label": "報道のまとめの公開",
+   "event": [
+    "workflow_dispatch"
+   ],
+   "sources": [
+    "briefing"
    ]
   }
  ]
