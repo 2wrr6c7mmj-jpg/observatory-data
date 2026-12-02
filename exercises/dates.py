@@ -33,6 +33,10 @@ _LENGTH_AFTER_START = re.compile(r"\s*(?:から|より|起)\s*(?:の\s*)?(?:(\d{
 _LENGTH_BEFORE_END = re.compile(r"\s*(?:まで(?:の)?|に?終了した|に?終わった)\s*(\d{1,3})\s*日間")
 
 
+_COUNT_AFTER = re.compile(r"\s*(?:locations?|sites?|places|ships?|vessels?|aircraft|jets?|planes?|countries|nations|troops|personnel|people|"
+                          r"soldiers|sailors|marines|participants|units?|teams?|areas?|islands?|bases?|days?|weeks?|hours?)\b", re.I)
+
+
 def _day(y, m, d):
     try:
         last = calendar.monthrange(y, m)[1]
@@ -163,9 +167,11 @@ def parse(evidence, published=None):
             points.append((mo, d))
         # "Oct. 24–30": a second day after a dash belongs to the same month
         # "November 17 to 27", "Nov. 9 through 22": the same with words
+        tail_from = en[-1].end() - 2
         tail = re.search(r"\d{1,2}\s*(?:[-–~]|\bto\b|\bthrough\b|\buntil\b)\s*(\d{1,2})\b(?!\s*[:/])(?!\s*" + _MON + ")",
-                         t[en[-1].end() - 2:], re.I)
-        if len(points) == 1 and tail:
+                         t[tail_from:], re.I)
+        # the second number is a later day, not a count ("Nov. 5 to 12 locations")
+        if len(points) == 1 and tail and int(tail.group(1)) >= points[0][1] and not _COUNT_AFTER.match(t, tail_from + tail.end()):
             points.append((points[0][0], int(tail.group(1))))
         y0 = year(points[0][0])
         if y0 is None:

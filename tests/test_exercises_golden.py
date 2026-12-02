@@ -63,6 +63,16 @@ class KnownMistakes(unittest.TestCase):
         for r in acc:
             self.assertIsNone(quality_eval.reprocess(r), r["title"])
 
+    def test_the_eight_known_reports_stay_out(self):
+        # 日出生台の事故、日印の合意 3、BMP-1、カリーニングラード襲撃、リビアの艦への攻撃、印パの戦闘 (all relevant=false in truth)
+        words = ("戦車砲弾破裂", "2プラス2で合意", "兩國達成防務協議", "Indian ranges for long-range missile", "越南裝甲車沉沒",
+                 "加里寧格勒首度遇襲", "俄艦水星號", "Rafale fighter jet count")
+        for w in words:
+            rows = [r for r in GOLDEN if w in (r.get("title") or "") and r.get("answer")]
+            self.assertEqual(len(rows), 1, w)
+            self.assertIs(rows[0]["truth"]["relevant"], False, w)
+            self.assertIsNone(quality_eval.reprocess(rows[0]), w)
+
     def test_no_start_far_after_the_report(self):
         # 「4月21日」 in a report of 2026-11 was 2027-04-21 (E1)
         for r in quality_eval.scored(GOLDEN):
@@ -95,6 +105,9 @@ class Rules(unittest.TestCase):
         self.assertEqual(dates.parse("Nov 12 to Dec 3", "2026-11-10")[:2], ("2026-11-12", "2026-12-03"))
         self.assertEqual(dates.parse("7日至22日", "2026-11-21")[:2], ("2026-11-07", "2026-11-22"))
         self.assertIsNone(dates.parse("21日", "2026-11-21"))
+        # the second number must be a later day, not a count
+        self.assertEqual(dates.parse("Nov. 5 to 12 locations", "2026-11-21")[:2], ("2026-11-05", "2026-11-05"))
+        self.assertEqual(dates.parse("Nov. 20 to 5", "2026-11-21")[:2], ("2026-11-20", "2026-11-20"))
         self.assertIsNone(dates.parse("7日至22日", None))
 
     def test_one_day_under_way_is_a_start(self):
@@ -108,6 +121,14 @@ class Rules(unittest.TestCase):
         self.assertTrue(extract.not_an_exercise("Japan to use Indian ranges under new pact", {"titleJa": "日印ミサイル訓練"}))
         for ja in ("原子力事故対処訓練", "対艦攻撃訓練を実施", "戦闘機の空中戦闘訓練", "爆発物処理の訓練", "墜落機の捜索救難訓練"):
             self.assertFalse(extract.not_an_exercise("", {"titleJa": ja}), ja)
+        # drills under an agreement, and a drill's own sinking, engagement and explosions, stay exercises (review of #226)
+        for title in ("Philippines, Japan hold first drills under reciprocal access agreement", "日豪円滑化協定に基づく初の共同訓練",
+                      "US, Philippines agree to expand Balikatan; drills begin"):
+            self.assertFalse(extract.not_an_exercise(title, {"titleJa": "共同訓練"}), title)
+        for content in ("退役艦を対艦ミサイルで撃沈した", "SINKEX で標的艦を撃沈", "紅藍両軍が模擬交戦を行った", "上陸作戦訓練で爆発音が響いた"):
+            self.assertFalse(extract.not_an_exercise("", {"titleJa": "演習", "content": content}), content)
+        self.assertFalse(extract.not_an_exercise_event({"titleJa": "共同訓練", "sources": [
+            {"title": "Philippines, Japan hold first drills under reciprocal access agreement"}]}))
         self.assertFalse(extract.validate({"relevant": True, "kind": "exercise", "titleJa": "戦車砲弾爆発事故", "status": "completed",
                                            "region": "kyushu"}, {"title": "t"}, "", "2026-11-19")["relevant"])
 

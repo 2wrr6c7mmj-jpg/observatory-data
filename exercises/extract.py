@@ -314,16 +314,40 @@ def validate(value: dict, doc: dict, text: str, published_day: str) -> dict:
 _DRILL_AFTER = r"(?!.{0,8}(?:訓練|演習|演練|対処|対応|想定|处置|處置|drill|exercise|training))"
 _NOT_EVENT = re.compile(r"(?:事故|死傷|殉職|墜落|沈没|沉没|喪命|暴発|爆発|襲撃|撃沈|擊沉|遇襲|交戦|空爆)" + _DRILL_AFTER
                         + r"|(?:無人機|無人艇|ミサイル|艦艇|船艦)攻撃" + _DRILL_AFTER + r"|戦闘(?:が発生|が起き|が勃発|$)")
+# A drill's own words before them: a simulated engagement (紅藍両軍の模擬交戦), a target or a decommissioned hull sunk in a
+# SINKEX (退役艦を対艦ミサイルで撃沈). An explosion in a text about a drill is the drill's (上陸作戦訓練で爆発音).
+_SIMULATED_BEFORE = re.compile(r"模擬|仮想|想定|紅藍|红蓝|対抗|標的|靶|退役|sinkex|target", re.I)
+_DRILL_WORDS = re.compile(r"訓練|演習|演練|演习|训练|drill|exercise|training", re.I)
+# A headline of an agreement, unless the drills are held under it (「…協定に基づく初の共同訓練」, "hold first drills under
+# reciprocal access agreement", "agree to expand Balikatan; drills begin").
 _AGREEMENT = re.compile(r"合意|協議|协议|協定|协定|\bagreements?\b|\bpact\b|\bagrees?\b|\bagreed\b", re.I)
+_UNDER_AGREEMENT = re.compile(r"協定に基づ|協定下|协定框架|access agreement|forces agreement|aukus pact", re.I)
+_DRILLS_HELD = re.compile(r"\b(?:hold|holds|held|begin|begins|began|kick(?:s|ed)? off|launch(?:es|ed)?|stage[sd]?|conduct(?:s|ed)?|start(?:s|ed)?)\b"
+                          r"|訓練を実施|演習を実施|訓練を開始|演習を開始|演習開始|訓練開始|初の(?:共同)?訓練|举行|舉行|开幕|開幕|开训|開訓", re.I)
+
+
+def _not_event(own: str) -> bool:
+    for m in _NOT_EVENT.finditer(own):
+        word = m.group(0)
+        if _SIMULATED_BEFORE.search(own[max(0, m.start() - 15):m.start()]):
+            continue
+        if word.startswith("爆発") and _DRILL_WORDS.search(own):
+            continue
+        return True
+    return False
+
+
+def _agreement(title: str) -> bool:
+    return bool(_AGREEMENT.search(title) and not _UNDER_AGREEMENT.search(title) and not _DRILLS_HELD.search(title))
 
 
 def not_an_exercise(title, ans) -> bool:
     """True when a relevant answer reports an accident, an attack in a war, or an agreement (see above)."""
     own = " ".join(str(ans.get(k) or "") for k in ("titleJa", "content"))
-    return bool(_NOT_EVENT.search(own) or _AGREEMENT.search(title or ""))
+    return _not_event(own) or _agreement(title or "")
 
 
 def not_an_exercise_event(e) -> bool:
     """not_an_exercise for an event of several sources: its own headline and summary, or every source's headline an agreement."""
     titles = [s.get("title") or "" for s in e.get("sources") or []]
-    return not_an_exercise(None, e) or bool(titles) and all(_AGREEMENT.search(t) for t in titles)
+    return not_an_exercise(None, e) or bool(titles) and all(_agreement(t) for t in titles)

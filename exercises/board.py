@@ -206,7 +206,7 @@ def build(current: dict, military: dict, fc: dict, today: date) -> dict:
     items.sort(key=lambda x: (x["start"] or "", {"event": 0, "notice": 1, "forecast": 2}[x["kind"]], x["id"]))
     return {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "days": BOARD_DAYS,
             "counts": {k: sum(1 for x in items if x["kind"] == k) for k in ("event", "notice", "forecast")},
-            "rules": {"event": "公式の発表・報道から読んだ演習。実施中か今後31日に始まるもの。日付不明・東アジアと西太平洋の外・事故や災害対応は除く。期間が重なり500km以内の、参加国の告知（発出元が参加国か、本文に参加国の名）を添える",
+            "rules": {"event": "公式の発表・報道から読んだ演習。実施中か今後31日に始まるもの。日付不明・東アジアと西太平洋の外・事故や災害対応は除く。期間が重なり500km以内の、参加国の告知（発出元が参加国か、本文に参加国の名）を添える。参加国が空の事象には告知を付けない",
                       "notice": "中国・ロシア・北朝鮮が出した射撃・演習・軍事活動の告知（NOTAM・航行警報）。発出元・期間・場所の近いものをまとめる",
                       "forecast": "定例の演習の見込み（forecast.json）。根拠は過去の記録"},
             "items": items}
