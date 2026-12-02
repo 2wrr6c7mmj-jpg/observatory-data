@@ -27,6 +27,13 @@ DOCUMENTS = {
     'ENR 3.3': 'enr3/enr3.3.txt', 'ENR 4.1': 'enr4/enr4.1.txt',
     'ENR 5.1': 'enr5/enr5.1.txt', 'ENR 5.5': 'enr5/enr5.5.txt',
 }
+# Which tables each document feeds. A group whose documents did not change can
+# be taken over from the previous extract without reading them again.
+GROUPS = {
+    'areas': ['ENR 5.1', 'ENR 5.5'],
+    'routes': ['ENR 3.1.1', 'ENR 3.1.2', 'ENR 3.2', 'ENR 3.3'],
+    'navaids': ['ENR 4.1'],
+}
 # Below these the parse has gone wrong, whatever the previous version held.
 FLOORS = {'areas': 400, 'routes': 300, 'points': 2000, 'navaids': 60}
 # A new version may not lose more than this share of any table.
@@ -62,9 +69,20 @@ def amdt_key(amdt):
     return (int(yy), int(nn))
 
 
-def build(tables, texts, retrieved=None):
-    """tables: dict of the parser outputs; texts: {document: text}. Returns the ru-aip-1 document."""
+def build(tables, texts, retrieved=None, previous=None):
+    """tables: the parser outputs; texts: {document: text}. Returns the ru-aip-1 document.
+
+    A group (GROUPS) missing from `tables` is taken over from `previous`,
+    with the versions of its documents, so only changed documents need reading.
+    """
     docs = {name: doc_version(text) for name, text in texts.items()}
+    for group, names in GROUPS.items():
+        if group not in tables:
+            if not previous:
+                raise ValueError('no tables and no previous extract for ' + group)
+            for name in names:
+                docs[name] = previous['documents'][name]
+    docs = {name: docs[name] for name in DOCUMENTS}
     known = [d for d in docs.values() if d['amdt']]
     if len(known) != len(DOCUMENTS):
         raise ValueError('no AIRAC amendment found in ' + ', '.join(n for n, d in docs.items() if not d['amdt']))
@@ -72,7 +90,7 @@ def build(tables, texts, retrieved=None):
     effective = max(d['date'] for d in known if d['date'])
 
     areas = {}
-    for a in tables['areas']:
+    for a in tables.get('areas', []):
         poly = a.get('polygon')
         g = a.get('geometry') or {}
         if not poly or not g:
@@ -94,7 +112,7 @@ def build(tables, texts, retrieved=None):
         areas[a['id']] = rec
 
     points, routes = {}, {}
-    for r in tables['routes']:
+    for r in tables.get('routes', []):
         if not any(east(p['lon']) for p in r['points']):
             continue
         seq = []
@@ -111,7 +129,7 @@ def build(tables, texts, retrieved=None):
             routes[r['designator']] = seq
 
     navaids = []
-    for v in tables['navaids']:
+    for v in tables.get('navaids', []):
         if not east(v['lon']):
             continue
         freq = re.match(r'\d+(?:[.,]\d+)?', v['freq'] or '')
@@ -121,6 +139,12 @@ def build(tables, texts, retrieved=None):
                         float(freq.group(0).replace(',', '.')), r5(v['lat']), r5(v['lon'])])
     navaids.sort()
 
+    if 'areas' not in tables:
+        areas = previous['areas']
+    if 'routes' not in tables:
+        routes, points = previous['routes'], previous['points']
+    if 'navaids' not in tables:
+        navaids = previous['navaids']
     return {
         'schema': SCHEMA,
         'source': 'AIP Russia (Federal Air Transport Agency), www.caica.ru validaip: ENR 3.1.1, 3.1.2, 3.2, 3.3, 4.1, 5.1, 5.5',
@@ -143,15 +167,19 @@ def _coord_ok(p):
             and -90 <= p[0] <= 90 and -180 <= p[1] <= 180)
 
 
-def check(doc, previous=None):
-    """Raise ValueError when `doc` must not replace `previous`."""
+def check(doc, previous=None, accept_drop=False):
+    """Raise ValueError when `doc` must not replace `previous`.
+
+    accept_drop: a person has confirmed that a table really shrank by more than
+    MAX_DROP (the AIP was reorganised). The floors still apply.
+    """
     if doc.get('schema') != SCHEMA:
         raise ValueError('wrong schema')
     for name, floor in FLOORS.items():
         n = len(doc[name])
         if n < floor:
             raise ValueError('%s: %d, fewer than %d' % (name, n, floor))
-        if previous and n < len(previous[name]) * (1 - MAX_DROP):
+        if previous and not accept_drop and n < len(previous[name]) * (1 - MAX_DROP):
             raise ValueError('%s: %d, down from %d' % (name, n, len(previous[name])))
     for key, a in doc['areas'].items():
         if not re.fullmatch(r'U[A-Z][PRDU]\d{1,4}[A-Z]?', key):
