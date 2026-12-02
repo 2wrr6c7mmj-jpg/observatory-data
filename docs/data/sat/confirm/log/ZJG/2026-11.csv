@@ -2003,3 +2003,12 @@ ZJG,971239820:L:00,2026-11-29,2026-11-29T16:37:47Z,pres3o-202611,confirm-v1x,,no
 ZJG,971239820:R:00,2026-11-29,2026-11-29T16:37:47Z,pres3o-202611,confirm-v1x,,no_image,,,no_image,no_image,,,0,0,,,0,,0,,,1
 ZJG,218401620:L:01,2026-11-29,2026-11-30T20:38:32Z,pres3o-202611,confirm-v1x,0.261293,pending,,,uncertain+few_answers+site_off,pending,,,0,0,,,0,,0,,,1
 ZJG,218404500:R:14,2026-11-29,2026-11-30T20:38:32Z,pres3o-202611,confirm-v1x,0.024974,pending,,,site_off,pending,,2026-11-02,6,6,2026-11-02,0,0,,0,,,1
+ZJG,218404500:L:00,2026-11-02,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.192738,unconfirmed,,,expired,pending,,,0,0,,,0,,0,,,1
+ZJG,218404500:R:00,2026-11-02,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.922514,unconfirmed,,,expired,pending,,2025-12-17,1,1,2025-12-17,1,0,,0,,,1
+ZJG,218404500:R:01,2026-11-02,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.969191,unconfirmed,,,expired,pending,,2026-10-23,1,1,2026-10-23,1,0,,0,,,1
+ZJG,218404500:R:10,2026-11-02,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.679581,unconfirmed,,,expired,pending,,2026-06-22,1,1,2026-06-22,1,0,,0,,,1
+ZJG,218404500:R:11,2026-11-02,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.336401,unconfirmed,,,expired,pending,,2026-04-06,4,4,2026-04-06,1,0,,0,,,1
+ZJG,218404500:R:12,2026-11-02,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.429271,unconfirmed,,,expired,pending,,2026-10-23,6,6,2026-10-23,1,0,,0,,,1
+ZJG,218404500:R:13,2026-11-02,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.472117,unconfirmed,,,expired,pending,,2026-04-06,2,2,2026-04-06,1,0,,0,,,1
+ZJG,13977070:L:07,2026-11-29,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.461505,excluded,,,excluded:off_berth_line,pending,,2026-11-17,1,1,2026-11-17,0,0,,0,,,1
+ZJG,13977070:L:12,2026-11-29,2026-12-02T05:02:57Z,pres3o-202611,confirm-v1x,0.579545,pending,,,sample,pending,,2025-11-22,1,1,2025-11-22,1,0,,0,,,1
