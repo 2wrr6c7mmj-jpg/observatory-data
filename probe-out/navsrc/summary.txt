@@ -1,0 +1,19 @@
+khoa-robots.txt 200 73 0.658695 https://www.khoa.go.kr/robots.txt https://www.khoa.go.kr/robots.txt
+khoa-main.html 200 275926 1.694949 https://www.khoa.go.kr/nwb/mainPage.do?lang=ko https://www.khoa.go.kr/nwb/mainPage.do?lang=ko
+khoa-list.json 200 10820 1.613840 https://www.khoa.go.kr/nwb/getDocList.do https://www.khoa.go.kr/nwb/getDocList.do
+khoa-area-9340.json 200 62062 1.025224 https://www.khoa.go.kr/nwb/getDocAreaPoint.do https://www.khoa.go.kr/nwb/getDocAreaPoint.do
+datagokr-nw-nokey.xml 401 260 0.715876 https://apis.data.go.kr/1192136/NavigationalWarning/getNavigationalWarningInfo https://apis.data.go.kr/1192136/NavigationalWarning/getNavigationalWarningInfo
+cga-robots.txt 000 0 60.002055 https://www.cga.gov.tw/robots.txtcurl-failed curl: (28) Operation timed out after 60002 milliseconds with 0 bytes received  https://www.cga.gov.tw/robots.txt
+cga-mp999.html 200 116364 43.418233 https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999 https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999
+cga-example.pdf 200 297 0.581489 https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf
+cga-link1.html 302 0 60.015909 https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279curl-failed curl: (28) Operation timed out after 48495 milliseconds with 0 bytes received  http://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279
+cga-link2.html 404 1300 48.519435 https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279 http://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279
+cga-link3.html 000 0 60.000719 https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279curl-failed curl: (28) Operation timed out after 60000 milliseconds with 0 bytes received  https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279
+cga-link4.html 200 297 32.093052 https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279 http://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279
+vimawa-robots.txt 000 0 60.001368 https://vimawa.gov.vn/robots.txtcurl-failed curl: (28) Connection timed out after 60001 milliseconds  https://vimawa.gov.vn/robots.txt
+vimawa-home.html 000 0 60.000454 https://vimawa.gov.vn/curl-failed curl: (28) Connection timed out after 60000 milliseconds  https://vimawa.gov.vn/
+vms-north-home.html 000 0 60.001121 https://vms-north.vn/curl-failed curl: (28) Connection timed out after 60001 milliseconds  https://vms-north.vn/
+vms-home.html 000 0 60.001410 https://vms.vn/curl-failed curl: (28) Connection timed out after 60001 milliseconds  https://vms.vn/
+vishipel-home.html 000 0 2.833889 https://vishipel.vn/curl-failed curl: (35) Recv failure: Connection reset by peer  https://vishipel.vn/
+nautoshark-robots.txt 200 2676 0.708850 https://nautoshark.com/robots.txt https://nautoshark.com/robots.txt
+nautoshark-navarea.html 403 5478 0.052739 https://nautoshark.com/navarea https://nautoshark.com/navarea
