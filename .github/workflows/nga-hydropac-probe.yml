@@ -28,13 +28,11 @@ jobs:
             echo "::notice title=$name::$code"
             sleep 3
           }
-          for i in 1 2 3; do
-            curl -sS -A "$ua" --max-time 60 -o probe-out/nga/DailyMemPAC.txt -w "pac-try$i %{http_code} %{size_download}\n" "https://msi.nga.mil/apology_objects/DailyMemPAC.txt" | tee -a probe-out/nga/summary.txt || true
-            sleep 10
+          for i in $(seq 1 20); do
+            echo "$(date -u +%T) dns=$(getent hosts msi.nga.mil | awk '{print $1}' | head -1) $(curl -sS -A "$ua" --max-time 30 -o /dev/null -w '%{http_code} %{size_download}' https://msi.nga.mil/apology_objects/DailyMemPAC.txt 2>&1 | tr '\n' ' ')" | tee -a probe-out/nga/summary.txt
+            sleep 6
           done
-          fetch p-active "$base?navArea=P&status=active&output=json"
-          curl -sS --max-time 120 "https://web.archive.org/cdx/search/cdx?url=msi.nga.mil/api/publications/download&matchType=prefix&output=json&filter=original:.*DailyMemPAC.*&from=20251101&limit=2000" > probe-out/nga/cdx2.json || true
-          curl -sS --max-time 120 "https://web.archive.org/cdx/search/cdx?url=msi.nga.mil/api/publications/broadcast-warn&matchType=prefix&output=json&from=20251101&limit=2000" > probe-out/nga/cdx3.json || true
+          cat /etc/resolv.conf >> probe-out/nga/summary.txt
           ls -la probe-out/nga
       - name: Commit results to the probe branch
         run: |
