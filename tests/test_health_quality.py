@@ -3,6 +3,7 @@
 import copy
 import json
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from analysis import health as h
@@ -39,7 +40,7 @@ class ExercisesQualityTest(Base):
         self.assertEqual(ex["notices"], 4)
         # 2026-11 の記事の「4月21日」を 2027-04-21 にした事故
         self.assertEqual(ids(q, "E1"), ["646d30e948c5062c"])
-        self.assertIn("完了なのに開始 2027-04-21", ex["checks"]["E1"]["items"][0]["detail"])
+        self.assertIn("完了なのに開始 2027-04-21 が最後の報道 2026-11-19", ex["checks"]["E1"]["items"][0]["detail"])
         self.assertEqual(ids(q, "E2"), ["646d30e948c5062c", "e13bd9fdee942f62"])
         # 座標 8 点で区域の無い LYG153 だけ（E4077 は 2 点、P5772 は Q 行を除いても区域あり）
         self.assertEqual(ids(q, "E3"), ["LYG153/2026"])
@@ -73,6 +74,35 @@ class ExercisesQualityTest(Base):
         self.assertRegex(next(x for x in q["exercises"]["checks"]["E1"]["items"] if x["id"] == "e83cd1a72e2a8a46")["detail"],
                          r"日先")
         self.assertEqual(ids(q, "E4"), ["e83cd1a72e2a8a46"])
+
+    def test_announced_exercise_completed_later_is_not_e1(self):
+        """予告の記事（開始の 2 週間前）と、完了を報じた後の記事。merge は最新の報道の status を採る。"""
+        jst = timezone(timedelta(hours=9))
+        ms = lambda d: int(datetime.fromisoformat(d).replace(tzinfo=jst).timestamp() * 1000)
+        cur = copy.deepcopy(CURRENT)
+        base = next(x for x in cur["events"] if x["id"] == "e83cd1a72e2a8a46")
+        cases = [
+            # バリカタン2025 の形：完了を報じた最後の記事が開始の日
+            dict(base, id="announced-1", start="2025-04-21", end="2025-05-09", status="completed",
+                 firstReported=ms("2025-04-07T10:00"), lastReported=ms("2025-04-21T18:00")),
+            # バリカタン2024 の形：予告の記事 1 本だけで、終了日を過ぎて完了になった
+            dict(base, id="announced-2", start="2024-04-22", end="2024-05-10", status="completed",
+                 firstReported=ms("2024-04-16T10:00"), lastReported=ms("2024-04-16T10:00")),
+        ]
+        cur["events"] = cases
+        q = self.make(files(cur)).build()["quality"]
+        self.assertEqual(q["exercises"]["checks"]["E1"]["count"], 0)
+
+    def test_unexpected_shapes_do_not_stop_health(self):
+        cur = copy.deepcopy(CURRENT)
+        cur["events"][0]["region"] = ["kyushu"]          # 配列（集合の要素にできない）
+        board = copy.deepcopy(BOARD)
+        board["items"][0]["notices"].append("LYG999/2026")  # 辞書でない要素
+        out = self.make(files(cur, board)).build()
+        self.assertEqual(out["quality"]["state"], "unknown")
+        self.assertIn("error", out["quality"])
+        self.assertEqual(out["state"], "ok")                 # 既存の監視はそのまま
+        self.assertTrue(h.annotations(out)[-1].startswith("::notice title=health summary::"))
 
     def test_deployment_with_accident_word_is_not_e2(self):
         cur = copy.deepcopy(CURRENT)

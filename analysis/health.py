@@ -922,7 +922,9 @@ def _scope_out() -> set[str]:
 def check_exercises_quality(data: Path) -> dict:
     """演習の不変条件 E1〜E4（current.json の事象と board.json の告知）。
 
-    E1 状態が完了なのに開始が最初の報道より後／開始が最初の報道より 180 日以上先
+    E1 状態が完了なのに、開始が完了と報じた最後の記事（lastReported、日本時間の日）より後で、しかも今日（current.json の
+       today）より先／開始が最初の報道より 180 日以上先。予告された演習が後の記事で完了になったものや、終わりの日を
+       過ぎて完了になったもの（バリカタン2024 は 1 本の予告記事のまま終了日を過ぎた）は当たらない
     E2 事故・災害の語（事故・爆発・死傷・墜落・accident・crash）が見出し・名前・内容にあるのに種類が演習（exercise・live_fire）
     E3 告知の本文に 3 点以上の座標があるのに polygons が空
     E4 対象の地域の外（exercises/regions.py の OUT_OF_SCOPE）
@@ -946,17 +948,18 @@ def check_exercises_quality(data: Path) -> dict:
         out["reasons"].append({"level": "info", "code": "unreadable", "text": str(e)})
         return out
     out["events"] = len(events)
+    today = _iso_day(cur.get("today")) or datetime.now(JST).date()
     scope_out = _scope_out()
     for ev in events:
         if not isinstance(ev, dict):
             continue
         iid = ev.get("id")
-        first, start = _jst_day(ev.get("firstReported")), _iso_day(ev.get("start"))
-        if first and start:
-            if ev.get("status") == "completed" and start > first:
-                hit("E1", iid, f"完了なのに開始 {start} が最初の報道 {first} より後")
-            elif (start - first).days >= 180:
-                hit("E1", iid, f"開始 {start} が最初の報道 {first} より {(start - first).days} 日先")
+        first, last = _jst_day(ev.get("firstReported")), _jst_day(ev.get("lastReported"))
+        start = _iso_day(ev.get("start"))
+        if start and ev.get("status") == "completed" and last and start > last and (today is None or start > today):
+            hit("E1", iid, f"完了なのに開始 {start} が最後の報道 {last} と今日より後")
+        elif start and first and (start - first).days >= 180:
+            hit("E1", iid, f"開始 {start} が最初の報道 {first} より {(start - first).days} 日先")
         if ev.get("kind") in EXERCISE_KINDS:
             words = " ".join(str(ev.get(k) or "") for k in ("titleJa", "name", "content"))
             m = ACCIDENT_RE.search(words)
@@ -1013,6 +1016,14 @@ def sat_presence_quality(data: Path) -> dict:
 
 
 def build_quality(data: Path) -> dict:
+    """想定外の形のデータで例外が出ても health.json 全体は書く（既存の監視を止めない）。"""
+    try:
+        return _build_quality(data)
+    except Exception as e:   # noqa: BLE001
+        return {"state": "unknown", "error": f"{type(e).__name__}: {e}"[:300]}
+
+
+def _build_quality(data: Path) -> dict:
     ex = check_exercises_quality(data)
     sat = sat_presence_quality(data)
     states = [s for s in (ex["state"], sat["state"]) if s != "unknown"]
