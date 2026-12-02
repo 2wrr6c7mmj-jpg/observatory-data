@@ -1,0 +1,18 @@
+runner: 2026-12-02T15:25:59Z
+dns: 213.171.62.203
+GET https://www.caica.ru/common/AirInter/validaip/html/menueng.htm -> 200 400759 1.819571 text/html; charset=windows-1251
+  body: <html> <head> <title>DHTML-menu</title> <meta http-equiv="Content-Type" content="text/html; charset=windows-1251"> <link rel="stylesheet" type="text/css" href="../css/default-ie.css"> <script language="JavaScript" src="../js/stdlib.js"></script> <script language="JavaScript"> <!-- function M
+GET https://www.caica.ru/common/AirInter/validaip/menu_eng.htm -> 404 53415 1.620631 text/html; charset=utf-8
+  body: <!DOCTYPE html> <html lang="ru"> <head>     <meta charset="utf-8">     <title>:: Ошибка №404 ::</title>                         <meta name="author" content="Nazarov A.A.">     <meta name="description" content="">     <meta name="keywords" content="">     <meta http-equiv="content-language" c
+GET https://www.caica.ru/common/AirInter/validaip/ -> 200 4355 0.609780 text/html; charset=windows-1251
+  body: <html> <head> <title>AIP</title> <meta http-equiv="Content-Type" content="text/html; charset=windows-1251"> <link rel="stylesheet" type="text/css" href="css/style.css"> <script language="JavaScript"> <!-- function MM_swapImgRestore() { //v3.0   var i,x,a=document.MM_sr; for(i=0;a&&i<a.length
+GET https://www.caica.ru/ -> 200 65872 1.627151 text/html; charset=utf-8
+  body: <!doctype html>		<!doctype html>         <html lang="ru">         <head>             <meta charset="utf-8">             <title>:: Филиал «Центр Аэронавигационной Информации» ФГУП «Госкорпорация по ОрВД» ::</title>         <meta name="y
+GET aip/enr/enr5/enr5.1.pdf -> 200 7752791 2.326656 application/pdf magic=%PDF-
+GET aip/enr/enr4/enr4.4.pdf -> 200 1907368 1.440918 application/pdf magic=%PDF-
+GET aip/enr/enr4/enr4.1.pdf -> 200 360246 1.260500 application/pdf magic=%PDF-
+GET aip/enr/enr5/enr5.5.pdf -> 200 732839 1.800134 application/pdf magic=%PDF-
+GET aip/enr/enr3/enr3.3.pdf -> 200 8594286 2.454453 application/pdf magic=%PDF-
+     10 AIRAC AMDT 06/24
+      2 AIRAC AMDT 06/25
+     49 AIRAC AMDT 11/26
