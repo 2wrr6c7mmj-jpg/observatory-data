@@ -16,7 +16,9 @@ concurrency:
   group: briefing-publish
   cancel-in-progress: false
 env:
-  FEED: https://observatory-watch.pages.dev/api/feeds
+  # the static copy of the site's feed (docs/data/feeds/latest.json) when it is at most 30 min old, else the site's
+  # /api/feeds, else the older copy: the briefing does not depend on the site's Worker allowance (briefing/build.py)
+  FEED: copy
 jobs:
   publish:
     runs-on: ubuntu-24.04

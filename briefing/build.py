@@ -40,7 +40,17 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 MODEL_NAME = 'Qwen3-8B'
 
 
+# --feed copy: the static copy of the site's feed (feeds/snapshot.py) when it is at most this old, else the site's
+# /api/feeds, else the older copy. The briefing wants the newest list, so its bound is shorter than the other readers'.
+COPY_MAX_AGE_H = 0.5
+
+
 def load_feed(src):
+    if src == 'copy':
+        from feeds import snapshot
+        feed, where = snapshot.load(max_age_h=COPY_MAX_AGE_H)
+        print(f'feed: {where}, served {feed.get("servedAt")}', file=sys.stderr)
+        return feed
     if src.startswith(('http://', 'https://')):
         req = urllib.request.Request(src, headers={'Accept': 'application/json', 'User-Agent': 'observatory-data briefing'})
         with urllib.request.urlopen(req, timeout=60) as r:

@@ -158,7 +158,7 @@ def stored(url, name="Balikatan", start="2025-04-21"):
 
 class RunHistoryTest(unittest.TestCase):
     def run_main(self, d, docs=(), ask=None, fetch=None, robots=None):
-        patches = [mock.patch.object(run.sources, "get_json", return_value={"records": [], "sources": []}),
+        patches = [mock.patch.object(run.sources, "read_feed", return_value={"records": [], "sources": []}),
                    mock.patch.object(run.sources, "official_candidates", return_value=list(docs)),
                    mock.patch.object(run, "ledger_events", return_value=[])]
         if ask is not None:
@@ -365,7 +365,7 @@ class RebuildTest(unittest.TestCase):
             (out / "events").mkdir()
             (out / "events" / "2026.json").write_text(json.dumps({"year": 2026, "rules": run.RULES, "events": [stored_ev]}))
             (out / "analyses.json").write_text(json.dumps({"rules": run.RULES, "items": {"db:": b}}))
-            with mock.patch.object(run.sources, "get_json", return_value={"records": [], "sources": []}), \
+            with mock.patch.object(run.sources, "read_feed", return_value={"records": [], "sources": []}), \
                     mock.patch.object(run.sources, "official_candidates", return_value=[doc]), \
                     mock.patch.object(run, "ledger_events", return_value=[]), \
                     mock.patch.object(run, "fetch", return_value=(200, "<p>中国海军在日向灘演习 11月10日</p>".encode())), \

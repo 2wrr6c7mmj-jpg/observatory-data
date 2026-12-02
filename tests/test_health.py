@@ -76,6 +76,7 @@ def good_files() -> dict:
             "b": {"last_seen_utc": ago(days=5), "end_utc": ago(days=4)}}},
         "launches/ll2.json": {"last_retrieved_utc": ago(hours=3)},
         "ocean/coverage_probe.json": {"generated_utc": ago(days=1)},
+        "feeds/latest.json": {"records": [{"id": "a", "title": "t"}], "servedAt": int((NOW - timedelta(hours=1)).timestamp() * 1000)},
     }
 
 
@@ -314,6 +315,16 @@ class OtherSourcesTest(Base):
             self.assertEqual(src(out, "exercises")["state"], want, hours_ago)
         out = self.make(mutate=lambda f: f["exercises/status.json"].pop("generatedAt")).build()
         self.assertIn("heartbeat_unknown", codes(src(out, "exercises")))
+
+    def test_feeds_copy_heartbeat(self):
+        for hours_ago, want in ((1, "ok"), (4, "warn"), (13, "alert")):
+            ms = int((NOW - timedelta(hours=hours_ago)).timestamp() * 1000)
+            out = self.make(mutate=lambda f: f["feeds/latest.json"].update(servedAt=ms)).build()
+            self.assertEqual(src(out, "feeds")["state"], want, hours_ago)
+        out = self.make(mutate=lambda f: f["feeds/latest.json"].update(records=[])).build()
+        self.assertIn("empty", codes(src(out, "feeds")))
+        out = self.make(mutate=lambda f: f["feeds/latest.json"].pop("servedAt")).build()
+        self.assertIn("heartbeat_unknown", codes(src(out, "feeds")))
 
     def test_proto_older_than_input(self):
         runs = good_runs()

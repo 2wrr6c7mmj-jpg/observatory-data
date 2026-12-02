@@ -3,7 +3,7 @@
     python -m transits.collect --model NAME --minutes 12 --out DIR          # on main: reads and writes DIR/auto.json
     python -m transits.collect --probe --out DIR --limit 8                  # probe: temporary directory, notices
 
-Reads the site's news list (exercises.sources.FEED), keeps the records whose headline or summary has a strait word
+Reads the site's news list (exercises.sources.read_feed: the static copy, else the site), keeps the records whose headline or summary has a strait word
 and a vessel word, fetches each article (robots.txt checked by collectors/polite.py; a refusal, an unverifiable
 robots.txt or a bot-challenge page skips the article for this run), has the model (Qwen3-8B, the server of the
 exercises run) read it, and keeps what passes the checks of transits/read.py. Every article read is remembered in
@@ -118,7 +118,7 @@ def main(argv=None) -> int:
 
     log = {"feed": None}
     try:
-        feed = sources.get_json(sources.FEED)
+        feed = sources.read_feed()
         docs = feed_candidates(feed)
         log["feed"] = {"records": len(feed.get("records", [])), "candidates": len(docs)}
     except Exception as e:  # noqa: BLE001
