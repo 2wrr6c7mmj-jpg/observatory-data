@@ -158,6 +158,33 @@ class Main(unittest.TestCase):
                                         for t in ['PLA Navy drills', 'Coast Guard patrol', 'Pentagon budget']])
         self.assertEqual(sorted(os.listdir(self.out)), ['cache.json', 'headlines-ja.json'])  # no .tmp left
 
+    def run_with_copy(self, feed, model):
+        copy = os.path.join(self.out, 'feeds', 'latest.json')
+        with mock.patch.object(H, 'get_json', return_value=feed), mock.patch.object(H, 'chat', model), \
+                mock.patch.object(H.time, 'time', return_value=NOW / 1000), mock.patch('builtins.print'):
+            return H.main(['--out', self.out, '--model', 'm', '--copy', copy]), copy
+
+    def test_copy_of_the_feed_carries_this_runs_translations(self):
+        feed = {**self.feed(['PLA Navy drills', 'Coast Guard patrol']), 'servedAt': NOW, 'mode': 'connected'}
+        rc, copy = self.run_with_copy(feed, FakeModel(self.TABLE))
+        self.assertEqual(rc, 0)
+        doc = self.read(copy)
+        self.assertEqual([r.get('titleJa') for r in doc['records']], ['中国海軍が演習', '海警が巡視'])
+        self.assertEqual((doc['servedAt'], doc['mode']), (NOW, 'connected'))
+
+    def test_copy_is_written_when_the_translation_fails(self):
+        feed = {**self.feed(['PLA Navy drills']), 'servedAt': NOW}
+        rc, copy = self.run_with_copy(feed, FakeModel({}, fail=True))
+        self.assertEqual(rc, 1)
+        self.assertEqual(self.read(copy)['records'][0]['title'], 'PLA Navy drills')
+
+    def test_no_copy_without_records_or_without_the_option(self):
+        rc, copy = self.run_with_copy({'records': [], 'servedAt': NOW}, FakeModel(self.TABLE))
+        self.assertNotEqual(rc, 0)
+        self.assertFalse(os.path.exists(copy))
+        self.run_main({**self.feed(['PLA Navy drills']), 'servedAt': NOW}, FakeModel(self.TABLE))
+        self.assertFalse(os.path.exists(copy))
+
     def test_published_items_are_capped(self):
         titles = [f'Headline number {i}' for i in range(H.PUBLISH_MAX + 5)]
         H.write(self.cache_path, {'items': {H.key(t): {'o': t, 't': f'見出し{i}', 'seen': NOW} for i, t in enumerate(titles)}})

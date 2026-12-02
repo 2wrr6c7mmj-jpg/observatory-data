@@ -343,6 +343,11 @@ TAIWAN_SIDE = re.compile(r'台湾|台灣|臺灣|國軍|国軍|Taiwan', re.I)
 CABLE_PLACE = re.compile(r'台湾|台灣|臺灣|金门|金門|马祖|馬祖|澎湖|沖縄|中国|中國|Taiwan|Matsu|Kinmen|Penghu|Okinawa|China|Chinese')
 
 
+def read_feed() -> dict:
+    from feeds import snapshot
+    return snapshot.load()[0]
+
+
 def feed_matches(feed: dict) -> dict[str, list]:
     out = {k: [] for k in FEED_WORDS}
     for r in feed.get('records', []):
@@ -361,16 +366,17 @@ def feed_matches(feed: dict) -> dict[str, list]:
 
 def run_feed() -> dict:
     doc = load('feed', {'items': {k: [] for k in FEED_WORDS}})
-    # 自分のサイトの公開の API（exercises/sources.py と同じ読み方。robots.txt は無く、Pages は HTML を返すことがある）
-    req = urllib.request.Request(FEED, headers={'Accept': 'application/json', 'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        feed = json.loads(r.read(30_000_000).decode('utf-8'))
+    # 自分のサイトの報道の一覧（exercises/sources.py と同じ読み方：静的な写し feeds/snapshot.py、古ければサイトの API）
+    feed = read_feed()
     run = datetime.now(timezone.utc)
+    at = feed.get('servedAt')
+    if isinstance(at, (int, float)) and not isinstance(at, bool) and 0 < at <= run.timestamp() * 1000:
+        run = datetime.fromtimestamp(at / 1000, timezone.utc)   # the list covers the 24 hours before it was made
     for k, items in feed_matches(feed).items():
         have = {i['url'] for i in doc['items'].setdefault(k, [])}
         doc['items'][k] += [i for i in items if i['url'] not in have]
         doc['items'][k].sort(key=lambda i: i['date'])
-    # /api/feeds returns the last 24 hours; this run has seen [run − 24 h, run] (UTC, to the minute)
+    # the list holds the 24 hours before it was made (servedAt); this run has seen [run − 24 h, run] (UTC, to the minute)
     doc['covered'] = merge_spans(doc.get('covered', []) + [[iso(run - timedelta(hours=FEED_WINDOW_H)), iso(run)]])
     doc.update(source='東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語', url=FEED, retrieved_utc=now_utc())
     save('feed', doc)

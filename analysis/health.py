@@ -65,6 +65,9 @@ THRESHOLDS = {
     # 演習：最後の収集（exercises/status.json の generatedAt）からの時間。3 時間ごとの収集＋schedule の遅れ約 6 h まで OK、
     # >9 h WARN（3 回分の抜け）、>24 h ALERT（止まっていると判断）
     "exercises_h": {"warn": 9, "alert": 24},
+    # 報道の一覧の静的な写し（docs/data/feeds/latest.json の servedAt）。site clock の翻訳の回が毎時書く。
+    # 画面と読み手は 2 h より古い写しの代わりにサイトの /api/feeds を読むので、>3 h WARN、>12 h ALERT（site clock の連鎖が止まった）
+    "feeds_h": {"warn": 3, "alert": 12},
     # 発射：NOTAM Watch 側の notices[].last_seen_utc の最大からの時間。>30 h で WARN（NOTAM Watch が古い）
     "notam_seen_h": {"warn": 30},
     # 尖閣：最後の実行の結果が ok 以外の回数（前回の health.json から数える。jcg_senkaku.py は停止でも exit 0 のことがある）
@@ -717,6 +720,34 @@ def check_exercises(now: datetime, data: Path) -> dict:
     return src.done()
 
 
+def check_feeds(now: datetime, data: Path) -> dict:
+    """報道の一覧の静的な写し（site-clock.yml の毎時の翻訳の回、feeds/snapshot.py）。心拍は servedAt（ミリ秒）。"""
+    src = Source("feeds", "報道の一覧の写し", "derived", "site-clock.yml")
+    th = THRESHOLDS["feeds_h"]
+    try:
+        doc = load_json(data / "feeds" / "latest.json")
+    except Unreadable as e:
+        unreadable(src, e)
+        return src.done()
+    ms = doc.get("servedAt") if isinstance(doc, dict) else None
+    hb = datetime.fromtimestamp(ms / 1000, timezone.utc) if isinstance(ms, (int, float)) and ms > 0 else None
+    src.d["heartbeat_utc"] = iso(hb)
+    src.d["heartbeat_age_h"] = hours(now, hb)
+    recs = doc.get("records") if isinstance(doc, dict) else None
+    src.d["values"]["records"] = len(recs) if isinstance(recs, list) else None
+    if hb is None:
+        src.add("warn", "heartbeat_unknown", "写しの servedAt が読めない")
+    else:
+        age = (now - hb).total_seconds() / 3600
+        if age > th["alert"]:
+            src.add("alert", "heartbeat_stopped", f"写しが {age:.0f} h 前のもの（>{th['alert']} h：毎時の更新が止まっている）")
+        elif age > th["warn"]:
+            src.add("warn", "heartbeat_late", f"写しが {age:.0f} h 前のもの（>{th['warn']} h：遅延。画面はサイトの API を読む）")
+    if not recs:
+        src.add("warn", "empty", "写しに記事が無い")
+    return src.done()
+
+
 def check_proto(now: datetime, data: Path, workflows: list[dict], inputs_hb: list[datetime]) -> dict:
     """分析の試作。各 JSON は中身が変わらなければ書き直さない（analysis/proto.py）ので computed_utc は心拍に使えない。
     心拍は proto.yml の最後の成功（Actions REST）。入力（収集の心拍）より古ければ WARN。"""
@@ -904,7 +935,8 @@ def build(now: datetime | None = None, data: Path = DATA, repo: Path = ROOT, fet
     proto = check_proto(now, data, workflows, [i for i in inputs if i])
     ocean = check_ocean(now, data)
     exercises = check_exercises(now, data)
-    sources = [sat, jcg, pla, mnd, jso, launches, proto, ocean, exercises]
+    feeds = check_feeds(now, data)
+    sources = [sat, jcg, pla, mnd, jso, launches, proto, ocean, exercises, feeds]
     states = [s["state"] for s in sources] + [w["state"] for w in workflows]
     summary = {k: states.count(k) for k in ("ok", "warn", "alert", "halt", "info", "unknown")}
     latest = {**latest_sat, **latest_jcg, **latest_pla, **latest_launch}

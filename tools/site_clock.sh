@@ -53,13 +53,19 @@ site_upkeep_version() {
   echo "${v:-0}"
 }
 
+# The translation reads /api/feeds once an hour and also writes the static copy of it (docs/data/feeds/latest.json,
+# feeds/snapshot.py), which the 報道 screen and this repository's readers use instead of the site's Worker. The copy
+# is published even when the translation fails (the translation's failure still counts).
 translate() {
-  mkdir -p docs/data/translations
-  python -m translate.headlines --model "$MODEL" --minutes "$TRANSLATE_MINUTES" || return 1
-  git add docs/data/translations
-  git diff --cached --quiet && return 0
-  git commit -q -m "データ更新: 見出しの翻訳 ($(date -u +%Y-%m-%dT%H:%MZ))"
-  bash "$here/push_retry.sh" --tries 3 --reset-on-fail --title "site clock"
+  local rc=0
+  mkdir -p docs/data/translations docs/data/feeds
+  python -m translate.headlines --model "$MODEL" --minutes "$TRANSLATE_MINUTES" --copy docs/data/feeds/latest.json || rc=$?
+  git add docs/data/translations docs/data/feeds
+  if ! git diff --cached --quiet; then
+    git commit -q -m "データ更新: 見出しの翻訳・報道の写し ($(date -u +%Y-%m-%dT%H:%MZ))"
+    bash "$here/push_retry.sh" --tries 3 --reset-on-fail --title "site clock" || return 1
+  fi
+  return $rc
 }
 
 # Start a workflow of this repository on main (workflow_dispatch) with the push token: echo the HTTP code (204 = started).

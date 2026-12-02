@@ -8,9 +8,10 @@
 1. `main` を取得する。部品を入れる（公開の処理と同じ版。合わせて 1 分以内）：
    `python -m pip install -q fugashi==1.5.2 unidic-lite==1.0.8 lameenc==1.8.1 && bash tools/voicevox_setup.sh /tmp/vv`
 2. 候補を出す（モデルは使わない。数秒）：
-   `python -m briefing.editor candidates --feed https://observatory-watch.pages.dev/api/feeds --out /tmp/cands.json`
+   `python -m briefing.editor candidates --feed copy --out /tmp/cands.json`
+   （`--feed copy`：報道の一覧の静的な写し `docs/data/feeds/latest.json`（毎時）が 30 分以内ならそれ、古ければサイトの `/api/feeds`、読めなければ古い写し。公開の処理も同じ読み方）
 3. `/tmp/cands.json` を読み、台本 `/tmp/script.json` を書く（下の「重み」「選び方」「1 源の候補」「文の規則」「地図」）。確かめに通す：
-   `python -m briefing.editor check --feed https://observatory-watch.pages.dev/api/feeds --script /tmp/script.json --vv-root /tmp/vv`
+   `python -m briefing.editor check --feed copy --script /tmp/script.json --vv-root /tmp/vv`
    「確かめに落ちた出来事 0 件」になるまで直す。直すのは 2 回まで。直らない出来事は外す。
    **毎朝かならず**：出てきた「読み」を全文読んで調声し（下の「調声」）、「地図」の行を出来事の場所と見比べる。
 4. 公開を起こす（確かめ・音声・`docs/data/briefing/` への書き込みは Actions がする。約 2 分）：

@@ -243,7 +243,7 @@ class RunFilesTest(unittest.TestCase):
             (out / "events").mkdir()
             (out / "events" / "2027.json").write_text(json.dumps({"year": 2027, "rules": run.RULES, "events": []}))
             (out / "analyses.json").write_text(json.dumps({"rules": run.RULES, "items": {}}))
-            with mock.patch.object(run.sources, "get_json", return_value={"records": [], "sources": []}), \
+            with mock.patch.object(run.sources, "read_feed", return_value={"records": [], "sources": []}), \
                     mock.patch.object(run.sources, "official_candidates", return_value=[]):
                 run.main(["--out", d, "--minutes", "0"])
             self.assertFalse((out / "events" / "2027.json").exists())

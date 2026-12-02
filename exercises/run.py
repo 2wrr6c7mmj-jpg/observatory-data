@@ -231,7 +231,7 @@ def main(argv=None):
     log = {"sources": []}
     feed_docs = []
     try:
-        feed = sources.get_json(sources.FEED)
+        feed = sources.read_feed()
         feed_docs = sources.feed_candidates(feed)
         log["sources"].append({"source": "site-feed", "status": "ok", "records": len(feed.get("records", [])),
                                "picked": len(feed_docs)})

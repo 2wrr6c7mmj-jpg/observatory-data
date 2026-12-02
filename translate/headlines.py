@@ -7,6 +7,8 @@ Reads   https://observatory-watch.pages.dev/api/feeds (titles still pending)
 Keeps   docs/data/translations/cache.json        (every translation made, pruned after 30 days unseen)
 Writes  docs/data/translations/headlines-ja.json (only the titles the site still lacks; the site's
         background upkeep takes them from GitHub Pages)
+        and, with --copy PATH, the static copy of the feed (feeds/snapshot.py; docs/data/feeds/latest.json),
+        with this run's translations: written even when the translation fails, from the same single read
 
 An answer from the feed without a non-empty list of records, or a run in which
 every batch failed, writes nothing (the published files stay as they are) and
@@ -15,6 +17,8 @@ translation whose number is missing, repeated or out of range, or that carries a
 number found only in another headline of the batch, is not used.
 """
 import argparse, hashlib, json, os, re, sys, time, urllib.request
+
+from feeds import snapshot
 
 FEED = 'https://observatory-watch.pages.dev/api/feeds'
 OUT_DIR = 'docs/data/translations'
@@ -205,12 +209,14 @@ def main(argv=None):
     ap.add_argument('--model', default='')
     ap.add_argument('--minutes', type=float, default=40)
     ap.add_argument('--out', default=OUT_DIR)
+    ap.add_argument('--copy', default=None, help='also write the static copy of the feed here (feeds/snapshot.py)')
     a = ap.parse_args(argv)
     started, now = time.time(), int(time.time() * 1000)
     cache_path, pub_path = a.out + '/cache.json', a.out + '/headlines-ja.json'
     cache = load(cache_path, {'items': {}})['items']
     try:
-        records = feed_records(get_json(FEED))
+        feed = get_json(FEED)
+        records = feed_records(feed)
     except Exception as e:  # network error, not JSON: nothing to do this run
         print(f'::error title=translate::the feed could not be read ({type(e).__name__}: {e}); the published translations are kept')
         return 2
@@ -218,6 +224,26 @@ def main(argv=None):
         print('::error title=translate::the feed returned no records; the published translations are kept')
         return 2
     titles = pending_titles(records)
+    try:
+        return run(a, feed, records, titles, cache, cache_path, pub_path, started, now)
+    finally:
+        if a.copy:
+            write_copy(a.copy, feed, cache)
+
+
+def write_copy(path, feed, cache):
+    """The static copy of the feed with the translations known now. A failure here never fails the translation."""
+    try:
+        copy = snapshot.make(feed, {v['o']: v['t'] for v in cache.values() if isinstance(v, dict) and 'o' in v and 't' in v})
+        if copy is None:
+            print('::warning title=feed copy::the feed has no servedAt; the copy is kept')
+        elif snapshot.write(path, copy):
+            print(f"::notice title=feed copy::{len(copy['records'])} records, served {copy['servedAt']}")
+    except Exception as e:  # noqa: BLE001
+        print(f'::warning title=feed copy::the copy could not be written ({type(e).__name__}: {e})')
+
+
+def run(a, feed, records, titles, cache, cache_path, pub_path, started, now):
     for t in titles:
         if key(t) in cache:
             cache[key(t)]['seen'] = now

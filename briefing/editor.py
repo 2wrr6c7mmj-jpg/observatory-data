@@ -1,7 +1,7 @@
 """台本を人（毎朝の定期タスクの Claude）が書く経路。モデルサーバーは使わない。手順は briefing/EDITOR.md。
 
-  python -m briefing.editor candidates --feed URL_or_FILE --out cands.json
-  python -m briefing.editor check --feed URL_or_FILE --script script.json
+  python -m briefing.editor candidates --feed copy|URL|FILE --out cands.json
+  python -m briefing.editor check --feed copy|URL|FILE --script script.json
 
 candidates：過去 24 時間の記事を束ね、選び、同じ出来事を除いた候補を json に出す（代表の記事・定訳・数字の食い違い・分類と国）。
 check：書いた台本を、公開の処理（python -m briefing --script）と同じ確かめに通し、通らない理由を出す。--vv-root を付けると、

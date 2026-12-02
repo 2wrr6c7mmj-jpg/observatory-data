@@ -1,7 +1,8 @@
 """Where candidates come from.
 
 1. The Observatory site's news feed (the site collects ~48 sources; this reads
-   its public /api/feeds, it does not fetch those feeds again).
+   the static copy of its /api/feeds, feeds/snapshot.py, and the site only when the copy
+   is old; it does not fetch those feeds again).
 2. Official press-release lists fetched here (robots.txt checked by
    collectors/polite.py; a challenge or 403 stops that source for the run).
 """
@@ -10,6 +11,8 @@ import re
 import time
 import urllib.request
 from urllib.parse import urljoin
+
+from feeds import snapshot
 
 FEED = "https://observatory-watch.pages.dev/api/feeds"
 UA = "observatory-data/1"
@@ -53,6 +56,11 @@ AREA = re.compile(
 def is_candidate(title: str, summary: str = "") -> bool:
     text = f"{title} {summary}"
     return bool(ACTIVITY.search(text)) and bool(AREA.search(text))
+
+
+def read_feed() -> dict:
+    """The site's news list: the static copy (feeds/snapshot.py) when fresh, else the site's /api/feeds."""
+    return snapshot.load(fetch=get_json)[0]
 
 
 def get_json(url: str, timeout: int = 60):
