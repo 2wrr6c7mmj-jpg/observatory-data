@@ -61,6 +61,12 @@ def _year_for(m, published):
     return best.year if best else p.year
 
 
+def not_named_month(t, days, published):
+    """A span of two days of the month with no month anywhere in the words ("7日至22日"), and a known publication day."""
+    return bool(published) and len(days) == 2 and not re.search(r"\d\s*月", t) and all(x.group(2) for x in days) and \
+        int(days[0].group(2)) < int(days[1].group(2)) and re.search(r"至|から|～|~|-|到", t[days[0].end():days[1].start()]) is not None
+
+
 def _clean(text):
     t = (text or "").translate(_Z2H)
     t = re.sub(r"[（(][月火水木金土日一二三四五六七][)）]", "", t)   # weekdays in brackets
@@ -99,6 +105,8 @@ def parse(evidence, published=None):
                     month = int(x.group(1))
                 elif re.search(r"同月", t[max(0, x.start() - 3):x.start()]) is None and month is None:
                     month = None
+                if month is None and not_named_month(t, ja, published):
+                    month = int(published[5:7])   # "7日至22日": a span of days without a month, in the month of the report
                 if month is None:
                     return None
                 d = int(x.group(2))
@@ -154,7 +162,9 @@ def parse(evidence, published=None):
             d = int(x.group(2) or x.group(3))
             points.append((mo, d))
         # "Oct. 24–30": a second day after a dash belongs to the same month
-        tail = re.search(r"\d{1,2}\s*[-–~]\s*(\d{1,2})\b(?!\s*[:/])", t[en[-1].end() - 2:])
+        # "November 17 to 27", "Nov. 9 through 22": the same with words
+        tail = re.search(r"\d{1,2}\s*(?:[-–~]|\bto\b|\bthrough\b|\buntil\b)\s*(\d{1,2})\b(?!\s*[:/])(?!\s*" + _MON + ")",
+                         t[en[-1].end() - 2:], re.I)
         if len(points) == 1 and tail:
             points.append((points[0][0], int(tail.group(1))))
         y0 = year(points[0][0])

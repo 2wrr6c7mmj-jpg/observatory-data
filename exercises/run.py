@@ -34,7 +34,11 @@ DAY = 86400000
 # The checking rules. When they change, what was read before is read again (the stored answers were kept
 # under the old rules): 1 = first version; 2 = countries named in the text, the area named in the text,
 # numbers of the forces in the text, names checked (descriptions, earlier exercises, generic names).
-RULES = 8
+RULES = 9
+# 9 = accidents, attacks in a war and agreements to train are not exercises (extract.not_an_exercise; stored events of
+#     them are dropped every run), one day of an activity under way is its start (no end), "November 17 to 27" and
+#     「7日至22日」 as spans, areas from more place words (Brunei, Ream, 北部湾, Kunsan, Luzon's places, several
+#     prefectures → 日本), 演训 as a generic name. Read again so that the stored answers take them (exercises/quality/).
 # 8 = an event that loses a source read again is built again from the answers of the sources it keeps, 「N日間」
 #     only as the length after a start day (から・より・起) or before an end day (まで・終了), an answer read with its
 #     body is kept when the body is gone. Read again once so that answers stored under 7 (if a run of 7 came
@@ -303,6 +307,7 @@ def main(argv=None):
     analyses = {k: v for k, v in analyses.items() if v.get("at", 0) >= cutoff}
 
     events = [e for e in events if e.get("region") in regions.IN_SCOPE]   # the site's scope (regions.OUT_OF_SCOPE)
+    events = [e for e in events if not extract.not_an_exercise_event(e)]   # accidents, attacks, agreements (rules 9)
     finished = [merge.finish(e, today) for e in events]
     for f, e in zip(finished, events):
         f["official"] = e["_official"]
@@ -353,7 +358,8 @@ def meta_doc():
         "description": "インド太平洋の軍事演習・訓練・実弾射撃・大規模展開。ニュースと公式発表を公開の言語モデルで読み、原文と照合して事象にまとめたもの。",
         "rules": {
             "version": RULES,
-            "dates": "モデルが写した原文の言葉（dateText）を規則で読む（exercises/dates.py）。日・日の幅（『11月3日から10日間』は 11月3日〜12日）・月の上旬/中旬/下旬だけを日付にし、月名は語として現れるときだけ（marines の mar、decks の dec は月ではない）。『先日』『今月初め』『火曜』などの相対表現と、ページの掲載時刻は日付にしない。年が無いときは掲載日の年（掲載日が分からなければ日付にしない）。datePrecision：day＝日まで、part＝月の上中下旬",
+            "dates": "モデルが写した原文の言葉（dateText）を規則で読む（exercises/dates.py）。日・日の幅（『11月3日から10日間』は 11月3日〜12日）・月の上旬/中旬/下旬だけを日付にし、月名は語として現れるときだけ（marines の mar、decks の dec は月ではない）。『先日』『今月初め』『火曜』などの相対表現と、ページの掲載時刻は日付にしない。年が無いときは掲載日に最も近い年（掲載の 120 日より先にはしない。掲載日が分からなければ日付にしない）。月の無い日の幅（『7日至22日』）は掲載の月。報道が実施中とする活動の 1 日だけの日付は開始日（終わりは null）。datePrecision：day＝日まで、part＝月の上中下旬",
+            "relevance": "訓練中の事故、戦争での攻撃・戦闘、将来の訓練の合意・協議の報道は演習としない（モデルの見出し・要約の語と、記事の見出しの合意の語で判定）",
             "phase": "終わりの日がある→その日を過ぎたら終了。始まりだけ→報道が終了と書くか、最後の報道から 14 日で終了。日付なし→実施中にはしない。予定と書かれ最後の報道から 7 日以内なら予定、それ以外は終了。掲載日も分からないものは unknown（現況に出さない）",
             "scope": "東アジア・西太平洋と、米国の太平洋地域の共同訓練。ベンガル湾・インド・インド洋・ロシア西部・米本土・その他の地域の事象は載せない",
             "confidence": "高：期間の書かれた公式の発表（実施国か観測した国の政府・軍。期間の無い公式の発表は中）／中：独立した 2 系列以上の報道（同じ国の国営は 1 系列）／低：1 系列だけ。confidenceBasis にその内訳",

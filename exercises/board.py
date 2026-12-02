@@ -103,6 +103,36 @@ def in_board(start, end, today) -> bool:
     return start <= today + timedelta(days=BOARD_DAYS) and (end or start) >= today
 
 
+# The country of a notice's issuer, as the exercises name countries (exercises/extract.py).
+ISSUER_COUNTRY = {"CN": "中国", "RU": "ロシア", "KP": "北朝鮮", "JP": "日本", "KR": "韓国", "TW": "台湾", "PH": "フィリピン", "US": "米国",
+                  "AU": "豪州", "VN": "ベトナム", "ID": "インドネシア", "MY": "マレーシア", "SG": "シンガポール", "TH": "タイ"}
+
+
+def by_participant(e: dict, n: dict) -> bool:
+    """The notice is a participant's own: its issuer is of a participating country, or its text names one ("MULTIPLE U.S.
+    MIL ACT" for an exercise of the United States in Japan's FIR); none for an exercise without countries. The board of 2026-11-29〜12-02 attached twelve US and
+    Korean notices to a Chinese air patrol over the East China Sea (500 km from the sea's centre reaches Korea and Okinawa)."""
+    from exercises.extract import COUNTRY_WORDS
+    who = set(e.get("countries") or [])
+    if ISSUER_COUNTRY.get(n.get("issuer", {}).get("country")) in who:
+        return True
+    text = n.get("original", {}).get("text") or ""
+    return any(re.search(COUNTRY_WORDS[c], text, re.I) for c in who if c in COUNTRY_WORDS)
+
+
+def event_takes(e: dict, n: dict, today: date) -> bool:
+    """Is notice `n` attached to exercise `e` (an event of current.json with lat/lon)? Its time overlaps the exercise's
+    period (an exercise under way with no end: up to today), its centre lies within NEAR_KM of the exercise's area, and it
+    is a participant's own notice (by_participant)."""
+    s, en = _d(e.get("start")), _d(e.get("end"))
+    if s is None or e.get("lat") is None:
+        return False
+    if en is None and e.get("phase") == "now":
+        en = today
+    c, (ns, ne) = _centre(n), _span(n)
+    return bool(c and ns and _km((e["lat"], e["lon"]), c) <= NEAR_KM and ns <= (en or s) and (ne or ns) >= s) and by_participant(e, n)
+
+
 def events_part(current: dict, notices: list[dict], today: date) -> list[dict]:
     out = []
     for e in current.get("events", []):
@@ -115,18 +145,24 @@ def events_part(current: dict, notices: list[dict], today: date) -> list[dict]:
             continue
         if NOT_EXERCISE.search(" ".join(str(e.get(k) or "") for k in ("name", "titleJa", "content"))):
             continue
-        at = (e["lat"], e["lon"])
-        near = []
-        for n in notices:
-            c, (ns, ne) = _centre(n), _span(n)
-            if c and ns and _km(at, c) <= NEAR_KM and ns <= (en or s) and (ne or ns) >= s:
-                near.append(_notice_out(n))
+        near = [_notice_out(n) for n in notices if event_takes(e, n, today)]
         out.append({"id": "event:" + e["id"], "kind": "event", "name": e.get("name") or e.get("titleJa"), "countries": e.get("countries", []),
                     "start": e.get("start"), "end": e.get("end"), "lat": e["lat"], "lon": e["lon"], "region": e.get("regionName"),
                     "confidence": e.get("confidence"), "confidenceBasis": e.get("confidenceBasis"), "content": e.get("content"),
                     "forces": e.get("forces"), "sources": e.get("sources", [])[:8], "notices": near[:12], "event_id": e["id"],
                     **({"ongoing": True} if ongoing else {})})
     return out
+
+
+def same_group(g0: dict, n: dict) -> bool:
+    """Does notice `n` join the group whose first notice is `g0`: the same issuer, centres within GROUP_KM, and times that
+    overlap with a day's slack (or one of them undated)."""
+    c, c0 = _centre(n), _centre(g0)
+    if not c or not c0:
+        return False
+    (s, e), (gs, ge) = _span(n), _span(g0)
+    return g0["issuer"].get("name") == n["issuer"].get("name") and _km(c0, c) <= GROUP_KM and \
+        (s is None or gs is None or (s <= (ge or gs) + timedelta(days=1) and (e or s) >= gs - timedelta(days=1)))
 
 
 def notices_part(notices: list[dict], today: date) -> list[dict]:
@@ -136,10 +172,7 @@ def notices_part(notices: list[dict], today: date) -> list[dict]:
     for n in sorted(own, key=lambda n: (n["valid"].get("start_utc") or "")):
         c, (s, e) = _centre(n), _span(n)
         for g in groups:
-            g0 = g[0]
-            gs, ge = _span(g0)
-            if g0["issuer"].get("name") == n["issuer"].get("name") and _km(_centre(g0), c) <= GROUP_KM and \
-               (s is None or gs is None or (s <= (ge or gs) + timedelta(days=1) and (e or s) >= gs - timedelta(days=1))):
+            if same_group(g[0], n):
                 g.append(n)
                 break
         else:
@@ -173,7 +206,7 @@ def build(current: dict, military: dict, fc: dict, today: date) -> dict:
     items.sort(key=lambda x: (x["start"] or "", {"event": 0, "notice": 1, "forecast": 2}[x["kind"]], x["id"]))
     return {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "days": BOARD_DAYS,
             "counts": {k: sum(1 for x in items if x["kind"] == k) for k in ("event", "notice", "forecast")},
-            "rules": {"event": "公式の発表・報道から読んだ演習。実施中か今後31日に始まるもの。日付不明・東アジアと西太平洋の外・事故や災害対応は除く。期間が重なり500km以内の告知を添える",
+            "rules": {"event": "公式の発表・報道から読んだ演習。実施中か今後31日に始まるもの。日付不明・東アジアと西太平洋の外・事故や災害対応は除く。期間が重なり500km以内の、参加国の告知（発出元が参加国か、本文に参加国の名）を添える",
                       "notice": "中国・ロシア・北朝鮮が出した射撃・演習・軍事活動の告知（NOTAM・航行警報）。発出元・期間・場所の近いものをまとめる",
                       "forecast": "定例の演習の見込み（forecast.json）。根拠は過去の記録"},
             "items": items}

@@ -232,17 +232,41 @@ const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0]
 const meets = (p1, p2, q1, q2) => cross(p1, p2, q1) * cross(p1, p2, q2) < 0 && cross(q1, q2, p1) * cross(q1, q2, p2) < 0;
 const selfCrossing = pts => pts.some((p, i) => pts.some((q, j) => j > i + 1 && !(i === 0 && j === pts.length - 1)
   && meets(p, pts[(i + 1) % pts.length], q, pts[(j + 1) % pts.length])));
+const goodRing = pts => {
+  const lat = pts.map(p => p[0]), lon = pts.map(p => p[1]);
+  return pts.length >= 3 && pts.length <= 40 && Math.max(...lat) - Math.min(...lat) <= 15 && Math.max(...lon) - Math.min(...lon) <= 15
+    && ringArea(pts) >= 1e-6 && !selfCrossing(pts);
+};
+// Several areas, each "BOUNDED BY THE LINES JOINING …" with its own vertices (LN432/2026: two, LN435/2026: three, LYG153/2026:
+// "AREA A BOUNDED BY … AND AREA B BOUNDED BY …"; 2026-12-03 these were left as 8–12 loose points): the points are cut where
+// the text starts the next area. Every latitude of the text lies after a "BOUNDED BY", every area has 3-40 of them, and no
+// ring crosses itself; no circle or route in the text.
+const BOUNDED = /BOUNDED BY/g;
+const NOT_AREAS = /RADIUS|CIRCLE|\bTRACK\b|\bROUTE\b|\bVIA\b|半径|圆/;
+function joinedAreas(text, pts) {
+  const marks = [...text.matchAll(BOUNDED)];
+  if (marks.length < 2 || NOT_AREAS.test(text) || (text.slice(0, marks[0].index).match(LATITUDE) || []).length) return null;
+  const out = [];
+  let i = 0;
+  for (const [k, m] of marks.entries()) {
+    const n = (text.slice(m.index, k + 1 < marks.length ? marks[k + 1].index : text.length).match(LATITUDE) || []).length;
+    const ring = pts.slice(i, i + n);
+    if (!goodRing(ring)) return null;
+    out.push({kind: 'polygon', points: ring, joined: true});
+    i += n;
+  }
+  return i === pts.length ? out : null;
+}
 export function joinedArea(item) {
   const shapes = Array.isArray(item.shapes) ? item.shapes : [];
   const text = String(item.text ?? '').toUpperCase();
-  if (shapes.length < 3 || shapes.length > 40 || !shapes.every(s => s?.kind === 'point' && Array.isArray(s.points) && s.points.length === 1)) return null;
-  if ((text.match(ONE_AREA) || []).length !== 1 || NOT_ONE_AREA.test(text)) return null;
+  if (shapes.length < 3 || shapes.length > 120 || !shapes.every(s => s?.kind === 'point' && Array.isArray(s.points) && s.points.length === 1)) return null;
   if ((text.match(LATITUDE) || []).length !== shapes.length) return null;
   const pts = shapes.map(s => s.points[0]);
   if (!pts.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) return null;
-  const lat = pts.map(p => p[0]), lon = pts.map(p => p[1]);
-  if (Math.max(...lat) - Math.min(...lat) > 15 || Math.max(...lon) - Math.min(...lon) > 15 || ringArea(pts) < 1e-6 || selfCrossing(pts)) return null;
-  return [{kind: 'polygon', points: pts, joined: true}];
+  if ((text.match(BOUNDED) || []).length >= 2) return joinedAreas(text, pts);
+  if ((text.match(ONE_AREA) || []).length !== 1 || NOT_ONE_AREA.test(text)) return null;
+  return goodRing(pts) ? [{kind: 'polygon', points: pts, joined: true}] : null;
 }
 
 /** The warning with the text's windows and its joined area added where NOTAM Watch left them unread (see above). */
@@ -462,7 +486,7 @@ export function meta({items, now, snapshot, retrievedAt, duplicates = 0}) {
     counts: counts(items),
     duplicates_merged: duplicates,
     region: {...REGION, note: '区域の頂点（円は中心）のどれかがこの範囲内にあれば採る。図形がない場合は航空は Q 行の座標、海上は発出元の国（JP・CN・TW・KR・KP・PH・VN）で判断し、area.basis に記す'},
-    joined_areas: '海上の告知で、NOTAM Watch が「AREA BOUNDED BY THE LINES JOINING …」「…点连线水域」の頂点を別々の点で出したものは、本文の区域が 1 つ（BOUNDED BY が 1 回、円・番号付きの区域・航路がない）で 3〜40 点、本文の緯度の数と点の数が同じで、本文の順に結んだ辺が交わらないとき、その順の多角形にする（shape.joined=true）',
+    joined_areas: '海上の告知で、NOTAM Watch が「AREA BOUNDED BY THE LINES JOINING …」「…点连线水域」の頂点を別々の点で出したものは、本文の区域が 1 つ（BOUNDED BY が 1 回、円・番号付きの区域・航路がない）で 3〜40 点、本文の緯度の数と点の数が同じで、本文の順に結んだ辺が交わらないとき、その順の多角形にする（shape.joined=true）。「BOUNDED BY」が 2 回以上ある英文の告知は、区域ごとに本文の緯度の数で点を区切り、どの区域も 3〜40 点で辺が交わらず、円・航路がないとき、区域ごとの多角形にする',
     period: `取得時点で有効なもの（status=active）と、${HORIZON_DAYS}日以内に有効になるもの（upcoming）。期間を確定できないもの（unknown）も含める。取消済みと、分かっている期間がすべて過去のものは除く。時刻は UTC`,
     time_rules: {
       aviation: 'B)・C) 欄（NOTAM Watch の start/end）。D) 欄の時間帯は valid.schedule に原文のまま',
