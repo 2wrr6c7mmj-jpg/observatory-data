@@ -1,0 +1,8 @@
+cga2-mp999.html 200 116364 13.831842 https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999 https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999
+cga2-lp1279.html 200 76103 57.552507 https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279 https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279
+cga2-item1 200 297 13.518619 https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=80516&ctNode=8114&mp=999 https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=80516&ctNode=8114&mp=999
+cga2-item2 200 297 23.520931 https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=11585&ctNode=8450&mp=999 https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=11585&ctNode=8450&mp=999
+cga2-item3 200 297 29.638591 https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=157754&ctNode=1283&mp=999 https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=157754&ctNode=1283&mp=999
+cga2-example.pdf 200 297 3.165472 https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf
+vimawa-http.html 000 0 20.001107 http://vimawa.gov.vn/curl-failed curl: (28) Failed to connect to vimawa.gov.vn port 80 after 20001 ms: Timeout was reached  http://vimawa.gov.vn/
+vimawa-www.html 000 0 20.000881 https://www.vimawa.gov.vn/curl-failed curl: (28) Failed to connect to www.vimawa.gov.vn port 443 after 20000 ms: Timeout was reached  https://www.vimawa.gov.vn/
