@@ -127,6 +127,15 @@ class Rules(unittest.TestCase):
             self.assertFalse(extract.not_an_exercise(title, {"titleJa": "共同訓練"}), title)
         for content in ("退役艦を対艦ミサイルで撃沈した", "SINKEX で標的艦を撃沈", "紅藍両軍が模擬交戦を行った", "上陸作戦訓練で爆発音が響いた"):
             self.assertFalse(extract.not_an_exercise("", {"titleJa": "演習", "content": content}), content)
+        # ... but an accident in a drill, a war's attack on a target, and an agreement to hold drills stay out (re-review of #226)
+        for content in ("実弾訓練中の爆発で2人死亡", "演習中の戦車が爆発し3人死亡", "訓練中に想定外の事故が発生", "靶場で事故",
+                        "対抗演習中に戦闘機が墜落", "ウクライナの無人艇がロシア艦を標的に撃沈", "Three soldiers killed during live-fire drill"):
+            self.assertTrue(extract.not_an_exercise("", {"titleJa": "演習", "content": content}), content)
+        for title in ("Japan, India agree to hold joint missile drills", "India, Japan agree to conduct missile training in India",
+                      "日印、合意 共同訓練を実施へ"):
+            self.assertTrue(extract.not_an_exercise(title, {"titleJa": "共同訓練"}), title)
+        for content in ("爆発物処理の訓練", "負傷者の搬送訓練"):
+            self.assertFalse(extract.not_an_exercise("", {"titleJa": "演習", "content": content}), content)
         self.assertFalse(extract.not_an_exercise_event({"titleJa": "共同訓練", "sources": [
             {"title": "Philippines, Japan hold first drills under reciprocal access agreement"}]}))
         self.assertFalse(extract.validate({"relevant": True, "kind": "exercise", "titleJa": "戦車砲弾爆発事故", "status": "completed",
