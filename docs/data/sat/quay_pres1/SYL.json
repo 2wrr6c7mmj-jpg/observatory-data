@@ -15,49 +15,49 @@
   {
    "acquired_utc": "2026-10-02T10:48:16Z",
    "relative_orbit": "157",
-   "present_pres1": 1,
+   "present_pres1": 2,
    "present_current": 1,
-   "change_flags": 2,
+   "change_flags": 3,
    "sections": [
     {
      "section_id": "1366235102:R:04",
      "p_current": 0.0,
-     "res_rate": 0.714,
-     "res_n": 5,
+     "res_rate": 0.727,
+     "res_n": 9,
      "prev_y": 1,
-     "prev_date": "2026-05-26",
-     "prev_age_days": 129,
-     "p_pres1": 0.74,
+     "prev_date": "2026-05-28",
+     "prev_age_days": 127,
+     "p_pres1": 0.806,
      "change_flag": 1
     },
     {
      "section_id": "1565266188:L:01",
      "p_current": 1.0,
-     "res_rate": 0.143,
-     "res_n": 5,
+     "res_rate": 0.091,
+     "res_n": 9,
      "prev_y": 0,
-     "prev_date": "2026-05-26",
-     "prev_age_days": 129,
-     "p_pres1": 0.145,
+     "prev_date": "2026-05-28",
+     "prev_age_days": 127,
+     "p_pres1": 0.132,
      "change_flag": 1
     },
     {
      "section_id": "1565266188:L:04",
      "p_current": 0.0,
-     "res_rate": 0.5,
-     "res_n": 4,
-     "prev_y": 0,
-     "prev_date": "2026-01-06",
-     "prev_age_days": 269,
-     "p_pres1": 0.349,
-     "change_flag": 0
+     "res_rate": 0.6,
+     "res_n": 8,
+     "prev_y": 1,
+     "prev_date": "2026-05-28",
+     "prev_age_days": 127,
+     "p_pres1": 0.6,
+     "change_flag": 1
     }
    ]
   },
   {
    "acquired_utc": "2026-10-14T10:48:16Z",
    "relative_orbit": "157",
-   "present_pres1": 1,
+   "present_pres1": 2,
    "present_current": 2,
    "change_flags": 0,
    "sections": [
@@ -65,33 +65,33 @@
      "section_id": "1366235102:R:04",
      "p_current": 1.0,
      "res_rate": 0.75,
-     "res_n": 6,
+     "res_n": 10,
      "prev_y": 1,
      "prev_date": "2026-10-13",
      "prev_age_days": 1,
-     "p_pres1": 0.944,
+     "p_pres1": 0.957,
      "change_flag": 0
     },
     {
      "section_id": "1565266188:L:01",
      "p_current": 1.0,
-     "res_rate": 0.25,
-     "res_n": 6,
+     "res_rate": 0.167,
+     "res_n": 10,
      "prev_y": 1,
      "prev_date": "2026-10-13",
      "prev_age_days": 1,
-     "p_pres1": 0.289,
+     "p_pres1": 0.224,
      "change_flag": 0
     },
     {
      "section_id": "1565266188:L:04",
      "p_current": 0.0,
-     "res_rate": 0.429,
-     "res_n": 5,
+     "res_rate": 0.545,
+     "res_n": 9,
      "prev_y": 0,
      "prev_date": "2026-10-13",
      "prev_age_days": 1,
-     "p_pres1": 0.252,
+     "p_pres1": 0.516,
      "change_flag": 0
     }
    ]
@@ -106,34 +106,34 @@
     {
      "section_id": "1366235102:R:04",
      "p_current": 1.0,
-     "res_rate": 0.778,
-     "res_n": 7,
+     "res_rate": 0.769,
+     "res_n": 11,
      "prev_y": 1,
      "prev_date": "2026-10-18",
      "prev_age_days": 8,
-     "p_pres1": 0.957,
+     "p_pres1": 0.965,
      "change_flag": 0
     },
     {
      "section_id": "1565266188:L:01",
      "p_current": 0.0,
-     "res_rate": 0.222,
-     "res_n": 7,
+     "res_rate": 0.154,
+     "res_n": 11,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 8,
-     "p_pres1": 0.077,
+     "p_pres1": 0.062,
      "change_flag": 0
     },
     {
      "section_id": "1565266188:L:04",
      "p_current": 1.0,
-     "res_rate": 0.375,
-     "res_n": 6,
+     "res_rate": 0.5,
+     "res_n": 10,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 8,
-     "p_pres1": 0.508,
+     "p_pres1": 0.777,
      "change_flag": 1
     }
    ]
@@ -148,34 +148,34 @@
     {
      "section_id": "1366235102:R:04",
      "p_current": 0.0,
-     "res_rate": 0.778,
-     "res_n": 7,
+     "res_rate": 0.769,
+     "res_n": 11,
      "prev_y": 1,
      "prev_date": "2026-10-18",
      "prev_age_days": 20,
-     "p_pres1": 0.841,
+     "p_pres1": 0.867,
      "change_flag": 1
     },
     {
      "section_id": "1565266188:L:01",
      "p_current": 1.0,
-     "res_rate": 0.222,
-     "res_n": 7,
+     "res_rate": 0.154,
+     "res_n": 11,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 20,
-     "p_pres1": 0.261,
+     "p_pres1": 0.219,
      "change_flag": 1
     },
     {
      "section_id": "1565266188:L:04",
      "p_current": 1.0,
-     "res_rate": 0.375,
-     "res_n": 6,
+     "res_rate": 0.5,
+     "res_n": 10,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 20,
-     "p_pres1": 0.508,
+     "p_pres1": 0.777,
      "change_flag": 1
     }
    ]
@@ -190,34 +190,34 @@
     {
      "section_id": "1366235102:R:04",
      "p_current": 0.0,
-     "res_rate": 0.778,
-     "res_n": 7,
+     "res_rate": 0.769,
+     "res_n": 11,
      "prev_y": 1,
      "prev_date": "2026-10-18",
      "prev_age_days": 32,
-     "p_pres1": 0.841,
+     "p_pres1": 0.867,
      "change_flag": 1
     },
     {
      "section_id": "1565266188:L:01",
      "p_current": 0.0,
-     "res_rate": 0.222,
-     "res_n": 7,
+     "res_rate": 0.154,
+     "res_n": 11,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 32,
-     "p_pres1": 0.077,
+     "p_pres1": 0.062,
      "change_flag": 0
     },
     {
      "section_id": "1565266188:L:04",
      "p_current": 0.0,
-     "res_rate": 0.375,
-     "res_n": 6,
+     "res_rate": 0.5,
+     "res_n": 10,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 32,
-     "p_pres1": 0.195,
+     "p_pres1": 0.449,
      "change_flag": 0
     }
    ]
@@ -232,34 +232,34 @@
     {
      "section_id": "1366235102:R:04",
      "p_current": 1.0,
-     "res_rate": 0.778,
-     "res_n": 7,
+     "res_rate": 0.769,
+     "res_n": 11,
      "prev_y": 1,
      "prev_date": "2026-10-18",
      "prev_age_days": 44,
-     "p_pres1": 0.957,
+     "p_pres1": 0.965,
      "change_flag": 0
     },
     {
      "section_id": "1565266188:L:01",
      "p_current": 0.0,
-     "res_rate": 0.222,
-     "res_n": 7,
+     "res_rate": 0.154,
+     "res_n": 11,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 44,
-     "p_pres1": 0.077,
+     "p_pres1": 0.062,
      "change_flag": 0
     },
     {
      "section_id": "1565266188:L:04",
      "p_current": 0.0,
-     "res_rate": 0.375,
-     "res_n": 6,
+     "res_rate": 0.5,
+     "res_n": 10,
      "prev_y": 0,
      "prev_date": "2026-10-18",
      "prev_age_days": 44,
-     "p_pres1": 0.195,
+     "p_pres1": 0.449,
      "change_flag": 0
     }
    ]

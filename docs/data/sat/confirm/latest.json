@@ -1,6 +1,6 @@
 {
  "version": "confirm-latest-1",
- "generated_utc": "2026-12-02T05:02:57Z",
+ "generated_utc": "2026-12-02T16:18:08Z",
  "rule_version": "confirm-v1x",
  "auto_display": false,
  "frozen_utc": "2026-11-22T00:00:00Z",
@@ -21,18 +21,21 @@
  },
  "numbers": {
   "A": {
-   "rate": null,
-   "n": 0,
-   "ci95": null,
+   "rate": 0.0,
+   "n": 2,
+   "ci95": [
+    0.0,
+    0.0
+   ],
    "basis": "shadow",
    "withheld": null
   },
   "composition": {
    "auto": 0.0,
-   "human": 0.0,
-   "pending": 0.4925,
+   "human": 0.1119,
+   "pending": 0.3545,
    "unconfirmed": 0.5075,
-   "unsure": 0.0
+   "unsure": 0.0261
   },
   "no_image_of_all": 0.1166,
   "excluded_of_all": 0.5021,
@@ -40,10 +43,10 @@
   "cells": 703,
   "states": {
    "auto": 0,
-   "human": 0,
-   "pending": 132,
+   "human": 30,
+   "pending": 95,
    "unconfirmed": 136,
-   "unsure": 0,
+   "unsure": 7,
    "no_image": 82,
    "excluded": 353
   }
@@ -223,7 +226,7 @@
      "state": "no_image",
      "date": "2026-12-01",
      "value": null,
-     "last_date": "2026-11-11",
+     "last_date": "2026-11-30",
      "last_value": 0,
      "last_source": "owner"
     },
@@ -392,8 +395,8 @@
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 0.2985,
+     "human": 0.0149,
+     "pending": 0.2836,
      "unconfirmed": 0.7015,
      "unsure": 0.0
     },
@@ -403,8 +406,8 @@
     "cells": 120,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 20,
+     "human": 1,
+     "pending": 19,
      "unconfirmed": 47,
      "unsure": 0,
      "no_image": 33,
@@ -521,12 +524,12 @@
      "kind": "coastline",
      "sector": "A1",
      "length_m": 70,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-11",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "69732009:R:08",
@@ -547,12 +550,12 @@
      "kind": "coastline",
      "sector": "A1",
      "length_m": 140,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-11",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "69732073:L:23",
@@ -599,12 +602,12 @@
      "kind": "coastline",
      "sector": "A1",
      "length_m": 140,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-11",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "69732073:L:29",
@@ -628,12 +631,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 60,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-11",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "-1:R:00",
@@ -745,20 +748,21 @@
    ],
    "sections_by_state": {
     "excluded": 4,
-    "pending": 20
+    "pending": 16,
+    "human": 4
    },
    "numbers": {
     "A": {
      "rate": null,
-     "n": 0,
+     "n": 2,
      "ci95": null,
      "basis": "shadow",
      "withheld": "升が少ない（30 升未満）"
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 0.25,
+     "human": 0.0526,
+     "pending": 0.1974,
      "unconfirmed": 0.75,
      "unsure": 0.0
     },
@@ -768,8 +772,8 @@
     "cells": 96,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 19,
+     "human": 4,
+     "pending": 15,
      "unconfirmed": 57,
      "unsure": 0,
      "no_image": 0,
@@ -915,12 +919,12 @@
      "kind": "coastline",
      "sector": "A2",
      "length_m": 140,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-21",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "1564921421:R:00",
@@ -941,12 +945,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 150,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-21",
-     "last_value": 0,
-     "last_source": "owner",
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null,
      "excluded": true,
      "excluded_reason": "berth_false",
      "excluded_note": "艦の着かない線（berth false）"
@@ -973,12 +977,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 170,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-21",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "1564921419:R:00",
@@ -1002,12 +1006,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-21",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "582517902:R:00",
@@ -1015,12 +1019,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 50,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-21",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "219848839:L:00",
@@ -1041,12 +1045,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 180,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-21",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "219848836:L:01",
@@ -1344,7 +1348,8 @@
    "sections_by_state": {
     "excluded": 6,
     "no_image": 6,
-    "pending": 26
+    "pending": 20,
+    "human": 6
    },
    "numbers": {
     "A": {
@@ -1356,8 +1361,8 @@
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 0.6579,
+     "human": 0.1316,
+     "pending": 0.5263,
      "unconfirmed": 0.3421,
      "unsure": 0.0
     },
@@ -1367,8 +1372,8 @@
     "cells": 76,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 25,
+     "human": 5,
+     "pending": 20,
      "unconfirmed": 13,
      "unsure": 0,
      "no_image": 22,
@@ -1504,12 +1509,12 @@
      "kind": "coastline",
      "sector": "A1",
      "length_m": 140,
-     "state": "pending",
+     "state": "human",
      "date": "2026-12-01",
-     "value": null,
-     "last_date": "2026-11-10",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "43251729:L:24",
@@ -1745,7 +1750,8 @@
    ],
    "sections_by_state": {
     "excluded": 16,
-    "pending": 8
+    "pending": 7,
+    "human": 1
    },
    "numbers": {
     "A": {
@@ -1757,8 +1763,8 @@
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 0.2692,
+     "human": 0.0385,
+     "pending": 0.2308,
      "unconfirmed": 0.7308,
      "unsure": 0.0
     },
@@ -1768,8 +1774,8 @@
     "cells": 96,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 7,
+     "human": 1,
+     "pending": 6,
      "unconfirmed": 19,
      "unsure": 0,
      "no_image": 2,
@@ -1942,12 +1948,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 140,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-27",
-     "value": null,
-     "last_date": "2026-11-02",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "158981836:R:12",
@@ -1955,12 +1961,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-27",
-     "value": null,
-     "last_date": "2026-11-22",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "230360728:R:02",
@@ -2115,8 +2121,9 @@
     }
    ],
    "sections_by_state": {
-    "pending": 12,
+    "pending": 10,
     "no_image": 10,
+    "human": 2,
     "excluded": 2
    },
    "numbers": {
@@ -2129,8 +2136,8 @@
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 1.0,
+     "human": 0.1667,
+     "pending": 0.8333,
      "unconfirmed": 0.0,
      "unsure": 0.0
     },
@@ -2140,8 +2147,8 @@
     "cells": 24,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 12,
+     "human": 2,
+     "pending": 10,
      "unconfirmed": 0,
      "unsure": 0,
      "no_image": 5,
@@ -2663,12 +2670,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 100,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "286601555:L:00",
@@ -2692,12 +2699,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 170,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "286601555:L:02",
@@ -2814,12 +2821,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 150,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "286601560:R:00",
@@ -2827,12 +2834,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 70,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 0,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "286601551:L:00",
@@ -2869,9 +2876,9 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 220,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
+     "value": 0,
      "last_date": null,
      "last_value": null,
      "last_source": null
@@ -2940,7 +2947,7 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 110,
-     "state": "pending",
+     "state": "unsure",
      "date": "2026-11-30",
      "value": null,
      "last_date": null,
@@ -3014,7 +3021,9 @@
    ],
    "sections_by_state": {
     "excluded": 13,
-    "pending": 15
+    "human": 5,
+    "pending": 9,
+    "unsure": 1
    },
    "numbers": {
     "A": {
@@ -3026,10 +3035,10 @@
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 1.0,
+     "human": 0.3571,
+     "pending": 0.5714,
      "unconfirmed": 0.0,
-     "unsure": 0.0
+     "unsure": 0.0714
     },
     "no_image_of_all": 0.0,
     "excluded_of_all": 0.5,
@@ -3037,10 +3046,10 @@
     "cells": 28,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 14,
+     "human": 5,
+     "pending": 8,
      "unconfirmed": 0,
-     "unsure": 0,
+     "unsure": 1,
      "no_image": 0,
      "excluded": 14
     }
@@ -3071,12 +3080,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 140,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "1237478050:R:02",
@@ -3113,12 +3122,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 140,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "1446940001:L:00",
@@ -3126,12 +3135,12 @@
      "kind": "pier",
      "sector": "A1",
      "length_m": 220,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 0,
-     "last_source": "owner",
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null,
      "excluded": true,
      "excluded_reason": "berth_false",
      "excluded_note": "艦の着かない線（berth false）"
@@ -3219,12 +3228,12 @@
      "kind": "pier",
      "sector": "A2",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-30",
-     "value": null,
-     "last_date": "2026-11-20",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "351277054:L:04",
@@ -3463,8 +3472,9 @@
    ],
    "sections_by_state": {
     "excluded": 15,
-    "pending": 5,
-    "no_image": 7
+    "human": 4,
+    "no_image": 7,
+    "pending": 1
    },
    "numbers": {
     "A": {
@@ -3476,8 +3486,8 @@
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 1.0,
+     "human": 0.75,
+     "pending": 0.25,
      "unconfirmed": 0.0,
      "unsure": 0.0
     },
@@ -3487,8 +3497,8 @@
     "cells": 54,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 4,
+     "human": 3,
+     "pending": 1,
      "unconfirmed": 0,
      "unsure": 0,
      "no_image": 10,
@@ -3681,9 +3691,9 @@
      "kind": "coastline",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
+     "value": 0,
      "last_date": null,
      "last_value": null,
      "last_source": null
@@ -4920,9 +4930,9 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
+     "value": 0,
      "last_date": null,
      "last_value": null,
      "last_source": null
@@ -4933,7 +4943,7 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "unsure",
      "date": "2026-11-29",
      "value": null,
      "last_date": "2026-11-17",
@@ -4946,9 +4956,9 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 170,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
+     "value": 1,
      "last_date": null,
      "last_value": null,
      "last_source": null
@@ -4959,12 +4969,12 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
-     "last_date": "2026-11-17",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "218405149:R:16",
@@ -4972,7 +4982,7 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "unsure",
      "date": "2026-11-29",
      "value": null,
      "last_date": "2026-11-17",
@@ -4985,7 +4995,7 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "unsure",
      "date": "2026-11-29",
      "value": null,
      "last_date": "2026-11-17",
@@ -5075,12 +5085,12 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 120,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
-     "last_date": "2026-11-17",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "218404500:R:01",
@@ -5242,12 +5252,12 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 170,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
-     "last_date": "2026-11-17",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 0,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "218404500:R:12",
@@ -5268,9 +5278,9 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
+     "value": 0,
      "last_date": null,
      "last_value": null,
      "last_source": null
@@ -5294,7 +5304,7 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "unsure",
      "date": "2026-11-29",
      "value": null,
      "last_date": null,
@@ -5320,9 +5330,9 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
+     "value": 1,
      "last_date": null,
      "last_value": null,
      "last_source": null
@@ -5333,7 +5343,7 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "unsure",
      "date": "2026-11-29",
      "value": null,
      "last_date": null,
@@ -5583,12 +5593,12 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 160,
-     "state": "pending",
+     "state": "human",
      "date": "2026-11-29",
-     "value": null,
-     "last_date": "2026-11-02",
-     "last_value": 1,
-     "last_source": "owner"
+     "value": 1,
+     "last_date": null,
+     "last_value": null,
+     "last_source": null
     },
     {
      "id": "218404499:R:01",
@@ -5747,7 +5757,7 @@
      "kind": "pier",
      "sector": "A",
      "length_m": 110,
-     "state": "pending",
+     "state": "unsure",
      "date": "2026-11-29",
      "value": null,
      "last_date": "2026-11-02",
@@ -6321,8 +6331,10 @@
    ],
    "sections_by_state": {
     "excluded": 128,
-    "pending": 32,
-    "no_image": 22
+    "human": 9,
+    "pending": 17,
+    "no_image": 22,
+    "unsure": 6
    },
    "numbers": {
     "A": {
@@ -6334,10 +6346,10 @@
     },
     "composition": {
      "auto": 0.0,
-     "human": 0.0,
-     "pending": 1.0,
+     "human": 0.2903,
+     "pending": 0.5161,
      "unconfirmed": 0.0,
-     "unsure": 0.0
+     "unsure": 0.1935
     },
     "no_image_of_all": 0.0,
     "excluded_of_all": 0.8297,
@@ -6345,10 +6357,10 @@
     "cells": 182,
     "states": {
      "auto": 0,
-     "human": 0,
-     "pending": 31,
+     "human": 9,
+     "pending": 16,
      "unconfirmed": 0,
-     "unsure": 0,
+     "unsure": 6,
      "no_image": 0,
      "excluded": 151
     }
