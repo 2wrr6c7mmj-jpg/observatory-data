@@ -1,0 +1,20 @@
+name: mil.ru navigational warnings probe
+# 読み取り専用の一度きりの確認（2026-12-02）：GitHub の実行環境から、ロシア国防省の航行警報のページ
+# （NAVAREA XIII・ПРИП）に届くか。robots.txt を確かめ、届けば各ページを 1 回だけ読み、結果を注釈に出す。
+# probe/mil-ru-* への push でだけ動く。何も書き込まない。
+on:
+  push:
+    branches: ['probe/mil-ru-*']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reach mil.ru once
+        run: python -m tools.mil_ru_probe
