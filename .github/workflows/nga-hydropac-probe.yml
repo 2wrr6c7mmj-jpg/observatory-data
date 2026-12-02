@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - name: Compare name resolution (shell vs Node)
         run: |
-          set -u
+          set +e
           mkdir -p probe-out/nga
           o=probe-out/nga/dns.txt; : > $o
           { echo "== ahostsv4"; getent ahostsv4 msi.nga.mil; echo "== ahostsv6"; getent ahostsv6 msi.nga.mil;
