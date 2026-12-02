@@ -29,6 +29,21 @@ OWN = {"CN": "中国", "RU": "ロシア", "KP": "北朝鮮"}
 KINDS = {"firing", "exercise", "military"}
 FAR = {"hawaii", "australia-north", "australia", "indonesia", "southeast-asia", "bay-of-bengal", "india", "indian-ocean",
        "russia", "north-pacific", "other"}
+# 中国の海事局の名前（簡体字）を日本の字にする。市名・省名の字だけを対応させ、名前は字ごとに直す。
+# 収集した海事局名（航行警報の発出元）に出る簡体字を全部入れてある。表にない字はそのまま残る。
+MSA_CHARS = {"连": "連", "岛": "島", "澜": "瀾", "芦": "蘆", "宁": "寧", "亚": "亜", "盐": "塩", "烟": "煙", "头": "頭",
+             "东": "東", "营": "営", "阳": "陽", "广": "広", "门": "門", "钦": "欽", "盘": "盤", "锦": "錦", "潍": "濰",
+             "揭": "掲", "庆": "慶", "龙": "龍", "黑": "黒", "运": "運", "输": "輸", "华": "華"}
+MSA_TABLE = str.maketrans(MSA_CHARS)
+
+
+def ja_msa(name):
+    """発出元の名前の簡体字を日本の字にする（连云港海事局 → 連雲港海事局）。「云」は雲の簡体字で、「连云港」の中だけ直す。"""
+    if not name:
+        return name
+    return name.replace("连云港", "連雲港").translate(MSA_TABLE)
+
+
 NOT_EXERCISE = re.compile(r"事故|死傷|殉職|墜落|災害派遣|防災|医療活動|救難|捜索|爆発事故")
 
 
@@ -71,7 +86,7 @@ def _windows(n: dict) -> list[list[str]]:
 
 def _notice_out(n: dict) -> dict:
     w = _windows(n)
-    return {"key": n["key"], "id": n["id"], "issuer": n["issuer"].get("name") or n["issuer"].get("code"), "country": n["issuer"].get("country"),
+    return {"key": n["key"], "id": n["id"], "issuer": ja_msa(n["issuer"].get("name")) or n["issuer"].get("code"), "country": n["issuer"].get("country"),
             "category": n["category"], "start_utc": n["valid"].get("start_utc"), "end_utc": n["valid"].get("end_utc"),
             **({"periods": w} if w else {}),
             "polygons": [s["points"] for s in n["area"]["shapes"] if s.get("kind") == "polygon"],
@@ -135,7 +150,7 @@ def notices_part(notices: list[dict], today: date) -> list[dict]:
         cc = g[0]["issuer"].get("country")
         cats = sorted({n["category"] for n in g}, key=["firing", "exercise", "military"].index)
         word = {"firing": "射撃", "exercise": "演習", "military": "軍事活動"}[cats[0]]
-        out.append({"id": "notice:" + g[0]["key"], "kind": "notice", "name": f"{word}（{g[0]['issuer'].get('name') or g[0]['issuer'].get('code') or OWN[cc]}）",
+        out.append({"id": "notice:" + g[0]["key"], "kind": "notice", "name": f"{word}（{ja_msa(g[0]['issuer'].get('name')) or g[0]['issuer'].get('code') or OWN[cc]}）",
                     "countries": [OWN[cc]], "start": min(starts).isoformat() if starts else None, "end": max(ends).isoformat() if ends else None,
                     "lat": round(sum(c[0] for c in cs) / len(cs), 2), "lon": round(sum(c[1] for c in cs) / len(cs), 2),
                     "region": None, "notices": [_notice_out(n) for n in g][:12]})
