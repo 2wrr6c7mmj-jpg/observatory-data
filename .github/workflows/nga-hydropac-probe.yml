@@ -25,6 +25,8 @@ jobs:
           o=probe-out/nga/dns.txt; : > $o
           { echo "== ahostsv4"; getent ahostsv4 msi.nga.mil; echo "== ahostsv6"; getent ahostsv6 msi.nga.mil;
             echo "== dig A"; dig +short A msi.nga.mil; echo "== dig AAAA"; dig +short AAAA msi.nga.mil;
+            for r in 8.8.8.8 1.1.1.1 9.9.9.9; do echo "== dig @$r"; dig +short +time=5 @$r A msi.nga.mil; dig +short +time=5 @$r CNAME msi.nga.mil; done;
+            echo "== NS nga.mil"; dig +short +time=5 @8.8.8.8 NS nga.mil;
             echo "== ip -6 addr"; ip -6 addr show scope global;
             echo "== curl -4"; curl -4 -sS -o /dev/null -w '%{http_code}\n' --max-time 30 https://msi.nga.mil/apology_objects/DailyMemPAC.txt;
             echo "== curl -6"; curl -6 -sS -o /dev/null -w '%{http_code}\n' --max-time 30 https://msi.nga.mil/apology_objects/DailyMemPAC.txt; } >> $o 2>&1
