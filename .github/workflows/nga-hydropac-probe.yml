@@ -1,5 +1,5 @@
 name: nga-hydropac-probe
-# 一度だけの確かめ：GitHub の実行環境で、ロシア AIP の抜き出し（aip-ru/update.py）が端から端まで動くか。
+# 一度だけの確かめ：caica.ru の PDF に条件付き GET（Last-Modified・ETag）が効くか。
 # 結果は probe ブランチの probe-out/caica/ に置く。要求は数秒おきに少数（メニュー 1 件と ENR の PDF 数件）。
 on:
   push:
@@ -15,19 +15,32 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Run the Russian AIP extract end to end
+      - name: HTTP validators of caica.ru
         run: |
           set +e
-          sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1
-          mkdir -p probe-out/caica/run
-          start=$(date +%s)
-          python3 aip-ru/update.py --dir probe-out/caica/run --force > probe-out/caica/run.txt 2>&1; echo "exit=$? seconds=$(( $(date +%s) - start ))" >> probe-out/caica/run.txt
-          pdftotext -v 2>&1 | head -1 >> probe-out/caica/run.txt
-          cat probe-out/caica/run.txt
+          mkdir -p probe-out/caica
+          o=probe-out/caica/headers.txt; : > $o
+          B=https://www.caica.ru/common/AirInter/validaip
+          for p in aip/enr/enr4/enr4.1.pdf aip/enr/enr5/enr5.5.pdf html/menueng.htm; do
+            echo "== HEAD $p" >> $o
+            curl -sSI --max-time 60 "$B/$p" >> $o 2>&1; sleep 3
+          done
+          lm=$(curl -sSI --max-time 60 "$B/aip/enr/enr4/enr4.1.pdf" | awk -F': ' 'tolower($1)=="last-modified"{print $2}' | tr -d '\r')
+          et=$(curl -sSI --max-time 60 "$B/aip/enr/enr4/enr4.1.pdf" | awk -F': ' 'tolower($1)=="etag"{print $2}' | tr -d '\r')
+          echo "lm=[$lm] etag=[$et]" >> $o
+          sleep 3
+          echo "== conditional If-Modified-Since: $(curl -sS -o /dev/null -w '%{http_code} %{size_download}' --max-time 60 -H "If-Modified-Since: $lm" "$B/aip/enr/enr4/enr4.1.pdf")" >> $o
+          sleep 3
+          echo "== conditional If-None-Match: $(curl -sS -o /dev/null -w '%{http_code} %{size_download}' --max-time 60 -H "If-None-Match: $et" "$B/aip/enr/enr4/enr4.1.pdf")" >> $o
+          sleep 3
+          curl -sS --max-time 60 "$B/html/menueng.htm" -o /tmp/m.htm
+          grep -o 'amdt/[^"]*' /tmp/m.htm | head -20 >> $o
+          grep -o -i 'AIRAC[^"<]\{0,80\}' /tmp/m.htm | head -10 >> $o
+          cat $o
       - name: Commit results to the probe branch
         run: |
           git config user.name "probe"
           git config user.email "probe@users.noreply.github.com"
           git add probe-out/caica
-          git commit -q -m "probe: caica.ru reach" || exit 0
+          git commit -q -m "probe: caica.ru validators" || exit 0
           for i in 1 2 3; do git push -q origin HEAD:${GITHUB_REF_NAME} && break; git pull -q --no-rebase origin ${GITHUB_REF_NAME}; done
