@@ -1,0 +1,55 @@
+== HEAD aip/enr/enr4/enr4.1.pdf
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 16:36:00 GMT
+Server: Apache
+Last-Modified: Tue, 06 Oct 2026 09:33:26 GMT
+ETag: "57f36-65d28b0cf1fca"
+Accept-Ranges: bytes
+Content-Length: 360246
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self' *.google.com *.gstatic.com *.googleapis.com https://maxcdn.bootstrapcdn.com/bootstrap/ data: blob: *.google.com *.googleapis.com *.gstatic.com; style-src 'self' https://maxcdn.bootstrapcdn.com/bootstrap/ 'unsafe-inline' 'self' *.google.com *.googleapis.com; script-src 'self' *.jquery.com *.google.com *.gstatic.com *.googleapis.com 'unsafe-inline' *.googleapis.com *.google.com;
+Content-Type: application/pdf
+
+== HEAD aip/enr/enr5/enr5.5.pdf
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 16:36:04 GMT
+Server: Apache
+Last-Modified: Fri, 07 Aug 2026 10:58:53 GMT
+ETag: "b2ea7-65872e3e4b346"
+Accept-Ranges: bytes
+Content-Length: 732839
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self' *.google.com *.gstatic.com *.googleapis.com https://maxcdn.bootstrapcdn.com/bootstrap/ data: blob: *.google.com *.googleapis.com *.gstatic.com; style-src 'self' https://maxcdn.bootstrapcdn.com/bootstrap/ 'unsafe-inline' 'self' *.google.com *.googleapis.com; script-src 'self' *.jquery.com *.google.com *.gstatic.com *.googleapis.com 'unsafe-inline' *.googleapis.com *.google.com;
+Content-Type: application/pdf
+
+== HEAD html/menueng.htm
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 16:36:07 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self' *.google.com *.gstatic.com *.googleapis.com https://maxcdn.bootstrapcdn.com/bootstrap/ data: blob: *.google.com *.googleapis.com *.gstatic.com; style-src 'self' https://maxcdn.bootstrapcdn.com/bootstrap/ 'unsafe-inline' 'self' *.google.com *.googleapis.com; script-src 'self' *.jquery.com *.google.com *.gstatic.com *.googleapis.com 'unsafe-inline' *.googleapis.com *.google.com;
+Content-Type: text/html; charset=windows-1251
+
+lm=[Tue, 06 Oct 2026 09:33:26 GMT] etag=["57f36-65d28b0cf1fca"]
+== conditional If-Modified-Since: 304 0
+== conditional If-None-Match: 304 0
+amdt/0-amdt-gen,enr-13-26.pdf
+amdt/1-ad2-rus-uhma-001-002.pdf
+amdt/1-ad2-rus-uhma-003-004.pdf
+amdt/1-ad2-rus-uhma-005-006.pdf
+amdt/1-ad2-rus-uhma-007-008.pdf
+amdt/1-ad2-rus-uhma-011-012.pdf
+amdt/1-ad2-rus-uhma-013-014.pdf
+amdt/1-ad2-rus-uhma-015-016.pdf
+amdt/1-ad2-rus-uhma-031.pdf
+amdt/1-ad2-rus-uhma-031_1.pdf
+amdt/1-ad2-rus-uhma-033.pdf
+amdt/1-ad2-rus-uhma-039.pdf
+amdt/1-ad2-rus-uhma-040-1.pdf
+amdt/1-ad2-rus-uhma-040.pdf
+amdt/1-ad2-rus-uhma-057.pdf
+amdt/1-ad2-rus-uhma-057_1.pdf
+amdt/1-ad2-rus-uhma-059-060.pdf
+amdt/1-ad2-rus-uhma-069.pdf
+amdt/1-ad2-rus-uhma-070.pdf
+amdt/1-ad2-rus-uhma-087.pdf
