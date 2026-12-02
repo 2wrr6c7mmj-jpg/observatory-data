@@ -95,7 +95,7 @@ GIT_ADD_RE = re.compile(r"\bgit\s+add\b([^\n;&|]*)")
 TEXT_EXT = (".yml", ".yaml", ".sh", ".py", ".mjs", ".js", ".ts", ".tsx", ".cjs", ".jsonc")
 DEFAULT_SCAN_EXCLUDE = ["tests/**", "**/tests/**", "**/test/**", "**/*.test.mjs", "**/*.test.js", "**/*.test.ts",
                         "**/fixtures/**", "docs/**", "**/node_modules/**", "**/*.md", "**/__pycache__/**",
-                        "probe-raw/**", "**/vendor/**"]
+                        "probe-raw/**", "**/vendor/**", "ops/**"]  # ops/ は正本と生成物（URL を書いている）
 
 
 # ------------------------------------------------------------------ 道具
