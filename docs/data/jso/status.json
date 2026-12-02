@@ -1,12 +1,12 @@
 {
- "built_utc": "2026-12-02T06:42:10Z",
- "releases": 1594,
+ "built_utc": "2026-12-02T11:47:38Z",
+ "releases": 1595,
  "first_release": "2007-07-04",
  "last_release": "2026-12-02",
- "passages": 1042,
+ "passages": 1043,
  "by_nation": {
   "CN": 558,
-  "RU": 465,
+  "RU": 466,
   "CNRU": 19
  },
  "inferred_strait": 76,
