@@ -1,0 +1,23 @@
+== ahostsv4
+== ahostsv6
+== dig A
+== dig AAAA
+;; communications error to 127.0.0.53#53: timed out
+;; communications error to 127.0.0.53#53: timed out
+== ip -6 addr
+== curl -4
+curl: (6) Could not resolve host: msi.nga.mil
+000
+== curl -6
+curl: (6) Could not resolve host: msi.nga.mil
+000
+lookup {} ERR EAI_AGAIN
+lookup {"family":4} ERR ENOTFOUND
+lookup {"family":6} ERR EAI_AGAIN
+lookup {"all":true} ERR EAI_AGAIN
+lookup {"hints":32} ERR EAI_AGAIN
+resolve4 ERR ESERVFAIL
+resolve6 ERR ESERVFAIL
+fetch ERR EAI_AGAIN
+fetch ERR EAI_AGAIN
+fetch ERR EAI_AGAIN
