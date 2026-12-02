@@ -1,0 +1,109 @@
+{
+ "note": "同じく board.json の告知（LYG153 は座標 8 点で区域なし、E4077 は座標 2 点）",
+ "items": [
+  {
+   "kind": "notice",
+   "id": "notice:x",
+   "notices": [
+    {
+     "key": "maritime:LYG153/2026",
+     "id": "LYG153/2026",
+     "issuer": "連雲港海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-11-01T21:00:00Z",
+     "end_utc": "2026-12-13T10:30:00Z",
+     "polygons": [],
+     "text": "LYG153/26 SOUTH YELLOW SEA MILITARY ACTIVITIES IN AREA A BOUNDED BY THE LINES JOINING 34-55.500N 119-14.900E, 34-55.500N 119-17.100E, 34-52.800N 119-17.100E AND 34-52.800N 119-14.900E AND AREA B BOUNDED BY THE LINES JOINING 34-56.696N 119-26.684E, 34-56.404N 119-32.558E, 34-54.583N 119-32.636E AND 34-53.606N 119-26.936E 2100UTC TO 1030UTC DAILY FROM 1 NOV TO 12 DEC. ENTERING PROHIBITED. LIANYUNGANG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/4b4bf4201dd4e1ae.html",
+     "location": null
+    },
+    {
+     "key": "maritime:LN426/2026",
+     "id": "LN426/2026",
+     "issuer": "葫芦島海事局",
+     "country": "CN",
+     "category": "military",
+     "start_utc": "2026-11-28T10:00:00Z",
+     "end_utc": "2026-12-04T16:00:00Z",
+     "polygons": [
+      [
+       [
+        40.2292,
+        120.7455
+       ],
+       [
+        40.2103,
+        120.7543
+       ],
+       [
+        40.1983,
+        120.7457
+       ],
+       [
+        40.21,
+        120.7317
+       ]
+      ]
+     ],
+     "text": "LN426/26 BOHAI SEA MILITARY MISSIONS IN AREA BOUNDED BY THE LINES JOINING 40-13.75N 120-44.73E,40-12.62N 120-45.26E,40-11.90N 120-44.74E AND 40-12.60N 120-43.90E FROM 281000UTC NOV TO 041600UTC DEC.ENTERING PROHIBITED.LIAONING MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/60587dded2c44d02.html",
+     "location": null
+    },
+    {
+     "key": "aviation:P5772/26",
+     "id": "P5772/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "exercise",
+     "start_utc": "2026-11-30T22:00:00Z",
+     "end_utc": "2026-12-24T13:00:00Z",
+     "polygons": [
+      [
+       [
+        25.95,
+        127.3333
+       ],
+       [
+        25.9,
+        127.5
+       ],
+       [
+        25.5,
+        127.5
+       ],
+       [
+        25.5,
+        126.5
+       ],
+       [
+        25.95,
+        126.5
+       ],
+       [
+        25.95,
+        127.3333
+       ]
+      ]
+     ],
+     "text": "P5772/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/020/2543N12700E031\r\nA)RJJJ B)2611302200 C)2612241300\r\nD)30-DEC 03 06-10 13-17 20-23 2200/1300\r\nE)SAR TRNG :\r\n1.AREA    : BOUNDED BY FLW POINTS\r\n255700N1272000E - 255400N1273000E - 253000N1273000E - 253000N1263000E\r\n- 255700N1263000E - 255700N1272000E\r\n(THE-HIGH-SEAS AROUND OKINAWA)\r\n2.ACFT    : H60 X 3,H25B X 2\r\n3.DROPPING: DROPPING ACFT PARACHUTE FLARE X 10\r\n            ACFT FLARE X 60\r\n            ACFT SMOKE AND ILLUMINATION SIGNAL X 5\r\n            MARINE LOCATION MARKER X 3\r\n            SEA MARKER X 3\r\n4.RMK     : SOURCE/JSDF-A(ROAH)\r\n            NAHA RESCUE TEL 098-857-1191(EXTENSION:3805)\r\nF)SFC G)2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:E4077/26",
+     "id": "E4077/26",
+     "issuer": "RKRR",
+     "country": "KR",
+     "category": "danger_area",
+     "start_utc": "2026-09-30T21:00:00Z",
+     "end_utc": "2026-12-31T14:59:00Z",
+     "polygons": [],
+     "text": "E4077/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/000/015/3424N12617E005\r\nA)RKRR B)2609302100 C)2612311459\r\nD)SEP 30 2100-2359, OCT 01-31 0000-0200 0400-1459 2100-2359, NOV \r\n01-30 0000-0200 0400-1459 2100-2359, DEC 01-30 0000-0200 0400-1459 \r\n2100-2359, 31 0000-0200 0400-1459\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nA CIRCLE RADIUS 4NM CENTERED ON 342350N1261636E\r\nF)SFC G)1500FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RKRR"
+    }
+   ]
+  }
+ ]
+}

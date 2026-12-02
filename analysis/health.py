@@ -875,6 +875,156 @@ def check_workflows(now: datetime, repo: Path, fetch) -> list[dict]:
 
 # ------------------------------------------------------------------ 全体
 
+# ------------------------------------------------------------------ 採点（quality の節）
+# 2部 設計「正解と採点」（2026-12-03）§5・§1.2。正解の要らない確かめ（不変条件）で、外れは「候補」。
+# 源の状態（sources・state）には混ぜず、health.json の quality の節に別の state で出す。
+
+QUALITY_LIST_MAX = 20
+# 事故・災害の語（E2）。exercises/board.py の NOT_EXERCISE は掲示から外す語で、こちらは事象の種類の誤りを拾う。
+ACCIDENT_RE = re.compile(r"事故|爆発|死傷|墜落|accident|crash", re.I)
+EXERCISE_KINDS = {"exercise", "live_fire"}
+# 告知の本文の緯度（E3）：34-55.500N・38-46N・34°55.5′N・3455N・345530N・北纬34°。Q 行は除いてから数える。
+LAT_RE = re.compile(r"""(?<![\d.])(?:
+    \d{1,2}\s*[-°]\s*\d{1,2}(?:\.\d+)?\s*['′]?(?:\s*\d{1,2}(?:\.\d+)?\s*["″])?\s*[NS]
+  | \d{4}(?:\d{2})?(?:\.\d+)?\s?[NS]
+)(?![A-Za-z])""", re.X)
+LAT_CN_RE = re.compile(r"北纬\s*\d{1,2}\s*[°度]")
+Q_LINE_RE = re.compile(r"Q\)\s*\S+")
+
+
+def _jst_day(ms) -> date | None:
+    if not isinstance(ms, (int, float)) or ms <= 0:
+        return None
+    return datetime.fromtimestamp(ms / 1000, JST).date()
+
+
+def _iso_day(s) -> date | None:
+    try:
+        return date.fromisoformat(str(s)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def notice_latitudes(text: str) -> int:
+    """告知の本文の座標の数（緯度の数で数える。Q 行の中心は除く）。"""
+    t = Q_LINE_RE.sub(" ", text or "")
+    return len(LAT_RE.findall(t)) + len(LAT_CN_RE.findall(t))
+
+
+def _scope_out() -> set[str]:
+    try:
+        from exercises.regions import OUT_OF_SCOPE
+        return set(OUT_OF_SCOPE)
+    except Exception:   # 演習の部品が読めなくても監視は続ける（標準ライブラリだけで動く）
+        return {"bay-of-bengal", "india", "indian-ocean", "russia", "us-mainland", "other"}
+
+
+def check_exercises_quality(data: Path) -> dict:
+    """演習の不変条件 E1〜E4（current.json の事象と board.json の告知）。
+
+    E1 状態が完了なのに開始が最初の報道より後／開始が最初の報道より 180 日以上先
+    E2 事故・災害の語（事故・爆発・死傷・墜落・accident・crash）が見出し・名前・内容にあるのに種類が演習（exercise・live_fire）
+    E3 告知の本文に 3 点以上の座標があるのに polygons が空
+    E4 対象の地域の外（exercises/regions.py の OUT_OF_SCOPE）
+    """
+    out = {"state": "ok", "reasons": [], "events": None, "notices": None,
+           "checks": {k: {"count": 0, "items": []} for k in ("E1", "E2", "E3", "E4")}}
+    checks = out["checks"]
+
+    def hit(k: str, iid, detail: str):
+        checks[k]["count"] += 1
+        if len(checks[k]["items"]) < QUALITY_LIST_MAX:
+            checks[k]["items"].append({"id": iid, "detail": detail})
+
+    try:
+        cur = load_json(data / "exercises" / "current.json")
+        events = cur.get("events") if isinstance(cur, dict) else None
+        if not isinstance(events, list):
+            raise Unreadable("exercises/current.json に events が無い")
+    except Unreadable as e:
+        out["state"] = "unknown"
+        out["reasons"].append({"level": "info", "code": "unreadable", "text": str(e)})
+        return out
+    out["events"] = len(events)
+    scope_out = _scope_out()
+    for ev in events:
+        if not isinstance(ev, dict):
+            continue
+        iid = ev.get("id")
+        first, start = _jst_day(ev.get("firstReported")), _iso_day(ev.get("start"))
+        if first and start:
+            if ev.get("status") == "completed" and start > first:
+                hit("E1", iid, f"完了なのに開始 {start} が最初の報道 {first} より後")
+            elif (start - first).days >= 180:
+                hit("E1", iid, f"開始 {start} が最初の報道 {first} より {(start - first).days} 日先")
+        if ev.get("kind") in EXERCISE_KINDS:
+            words = " ".join(str(ev.get(k) or "") for k in ("titleJa", "name", "content"))
+            m = ACCIDENT_RE.search(words)
+            if m:
+                hit("E2", iid, f"「{m.group(0)}」があるのに種類が {ev.get('kind')}：{ev.get('titleJa') or ev.get('name')}")
+        if ev.get("region") in scope_out:
+            hit("E4", iid, f"地域 {ev.get('region')} は対象の外")
+
+    try:
+        board = load_json(data / "exercises" / "board.json")
+        items = board.get("items") if isinstance(board, dict) else None
+        if not isinstance(items, list):
+            raise Unreadable("exercises/board.json に items が無い")
+    except Unreadable as e:
+        out["reasons"].append({"level": "info", "code": "unreadable", "text": str(e)})
+        items = None
+    if items is not None:
+        seen = set()
+        for it in items:
+            for n in (it.get("notices") or []) if isinstance(it, dict) else []:
+                key = n.get("key") or n.get("id")
+                if key in seen:
+                    continue
+                seen.add(key)
+                k = notice_latitudes(n.get("text") or "")
+                if k >= 3 and not n.get("polygons"):
+                    hit("E3", n.get("id") or key, f"本文の座標 {k} 点、区域なし（{n.get('issuer') or ''}）")
+        out["notices"] = len(seen)
+
+    for k in ("E1", "E2", "E3"):
+        c = checks[k]
+        if c["count"]:
+            ids = "、".join(str(x["id"]) for x in c["items"][:10])
+            out["reasons"].append({"level": "warn", "code": f"{k}_hit", "text": f"演習の {k} が {c['count']} 件：{ids}"})
+    out["state"] = worst(r["level"] for r in out["reasons"]) if out["state"] != "unknown" else "unknown"
+    return out
+
+
+def sat_presence_quality(data: Path) -> dict:
+    """衛星の在・不在の評価（sat/eval/presence.json）の数字を写す（50 m 以上、標本内・標本外）。"""
+    try:
+        p = load_json(data / "sat" / "eval" / "presence.json")
+        total = p["total"]
+    except (Unreadable, KeyError, TypeError) as e:
+        return {"state": "unknown", "reasons": [{"level": "info", "code": "unreadable", "text": str(e)}]}
+    keys = ("n", "recall", "precision", "accuracy", "brier", "auc")
+
+    def pick(block):
+        m = (block or {}).get("min50") or {}
+        return {k: m.get(k) for k in keys}
+    return {"state": "ok", "reasons": [], "version": p.get("version"), "generated_utc": p.get("generated_utc"),
+            "truth": p.get("truth"), "min_length_m": p.get("min_length_m"),
+            "in_sample": pick(total.get("in_sample")), "out_of_sample": pick(total.get("out_of_sample"))}
+
+
+def build_quality(data: Path) -> dict:
+    ex = check_exercises_quality(data)
+    sat = sat_presence_quality(data)
+    states = [s for s in (ex["state"], sat["state"]) if s != "unknown"]
+    return {
+        "state": worst(states) if states else "unknown",
+        "note": "正解の要らない確かめ（不変条件）の外れの件数。外れは候補で、源の状態（sources）には混ぜない。"
+                "E1〜E3 が 1 件以上で warn。衛星は sat/eval/presence.json の写し（50 m 以上）",
+        "exercises": ex,
+        "sat_presence": sat,
+    }
+
+
 def credits(data: Path, sat_detail: dict) -> list[str]:
     out = []
     if sat_detail.get("credit"):
@@ -925,6 +1075,7 @@ def build(now: datetime | None = None, data: Path = DATA, repo: Path = ROOT, fet
         "workflows": workflows,
         "sat": sat_block,
         "credits": credits(data, sat_detail),
+        "quality": build_quality(data),
     }
 
 
@@ -938,6 +1089,10 @@ def annotations(h: dict) -> list[str]:
                 cmd = {"alert": "error", "warn": "warning"}.get(r["level"])
                 if cmd:
                     lines.append(f"::{cmd} title=health {it[key]} ({r['level'].upper()})::{esc(r['text'])}")
+    for part in ("exercises", "sat_presence"):
+        for r in ((h.get("quality") or {}).get(part) or {}).get("reasons") or []:
+            if r.get("level") == "warn":
+                lines.append(f"::warning title=health quality {part}::{esc(r['text'])}")
     s = h["summary"]
     lines.append(f"::notice title=health summary::state={h['state']} OK {s['ok']}・WARN {s['warn']}・ALERT {s['alert']}"
                  f"・HALT {s['halt']}・INFO {s['info']}・未確認 {s['unknown']}")
