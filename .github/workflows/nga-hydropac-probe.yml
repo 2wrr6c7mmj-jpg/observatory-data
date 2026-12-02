@@ -1,6 +1,6 @@
 name: nga-hydropac-probe
-# 一度だけの確かめ：GitHub の実行環境（米国）から、航行警報の取得元の候補に届くか。
-# 結果は probe ブランチの probe-out/navsrc/ に置く。1 サイトへの要求は数秒おきに少数。
+# 一度だけの確かめ：GitHub の実行環境（米国）から、ロシア AIP の公開元（caica.ru）に届くか。
+# 結果は probe ブランチの probe-out/caica/ に置く。要求は数秒おきに少数（メニュー 1 件と ENR の PDF 数件）。
 on:
   push:
     branches: ['probe/nga-hydropac']
@@ -12,28 +12,35 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Measure name resolution over time
+      - name: Reach caica.ru
         run: |
           set +e
-          mkdir -p probe-out/nga
-          o=probe-out/nga/dns-series.txt; : > $o
-          for i in $(seq 1 40); do
-            ip=$(getent ahostsv4 msi.nga.mil | awk 'NR==1{print $1}')
-            g=$(dig +short +time=3 +tries=1 @8.8.8.8 A msi.nga.mil | tail -1)
-            code=-; [ -n "$ip" ] && code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://msi.nga.mil/apology_objects/DailyMemPAC.txt)
-            echo "$(date -u +%T) sys=${ip:-FAIL} google=${g:-FAIL} http=$code" | tee -a $o
-            sleep 25
+          mkdir -p probe-out/caica
+          o=probe-out/caica/reach.txt; : > $o
+          B=https://www.caica.ru/common/AirInter/validaip
+          echo "runner: $(date -u +%FT%TZ)" | tee -a $o
+          echo "dns: $(getent ahostsv4 www.caica.ru | awk 'NR==1{print $1}')" | tee -a $o
+          for u in "$B/html/menueng.htm" "$B/menu_eng.htm" "$B/" "https://www.caica.ru/" ; do
+            r=$(curl -sS -o /tmp/body -w '%{http_code} %{size_download} %{time_total} %{content_type}' --max-time 60 "$u" 2>&1)
+            echo "GET $u -> $r" | tee -a $o
+            head -c 300 /tmp/body | tr -d '\r' | tr '\n' ' ' | sed 's/^/  body: /' | tee -a $o; echo | tee -a $o
+            sleep 3
           done
+          for p in aip/enr/enr5/enr5.1.pdf aip/enr/enr4/enr4.4.pdf aip/enr/enr4/enr4.1.pdf aip/enr/enr5/enr5.5.pdf aip/enr/enr3/enr3.3.pdf; do
+            r=$(curl -sS -o /tmp/f.pdf -w '%{http_code} %{size_download} %{time_total} %{content_type}' --max-time 300 "$B/$p" 2>&1)
+            echo "GET $p -> $r magic=$(head -c 5 /tmp/f.pdf | tr -dc 'A-Z%-')" | tee -a $o
+            sleep 3
+          done
+          sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1
+          pdftotext -layout /tmp/f.pdf /tmp/f.txt && grep -o 'AIRAC AMDT [0-9/]*' /tmp/f.txt | sort | uniq -c | tail -3 | tee -a $o
+          curl -sS -o /tmp/m.htm --max-time 60 "$B/menu_eng.htm"; grep -o 'AIRAC AMDT[^"<]*' /tmp/m.htm | head -5 | tee -a $o
       - name: Commit results to the probe branch
         run: |
           git config user.name "probe"
           git config user.email "probe@users.noreply.github.com"
-          git add probe-out/nga
-          git commit -q -m "probe: NGA name resolution" || exit 0
+          git add probe-out/caica
+          git commit -q -m "probe: caica.ru reach" || exit 0
           for i in 1 2 3; do git push -q origin HEAD:${GITHUB_REF_NAME} && break; git pull -q --no-rebase origin ${GITHUB_REF_NAME}; done
