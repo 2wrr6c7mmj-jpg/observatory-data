@@ -1,23 +1,48 @@
 == ahostsv4
+23.216.147.204  STREAM e117851.dsca.akamaiedge.net
+23.216.147.204  DGRAM  
+23.216.147.204  RAW    
+23.216.147.197  STREAM 
+23.216.147.197  DGRAM  
+23.216.147.197  RAW    
 == ahostsv6
+2600:1409:9800:1c::17d8:9148 STREAM e117851.dsca.akamaiedge.net
+2600:1409:9800:1c::17d8:9148 DGRAM  
+2600:1409:9800:1c::17d8:9148 RAW    
+2600:1409:9800:1c::17d8:9153 STREAM 
+2600:1409:9800:1c::17d8:9153 DGRAM  
+2600:1409:9800:1c::17d8:9153 RAW    
 == dig A
+msi.nga.mil.edgekey.net.
+e117851.dsca.akamaiedge.net.
+23.216.147.197
+23.216.147.204
 == dig AAAA
-;; communications error to 127.0.0.53#53: timed out
-;; communications error to 127.0.0.53#53: timed out
+msi.nga.mil.edgekey.net.
+e117851.dsca.akamaiedge.net.
+2600:1409:9800:1c::17d8:9153
+2600:1409:9800:1c::17d8:9148
+== dig @8.8.8.8
+== dig @1.1.1.1
+== dig @9.9.9.9
+;; communications error to 9.9.9.9#53: timed out
+;; communications error to 9.9.9.9#53: timed out
+;; communications error to 9.9.9.9#53: timed out
+;; no servers could be reached
+== NS nga.mil
 == ip -6 addr
 == curl -4
-curl: (6) Could not resolve host: msi.nga.mil
-000
+200
 == curl -6
-curl: (6) Could not resolve host: msi.nga.mil
+curl: (7) Failed to connect to msi.nga.mil port 443 after 1030 ms: Couldn't connect to server
 000
-lookup {} ERR EAI_AGAIN
-lookup {"family":4} ERR ENOTFOUND
-lookup {"family":6} ERR EAI_AGAIN
-lookup {"all":true} ERR EAI_AGAIN
-lookup {"hints":32} ERR EAI_AGAIN
-resolve4 ERR ESERVFAIL
-resolve6 ERR ESERVFAIL
-fetch ERR EAI_AGAIN
-fetch ERR EAI_AGAIN
-fetch ERR EAI_AGAIN
+lookup {} {"address":"23.216.147.197","family":4}
+lookup {"family":4} {"address":"23.216.147.204","family":4}
+lookup {"family":6} {"address":"2600:1409:9800:1d::17d8:9108","family":6}
+lookup {"all":true} [{"address":"23.216.147.197","family":4},{"address":"23.216.147.204","family":4},{"address":"2600:1409:9800:1d::17d8:9108","family":6},{"address":"2600:1409:9800:1d::17d8:910f","family":6}]
+lookup {"hints":32} {"address":"23.216.147.204","family":4}
+resolve4 [ '23.216.147.197', '23.216.147.204' ]
+resolve6 [ '2600:1409:9800:1d::17d8:9108', '2600:1409:9800:1d::17d8:910f' ]
+fetch 200 46496
+fetch 200 46496
+fetch 200 46496
