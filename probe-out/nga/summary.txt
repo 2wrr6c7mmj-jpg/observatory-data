@@ -1,1 +1,4 @@
-pac-today 000
+pac-try1 000 0
+pac-try2 200 46496
+pac-try3 200 46496
+p-active 503 24318 1.817127 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=active&output=json
