@@ -1,0 +1,45 @@
+# このリポジトリで作業するときの決まり
+
+世界情勢観測の公開データを集めて解析し、`docs/` を GitHub Pages で配信する。公開リポジトリなので Actions は無料で、重い処理はここで行う。
+
+## 試験
+- 全試験：`python -m unittest discover -s tests -t .`。CI（`test.yml`）は、numpy 無しで全試験 → `python -m sat.fixed_registry check` → numpy・pillow を入れて全試験（`OBS_REQUIRE_SAT_DEPS=1`）→ `node --test notam/*.test.mjs` の順に回す。numpy 無しでも通るように書く。
+- 試験を別の試験クラスの直前に足すときは、そのクラスの `@unittest.skipUnless(np …)` の上に入れる。
+- 作業の前に main で全試験を一度回す。公開済みのデータを種に使う試験（`tests/sat_zjg_golden.py` など）は、コードを変えなくても落ちることがある。
+- 毎日書き換わる公開データに完全一致を求める試験を書かない。試験 1 本の失敗で、試験を前に置く収集がすべて止まる（2026-11-27 に約 18 時間）。
+
+## 定期実行（`.github/workflows`）
+- main に書き込むワークフローは自分のディレクトリだけを書き、push は `tools/push_retry.sh` で行う。
+- `GITHUB_TOKEN` による push や起動は、次のワークフローの `push`・`workflow_run` を起動しない。後続を動かすときは明示的に dispatch する（jso-update・notam-military が proto.yml を起こす形）。
+- `workflow_dispatch` は main にあるワークフローだけ。枝での確かめは `probe/*` への push で行う。
+- GitHub の定期実行は遅れたり抜けたりする。sat-ships の cron は 14:17 JST だが、実際は 21〜24 時 JST ごろに動く。
+- ワークフローを足したら `analysis/health.py` の監視に入れる。`docs/data/health.json` が 12 時間より古ければ、監視そのものが止まっている。
+- 失敗の読み方：ジョブの steps で落ちた段を見る。試験なら check-run の注釈（`::error`）、衛星の数えなら `docs/data/sat/status.json` の `last_run`。
+
+## 収集とデータ
+- 分析には根拠と確度を付ける。1 つのデータだけで結論を出さず、別の源と突き合わせる。
+- 「〜とは限らない」などの保身的な付け足しを、データの説明にも画面の文にも書かない。
+- 収集器の名乗り（User-Agent）・コミット・文書に、運営者の身元や連絡先を入れない。鍵を読まない・出さない。
+- データごとの定義と限界は各 `meta.json` に書く。
+
+## 衛星（`sat/`）
+- 数える対象は 50 m 以上の水上艦。軍の桟橋・岸壁に見えた船は、艦種で割り引かず軍艦として全部数える。
+- 軍艦の着く岸壁の切り分けは、高解像度の過去の画像を目視の答えより優先する。
+- 港の設定は `sat/sites.json` に一本化する。
+- CDSE（Sentinel Hub）の枠は港が最優先で、外洋は減らしてよい。月の上限はワークフローの `BUDGET_MONTH` と各 `*_CAP` に書く。月が違えば要求の前に止まる。上限を上げるときは所有者の了解を取る。
+- 札の母集団は est-2 の片（`quay_est2/<港>.json`）で、毎日の実行が保存済みの片から作り直す。区分（`sat/berth_class/`）を変えた PR の時点の隻数は、次の毎日の実行の後の数と違う。
+- 区分を変えると、以前の決定を固定している試験が落ちる。事実が変わったのなら試験を直す。
+- 評価に効く変更：`python -m sat.eval_presence` → `python -m sat.eval_presence --snapshot` → 全試験。
+- 艦種の重み（`ship_classes.json`）を見直すときは、版名（例：est-1b-YYYYMM）を付けて別の PR にする。
+- 生データ（npz）は main に入れない。Esri の画像は目で見るだけで、保存・公開しない。
+
+## 報道のまとめ（`briefing/`）
+- 手順・選び方・調声は `briefing/EDITOR.md` に従う。
+- 毎朝 06:00（日本時間）に公開する。重みは 中国 → 台湾 → 北朝鮮 → ロシア（ウクライナ情勢を除く）→ その他。
+- 重み 1〜4 の部隊の動き・警報は 1 源でも採る。国営・党系だけの記事は 2 源になるまで待つ。
+- 最大 8 件・120 秒。声は VOICEVOX のもち子さん。
+
+## Git
+- force push・rebase・履歴の書き換えをしない。取り込みは merge コミット。
+- ブランチや公開物の削除、有料の登録、公開範囲の拡大は、所有者の了解を取ってから。
+- PR は CI が成功してからマージする。毎日の実行が `docs/data/` を書き換えるので、衝突したら main を取り込んで作り直す。
