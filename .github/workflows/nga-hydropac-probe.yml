@@ -28,34 +28,13 @@ jobs:
             echo "::notice title=$name::$code"
             sleep 3
           }
-          # Internet Archive snapshots of the daily in-force file (history for the count)
-          for u in 'msi.nga.mil/apology_objects/DailyMemPAC.txt' 'msi.nga.mil/api/publications/download*DailyMemPAC*'; do
-            curl -sS --max-time 90 "https://web.archive.org/cdx/search/cdx?url=$u&output=json&filter=statuscode:200&collapse=digest&from=20251101" >> probe-out/nga/cdx.jsonl; echo >> probe-out/nga/cdx.jsonl
-            sleep 3
+          for i in 1 2 3; do
+            curl -sS -A "$ua" --max-time 60 -o probe-out/nga/DailyMemPAC.txt -w "pac-try$i %{http_code} %{size_download}\n" "https://msi.nga.mil/apology_objects/DailyMemPAC.txt" | tee -a probe-out/nga/summary.txt || true
+            sleep 10
           done
-          python3 - <<'PY'
-          import json,urllib.request,time,os,re
-          seen=[]
-          for line in open('probe-out/nga/cdx.jsonl'):
-              line=line.strip()
-              if not line: continue
-              try: rows=json.loads(line)
-              except Exception as e: print('cdx parse',e,line[:200]); continue
-              for r in rows[1:]: seen.append((r[1],r[2]))
-          print('snapshots',len(seen))
-          os.makedirs('probe-out/nga/wb',exist_ok=True)
-          n=0
-          for ts,orig in sorted(set(seen)):
-              url=f'https://web.archive.org/web/{ts}id_/{orig}'
-              try:
-                  b=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
-                  open(f'probe-out/nga/wb/{ts}.txt','wb').write(b); n+=1
-              except Exception as e: print('fail',ts,e)
-              time.sleep(1.5)
-              if n>=400: break
-          print('saved',n)
-          PY
-          curl -sS -A "$ua" --max-time 60 -o /dev/null -w "pac-today %{http_code}\n" "https://msi.nga.mil/apology_objects/DailyMemPAC.txt" | tee -a probe-out/nga/summary.txt
+          fetch p-active "$base?navArea=P&status=active&output=json"
+          curl -sS --max-time 120 "https://web.archive.org/cdx/search/cdx?url=msi.nga.mil/api/publications/download&matchType=prefix&output=json&filter=original:.*DailyMemPAC.*&from=20251101&limit=2000" > probe-out/nga/cdx2.json || true
+          curl -sS --max-time 120 "https://web.archive.org/cdx/search/cdx?url=msi.nga.mil/api/publications/broadcast-warn&matchType=prefix&output=json&from=20251101&limit=2000" > probe-out/nga/cdx3.json || true
           ls -la probe-out/nga
       - name: Commit results to the probe branch
         run: |

@@ -1,7 +1,1 @@
-DailyMemPAC 200 46496
-DailyMemIV 200 31349
-DailyMemXII 200 11645
-DailyMemLAN 200 38338
-DailyMemARC 200 11132
-p-active 503 24320 0.136011 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=active&output=json
-p-all 503 24320 1.781171 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=all&output=json
+pac-today 000
