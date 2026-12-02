@@ -31,7 +31,7 @@ flowchart LR
     nc_collect_clock["nc/collect-clock"]
     nc_collect["nc/collect"]
     nc_hydropac_mirror["nc/hydropac-mirror"]
-    nc_quality["nc/quality（予定）"]
+    nc_quality["nc/quality"]
   end
   subgraph notam_auto_update["notam-auto-update"]
     nw_publish_timer["nw/publish-timer"]
@@ -140,7 +140,7 @@ flowchart LR
 | nc/collect | `collect.yml`<br>Collect NOTAM and navigational warnings | schedule `35 */2 * * *` [main]<br>schedule `5 * * * *` [fallback]<br>schedule `50 * * * *` [fallback]<br>dispatch | nc/collect-clock（GITHUB_TOKEN） | nc/collect-clock（dispatch・GITHUB_TOKEN） | notam-collect<br>58 分 | FAA NMS<br>各国の航行警報<br>nc:branch:data（state）<br>nc:branch:hydropac-mirror<br>台湾の射撃通報の添付 | branch:data | claude/notam-watch-watch | npm test |
 | nc/hydropac-mirror | `hydropac-mirror.yml`<br>Keep a copy of the HYDROPAC list | schedule `7,27,47 * * * *`<br>dispatch | nc/collect-clock（GITHUB_TOKEN） | — | hydropac-mirror<br>10 分 | https://msi.nga.mil/ | branch:hydropac-mirror | なし：写しは予備。collect は自分の取得が失敗した時だけ使う | — |
 | nc/archive | `archive.yml`<br>Archive published NOTAM Watch snapshots | schedule `41 1-23/2 * * *` [main]<br>schedule `7 0-22/2 * * *` [fallback]<br>dispatch | — | — | notam-archive<br>15 分 | https://notam-watch.pages.dev/data/manifest.json | branch:archive | なし：記録の欠けは公開に響かない。nc/quality（予定）が archive の部品を使う | tests/archive-*.test.mjs |
-| nc/quality | `quality.yml`<br>Score NOTAM Watch quality<br>**予定**（〜2027-01-02） | dispatch [main]<br>schedule `29 2 * * *` [fallback] | nc/collect-clock（GITHUB_TOKEN・予定） | — | notam-quality<br>10 分 | https://notam-watch.pages.dev/data/manifest.json | branch:quality | なし：採点は公開に響かない。結果は quality 枝で 2部が週 1 回見る | — |
+| nc/quality | `quality.yml`<br>Score NOTAM Watch quality | schedule `29 2 * * *` [main]<br>dispatch | nc/collect-clock（GITHUB_TOKEN・予定） | — | notam-quality<br>10 分 | https://notam-watch.pages.dev/data/manifest.json<br>https://notam-watch.pages.dev/data/<snapshot> | branch:quality（latest.json・days/・history.csv） | なし：採点は公開に響かない（失敗しても定時の公開は止まらない）。結果は quality 枝で 2部が週 1 回見る | tests/quality-*.test.mjs |
 | nc/check | `check.yml`<br>Check<br>**予定**（〜2027-01-02） | pull_request<br>push（branches `main`） | — | — | 10 分 | — | — | — | npm test |
 | nc/aip-ru | `aip-ru.yml`<br>Re-read the Russian AIP for NOTAM Watch<br>**予定**（〜2027-01-02） | schedule `23 4 * * *`<br>dispatch | — | — | aip-ru<br>30 分 | https://www.caica.ru/ | branch:aip-ru | なし：AIRAC（28 日）ごとの取り直し。失敗は前の版を残す | — |
 

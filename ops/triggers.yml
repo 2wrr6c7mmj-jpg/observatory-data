@@ -543,18 +543,17 @@ nodes:
     repo: notam-collector
     file: quality.yml
     name: Score NOTAM Watch quality
-    state: planned
-    until: 2027-01-02
     concurrency: notam-quality
     timeout_min: 10
     starts:
-      - {dispatch: true, role: main}
-      - {schedule: '29 2 * * *', role: fallback}
-    reads: [https://notam-watch.pages.dev/data/manifest.json]
-    writes: ['branch:quality']
-    code: [quality/**]
-    monitor: {none: 採点は公開に響かない。結果は quality 枝で 2部が週 1 回見る}
-    note: 採点の設計 Q1（2026-12-03）。name・concurrency は実物の PR で決めて、ここを合わせる。
+      - {schedule: '29 2 * * *', role: main}
+      - {dispatch: true}
+    reads: [https://notam-watch.pages.dev/data/manifest.json, 'https://notam-watch.pages.dev/data/<snapshot>']
+    writes: ['branch:quality（latest.json・days/・history.csv）']
+    code: [quality/**, archive/snapshot.mjs]
+    gate: [tests/quality-*.test.mjs]
+    monitor: {none: 採点は公開に響かない（失敗しても定時の公開は止まらない）。結果は quality 枝で 2部が週 1 回見る}
+    note: 採点の設計 Q1（notam-collector #17）。時計（collect-clock）からの 1 日 1 回の起動は予定（collect-clock の planned の辺）。足したら schedule を role fallback にする。
 
   nc/check:
     repo: notam-collector
