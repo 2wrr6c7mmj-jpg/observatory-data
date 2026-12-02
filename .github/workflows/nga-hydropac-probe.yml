@@ -1,0 +1,46 @@
+name: nga-hydropac-probe
+# 一度だけの確かめ：GitHub の実行環境から NGA MSI の航行警報 API に届くか、
+# HYDROPAC の過去 1 年分が取れるか。結果は probe ブランチの probe-out/nga/ に置く。
+on:
+  push:
+    branches: ['probe/nga-hydropac']
+permissions:
+  contents: write
+concurrency:
+  group: probe-nga-hydropac
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch NGA broadcast warnings
+        run: |
+          set -u
+          mkdir -p probe-out/nga
+          base='https://msi.nga.mil/api/publications/broadcast-warn'
+          ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          fetch() {
+            name=$1; url=$2
+            code=$(curl -sS -A "$ua" -H 'Accept: application/json' --max-time 90 -o "probe-out/nga/$name.json" -w '%{http_code} %{size_download} %{time_total}' "$url" 2>"probe-out/nga/$name.err" || echo "curl-failed")
+            echo "$name $code $url" | tee -a probe-out/nga/summary.txt
+            echo "::notice title=$name::$code"
+            sleep 3
+          }
+          fetch p-active   "$base?navArea=P&status=active&output=json"
+          fetch p-all      "$base?navArea=P&status=all&output=json"
+          fetch p-cancel   "$base?navArea=P&status=cancelled&output=json"
+          fetch p-2026     "$base?navArea=P&msgYear=2026&output=json"
+          fetch p-2025     "$base?navArea=P&msgYear=2025&output=json"
+          fetch a-active   "$base?navArea=A&status=active&output=json"
+          fetch 12-active  "$base?navArea=12&status=active&output=json"
+          fetch 4-active   "$base?navArea=4&status=active&output=json"
+          ls -la probe-out/nga
+      - name: Commit results to the probe branch
+        run: |
+          git config user.name "probe"
+          git config user.email "probe@users.noreply.github.com"
+          git add probe-out/nga
+          git commit -q -m "probe: NGA broadcast warnings" || exit 0
+          git push -q origin HEAD:${GITHUB_REF_NAME}
