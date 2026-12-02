@@ -15,35 +15,36 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Probe navigational warning sources
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare name resolution (shell vs Node)
         run: |
           set -u
-          o=probe-out/navsrc; mkdir -p "$o"; rm -f "$o"/cga2-* "$o"/vimawa-http* "$o"/vimawa-www*
-          ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-          get() { # name url [extra curl args...]
-            name=$1; url=$2; shift 2
-            r=$(curl -sS -L --max-redirs 5 -A "$ua" --max-time 60 -o "$o/$name" -w '%{http_code} %{size_download} %{time_total} %{url_effective}' "$@" "$url" 2>"$o/$name.err" || echo "curl-failed $(tail -c 200 "$o/$name.err" | tr '\n' ' ')")
-            echo "$name $r $url" | tee -a "$o/summary2.txt"
-            sleep 4
+          mkdir -p probe-out/nga
+          o=probe-out/nga/dns.txt; : > $o
+          { echo "== ahostsv4"; getent ahostsv4 msi.nga.mil; echo "== ahostsv6"; getent ahostsv6 msi.nga.mil;
+            echo "== dig A"; dig +short A msi.nga.mil; echo "== dig AAAA"; dig +short AAAA msi.nga.mil;
+            echo "== ip -6 addr"; ip -6 addr show scope global;
+            echo "== curl -4"; curl -4 -sS -o /dev/null -w '%{http_code}\n' --max-time 30 https://msi.nga.mil/apology_objects/DailyMemPAC.txt;
+            echo "== curl -6"; curl -6 -sS -o /dev/null -w '%{http_code}\n' --max-time 30 https://msi.nga.mil/apology_objects/DailyMemPAC.txt; } >> $o 2>&1
+          cat > /tmp/t.mjs <<'JS'
+          import dns from 'node:dns';
+          const host='msi.nga.mil', url='https://msi.nga.mil/apology_objects/DailyMemPAC.txt';
+          for (const opts of [{}, {family:4}, {family:6}, {all:true}, {hints:dns.ADDRCONFIG}]) {
+            try { console.log('lookup', JSON.stringify(opts), JSON.stringify(await dns.promises.lookup(host, opts))); }
+            catch (e) { console.log('lookup', JSON.stringify(opts), 'ERR', e.code); }
           }
-          # 2nd pass: CGA list with browser-like headers and a session cookie; Vietnam over http
-          H=(-H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: zh-TW,zh;q=0.9,en;q=0.5' -c "$o/cga.cj" -b "$o/cga.cj")
-          get cga2-mp999.html 'https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999' "${H[@]}"
-          get cga2-lp1279.html 'https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279' "${H[@]}" -e 'https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999'
-          if [ -s "$o/cga2-lp1279.html" ]; then
-            grep -oE '(ct\?xItem=[0-9]+[^"]*|public/Attachment/[^"]+)' "$o/cga2-lp1279.html" | head -3 > "$o/cga2-follow.txt" || true
-            n=0
-            while read -r u; do n=$((n+1)); get "cga2-item$n" "https://www.cga.gov.tw/GipOpen/wSite/$u" "${H[@]}" -e 'https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999'; done < "$o/cga2-follow.txt"
-          fi
-          get cga2-example.pdf https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf "${H[@]}" -e 'https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999'
-          get vimawa-http.html http://vimawa.gov.vn/ --connect-timeout 20
-          get vimawa-www.html https://www.vimawa.gov.vn/ --connect-timeout 20
-          ls -la "$o"
+          try { console.log('resolve4', await dns.promises.resolve4(host)); } catch (e) { console.log('resolve4 ERR', e.code); }
+          try { console.log('resolve6', await dns.promises.resolve6(host)); } catch (e) { console.log('resolve6 ERR', e.code); }
+          for (let i=0;i<3;i++) { try { const r=await fetch(url,{headers:{Accept:'text/plain'}}); console.log('fetch',r.status,(await r.text()).length); } catch (e) { console.log('fetch ERR', e.cause?.code||e.message); } }
+          JS
+          node /tmp/t.mjs >> $o 2>&1
+          cat $o
       - name: Commit results to the probe branch
         run: |
           git config user.name "probe"
           git config user.email "probe@users.noreply.github.com"
-          find probe-out/navsrc -name '*.cj' -delete
-          git add probe-out/navsrc
-          git commit -q -m "probe: navigational warning sources" || exit 0
+          git add probe-out/nga
+          git commit -q -m "probe: NGA name resolution" || exit 0
           for i in 1 2 3; do git push -q origin HEAD:${GITHUB_REF_NAME} && break; git pull -q --no-rebase origin ${GITHUB_REF_NAME}; done
