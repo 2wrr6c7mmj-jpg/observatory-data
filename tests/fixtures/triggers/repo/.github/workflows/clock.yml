@@ -1,0 +1,20 @@
+name: Clock
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 */3 * * *'
+concurrency:
+  group: clock
+jobs:
+  clock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Run the clock
+        env:
+          PUSH_TOKEN_FILE: ${{ runner.temp }}/push
+        run: bash tools/clock.sh
+      - name: Hand over
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run clock.yml --ref main

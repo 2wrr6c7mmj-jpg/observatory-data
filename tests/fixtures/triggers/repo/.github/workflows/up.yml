@@ -1,0 +1,22 @@
+name: Up
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'up' || format('probe-up-{0}', github.ref_name) }}
+jobs:
+  up:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Tests
+        run: python -m unittest tests.test_up
+      - name: Publish
+        run: |
+          git add docs/data/up
+          bash tools/push_retry.sh
+      - name: Start Down (the job token does not start workflow_run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/down.yml/dispatches" -f ref=main

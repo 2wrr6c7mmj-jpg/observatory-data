@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths: ['collectors/**', 'tests/**', 'jso/**', 'notam/**', 'sat/**', 'ocean/**', 'analysis/**', 'tools/**',
-            'translate/**', 'exercises/**', 'briefing/**', '.github/**']
+            'translate/**', 'exercises/**', 'briefing/**', '.github/**', 'ops/**']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,11 @@ jobs:
       # fix-2: every fixed-object registry (sat/fixed_registry/<site>.json) is valid before it is merged
       - name: Fixed-object registry check
         run: python -m sat.fixed_registry check
-      - run: python -m pip install --disable-pip-version-check -q numpy==2.2.6 pillow==12.3.0
+      - run: python -m pip install --disable-pip-version-check -q numpy==2.2.6 pillow==12.3.0 pyyaml==6.0.3
+      # The trigger map (ops/triggers.yml, tools/triggers.py): the workflows, dispatches and git adds against the map,
+      # and the generated ops/TRIGGERS.md・ops/triggers.json. Only here (PR and main), never before a collection.
+      - name: Trigger map check
+        run: python -m tools.triggers check && python -m tools.triggers render --check
       - run: python -m unittest discover -s tests -t . -v
         env:
           OBS_REQUIRE_SAT_DEPS: '1'

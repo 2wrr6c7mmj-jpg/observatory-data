@@ -1,0 +1,17 @@
+name: Down
+on:
+  workflow_run:
+    workflows: [Up]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: down
+jobs:
+  down:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - run: |
+          git add docs/data/down
+          bash tools/push_retry.sh
