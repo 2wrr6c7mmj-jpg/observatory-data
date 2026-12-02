@@ -414,7 +414,7 @@
     "opt_fill_present": 0,
     "opt_fill_present_owner": 0,
     "opt_fill_present_p": 0,
-    "opt_fill_basis": "286601551:L:01|2026-11-30|+4|p|0.225;286601551:R:01|2026-11-30|+4|p|0.837"
+    "opt_fill_basis": "286601551:L:01|2026-11-30|+4|p|0.225;286601551:R:01|2026-11-30|+4|owner|0"
    },
    "rows": [
     {
@@ -445,7 +445,7 @@
      "opt_fill_present": 0,
      "opt_fill_present_owner": 0,
      "opt_fill_present_p": 0,
-     "opt_fill_basis": "286601551:L:01|2026-11-30|+4|p|0.225;286601551:R:01|2026-11-30|+4|p|0.837"
+     "opt_fill_basis": "286601551:L:01|2026-11-30|+4|p|0.225;286601551:R:01|2026-11-30|+4|owner|0"
     }
    ]
   }
