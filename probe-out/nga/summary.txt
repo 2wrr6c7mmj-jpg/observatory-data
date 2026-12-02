@@ -1,0 +1,8 @@
+p-active 503 24320 1.421080 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=active&output=json
+p-all 503 24320 0.170117 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=all&output=json
+p-cancel 503 24320 0.214250 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=cancelled&output=json
+p-2026 503 24320 0.156644 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&msgYear=2026&output=json
+p-2025 503 24320 0.296129 https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&msgYear=2025&output=json
+a-active 503 24319 0.191646 https://msi.nga.mil/api/publications/broadcast-warn?navArea=A&status=active&output=json
+12-active 503 24320 0.152254 https://msi.nga.mil/api/publications/broadcast-warn?navArea=12&status=active&output=json
+4-active 503 24320 1.149734 https://msi.nga.mil/api/publications/broadcast-warn?navArea=4&status=active&output=json
