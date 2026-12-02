@@ -18,51 +18,26 @@ jobs:
       - name: Probe navigational warning sources
         run: |
           set -u
-          o=probe-out/navsrc; rm -rf "$o"; mkdir -p "$o"
+          o=probe-out/navsrc; mkdir -p "$o"; rm -f "$o"/cga2-* "$o"/vimawa-http* "$o"/vimawa-www*
           ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
           get() { # name url [extra curl args...]
             name=$1; url=$2; shift 2
             r=$(curl -sS -L --max-redirs 5 -A "$ua" --max-time 60 -o "$o/$name" -w '%{http_code} %{size_download} %{time_total} %{url_effective}' "$@" "$url" 2>"$o/$name.err" || echo "curl-failed $(tail -c 200 "$o/$name.err" | tr '\n' ' ')")
-            echo "$name $r $url" | tee -a "$o/summary.txt"
+            echo "$name $r $url" | tee -a "$o/summary2.txt"
             sleep 4
           }
-          # 1. KHOA navigational warning board (JSON endpoints used by the board itself)
-          K=https://www.khoa.go.kr/nwb
-          get khoa-robots.txt https://www.khoa.go.kr/robots.txt
-          get khoa-main.html "$K/mainPage.do?lang=ko" -c "$o/khoa.cj" -b "$o/khoa.cj"
-          get khoa-list.json "$K/getDocList.do" -c "$o/khoa.cj" -b "$o/khoa.cj" -H 'X-Requested-With: XMLHttpRequest' --data 'doctype=&appcat=&noticat=&searchArea=&searchtext=&ordertype=desc&lang=ko&menuType=navWarning&startdate=20261201&enddate=20261231&startnum=1&endnum=50'
-          get khoa-area-9340.json "$K/getDocAreaPoint.do" -c "$o/khoa.cj" -b "$o/khoa.cj" -H 'X-Requested-With: XMLHttpRequest' --data 'id=9340&startdate=20261201&enddate=20261231&searchArea='
-          get datagokr-nw-nokey.xml 'https://apis.data.go.kr/1192136/NavigationalWarning/getNavigationalWarningInfo'
-          # 2. Taiwan Coast Guard Administration
-          get cga-robots.txt https://www.cga.gov.tw/robots.txt
-          get cga-mp999.html 'https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999'
-          get cga-example.pdf https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf
-          # follow up to 4 menu links whose text mentions firing / exercises / notices
-          if [ -s "$o/cga-mp999.html" ]; then
-            python3 - "$o/cga-mp999.html" > "$o/cga-links.txt" <<'PY'
-          import re,sys,html
-          s=open(sys.argv[1],encoding='utf-8',errors='replace').read()
-          for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',s,re.S):
-              t=re.sub(r'<[^>]+>','',m.group(2)).strip()
-              if re.search(r'射擊|演訓|操演|公告|通報|航行',t):
-                  print(html.unescape(m.group(1))+'\t'+t)
-          PY
-            grep -E '射擊|演訓|通報' "$o/cga-links.txt" | cut -f1 | head -4 > "$o/cga-follow.txt" || true
+          # 2nd pass: CGA list with browser-like headers and a session cookie; Vietnam over http
+          H=(-H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: zh-TW,zh;q=0.9,en;q=0.5' -c "$o/cga.cj" -b "$o/cga.cj")
+          get cga2-mp999.html 'https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999' "${H[@]}"
+          get cga2-lp1279.html 'https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999&idPath=1277_1279' "${H[@]}" -e 'https://www.cga.gov.tw/GipOpen/wSite/mp?mp=999'
+          if [ -s "$o/cga2-lp1279.html" ]; then
+            grep -oE '(ct\?xItem=[0-9]+[^"]*|public/Attachment/[^"]+)' "$o/cga2-lp1279.html" | head -3 > "$o/cga2-follow.txt" || true
             n=0
-            while read -r u; do
-              n=$((n+1)); case "$u" in http*) full=$u;; /*) full="https://www.cga.gov.tw$u";; *) full="https://www.cga.gov.tw/GipOpen/wSite/$u";; esac
-              get "cga-link$n.html" "$full"
-            done < "$o/cga-follow.txt"
+            while read -r u; do n=$((n+1)); get "cga2-item$n" "https://www.cga.gov.tw/GipOpen/wSite/$u" "${H[@]}" -e 'https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999'; done < "$o/cga2-follow.txt"
           fi
-          # 3. Vietnam maritime safety / administration
-          get vimawa-robots.txt https://vimawa.gov.vn/robots.txt
-          get vimawa-home.html https://vimawa.gov.vn/
-          get vms-north-home.html https://vms-north.vn/
-          get vms-home.html https://vms.vn/
-          get vishipel-home.html https://vishipel.vn/
-          # 4. third-party aggregator
-          get nautoshark-robots.txt https://nautoshark.com/robots.txt
-          get nautoshark-navarea.html https://nautoshark.com/navarea
+          get cga2-example.pdf https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1787907822773.pdf "${H[@]}" -e 'https://www.cga.gov.tw/GipOpen/wSite/lp?ctNode=1279&mp=999'
+          get vimawa-http.html http://vimawa.gov.vn/ --connect-timeout 20
+          get vimawa-www.html https://www.vimawa.gov.vn/ --connect-timeout 20
           ls -la "$o"
       - name: Commit results to the probe branch
         run: |
