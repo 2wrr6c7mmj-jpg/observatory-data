@@ -293,6 +293,13 @@ class RealMapTest(unittest.TestCase):
             names = set(re.findall(r"[\w.-]+\.ya?ml\b", text))
             self.assertEqual(sorted(names - allowed), [], label)
 
+    def test_map_itself_is_not_scanned(self):
+        """正本・生成物・照合器・試験の見本は、他サイトの URL・dispatch・git add の走査に入れない（#224 の初回の E1）。"""
+        ex = T.extract_repo("observatory-data", T.ROOT, {})
+        for item in ex["urls"] + [{"file": d["via"]} for d in ex["dispatches"]]:
+            self.assertFalse(item["file"].startswith(("ops/", "tests/")) or item["file"] == "tools/triggers.py", item)
+        self.assertFalse([f for f in ex["script_adds"] if f.startswith(("ops/", "tests/"))])
+
     def test_health_table_matches_health_py(self):
         real = T.read_health_table(T.ROOT)
         self.assertEqual(T.canon(T.health_table(self.spec)), T.canon(real))
