@@ -1,0 +1,44 @@
+{
+ "checkedCycle": "2026-11-26",
+ "lastRead": "2026-12-02",
+ "airac": {
+  "amdt": "12/26",
+  "effective": "2026-11-26"
+ },
+ "counts": {
+  "areas": 579,
+  "routes": 540,
+  "points": 3713,
+  "navaids": 106
+ },
+ "documents": {
+  "ENR 3.1.1": {
+   "etag": "\"9b65f2-65fea041104dd\"",
+   "lastModified": "Tue, 10 Nov 2026 11:02:35 GMT"
+  },
+  "ENR 3.1.2": {
+   "etag": "\"3ddfe1-65af32ff91b5e\"",
+   "lastModified": "Tue, 08 Sep 2026 06:53:08 GMT"
+  },
+  "ENR 3.2": {
+   "etag": "\"a0101c-65b1f44541350\"",
+   "lastModified": "Thu, 10 Sep 2026 11:28:28 GMT"
+  },
+  "ENR 3.3": {
+   "etag": "\"83236e-65af3f93a3d7a\"",
+   "lastModified": "Tue, 08 Sep 2026 07:49:25 GMT"
+  },
+  "ENR 4.1": {
+   "etag": "\"57f36-65d28b0cf1fca\"",
+   "lastModified": "Tue, 06 Oct 2026 09:33:26 GMT"
+  },
+  "ENR 5.1": {
+   "etag": "\"764c57-651e6e03481ae\"",
+   "lastModified": "Sat, 16 May 2026 03:25:06 GMT"
+  },
+  "ENR 5.5": {
+   "etag": "\"b2ea7-65872e3e4b346\"",
+   "lastModified": "Fri, 07 Aug 2026 10:58:53 GMT"
+  }
+ }
+}

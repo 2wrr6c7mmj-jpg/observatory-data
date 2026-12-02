@@ -1,0 +1,4 @@
+AIRAC AMDT 12/26 (effective 2026-11-26) saved; read again: areas, routes, navaids; cycle 2026-11-26 read.
+first exit=0 seconds=72
+AIRAC AMDT 12/26 (effective 2026-11-26) unchanged; read again: nothing (all documents unchanged); cycle 2026-11-26 read.
+second exit=0 seconds=26
