@@ -87,6 +87,7 @@ from . import radar_dark
 from . import opt_fill
 from . import occ2_schema as o2s
 from . import pres1
+from . import quay_ports
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data" / "sat"
@@ -1342,6 +1343,7 @@ def main(argv=None) -> int:
     opt_fill_publish(a.out, fill, fill_err)
     write_naval50(a.out)
     pres1.safe_write(a.out, load_sites())
+    quay_ports.safe_write(a.out)                         # the map's one file of the per-port tables (as the daily run)
     print(f"正解 {res['truth']}（other_truth {res['other_truth']['truth']}）", file=sys.stderr)
     for row in table(res):
         print(f"{row['name']}: 標本内 n={row['n']} 再現率={row['recall']} 適合率={row['precision']} ブライア={row['brier']}"
