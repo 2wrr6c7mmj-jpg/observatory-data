@@ -1,0 +1,14 @@
+{
+ "checkedCycle": "2026-11-26",
+ "lastRead": "2026-12-02",
+ "airac": {
+  "amdt": "12/26",
+  "effective": "2026-11-26"
+ },
+ "counts": {
+  "areas": 579,
+  "routes": 540,
+  "points": 3713,
+  "navaids": 106
+ }
+}
