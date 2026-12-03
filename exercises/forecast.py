@@ -4,7 +4,7 @@ Owner, 2026-11-23: the exercise screen shows what is under way and what is expec
 from the history of when and where each exercise was held. This file does the recurring, named exercises:
 
 - The history: the site's exercise table (observatory-watch public/data/exercises.json, 1,671 rows from 2006, fetched from
-  the published site), the hand-checked ledger (exercises/ledger.json) and the exercises collected here (events/*.json).
+  the published site), the hand-checked ledger (exercises/ledger.json) and the exercises collected here (events/<year>.json; not events/excluded.json).
 - Names are normalised by SERIES (Joint Sea = 海上聯合 = Морское взаимодействие …). One occurrence per series and year:
   the earliest dated start that year.
 - A series is called only with MIN_YEARS years on record and a regular period (every year, or every second year).
@@ -200,7 +200,7 @@ def load_rows(out: Path, archive: list[dict]) -> list[dict]:
     rows = list(archive)
     ledger = json.loads((ROOT / "exercises" / "ledger.json").read_text())
     rows += [dict(e, series=e.get("name")) for e in ledger.get("events", [])]
-    for f in sorted((out / "events").glob("*.json")) if (out / "events").exists() else []:
+    for f in sorted((out / "events").glob("[0-9][0-9][0-9][0-9].json")) if (out / "events").exists() else []:   # not excluded.json
         rows += [dict(e, series=e.get("name")) for e in json.loads(f.read_text()).get("events", [])]
     return rows
 
