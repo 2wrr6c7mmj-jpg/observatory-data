@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T14:54:20Z",
+ "generated_utc": "2026-12-03T03:40:38Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1425,20 +1425,20 @@
   },
   {
    "ll2_id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
-   "name": "Kuaizhou 11 | Unknown Payload",
-   "status": "Go",
-   "net_utc": "2026-12-02T11:55:00Z",
+   "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
+   "status": "Success",
+   "net_utc": "2026-12-02T11:56:00Z",
    "rocket": "Kuaizhou 11",
    "provider": "ExPace",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
+   "orbit": "LEO",
+   "mission_type": "Technology",
    "pad": "Launch Area 95A",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
-   "slug": "kuaizhou-11-unknown-payload",
+   "slug": "kuaizhou-11-dear-6-dear-11",
    "event_index": null
   },
   {

@@ -1,0 +1,176 @@
+{
+ "note": "health の演習の不変条件（E1〜E4）の試験の固定の見本。2026-12-03 の docs/data/exercises/current.json から選んだ事象",
+ "generatedAt": 1796219488327,
+ "today": "2026-12-02",
+ "events": [
+  {
+   "kind": "exercise",
+   "name": "日出生台演習場",
+   "titleJa": "戦車砲弾爆発事故",
+   "countries": [
+    "日本"
+   ],
+   "region": "kyushu",
+   "place": "日出生台演習場",
+   "forces": "陸上自衛隊",
+   "ships": null,
+   "aircraft": null,
+   "personnel": null,
+   "content": "戦車砲弾が破裂し隊員4人が死傷",
+   "start": "2027-04-21",
+   "end": "2027-04-21",
+   "status": "completed",
+   "dateText": "4月21日",
+   "datePrecision": "day",
+   "sources": [
+    {
+     "url": "https://www.jiji.com/jc/article?k=2026111900637&g=soc&m=rss",
+     "title": "戦車砲弾破裂、装着バンド原因 高温で残存、接触し爆発―大分演習場４人死傷・陸自",
+     "titleJa": "戦車砲弾破裂、装着バンド原因 高温で残存、接触し爆発―大分演習場４人死傷・陸自",
+     "source": "jiji",
+     "sourceName": "時事通信",
+     "kind": "通信社",
+     "publishedAt": 1795072440000
+    }
+   ],
+   "firstReported": 1795072440000,
+   "lastReported": 1795072440000,
+   "id": "646d30e948c5062c",
+   "regionName": "九州周辺",
+   "lat": 32.2,
+   "lon": 131.6,
+   "phase": "next",
+   "confidence": "低",
+   "confidenceBasis": "1 系列のみ：時事通信",
+   "official": false,
+   "pubKnown": true
+  },
+  {
+   "kind": "exercise",
+   "name": "水上浮渡訓練",
+   "titleJa": "ベトナム軍 BMP-1訓練事故",
+   "countries": [
+    "ベトナム"
+   ],
+   "region": "southeast-asia",
+   "place": "北寧市のTB1国家射撃場",
+   "forces": "第12軍第308師第102団",
+   "ships": null,
+   "aircraft": null,
+   "personnel": null,
+   "content": "BMP-1戦車の水上浮渡訓練中に事故が発生",
+   "start": null,
+   "end": null,
+   "status": "completed",
+   "dateText": null,
+   "datePrecision": null,
+   "sources": [
+    {
+     "url": "https://newtalk.tw/news/view/2026-11-19/1072114",
+     "title": "越南裝甲車沉沒6人喪命 中媒批 : 軍方上下卻在忙著「賺錢」",
+     "titleJa": "ベトナムの装甲車が沈没 6人が死亡 中媒批評 : 軍の上下は「儲け」に忙しい",
+     "source": "newtalk",
+     "sourceName": "新頭殼（台湾）",
+     "kind": "報道",
+     "publishedAt": 1795084293000
+    }
+   ],
+   "firstReported": 1795084293000,
+   "lastReported": 1795084293000,
+   "id": "e13bd9fdee942f62",
+   "regionName": "東南アジア",
+   "lat": 12.0,
+   "lon": 102.0,
+   "phase": "done",
+   "confidence": "低",
+   "confidenceBasis": "1 系列のみ：新頭殼（台湾）",
+   "official": false,
+   "pubKnown": true
+  },
+  {
+   "kind": "exercise",
+   "name": null,
+   "titleJa": "中国、東シナ海で警戒飛行",
+   "countries": [
+    "中国"
+   ],
+   "region": "east-china-sea",
+   "place": "東シナ海",
+   "forces": "空軍",
+   "ships": null,
+   "aircraft": null,
+   "personnel": null,
+   "content": "東シナ海上空での警戒飛行を実施",
+   "start": "2026-12-02",
+   "end": "2026-12-02",
+   "status": "completed",
+   "dateText": "Dec 2",
+   "datePrecision": "day",
+   "sources": [
+    {
+     "url": "https://www.straitstimes.com/asia/east-asia/chinas-military-says-it-conducted-combat-readiness-air-patrols-over-east-china-sea",
+     "title": "China’s military says it conducted combat readiness air patrols over East China Sea",
+     "titleJa": null,
+     "source": "straitstimes",
+     "sourceName": "ストレーツ・タイムズ アジア",
+     "kind": "報道",
+     "publishedAt": 1796210872000
+    }
+   ],
+   "firstReported": 1796210872000,
+   "lastReported": 1796210872000,
+   "id": "e83cd1a72e2a8a46",
+   "regionName": "東シナ海",
+   "lat": 30.0,
+   "lon": 125.5,
+   "phase": "now",
+   "confidence": "低",
+   "confidenceBasis": "1 系列のみ：ストレーツ・タイムズ アジア",
+   "official": false,
+   "pubKnown": true
+  },
+  {
+   "kind": "exercise",
+   "name": "CARAT Indonesia 2026",
+   "titleJa": "米国7艦隊・インドネシア海軍 CARATインドネシア2026終了",
+   "countries": [
+    "米国",
+    "インドネシア"
+   ],
+   "region": "indonesia",
+   "place": "サバヤ",
+   "forces": "米国7艦隊、インドネシア海軍",
+   "ships": 1,
+   "aircraft": 1,
+   "personnel": null,
+   "content": "米国7艦隊とインドネシア海軍が共同訓練を実施",
+   "start": "2026-11-29",
+   "end": "2026-11-29",
+   "status": "completed",
+   "dateText": "Nov. 29, 2026",
+   "datePrecision": "day",
+   "sources": [
+    {
+     "url": "https://www.dvidshub.net/news/580355/us-7th-fleet-tentara-nasional-indonesia-angkatan-laut-successfully-conclude-carat-indonesia-2026",
+     "title": "U.S. 7th Fleet, Tentara Nasional Indonesia Angkatan Laut successfully conclude CARAT Indonesia 2026",
+     "titleJa": null,
+     "source": "dvids",
+     "sourceName": "DVIDS 米国防総省 公開発表",
+     "kind": "政府発表",
+     "publishedAt": 1795946895000
+    }
+   ],
+   "firstReported": 1795946895000,
+   "lastReported": 1795946895000,
+   "id": "5598324a033b3821",
+   "regionName": "インドネシア周辺",
+   "lat": -3.0,
+   "lon": 115.0,
+   "phase": "done",
+   "confidence": "高",
+   "confidenceBasis": "公式：DVIDS 米国防総省 公開発表（実施国の発表）",
+   "official": true,
+   "pubKnown": true
+  }
+ ]
+}

@@ -572,7 +572,7 @@
    "B_none": 12,
    "gfw_cells_ais": 72,
    "gfw_cells_no_ais": 15,
-   "checked_utc": "2026-12-01T21:58:03Z"
+   "checked_utc": "2026-12-03T03:08:31Z"
   },
   {
    "area": "TSN",
@@ -585,7 +585,7 @@
    "B_none": 19,
    "gfw_cells_ais": 72,
    "gfw_cells_no_ais": 18,
-   "checked_utc": "2026-12-01T21:58:03Z"
+   "checked_utc": "2026-12-03T03:08:31Z"
   },
   {
    "area": "TSW",
@@ -598,7 +598,7 @@
    "B_none": 4,
    "gfw_cells_ais": 111,
    "gfw_cells_no_ais": 6,
-   "checked_utc": "2026-12-01T21:58:03Z"
+   "checked_utc": "2026-12-03T03:08:31Z"
   },
   {
    "area": "BASHI",
@@ -611,7 +611,7 @@
    "B_none": 0,
    "gfw_cells_ais": 9,
    "gfw_cells_no_ais": 1,
-   "checked_utc": "2026-12-01T21:58:03Z"
+   "checked_utc": "2026-12-03T03:08:31Z"
   },
   {
    "area": "TWE_S",
@@ -624,7 +624,59 @@
    "B_none": 1,
    "gfw_cells_ais": 26,
    "gfw_cells_no_ais": 5,
-   "checked_utc": "2026-12-01T21:58:03Z"
+   "checked_utc": "2026-12-03T03:08:31Z"
+  },
+  {
+   "area": "SAKI_S",
+   "acquired_utc": "2026-11-27T09:44:01Z",
+   "A_ais": 1,
+   "A_no_ais": 1,
+   "A_none": 0,
+   "B_ais": 0,
+   "B_no_ais": 0,
+   "B_none": 6,
+   "gfw_cells_ais": 1,
+   "gfw_cells_no_ais": 1,
+   "checked_utc": "2026-12-03T03:08:31Z"
+  },
+  {
+   "area": "HKS",
+   "acquired_utc": "2026-11-27T10:32:46Z",
+   "A_ais": 20,
+   "A_no_ais": 0,
+   "A_none": 2,
+   "B_ais": 89,
+   "B_no_ais": 7,
+   "B_none": 24,
+   "gfw_cells_ais": 487,
+   "gfw_cells_no_ais": 30,
+   "checked_utc": "2026-12-03T03:08:31Z"
+  },
+  {
+   "area": "BASHI",
+   "acquired_utc": "2026-11-27T21:51:22Z",
+   "A_ais": 8,
+   "A_no_ais": 0,
+   "A_none": 0,
+   "B_ais": 0,
+   "B_no_ais": 0,
+   "B_none": 3,
+   "gfw_cells_ais": 8,
+   "gfw_cells_no_ais": 2,
+   "checked_utc": "2026-12-03T03:08:31Z"
+  },
+  {
+   "area": "TSS",
+   "acquired_utc": "2026-11-27T21:51:22Z",
+   "A_ais": 29,
+   "A_no_ais": 3,
+   "A_none": 0,
+   "B_ais": 20,
+   "B_no_ais": 9,
+   "B_none": 5,
+   "gfw_cells_ais": 59,
+   "gfw_cells_no_ais": 17,
+   "checked_utc": "2026-12-03T03:08:31Z"
   }
  ]
 }
