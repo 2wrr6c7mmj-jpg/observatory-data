@@ -39,7 +39,8 @@ class ZhanjiangUnchangedTest(unittest.TestCase):
         self.assertEqual(old["quay_results"], ["counted", "counted"])
         self.assertEqual(new["quay_results"], ["counted", "counted"])
         self.assertGreater(len(old["files"]), 20)
-        changed = sorted(k for k in old["files"] if new["files"].get(k) != old["files"][k])
+        rotated = sat_zjg_golden.rotated_out(old["files"], new["files"])   # colour images past the newest 10 (data-driven)
+        changed = sorted(k for k in old["files"] if new["files"].get(k) != old["files"][k] and k not in rotated)
         unexpected = sorted(set(changed) - sat_zjg_golden.BERTH_CHANGED)
         if unexpected:  # visible in the Actions annotations
             print("::error::Zhanjiang outputs differ from 9e86565: " + ", ".join(unexpected))
@@ -93,7 +94,8 @@ class ZhanjiangWindowsTest(unittest.TestCase):
             old, new = sat_zjg_golden.compare(Path(d), windows_since="2026-11-01")
         self.assertEqual((old["rc"], new["rc"]), (0, 0))
         self.assertEqual(new["quay_results"], ["counted", "counted"])
-        changed = sorted(k for k in old["files"] if new["files"].get(k) != old["files"][k] and not k.startswith("chips/"))
+        rotated = sat_zjg_golden.rotated_out(old["files"], new["files"])
+        changed = sorted(k for k in old["files"] if new["files"].get(k) != old["files"][k] and not k.startswith("chips/") and k not in rotated)
         unexpected = sorted(set(changed) - sat_zjg_golden.BERTH_CHANGED - sat_zjg_golden.WINDOW_CHANGED)
         if unexpected:
             print("::error::Zhanjiang outputs differ beyond berth-1 and win-1: " + ", ".join(unexpected))

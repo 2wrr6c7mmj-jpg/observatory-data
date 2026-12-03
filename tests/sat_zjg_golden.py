@@ -218,6 +218,15 @@ print(json.dumps({"rc": rc, "files": files, "class_rows": class_rows, "naval_can
 '''
 
 
+def rotated_out(old: dict, new: dict) -> set:
+    """Colour images of the scenario's scenes that the new code no longer keeps: color/ holds the newest 10 scenes of a site
+    (2026-11-11), counted with the published scenes copied in. Zhanjiang's daily scenes keep coming (the 10th stored one on
+    2026-12-03), so the scenario's older scene, then both, fall out of the 10, while 9e86565 keeps every image. An intended
+    rotation that grows with the published data, not a change of the count: left out of the comparisons (a colour image the
+    new code does keep must still be byte for byte the same)."""
+    return {k for k in old if k.startswith("color/") and k not in new}
+
+
 def old_package(dest: Path) -> Path:
     """dest/sat = sat/ with the files PR-1 changed put back to 9e86565 and the new modules removed."""
     pkg = dest / "sat"
@@ -282,7 +291,7 @@ def main() -> int:
     o, n = old["files"], new["files"]
     differ = sorted(k for k in set(o) & set(n) if o[k] != n[k])
     added = sorted(k for k in set(n) - set(o) if not k.startswith("chips/"))  # chips/ = the site's chip index (new)
-    removed = sorted(set(o) - set(n))
+    removed = sorted(set(o) - set(n) - rotated_out(o, n))
     unexpected = sorted(set(differ) - BERTH_CHANGED)
     ok = (not unexpected and added == sorted(NEW_FILES) and not removed and old["past"] == new["past"]
           and all(new["past_kept"].values()))
