@@ -1,0 +1,16 @@
+== https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemPAC.txt
+curl: (6) Could not resolve host: msi.nga.mil
+-- body  bytes:
+
+== https://msi.nga.mil/apology_objects/DailyMemPAC.txt
+curl: (6) Could not resolve host: msi.nga.mil
+-- body  bytes:
+
+== https://msi.nga.mil/
+curl: (6) Could not resolve host: msi.nga.mil
+-- body  bytes:
+
+== https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=active&output=json
+curl: (6) Could not resolve host: msi.nga.mil
+-- body  bytes:
+
