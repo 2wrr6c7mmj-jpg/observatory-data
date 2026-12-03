@@ -115,7 +115,7 @@ class Rules(unittest.TestCase):
         self.assertEqual(extract.period("令和８年１０月１４日（水）", "2026-10-15", "completed"), ("2026-10-14", "2026-10-14", "day"))
         self.assertEqual(extract.period("November 17 to 27", "2026-11-18", "ongoing"), ("2026-11-17", "2026-11-27", "day"))
 
-    # The table of the reviews of #226 (38 sentences): (source headline, model's titleJa, model's content).
+    # The table of the reviews of #226 (50 sentences): (source headline, model's titleJa, model's content).
     NOT_AN_EXERCISE = [
         ("", "ベトナム軍 BMP-1訓練事故", ""), ("", "", "実弾訓練中の爆発で2人死亡"), ("", "", "演習中の戦車が爆発し3人死亡"),
         ("", "", "訓練中に想定外の事故が発生"), ("", "", "靶場で事故"), ("", "", "対抗演習中に戦闘機が墜落"),
@@ -129,6 +129,10 @@ class Rules(unittest.TestCase):
         ("", "インド・パキスタン戦闘", "国境付近で戦闘が発生し、114機の戦闘機が対決した"),
         ("", "戦車砲弾爆発事故", "戦車砲弾が破裂し隊員4人が死傷"),
         ("自衛隊、インドでミサイル発射訓練可能に 日印2プラス2で合意", "自衛隊 インドでミサイル訓練", ""),
+        # the fourth review (12 more)
+        ("India and Japan agree to jointly conduct missile drills in India", "", ""), ("", "", "訓練中に爆発 隊員3人が負傷"),
+        ("", "", "演習中の戦車が爆発 3人死亡"), ("", "", "訓練飛行中のヘリが墜落、2人死亡"), ("", "", "対抗演習中の墜落"),
+        ("", "", "two killed in explosion during drills"),
     ]
     EXERCISE = [
         ("Philippines, Japan hold first drills under reciprocal access agreement", "", ""), ("日豪円滑化協定に基づく初の共同訓練", "", ""),
@@ -138,10 +142,13 @@ class Rules(unittest.TestCase):
         ("", "", "対艦攻撃訓練を実施"), ("", "", "戦闘機の空中戦闘訓練"), ("", "", "墜落機の捜索救難訓練"),
         ("", "", "敵艦を模擬撃沈し、模擬空爆を行った"), ("", "", "紅藍双方が交戦し"), ("", "", "リムパック 退役した揚陸艦を撃沈した"),
         ("", "", "負傷兵の後送と救護を行った"), ("", "", "中国軍が台湾周辺で演習 封鎖と精密打撃、空爆を実施"),
+        ("", "", "死傷者を想定した救護訓練"), ("Japan, Australia begin drills as defence pact takes effect", "", ""),
+        ("", "", "地震で死者多数の想定で訓練"), ("", "", "空母から発艦した戦闘機が空爆を演練"), ("中俄举行联合演习", "", ""),
+        ("China, Russia agree to deepen ties as navies hold drills", "", ""),
     ]
 
     def test_not_an_exercise(self):
-        self.assertEqual(len(self.NOT_AN_EXERCISE) + len(self.EXERCISE), 38)
+        self.assertEqual(len(self.NOT_AN_EXERCISE) + len(self.EXERCISE), 50)
         for title, ja, content in self.NOT_AN_EXERCISE:
             self.assertTrue(extract.not_an_exercise(title, {"titleJa": ja, "content": content}), title or ja or content)
         for title, ja, content in self.EXERCISE:
