@@ -87,6 +87,7 @@ from . import radar_dark
 from . import opt_fill
 from . import occ2_schema as o2s
 from . import pres1
+from . import quay_ports
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data" / "sat"
@@ -1155,6 +1156,9 @@ def write_blind(out: Path, sites: list[dict] | None = None, fill: dict | None = 
         w.writeheader()
         w.writerows(rows)
         atomic.write_text(d / f"{sid}.csv", f.getvalue())
+    # the map's one file of the per-port tables follows every write of quay_blind (the daily run, the run by hand, the merge of
+    # answers by sat/confirm_merge.py): a table written here and not in quay_ports.json would show the old count on the map
+    quay_ports.safe_write(out)
     return {sid: len(rows) for sid, rows in res.items()}
 
 

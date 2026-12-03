@@ -641,6 +641,9 @@ class Store:
             eval_presence.refresh(self.out, self.sites, log=lambda m: print(m, file=sys.stderr), now=datetime.now(timezone.utc))
         except Exception as e:  # noqa: BLE001
             print(f"eval_presence: {type(e).__name__}: {e}", file=sys.stderr)
+        # quay_ports.json: est-2's and blind-1's per-port tables in one file for the map, from the files just written (PU 0)
+        from . import quay_ports
+        quay_ports.safe_write(self.out)
         # quay/blind.geojson: the shared-layout sites (Zhanjiang) as before; a per_site site in quay/<site>/blind.geojson
         groups: dict[str, list] = {}
         group_sites: dict[str, list] = {}
@@ -1108,6 +1111,8 @@ def build_meta(rows: list[dict], sites: list[dict] | None = None, out: Path | No
                                  "quay-v1・quay-v2 の最小〜最大、est-1 の最頻値・80% 区間、est-2 の中央値・80% 区間と較正の出どころ（est2_calib_source）。"
                                  "source＝quay_counts（横持ちの列から）の行は、このファイルを作る前の撮影を quay_counts.csv の区画 A・B の列から写したもの"),
             "quay_est2/<地点>.csv・quay_est2/<地点>.json": "湛江以外の地点の est-2（列は quay_est2.csv と同じ、区画 A・B の列は空。あわせて calib_source＝較正の出所、weights_version・weights_status・weights_conf_level・weights_conf＝est-1 の重みの版・状態・確度、incidence_deg・incidence_source・incidence_extrapolated＝使った入射角と出所、較正の範囲外か）。湛江は従来の quay_est2.csv・quay_est2.json",
+            "quay_ports.json": ("quay-ports-1：地図のための束。est2＝quay_est2/<地点>.csv の本文、blind＝quay_blind/<地点>.csv の本文を、地点の id ごとにそのまま入れる"
+                                "（ファイルの無い地点は入れない）。毎日の実行が、それらのファイルを書いた後に作る"),
             "detections/YYYY-MM.geojson": "撮影月ごとの候補（点、長さの目安つき）",
             "color/<地点>/v<版>/<撮影時刻>.webp": "疑似カラー（R＝VV、G＝VH、B＝VV−VH を逆向き）の WebP。範囲は全地点・全日で固定、表示用だけ 3×3 Lee フィルタ、凡例と出典は画像の下。候補の枠は焼き込まない（detections の GeoJSON から重ねる）。表示の版 s1fc-1 を入れてから処理した撮影のみ（それより前の撮影は VV の PNG のみ。再取得はしない）",
             "color/<地点>/v<版>/<撮影時刻>.thumb.webp": "その縮小版（320×320 に収める、凡例なし）。color/ は各地点の最新 10 撮影だけ残す（古いものは消し、ship_counts.csv の color_image・color_thumb を空にする）。1 枚が 300 KB を超えるときだけ品質を下げて保存する",

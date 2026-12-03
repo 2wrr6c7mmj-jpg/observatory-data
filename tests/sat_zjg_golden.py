@@ -39,7 +39,7 @@ NEW_ONLY = ("sectors.py",)          # modules that did not exist before PR-1
 # eval/: the presence evaluation of plan A (A-0, sat/eval_presence.py) and its regression snapshot, rewritten by every
 # save from the stored files (PU 0); not a count of Zhanjiang's scenes
 EVAL_FILES = {"eval/presence.json", "eval/meta.json", "eval/presence_snapshot.json"}
-NEW_FILES = {"quay_sectors.csv", "quay_naval50.csv", "quay_naval50/ZJG.json"} | EVAL_FILES    # outputs that did not exist before PR-1 (quay_naval50.csv: naval50-1, 2026-11-11)
+NEW_FILES = {"quay_sectors.csv", "quay_naval50.csv", "quay_naval50/ZJG.json", "quay_ports.json"} | EVAL_FILES    # outputs that did not exist before PR-1 (quay_naval50.csv: naval50-1, 2026-11-11; quay_ports.json: the map's one file of the per-port tables, 2026-12-03)
 # berth-1 (2026-11-01, the user's instruction: shores where ships never berth are left out of the counts):
 # an intended change of Zhanjiang's outputs. Only these files may differ from 9e86565; inside them the rows
 # of the past scenes stay the same (never rewritten) except est-2, which is recomputed for every scene.
