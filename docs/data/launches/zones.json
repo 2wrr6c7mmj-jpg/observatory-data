@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T09:10:40Z",
+ "generated_utc": "2026-12-03T09:28:41Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -318,45 +318,6 @@
    },
    "notices": [
     {
-     "key": "aviation:P6086/26",
-     "id": "P6086/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-10T00:00:00Z",
-     "end_utc": "2026-12-15T03:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        30.25,
-        126.6
-       ],
-       [
-        29.8,
-        126.25
-       ],
-       [
-        30.2167,
-        125.5333
-       ],
-       [
-        30.7167,
-        125.8167
-       ],
-       [
-        30.25,
-        126.6
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
      "key": "aviation:D3775/26",
      "id": "D3775/26",
      "dataset": "aviation",
@@ -394,6 +355,45 @@
      "text": "D3775/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/999/3030N12539E019\r\nA)RKRR B)2612100000 C)2612150300\r\nD)0000-0300\r\nE)TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY AREA\r\nBOUNDED BY THE FOLLOWING \r\n301900N1252300E-304600N1254500E-304318N1254932E-301319N1253233E-30190\r\n0N1252300E \r\n\r\nRMK : \r\nNOTAM VALID TIME IS BASED ON CHINA AEROSPACE FLIGHT ACTIVITY TENT\r\nSCHEDULE PROVIDED BY THE CAAC. A REPLACEMENT NOTAM WILL BE ISSUED\r\nACCORDINGLY ONCE THE EXACT SCHEDULED IS DISSEMINATED.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RKRR"
+    },
+    {
+     "key": "aviation:P6086/26",
+     "id": "P6086/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-10T00:00:00Z",
+     "end_utc": "2026-12-15T03:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        30.25,
+        126.6
+       ],
+       [
+        29.8,
+        126.25
+       ],
+       [
+        30.2167,
+        125.5333
+       ],
+       [
+        30.7167,
+        125.8167
+       ],
+       [
+        30.25,
+        126.6
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     },
     {
      "key": "aviation:B6158/26",
@@ -474,49 +474,6 @@
    "notice_state": "matched",
    "notices": [
     {
-     "key": "aviation:P6086/26",
-     "id": "P6086/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "kind_ja": "打上げ関連",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-10T00:00:00Z",
-     "end_utc": "2026-12-15T03:00:00Z",
-     "slot_start_utc": "2026-12-10T00:00:00Z",
-     "slot_end_utc": "2026-12-15T03:00:00Z",
-     "role": "long",
-     "reserve_slots": 0,
-     "polygons": [
-      [
-       [
-        30.25,
-        126.6
-       ],
-       [
-        29.8,
-        126.25
-       ],
-       [
-        30.2167,
-        125.5333
-       ],
-       [
-        30.7167,
-        125.8167
-       ],
-       [
-        30.25,
-        126.6
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
      "key": "aviation:D3775/26",
      "id": "D3775/26",
      "dataset": "aviation",
@@ -558,6 +515,49 @@
      "text": "D3775/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/999/3030N12539E019\r\nA)RKRR B)2612100000 C)2612150300\r\nD)0000-0300\r\nE)TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY AREA\r\nBOUNDED BY THE FOLLOWING \r\n301900N1252300E-304600N1254500E-304318N1254932E-301319N1253233E-30190\r\n0N1252300E \r\n\r\nRMK : \r\nNOTAM VALID TIME IS BASED ON CHINA AEROSPACE FLIGHT ACTIVITY TENT\r\nSCHEDULE PROVIDED BY THE CAAC. A REPLACEMENT NOTAM WILL BE ISSUED\r\nACCORDINGLY ONCE THE EXACT SCHEDULED IS DISSEMINATED.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RKRR"
+    },
+    {
+     "key": "aviation:P6086/26",
+     "id": "P6086/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-10T00:00:00Z",
+     "end_utc": "2026-12-15T03:00:00Z",
+     "slot_start_utc": "2026-12-10T00:00:00Z",
+     "slot_end_utc": "2026-12-15T03:00:00Z",
+     "role": "long",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.25,
+        126.6
+       ],
+       [
+        29.8,
+        126.25
+       ],
+       [
+        30.2167,
+        125.5333
+       ],
+       [
+        30.7167,
+        125.8167
+       ],
+       [
+        30.25,
+        126.6
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     },
     {
      "key": "aviation:B6158/26",
