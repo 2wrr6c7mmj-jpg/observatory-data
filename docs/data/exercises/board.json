@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-03T04:20:04Z",
+ "generated_utc": "2026-12-03T06:15:07Z",
  "today": "2026-12-03",
  "days": 31,
  "counts": {
-  "event": 0,
+  "event": 1,
   "notice": 5,
   "forecast": 0
  },
  "rules": {
-  "event": "公式の発表・報道から読んだ演習。実施中か今後31日に始まるもの。日付不明・東アジアと西太平洋の外・事故や災害対応は除く。期間が重なり500km以内の告知を添える",
+  "event": "公式の発表・報道から読んだ演習。実施中か今後31日に始まるもの。日付不明・東アジアと西太平洋の外・事故や災害対応は除く。期間が重なり500km以内の、参加国の告知（発出元が参加国か、本文に参加国の名）を添える。参加国が空の事象には告知を付けない",
   "notice": "中国・ロシア・北朝鮮が出した射撃・演習・軍事活動の告知（NOTAM・航行警報）。発出元・期間・場所の近いものをまとめる",
   "forecast": "定例の演習の見込み（forecast.json）。根拠は過去の記録"
  },
@@ -34,7 +34,44 @@
      "category": "exercise",
      "start_utc": "2026-11-01T21:00:00Z",
      "end_utc": "2026-12-13T10:30:00Z",
-     "polygons": [],
+     "polygons": [
+      [
+       [
+        34.925,
+        119.2483
+       ],
+       [
+        34.925,
+        119.285
+       ],
+       [
+        34.88,
+        119.285
+       ],
+       [
+        34.88,
+        119.2483
+       ]
+      ],
+      [
+       [
+        34.9449,
+        119.4447
+       ],
+       [
+        34.9401,
+        119.5426
+       ],
+       [
+        34.9097,
+        119.5439
+       ],
+       [
+        34.8934,
+        119.4489
+       ]
+      ]
+     ],
      "text": "LYG153/26 SOUTH YELLOW SEA MILITARY ACTIVITIES IN AREA A BOUNDED BY THE LINES JOINING 34-55.500N 119-14.900E, 34-55.500N 119-17.100E, 34-52.800N 119-17.100E AND 34-52.800N 119-14.900E AND AREA B BOUNDED BY THE LINES JOINING 34-56.696N 119-26.684E, 34-56.404N 119-32.558E, 34-54.583N 119-32.636E AND 34-53.606N 119-26.936E 2100UTC TO 1030UTC DAILY FROM 1 NOV TO 12 DEC. ENTERING PROHIBITED. LIANYUNGANG MSA CHINA.",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/4b4bf4201dd4e1ae.html",
      "location": null
@@ -90,6 +127,360 @@
      "location": null
     }
    ]
+  },
+  {
+   "id": "event:cbbcbd94e19d20e0",
+   "kind": "event",
+   "name": "Australia-Philippines Defense Cooperation Arrangement",
+   "countries": [
+    "豪州",
+    "フィリピン"
+   ],
+   "start": "2026-11-15",
+   "end": null,
+   "lat": 13.0,
+   "lon": 122.5,
+   "region": "フィリピン",
+   "confidence": "低",
+   "confidenceBasis": "1 系列のみ：マニラ・タイムズ",
+   "content": "防衛協力の拡大",
+   "forces": "オーストラリア国防軍",
+   "sources": [
+    {
+     "url": "https://www.manilatimes.net/2026/12/03/news/national/australia-funds-8-ph-base-projects-as-marines-plan-drone-defense/2482064",
+     "title": "Australia funds 8 PH base projects as Marines plan drone defense",
+     "titleJa": "オーストラリアが8のフィリピン基地プロジェクトに資金を提供、マリーンズがドローン防衛計画を進める",
+     "source": "manilatimes",
+     "sourceName": "マニラ・タイムズ",
+     "kind": "報道",
+     "publishedAt": 1796227800000
+    }
+   ],
+   "notices": [
+    {
+     "key": "aviation:B6215/26",
+     "id": "B6215/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "firing",
+     "start_utc": "2026-11-25T00:00:00Z",
+     "end_utc": "2026-12-09T10:00:00Z",
+     "polygons": [
+      [
+       [
+        14.6662,
+        119.5014
+       ],
+       [
+        14.6662,
+        119.6678
+       ],
+       [
+        14.4979,
+        119.6678
+       ],
+       [
+        14.4979,
+        119.5014
+       ],
+       [
+        14.6662,
+        119.5014
+       ]
+      ]
+     ],
+     "text": "B6215/26 NOTAMN\r\nQ) RPHI/QRTCA/IV/BO /W /000/003/1435N11935E008\r\nA) RPHI B) 2611250000 C) 2612091000\r\nD) 0000-1000\r\nE) TEMPO RESTRICTED AREA ACT WI:\r\n143958.44N 1193005.04E - \r\n143958.44N 1194003.96E - \r\n142952.44N 1194003.96E - \r\n142952.44N 1193005.04E - \r\n143958.44N 1193005.04E\r\n(33NM SOUTHWEST OF GRANDE ISLAND, SUBIC BAY).\r\n\r\nRMK: TEST FRNG. ALL FLT NOT ALLOWED.\r\nF) SFC G) 300FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B4315/26",
+     "id": "B4315/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-09-30T22:00:00Z",
+     "end_utc": "2026-12-31T16:00:00Z",
+     "polygons": [
+      [
+       [
+        14.3847,
+        120.8825
+       ],
+       [
+        14.3011,
+        120.9539
+       ],
+       [
+        14.1844,
+        120.7914
+       ],
+       [
+        14.2861,
+        120.7022
+       ],
+       [
+        14.3847,
+        120.8825
+       ]
+      ]
+     ],
+     "text": "B4315/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/010/1418N12050E008\r\nA) RPHI B) 2609302200 C) 2612311600\r\nD) 2200-1600\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n142305N 1205257E -\r\n141804N 1205714E -\r\n141104N 1204729E -\r\n141710N 1204208E -\r\n142305N 1205257E\r\n(CAVITE AREA).\r\nF) SFC G) 1000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B4669/26",
+     "id": "B4669/26",
+     "issuer": "RPLS",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-09-30T22:00:00Z",
+     "end_utc": "2026-12-31T14:00:00Z",
+     "polygons": [],
+     "text": "B4669/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /AW/000/020/1429N12054E003\r\nA) RPLS B) 2609302200 C) 2612311400\r\nD) 2200-1400\r\nE) MIL EXER WILL TAKE PLACE WI:\r\nSANGLEY ATZ.\r\nF) SFC G) 2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPLS"
+    },
+    {
+     "key": "aviation:B5108/26",
+     "id": "B5108/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-09-30T22:00:00Z",
+     "end_utc": "2026-12-31T16:00:00Z",
+     "polygons": [],
+     "text": "B5108/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/050/1441N12030E005\r\nA) RPHI B) 2609302200 C) 2612311600\r\nD) 2200-1600\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n5NM RADIUS CENTERED ON 144100N 1203000E (BATAAN).\r\nF) SFC G) 5000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B5109/26",
+     "id": "B5109/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-09-30T22:00:00Z",
+     "end_utc": "2026-12-31T16:00:00Z",
+     "polygons": [
+      [
+       [
+        15.6894,
+        120.3917
+       ],
+       [
+        15.7842,
+        120.6178
+       ],
+       [
+        15.6136,
+        120.7089
+       ],
+       [
+        15.4678,
+        120.5469
+       ],
+       [
+        15.6894,
+        120.3917
+       ]
+      ]
+     ],
+     "text": "B5109/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/100/1538N12033E011\r\nA) RPHI B) 2609302200 C) 2612311600\r\nD) 2200-1600\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n154122N 1202330E -\r\n154703N 1203704E -\r\n153649N 1204232E -\r\n152804N 1203249E -\r\n154122N 1202330E\r\n(TARLAC).\r\nF) SFC G) 10000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B4761/26",
+     "id": "B4761/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-10-01T00:00:00Z",
+     "end_utc": "2026-12-31T23:59:00Z",
+     "polygons": [],
+     "text": "B4761/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/020/1444N12109E005\r\nA) RPHI B) 2610010000 C) 2612312359\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n5NM RADIUS CENTERED ON 144357N 1210842E\r\n(MONTALBAN, RIZAL).\r\nF) SFC G) 2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B4763/26",
+     "id": "B4763/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-10-01T00:00:00Z",
+     "end_utc": "2026-12-31T23:59:00Z",
+     "polygons": [],
+     "text": "B4763/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/020/1002N12336E002\r\nA) RPHI B) 2610010000 C) 2612312359\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n1.5NM RADIUS CENTERED ON 100203N 1233542E\r\n(SIBONGA, CEBU).\r\nF) SFC G) 2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B4765/26",
+     "id": "B4765/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-10-01T00:00:00Z",
+     "end_utc": "2026-12-31T23:59:00Z",
+     "polygons": [
+      [
+       [
+        10.4186,
+        123.9211
+       ],
+       [
+        10.4308,
+        123.9622
+       ],
+       [
+        10.3958,
+        123.9669
+       ],
+       [
+        10.3683,
+        123.9042
+       ],
+       [
+        10.4186,
+        123.9211
+       ]
+      ]
+     ],
+     "text": "B4765/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/020/1024N12356E003\r\nA) RPHI B) 2610010000 C) 2612312359\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n102507N 1235516E -\r\n102551N 1235744E -\r\n102345N 1235801E -\r\n102206N 1235415E -\r\n102507N 1235516E\r\n(CONSOLACION-TALAMBAN, CEBU).\r\nF) SFC G) 2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:C0994/26",
+     "id": "C0994/26",
+     "issuer": "RPLB",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-10-01T10:00:00Z",
+     "end_utc": "2026-12-31T22:00:00Z",
+     "polygons": [],
+     "text": "C0994/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /AW/000/010/1446N12014E010\r\nA) RPLB B) 2610011000 C) 2612312200\r\nD) 1000-2200\r\nE) MIL EXER WILL TAKE PLACE WI:\r\nSUBIC CTR.\r\nF) SFC G) 1000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPLB"
+    },
+    {
+     "key": "aviation:B6260/26",
+     "id": "B6260/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-11-30T16:01:00Z",
+     "end_utc": "2026-12-04T15:59:00Z",
+     "polygons": [
+      [
+       [
+        14.4608,
+        119.6247
+       ],
+       [
+        14.4579,
+        120.141
+       ],
+       [
+        13.9552,
+        120.136
+       ],
+       [
+        13.9522,
+        119.6181
+       ],
+       [
+        14.4608,
+        119.6247
+       ]
+      ]
+     ],
+     "text": "B6260/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/180/1412N11953E023\r\nA) RPHI B) 2611301601 C) 2612041559\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n142739.00N 1193729.04E -\r\n142728.50N 1200827.54E -\r\n135718.60N 1200809.54E -\r\n135707.80N 1193705.34E -\r\n142739.00N 1193729.04E\r\n(NORTH OF LUBANG ISLAND, OCCIDENTAL MINDORO).\r\nF) SFC G) FL180",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B5790/26",
+     "id": "B5790/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-12-03T16:00:00Z",
+     "end_utc": "2026-12-09T15:59:00Z",
+     "polygons": [
+      [
+       [
+        15.9167,
+        118.5
+       ],
+       [
+        15.9167,
+        119.4333
+       ],
+       [
+        14.4333,
+        119.6833
+       ],
+       [
+        14.4333,
+        118.5
+       ],
+       [
+        15.9167,
+        118.5
+       ]
+      ]
+     ],
+     "text": "B5790/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/060/1510N11906E058\r\nA) RPHI B) 2612031600 C) 2612091559\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n155500N 1183000E -\r\n155500N 1192600E -\r\n142600N 1194100E -\r\n142600N 1183000E -\r\n155500N 1183000E\r\n(40NM EAST OF BAJO DE MASINLOC EXLUDING IMTA-1 AND IMTA-1C)\r\nF) SFC G) 6000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B5112/26",
+     "id": "B5112/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "danger_area",
+     "start_utc": "2026-09-30T22:00:00Z",
+     "end_utc": "2026-12-31T16:00:00Z",
+     "polygons": [
+      [
+       [
+        10.8572,
+        119.5581
+       ],
+       [
+        10.8572,
+        119.7425
+       ],
+       [
+        10.4739,
+        119.9414
+       ],
+       [
+        10.0589,
+        119.1797
+       ],
+       [
+        10.8572,
+        119.5581
+       ],
+       [
+        10.8572,
+        119.5581
+       ]
+      ]
+     ],
+     "text": "B5112/26 NOTAMN\r\nQ) RPHI/QRMCA/IV/BO /W /000/250/1027N11928E030\r\nA) RPHI B) 2609302200 C) 2612311600\r\nD) 2200-1600\r\nE) IMTA 7 ACT.\r\nF) SFC G) FL250",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    }
+   ],
+   "event_id": "cbbcbd94e19d20e0",
+   "ongoing": true
   },
   {
    "id": "notice:maritime:LN426/2026",
@@ -329,7 +720,60 @@
        "2026-12-03T06:30:00Z"
       ]
      ],
-     "polygons": [],
+     "polygons": [
+      [
+       [
+        38.6405,
+        121.3067
+       ],
+       [
+        38.6178,
+        121.542
+       ],
+       [
+        38.572,
+        121.5347
+       ],
+       [
+        38.5947,
+        121.2995
+       ]
+      ],
+      [
+       [
+        38.5672,
+        120.9772
+       ],
+       [
+        38.6342,
+        120.7425
+       ],
+       [
+        38.5788,
+        120.7128
+       ],
+       [
+        38.6712,
+        120.4278
+       ],
+       [
+        38.8897,
+        120.5455
+       ],
+       [
+        38.7972,
+        120.8263
+       ],
+       [
+        38.763,
+        120.8095
+       ],
+       [
+        38.6967,
+        121.0405
+       ]
+      ]
+     ],
      "text": "LN432/26 BOHAI SEA TO YELLOW SEA MILITARY MISSION IN AREA BOUNDED BY THE LINES JOINING 38-38.43N121-18.40E,38-37.07N121-32.52E,38-34.32N121-32.08E,38-35.68N121-17.97E AND IN AREA BOUNDED BY THE LINES JOINING 38-34.03N120-58.63E,38-38.05N120-44.55E,38-34.73N120-42.77E,38-40.27N120-25.67E,38-53.38N120-32.73E,38-47.83N120-49.58E,38-45.78N120-48.57E,38-41.80N121-02.43E 1600UTC TO 0630UTC DAILY FROM 1 TO 2 DEC.ENTERING PROHIBITED. LIAONING MSA CHINA.",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8a6e90afae33521d.html",
      "location": null
@@ -428,7 +872,62 @@
        "2026-12-04T12:00:00Z"
       ]
      ],
-     "polygons": [],
+     "polygons": [
+      [
+       [
+        38.6217,
+        121.1225
+       ],
+       [
+        38.6413,
+        121.3592
+       ],
+       [
+        38.5942,
+        121.3655
+       ],
+       [
+        38.5738,
+        121.1283
+       ]
+      ],
+      [
+       [
+        39.9703,
+        120.4133
+       ],
+       [
+        39.9142,
+        120.5128
+       ],
+       [
+        39.7463,
+        120.3537
+       ],
+       [
+        39.8033,
+        120.2542
+       ]
+      ],
+      [
+       [
+        39.7413,
+        119.9995
+       ],
+       [
+        39.5367,
+        120.3728
+       ],
+       [
+        39.0112,
+        119.8913
+       ],
+       [
+        39.2175,
+        119.5208
+       ]
+      ]
+     ],
      "text": "LN435/26 BOHAI SEA AND BOHAI STRAIT MILITARY MISSION IN AREA BOUNDED BY THE LINES JOINING 38-37.30N121-07.35E,38-38.48N121-21.55E,38-35.65N121-21.93E,38-34.43N121-07.70E,IN AREA BOUNDED BY THE LINES JOINING 39-58.22N120-24.80E,39-54.85N120-30.77E,39-44.78N120-21.22E,39-48.20N120-15.25E,IN AREA BOUNDED BY THE LINES JOINING 39-44.48N119-59.97E,39-32.20N120-22.37E,39-00.67N119-53.48E,39-13.05N119-31.25E FROM 021600UTC TO 031200UTC DEC AND FROM 031600UTC TO 041200UTC DEC.ENTERING PROHIBITED. LIAONING MSA CHINA.",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/840f1d9c3729b7a1.html",
      "location": null
