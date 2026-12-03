@@ -90,7 +90,9 @@ def run(event, conclusion, started, status="completed"):
 
 
 def good_runs() -> dict:
-    out = {f: [run("schedule", "success", ago(hours=10))] for f in CRONS}
+    # 監視表（analysis/health_workflows.json）の全行：主な起動の 1 つ目で、1 時間前に成功
+    out = {w["file"]: [run(h.wf_events(w)[0], "success", ago(hours=1))] for w in h.WORKFLOWS}
+    out.update({f: [run("schedule", "success", ago(hours=10))] for f in CRONS})
     out["proto.yml"] = [run("workflow_run", "success", ago(hours=1))]
     # jso-update.yml is started by the site clock (workflow_dispatch, every 30 min to 2 h); the schedule is the fallback
     out["jso-update.yml"] = [run("workflow_dispatch", "success", ago(minutes=20)), run("schedule", "success", ago(hours=10))]
@@ -402,6 +404,37 @@ class WorkflowTest(Base):
         # the other workflows keep the long default (30 h / 54 h)
         runs["collect.yml"] = [run("schedule", "success", ago(hours=20))]
         self.assertEqual(wf(self.make(runs=runs).build(), "collect.yml")["state"], "ok")
+
+    def test_event_list(self):
+        """event が一覧のとき：どの起動の実行でも心拍になる（proto は bot の dispatch と workflow_run、K4）。"""
+        proto = next(w for w in h.WORKFLOWS if w["file"] == "proto.yml")
+        self.assertEqual(sorted(h.wf_events(proto)), ["workflow_dispatch", "workflow_run"])
+        runs = good_runs()
+        runs["proto.yml"] = [run("workflow_dispatch", "success", ago(hours=2))]
+        self.assertEqual(wf(self.make(runs=runs).build(), "proto.yml")["state"], "ok")
+        runs["proto.yml"] = [run("push", "success", ago(hours=2))]  # 一覧に無い起動だけ：未実行
+        self.assertIn("never_scheduled", codes(wf(self.make(runs=runs).build(), "proto.yml")))
+        # 1 つの文字列でも読める
+        self.assertEqual(h.wf_events({"event": "schedule"}), ["schedule"])
+        # 時計の dispatch と schedule の両方を見る notam-military：最後の実行が 7 h 前なら warn（6 h）
+        runs = good_runs()
+        runs["notam-military.yml"] = [run("schedule", "success", ago(hours=7))]
+        self.assertEqual(wf(self.make(runs=runs).build(), "notam-military.yml")["state"], "warn")
+
+    def test_table_is_from_the_trigger_map(self):
+        """監視表は起動関係の図の正本（ops/triggers.yml）の monitor: {health: ...} から作る（K3 の漏れを足した）。"""
+        files = {w["file"] for w in h.WORKFLOWS}
+        for f in ("notam-military.yml", "ew2-collect.yml", "ew.yml", "sat-confirm.yml", "ocean-gfw.yml", "ais-record.yml",
+                  "ais-eval.yml", "briefing-publish.yml", "site-clock.yml", "site-upkeep.yml"):
+            self.assertIn(f, files)
+        for w in h.WORKFLOWS:
+            self.assertIsInstance(w["event"], list, w["file"])
+        try:
+            import yaml  # noqa: F401
+        except ImportError:
+            return
+        from tools import triggers
+        self.assertEqual(h.WORKFLOWS, triggers.health_table(triggers.load_spec()))
 
     def test_rest_error_and_no_token(self):
         runs = good_runs()
