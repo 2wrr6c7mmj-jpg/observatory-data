@@ -312,45 +312,52 @@ def validate(value: dict, doc: dict, text: str, published_day: str) -> dict:
 # The model's own headline and summary of the event name the accident or the attack; the source's headline names the
 # agreement. Words of a drill that rehearses them (事故対処訓練, 対艦攻撃訓練, an exercise against a simulated attack) are not taken.
 _DRILL_AFTER = r"(?!.{0,8}(?:訓練|演習|演練|対処|対応|想定|处置|處置|drill|exercise|training))"
-_NOT_EVENT = re.compile(r"(?:事故|死傷|死亡|死者|負傷|殉職|殉职|墜落|沈没|沉没|喪命|暴発|爆発|襲撃|撃沈|擊沉|遇襲|交戦|空爆)" + _DRILL_AFTER
-                        + r"|(?:無人機|無人艇|ミサイル|艦艇|船艦)攻撃" + _DRILL_AFTER + r"|戦闘(?:が発生|が起き|が勃発|$)"
-                        + r"|\b(?:killed|dead|injured|casualties)\b" + _DRILL_AFTER, re.I)
-# A drill's own words (review of #226): a SINKEX (a target or decommissioned hull sunk: 退役艦を対艦ミサイルで撃沈), a simulated
-# engagement (紅藍両軍が模擬交戦), the sound of explosions or explosive ordnance disposal (爆発音, 爆発物処理), a simulated
-# explosion (模擬爆発). Nothing else is excused: 「実弾訓練中の爆発で2人死亡」 and 「無人艇がロシア艦を標的に撃沈」 are not drills.
-_SINKEX_BEFORE = re.compile(r"標的艦|標的船|退役艦|廃艦|sinkex", re.I)
-
-
-def _drill_word(own: str, m) -> bool:
-    word, before = m.group(0), own[:m.start()]
-    if word in ("撃沈", "擊沉"):
-        return bool(_SINKEX_BEFORE.search(before[-15:] + word))
-    if word == "交戦":
-        return before.endswith(("模擬", "紅藍", "红蓝"))
-    if word == "爆発":
-        return own.startswith(("音", "物処理"), m.end()) or before.endswith("模擬")
-    return False
+# The final form (review of #226, three rounds): words of casualties count unless a drill word follows (事故対処訓練),
+# they name whom the drill treats (負傷兵の後送, 死傷者の救護) or the activity pretends (想定・模擬・仮想). Words of combat
+# (爆発・撃沈・交戦・空爆・…攻撃) count only with words of a war, without any drill word in the summary, or with deaths or
+# injuries right after an explosion: a drill sinks a target (SINKEX), fights 紅藍 and strikes as an exercise.
+_CASUALTY = re.compile(r"事故|死傷|死亡|死者|負傷|殉職|殉职|墜落|沈没|沉没|喪命|暴発|\b(?:killed|dead|injured|casualties)\b", re.I)
+_ROLE = re.compile(r"(?:死傷|負傷|死)者|負傷兵")
+_COMBAT = re.compile(r"爆発|襲撃|撃沈|擊沉|遇襲|交戦|空爆|(?:無人機|無人艇|ミサイル|艦艇|船艦)攻撃|戦闘(?:が発生|が起き|が勃発)")
+_WAR = re.compile(r"ウクライナ|戦争|戦火|紛争|戰火|戰爭|\bwar\b|印パ|パキスタン.{0,6}インド|インド.{0,6}パキスタン", re.I)
+_DRILL = re.compile(r"訓練|演習|演練|演习|训练|演訓|演训|模擬|SINKEX|標的艦|標的船|退役|廃艦|紅藍|红蓝|drill|exercise", re.I)
+_PRETEND_BEFORE = re.compile(r"想定(?!外)|模擬|仮想|疑似")
 
 
 def _not_event(own: str) -> bool:
-    return any(not _drill_word(own, m) for m in _NOT_EVENT.finditer(own))
+    for m in _CASUALTY.finditer(own):
+        if re.match(_DRILL_AFTER, own[m.end():]) is None:
+            continue
+        r = _ROLE.match(own, max(0, m.start() - 1)) or _ROLE.match(own, m.start())
+        if r and r.end() > m.start():
+            continue
+        if _PRETEND_BEFORE.search(own[max(0, m.start() - 4):m.start()]) or re.search(r"想定(?!外)", own[m.end():m.end() + 12]):
+            continue
+        return True
+    if _COMBAT.search(own):
+        return bool(_WAR.search(own) or not _DRILL.search(own) or re.search(r"爆発.{0,10}(?:死|負傷|けが)", own))
+    return False
 
 
-# A headline of an agreement, unless the drills are held under it (「…協定に基づく初の共同訓練」, "hold first drills under
-# reciprocal access agreement", "agree to expand Balikatan; drills begin").
-_AGREEMENT = re.compile(r"合意|協議|协议|協定|协定|\bagreements?\b|\bpact\b|\bagrees?\b|\bagreed\b", re.I)
+# A headline of an agreement (合意・協定・agree・同意 …), unless the drills are held under one (「…協定に基づく初の共同訓練」,
+# "hold first drills under reciprocal access agreement") or begin in a clause of their own ("…; drills begin"). Words that
+# drills are held count only in a clause where no word of agreement comes before them, not after 同意・将・拟, and not
+# before a plan's ending (する・へ・予定・方針・ことで: 「共同訓練を実施することで合意」).
+_AGREEMENT = re.compile(r"合意|協議|协议|協定|协定|同意|\bagreements?\b|\bpact\b|\bagrees?\b|\bagreed\b", re.I)
 _UNDER_AGREEMENT = re.compile(r"協定に基づ|協定下|协定框架|access agreement|forces agreement|aukus pact", re.I)
 _DRILLS_HELD = re.compile(r"\b(?:hold|holds|held|begin|begins|began|kick(?:s|ed)? off|launch(?:es|ed)?|stage[sd]?|conduct(?:s|ed)?|start(?:s|ed)?)\b"
                           r"|訓練を実施|演習を実施|訓練を開始|演習を開始|演習開始|訓練開始|初の(?:共同)?訓練|举行|舉行|开幕|開幕|开训|開訓", re.I)
-_AGREED_TO = re.compile(r"\bagree(?:s|d)?\s+to\s+(?:\w+\s+)?$", re.I)
+_HELD_LATER = re.compile(r"する|へ|予定|方針|ことで")
 
 
 def _drills_held(title: str) -> bool:
-    """Words that drills begin or are held, not as what was agreed ("agree to hold joint drills") nor as a plan (「…を実施へ」)."""
-    for m in _DRILLS_HELD.finditer(title):
-        if _AGREED_TO.search(title[:m.start()]) or title.startswith("へ", m.end()):
-            continue
-        return True
+    for clause in re.split(r"[;；:：]|\s[-–—|]\s|\s(?:as|while|amid)\s", title):
+        for m in _DRILLS_HELD.finditer(clause):
+            if _AGREEMENT.search(clause[:m.start()]) or re.search(r"(?:同意|将|將|拟|擬)$", clause[:m.start()]):
+                continue
+            if _HELD_LATER.match(clause, m.end()):
+                continue
+            return True
     return False
 
 
@@ -364,7 +371,16 @@ def not_an_exercise(title, ans) -> bool:
     return _not_event(own) or _agreement(title or "")
 
 
-def not_an_exercise_event(e) -> bool:
-    """not_an_exercise for an event of several sources: its own headline and summary, or every source's headline an agreement."""
+def not_an_exercise_reason(e):
+    """Why an event (several sources) is not an exercise: 「事故・攻撃の語」 (its own headline and summary), 「合意の見出し」
+    (every source's headline an agreement), or None."""
+    if _not_event(" ".join(str(e.get(k) or "") for k in ("titleJa", "content"))):
+        return "事故・攻撃の語"
     titles = [s.get("title") or "" for s in e.get("sources") or []]
-    return not_an_exercise(None, e) or bool(titles) and all(_agreement(t) for t in titles)
+    if titles and all(_agreement(t) for t in titles):
+        return "合意の見出し"
+    return None
+
+
+def not_an_exercise_event(e) -> bool:
+    return not_an_exercise_reason(e) is not None

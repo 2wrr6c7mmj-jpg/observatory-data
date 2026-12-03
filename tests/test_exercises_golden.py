@@ -115,27 +115,37 @@ class Rules(unittest.TestCase):
         self.assertEqual(extract.period("令和８年１０月１４日（水）", "2026-10-15", "completed"), ("2026-10-14", "2026-10-14", "day"))
         self.assertEqual(extract.period("November 17 to 27", "2026-11-18", "ongoing"), ("2026-11-17", "2026-11-27", "day"))
 
+    # The table of the reviews of #226 (38 sentences): (source headline, model's titleJa, model's content).
+    NOT_AN_EXERCISE = [
+        ("", "ベトナム軍 BMP-1訓練事故", ""), ("", "", "実弾訓練中の爆発で2人死亡"), ("", "", "演習中の戦車が爆発し3人死亡"),
+        ("", "", "訓練中に想定外の事故が発生"), ("", "", "靶場で事故"), ("", "", "対抗演習中に戦闘機が墜落"),
+        ("", "", "ウクライナの無人艇がロシア艦を標的に撃沈"), ("", "", "ウクライナの無人艇がロシアの標的艦を撃沈"),
+        ("", "", "Three soldiers killed during live-fire drill"),
+        ("Japan, India agree to hold joint missile drills", "", ""), ("India, Japan agree to conduct missile training in India", "", ""),
+        ("日印、合意 共同訓練を実施へ", "", ""), ("日印、共同訓練を実施することで合意", "", ""),
+        ("India, Japan agreed on Monday to hold missile drills", "", ""), ("中印尼同意举行联合演习", "", ""),
+        ("Japan to use Indian ranges for long-range missile training under new pact", "", ""),
+        ("", "ウクライナ、加里ニングラ襲撃", "ウクライナがロシアの加里ニングラを無人機で攻撃"),
+        ("", "インド・パキスタン戦闘", "国境付近で戦闘が発生し、114機の戦闘機が対決した"),
+        ("", "戦車砲弾爆発事故", "戦車砲弾が破裂し隊員4人が死傷"),
+        ("自衛隊、インドでミサイル発射訓練可能に 日印2プラス2で合意", "自衛隊 インドでミサイル訓練", ""),
+    ]
+    EXERCISE = [
+        ("Philippines, Japan hold first drills under reciprocal access agreement", "", ""), ("日豪円滑化協定に基づく初の共同訓練", "", ""),
+        ("US, Philippines agree to expand Balikatan; drills begin", "", ""),
+        ("", "", "退役艦を対艦ミサイルで撃沈した"), ("", "", "SINKEX で標的艦を撃沈"), ("", "", "紅藍両軍が模擬交戦を行った"),
+        ("", "", "上陸作戦訓練で爆発音が響いた"), ("", "", "爆発物処理の訓練"), ("", "", "負傷者の搬送訓練"), ("", "", "原子力事故対処訓練"),
+        ("", "", "対艦攻撃訓練を実施"), ("", "", "戦闘機の空中戦闘訓練"), ("", "", "墜落機の捜索救難訓練"),
+        ("", "", "敵艦を模擬撃沈し、模擬空爆を行った"), ("", "", "紅藍双方が交戦し"), ("", "", "リムパック 退役した揚陸艦を撃沈した"),
+        ("", "", "負傷兵の後送と救護を行った"), ("", "", "中国軍が台湾周辺で演習 封鎖と精密打撃、空爆を実施"),
+    ]
+
     def test_not_an_exercise(self):
-        self.assertTrue(extract.not_an_exercise("", {"titleJa": "ベトナム軍 BMP-1訓練事故"}))
-        self.assertTrue(extract.not_an_exercise("", {"titleJa": "ウクライナ無人艇、ロシア艦艇攻撃"}))
-        self.assertTrue(extract.not_an_exercise("Japan to use Indian ranges under new pact", {"titleJa": "日印ミサイル訓練"}))
-        for ja in ("原子力事故対処訓練", "対艦攻撃訓練を実施", "戦闘機の空中戦闘訓練", "爆発物処理の訓練", "墜落機の捜索救難訓練"):
-            self.assertFalse(extract.not_an_exercise("", {"titleJa": ja}), ja)
-        # drills under an agreement, and a drill's own sinking, engagement and explosions, stay exercises (review of #226)
-        for title in ("Philippines, Japan hold first drills under reciprocal access agreement", "日豪円滑化協定に基づく初の共同訓練",
-                      "US, Philippines agree to expand Balikatan; drills begin"):
-            self.assertFalse(extract.not_an_exercise(title, {"titleJa": "共同訓練"}), title)
-        for content in ("退役艦を対艦ミサイルで撃沈した", "SINKEX で標的艦を撃沈", "紅藍両軍が模擬交戦を行った", "上陸作戦訓練で爆発音が響いた"):
-            self.assertFalse(extract.not_an_exercise("", {"titleJa": "演習", "content": content}), content)
-        # ... but an accident in a drill, a war's attack on a target, and an agreement to hold drills stay out (re-review of #226)
-        for content in ("実弾訓練中の爆発で2人死亡", "演習中の戦車が爆発し3人死亡", "訓練中に想定外の事故が発生", "靶場で事故",
-                        "対抗演習中に戦闘機が墜落", "ウクライナの無人艇がロシア艦を標的に撃沈", "Three soldiers killed during live-fire drill"):
-            self.assertTrue(extract.not_an_exercise("", {"titleJa": "演習", "content": content}), content)
-        for title in ("Japan, India agree to hold joint missile drills", "India, Japan agree to conduct missile training in India",
-                      "日印、合意 共同訓練を実施へ"):
-            self.assertTrue(extract.not_an_exercise(title, {"titleJa": "共同訓練"}), title)
-        for content in ("爆発物処理の訓練", "負傷者の搬送訓練"):
-            self.assertFalse(extract.not_an_exercise("", {"titleJa": "演習", "content": content}), content)
+        self.assertEqual(len(self.NOT_AN_EXERCISE) + len(self.EXERCISE), 38)
+        for title, ja, content in self.NOT_AN_EXERCISE:
+            self.assertTrue(extract.not_an_exercise(title, {"titleJa": ja, "content": content}), title or ja or content)
+        for title, ja, content in self.EXERCISE:
+            self.assertFalse(extract.not_an_exercise(title, {"titleJa": ja, "content": content}), title or ja or content)
         self.assertFalse(extract.not_an_exercise_event({"titleJa": "共同訓練", "sources": [
             {"title": "Philippines, Japan hold first drills under reciprocal access agreement"}]}))
         self.assertFalse(extract.validate({"relevant": True, "kind": "exercise", "titleJa": "戦車砲弾爆発事故", "status": "completed",
@@ -160,3 +170,44 @@ class Rules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExcludedEventsAreKept(unittest.TestCase):
+    """An event the rules take for no exercise is kept in events/excluded.json with the reason, off the screen, and comes
+    back by itself when the rules change (an event wrongly excluded is not lost with its history)."""
+
+    def run_once(self, d):
+        from tests.test_exercises_review import RunHistoryTest
+        RunHistoryTest.run_main(RunHistoryTest(), d)
+
+    def files(self, out):
+        from pathlib import Path
+        out = Path(out)
+        years = {int(p.stem): json.loads(p.read_text())["events"] for p in (out / "events").glob("[0-9][0-9][0-9][0-9].json")}
+        excluded = json.loads((out / "events" / "excluded.json").read_text())["events"]
+        current = json.loads((out / "current.json").read_text())["events"]
+        return years, excluded, current
+
+    def test_kept_and_back(self):
+        import tempfile
+        from unittest import mock
+        from tests.test_exercises_review import RunHistoryTest, stored
+        from exercises import run
+        accident = {**stored("https://x/acc", name=None, start="2026-11-20"), "titleJa": "戦車砲弾爆発事故", "content": "隊員4人が死傷",
+                    "region": "kyushu", "countries": ["日本"]}
+        with tempfile.TemporaryDirectory() as d:
+            RunHistoryTest.setup_files(RunHistoryTest(), d, run.RULES, {2026: [accident, stored("https://x/b", start="2026-11-20")]})
+            self.run_once(d)
+            years, excluded, current = self.files(d)
+            self.assertEqual([e["titleJa"] for e in years[2026]], ["Balikatan"])
+            self.assertEqual([(e["titleJa"], e["excluded"], e["excludedReason"]) for e in excluded],
+                             [("戦車砲弾爆発事故", "not_an_exercise", "事故・攻撃の語")])
+            self.assertNotIn("戦車砲弾爆発事故", [e["titleJa"] for e in current])
+            self.run_once(d)   # stays excluded, not lost
+            self.assertEqual(len(self.files(d)[1]), 1)
+            with mock.patch.object(run.extract, "not_an_exercise_reason", return_value=None):
+                self.run_once(d)   # the rules no longer exclude it: back in the year file and current.json
+            years, excluded, current = self.files(d)
+            self.assertEqual(sorted(e["titleJa"] for e in years[2026]), ["Balikatan", "戦車砲弾爆発事故"])
+            self.assertEqual(excluded, [])
+            self.assertNotIn("excluded", [k for e in years[2026] for k in e])
