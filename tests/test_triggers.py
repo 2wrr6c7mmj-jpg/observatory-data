@@ -219,7 +219,12 @@ class FixtureRulesTest(unittest.TestCase):
         del self.spec["nodes"]["fx/up"]["monitor"]
         self.spec["known"] = [{"rule": "E7", "node": "fx/up", "reason": "見本", "until": "2026-12-31"}]
         self.assertEqual(self.rules(self.run_check()), [])
-        self.spec["known"][0]["until"] = "2026-12-01"  # 期限切れ
+        self.spec["known"][0]["until"] = "2026-11-30"  # 期限切れから 3 日：猶予中は警告だけ
+        found = self.run_check()
+        self.assertEqual(self.rules(found), [])
+        self.assertIn(("KW", "fx/up"), self.rules(found, errors_only=False))
+        self.assertEqual(T.report(found, out=open(os.devnull, "w")), 0)
+        self.spec["known"][0]["until"] = "2026-11-25"  # 8 日：誤り
         self.assertIn(("E7", "fx/up"), self.rules(self.run_check()))
         self.spec["nodes"]["fx/up"]["monitor"] = {"data": "見本"}
         self.spec["known"][0]["until"] = "2026-12-31"  # 直したのに known に残っている

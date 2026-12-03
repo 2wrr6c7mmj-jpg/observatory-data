@@ -802,7 +802,11 @@
      ],
      "sources": [
       "sat"
-     ]
+     ],
+     "heartbeat_h": {
+      "warn": 36,
+      "alert": 54
+     }
     }
    },
    "started_by": []
@@ -882,7 +886,11 @@
      ],
      "sources": [
       "ocean"
-     ]
+     ],
+     "heartbeat_h": {
+      "warn": 36,
+      "alert": 54
+     }
     }
    },
    "started_by": []
@@ -959,7 +967,11 @@
      ],
      "sources": [
       "ocean"
-     ]
+     ],
+     "heartbeat_h": {
+      "warn": 36,
+      "alert": 54
+     }
     }
    },
    "started_by": []
@@ -996,7 +1008,11 @@
      ],
      "sources": [
       "briefing"
-     ]
+     ],
+     "heartbeat_h": {
+      "warn": 36,
+      "alert": 54
+     }
     }
    },
    "started_by": [
@@ -2730,7 +2746,11 @@
    ],
    "sources": [
     "sat"
-   ]
+   ],
+   "heartbeat_h": {
+    "warn": 36,
+    "alert": 54
+   }
   },
   {
    "file": "ocean-monitor.yml",
@@ -2750,7 +2770,11 @@
    ],
    "sources": [
     "ocean"
-   ]
+   ],
+   "heartbeat_h": {
+    "warn": 36,
+    "alert": 54
+   }
   },
   {
    "file": "ais-record.yml",
@@ -2775,7 +2799,11 @@
    ],
    "sources": [
     "ocean"
-   ]
+   ],
+   "heartbeat_h": {
+    "warn": 36,
+    "alert": 54
+   }
   },
   {
    "file": "briefing-publish.yml",
@@ -2785,7 +2813,11 @@
    ],
    "sources": [
     "briefing"
-   ]
+   ],
+   "heartbeat_h": {
+    "warn": 36,
+    "alert": 54
+   }
   }
  ]
 }

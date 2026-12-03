@@ -24,11 +24,13 @@ jobs:
       - name: Fixed-object registry check
         run: python -m sat.fixed_registry check
       - run: python -m pip install --disable-pip-version-check -q numpy==2.2.6 pillow==12.3.0 pyyaml==6.0.3
-      # The trigger map (ops/triggers.yml, tools/triggers.py): the workflows, dispatches and git adds against the map,
-      # and the generated ops/TRIGGERS.md・ops/triggers.json. Only here (PR and main), never before a collection.
-      - name: Trigger map check
-        run: python -m tools.triggers check && python -m tools.triggers render --check
       - run: python -m unittest discover -s tests -t . -v
         env:
           OBS_REQUIRE_SAT_DEPS: '1'
       - run: node --test notam/*.test.mjs
+      # The trigger map (ops/triggers.yml, tools/triggers.py): the workflows, dispatches and git adds against the map,
+      # and the generated ops/TRIGGERS.md・ops/triggers.json. Only here (PR and main), never before a collection.
+      # Runs after the tests, also when they failed, so both results are seen.
+      - name: Trigger map check
+        if: success() || failure()
+        run: python -m tools.triggers check && python -m tools.triggers render --check

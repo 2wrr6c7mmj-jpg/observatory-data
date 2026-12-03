@@ -287,7 +287,7 @@ nodes:
     writes: [docs/data/sat/confirm/, 'branch:pres3-patches']
     gate: [unittest discover]
     monitor:
-      health: {label: 確認回し（confirm-1）, event: [schedule], sources: [sat]}
+      health: {label: 確認回し（confirm-1）, event: [schedule], sources: [sat], heartbeat_h: {warn: 36, alert: 54}}
 
   od/ocean-monitor:
     repo: observatory-data
@@ -319,7 +319,7 @@ nodes:
     writes: [docs/data/ocean/gfw/]
     gate: [tests.test_ocean_gfw_match]
     monitor:
-      health: {label: 外洋の GFW 照合, event: [schedule], sources: [ocean]}
+      health: {label: 外洋の GFW 照合, event: [schedule], sources: [ocean], heartbeat_h: {warn: 36, alert: 54}}
 
   od/ais-record:
     repo: observatory-data
@@ -348,7 +348,7 @@ nodes:
     writes: [docs/data/ocean/ais_eval/]
     gate: [tests.test_ocean_ais_eval]
     monitor:
-      health: {label: AIS の照合, event: [workflow_run, workflow_dispatch], sources: [ocean]}
+      health: {label: AIS の照合, event: [workflow_run, workflow_dispatch], sources: [ocean], heartbeat_h: {warn: 36, alert: 54}}
 
   od/briefing-publish:
     repo: observatory-data
@@ -363,7 +363,7 @@ nodes:
     code: [briefing/**]
     gate: [unittest discover -p test_briefing_*.py]
     monitor:
-      health: {label: 報道のまとめの公開, event: [workflow_dispatch], sources: [briefing]}
+      health: {label: 報道のまとめの公開, event: [workflow_dispatch], sources: [briefing], heartbeat_h: {warn: 36, alert: 54}}
 
   od/translate:
     repo: observatory-data

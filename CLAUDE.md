@@ -13,7 +13,7 @@
 - `GITHUB_TOKEN` による push や起動は、次のワークフローの `push`・`workflow_run` を起動しない。後続を動かすときは明示的に dispatch する（jso-update・notam-military が proto.yml を起こす形）。
 - `workflow_dispatch` は main にあるワークフローだけ。枝での確かめは `probe/*` への push で行う。
 - GitHub の定期実行は遅れたり抜けたりする。sat-ships の cron は 14:17 JST だが、実際は 21〜24 時 JST ごろに動く。
-- 起動（ワークフロー・cron・dispatch・workflow_run・書き込み先）を足す・変えるときは、4 リポジトリの起動関係の正本 `ops/triggers.yml` を直し、`python -m tools.triggers render` で生成物を作り直して `python -m tools.triggers check` を通す。他のリポジトリの起動は、先に正本の PR（`state: planned`）をマージする。照合は test.yml だけで回す（収集の前段に入れない）。
+- 起動（ワークフロー・cron・dispatch・workflow_run・書き込み先）を足す・変えるときは、4 リポジトリの起動関係の正本 `ops/triggers.yml` を直し、`python -m tools.triggers render` で生成物を作り直して `python -m tools.triggers check` を通す。他のリポジトリの起動は、先に正本の PR（`state: planned`）をマージする。照合は test.yml だけで回す（収集の前段に入れない）。今ある違反は正本の `known:` に理由と期限（until）を書く。期限を過ぎて 7 日は警告、その後は誤り。期限を延ばすときは正本の until を直す。
 - ワークフローを足したら監視に入れる：正本のノードに `monitor: {health: ...}` を書き、`render` が `analysis/health_workflows.json`（`analysis/health.py` の監視表）を作る。監視しないときは `monitor: {none: 理由}`。`docs/data/health.json` が 12 時間より古ければ、監視そのものが止まっている。
 - 失敗の読み方：ジョブの steps で落ちた段を見る。試験なら check-run の注釈（`::error`）、衛星の数えなら `docs/data/sat/status.json` の `last_run`。
 

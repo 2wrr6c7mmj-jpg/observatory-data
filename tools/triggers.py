@@ -54,13 +54,15 @@ OUT_HEALTH = os.path.join(ROOT, "analysis", "health_workflows.json")  # health.p
 THIS_REPO = "observatory-data"
 
 ERROR_RULES = {"E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "W1", "W3", "W5", "S"}
-WARN_RULES = {"W2", "W4", "E5w"}
+WARN_RULES = {"W2", "W4", "E5w", "KW"}
+# known の期限を過ぎても、この日数の間は警告にとどめる（関係の無い PR の CI が一斉に赤にならないように）。過ぎたら誤り
+KNOWN_GRACE_DAYS = 7
 RULE_TEXT = {
     "E1": "実物にあって図に無い", "E2": "図にあって実物に無い", "E3": "workflow_run の宛先の名前が無い",
     "E4": "bot の起動に頼る辺", "E5": "workflow_run の 4 段目", "E5w": "workflow_run の 4 段目（他の道あり）",
     "E6": "notam-auto-update の 15 分超のジョブ", "E7": "監視が無い", "E8": "時刻の約束を破る",
     "W1": "全試験を前に置く収集", "W2": "schedule だけの日次以上", "W3": "書いていない concurrency の共有",
-    "W4": "workflow_run に branches が無い", "W5": "他のノードの出力を含む git add", "S": "正本の書き方",
+    "W4": "workflow_run に branches が無い", "KW": "known の期限切れ（猶予中）", "W5": "他のノードの出力を含む git add", "S": "正本の書き方",
 }
 
 NODE_KEYS = {"repo", "kind", "file", "name", "concurrency", "timeout_min", "timeout_exception", "starts", "dispatches",
@@ -1062,9 +1064,14 @@ def check(spec, roots: dict, today: date, locals_=None):
         hits = [f for f in found if f.rule == k["rule"] and f.node == k["node"] and
                 (not k.get("match") or k["match"] in f.msg) and f.known is None]
         until = parse_day(k["until"])
-        if until and until < today:
-            extra.append(Finding(k["rule"], k["node"], f"known の期限 {k['until']} を過ぎた（{k['reason']}）"))
+        if until and (today - until).days > KNOWN_GRACE_DAYS:
+            extra.append(Finding(k["rule"], k["node"], f"known の期限 {k['until']} を {KNOWN_GRACE_DAYS} 日より前に過ぎた"
+                                                       f"（{k['reason']}）。直すか、正本の until を延ばす"))
             continue
+        if until and until < today:
+            extra.append(Finding("KW", k["node"], f"known（{k['rule']}）の期限 {k['until']} を過ぎた。"
+                                                  f"{KNOWN_GRACE_DAYS - (today - until).days + 1} 日後に誤りになる"
+                                                  f"（{k['reason']}）。直すか、正本の until を延ばす"))
         for f in hits:
             f.known = k
         in_scope = k["rule"] not in extraction_rules or k["node"] in scope_nodes
