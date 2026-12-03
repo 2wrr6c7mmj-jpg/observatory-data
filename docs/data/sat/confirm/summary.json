@@ -1,6 +1,6 @@
 {
  "version": "confirm-1",
- "generated_utc": "2026-12-02T16:18:08Z",
+ "generated_utc": "2026-12-03T09:33:37Z",
  "rule_version": "confirm-v1x",
  "frozen_utc": "2026-11-22T00:00:00Z",
  "auto_display": false,
@@ -1350,27 +1350,27 @@
   },
   "after_freeze": {
    "total": {
-    "cells": 703,
+    "cells": 1008,
     "states": {
      "auto": 0,
      "human": 30,
-     "pending": 95,
-     "unconfirmed": 136,
+     "pending": 111,
+     "unconfirmed": 177,
      "unsure": 7,
-     "no_image": 82,
-     "excluded": 353
+     "no_image": 129,
+     "excluded": 554
     },
     "composition": {
      "of_cells_with_image": {
       "auto": 0.0,
-      "human": 0.1119,
-      "pending": 0.3545,
-      "unconfirmed": 0.5075,
-      "unsure": 0.0261
+      "human": 0.0923,
+      "pending": 0.3415,
+      "unconfirmed": 0.5446,
+      "unsure": 0.0215
      },
-     "no_image_of_all": 0.1166,
-     "excluded_of_all": 0.5021,
-     "judgeable_of_all": 0.3812
+     "no_image_of_all": 0.128,
+     "excluded_of_all": 0.5496,
+     "judgeable_of_all": 0.3224
     },
     "answered": 30,
     "A_auto_accuracy": {
@@ -1419,7 +1419,7 @@
     },
     "unconfirmed": {
      "expired": 0,
-     "superseded": 136
+     "superseded": 177
     },
     "new_sections": {
      "cells": 32,
@@ -1430,7 +1430,7 @@
      }
     },
     "excluded": {
-     "cells": 353,
+     "cells": 554,
      "out_of_image": 0
     },
     "routed_judge_accuracy": {
@@ -1442,31 +1442,31 @@
      "n": 11,
      "routed": 11
     },
-    "C_total_owner_counted_correct": 0.5611
+    "C_total_owner_counted_correct": 0.5419
    },
    "by_site": {
     "LSN": {
-     "cells": 120,
+     "cells": 144,
      "states": {
       "auto": 0,
       "human": 1,
       "pending": 19,
-      "unconfirmed": 47,
+      "unconfirmed": 58,
       "unsure": 0,
-      "no_image": 33,
-      "excluded": 20
+      "no_image": 42,
+      "excluded": 24
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0149,
-       "pending": 0.2836,
-       "unconfirmed": 0.7015,
+       "human": 0.0128,
+       "pending": 0.2436,
+       "unconfirmed": 0.7436,
        "unsure": 0.0
       },
-      "no_image_of_all": 0.275,
+      "no_image_of_all": 0.2917,
       "excluded_of_all": 0.1667,
-      "judgeable_of_all": 0.5583
+      "judgeable_of_all": 0.5417
      },
      "answered": 1,
      "A_auto_accuracy": {
@@ -1506,14 +1506,14 @@
      },
      "unconfirmed": {
       "expired": 0,
-      "superseded": 47
+      "superseded": 58
      },
      "new_sections": {
       "cells": 0,
       "states": {}
      },
      "excluded": {
-      "cells": 20,
+      "cells": 24,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -1525,18 +1525,18 @@
       "n": 0,
       "routed": 0
      },
-     "C_total_owner_counted_correct": 0.0208
+     "C_total_owner_counted_correct": 0.0169
     },
     "QDH": {
-     "cells": 96,
+     "cells": 120,
      "states": {
       "auto": 0,
       "human": 4,
       "pending": 15,
       "unconfirmed": 57,
       "unsure": 0,
-      "no_image": 0,
-      "excluded": 20
+      "no_image": 19,
+      "excluded": 25
      },
      "composition": {
       "of_cells_with_image": {
@@ -1546,9 +1546,9 @@
        "unconfirmed": 0.75,
        "unsure": 0.0
       },
-      "no_image_of_all": 0.0,
+      "no_image_of_all": 0.1583,
       "excluded_of_all": 0.2083,
-      "judgeable_of_all": 0.7917
+      "judgeable_of_all": 0.6333
      },
      "answered": 4,
      "A_auto_accuracy": {
@@ -1604,7 +1604,7 @@
       "states": {}
      },
      "excluded": {
-      "cells": 20,
+      "cells": 25,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -1705,27 +1705,27 @@
      "C_total_owner_counted_correct": 0.5667
     },
     "QJG": {
-     "cells": 96,
+     "cells": 120,
      "states": {
       "auto": 0,
       "human": 1,
-      "pending": 6,
-      "unconfirmed": 19,
+      "pending": 7,
+      "unconfirmed": 25,
       "unsure": 0,
       "no_image": 2,
-      "excluded": 68
+      "excluded": 85
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.0385,
-       "pending": 0.2308,
-       "unconfirmed": 0.7308,
+       "human": 0.0303,
+       "pending": 0.2121,
+       "unconfirmed": 0.7576,
        "unsure": 0.0
       },
-      "no_image_of_all": 0.0208,
+      "no_image_of_all": 0.0167,
       "excluded_of_all": 0.7083,
-      "judgeable_of_all": 0.2708
+      "judgeable_of_all": 0.275
      },
      "answered": 1,
      "A_auto_accuracy": {
@@ -1765,14 +1765,14 @@
      },
      "unconfirmed": {
       "expired": 0,
-      "superseded": 19
+      "superseded": 25
      },
      "new_sections": {
       "cells": 0,
       "states": {}
      },
      "excluded": {
-      "cells": 68,
+      "cells": 85,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -1784,30 +1784,30 @@
       "n": 0,
       "routed": 0
      },
-     "C_total_owner_counted_correct": 0.05
+     "C_total_owner_counted_correct": 0.0385
     },
     "SLP": {
-     "cells": 24,
+     "cells": 48,
      "states": {
       "auto": 0,
       "human": 2,
-      "pending": 10,
-      "unconfirmed": 0,
+      "pending": 15,
+      "unconfirmed": 8,
       "unsure": 0,
-      "no_image": 5,
-      "excluded": 7
+      "no_image": 9,
+      "excluded": 14
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.1667,
-       "pending": 0.8333,
-       "unconfirmed": 0.0,
+       "human": 0.08,
+       "pending": 0.6,
+       "unconfirmed": 0.32,
        "unsure": 0.0
       },
-      "no_image_of_all": 0.2083,
+      "no_image_of_all": 0.1875,
       "excluded_of_all": 0.2917,
-      "judgeable_of_all": 0.5
+      "judgeable_of_all": 0.5208
      },
      "answered": 2,
      "A_auto_accuracy": {
@@ -1847,14 +1847,14 @@
      },
      "unconfirmed": {
       "expired": 0,
-      "superseded": 0
+      "superseded": 8
      },
      "new_sections": {
       "cells": 0,
       "states": {}
      },
      "excluded": {
-      "cells": 7,
+      "cells": 14,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -1866,18 +1866,18 @@
       "n": 0,
       "routed": 0
      },
-     "C_total_owner_counted_correct": 1.0
+     "C_total_owner_counted_correct": 0.2
     },
     "SYL": {
-     "cells": 27,
+     "cells": 54,
      "states": {
       "auto": 0,
       "human": 0,
       "pending": 0,
       "unconfirmed": 0,
       "unsure": 0,
-      "no_image": 10,
-      "excluded": 17
+      "no_image": 20,
+      "excluded": 34
      },
      "composition": {
       "of_cells_with_image": {
@@ -1936,7 +1936,7 @@
       "states": {}
      },
      "excluded": {
-      "cells": 17,
+      "cells": 34,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -2117,27 +2117,27 @@
      "C_total_owner_counted_correct": 1.0
     },
     "ZJG": {
-     "cells": 182,
+     "cells": 364,
      "states": {
       "auto": 0,
       "human": 9,
-      "pending": 16,
-      "unconfirmed": 0,
+      "pending": 26,
+      "unconfirmed": 16,
       "unsure": 6,
-      "no_image": 0,
-      "excluded": 151
+      "no_image": 5,
+      "excluded": 302
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.2903,
-       "pending": 0.5161,
-       "unconfirmed": 0.0,
-       "unsure": 0.1935
+       "human": 0.1579,
+       "pending": 0.4561,
+       "unconfirmed": 0.2807,
+       "unsure": 0.1053
       },
-      "no_image_of_all": 0.0,
+      "no_image_of_all": 0.0137,
       "excluded_of_all": 0.8297,
-      "judgeable_of_all": 0.1703
+      "judgeable_of_all": 0.1566
      },
      "answered": 9,
      "A_auto_accuracy": {
@@ -2177,14 +2177,14 @@
      },
      "unconfirmed": {
       "expired": 0,
-      "superseded": 0
+      "superseded": 16
      },
      "new_sections": {
       "cells": 0,
       "states": {}
      },
      "excluded": {
-      "cells": 151,
+      "cells": 302,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -2196,32 +2196,32 @@
       "n": 6,
       "routed": 6
      },
-     "C_total_owner_counted_correct": 1.0
+     "C_total_owner_counted_correct": 0.7867
     }
    },
    "by_version": {
     "confirm-v1x|pres3o-202611|sections-1": {
-     "cells": 671,
+     "cells": 976,
      "states": {
       "auto": 0,
       "human": 30,
-      "pending": 77,
-      "unconfirmed": 132,
+      "pending": 93,
+      "unconfirmed": 173,
       "unsure": 7,
-      "no_image": 72,
-      "excluded": 353
+      "no_image": 119,
+      "excluded": 554
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.122,
-       "pending": 0.313,
-       "unconfirmed": 0.5366,
-       "unsure": 0.0285
+       "human": 0.099,
+       "pending": 0.3069,
+       "unconfirmed": 0.571,
+       "unsure": 0.0231
       },
-      "no_image_of_all": 0.1073,
-      "excluded_of_all": 0.5261,
-      "judgeable_of_all": 0.3666
+      "no_image_of_all": 0.1219,
+      "excluded_of_all": 0.5676,
+      "judgeable_of_all": 0.3105
      },
      "answered": 30,
      "A_auto_accuracy": {
@@ -2270,14 +2270,14 @@
      },
      "unconfirmed": {
       "expired": 0,
-      "superseded": 132
+      "superseded": 173
      },
      "new_sections": {
       "cells": 0,
       "states": {}
      },
      "excluded": {
-      "cells": 353,
+      "cells": 554,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -2289,7 +2289,7 @@
       "n": 11,
       "routed": 11
      },
-     "C_total_owner_counted_correct": 0.5635
+     "C_total_owner_counted_correct": 0.5435
     },
     "confirm-v1x|pres3o-202611|sections-2": {
      "cells": 32,
@@ -2384,8 +2384,8 @@
      "states": {
       "auto": 0,
       "human": 11,
-      "pending": 26,
-      "unconfirmed": 100,
+      "pending": 2,
+      "unconfirmed": 124,
       "unsure": 6,
       "no_image": 64,
       "excluded": 259
@@ -2394,8 +2394,8 @@
       "of_cells_with_image": {
        "auto": 0.0,
        "human": 0.0769,
-       "pending": 0.1818,
-       "unconfirmed": 0.6993,
+       "pending": 0.014,
+       "unconfirmed": 0.8671,
        "unsure": 0.042
       },
       "no_image_of_all": 0.1373,
@@ -2440,7 +2440,7 @@
      },
      "unconfirmed": {
       "expired": 0,
-      "superseded": 100
+      "superseded": 124
      },
      "new_sections": {
       "cells": 14,
@@ -2462,30 +2462,30 @@
       "n": 6,
       "routed": 6
      },
-     "C_total_owner_counted_correct": 0.5905
+     "C_total_owner_counted_correct": 0.5825
     },
     "2026-W49": {
-     "cells": 237,
+     "cells": 542,
      "states": {
       "auto": 0,
       "human": 19,
-      "pending": 69,
-      "unconfirmed": 36,
+      "pending": 109,
+      "unconfirmed": 53,
       "unsure": 1,
-      "no_image": 18,
-      "excluded": 94
+      "no_image": 65,
+      "excluded": 295
      },
      "composition": {
       "of_cells_with_image": {
        "auto": 0.0,
-       "human": 0.152,
-       "pending": 0.552,
-       "unconfirmed": 0.288,
-       "unsure": 0.008
+       "human": 0.1044,
+       "pending": 0.5989,
+       "unconfirmed": 0.2912,
+       "unsure": 0.0055
       },
-      "no_image_of_all": 0.0759,
-      "excluded_of_all": 0.3966,
-      "judgeable_of_all": 0.5274
+      "no_image_of_all": 0.1199,
+      "excluded_of_all": 0.5443,
+      "judgeable_of_all": 0.3358
      },
      "answered": 19,
      "A_auto_accuracy": {
@@ -2534,7 +2534,7 @@
      },
      "unconfirmed": {
       "expired": 0,
-      "superseded": 36
+      "superseded": 53
      },
      "new_sections": {
       "cells": 18,
@@ -2543,7 +2543,7 @@
       }
      },
      "excluded": {
-      "cells": 94,
+      "cells": 295,
       "out_of_image": 0
      },
      "routed_judge_accuracy": {
@@ -2555,9 +2555,20 @@
       "n": 5,
       "routed": 5
      },
-     "C_total_owner_counted_correct": 0.615
+     "C_total_owner_counted_correct": 0.567
     }
    }
   }
+ },
+ "pictures": {
+  "as_of": "2026-12-03T09:33:37Z",
+  "needed": 5,
+  "drawn_from_this_run": 4,
+  "drawn_again": 1,
+  "left_for_the_limits": 0,
+  "not_found": [],
+  "held_days": [],
+  "held_cells": 0,
+  "note": "画像の無い日の升はキューに出さず、画像ができた次の実行で出す。上限で残った画像は次の実行で取り直す（Earth Search の同じ撮影）"
  }
 }
