@@ -23,8 +23,10 @@ h1{font-size:1.3rem}
 .btns button.on.u{background:#8a6d00;border-color:#8a6d00}
 .btns button.pre{background:#dce9fb;border-color:#9bb8e0;color:#1f4f8f}
 .btns button.pre.u{background:#f3e9c8;border-color:#c9b370;color:#6b5400}
-.pair{display:flex;gap:4px}
-.pair .cap{font-size:.72rem;color:#444;text-align:center}
+.pair{display:flex;flex-wrap:wrap;gap:4px}
+.cell{max-width:100%;box-sizing:border-box}
+.pair>div{width:min-content;min-width:120px}
+.pair .cap{font-size:.72rem;color:#444;text-align:center;overflow-wrap:anywhere}
 .pair .none{display:flex;align-items:center;justify-content:center;color:#888;font-size:.8rem;border:1px dashed #aaa;min-width:120px}
 .mark{font-size:.8rem;margin:.1rem 0 .3rem}
 .mark .ok{color:#1a6b2a}
@@ -63,7 +65,7 @@ body.q #bar{font-size:.9rem;gap:.4rem .8rem}
 <p class="trial"><b>試行</b>：S1（レーダー、疑似カラー）の撮影ごとに、同じ区間の直近の S2（自然色）を並べて見て、<b>S1 の時刻に船がいたか</b>を答えるページです。S2 の確認で付けた答えは S2 の日のもので、S1 とは最大 4 日ずれます。ここでの答えが S1 の判定の正解になります。</p>
 <p class="ports" id="ports-s1"></p>
 
-<h2>やること（1 港 15〜25 分）</h2>
+<h2>やること（1 港 15〜30 分）</h2>
 <ol>
 <li>区間ごとに、S1 の撮影が並びます。各升は左が S1（疑似カラー：空の岸壁や桟橋は細い青白い線、船は黄〜橙の太い塊）、右がその直近の S2 自然色（見出しに時間差）。水色の枠（水際から 120 m）の中に<b>50 m 以上の船がいるか</b>を答えます。黄色の線が岸壁（OSM）の線です。</li>
 <li><b>在</b>＝S1 の時刻に枠の中に船がいる／<b>不在</b>＝いない／<b>判断できない</b>＝S1 でも S2 でも見分けられない。</li>
@@ -106,7 +108,7 @@ const q = new URLSearchParams(location.search);
 const SITE = (q.get('site') || '').toUpperCase();
 const OOS = q.get('oos') === '1';
 const S1 = q.get('s1') === '1';
-// QMAX: the side of a picture of the queue; two of them fit side by side on a narrow screen
+// QMAX: the side of a picture of the queue and of the S1 check (S1 and S2 side by side); two of them fit side by side on a narrow screen
 const QMAX = Math.max(120, Math.min(250, Math.floor((window.innerWidth - 80) / 2)));
 const QUEUE = q.get('queue') === '1';   // the queue of confirm-1: every port on one page (docs/data/sat/confirm/queue.json)
 const base = '../../data/sat/labels/';
@@ -161,7 +163,7 @@ function draw(cv, s, d) {
     const xs = fr.map(p => p[0]), ys = fr.map(p => p[1]); const pad = 6;
     const x0 = Math.floor(Math.min(...xs)) - pad, y0 = Math.floor(Math.min(...ys)) - pad;
     const w = Math.ceil(Math.max(...xs)) + pad - x0, h = Math.min(Math.ceil(Math.max(...ys)) + pad, d.grid.height) - y0;
-    const z = Math.max(2, Math.min(R.zoom, Math.floor((QUEUE ? QMAX : S1 ? 250 : 330) / Math.max(w, h))));
+    const z = Math.max(2, Math.min(R.zoom, Math.floor((QUEUE || S1 ? QMAX : 330) / Math.max(w, h))));
     cv.width = w * z; cv.height = h * z; cv.style.width = cv.width + 'px';
     ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
     if (im) ctx.drawImage(im, x0, y0, w, h, 0, 0, w * z, h * z);

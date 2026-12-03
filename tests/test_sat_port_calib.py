@@ -283,6 +283,13 @@ class S1ReviewSetTest(unittest.TestCase):
                 self.assertLessEqual(set(sc["prefill"].values()), {"present", "absent"})
             self.assertFalse(list((labels / sid).rglob("*.npz")), "no raw data on main")
 
+    def test_s1_pair_fits_a_phone(self):
+        # 375 px (2026-12-03): the S1 / S2 pair overflowed to 542 px, cutting the S2 photo and pushing the CSV bar off screen
+        h = (ROOT / "docs" / "sat" / "label" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(h, r"\.pair\{[^}]*flex-wrap:wrap")
+        self.assertIn("(QUEUE || S1 ? QMAX : 330)", h)       # the S1 side follows the screen width, at most 250
+        self.assertRegex(h, r"const QMAX = Math\.max\(120, Math\.min\(250, Math\.floor\(\(window\.innerWidth - 80\) / 2\)\)\)")
+
 
 @unittest.skipUnless(np is not None, "numpy not installed")
 class EvalTest(unittest.TestCase):
