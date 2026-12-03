@@ -61,8 +61,9 @@ PUBLISHED = Path(__file__).resolve().parent.parent / "docs" / "data" / "sat"
 
 # The published file against the published per-port files (no clock, no fixed numbers: the two are written together every day).
 # A change that writes quay_blind/ or quay_est2/ without the file (an answer merged by hand, 2026-12-03 review) shows here in the
-# pull request. Left out of the scheduled and dispatched runs: there a mismatch must not stop the day's collection (CLAUDE.md).
-@unittest.skipIf(os.environ.get("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"), "checked in pull requests and by hand")
+# pull request. Run only in pull requests and by hand (no GITHUB_EVENT_NAME): every other run (schedule, workflow_dispatch,
+# workflow_run, push to main) tests before it collects, and there a mismatch must not stop the day's collection (CLAUDE.md).
+@unittest.skipUnless(os.environ.get("GITHUB_EVENT_NAME") in (None, "pull_request"), "checked in pull requests and by hand")
 @unittest.skipUnless((PUBLISHED / quay_ports.FILE).exists(), "no published quay_ports.json")
 class PublishedQuayPortsTest(unittest.TestCase):
     def test_published_file_is_made_from_the_published_tables(self):
