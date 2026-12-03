@@ -1534,8 +1534,6 @@
    "repo": "notam-collector",
    "file": "aip-ru.yml",
    "name": "Re-read the Russian AIP for NOTAM Watch",
-   "state": "planned",
-   "until": "2027-01-02",
    "concurrency": "aip-ru",
    "timeout_min": 30,
    "starts": [
@@ -1555,7 +1553,7 @@
    "monitor": {
     "none": "AIRAC（28 日）ごとの取り直し。失敗は前の版を残す"
    },
-   "note": "枝 claude/aip-ru の実物（2026-12-03 時点）を写した。マージで名前などが変わったらここを合わせる。",
+   "note": "notam-collector",
    "started_by": []
   },
   "nw/publish-timer": {
