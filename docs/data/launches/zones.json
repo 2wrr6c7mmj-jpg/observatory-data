@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T05:26:41Z",
+ "generated_utc": "2026-12-03T07:14:40Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -521,6 +521,33 @@
      "location": "RPHI"
     }
    ]
+  },
+  {
+   "id": "ll2:5ce59e3a-c343-430f-ae4e-e608ba536754",
+   "basis": "ll2",
+   "name": "Long March 12 | SatNet LEO Group TBD?",
+   "rocket": "Long March 12",
+   "rocket_ja": "長征12号",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "status": "TBC",
+   "net_utc": "2026-12-10T07:00:00Z",
+   "window_start_utc": "2026-12-10T07:00:00Z",
+   "window_end_utc": "2026-12-10T10:00:00Z",
+   "orbit": "LEO",
+   "mission_type": "Communications",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+   "slug": "long-march-12-satnet-leo-group-tbd",
+   "site": {
+    "name": "文昌",
+    "lat": 19.59755,
+    "lon": 110.936481,
+    "country": "CN",
+    "inland": false,
+    "pad": "Commercial LC-2"
+   },
+   "estimated_window": null,
+   "notice_state": "waiting",
+   "notices": []
   }
  ]
 }

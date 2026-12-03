@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T05:26:40Z",
+ "generated_utc": "2026-12-03T07:14:38Z",
  "snapshot": "snapshot-61271344fdbd34d0.json",
  "items": [
   {
@@ -1136,7 +1136,14 @@
     "id": "P6086/26",
     "snapshot": "snapshot-61271344fdbd34d0.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:P6086/26",
+    "event_index": 43,
+    "site": "羅老",
+    "method": "aligned",
+    "window_start_utc": "2026-12-10T00:00Z",
+    "window_end_utc": "2026-12-15T03:00Z"
+   }
   },
   {
    "key": "aviation:B6158/26",
@@ -1230,10 +1237,10 @@
    "launch": {
     "notice_key": "aviation:B6158/26",
     "event_index": 43,
-    "site": "文昌",
-    "method": "nearest-only",
-    "window_start_utc": "2026-12-10T07:00Z",
-    "window_end_utc": "2026-12-13T10:00Z"
+    "site": "羅老",
+    "method": "aligned",
+    "window_start_utc": "2026-12-10T00:00Z",
+    "window_end_utc": "2026-12-15T03:00Z"
    }
   },
   {
@@ -25626,87 +25633,6 @@
    "launch": null
   },
   {
-   "key": "aviation:P5834/26",
-   "id": "P5834/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWMLW",
-   "category": "firing",
-   "categories": [
-    "firing",
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "firing",
-     "rule": "firing",
-     "matched": "FRNG"
-    },
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-source",
-     "matched": "SOURCE/JSDF"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-02T22:00:00Z",
-    "end_utc": "2026-12-03T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        35.3156,
-        138.8419
-       ],
-       [
-        35.3114,
-        138.8536
-       ],
-       [
-        35.3097,
-        138.8417
-       ],
-       [
-        35.3156,
-        138.8419
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P5834/26 NOTAMN\r\nQ)RJJJ/QWMLW/IV/BO/W/000/078/3519N13851E001\r\nA)RJJJ B)2612022200 C)2612030700\r\nE)FRNG EXER\r\n1.WEAPON : 60MORTAR\r\n2.AREA   : BOUNDED BY FLW POINTS\r\n           351856N1385031E - 351841N1385113E -\r\n           351835N1385030E - 351856N1385031E\r\n           R-114(HIGASHIFUJI MANEUVERING AREA)\r\n           (GOTENBA-SHI IN SHIZUOKA)\r\n3.RMK    : SOURCE/JSDF-G(RJAT)\r\nF)SFC G)7800FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P5834/26",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:P5835/26",
    "id": "P5835/26",
    "dataset": "aviation",
@@ -26135,103 +26061,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "maritime",
     "id": "GD757/2026",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:KR-GICOMS-26-414",
-   "id": "KR-GICOMS-26-414",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "GICOMS (KHOA転載)",
-    "country": "KR"
-   },
-   "q_code": null,
-   "category": "firing",
-   "categories": [
-    "firing",
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "해군작전사령부 훈련"
-    },
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "해군작전사령부에서 해상훈련"
-    },
-    {
-     "by": "keyword",
-     "category": "firing",
-     "rule": "firing",
-     "matched": "사격"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-03T00:00:00Z",
-    "end_utc": "2026-12-03T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "periods": [
-     {
-      "start_utc": "2026-12-03T00:00:00Z",
-      "end_utc": "2026-12-03T07:00:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        34.8167,
-        128.9333
-       ],
-       [
-        34.8167,
-        129
-       ],
-       [
-        34.65,
-        129
-       ],
-       [
-        34.7333,
-        128.9333
-       ],
-       [
-        34.8167,
-        128.9333
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "항행경보 상세 내용\r\n (26-414)12월 1주 해상훈련(해군작전사령부) 실시 알림\n 시작일\n 2026-12-03\n 종료일\n 2026-12-03\n < 해상훈련 >\r\n 1. 해군작전사령부 훈련과-17360(2026. 11. 26.)호 관련입니다.\n2. 해군작전사령부에서 해상훈련을 붙임과 같이 실시하니, 항해ㆍ조업 선박에 해당 내용을\n 알려 주시기 바랍니다. \n * 상세위치는 항행경보 상황판(https://www.khoa.go.kr/nwb)에서 확인할 수 있습니다. \r\n < 해군작전사령부 >\r\n 항행경보 상세 내용\r\n 번호\n 사격장구역\n 일자\n 시간\n 관련해도\n 1\n 남해안 ~ 거제도 남부\r\n 해당 지점을 순차 연결한 선내 해역\r\n 34-49-00N,128-56-00E\n34-49-00N,129-00-00E\n34-39-00N,129-00-00E\n34-44-00N,128-56-00E \r\n 2026-12-03\n 09:00 ~ 16:00\n 2112\n 자료출처 : 국립해양조사원\n 목록으로\r\n페이스북\r\n트위터"
-   },
-   "source": {
-    "name": "GICOMS (KHOA転載)",
-    "url": "https://www.gicoms.go.kr/know/know_03_view.do?docNo=26-414",
-    "country": "KR",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "KR-GICOMS-26-414",
     "snapshot": "snapshot-61271344fdbd34d0.json"
    },
    "launch": null
@@ -44782,250 +44611,6 @@
    "launch": null
   },
   {
-   "key": "maritime:LN432/2026",
-   "id": "LN432/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "大连海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-activity",
-     "matched": "MILITARY MISSION"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-01T16:00:00Z",
-    "end_utc": "2026-12-03T06:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "activity-period",
-    "periods": [
-     {
-      "start_utc": "2026-12-01T16:00:00Z",
-      "end_utc": "2026-12-02T06:30:00Z"
-     },
-     {
-      "start_utc": "2026-12-02T16:00:00Z",
-      "end_utc": "2026-12-03T06:30:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        38.6405,
-        121.3067
-       ],
-       [
-        38.6178,
-        121.542
-       ],
-       [
-        38.572,
-        121.5347
-       ],
-       [
-        38.5947,
-        121.2995
-       ]
-      ],
-      "joined": true
-     },
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        38.5672,
-        120.9772
-       ],
-       [
-        38.6342,
-        120.7425
-       ],
-       [
-        38.5788,
-        120.7128
-       ],
-       [
-        38.6712,
-        120.4278
-       ],
-       [
-        38.8897,
-        120.5455
-       ],
-       [
-        38.7972,
-        120.8263
-       ],
-       [
-        38.763,
-        120.8095
-       ],
-       [
-        38.6967,
-        121.0405
-       ]
-      ],
-      "joined": true
-     }
-    ]
-   },
-   "original": {
-    "text": "LN432/26 BOHAI SEA TO YELLOW SEA MILITARY MISSION IN AREA BOUNDED BY THE LINES JOINING 38-38.43N121-18.40E,38-37.07N121-32.52E,38-34.32N121-32.08E,38-35.68N121-17.97E AND IN AREA BOUNDED BY THE LINES JOINING 38-34.03N120-58.63E,38-38.05N120-44.55E,38-34.73N120-42.77E,38-40.27N120-25.67E,38-53.38N120-32.73E,38-47.83N120-49.58E,38-45.78N120-48.57E,38-41.80N121-02.43E 1600UTC TO 0630UTC DAILY FROM 1 TO 2 DEC.ENTERING PROHIBITED. LIAONING MSA CHINA."
-   },
-   "source": {
-    "name": "大连海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8a6e90afae33521d.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "LN432/2026",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:辽航警500/2026",
-   "id": "辽航警500/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "大连海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-activity",
-     "matched": "军事任务"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-01T16:00:00Z",
-    "end_utc": "2026-12-03T06:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "periods": [
-     {
-      "start_utc": "2026-12-01T16:00:00Z",
-      "end_utc": "2026-12-02T06:30:00Z"
-     },
-     {
-      "start_utc": "2026-12-02T16:00:00Z",
-      "end_utc": "2026-12-03T06:30:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        38.6405,
-        121.3067
-       ],
-       [
-        38.6178,
-        121.542
-       ],
-       [
-        38.572,
-        121.5347
-       ],
-       [
-        38.5947,
-        121.2995
-       ]
-      ]
-     },
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        38.5672,
-        120.9772
-       ],
-       [
-        38.6342,
-        120.7425
-       ],
-       [
-        38.5788,
-        120.7128
-       ],
-       [
-        38.6712,
-        120.4278
-       ],
-       [
-        38.8897,
-        120.5455
-       ],
-       [
-        38.7972,
-        120.8263
-       ],
-       [
-        38.763,
-        120.8095
-       ],
-       [
-        38.6967,
-        121.0405
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "辽航警500/26，渤海到黄海，自12月2日至3日每天0000时至1430时在38-38.43N121-18.40E、38-37.07N121-32.52E、38-34.32N121-32.08E、38-35.68N121-17.97E诸点连线范围内,在38-34.03N120-58.63E、38-38.05N120-44.55E、38-34.73N120-42.77E、38-40.27N120-25.67E、38-53.38N120-32.73E、38-47.83N120-49.58E、38-45.78N120-48.57E、38-41.80N121-02.43E诸点连线范围内执行军事任务。禁止驶入。"
-   },
-   "source": {
-    "name": "大连海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/064e26b62eb54488a1cc7c61d4148d55.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "辽航警500/2026",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3623/26",
    "id": "D3623/26",
    "dataset": "aviation",
@@ -47466,343 +47051,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "R2018/26",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P5969/26",
-   "id": "P5969/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "U.S. MIL ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-03T01:00:00Z",
-    "end_utc": "2026-12-03T06:15:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0100/0215 0500/0615"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "line",
-      "points": [
-       [
-        41.4167,
-        141.4958
-       ],
-       [
-        41.4167,
-        142.1167
-       ],
-       [
-        40.7425,
-        142.1781
-       ],
-       [
-        40.7528,
-        141.4172
-       ],
-       [
-        40.8356,
-        141.4006
-       ],
-       [
-        41.0778,
-        141.4
-       ],
-       [
-        41.4167,
-        141.4958
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P5969/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/300/4104N14148E027\r\nA)RJJJ B)2612030100 C)2612030615\r\nD)0100/0215 0500/0615\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n412500N1412945E - 412500N1420700E - 404433N1421041E - 404510N1412502E\r\n- 405008N1412402E - 410440N1412400E\r\nTO POINT OF ORIGIN, THE LINE CONNECTING POINT 404510N1412502E TO\r\n405008N1412402E IS ALONG THE COASTLINE.\r\nEXCLUDING THE OVERLAPPING AIRSPACE OF MISAWA CTR AND MISAWA NR1/NR2\r\nPOSITIVE CONTROL AREA.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY V22, Y10 AND Y302 AFFECTED AT OR BLW FL310,\r\nREQ TO FILE ALTN AWY AS FLW EXC DEPARTURE ACFT FM RJCC.\r\n V22 - CHE V30 HWE V31 MRE V13 WAPPA HPE V33/V34\r\n Y10 - CHE Y12 HWE Y144 IWASE Y125 METEL Y102 SDE Y106 RUBIS\r\n Y302 - CHE Y12 HWE Y144 MAGGY Y32 YTE Y304 GUGBI Y30 SWAMP\r\nRMK: ATM CENTER TEL 81-92-608-8872 \r\nF)5000FT AMSL G)FL300"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P5969/26",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P5970/26",
-   "id": "P5970/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "U.S. MIL ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-03T01:00:00Z",
-    "end_utc": "2026-12-03T06:15:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0100/0215 0500/0615"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "line",
-      "points": [
-       [
-        40.7528,
-        141.4172
-       ],
-       [
-        40.7425,
-        142.1781
-       ],
-       [
-        40.2028,
-        142.2297
-       ],
-       [
-        40.0211,
-        141.8983
-       ],
-       [
-        40.7528,
-        141.4172
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P5970/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/300/4026N14147E027\r\nA)RJJJ B)2612030100 C)2612030615\r\nD)0100/0215 0500/0615\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n404510N1412502E - 404433N1421041E - 401210N1421347E - 400116N1415354E\r\nTO POINT OF ORIGIN, THE LINE CONNECTING POINT 400116N1415354E TO\r\n404510N1412502E IS ALONG THE COASTLINE.\r\nEXCLUDING THE OVERLAPPING AIRSPACE OF HACHINOHE AND MISAWA CTR.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY V22, Y10 AND Y302 AFFECTED AT OR BLW FL310,\r\nREQ TO FILE ALTN AWY AS FLW EXC DEPARTURE ACFT FM RJCC.\r\n V22 - CHE V30 HWE V31 MRE V13 WAPPA HPE V33/V34\r\n Y10 - CHE Y12 HWE Y144 IWASE Y125 METEL Y102 SDE Y106 RUBIS\r\n Y302 - CHE Y12 HWE Y144 MAGGY Y32 YTE Y304 GUGBI Y30 SWAMP\r\nRMK: ATM CENTER TEL 81-92-608-8872 \r\nF)5000FT AMSL G)FL300"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P5970/26",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P5971/26",
-   "id": "P5971/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "U.S. MIL ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-03T01:00:00Z",
-    "end_utc": "2026-12-03T06:15:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0100/0215 0500/0615"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        41.5833,
-        142.1
-       ],
-       [
-        41.5833,
-        141.55
-       ],
-       [
-        41.4167,
-        141.4958
-       ],
-       [
-        41.4167,
-        142.1167
-       ],
-       [
-        41.5833,
-        142.1
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P5971/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/270/4129N14148E016\r\nA)RJJJ B)2612030100 C)2612030615\r\nD)0100/0215 0500/0615\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n413500N1420600E - 413500N1413300E - 412500N1412945E - 412500N1420700E\r\n- 413500N1420600E \r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY V22, Y10 AND Y302 AFFECTED AT OR BLW FL270,\r\nREQ TO FILE ALTN AWY AS FLW EXC DEPARTURE ACFT FM RJCC.\r\n V22 - CHE V30 HWE V31 MRE V13 WAPPA HPE V33/V34\r\n Y10 - CHE Y12 HWE Y144 IWASE Y125 METEL Y102 SDE Y106 RUBIS\r\n Y302 - CHE Y12 HWE Y144 MAGGY Y32 YTE Y304 GUGBI Y30 SWAMP\r\nRMK: ATM CENTER TEL 81-92-608-8872\r\nF)5000FT AMSL G)FL270"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P5971/26",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P5972/26",
-   "id": "P5972/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "U.S. MIL ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-03T01:00:00Z",
-    "end_utc": "2026-12-03T06:15:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0100/0215 0500/0615"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "line",
-      "points": [
-       [
-        41.4167,
-        141.4958
-       ],
-       [
-        41.0778,
-        141.4
-       ],
-       [
-        40.8356,
-        141.4006
-       ],
-       [
-        40.8356,
-        141.1214
-       ],
-       [
-        40.9006,
-        140.9022
-       ],
-       [
-        41.4167,
-        141.1586
-       ],
-       [
-        41.4167,
-        141.4958
-       ]
-      ]
-     },
-     {
-      "kind": "point",
-      "points": [
-       [
-        40.7389,
-        140.7049
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P5972/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/240/4109N14113E022\r\nA)RJJJ B)2612030100 C)2612030615\r\nD)0100/0215 0500/0615\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n412500N1412945E - 410440N1412400E - 405008N1412402E - 405008N1410717E\r\n- 405402N1405408E - 412500N1410931E - 412500N1412945E \r\nEXCLUDING THE OVERLAPPING AIRSPACE BLW 9000FT WI 18NM RADIUS OF\r\n404420.20N1404217.77E(MRE) AND MISAWA NR1/NR2 POSITIVE CONTROL AREA.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY Y11 AFFECTED AT OR BLW FL240, REQ TO FILE ALTN AWY AS\r\nFLW.\r\n SAMBO Y135 MRE Y13 CHE\r\nRMK: ATM CENTER TEL 81-92-608-8872\r\nF)5000FT AMSL G)FL240"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P5972/26",
     "snapshot": "snapshot-61271344fdbd34d0.json"
    },
    "launch": null
@@ -73004,84 +72252,6 @@
    "launch": null
   },
   {
-   "key": "aviation:E5504/26",
-   "id": "E5504/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-11-30T03:30:00Z",
-    "end_utc": "2026-12-03T05:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "NOV 30 0330-0730, DEC 03 0030-0530"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        35.15,
-        125.1167
-       ],
-       [
-        35.0667,
-        125.5167
-       ],
-       [
-        34.5,
-        125.5167
-       ],
-       [
-        34.6,
-        125.1167
-       ],
-       [
-        35.15,
-        125.1167
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "E5504/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/140/250/3450N12519E023\r\nA)RKRR B)2611300330 C)2612030530\r\nD)NOV 30 0330-0730, DEC 03 0030-0530\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nAREA BOUNDED BY THE FOLLOWING\r\n350900N1250700E-350400N1253100E-343000N1253100E-343600N1250700E-35090\r\n0N1250700E\r\nF)FL140 G)FL250"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "E5504/26",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3675/26",
    "id": "D3675/26",
    "dataset": "aviation",
@@ -73839,92 +73009,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "Y0523/26",
-    "snapshot": "snapshot-61271344fdbd34d0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:D3663/26",
-   "id": "D3663/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRDCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RD",
-     "matched": "QRDCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-11-30T23:00:00Z",
-    "end_utc": "2026-12-03T06:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "NOV 30 2300-2359, DEC 01 0000-0900 2300-2359, 02 0000-0900, 03 \r\n0400-0600"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        34.6844,
-        128.7242
-       ],
-       [
-        34.7683,
-        128.8419
-       ],
-       [
-        34.7789,
-        128.8939
-       ],
-       [
-        34.5631,
-        129.0558
-       ],
-       [
-        34.1536,
-        128.7197
-       ],
-       [
-        34.3367,
-        128.5872
-       ],
-       [
-        34.6844,
-        128.7242
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "D3663/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/060/3428N12848E024\r\nA)RKRR B)2611302300 C)2612030600\r\nD)NOV 30 2300-2359, DEC 01 0000-0900 2300-2359, 02 0000-0900, 03 \r\n0400-0600\r\nE)DANGER AREA RK D99 ACT\r\nF)SFC G)6000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3663/26",
     "snapshot": "snapshot-61271344fdbd34d0.json"
    },
    "launch": null
@@ -81974,7 +81058,7 @@
     "start_utc": "2026-12-03T06:00:00Z",
     "end_utc": "2026-12-06T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "03 0600-0900, 06 0500-0900"
    },
@@ -82060,7 +81144,7 @@
     "start_utc": "2026-12-03T06:00:00Z",
     "end_utc": "2026-12-04T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0600-0900"
    },
@@ -82166,7 +81250,7 @@
     "start_utc": "2026-12-03T06:30:00Z",
     "end_utc": "2026-12-04T07:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0630-0730"
    },
@@ -82229,7 +81313,7 @@
     "start_utc": "2026-12-03T07:00:00Z",
     "end_utc": "2026-12-03T12:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
