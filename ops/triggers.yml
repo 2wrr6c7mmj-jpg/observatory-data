@@ -573,8 +573,6 @@ nodes:
     repo: notam-collector
     file: aip-ru.yml
     name: Re-read the Russian AIP for NOTAM Watch
-    state: planned
-    until: 2027-01-02
     concurrency: aip-ru
     timeout_min: 30
     starts:
@@ -583,7 +581,7 @@ nodes:
     reads: [https://www.caica.ru/]
     writes: ['branch:aip-ru']
     monitor: {none: AIRAC（28 日）ごとの取り直し。失敗は前の版を残す}
-    note: 枝 claude/aip-ru の実物（2026-12-03 時点）を写した。マージで名前などが変わったらここを合わせる。
+    note: notam-collector #16。AIRAC（28 日）ごとに caica.ru から取り直し、aip-ru 枝に置く。変数 AIP_RU=off で止まる。
 
   # ================================================================== notam-auto-update（NOTAM Watch の組立・公開、非公開）
   # 非公開リポジトリのノードは役目の別名で書く。ファイル名・name・concurrency・パス・gate・code は書かない

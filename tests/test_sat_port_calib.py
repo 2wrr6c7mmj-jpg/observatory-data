@@ -259,6 +259,38 @@ class ReviewSetTest(unittest.TestCase):
         self.assertIn("Copernicus Sentinel", h)
 
 
+class S1ReviewSetTest(unittest.TestCase):
+    """The committed S1 checks (labels/<port>/review-s1.json) and the page's list of them agree; no numpy needed."""
+
+    def test_every_s1_set_is_on_the_page_and_complete(self):
+        h = (ROOT / "docs" / "sat" / "label" / "index.html").read_text(encoding="utf-8")
+        m = re.search(r"const S1_PORTS = \[([^\]]*)\]", h)
+        self.assertIsNotNone(m, "the page lists the S1 ports in one place")
+        listed = re.findall(r"'([A-Z]{3})'", m.group(1))
+        self.assertNotIn("['QGZ', 'SLP', 'SYL'].map", h)
+        labels = ROOT / "docs" / "data" / "sat" / "labels"
+        committed = sorted(p.parent.name for p in labels.glob("*/review-s1.json"))
+        self.assertEqual(sorted(listed), committed)
+        for sid in committed:
+            rv = json.loads((labels / sid / "review-s1.json").read_text(encoding="utf-8"))
+            self.assertEqual(rv["site_id"], sid)
+            self.assertTrue(rv["scenes"] and rv["sections"])
+            self.assertEqual(rv["cells"], len(rv["scenes"]) * len(rv["sections"]))
+            self.assertLessEqual(rv["minutes_estimate"], 30, f"{sid}: one sitting")
+            self.assertIn("Contains modified Copernicus Sentinel data", rv["credit"])
+            for sc in rv["scenes"]:
+                self.assertTrue((labels / sid / sc["image"]).exists(), f"{sid} {sc['image']}")
+                self.assertLessEqual(set(sc["prefill"].values()), {"present", "absent"})
+            self.assertFalse(list((labels / sid).rglob("*.npz")), "no raw data on main")
+
+    def test_s1_pair_fits_a_phone(self):
+        # 375 px (2026-12-03): the S1 / S2 pair overflowed to 542 px, cutting the S2 photo and pushing the CSV bar off screen
+        h = (ROOT / "docs" / "sat" / "label" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(h, r"\.pair\{[^}]*flex-wrap:wrap")
+        self.assertIn("(QUEUE || S1 ? QMAX : 330)", h)       # the S1 side follows the screen width, at most 250
+        self.assertRegex(h, r"const QMAX = Math\.max\(120, Math\.min\(250, Math\.floor\(\(window\.innerWidth - 80\) / 2\)\)\)")
+
+
 @unittest.skipUnless(np is not None, "numpy not installed")
 class EvalTest(unittest.TestCase):
     def test_sample_zero(self):

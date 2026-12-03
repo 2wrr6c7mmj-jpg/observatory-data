@@ -25,7 +25,8 @@ from . import sources as S
 
 MIN_EVENTS = 3
 TARGET_SECONDS = 120      # 音声の長さの上限の目安。超えるぶんは順位の低い出来事から外す
-CHARS_PER_SEC = 6.0       # もち子さん（ノーマル）の実測：1 秒に約 6 字（2026-11-24 の試作）
+CHARS_PER_SEC = 6.0       # もち子さん（ノーマル）の実測：1 秒に約 6 字（2026-11-24 の試作、話す速さ 1.08）
+CHARS_PER_SEC_SPEED = 1.08  # 上の実測のときの voice.json の tune.speed。速さを変えたら、字の速さも同じ割合で変わる
 INTRO_OUTRO_SEC = 10.0    # 冒頭と結びの定型文（冒頭 約 3 秒〈2026-11-28 に短縮〉、結び 約 6 秒）
 CAT_JA = {'military': '軍事', 'conflict': '紛争', 'diplomacy': '外交', 'alert': '警報'}
 # 分類：配信元の既定の分類（多くは外交）に寄るので、代表の記事の半数以上に出る語で上書きする。先に当たった方。
@@ -122,12 +123,20 @@ def place_terms():
     return out
 
 
-def estimate_seconds(events):
+def chars_per_sec(speed=None):
+    """1 秒に読む字数。voice.json の tune.speed に比例させる（間の長さは速さで変わらないので、ここには入れない）。"""
+    if speed is None:
+        speed = (A.load_voice().get('tune') or {}).get('speed', CHARS_PER_SEC_SPEED)
+    return CHARS_PER_SEC * float(speed) / CHARS_PER_SEC_SPEED
+
+
+def estimate_seconds(events, speed=None):
     """台本の字数からの音声の長さの見積もり（冒頭・結び・間を含む）。"""
+    cps = chars_per_sec(speed)
     s = INTRO_OUTRO_SEC + A.INTRO_GAP
     for e in events:
         lines = e['script']['lines']
-        s += sum(len(ln['text']) for ln in lines) / CHARS_PER_SEC + A.SAMPLE_PAUSE['line'] * (len(lines) - 1) + A.SAMPLE_PAUSE['event']
+        s += sum(len(ln['text']) for ln in lines) / cps + A.SAMPLE_PAUSE['line'] * (len(lines) - 1) + A.SAMPLE_PAUSE['event']
     return s
 
 

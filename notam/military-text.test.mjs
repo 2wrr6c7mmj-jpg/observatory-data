@@ -124,3 +124,35 @@ test('build: both windows, the polygon and the count of windows read from the te
   assert.equal(h.start_utc, '2026-12-24T02:00:00Z');
   assert.equal(h.periods.length, 2);
 });
+
+// LN432/2026, LN435/2026, LYG153/2026 (2026-12-03): several "BOUNDED BY" areas given as loose points.
+const loose = pts => pts.map(p => ({kind: 'point', points: [p]}));
+test('several bounded areas given as points become one polygon each', () => {
+  const ln432 = {text: 'LN432/26 BOHAI SEA TO YELLOW SEA MILITARY MISSION IN AREA BOUNDED BY THE LINES JOINING 38-38.43N121-18.40E,38-37.07N121-32.52E,'
+    + '38-34.32N121-32.08E,38-35.68N121-17.97E AND IN AREA BOUNDED BY THE LINES JOINING 38-34.03N120-58.63E,38-38.05N120-44.55E,38-34.73N120-42.77E,'
+    + '38-40.27N120-25.67E,38-53.38N120-32.73E,38-47.83N120-49.58E,38-45.78N120-48.57E,38-41.80N121-02.43E 1600UTC TO 0630UTC DAILY FROM 1 DEC TO 5 DEC.',
+    shapes: loose([[38.6405, 121.3067], [38.6178, 121.542], [38.572, 121.5347], [38.5947, 121.2995], [38.5672, 120.9772], [38.6342, 120.7425],
+      [38.5788, 120.7128], [38.6712, 120.4278], [38.8897, 120.5455], [38.7972, 120.8263], [38.763, 120.8095], [38.6967, 121.0405]])};
+  assert.deepEqual(joinedArea(ln432).map(s => [s.kind, s.points.length]), [['polygon', 4], ['polygon', 8]]);
+  const lyg153 = {text: 'LYG153/26 SOUTH YELLOW SEA MILITARY ACTIVITIES IN AREA A BOUNDED BY THE LINES JOINING 34-55.500N 119-14.900E, 34-55.500N 119-17.100E, '
+    + '34-52.800N 119-17.100E AND 34-52.800N 119-14.900E AND AREA B BOUNDED BY THE LINES JOINING 34-56.696N 119-26.684E, 34-56.404N 119-32.558E, '
+    + '34-54.583N 119-32.636E AND 34-53.606N 119-26.936E 2100UTC TO 1030UTC DAILY FROM 1 NOV TO 12 DEC. ENTERING PROHIBITED.',
+    shapes: loose([[34.925, 119.2483], [34.925, 119.285], [34.88, 119.285], [34.88, 119.2483], [34.9449, 119.4447], [34.9401, 119.5426], [34.9097, 119.5439], [34.8934, 119.4489]])};
+  assert.deepEqual(joinedArea(lyg153).map(s => s.points.length), [4, 4]);
+  assert.deepEqual(readText(lyg153).shapes.map(s => s.kind), ['polygon', 'polygon']);
+  // an area with fewer than 3 points, a point before the first area, a circle: left as points
+  assert.equal(joinedArea({...lyg153, text: lyg153.text.replace('34-54.583N 119-32.636E AND 34-53.606N 119-26.936E', 'ETC'), shapes: lyg153.shapes.slice(0, 6)}), null);
+  assert.equal(joinedArea({...lyg153, text: 'REF 34-50N 119-10E. ' + lyg153.text, shapes: loose([[34.8, 119.2], ...lyg153.shapes.map(s => s.points[0])])}), null);
+  assert.equal(joinedArea({...lyg153, text: lyg153.text + ' AND WITHIN 2NM RADIUS'}), null);
+});
+
+// The golden notices of exercises/quality/areas.jsonl (the board's E3: a notice with coordinates in its text and no area).
+test('golden areas: every bounded area of the text is drawn', async () => {
+  const {readFileSync} = await import('node:fs');
+  const rows = readFileSync(new URL('../exercises/quality/areas.jsonl', import.meta.url), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+  assert.ok(rows.length >= 3);
+  for (const r of rows) {
+    const got = readText({text: r.text, shapes: r.points.map(p => ({kind: 'point', points: [p]}))}).shapes;
+    assert.deepEqual(got.map(s => s.kind === 'polygon' ? s.points.length : 0), r.expect_polygons, r.id);
+  }
+});

@@ -8,6 +8,7 @@ Needs a llama.cpp server (OpenAI API) at --server, as translate.yml starts it.
 Writes (docs/data/exercises/):
   current.json        events now under way, coming, or finished in the last 30 days (the site's screen)
   events/<year>.json  every event, by the year it started (or was first reported): the history search
+  events/excluded.json events the rules take for accidents, attacks or agreements, with the reason (not on the screen)
   analyses.json       one line per document already read (so it is not read again), kept 60 days
   status.json         the last run: candidates, read, sources and their state
   meta.json           rules, areas, attribution
@@ -27,6 +28,7 @@ from . import extract, merge, regions, sources
 from .text import html_to_text, pdf_to_text
 
 OUT = "docs/data/exercises"
+EXCLUDED = "excluded.json"   # events/excluded.json: events the rules take for no exercise (extract.not_an_exercise)
 KEEP_ANALYSES_DAYS = 60
 CURRENT_DONE_DAYS = 30
 OFFICIAL_SINCE_DAYS = 45
@@ -34,7 +36,11 @@ DAY = 86400000
 # The checking rules. When they change, what was read before is read again (the stored answers were kept
 # under the old rules): 1 = first version; 2 = countries named in the text, the area named in the text,
 # numbers of the forces in the text, names checked (descriptions, earlier exercises, generic names).
-RULES = 8
+RULES = 9
+# 9 = accidents, attacks in a war and agreements to train are not exercises (extract.not_an_exercise; stored events of
+#     them are dropped every run), one day of an activity under way is its start (no end), "November 17 to 27" and
+#     「7日至22日」 as spans, areas from more place words (Brunei, Ream, 北部湾, Kunsan, Luzon's places, several
+#     prefectures → 日本), 演训 as a generic name. Read again so that the stored answers take them (exercises/quality/).
 # 8 = an event that loses a source read again is built again from the answers of the sources it keeps, 「N日間」
 #     only as the length after a start day (から・より・起) or before an end day (まで・終了), an answer read with its
 #     body is kept when the body is gone. Read again once so that answers stored under 7 (if a run of 7 came
@@ -148,7 +154,7 @@ def stored_event(e):
     e = dict(e)
     e["_official"] = bool(e.pop("official", False)) or any(s.get("kind") in merge.OFFICIAL_KINDS for s in e["sources"])
     e["_pub"] = e.pop("pubKnown", True)
-    for k in ("id", "regionName", "phase", "confidence", "confidenceBasis", "lat", "lon"):
+    for k in ("id", "regionName", "phase", "confidence", "confidenceBasis", "lat", "lon", "excluded", "excludedReason"):
         e.pop(k, None)
     return e
 
@@ -226,6 +232,7 @@ def main(argv=None):
     previous = []
     for p in sorted((out / "events").glob("[0-9][0-9][0-9][0-9].json")) if (out / "events").exists() else []:
         previous += load(p, {"events": []})["events"]
+    previous += load(out / "events" / EXCLUDED, {"events": []})["events"]   # judged again every run
     previous = [stored_event(e) for e in previous]
 
     log = {"sources": []}
@@ -303,10 +310,18 @@ def main(argv=None):
     analyses = {k: v for k, v in analyses.items() if v.get("at", 0) >= cutoff}
 
     events = [e for e in events if e.get("region") in regions.IN_SCOPE]   # the site's scope (regions.OUT_OF_SCOPE)
-    finished = [merge.finish(e, today) for e in events]
-    for f, e in zip(finished, events):
+    finished, excluded = [], []
+    for e in events:
+        f = merge.finish(e, today)
         f["official"] = e["_official"]
         f["pubKnown"] = e.get("_pub", True)
+        why = extract.not_an_exercise_reason(e)   # accidents, attacks, agreements (rules 9)
+        if why:
+            # kept with the reason, out of the screen (current.json, the year files, the board); judged again every run,
+            # so an event the rules no longer exclude comes back by itself
+            excluded.append({**f, "excluded": "not_an_exercise", "excludedReason": why})
+        else:
+            finished.append(f)
     finished.sort(key=lambda e: (e.get("start") or day_of(e["firstReported"])), reverse=True)
     done_cut = (today - timedelta(days=CURRENT_DONE_DAYS)).isoformat()
     current = [e for e in finished if e["phase"] in ("now", "next") or
@@ -329,6 +344,7 @@ def main(argv=None):
                 # or replaced by a new reading of their documents (otherwise its old events come back next run).
                 p.unlink()
         write(out / "events" / "index.json", {"years": sorted(int(y) for y in by_year)})
+        write(out / "events" / EXCLUDED, {"rules": RULES, "events": excluded})
         write(out / "current.json", {"generatedAt": now, "today": today.isoformat(), "events": current})
         write(out / "analyses.json", {"rules": RULES, "items": analyses})
         write(out / "status.json", status)
@@ -353,7 +369,8 @@ def meta_doc():
         "description": "インド太平洋の軍事演習・訓練・実弾射撃・大規模展開。ニュースと公式発表を公開の言語モデルで読み、原文と照合して事象にまとめたもの。",
         "rules": {
             "version": RULES,
-            "dates": "モデルが写した原文の言葉（dateText）を規則で読む（exercises/dates.py）。日・日の幅（『11月3日から10日間』は 11月3日〜12日）・月の上旬/中旬/下旬だけを日付にし、月名は語として現れるときだけ（marines の mar、decks の dec は月ではない）。『先日』『今月初め』『火曜』などの相対表現と、ページの掲載時刻は日付にしない。年が無いときは掲載日の年（掲載日が分からなければ日付にしない）。datePrecision：day＝日まで、part＝月の上中下旬",
+            "dates": "モデルが写した原文の言葉（dateText）を規則で読む（exercises/dates.py）。日・日の幅（『11月3日から10日間』は 11月3日〜12日）・月の上旬/中旬/下旬だけを日付にし、月名は語として現れるときだけ（marines の mar、decks の dec は月ではない）。『先日』『今月初め』『火曜』などの相対表現と、ページの掲載時刻は日付にしない。年が無いときは掲載日に最も近い年（掲載の 120 日より先にはしない。掲載日が分からなければ日付にしない）。月の無い日の幅（『7日至22日』）は掲載の月。報道が実施中とする活動の 1 日だけの日付は開始日（終わりは null）。datePrecision：day＝日まで、part＝月の上中下旬",
+            "relevance": "訓練中の事故、戦争での攻撃・戦闘、将来の訓練の合意・協議の報道は演習としない（モデルの見出し・要約の語と、記事の見出しの合意の語で判定）。外した事象は理由を付けて events/excluded.json に残し、毎回判定し直す（規則が外さなくなれば年の表と現況に戻る）",
             "phase": "終わりの日がある→その日を過ぎたら終了。始まりだけ→報道が終了と書くか、最後の報道から 14 日で終了。日付なし→実施中にはしない。予定と書かれ最後の報道から 7 日以内なら予定、それ以外は終了。掲載日も分からないものは unknown（現況に出さない）",
             "scope": "東アジア・西太平洋と、米国の太平洋地域の共同訓練。ベンガル湾・インド・インド洋・ロシア西部・米本土・その他の地域の事象は載せない",
             "confidence": "高：期間の書かれた公式の発表（実施国か観測した国の政府・軍。期間の無い公式の発表は中）／中：独立した 2 系列以上の報道（同じ国の国営は 1 系列）／低：1 系列だけ。confidenceBasis にその内訳",

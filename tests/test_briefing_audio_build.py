@@ -131,6 +131,13 @@ class Meta(unittest.TestCase):
         self.assertEqual(cat('Iran vows to counter US naval blockade', 'Navy blockade of Iranian oil'), 'military')
         self.assertEqual(cat('US imposes sanctions on Iran-linked banks', 'Treasury sanctions network'), 'diplomacy')
 
+    def test_estimate_follows_the_voice_speed(self):
+        ev = {'rank': 1, 'script': {'headline': 'x', 'lines': [{'text': 'あ' * 60}, {'text': 'い' * 48}]}}
+        base = B.estimate_seconds([ev], speed=B.CHARS_PER_SEC_SPEED)
+        fast = B.estimate_seconds([ev], speed=B.CHARS_PER_SEC_SPEED * 1.2)
+        self.assertAlmostEqual(base - fast, 108 / B.CHARS_PER_SEC - 108 / (B.CHARS_PER_SEC * 1.2), places=6)
+        self.assertAlmostEqual(B.estimate_seconds([ev]), B.estimate_seconds([ev], speed=A.load_voice()['tune']['speed']))   # 既定は voice.json の速さ
+
     def test_trim_to_length_drops_the_lowest_ranked(self):
         ev = lambda n: {'rank': n, 'script': {'headline': 'x', 'lines': [{'text': 'あ' * 55}, {'text': 'い' * 55}]}}
         keep, cut = B.trim_to_length([ev(i) for i in range(1, 9)])
