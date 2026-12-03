@@ -1,0 +1,52 @@
+{
+ "d1": {
+  "relevant": {
+   "right": 85,
+   "n": 106,
+   "rate": 0.8019
+  },
+  "kind": {
+   "right": 74,
+   "n": 75,
+   "rate": 0.9867
+  },
+  "name": {
+   "right": 56,
+   "n": 69,
+   "rate": 0.8116
+  },
+  "countries": {
+   "right": 51,
+   "n": 70,
+   "rate": 0.7286
+  },
+  "region": {
+   "right": 71,
+   "n": 74,
+   "rate": 0.9595
+  },
+  "start": {
+   "right": 51,
+   "n": 67,
+   "rate": 0.7612
+  },
+  "end": {
+   "right": 50,
+   "n": 67,
+   "rate": 0.7463
+  },
+  "status": {
+   "right": 41,
+   "n": 71,
+   "rate": 0.5775
+  }
+ },
+ "d2": {
+  "tp": 21,
+  "fp": 0,
+  "fn": 0,
+  "tn": 27,
+  "precision": 1.0,
+  "recall": 1.0
+ }
+}

@@ -13,6 +13,7 @@ OSM quay lines as in Zhanjiang (sat/s2_labels.py sections()).
     python -m sat.s2_answers merge   --site SYL --file ~/Downloads/SYL-s2-answers.csv
     python -m sat.s2_answers plan                                        # S1 re-fetch list and PU, every port with a review set
     python -m sat.s2_answers prepare --s1 --site QGZ --raw-ref origin/probe/sat-s1-recount-ops4   # the S1 check (same-time truth)
+    python -m sat.s2_answers prepare --s1 --site ZDH --raw-ref origin/probe/sat-s1-recount-hq1113 # ZDH LSN QDH QJG XSN (ops-5 chips)
     python -m sat.s2_answers merge   --s1 --site QGZ --file ~/Downloads/QGZ-s1-answers.csv
 
 prepare   writes docs/data/sat/labels/<site>/review.json (days, candidate sections as pixel rings, the S1 scenes
