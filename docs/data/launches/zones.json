@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T03:40:38Z",
+ "generated_utc": "2026-12-03T05:26:41Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -293,29 +293,69 @@
    ]
   },
   {
-   "id": "2026-12-10T07:00Z:文昌",
-   "window_start_utc": "2026-12-10T07:00Z",
-   "window_end_utc": "2026-12-13T10:00Z",
+   "id": "2026-12-10T00:00Z:羅老",
+   "window_start_utc": "2026-12-10T00:00Z",
+   "window_end_utc": "2026-12-15T03:00Z",
    "site": {
-    "name": "文昌",
-    "lat": 19.61,
-    "lon": 110.95,
-    "country": "CN",
-    "method": "nearest-only",
-    "distance_km": 1464
+    "name": "羅老",
+    "lat": 34.43,
+    "lon": 127.53,
+    "country": "KR",
+    "method": "aligned",
+    "azimuth_deg": 197.3,
+    "bearing_spread_deg": 2.9,
+    "inclination_deg": 104.2
    },
-   "orbit": null,
+   "orbit": "太陽同期軌道",
    "vehicle": {
-    "basis": "ll2",
-    "name": "長征12号",
-    "rocket_ll2": "Long March 12",
-    "mission": "Long March 12 | SatNet LEO Group TBD?",
-    "orbit": "LEO",
-    "status": "TBC",
-    "net_utc": "2026-12-10T07:00:00Z",
-    "pad": "Commercial LC-2"
+    "basis": "site",
+    "candidates": [
+     {
+      "name": "ヌリ",
+      "orbit": "太陽同期"
+     }
+    ]
    },
    "notices": [
+    {
+     "key": "aviation:P6086/26",
+     "id": "P6086/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-10T00:00:00Z",
+     "end_utc": "2026-12-15T03:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        30.25,
+        126.6
+       ],
+       [
+        29.8,
+        126.25
+       ],
+       [
+        30.2167,
+        125.5333
+       ],
+       [
+        30.7167,
+        125.8167
+       ],
+       [
+        30.25,
+        126.6
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
     {
      "key": "aviation:B6158/26",
      "id": "B6158/26",
@@ -359,5 +399,128 @@
   }
  ],
  "launch_horizon_days": 7,
- "launches": []
+ "launches": [
+  {
+   "id": "notice:2026-12-10T00:00Z:羅老",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-10T00:00:00Z",
+   "window_end_utc": "2026-12-15T03:00:00Z",
+   "orbit": "太陽同期軌道",
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": {
+    "name": "羅老",
+    "lat": 34.43,
+    "lon": 127.53,
+    "country": "KR",
+    "inland": false,
+    "pad": null
+   },
+   "azimuth_deg": 197.3,
+   "inclination_deg": 104.2,
+   "vehicle_candidates": [
+    {
+     "name": "ヌリ",
+     "orbit": "太陽同期"
+    }
+   ],
+   "estimated_window": null,
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:P6086/26",
+     "id": "P6086/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-10T00:00:00Z",
+     "end_utc": "2026-12-15T03:00:00Z",
+     "slot_start_utc": "2026-12-10T00:00:00Z",
+     "slot_end_utc": "2026-12-15T03:00:00Z",
+     "role": "long",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.25,
+        126.6
+       ],
+       [
+        29.8,
+        126.25
+       ],
+       [
+        30.2167,
+        125.5333
+       ],
+       [
+        30.7167,
+        125.8167
+       ],
+       [
+        30.25,
+        126.6
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:B6158/26",
+     "id": "B6158/26",
+     "dataset": "aviation",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "フィリピン（航空当局 RPHI）",
+     "country": "PH",
+     "start_utc": "2026-12-10T07:00:00Z",
+     "end_utc": "2026-12-13T10:00:00Z",
+     "slot_start_utc": "2026-12-10T07:00:00Z",
+     "slot_end_utc": "2026-12-13T10:00:00Z",
+     "role": "long",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        9.2667,
+        118.95
+       ],
+       [
+        9.4667,
+        119.2167
+       ],
+       [
+        8.95,
+        119.6
+       ],
+       [
+        8.75,
+        119.3333
+       ],
+       [
+        9.2667,
+        118.95
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "B6158/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\r\nA) RPHI B) 2612100700 C) 2612131000\r\nD) 0700-1000\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n091600N 1185700E - \r\n092800N 1191300E - \r\n085700N 1193600E - \r\n084500N 1192000E - \r\n091600N 1185700E\r\n(27NM SOUTHEAST OF PUERTO PRINCESA INTL AP).\r\nF) SFC G) UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    }
+   ]
+  }
+ ]
 }

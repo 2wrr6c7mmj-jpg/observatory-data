@@ -2,16 +2,16 @@
  "dataset": "notam",
  "version": "military-1",
  "title": "東アジアの軍事演習・射撃・発射・危険区域の NOTAM と航行警報（NOTAM Watch 経由）",
- "retrieved_utc": "2026-12-03T03:40:37Z",
- "evaluated_at_utc": "2026-12-03T03:40:36Z",
+ "retrieved_utc": "2026-12-03T05:26:40Z",
+ "evaluated_at_utc": "2026-12-03T05:26:38Z",
  "source_snapshot": {
   "site": "https://notam-watch.pages.dev/",
-  "file": "snapshot-b897d8ed5ae43c5d.json",
-  "sha256": "b897d8ed5ae43c5d1090f7ff24ec03af7ce7210d0708da15476574a3ad821f7c",
-  "built_utc": "2026-12-03T03:14:33.227Z",
+  "file": "snapshot-61271344fdbd34d0.json",
+  "sha256": "61271344fdbd34d0d9b4de507e0101858f2f70d71755e5b87e1a28de490a481d",
+  "built_utc": "2026-12-03T05:15:38.138Z",
   "counts": {
-   "aviation": 3182,
-   "maritime": 6723
+   "aviation": 3183,
+   "maritime": 6724
   },
   "via": "gzip, 1 file(s)"
  },
@@ -25,22 +25,22 @@
   "history.json": "分類済みの告知の履歴（過去分も含む、3年、中心と範囲と原文の先頭）"
  },
  "counts": {
-  "total": 1122,
+  "total": 1116,
   "by_category": {
-   "launch": 13,
+   "launch": 14,
    "firing": 429,
    "exercise": 152,
-   "military": 91,
+   "military": 86,
    "gnss": 1,
-   "danger_area": 436
+   "danger_area": 434
   },
   "by_dataset": {
-   "aviation": 714,
+   "aviation": 708,
    "maritime": 408
   },
   "by_status": {
-   "active": 533,
-   "upcoming": 215,
+   "active": 528,
+   "upcoming": 214,
    "unknown": 374
   },
   "with_launch_ref": 11
@@ -53,7 +53,7 @@
   "lon_max": 150,
   "note": "区域の頂点（円は中心）のどれかがこの範囲内にあれば採る。図形がない場合は航空は Q 行の座標、海上は発出元の国（JP・CN・TW・KR・KP・PH・VN）で判断し、area.basis に記す"
  },
- "joined_areas": "海上の告知で、NOTAM Watch が「AREA BOUNDED BY THE LINES JOINING …」「…点连线水域」の頂点を別々の点で出したものは、本文の区域が 1 つ（BOUNDED BY が 1 回、円・番号付きの区域・航路がない）で 3〜40 点、本文の緯度の数と点の数が同じで、本文の順に結んだ辺が交わらないとき、その順の多角形にする（shape.joined=true）",
+ "joined_areas": "海上の告知で、NOTAM Watch が「AREA BOUNDED BY THE LINES JOINING …」「…点连线水域」の頂点を別々の点で出したものは、本文の区域が 1 つ（BOUNDED BY が 1 回、円・番号付きの区域・航路がない）で 3〜40 点、本文の緯度の数と点の数が同じで、本文の順に結んだ辺が交わらないとき、その順の多角形にする（shape.joined=true）。「BOUNDED BY」が 2 回以上ある英文の告知は、区域ごとに本文の緯度の数で点を区切り、どの区域も 3〜40 点で辺が交わらず、円・航路がないとき、区域ごとの多角形にする",
  "period": "取得時点で有効なもの（status=active）と、30日以内に有効になるもの（upcoming）。期間を確定できないもの（unknown）も含める。取消済みと、分かっている期間がすべて過去のものは除く。時刻は UTC",
  "time_rules": {
   "aviation": "B)・C) 欄（NOTAM Watch の start/end）。D) 欄の時間帯は valid.schedule に原文のまま",
