@@ -2,7 +2,7 @@
  "covered": [
   [
    "2026-11-24T02:35Z",
-   "2026-12-02T17:34Z"
+   "2026-12-03T08:09Z"
   ]
  ],
  "items": {
@@ -12,6 +12,12 @@
     "source": "guardian-russia",
     "title": "From fridges to cyber-attacks, Russia is escalating its hybrid war on Europe. Isn’t it time we really hit back? | Simon Tisdall",
     "url": "https://www.theguardian.com/commentisfree/2026/dec/02/russia-escalating-hybrid-warfare-europe-hit-back"
+   },
+   {
+    "date": "2026-12-03",
+    "source": "rti",
+    "title": "[專題] 選後新局／中共介選目標轉向 不求在地代理人勝選但求分化台灣",
+    "url": "https://www.rti.org.tw/news?uid=3&pid=1055068"
    }
   ],
   "conscription": [],
@@ -24,7 +30,7 @@
    }
   ]
  },
- "retrieved_utc": "2026-12-02T17:34:44Z",
+ "retrieved_utc": "2026-12-03T08:09:16Z",
  "source": "東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語",
  "url": "https://observatory-watch.pages.dev/api/feeds"
 }
