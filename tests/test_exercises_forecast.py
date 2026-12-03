@@ -63,5 +63,22 @@ class Forecast(unittest.TestCase):
         self.assertEqual(b["2026-07"], {"n": 1, "brier": 0.81})
 
 
+    def test_excluded_events_are_not_read(self):
+        # events/excluded.json holds what the rules take for accidents or agreements: not the record of recurring exercises
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            ev = Path(d) / "events"
+            ev.mkdir()
+            (ev / "2026.json").write_text(json.dumps({"events": [{"name": "Keen Sword", "start": "2026-10-20"}]}))
+            (ev / "excluded.json").write_text(json.dumps({"events": [{"name": None, "titleJa": "戦車砲弾爆発事故", "start": "2026-04-21",
+                                                                      "excluded": "not_an_exercise"}]}))
+            (ev / "index.json").write_text(json.dumps({"years": [2026]}))
+            got = [r for r in F.load_rows(Path(d), []) if r.get("start") in ("2026-10-20", "2026-04-21")]
+            self.assertEqual([r["name"] for r in got], ["Keen Sword"])
+            self.assertFalse(any(r.get("excluded") for r in F.load_rows(Path(d), [])))
+
+
 if __name__ == "__main__":
     unittest.main()

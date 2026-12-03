@@ -169,11 +169,14 @@ class BlindPrior(unittest.TestCase):
         self.assertEqual((bp.answers_source(d, "TST"), only.photo), ("s2", {}))
         self.assertEqual([bp.p_blind(only, k) for k in "abz"], [0.0, 0.7, 0.9])
         self.assertNotIn("写真の答えを優先", bp.build(d, "TST")["rule"])
-        # the published table of Guzhenkou: the two sections of the decision are out, the four the photos confirm stay
+        # the published table of Guzhenkou: the two sections of the decision are out. 2026-12-02 the owner answered the S1 check
+        # again: 1564921421:R:00 is now 0/7 on the radar image too (no veto needed), 219848839:L:01 stays out by the photo veto, and
+        # 1564921419:L:00 (S1 5/8) is no longer resident
         q = bp.build(bp.OUT, "QGZ")["sections"]
         if q:
-            self.assertEqual(sorted(k for k, v in q.items() if v.get("photo_veto")), ["1564921421:R:00", "219848839:L:01"])
-            self.assertEqual(sorted(k for k, v in q.items() if v["resident"]), ["1564921419:L:00", "219848839:L:00", "527583619:R:05", "694211538:L:04"])
+            self.assertFalse(q["1564921421:R:00"]["resident"] or q["219848839:L:01"]["resident"])
+            self.assertEqual(sorted(k for k, v in q.items() if v.get("photo_veto")), ["219848839:L:01"])
+            self.assertEqual(sorted(k for k, v in q.items() if v["resident"]), ["219848839:L:00", "527583619:R:05", "694211538:L:04"])
 
     def test_a_site_without_a_resident_section_loses_its_old_file(self):
         """Lushun 2026-11-13: the AI's table had two resident sections (+2 on the map); the owner's answers have none. The file

@@ -1061,6 +1061,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     out = Path(a.out)
     r = build(out)
+    from . import quay_ports
+    quay_ports.safe_write(out)          # the map's one file of the per-port tables (as the daily run)
     for x in r["rows"]:
         print(x["acquired_utc"], x["relative_orbit"], "A", x["a_median"], f"({x['a_p10']}-{x['a_p90']})",
               "B", x["b_median"], f"({x['b_p10']}-{x['b_p90']})", "total", x["warship_median"],
