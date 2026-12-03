@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-03T03:09:41Z",
+ "generated_utc": "2026-12-03T05:28:18Z",
  "state": "warn",
  "summary": {
   "ok": 13,
@@ -74,27 +74,22 @@
    "name": "Sentinel-1 艦船候補",
    "kind": "daily",
    "workflow": "sat-ships.yml",
-   "heartbeat_utc": "2026-12-02T00:09:13Z",
-   "heartbeat_age_h": 27.0,
-   "data_date": "2026-12-01",
+   "heartbeat_utc": "2026-12-03T05:23:40Z",
+   "heartbeat_age_h": 0.1,
+   "data_date": "2026-12-02",
    "data_date_tz": "UTC",
-   "data_age_days": 2,
+   "data_age_days": 1,
    "state": "warn",
    "reasons": [
     {
      "level": "warn",
      "code": "scene_old",
      "text": "MAW：最新の撮影 2026-11-24 から 9 日（撮影の抜け）"
-    },
-    {
-     "level": "warn",
-     "code": "scene_old",
-     "text": "WHI：最新の撮影 2026-11-21 から 12 日（撮影の抜け）"
     }
    ],
    "values": {
-    "latest_acquired_utc": "2026-12-01T10:48:44Z",
-    "last_run_utc": "2026-12-02T00:09:13Z",
+    "latest_acquired_utc": "2026-12-02T21:56:44Z",
+    "last_run_utc": "2026-12-03T05:23:40Z",
     "last_run_errors": 0,
     "last_run_scenes": 7
    }
@@ -105,7 +100,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-12-03T03:07:32Z",
-   "heartbeat_age_h": 0.0,
+   "heartbeat_age_h": 2.3,
    "data_date": "2026-12-02",
    "data_date_tz": "JST",
    "data_age_days": 1,
@@ -128,7 +123,7 @@
    "kind": "daily",
    "workflow": "pla-tracker.yml",
    "heartbeat_utc": "2026-12-02T03:29:32Z",
-   "heartbeat_age_h": 23.7,
+   "heartbeat_age_h": 26.0,
    "data_date": "2026-12-02",
    "data_date_tz": "TWT",
    "data_age_days": 1,
@@ -172,7 +167,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-03T03:05:42Z",
-   "heartbeat_age_h": 0.1,
+   "heartbeat_age_h": 2.4,
    "data_date": "2026-12-03",
    "data_date_tz": "JST",
    "data_age_days": 0,
@@ -189,16 +184,16 @@
    "name": "発射の予告（NOTAM Watch・LL2）",
    "kind": "daily",
    "workflow": "collect.yml",
-   "heartbeat_utc": "2026-12-03T01:53:27Z",
-   "heartbeat_age_h": 1.3,
+   "heartbeat_utc": "2026-12-03T05:26:41Z",
+   "heartbeat_age_h": 0.0,
    "data_date": "2026-12-03",
    "data_date_tz": "UTC",
    "data_age_days": 0,
    "state": "ok",
    "reasons": [],
    "values": {
-    "notices_last_retrieved_utc": "2026-12-03T01:53:27Z",
-    "notam_watch_last_seen_utc": "2026-12-03T01:53:27Z",
+    "notices_last_retrieved_utc": "2026-12-03T05:26:41Z",
+    "notam_watch_last_seen_utc": "2026-12-03T05:26:41Z",
     "ll2_last_retrieved_utc": "2026-12-02T22:55:22Z"
    }
   },
@@ -207,7 +202,7 @@
    "name": "分析の試作（proto）",
    "kind": "derived",
    "workflow": "proto.yml",
-   "heartbeat_utc": "2026-12-03T03:07:40Z",
+   "heartbeat_utc": "2026-12-03T05:26:45Z",
    "heartbeat_age_h": 0.0,
    "data_date": null,
    "data_date_tz": null,
@@ -217,7 +212,7 @@
    "values": {
     "files": 10,
     "computed_utc_max": "2026-12-03T03:09:15Z",
-    "newest_input_utc": "2026-12-03T03:07:32Z"
+    "newest_input_utc": "2026-12-03T05:26:41Z"
    }
   },
   {
@@ -241,8 +236,8 @@
    "name": "演習・訓練（ニュースと公式発表）",
    "kind": "derived",
    "workflow": "exercises.yml",
-   "heartbeat_utc": "2026-12-03T02:32:45Z",
-   "heartbeat_age_h": 0.6,
+   "heartbeat_utc": "2026-12-03T04:15:55Z",
+   "heartbeat_age_h": 1.2,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -265,26 +260,26 @@
     "trial": true,
     "mask_version": "ZJG-land-v2",
     "est1": {
-     "acquired_utc": "2026-12-01T10:48:44Z",
+     "acquired_utc": "2026-12-02T10:40:59Z",
      "version": "est-1",
-     "mode": 22,
-     "p10": 18,
-     "p90": 26,
-     "warship_mode": 17,
-     "warship_p10": 14,
-     "warship_p90": 20,
-     "credibility": 3,
+     "mode": 16,
+     "p10": 13,
+     "p90": 20,
+     "warship_mode": 11,
+     "warship_p10": 9,
+     "warship_p90": 14,
+     "credibility": 4,
      "in_sample": ""
     },
     "est2": {
-     "acquired_utc": "2026-12-01T10:48:44Z",
+     "acquired_utc": "2026-12-02T10:40:59Z",
      "version": "est-2.1",
-     "warship_median": 16,
-     "warship_p10": 14,
-     "warship_p90": 20,
-     "ships_median": 28,
-     "ships_p10": 26,
-     "ships_p90": 32,
+     "warship_median": 10,
+     "warship_p10": 8,
+     "warship_p90": 12,
+     "ships_median": 20,
+     "ships_p10": 18,
+     "ships_p90": 22,
      "in_sample": ""
     }
    },
@@ -599,11 +594,11 @@
     "trial": true,
     "mask_version": "XCD-land-v1",
     "est1": {
-     "acquired_utc": "2026-11-27T10:32:46Z",
+     "acquired_utc": "2026-12-02T10:40:59Z",
      "version": "est-1",
-     "mode": 1,
-     "p10": 1,
-     "p90": 2,
+     "mode": 3,
+     "p10": 2,
+     "p90": 4,
      "warship_mode": 0,
      "warship_p10": 0,
      "warship_p90": 1,
@@ -730,12 +725,12 @@
    "open_or_upcoming_windows": 4,
    "open_now": 3,
    "next_start": {
-    "site": "文昌",
-    "country": "CN",
-    "window_start_utc": "2026-12-10T07:00Z",
-    "window_end_utc": "2026-12-13T10:00Z"
+    "site": "羅老",
+    "country": "KR",
+    "window_start_utc": "2026-12-10T00:00Z",
+    "window_end_utc": "2026-12-15T03:00Z"
    },
-   "active_notices": 31
+   "active_notices": 32
   }
  },
  "latest_note": "latest.sat[] の trial＝true は試行（publish: trial）。公開画面で数を出すかは表示側で決める",
@@ -796,15 +791,15 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-01T23:59:45Z",
+   "last_success_started_utc": "2026-12-03T05:13:15Z",
    "last_success_event": "schedule",
    "last_scheduled": {
-    "id": 46774905163,
-    "started_utc": "2026-12-01T23:59:45Z",
+    "id": 47040970310,
+    "started_utc": "2026-12-03T05:13:15Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46774905163",
-    "delay_h": 18.7
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47040970310",
+    "delay_h": 23.9
    },
    "consecutive_failures": 0
   },
@@ -840,14 +835,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-03T03:03:54Z",
+   "last_success_started_utc": "2026-12-03T05:25:55Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 47024712377,
-    "started_utc": "2026-12-03T03:03:54Z",
+    "id": 47042526969,
+    "started_utc": "2026-12-03T05:25:55Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47024712377"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47042526969"
    },
    "consecutive_failures": 0
   },
@@ -861,8 +856,8 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-03T03:07:40Z",
-   "last_success_event": "workflow_run",
+   "last_success_started_utc": "2026-12-03T05:26:45Z",
+   "last_success_event": "workflow_dispatch",
    "last_scheduled": {
     "id": 47025217727,
     "started_utc": "2026-12-03T03:07:40Z",
@@ -899,13 +894,13 @@
   "pu": {
    "month": "2026-12",
    "code_cap_pu": 1000.0,
-   "usage_csv_pu": 19.815,
-   "usage_csv_requests": 68,
-   "usage_csv_runs": 1,
-   "status_month_pu_before": 0,
-   "status_last_run_utc": "2026-12-02T00:09:13Z",
-   "usage_csv_pu_before_last_run": 0,
-   "difference_pu": 0,
+   "usage_csv_pu": 28.657,
+   "usage_csv_requests": 130,
+   "usage_csv_runs": 2,
+   "status_month_pu_before": 19.815,
+   "status_last_run_utc": "2026-12-03T05:23:40Z",
+   "usage_csv_pu_before_last_run": 19.815,
+   "difference_pu": 0.0,
    "account_note": "CDSE アカウント全体の残り（10,000 PU/月）は公開データからは分からない（probe ブランチの使用は usage.csv に入らない）"
   },
   "gaps": [
@@ -918,7 +913,7 @@
    },
    {
     "relative_orbit": 84,
-    "expected_utc": "2026-10-27T10:41:00Z",
+    "expected_utc": "2026-10-27T10:40:59Z",
     "interval_days": 12,
     "site_id": "ZJG",
     "level": "info"
@@ -926,10 +921,10 @@
   ],
   "latest_scene": {
    "ZJG": {
-    "acquired_utc": "2026-12-01T10:48:44Z",
-    "platform": "sentinel-1c",
-    "relative_orbit": 157,
-    "coverage": 0.999,
+    "acquired_utc": "2026-12-02T10:40:59Z",
+    "platform": "sentinel-1d",
+    "relative_orbit": 84,
+    "coverage": 0.946,
     "result": "counted",
     "quay_result": "counted",
     "mask_version": "ZJG-land-v2"
@@ -953,12 +948,12 @@
     "mask_version": "SLP-land-v2"
    },
    "QGZ": {
-    "acquired_utc": "2026-12-01T10:03:51Z",
-    "platform": "sentinel-1d",
-    "relative_orbit": 69,
-    "coverage": 1.0,
+    "acquired_utc": "2026-12-02T21:56:44Z",
+    "platform": "sentinel-1c",
+    "relative_orbit": 3,
+    "coverage": 0.999,
     "result": "counted",
-    "quay_result": "counted",
+    "quay_result": "no_baseline",
     "mask_version": "QGZ-land-v1"
    },
    "ZDH": {
@@ -971,21 +966,21 @@
     "mask_version": "ZDH-land-v2"
    },
    "QJG": {
-    "acquired_utc": "2026-11-26T09:55:41Z",
-    "platform": "sentinel-1d",
-    "relative_orbit": 171,
-    "coverage": 0.997,
+    "acquired_utc": "2026-12-02T21:56:19Z",
+    "platform": "sentinel-1c",
+    "relative_orbit": 3,
+    "coverage": 1.0,
     "result": "counted",
-    "quay_result": "counted",
+    "quay_result": "no_baseline",
     "mask_version": "QJG-land-v1"
    },
    "QDH": {
-    "acquired_utc": "2026-11-26T09:55:41Z",
-    "platform": "sentinel-1d",
-    "relative_orbit": 171,
+    "acquired_utc": "2026-12-02T21:56:44Z",
+    "platform": "sentinel-1c",
+    "relative_orbit": 3,
     "coverage": 1.0,
     "result": "counted",
-    "quay_result": "counted",
+    "quay_result": "no_baseline",
     "mask_version": "QDH-land-v2"
    },
    "XSN": {
@@ -998,12 +993,12 @@
     "mask_version": "XSN-land-v1"
    },
    "LSN": {
-    "acquired_utc": "2026-11-26T09:56:31Z",
-    "platform": "sentinel-1d",
-    "relative_orbit": 171,
-    "coverage": 0.997,
+    "acquired_utc": "2026-12-02T21:55:54Z",
+    "platform": "sentinel-1c",
+    "relative_orbit": 3,
+    "coverage": 1.0,
     "result": "counted",
-    "quay_result": "counted",
+    "quay_result": "no_baseline",
     "mask_version": "LSN-land-v1"
    },
    "SWS": {
@@ -1079,10 +1074,10 @@
     "mask_version": "BHI-land-v1"
    },
    "XCD": {
-    "acquired_utc": "2026-11-27T10:32:46Z",
+    "acquired_utc": "2026-12-02T10:40:59Z",
     "platform": "sentinel-1d",
-    "relative_orbit": 11,
-    "coverage": 0.816,
+    "relative_orbit": 84,
+    "coverage": 0.914,
     "result": "counted",
     "quay_result": "counted",
     "mask_version": "XCD-land-v1"
@@ -1124,12 +1119,12 @@
     "mask_version": "HKG-land-v1"
    },
    "WHI": {
-    "acquired_utc": "2026-11-21T09:47:41Z",
-    "platform": "sentinel-1d",
-    "relative_orbit": 98,
-    "coverage": 1.0,
+    "acquired_utc": "2026-12-02T21:55:54Z",
+    "platform": "sentinel-1c",
+    "relative_orbit": 3,
+    "coverage": 0.999,
     "result": "counted",
-    "quay_result": "counted",
+    "quay_result": "no_baseline",
     "mask_version": "WHI-land-v1"
    }
   },
@@ -1161,7 +1156,7 @@
   "sites_configured_not_daily": [],
   "changes_latest": {
    "date": "2026-12-03",
-   "version": "**blind-2 のまま**（規則・判定器・quay_naval50・quay_est2・eval/presence.json の本体（s2 の正解）・湛江は変えない。PU 0）"
+   "version": "**s1rev-1 のまま**（数・評価票・答えのファイルは変えない。PU 0）"
   }
  },
  "credits": [
@@ -1169,5 +1164,100 @@
   "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/mission/senkaku/senkaku.html）／公共データ利用規約 第1.0版（PDL1.0） https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
   "出典：中華民國（台湾）國防部。集約：PLA Activity Tracker（https://pla-tracker.skyfaring.net、Adam Pan／Skyfaring、CC BY 4.0）／CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
   "陸マスク：(c) OpenStreetMap contributors, ODbL 1.0"
- ]
+ ],
+ "quality": {
+  "state": "warn",
+  "note": "正解の要らない確かめ（不変条件）の外れの件数。外れは候補で、源の状態（sources）には混ぜない。E1〜E3 が 1 件以上で warn。衛星は sat/eval/presence.json の写し（50 m 以上）",
+  "exercises": {
+   "state": "warn",
+   "reasons": [
+    {
+     "level": "warn",
+     "code": "E1_hit",
+     "text": "演習の E1 が 1 件：646d30e948c5062c"
+    },
+    {
+     "level": "warn",
+     "code": "E2_hit",
+     "text": "演習の E2 が 2 件：646d30e948c5062c、e13bd9fdee942f62"
+    },
+    {
+     "level": "warn",
+     "code": "E3_hit",
+     "text": "演習の E3 が 3 件：LYG153/2026、LN432/2026、LN435/2026"
+    }
+   ],
+   "events": 33,
+   "notices": 15,
+   "checks": {
+    "E1": {
+     "count": 1,
+     "items": [
+      {
+       "id": "646d30e948c5062c",
+       "detail": "完了なのに開始 2027-04-21 が最後の報道 2026-11-19 と今日より後"
+      }
+     ]
+    },
+    "E2": {
+     "count": 2,
+     "items": [
+      {
+       "id": "646d30e948c5062c",
+       "detail": "「爆発」があるのに種類が exercise：戦車砲弾爆発事故"
+      },
+      {
+       "id": "e13bd9fdee942f62",
+       "detail": "「事故」があるのに種類が exercise：ベトナム軍 BMP-1訓練事故"
+      }
+     ]
+    },
+    "E3": {
+     "count": 3,
+     "items": [
+      {
+       "id": "LYG153/2026",
+       "detail": "本文の座標 8 点、区域なし（連雲港海事局）"
+      },
+      {
+       "id": "LN432/2026",
+       "detail": "本文の座標 12 点、区域なし（大連海事局）"
+      },
+      {
+       "id": "LN435/2026",
+       "detail": "本文の座標 12 点、区域なし（大連海事局）"
+      }
+     ]
+    },
+    "E4": {
+     "count": 0,
+     "items": []
+    }
+   }
+  },
+  "sat_presence": {
+   "state": "ok",
+   "reasons": [],
+   "version": "eval-presence-6",
+   "generated_utc": "2026-12-03T05:24:47Z",
+   "truth": "s2",
+   "min_length_m": 50.0,
+   "in_sample": {
+    "n": 44,
+    "recall": 0.976,
+    "precision": 0.976,
+    "accuracy": 0.955,
+    "brier": 0.045,
+    "auc": 0.738
+   },
+   "out_of_sample": {
+    "n": 693,
+    "recall": 0.466,
+    "precision": 0.552,
+    "accuracy": 0.729,
+    "brier": 0.271,
+    "auc": 0.653
+   }
+  }
+ }
 }
