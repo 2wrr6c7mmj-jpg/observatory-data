@@ -1,0 +1,46 @@
+# 見本の正本（tests/test_triggers.py）。repo/ の 3 本のワークフローと tools/clock.sh に一致する
+version: 1
+repos:
+  fixture: {visibility: public, short: fx}
+nodes:
+  fx/clock:
+    repo: fixture
+    file: clock.yml
+    name: Clock
+    concurrency: clock
+    timeout_min: 30
+    starts:
+      - {dispatch: true, role: main}
+      - {schedule: '41 */3 * * *', role: fallback}
+    dispatches:
+      - {to: fx/up, via: tools/clock.sh, token: GITHUB_TOKEN}
+      - {to: fx/clock, via: .github/workflows/clock.yml, token: GITHUB_TOKEN}
+    reads: [https://observatory-watch.pages.dev/api/status]
+    code: [tools/clock.sh]
+    monitor: {none: 見本}
+  fx/up:
+    repo: fixture
+    file: up.yml
+    name: Up
+    concurrency: up
+    timeout_min: 20
+    starts:
+      - {schedule: '17 3 * * *', role: main}
+      - {dispatch: true}
+    dispatches:
+      - {to: fx/down, via: .github/workflows/up.yml, token: GITHUB_TOKEN}
+    writes: [docs/data/up/]
+    gate: [tests.test_up]
+    monitor: {data: 見本}
+  fx/down:
+    repo: fixture
+    file: down.yml
+    name: Down
+    concurrency: down
+    timeout_min: 10
+    starts:
+      - {workflow_run: [Up], branches: [main], fires_for: owner_only}
+      - {dispatch: true}
+    writes: [docs/data/down/]
+    monitor: {data: 見本}
+known: []

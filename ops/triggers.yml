@@ -1,0 +1,726 @@
+# 起動関係の図（正本）。4 つのリポジトリの定期実行・起動の辺・読み書き・画面のタブを 1 つに書く。
+# 設計：2部「起動関係の図（2026-12-03）」。照合器：tools/triggers.py。生成物：ops/TRIGGERS.md・ops/triggers.json。
+#
+# 直し方
+# - 起動を足す・変える PR は、先にこのファイルの PR をマージする（新しいノード・辺は state: planned と until: を付ける）。
+#   その後に実物の PR を出し、最後に planned を外す。until は 30 日以内。過ぎると CI が落ちる。
+# - 直したら `python -m tools.triggers render` で生成物を作り直し、`python -m tools.triggers check` を通す。
+# - 今ある違反は known: に理由と期限を書く。直したら known から消す（消し忘れも CI が落とす）。
+#
+# 書き方（スキーマ v1）
+# - ノード名は <短縮名>/<ワークフローのファイル名から .yml を除いたもの>。kind を書かないものはワークフロー。
+#   ワークフローの name・concurrency（main で動くときの group）・timeout_min（ジョブの最長）・starts（on: と同じ）・
+#   gate（試験の門：ステップの unittest・npm test・node --test の引数）は実物と完全に一致させる。
+# - starts の注釈：role（main・fallback。timing は main の cron だけを見る）、fires_for（owner_only：bot が起こした
+#   上流の回では起きない、human_only：bot の push では起きない）。
+# - dispatches：{to: 宛先, via: 呼び出しのあるファイル, token: GITHUB_TOKEN（bot）・owner・worker-key・secret}。
+# - reads・writes：他サイトの URL、<短縮名>:<パス>（他のリポジトリのファイル）、パス（このリポジトリ。ディレクトリは / で
+#   終える）、branch:<枝>、cf:<Pages のプロジェクト>、artifact:<名前>、D1:<名前>。
+# - code：このノードが責任を持つコード（他サイトの URL・git add の持ち主を決める）。
+# - monitor：{health: 監視表の行}（analysis/health.py）・{data: データの鮮度で見る所}・{by: 見張るノード}・{none: 理由}。
+# - 非公開リポジトリ（nw・ow）のノードは役目の別名で書き、起動の形（paths を除く）・timeout・公開面だけを書く。ファイル名・
+#   name・concurrency・パス・gate・code・Worker の名前は書かない。別名と実物の対応は非公開側の ops/triggers-local.yml に
+#   書き、非公開側の CI がそれで照合する（公開側の CI は非公開側を照合しない）。鍵の名前・承認の仕組みも書かない。
+version: 1
+
+repos:
+  observatory-data: {visibility: public, short: od}
+  notam-collector:
+    visibility: public
+    short: nc
+    url_scan: ['archive/**', 'quality/**', 'tools/**', '.github/**']
+  notam-auto-update: {visibility: private, short: nw}
+  observatory-watch: {visibility: private, short: ow}
+
+nodes:
+  # ================================================================== observatory-data（世界情勢観測のデータ・公開）
+  od/site-clock:
+    repo: observatory-data
+    file: site-clock.yml
+    name: Site clock
+    concurrency: site-clock
+    timeout_min: 355
+    starts:
+      - {dispatch: true, role: main}
+      - {schedule: '41 */3 * * *', role: fallback}
+    dispatches:
+      - {to: od/jso-update, via: tools/site_clock.sh, token: GITHUB_TOKEN}
+      - {to: od/notam-military, via: tools/site_clock.sh, token: GITHUB_TOKEN}
+      - {to: od/exercises, via: tools/site_clock.sh, token: GITHUB_TOKEN}
+      - {to: od/site-clock, via: .github/workflows/site-clock.yml, token: GITHUB_TOKEN}
+    calls: [ow/api-maintenance]
+    reads: [https://observatory-watch.pages.dev/api/status, https://observatory-watch.pages.dev/api/feeds,
+            https://observatory-watch.pages.dev/api/maintenance, od:docs/data/notam/meta.json,
+            od:docs/data/exercises/status.json]
+    writes: [docs/data/translations/]
+    code: [tools/site_clock.sh, tools/site_upkeep.sh, tools/llama_server.sh, translate/**]
+    gate: [tests.test_translate_headlines]
+    note: 5 時間半の 1 本の実行。終わりに自分を dispatch する。jso-update は JST 8〜24 時 30 分ごと・夜 2 時間ごと、notam-military は前回から 105 分超、exercises は 150 分超（force=false）。
+
+  od/site-upkeep:
+    repo: observatory-data
+    file: site-upkeep.yml
+    name: Site upkeep clock
+    concurrency: site-upkeep-clock
+    timeout_min: 15
+    starts:
+      - {schedule: '7 1-23/3 * * *'}
+      - {dispatch: true}
+    calls: [ow/api-maintenance]
+    reads: [https://observatory-watch.pages.dev/api/maintenance]
+    code: [tools/site_upkeep.sh]
+    note: site-clock が動いていない時だけ /api/maintenance を叩く（予備）。
+
+  od/jso-update:
+    repo: observatory-data
+    file: jso-update.yml
+    name: Collect JSO transits
+    concurrency: collect
+    timeout_min: 20
+    starts:
+      - {push: {branches: ['probe/jso-update']}}
+      - {schedule: '17 3,12 * * *', role: fallback}
+      - {dispatch: true, role: main}
+    dispatches:
+      - {to: od/proto, via: .github/workflows/jso-update.yml, token: GITHUB_TOKEN}
+    reads: [https://www.mod.go.jp/js/]
+    writes: [jso/source/updates.jsonl, docs/data/jso/]
+    code: [jso/**]
+    gate: [unittest discover]
+    monitor:
+      health: {label: 統幕の公表の取り込み, event: workflow_dispatch, sources: [jso], heartbeat_h: {warn: 4, alert: 30}}
+
+  od/notam-military:
+    repo: observatory-data
+    file: notam-military.yml
+    name: NOTAM military notices (East Asia)
+    concurrency: notam-military
+    timeout_min: 15
+    starts:
+      - {schedule: '50 1-23/2 * * *', role: main}
+      - {dispatch: true}
+    dispatches:
+      - {to: od/proto, via: .github/workflows/notam-military.yml, token: GITHUB_TOKEN}
+    reads: [https://notam-watch.pages.dev/data/manifest.json]
+    writes: [docs/data/notam/, docs/data/launches/notices.json, docs/data/launches/events.json,
+             docs/data/launches/zones.json]
+    code: [notam/**]
+    gate: [notam/*.test.mjs, tests.test_launch_zones, tests.test_launches]
+
+  od/collect:
+    repo: observatory-data
+    file: collect.yml
+    name: Collect public data
+    concurrency: collect
+    timeout_min: 120
+    starts:
+      - {schedule: '23 1 * * *'}
+      - {dispatch: true}
+    reads: [https://www.mnd.gov.tw/, https://ll.thespacedevs.com/]
+    writes: [docs/data/taiwan-mnd/, docs/data/launches/ll2.json, docs/data/jso/]
+    code: [collectors/taiwan_mnd.py, collectors/mnd_parse.py, collectors/ll2.py, jso/build.py]
+    gate: [notam/*.test.mjs, unittest discover]
+    monitor:
+      health: {label: 台湾国防部・発射・統幕の再構築, event: schedule, sources: [taiwan-mnd, launches, jso]}
+
+  od/jcg-senkaku:
+    repo: observatory-data
+    file: jcg-senkaku.yml
+    name: Collect JCG Senkaku
+    concurrency: collect-jcg-senkaku
+    timeout_min: 60
+    starts:
+      - {push: {branches: ['probe/jcg-senkaku']}}
+      - {schedule: '43 3 * * *'}
+      - {dispatch: true}
+    reads: [https://www.kaiho.mlit.go.jp/]
+    writes: [docs/data/jcg-senkaku/]
+    code: [collectors/jcg_senkaku.py, collectors/jcg_parse.py]
+    gate: [unittest discover]
+    monitor:
+      health: {label: 海上保安庁 尖閣, event: schedule, sources: [jcg-senkaku]}
+
+  od/pla-tracker:
+    repo: observatory-data
+    file: pla-tracker.yml
+    name: Collect PLA Activity Tracker
+    concurrency: collect-pla-tracker
+    timeout_min: 15
+    starts:
+      - {push: {branches: ['probe/pla-tracker']}}
+      - {schedule: '37 6 * * *'}
+      - {dispatch: true}
+    reads: [https://pla-tracker.skyfaring.net/]
+    writes: [docs/data/pla-tracker/]
+    code: [collectors/pla_tracker.py]
+    gate: [unittest discover]
+    monitor:
+      health: {label: PLA Activity Tracker, event: schedule, sources: [pla-tracker]}
+
+  od/proto:
+    repo: observatory-data
+    file: proto.yml
+    name: Build analysis prototypes
+    concurrency: proto
+    timeout_min: 15
+    starts:
+      - {workflow_run: [Collect public data, Collect JCG Senkaku, Collect JSO transits], branches: [main],
+         fires_for: owner_only}
+      - {push: {branches: [main], paths: ['docs/data/jso/**', 'docs/data/launches/**']}, fires_for: human_only}
+      - {dispatch: true}
+    reads: [od:docs/data/]
+    writes: [docs/proto/data/]
+    code: [analysis/proto.py, analysis/proto2.py]
+    gate: [unittest discover]
+    monitor:
+      health: {label: 分析の試作, event: workflow_run, sources: [proto]}
+
+  od/health:
+    repo: observatory-data
+    file: health.yml
+    name: Collection health
+    concurrency: health
+    timeout_min: 10
+    starts:
+      - {workflow_run: [Collect public data, Collect JCG Senkaku, Sentinel-1 ship candidates, Collect PLA Activity Tracker,
+                        Build analysis prototypes, Ocean monitor], branches: [main], fires_for: owner_only}
+      - {schedule: '11 0,4,8,12,16,20 * * *'}
+      - {dispatch: true}
+    reads: [GitHub の実行の記録（Actions REST、読み取り）, od:docs/data/]
+    writes: [docs/data/health.json]
+    code: [analysis/health.py]
+    gate: [tests.test_health]
+    monitor: {data: health.json の generated_utc（12 時間より古ければ監視が止まっている）}
+
+  od/exercises:
+    repo: observatory-data
+    file: exercises.yml
+    name: Exercises
+    concurrency: exercises
+    timeout_min: 80
+    starts:
+      - {push: {branches: ['probe/exercises*', 'probe/transits*']}}
+      - {schedule: '43 * * * *'}
+      - {workflow_run: [Translate headlines, Collection health, Collect PLA Activity Tracker, Sentinel-1 ship candidates,
+                        Collect JCG Senkaku, Ocean GFW match, Site clock, Collect public data], fires_for: owner_only}
+      - {dispatch: true, role: main}
+    reads: [https://observatory-watch.pages.dev/api/feeds, https://observatory-watch.pages.dev/data/exercises.json,
+            https://www.mod.go.jp/, http://www.mod.gov.cn/, http://www.81.cn/, https://www.stripes.com/,
+            od:docs/data/notam/, LLM（Qwen3-8B、ジョブの中）]
+    writes: [docs/data/exercises/, docs/data/transits/, probe-results/transits/]
+    code: [exercises/**, transits/**]
+    gate: [unittest discover]
+    monitor: {data: health.py の exercises_h（exercises/status.json の generatedAt）}
+    note: probe-results/transits は probe 枝への push の時だけ書く。
+
+  od/ew2-collect:
+    repo: observatory-data
+    file: ew2-collect.yml
+    name: Collect EW sources
+    concurrency: ew2-collect
+    timeout_min: 300
+    starts:
+      - {schedule: '23 22 * * *'}
+      - {schedule: '41 */6 * * *'}
+      - {dispatch: true}
+    reads: [https://observatory-watch.pages.dev/api/feeds, IODA, GFW, lmalloyds, people.com.cn, jodidata, safe.gov.cn]
+    writes: [docs/data/ew/src/]
+    code: [collectors/ew2.py]
+    gate: [tests.test_ew2]
+
+  od/ew:
+    repo: observatory-data
+    file: ew.yml
+    name: Build early warning
+    concurrency: ew
+    timeout_min: 15
+    starts:
+      - {workflow_run: [Collect EW sources, Collect public data, Collect PLA Activity Tracker, Collect JCG Senkaku,
+                        Collect JSO transits, Exercises], branches: [main], fires_for: owner_only}
+      - {push: {branches: [main], paths: ['analysis/ew.py', 'analysis/links.py', 'analysis/exercises.json',
+                                          'docs/data/ew/src/**']}, fires_for: human_only}
+      - {dispatch: true}
+    reads: [od:docs/data/taiwan-mnd/, od:docs/data/pla-tracker/, od:docs/data/jcg-senkaku/, od:docs/data/jso/passages.csv,
+            od:docs/data/exercises/, od:docs/data/ew/src/]
+    writes: [docs/data/ew/indicators.json, docs/data/ew/backtest.json]
+    code: [analysis/ew.py, analysis/links.py]
+    gate: [tests.test_ew, tests.test_ew2, tests.test_ew_links]
+
+  od/sat-ships:
+    repo: observatory-data
+    file: sat-ships.yml
+    name: Sentinel-1 ship candidates
+    concurrency: collect-sat-ships
+    timeout_min: 30
+    starts:
+      - {push: {branches: ['probe/sat-ships', 'probe/sat-ships-*']}}
+      - {schedule: '17 5 * * *'}
+      - {dispatch: true}
+    reads: [CDSE（Sentinel Hub）]
+    writes: [docs/data/sat/, 'branch:sat-raw/<日>']
+    code: [sat/publish.sh]
+    gate: [unittest discover]
+    monitor:
+      health: {label: Sentinel-1 艦船候補, event: schedule, sources: [sat]}
+
+  od/sat-confirm:
+    repo: observatory-data
+    file: sat-confirm.yml
+    name: confirm-1 daily (pres-3o)
+    concurrency: confirm-daily
+    timeout_min: 150
+    starts:
+      - {push: {branches: ['probe/sat-confirm-*']}}
+      - {schedule: '29 7 * * *'}
+      - {dispatch: true}
+    reads: [CDSE（Sentinel Hub）]
+    writes: [docs/data/sat/confirm/, 'branch:pres3-patches']
+    gate: [unittest discover]
+
+  od/ocean-monitor:
+    repo: observatory-data
+    file: ocean-monitor.yml
+    name: Ocean monitor
+    concurrency: probe-ocean-cfar
+    timeout_min: 120
+    starts:
+      - {schedule: '41 19 * * *'}
+      - {dispatch: true}
+    reads: [CDSE（Sentinel Hub）]
+    writes: [docs/data/ocean/monitor/, docs/data/ocean/usage.csv, docs/data/sat/chips/ocean/,
+             docs/data/sat/chips/index.json]
+    gate: [tests.test_ocean_cfar_probe, tests.test_ocean_chips, tests.test_ocean_modes, tests.test_ocean_monitor,
+           tests.test_sat]
+    monitor:
+      health: {label: 外洋の定期監視（Sentinel-1）, event: schedule, sources: [ocean]}
+
+  od/ocean-gfw:
+    repo: observatory-data
+    file: ocean-gfw.yml
+    name: Ocean GFW match
+    concurrency: ocean-gfw
+    timeout_min: 20
+    starts:
+      - {schedule: '47 3 * * *'}
+      - {dispatch: true}
+    reads: [Global Fishing Watch API, od:docs/data/ocean/monitor/]
+    writes: [docs/data/ocean/gfw/]
+    gate: [tests.test_ocean_gfw_match]
+
+  od/ais-record:
+    repo: observatory-data
+    file: ais-record.yml
+    name: AIS record
+    concurrency: ais-record
+    timeout_min: 100
+    starts:
+      - {schedule: '7,37 * * * *'}
+      - {dispatch: true}
+    reads: [aisstream]
+    writes: ['artifact:ais']
+
+  od/ais-eval:
+    repo: observatory-data
+    file: ais-eval.yml
+    name: AIS eval
+    concurrency: ais-eval
+    timeout_min: 30
+    starts:
+      - {workflow_run: [Ocean monitor]}
+      - {dispatch: true}
+    reads: ['artifact:ais', od:docs/data/ocean/monitor/]
+    writes: [docs/data/ocean/ais_eval/]
+    gate: [tests.test_ocean_ais_eval]
+
+  od/briefing-publish:
+    repo: observatory-data
+    file: briefing-publish.yml
+    name: Briefing publish
+    concurrency: briefing-publish
+    timeout_min: 15
+    starts:
+      - {dispatch: true, role: main}
+    reads: [https://observatory-watch.pages.dev/api/feeds]
+    writes: [docs/data/briefing/]
+    code: [briefing/**]
+    gate: [unittest discover -p test_briefing_*.py]
+
+  od/translate:
+    repo: observatory-data
+    file: translate.yml
+    name: Translate headlines
+    concurrency: site-clock
+    timeout_min: 60
+    starts:
+      - {push: {branches: ['probe/translate']}}
+      - {dispatch: true}
+    reads: [https://observatory-watch.pages.dev/api/feeds]
+    writes: [docs/data/translations/]
+    code: [translate/**]
+    gate: [unittest discover]
+
+  od/test:
+    repo: observatory-data
+    file: test.yml
+    name: Tests
+    concurrency: null
+    timeout_min: 20
+    starts:
+      - {pull_request: {}}
+      - {fires_for: human_only, push: {branches: [main], paths: ['collectors/**', 'tests/**', 'jso/**', 'notam/**', 'sat/**', 'ocean/**',
+                                          'analysis/**', 'tools/**', 'translate/**', 'exercises/**', 'briefing/**',
+                                          '.github/**', 'ops/**']}}
+    gate: [notam/*.test.mjs, unittest discover]
+    note: 起動関係の図の照合（python -m tools.triggers check・render --check）もここで回す。収集の前段には入れない。
+
+  # ---- probe（push probe/* だけ。main は書かない。監視しない）
+  od/berth-osm-probe:
+    {repo: observatory-data, file: berth-osm-probe.yml, name: PLAN berth class OSM probe, concurrency: probe-berth-osm,
+     timeout_min: 60, starts: [{push: {branches: ['probe/berth-osm-*']}}], writes: [probe-raw/berth-osm/]}
+  od/briefing-probe:
+    {repo: observatory-data, file: briefing-probe.yml, name: Briefing probe, concurrency: probe-briefing-main,
+     timeout_min: 90, starts: [{push: {branches: ['probe/briefing-*']}}],
+     reads: [https://observatory-watch.pages.dev/api/feeds], gate: [unittest discover]}
+  od/notam-military-probe:
+    {repo: observatory-data, file: notam-military-probe.yml, name: NOTAM military probe, concurrency: probe-notam,
+     timeout_min: 15, starts: [{push: {branches: ['probe/notam-*']}}],
+     reads: [https://notam-watch.pages.dev/data/manifest.json], writes: [probe-raw/notam/], code: [notam/**],
+     gate: [notam/*.test.mjs]}
+  od/ocean-cfar-probe:
+    {repo: observatory-data, file: ocean-cfar-probe.yml, name: Ocean CFAR v1/v2 probe, concurrency: probe-ocean-cfar,
+     timeout_min: 340, starts: [{push: {branches: ['probe/ocean-cfar', 'probe/ocean-cfar*']}}],
+     writes: [docs/data/ocean/, probe-raw/ocean/],
+     gate: [tests.test_ocean_cfar_probe, tests.test_ocean_modes, tests.test_sat]}
+  od/ocean-probe:
+    {repo: observatory-data, file: ocean-probe.yml, name: Ocean coverage probe, concurrency: probe-ocean-coverage-main,
+     timeout_min: 20, starts: [{push: {branches: ['probe/ocean-coverage', 'probe/ocean-coverage-*']}}],
+     gate: [tests.test_ocean_coverage]}
+  od/osm-mask-probe:
+    {repo: observatory-data, file: osm-mask-probe.yml, name: PLAN land mask OSM probe, concurrency: probe-osm-mask,
+     timeout_min: 30, starts: [{push: {branches: ['probe/osm-mask-*']}}], writes: [sat/masks/, probe-raw/osm-mask/]}
+  od/ports-archive:
+    {repo: observatory-data, file: ports-archive.yml, name: PLAN ports archive probe, concurrency: probe-ports-archive,
+     timeout_min: 330,
+     starts: [{push: {branches: ['probe/ports-archive-ops3', 'probe/ports-archive-*', 'probe/ports-locate-*',
+                                 'probe/ports-backfill-*', 'probe/ports-extra-*', 'probe/ports-baseline-*',
+                                 'probe/ports-yards-*', 'probe/ports-s2ext-*', 'probe/ports-s2new-*']}}],
+     writes: [docs/data/sat/ports/, docs/data/sat/ports_usage.csv, probe-raw/],
+     gate: [tests.test_sat, tests.test_sat_baseline, tests.test_sat_port_archive, tests.test_sat_s2]}
+  od/ports-prep-probe:
+    {repo: observatory-data, file: ports-prep-probe.yml, name: 'PLAN ports prep probe (OSM only, PU 0)',
+     concurrency: probe-ports-prep, timeout_min: 120, starts: [{push: {branches: ['probe/ports-prep-*']}}],
+     writes: [sat/masks/, probe-raw/berth-osm/, probe-raw/ports-prep/]}
+  od/pres3-es-probe:
+    {repo: observatory-data, file: pres3-es-probe.yml, name: pres-3 Earth Search probe, concurrency: probe-pres3-es,
+     timeout_min: 10, starts: [{push: {branches: ['probe/pres3-es-*']}}]}
+  od/sat-baseline:
+    {repo: observatory-data, file: sat-baseline.yml, name: Sentinel-1 quay baseline probe,
+     concurrency: probe-sat-baseline-main, timeout_min: 40,
+     starts: [{push: {branches: ['probe/sat-baseline', 'probe/sat-baseline-*']}}], gate: [unittest discover]}
+  od/sat-raw-probe:
+    {repo: observatory-data, file: sat-raw-probe.yml, name: Sentinel-1 chip keeping probe, concurrency: probe-sat-raw-main,
+     timeout_min: 15, starts: [{push: {branches: ['probe/sat-raw-*']}}], gate: [unittest discover]}
+  od/sat-replay:
+    {repo: observatory-data, file: sat-replay.yml, name: Close pairs from the past (replay probe),
+     concurrency: probe-ports-archive, timeout_min: 150, starts: [{push: {branches: ['probe/sat-replay-*']}}],
+     writes: [docs/data/sat/close_pairs.csv, docs/data/sat/close_pairs/, docs/data/sat/replay_usage.csv, probe-raw/replay/],
+     gate: [tests.test_sat_close_pairs, tests.test_sat_replay, tests.test_sat_s1_recount]}
+  od/sat-s1-recount:
+    {repo: observatory-data, file: sat-s1-recount.yml, name: Sentinel-1 recount probe (answered days),
+     concurrency: probe-ports-archive, timeout_min: 40, starts: [{push: {branches: ['probe/sat-s1-recount-*']}}],
+     writes: [docs/data/sat/s1_recount_usage.csv, probe-raw/s1-recount/],
+     gate: [tests.test_sat_port_archive, tests.test_sat_s1_recount]}
+  od/sat-s2-backfill:
+    {repo: observatory-data, file: sat-s2-backfill.yml, name: Sentinel-2 clear-day backfill probe,
+     concurrency: probe-sat-s2-main, timeout_min: 40,
+     starts: [{push: {branches: ['probe/sat-s2-backfill', 'probe/sat-s2-backfill-*']}}], writes: [docs/data/sat/],
+     gate: [unittest discover]}
+  od/sat-s2-labels:
+    {repo: observatory-data, file: sat-s2-labels.yml, name: Sentinel-2 quay labels probe,
+     concurrency: probe-sat-s2-labels-main, timeout_min: 40,
+     starts: [{push: {branches: ['probe/sat-s2-labels', 'probe/sat-s2-labels-*']}}], writes: [docs/data/sat/, probe-raw/],
+     gate: [unittest discover]}
+
+  od/github-pages:
+    repo: observatory-data
+    kind: github-pages
+    reads: [od:docs/]
+    writes: ['pages:https://2wrr6c7mmj-jpg.github.io/observatory-data/']
+    note: main への push ごとに GitHub が docs/ を配信する（ワークフローの設定なし）。
+
+  # ================================================================== notam-collector（NOTAM Watch の収集、公開）
+  nc/collect-clock:
+    repo: notam-collector
+    file: collect-clock.yml
+    name: Collection clock
+    concurrency: collect-clock
+    timeout_min: 345
+    starts:
+      - {schedule: '23 */3 * * *', role: fallback}
+      - {dispatch: true, role: main}
+    dispatches:
+      - {to: nc/collect, via: tools/collect-clock.mjs, token: GITHUB_TOKEN}
+      - {to: nc/hydropac-mirror, via: tools/collect-clock.mjs, token: GITHUB_TOKEN}
+      - {to: nc/collect-clock, via: tools/collect-clock.mjs, token: GITHUB_TOKEN}
+      - {to: nc/quality, via: tools/collect-clock.mjs, token: GITHUB_TOKEN, state: planned, until: 2027-01-02,
+         note: 採点の設計 Q1。UTC 02 時台、その日の quality が無ければ}
+    reads: [nc:branch:data の最終コミット時刻, Actions の実行一覧]
+    code: [tools/collect-clock.mjs]
+    monitor: {none: 鎖が切れたら collect の clock ジョブ（2 時間以内）と予備の schedule が拾い直す}
+    note: 5 時間半の 1 本の実行。collect を偶数時 :35（if_due）、hydropac-mirror を 20 分ごと。
+
+  nc/collect:
+    repo: notam-collector
+    file: collect.yml
+    name: Collect NOTAM and navigational warnings
+    concurrency: notam-collect
+    timeout_min: 58
+    starts:
+      - {schedule: '35 */2 * * *', role: main}
+      - {schedule: '5 * * * *', role: fallback}
+      - {schedule: '50 * * * *', role: fallback}
+      - {dispatch: true}
+    dispatches:
+      - {to: nc/collect-clock, via: tools/collect-clock.mjs, token: GITHUB_TOKEN, note: ジョブ clock（時計が動いていない時だけ）}
+    reads: [FAA NMS, 各国の航行警報, 'nc:branch:data（state）', 'nc:branch:hydropac-mirror', 台湾の射撃通報の添付]
+    writes: ['branch:data']
+    gate: [npm test]
+    monitor: {by: claude/notam-watch-watch}
+    note: data 枝は毎回 1 コミットで上書き（force push）。公開は nw/publish が raw の data 枝を読む。
+
+  nc/hydropac-mirror:
+    repo: notam-collector
+    file: hydropac-mirror.yml
+    name: Keep a copy of the HYDROPAC list
+    concurrency: hydropac-mirror
+    timeout_min: 10
+    starts:
+      - {schedule: '7,27,47 * * * *'}
+      - {dispatch: true}
+    reads: [https://msi.nga.mil/]
+    writes: ['branch:hydropac-mirror']
+    monitor: {none: 写しは予備。collect は自分の取得が失敗した時だけ使う}
+
+  nc/archive:
+    repo: notam-collector
+    file: archive.yml
+    name: Archive published NOTAM Watch snapshots
+    concurrency: notam-archive
+    timeout_min: 15
+    starts:
+      - {schedule: '41 1-23/2 * * *', role: main}
+      - {schedule: '7 0-22/2 * * *', role: fallback}
+      - {dispatch: true}
+    reads: [https://notam-watch.pages.dev/data/manifest.json]
+    writes: ['branch:archive']
+    code: [archive/**]
+    gate: [tests/archive-*.test.mjs]
+    monitor: {none: 記録の欠けは公開に響かない。nc/quality（予定）が archive の部品を使う}
+
+  nc/quality:
+    repo: notam-collector
+    file: quality.yml
+    name: Score NOTAM Watch quality
+    concurrency: notam-quality
+    timeout_min: 10
+    starts:
+      - {schedule: '29 2 * * *', role: main}
+      - {dispatch: true}
+    reads: [https://notam-watch.pages.dev/data/manifest.json, 'https://notam-watch.pages.dev/data/<snapshot>']
+    writes: ['branch:quality（latest.json・days/・history.csv）']
+    code: [quality/**, archive/snapshot.mjs]
+    gate: [tests/quality-*.test.mjs]
+    monitor: {none: 採点は公開に響かない（失敗しても定時の公開は止まらない）。結果は quality 枝で 2部が週 1 回見る}
+    note: 採点の設計 Q1（notam-collector #17）。時計（collect-clock）からの 1 日 1 回の起動は予定（collect-clock の planned の辺）。足したら schedule を role fallback にする。
+
+  nc/check:
+    repo: notam-collector
+    file: check.yml
+    name: Check
+    state: planned
+    until: 2027-01-02
+    concurrency: null
+    timeout_min: 10
+    starts:
+      - {pull_request: {}}
+      - {push: {branches: [main]}}
+    gate: [npm test]
+    note: 起動関係の図の T3。PR の CI（npm test と照合）。name・timeout は実物の PR で決めて、ここを合わせる。
+
+  nc/aip-ru:
+    repo: notam-collector
+    file: aip-ru.yml
+    name: Re-read the Russian AIP for NOTAM Watch
+    concurrency: aip-ru
+    timeout_min: 30
+    starts:
+      - {schedule: '23 4 * * *'}
+      - {dispatch: true}
+    reads: [https://www.caica.ru/]
+    writes: ['branch:aip-ru']
+    monitor: {none: AIRAC（28 日）ごとの取り直し。失敗は前の版を残す}
+    note: notam-collector #16。AIRAC（28 日）ごとに caica.ru から取り直し、aip-ru 枝に置く。変数 AIP_RU=off で止まる。
+
+  # ================================================================== notam-auto-update（NOTAM Watch の組立・公開、非公開）
+  # 非公開リポジトリのノードは役目の別名で書く。ファイル名・name・concurrency・パス・gate・code は書かない
+  # （非公開側の ops/triggers-local.yml が別名と実物を対応させ、非公開側の CI が照合する）。
+  nw/publish-timer:
+    repo: notam-auto-update
+    kind: cloudflare-cron
+    slot_cron: '13 1-23/2 * * *'
+    dispatches:
+      - {to: nw/publish, token: worker-key}
+    waits_for: notam-auto-update の全実行（PR の CI を含む。動いている間は公開を出さずに待つ）
+    note: Cloudflare の Worker の cron（15 分ごと）。公開の枠は奇数時 :13、1 日 13 回まで。配置済みの値は CI から見えない。
+
+  nw/publish:
+    repo: notam-auto-update
+    timeout_min: 17
+    timeout_exception: 定時の公開（マージ後の初回は全試験を回す）
+    starts:
+      - {dispatch: true, role: main}
+    reads: [https://raw.githubusercontent.com/2wrr6c7mmj-jpg/notam-collector/data/public/api, 海しる API, 前回の公開]
+    writes: ['site:https://notam-watch.pages.dev/data/']
+    monitor: {by: claude/notam-watch-watch}
+    note: 2 時間ごとの公開。nc の data 枝を読み、組み立てて NOTAM Watch に出す。
+
+  nw/manual-validation:
+    {repo: notam-auto-update, timeout_min: 15, starts: [{dispatch: true}], reads: [https://notam-watch.pages.dev],
+     note: 手動の確かめ（公開しない）}
+  nw/publish-auth-check: {repo: notam-auto-update, timeout_min: 3, starts: [{dispatch: true}], note: 手動}
+  nw/publish-size-check: {repo: notam-auto-update, timeout_min: 5, starts: [{dispatch: true}], note: 手動}
+  nw/worker-inspect: {repo: notam-auto-update, timeout_min: 3, starts: [{dispatch: true}], note: 手動（読むだけ）}
+  nw/worker-compare: {repo: notam-auto-update, timeout_min: 3, starts: [{dispatch: true}], note: 手動（読むだけ）}
+  nw/worker-activate: {repo: notam-auto-update, timeout_min: 3, starts: [{dispatch: true}], note: 手動（承認つき）}
+  nw/worker-upgrade:
+    {repo: notam-auto-update, timeout_min: 3, starts: [{dispatch: true}], writes: ['Worker の版'], note: 手動（承認つき）}
+  nw/worker-release:
+    {repo: notam-auto-update, timeout_min: 5, starts: [{dispatch: true}], writes: ['Worker の版'], note: 手動（承認つき）}
+  nw/worker-release-expired:
+    {repo: notam-auto-update, timeout_min: 5, starts: [{dispatch: true}], writes: ['Worker の版'], note: 手動（承認つき）}
+  nw/worker-release-failure:
+    {repo: notam-auto-update, timeout_min: 5, starts: [{dispatch: true}], writes: ['Worker の版'], note: 手動（承認つき）}
+  nw/worker-regression: {repo: notam-auto-update, timeout_min: 10, starts: [{pull_request: {branches: [main]}}]}
+  nw/pr-check: {repo: notam-auto-update, timeout_min: 10, starts: [{pull_request: {branches: [main]}}]}
+  nw/quota-review:
+    {repo: notam-auto-update, timeout_min: 8, starts: [{push: {branches: [main]}}],
+     note: 公開の枠に関わるファイルを変えた main への push で全試験}
+
+  # ================================================================== observatory-watch（世界情勢観測の画面・API、非公開）
+  ow/publish:
+    repo: observatory-watch
+    timeout_min: 20
+    starts:
+      - {push: {branches: [main]}}
+      - {pull_request: {}}
+      - {dispatch: true}
+    reads: [両非公開リポジトリの Actions の使用分数]
+    writes: ['site:https://observatory-watch.pages.dev/']
+    note: PR は単体試験だけ、main は通し試験の後に公開。
+  ow/screens:
+    repo: observatory-watch
+    kind: site
+    reads: [https://2wrr6c7mmj-jpg.github.io/observatory-data/data/,
+            https://2wrr6c7mmj-jpg.github.io/observatory-data/data/translations/headlines-ja.json,
+            '同じサイトの /api/feeds・/api/naval・/api/exercises']
+    note: 画面（ブラウザ）。github.io の data/ を直接読み、/api/* だけが Worker。読むファイルの一覧は screens:。
+  ow/api-maintenance:
+    repo: observatory-watch
+    kind: pages-function
+    reads: [各報道源]
+    writes: ['D1:報道・演習・艦艇（/api/feeds・/api/exercises・/api/naval が読む）']
+    note: /api/maintenance。site-clock（10 分ごと）・site-upkeep（3 時間ごとの予備）・閲覧（3 分に 1 手まで）が進める。
+  ow/feed-timer:
+    repo: observatory-watch
+    kind: cloudflare-cron
+    note: Worker の cron。空（停止中）。
+
+  # ================================================================== 外の起動（リポジトリに設定が無いもの。照合しない）
+  claude/briefing:
+    kind: claude-task
+    at_jst: '05:26'
+    dispatches:
+      - {to: od/briefing-publish, token: owner}
+    note: 報道のまとめ（毎朝）。
+  claude/observatory-check:
+    kind: claude-task
+    at_jst: '08:48・20:48'
+    note: 世界情勢観測の点検。直すときだけ PR・手動 dispatch。
+  claude/notam-watch-watch:
+    kind: claude-task
+    at_jst: 4 時間おき
+    dispatches:
+      - {to: nw/publish, token: owner, note: 止まったときの手動 dispatch}
+    note: NOTAM Watch の見張り。
+  claude/self-improve:
+    kind: claude-task
+    at_jst: '12:37'
+    note: サイトの自己改善（提案だけ）。
+
+screens:
+  ow/衛星: [od:docs/data/sat/meta.json, od:docs/data/sat/ship_counts.csv, 'od:docs/data/sat/quay_naval50*',
+           od:docs/data/sat/s2_scenes.csv, od:docs/data/sat/confirm/latest.json, 'od:docs/data/ocean/monitor/*',
+           'od:docs/data/ocean/gfw/*', od:docs/data/ref/port-roster.json, od:docs/data/health.json]
+  ow/艦艇: [od:docs/data/taiwan-mnd/daily.json, 'od:docs/data/jcg-senkaku/*', od:docs/data/jso/passages.json,
+           od:docs/data/jso/status.json, 'od:docs/data/pla-tracker/*', od:docs/data/transits/events.json,
+           od:docs/data/sat/ship_counts.csv, od:docs/data/health.json, ow:/api/naval]
+  ow/区域: [od:docs/data/launches/zones.json]
+  ow/報道: [ow:/api/feeds, od:docs/data/translations/headlines-ja.json, od:docs/data/briefing/latest.json,
+           od:docs/data/briefing/latest.mp3]
+  ow/演習: [od:docs/data/exercises/current.json, od:docs/data/exercises/board.json, 'od:docs/data/exercises/events/*',
+           od:docs/data/jso/context.csv, ow:/api/exercises]
+  ow/警戒: [od:docs/data/ew/indicators.json, od:docs/data/ew/backtest.json]
+  ow/起動演出: [od:docs/data/notam/meta.json, od:docs/data/health.json]
+  nw/航空NOTAM: [nw:/data/manifest.json, 'nw:/data/<snapshot>']
+  nw/航行警告: [nw:/data/manifest.json, 'nw:/data/<snapshot>']
+
+timing:
+  - {after: nw/publish, node: od/notam-military, min_gap_min: 30}
+  - {after: nw/publish, node: nc/archive, min_gap_min: 20}
+  - {after: nc/collect, node: nw/publish, min_gap_min: 30}
+
+shared_concurrency:
+  'observatory-data:collect': [od/collect, od/jso-update]
+  'observatory-data:site-clock': [od/site-clock, od/translate]
+  'observatory-data:probe-ocean-cfar': [od/ocean-cfar-probe, od/ocean-monitor]
+  'observatory-data:probe-ports-archive': [od/ports-archive, od/sat-replay, od/sat-s1-recount]
+  # 非公開リポジトリの共有は各対応表（ops/triggers-local.yml）に書く
+
+expect:
+  - {after: od/jso-update, on: publish, node: od/proto, within_min: 30}
+  - {after: od/notam-military, on: publish, node: od/proto, within_min: 30}
+  - {after: od/jso-update, on: publish, node: od/ew, within_min: 360, note: K1 を直す PR とあわせて入れる}
+  - {after: nc/collect, on: 'data 枝のコミット', node: nw/publish, within_min: 150}
+  - {after: nw/publish, on: 'manifest の buildAt', node: od/notam-military, within_min: 160}
+
+known:
+  # ---- E7（K3）：health.py の監視表に無い。T2（監視表を正本から作る）で monitor: {health: ...} を足して消す
+  - {rule: E7, node: od/site-clock, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/site-upkeep, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/notam-military, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/ew2-collect, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/ew, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/sat-confirm, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/ocean-gfw, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/ais-record, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/ais-eval, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/briefing-publish, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  - {rule: E7, node: od/translate, reason: 'K3。監視表（health.py の WORKFLOWS）に無い', until: 2026-12-17}
+  # ---- W1（K6・K5）：全試験を前に置く収集（11-27 の形）。門を自分の試験に絞る PR は別（T7 の後）
+  - {rule: W1, node: od/collect, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/jso-update, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/jcg-senkaku, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/pla-tracker, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/proto, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/exercises, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/sat-ships, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/sat-confirm, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: od/translate, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
+  - {rule: W1, node: nc/collect, reason: 'K5。npm test を収集の前に回す。PR の CI（nc/check、T3）を足した後に門を絞る', until: 2027-01-31}
+  # ---- W5（K9）：他のノードの出力を含む親を git add する
+  - {rule: W5, node: od/collect, reason: 'K9。git add docs/data（ディレクトリ全体）。T7 で taiwan-mnd・launches/ll2.json・jso に絞る', until: 2027-01-31}
+  - {rule: W5, node: od/sat-ships, reason: 'sat/publish.sh が git add -A -- docs/data/sat（sat-confirm の confirm/・ocean-monitor の chips/ocean/ を含む）。絞る PR は別', until: 2027-01-31}
+  # ---- E4（K1）：bot が起こした上流の回の後に workflow_run が起きない
+  - {rule: E4, node: od/ew, match: od/jso-update, reason: 'K1。統幕の公開の後、警戒の指標が次の collect・pla・jcg・ew2 の後まで作り直されない。T7 で jso-update から ew を dispatch', until: 2027-01-31}
+  - {rule: E4, node: od/ew, match: od/exercises, reason: 'K1。site-clock が起こした exercises の後に ew が起きない。T7 で exercises から ew を dispatch', until: 2027-01-31}
+  - {rule: E4, node: od/health, match: od/proto, reason: 'K1・K4。bot が起こした proto の後に health が起きない（4 時間ごとの schedule で拾う）', until: 2027-01-31}
