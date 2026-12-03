@@ -1156,6 +1156,9 @@ def write_blind(out: Path, sites: list[dict] | None = None, fill: dict | None = 
         w.writeheader()
         w.writerows(rows)
         atomic.write_text(d / f"{sid}.csv", f.getvalue())
+    # the map's one file of the per-port tables follows every write of quay_blind (the daily run, the run by hand, the merge of
+    # answers by sat/confirm_merge.py): a table written here and not in quay_ports.json would show the old count on the map
+    quay_ports.safe_write(out)
     return {sid: len(rows) for sid, rows in res.items()}
 
 
@@ -1343,7 +1346,6 @@ def main(argv=None) -> int:
     opt_fill_publish(a.out, fill, fill_err)
     write_naval50(a.out)
     pres1.safe_write(a.out, load_sites())
-    quay_ports.safe_write(a.out)                         # the map's one file of the per-port tables (as the daily run)
     print(f"正解 {res['truth']}（other_truth {res['other_truth']['truth']}）", file=sys.stderr)
     for row in table(res):
         print(f"{row['name']}: 標本内 n={row['n']} 再現率={row['recall']} 適合率={row['precision']} ブライア={row['brier']}"

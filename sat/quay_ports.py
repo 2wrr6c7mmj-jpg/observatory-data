@@ -50,3 +50,7 @@ def safe_write(out: Path) -> dict | None:
         print(f"::warning title=sat quay_ports::{FILE} の書き出しに失敗（地図は港ごとのファイルを読む。数は変わらない）: {type(e).__name__}: {e}",
               file=sys.stderr, flush=True)
         return None
+
+
+if __name__ == "__main__":   # python -m sat.quay_ports [out]: make the file again from the tables on disk
+    print(write(Path(sys.argv[1] if len(sys.argv) > 1 else "docs/data/sat")))

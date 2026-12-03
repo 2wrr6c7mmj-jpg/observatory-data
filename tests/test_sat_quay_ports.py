@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -52,6 +53,25 @@ class QuayPortsTest(unittest.TestCase):
     def test_safe_write_never_raises(self):
         with mock.patch.object(quay_ports, "write", side_effect=OSError("disk")):
             self.assertIsNone(quay_ports.safe_write(self.out))
+
+
+
+PUBLISHED = Path(__file__).resolve().parent.parent / "docs" / "data" / "sat"
+
+
+# The published file against the published per-port files (no clock, no fixed numbers: the two are written together every day).
+# A change that writes quay_blind/ or quay_est2/ without the file (an answer merged by hand, 2026-12-03 review) shows here in the
+# pull request. Left out of the scheduled and dispatched runs: there a mismatch must not stop the day's collection (CLAUDE.md).
+@unittest.skipIf(os.environ.get("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"), "checked in pull requests and by hand")
+@unittest.skipUnless((PUBLISHED / quay_ports.FILE).exists(), "no published quay_ports.json")
+class PublishedQuayPortsTest(unittest.TestCase):
+    def test_published_file_is_made_from_the_published_tables(self):
+        doc = json.loads((PUBLISHED / quay_ports.FILE).read_text(encoding="utf-8"))
+        fresh = quay_ports.build(PUBLISHED)
+        for key in quay_ports.DIRS:
+            self.assertEqual(sorted(doc[key]), sorted(fresh[key]), f"{key}: ports (python -m sat.quay_ports で作り直す)")
+            for site, text in fresh[key].items():
+                self.assertEqual(doc[key][site], text, f"{key} {site}: quay_ports.json is older than the table (python -m sat.quay_ports で作り直す)")
 
 
 if __name__ == "__main__":
