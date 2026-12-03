@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T07:14:40Z",
+ "generated_utc": "2026-12-03T09:10:40Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1024,20 +1024,25 @@
      126.16
     ],
     [
+     30.469,
+     125.577
+    ],
+    [
      9.14,
      119.21
     ]
    ],
    "notices": [
     "aviation:P6086/26",
+    "aviation:D3775/26",
     "aviation:B6158/26"
    ],
    "method": "aligned",
    "site": "羅老",
    "country": "KR",
-   "azimuth_deg": 197.3,
-   "bearing_spread_deg": 2.9,
-   "inclination_deg": 104.2
+   "azimuth_deg": 199.2,
+   "bearing_spread_deg": 7.8,
+   "inclination_deg": 105.8
   }
  ],
  "recorded_launches": [
