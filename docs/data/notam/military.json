@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T09:28:40Z",
+ "generated_utc": "2026-12-03T11:15:07Z",
  "snapshot": "snapshot-28ad07822a9a233e.json",
  "items": [
   {
@@ -32711,8 +32711,8 @@
     "start_utc": "2026-11-01T21:00:00Z",
     "end_utc": "2026-12-13T10:30:00Z",
     "permanent": false,
-    "status": "active",
-    "basis": "activity-period",
+    "status": "upcoming",
+    "basis": "period",
     "periods": [
      {
       "start_utc": "2026-11-01T21:00:00Z",
@@ -37166,147 +37166,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "U3009/26",
-    "snapshot": "snapshot-28ad07822a9a233e.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P5672/26",
-   "id": "P5672/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWELW",
-   "category": "exercise",
-   "categories": [
-    "exercise",
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-source",
-     "matched": "SOURCE/JSDF"
-    },
-    {
-     "by": "q-code",
-     "category": "exercise",
-     "rule": "Q-WE",
-     "matched": "QWELW"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-11-30T07:30:00Z",
-    "end_utc": "2026-12-03T11:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0730/1100"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        37.0792,
-        140.2483
-       ],
-       [
-        37.0447,
-        140.2725
-       ],
-       [
-        37.0411,
-        140.3558
-       ],
-       [
-        36.9786,
-        140.3772
-       ],
-       [
-        36.8553,
-        140.3908
-       ],
-       [
-        36.8236,
-        140.3611
-       ],
-       [
-        36.8064,
-        140.295
-       ],
-       [
-        36.7494,
-        140.3028
-       ],
-       [
-        36.7133,
-        140.2939
-       ],
-       [
-        36.6189,
-        140.3319
-       ],
-       [
-        36.5972,
-        140.2769
-       ],
-       [
-        36.6117,
-        140.185
-       ],
-       [
-        36.7158,
-        140.1694
-       ],
-       [
-        36.7928,
-        140.1939
-       ],
-       [
-        36.8464,
-        140.1611
-       ],
-       [
-        36.9314,
-        140.1758
-       ],
-       [
-        36.9867,
-        140.1678
-       ],
-       [
-        37.0547,
-        140.1803
-       ],
-       [
-        37.0792,
-        140.2483
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P5672/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/025/3650N14015E015\r\nA)RJJJ B)2611300730 C)2612031100\r\nD)0730/1100\r\nE)UNLIGHTED ACFT FLT EXER:\r\nACFT: UH1 X 4\r\nAREA: BOUNDED BY FLW POINTS\r\n370445N1401454E - 370241N1401621E - 370228N1402121E - 365843N1402238E\r\n- 365119N1402327E - 364925N1402140E - 364823N1401742E -\r\n364458N1401810E - 364248N1401738E - 363708N1401955E - 363550N1401637E\r\n- 363642N1401106E - 364257N1401010E - 364734N1401138E -\r\n365047N1400940E - 365553N1401033E - 365912N1401004E - 370317N1401049E\r\n- 370445N1401454E\r\n(YAMIZO AREA/SHIRAKAWA-SHI,HIGASHISHIRAKAWA-GUN IN FUKUSHIMA,\r\nHITACHIOMIYA-SHI,KUJI-GUN IN IBARAKI,\r\nOTAWARA-SHI,NASUKARASUYAMA-SHI,NASU-GUN,HAGA-GUN IN TOCHIGI)\r\nWX COND: VMC ONLY\r\nRMK: (1)UTSUNOMIYA BASE OPS TEL 028-658-2151 (EXTENSION: 245)\r\n(2)SOURCE/JSDF-G(RJTU)\r\nF)SFC G)2500FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P5672/26",
     "snapshot": "snapshot-28ad07822a9a233e.json"
    },
    "launch": null
@@ -72268,88 +72127,6 @@
    "launch": null
   },
   {
-   "key": "aviation:D3660/26",
-   "id": "D3660/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRRCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RR",
-     "matched": "QRRCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-11-30T05:00:00Z",
-    "end_utc": "2026-12-03T10:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0500-1000"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        38.55,
-        128.4
-       ],
-       [
-        38.5667,
-        128.5167
-       ],
-       [
-        38.5333,
-        128.5333
-       ],
-       [
-        38.5,
-        128.5167
-       ],
-       [
-        38.5167,
-        128.4
-       ],
-       [
-        38.55,
-        128.4
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "D3660/26 NOTAMN  \r\nQ)RKRR/QRRCA/IV/BO/W/000/050/3831N12828E005\r\nA)RKRR B)2611300500 C)2612031000\r\nD)0500-1000\r\nE)RESTRICTED AREA RK R77 ACT\r\nF)SFC G)5000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3660/26",
-    "snapshot": "snapshot-28ad07822a9a233e.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3688/26",
    "id": "D3688/26",
    "dataset": "aviation",
@@ -77763,7 +77540,7 @@
     "start_utc": "2026-12-03T09:40:00Z",
     "end_utc": "2026-12-03T11:20:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -77826,7 +77603,7 @@
     "start_utc": "2026-12-03T10:00:00Z",
     "end_utc": "2026-12-03T14:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
