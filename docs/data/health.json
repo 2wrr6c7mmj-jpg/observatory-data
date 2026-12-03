@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-03T05:28:18Z",
+ "generated_utc": "2026-12-03T08:11:49Z",
  "state": "warn",
  "summary": {
-  "ok": 13,
+  "ok": 23,
   "warn": 1,
   "alert": 0,
   "halt": 1,
@@ -75,7 +75,7 @@
    "kind": "daily",
    "workflow": "sat-ships.yml",
    "heartbeat_utc": "2026-12-03T05:23:40Z",
-   "heartbeat_age_h": 0.1,
+   "heartbeat_age_h": 2.8,
    "data_date": "2026-12-02",
    "data_date_tz": "UTC",
    "data_age_days": 1,
@@ -100,7 +100,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-12-03T03:07:32Z",
-   "heartbeat_age_h": 2.3,
+   "heartbeat_age_h": 5.1,
    "data_date": "2026-12-02",
    "data_date_tz": "JST",
    "data_age_days": 1,
@@ -122,19 +122,19 @@
    "name": "PLA Activity Tracker",
    "kind": "daily",
    "workflow": "pla-tracker.yml",
-   "heartbeat_utc": "2026-12-02T03:29:32Z",
-   "heartbeat_age_h": 26.0,
-   "data_date": "2026-12-02",
+   "heartbeat_utc": "2026-12-03T08:11:22Z",
+   "heartbeat_age_h": 0.0,
+   "data_date": "2026-12-03",
    "data_date_tz": "TWT",
-   "data_age_days": 1,
+   "data_age_days": 0,
    "state": "ok",
    "reasons": [],
    "values": {
     "robots": "https://pla-tracker.skyfaring.net/robots.txt: allowed",
     "access": "robots",
-    "days": 1478,
+    "days": 1479,
     "last_run_result": "ok",
-    "revised_count": 1
+    "revised_count": 0
    }
   },
   {
@@ -167,7 +167,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-03T03:05:42Z",
-   "heartbeat_age_h": 2.4,
+   "heartbeat_age_h": 5.1,
    "data_date": "2026-12-03",
    "data_date_tz": "JST",
    "data_age_days": 0,
@@ -184,16 +184,16 @@
    "name": "発射の予告（NOTAM Watch・LL2）",
    "kind": "daily",
    "workflow": "collect.yml",
-   "heartbeat_utc": "2026-12-03T05:26:41Z",
-   "heartbeat_age_h": 0.0,
+   "heartbeat_utc": "2026-12-03T07:14:40Z",
+   "heartbeat_age_h": 1.0,
    "data_date": "2026-12-03",
    "data_date_tz": "UTC",
    "data_age_days": 0,
    "state": "ok",
    "reasons": [],
    "values": {
-    "notices_last_retrieved_utc": "2026-12-03T05:26:41Z",
-    "notam_watch_last_seen_utc": "2026-12-03T05:26:41Z",
+    "notices_last_retrieved_utc": "2026-12-03T07:14:40Z",
+    "notam_watch_last_seen_utc": "2026-12-03T07:14:40Z",
     "ll2_last_retrieved_utc": "2026-12-02T22:55:22Z"
    }
   },
@@ -202,8 +202,8 @@
    "name": "分析の試作（proto）",
    "kind": "derived",
    "workflow": "proto.yml",
-   "heartbeat_utc": "2026-12-03T05:26:45Z",
-   "heartbeat_age_h": 0.0,
+   "heartbeat_utc": "2026-12-03T07:14:45Z",
+   "heartbeat_age_h": 1.0,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -212,7 +212,7 @@
    "values": {
     "files": 10,
     "computed_utc_max": "2026-12-03T03:09:15Z",
-    "newest_input_utc": "2026-12-03T05:26:41Z"
+    "newest_input_utc": "2026-12-03T07:14:40Z"
    }
   },
   {
@@ -236,16 +236,16 @@
    "name": "演習・訓練（ニュースと公式発表）",
    "kind": "derived",
    "workflow": "exercises.yml",
-   "heartbeat_utc": "2026-12-03T04:15:55Z",
-   "heartbeat_age_h": 1.2,
+   "heartbeat_utc": "2026-12-03T05:31:11Z",
+   "heartbeat_age_h": 2.7,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
    "state": "ok",
    "reasons": [],
    "values": {
-    "events": 53,
-    "current": 33,
+    "events": 56,
+    "current": 35,
     "failed": 0,
     "fetch_failed": 0
    }
@@ -714,11 +714,11 @@
    "note": "null は不明、0 は原文に明記"
   },
   "taiwan": {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "date_tz": "TWT",
    "aircraft_total": 7,
    "median_line_cross": 6,
-   "ships_total": 9,
+   "ships_total": 8,
    "source": "PLA Activity Tracker（元：台湾国防部）"
   },
   "launches": {
@@ -736,9 +736,103 @@
  "latest_note": "latest.sat[] の trial＝true は試行（publish: trial）。公開画面で数を出すかは表示側で決める",
  "workflows": [
   {
+   "file": "site-clock.yml",
+   "label": "時計（背景更新・翻訳・起動の鎖）",
+   "event": [
+    "workflow_dispatch",
+    "schedule"
+   ],
+   "cron_utc": "41 */3 * * *",
+   "sources": [
+    "translations"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-02T22:40:15Z",
+   "last_success_event": "workflow_dispatch",
+   "last_scheduled": {
+    "id": 47033478275,
+    "started_utc": "2026-12-03T04:12:21Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47033478275"
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "site-upkeep.yml",
+   "label": "背景更新の予備",
+   "event": [
+    "schedule"
+   ],
+   "cron_utc": "7 1-23/3 * * *",
+   "sources": [],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-02T15:34:03Z",
+   "last_success_event": "schedule",
+   "last_scheduled": {
+    "id": 46916162752,
+    "started_utc": "2026-12-02T15:34:03Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46916162752"
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "jso-update.yml",
+   "label": "統幕の公表の取り込み",
+   "event": [
+    "workflow_dispatch"
+   ],
+   "cron_utc": "17 3,12 * * *",
+   "sources": [
+    "jso"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T07:57:04Z",
+   "last_success_event": "workflow_dispatch",
+   "last_scheduled": {
+    "id": 47062192683,
+    "started_utc": "2026-12-03T07:57:04Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47062192683"
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "notam-military.yml",
+   "label": "NOTAM・航行警報（軍事・発射）",
+   "event": [
+    "workflow_dispatch",
+    "schedule"
+   ],
+   "cron_utc": "50 1-23/2 * * *",
+   "sources": [
+    "launches"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T07:14:23Z",
+   "last_success_event": "workflow_dispatch",
+   "last_scheduled": {
+    "id": 47056298878,
+    "started_utc": "2026-12-03T07:14:23Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47056298878"
+   },
+   "consecutive_failures": 0
+  },
+  {
    "file": "collect.yml",
    "label": "台湾国防部・発射・統幕の再構築",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "cron_utc": "23 1 * * *",
    "sources": [
     "taiwan-mnd",
@@ -762,7 +856,9 @@
   {
    "file": "jcg-senkaku.yml",
    "label": "海上保安庁 尖閣",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "cron_utc": "43 3 * * *",
    "sources": [
     "jcg-senkaku"
@@ -782,9 +878,108 @@
    "consecutive_failures": 0
   },
   {
+   "file": "pla-tracker.yml",
+   "label": "PLA Activity Tracker",
+   "event": [
+    "schedule"
+   ],
+   "cron_utc": "37 6 * * *",
+   "sources": [
+    "pla-tracker"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T08:09:52Z",
+   "last_success_event": "schedule",
+   "last_scheduled": {
+    "id": 47064072006,
+    "started_utc": "2026-12-03T08:09:52Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47064072006",
+    "delay_h": 1.5
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "proto.yml",
+   "label": "分析の試作",
+   "event": [
+    "workflow_dispatch",
+    "workflow_run"
+   ],
+   "cron_utc": null,
+   "sources": [
+    "proto"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T07:14:45Z",
+   "last_success_event": "workflow_dispatch",
+   "last_scheduled": {
+    "id": 47056349205,
+    "started_utc": "2026-12-03T07:14:45Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47056349205"
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "ew2-collect.yml",
+   "label": "警戒の源の収集",
+   "event": [
+    "schedule"
+   ],
+   "cron_utc": "23 22 * * *",
+   "sources": [
+    "ew"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T08:08:22Z",
+   "last_success_event": "schedule",
+   "last_scheduled": {
+    "id": 47063857686,
+    "started_utc": "2026-12-03T08:08:22Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47063857686",
+    "delay_h": 9.8
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "ew.yml",
+   "label": "警戒の指標",
+   "event": [
+    "workflow_run",
+    "push",
+    "workflow_dispatch"
+   ],
+   "cron_utc": null,
+   "sources": [
+    "ew"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T08:11:33Z",
+   "last_success_event": "workflow_run",
+   "last_scheduled": {
+    "id": 47064320988,
+    "started_utc": "2026-12-03T08:11:33Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47064320988"
+   },
+   "consecutive_failures": 0
+  },
+  {
    "file": "sat-ships.yml",
    "label": "Sentinel-1 艦船候補",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "cron_utc": "17 5 * * *",
    "sources": [
     "sat"
@@ -804,73 +999,35 @@
    "consecutive_failures": 0
   },
   {
-   "file": "pla-tracker.yml",
-   "label": "PLA Activity Tracker",
-   "event": "schedule",
-   "cron_utc": "37 6 * * *",
+   "file": "sat-confirm.yml",
+   "label": "確認回し（confirm-1）",
+   "event": [
+    "schedule"
+   ],
+   "cron_utc": "29 7 * * *",
    "sources": [
-    "pla-tracker"
+    "sat"
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-02T03:28:04Z",
+   "last_success_started_utc": "2026-12-02T04:53:24Z",
    "last_success_event": "schedule",
    "last_scheduled": {
-    "id": 46802752856,
-    "started_utc": "2026-12-02T03:28:04Z",
+    "id": 46813086302,
+    "started_utc": "2026-12-02T04:53:24Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46802752856",
-    "delay_h": 20.9
-   },
-   "consecutive_failures": 0
-  },
-  {
-   "file": "jso-update.yml",
-   "label": "統幕の公表の取り込み",
-   "event": "workflow_dispatch",
-   "cron_utc": "17 3,12 * * *",
-   "sources": [
-    "jso"
-   ],
-   "state": "ok",
-   "reasons": [],
-   "last_success_started_utc": "2026-12-03T05:25:55Z",
-   "last_success_event": "workflow_dispatch",
-   "last_scheduled": {
-    "id": 47042526969,
-    "started_utc": "2026-12-03T05:25:55Z",
-    "status": "completed",
-    "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47042526969"
-   },
-   "consecutive_failures": 0
-  },
-  {
-   "file": "proto.yml",
-   "label": "分析の試作",
-   "event": "workflow_run",
-   "cron_utc": null,
-   "sources": [
-    "proto"
-   ],
-   "state": "ok",
-   "reasons": [],
-   "last_success_started_utc": "2026-12-03T05:26:45Z",
-   "last_success_event": "workflow_dispatch",
-   "last_scheduled": {
-    "id": 47025217727,
-    "started_utc": "2026-12-03T03:07:40Z",
-    "status": "completed",
-    "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47025217727"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46813086302",
+    "delay_h": 21.4
    },
    "consecutive_failures": 0
   },
   {
    "file": "ocean-monitor.yml",
    "label": "外洋の定期監視（Sentinel-1）",
-   "event": "schedule",
+   "event": [
+    "schedule"
+   ],
    "cron_utc": "41 19 * * *",
    "sources": [
     "ocean"
@@ -886,6 +1043,100 @@
     "conclusion": "success",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46918442087",
     "delay_h": 20.1
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "ocean-gfw.yml",
+   "label": "外洋の GFW 照合",
+   "event": [
+    "schedule"
+   ],
+   "cron_utc": "47 3 * * *",
+   "sources": [
+    "ocean"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T03:08:13Z",
+   "last_success_event": "schedule",
+   "last_scheduled": {
+    "id": 47025292128,
+    "started_utc": "2026-12-03T03:08:13Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47025292128",
+    "delay_h": 23.4
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "ais-record.yml",
+   "label": "AIS の記録",
+   "event": [
+    "schedule"
+   ],
+   "cron_utc": "7,37 * * * *",
+   "sources": [
+    "ocean"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-02T18:10:25Z",
+   "last_success_event": "schedule",
+   "last_scheduled": {
+    "id": 46936175196,
+    "started_utc": "2026-12-02T18:10:25Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46936175196"
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "ais-eval.yml",
+   "label": "AIS の照合",
+   "event": [
+    "workflow_run",
+    "workflow_dispatch"
+   ],
+   "cron_utc": null,
+   "sources": [
+    "ocean"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-02T16:15:48Z",
+   "last_success_event": "workflow_run",
+   "last_scheduled": {
+    "id": 46923913391,
+    "started_utc": "2026-12-02T16:15:48Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/46923913391"
+   },
+   "consecutive_failures": 0
+  },
+  {
+   "file": "briefing-publish.yml",
+   "label": "報道のまとめの公開",
+   "event": [
+    "workflow_dispatch"
+   ],
+   "cron_utc": null,
+   "sources": [
+    "briefing"
+   ],
+   "state": "ok",
+   "reasons": [],
+   "last_success_started_utc": "2026-12-03T03:59:59Z",
+   "last_success_event": "workflow_dispatch",
+   "last_scheduled": {
+    "id": 47031897612,
+    "started_utc": "2026-12-03T03:59:59Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47031897612"
    },
    "consecutive_failures": 0
   }
@@ -1166,68 +1417,25 @@
   "陸マスク：(c) OpenStreetMap contributors, ODbL 1.0"
  ],
  "quality": {
-  "state": "warn",
+  "state": "ok",
   "note": "正解の要らない確かめ（不変条件）の外れの件数。外れは候補で、源の状態（sources）には混ぜない。E1〜E3 が 1 件以上で warn。衛星は sat/eval/presence.json の写し（50 m 以上）",
   "exercises": {
-   "state": "warn",
-   "reasons": [
-    {
-     "level": "warn",
-     "code": "E1_hit",
-     "text": "演習の E1 が 1 件：646d30e948c5062c"
-    },
-    {
-     "level": "warn",
-     "code": "E2_hit",
-     "text": "演習の E2 が 2 件：646d30e948c5062c、e13bd9fdee942f62"
-    },
-    {
-     "level": "warn",
-     "code": "E3_hit",
-     "text": "演習の E3 が 3 件：LYG153/2026、LN432/2026、LN435/2026"
-    }
-   ],
-   "events": 33,
-   "notices": 15,
+   "state": "ok",
+   "reasons": [],
+   "events": 35,
+   "notices": 27,
    "checks": {
     "E1": {
-     "count": 1,
-     "items": [
-      {
-       "id": "646d30e948c5062c",
-       "detail": "完了なのに開始 2027-04-21 が最後の報道 2026-11-19 と今日より後"
-      }
-     ]
+     "count": 0,
+     "items": []
     },
     "E2": {
-     "count": 2,
-     "items": [
-      {
-       "id": "646d30e948c5062c",
-       "detail": "「爆発」があるのに種類が exercise：戦車砲弾爆発事故"
-      },
-      {
-       "id": "e13bd9fdee942f62",
-       "detail": "「事故」があるのに種類が exercise：ベトナム軍 BMP-1訓練事故"
-      }
-     ]
+     "count": 0,
+     "items": []
     },
     "E3": {
-     "count": 3,
-     "items": [
-      {
-       "id": "LYG153/2026",
-       "detail": "本文の座標 8 点、区域なし（連雲港海事局）"
-      },
-      {
-       "id": "LN432/2026",
-       "detail": "本文の座標 12 点、区域なし（大連海事局）"
-      },
-      {
-       "id": "LN435/2026",
-       "detail": "本文の座標 12 点、区域なし（大連海事局）"
-      }
-     ]
+     "count": 0,
+     "items": []
     },
     "E4": {
      "count": 0,
