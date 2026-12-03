@@ -1,0 +1,33 @@
+name: nga-now-probe
+# 一度だけの確かめ：GitHub の実行環境から NGA MSI の在効一覧の 2 つの URL に何が返るか。
+on:
+  push:
+    branches: ['probe/nga-now']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: What NGA returns now
+        run: |
+          set +e
+          mkdir -p probe-out/nga; o=probe-out/nga/now.txt; : > $o
+          ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          for u in 'https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemPAC.txt' 'https://msi.nga.mil/apology_objects/DailyMemPAC.txt' 'https://msi.nga.mil/' 'https://msi.nga.mil/api/publications/broadcast-warn?navArea=P&status=active&output=json'; do
+            echo "== $u" >> $o
+            curl -sS -A "$ua" --max-time 40 -D /tmp/h -o /tmp/b "$u" 2>>$o
+            grep -iE '^(HTTP|content-type|content-length|location|last-modified|retry-after|server)' /tmp/h >> $o
+            echo "-- body $(wc -c </tmp/b) bytes:" >> $o; head -c 500 /tmp/b | tr -d '\r' >> $o; echo >> $o
+            sleep 4
+          done
+          cat $o
+      - name: Commit results to the probe branch
+        run: |
+          git config user.name "probe"
+          git config user.email "probe@users.noreply.github.com"
+          git add probe-out/nga
+          git commit -q -m "probe: NGA now" || exit 0
+          git push -q origin HEAD:${GITHUB_REF_NAME}
