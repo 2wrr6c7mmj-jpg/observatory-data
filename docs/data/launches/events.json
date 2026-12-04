@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T10:50:15Z",
+ "generated_utc": "2026-12-04T12:38:55Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1017,7 +1017,7 @@
   },
   {
    "window_start_utc": "2026-12-09T23:19Z",
-   "window_end_utc": "2026-12-09T23:45Z",
+   "window_end_utc": "2026-12-09T23:48Z",
    "areas": [
     [
      39.184,
@@ -1026,18 +1026,23 @@
     [
      38.596,
      109.459
+    ],
+    [
+     30.197,
+     126.197
     ]
    ],
    "notices": [
     "aviation:A6358/26",
-    "aviation:A6359/26"
+    "aviation:A6359/26",
+    "aviation:P6153/26"
    ],
    "method": "aligned",
    "site": "酒泉",
    "country": "CN",
-   "azimuth_deg": 105.8,
-   "bearing_spread_deg": 0.4,
-   "inclination_deg": 43.4
+   "azimuth_deg": 106.8,
+   "bearing_spread_deg": 4.3,
+   "inclination_deg": 43.7
   },
   {
    "window_start_utc": "2026-12-10T00:00Z",
@@ -1067,6 +1072,23 @@
    "azimuth_deg": 199.2,
    "bearing_spread_deg": 7.8,
    "inclination_deg": 105.8
+  },
+  {
+   "window_start_utc": "2026-12-17T02:00Z",
+   "window_end_utc": "2026-12-22T06:00Z",
+   "areas": [
+    [
+     26.244,
+     129.841
+    ]
+   ],
+   "notices": [
+    "aviation:P6145/26"
+   ],
+   "method": "nearest-only",
+   "site": "種子島",
+   "country": "JP",
+   "distance_km": 475
   }
  ],
  "recorded_launches": [
