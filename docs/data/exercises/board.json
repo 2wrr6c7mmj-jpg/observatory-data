@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-04T19:04:20Z",
+ "generated_utc": "2026-12-04T20:48:38Z",
  "today": "2026-12-05",
  "days": 31,
  "counts": {
-  "event": 1,
+  "event": 2,
   "notice": 5,
   "forecast": 0
  },
@@ -576,6 +576,35 @@
      "location": null
     }
    ]
+  },
+  {
+   "id": "event:007f9a6ecc687380",
+   "kind": "event",
+   "name": "米軍艦艇南シナ海進出",
+   "countries": [],
+   "start": "2026-12-04",
+   "end": null,
+   "lat": 14.5,
+   "lon": 114.5,
+   "region": "南シナ海",
+   "confidence": "低",
+   "confidenceBasis": "1 系列のみ：USNI News（海軍専門報道）",
+   "content": "航空母艦と護衛艦が南シナ海で活動",
+   "forces": null,
+   "sources": [
+    {
+     "url": "https://news.usni.org/2026/12/04/usni-news-western-pacific-pulse-dec-4-2026",
+     "title": "USNI News Western Pacific Pulse: Dec. 4, 2026",
+     "titleJa": null,
+     "source": "usni",
+     "sourceName": "USNI News（海軍専門報道）",
+     "kind": "専門報道",
+     "publishedAt": 1796412687000
+    }
+   ],
+   "notices": [],
+   "event_id": "007f9a6ecc687380",
+   "ongoing": true
   },
   {
    "id": "notice:maritime:LYG181/2026",
