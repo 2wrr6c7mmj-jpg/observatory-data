@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T07:01:30Z",
+ "generated_utc": "2026-12-04T09:03:25Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -293,6 +293,127 @@
    ]
   },
   {
+   "id": "2026-12-09T23:19Z:酒泉",
+   "window_start_utc": "2026-12-09T23:19Z",
+   "window_end_utc": "2026-12-09T23:45Z",
+   "site": {
+    "name": "酒泉",
+    "lat": 40.96,
+    "lon": 100.29,
+    "country": "CN",
+    "method": "aligned",
+    "azimuth_deg": 105.8,
+    "bearing_spread_deg": 0.4,
+    "inclination_deg": 43.4
+   },
+   "orbit": "低軌道（宇宙ステーションと同じ約41度）",
+   "vehicle": {
+    "basis": "site",
+    "candidates": [
+     {
+      "name": "長征2C/2D/4C号",
+      "orbit": "低軌道・太陽同期"
+     },
+     {
+      "name": "長征2F号（有人）",
+      "orbit": "宇宙ステーション（約41度）"
+     },
+     {
+      "name": "快舟1A/11号",
+      "orbit": "太陽同期"
+     },
+     {
+      "name": "谷神星1号",
+      "orbit": "太陽同期"
+     },
+     {
+      "name": "朱雀2E/3号",
+      "orbit": "太陽同期"
+     },
+     {
+      "name": "力箭1号",
+      "orbit": "太陽同期"
+     },
+     {
+      "name": "双曲線1号",
+      "orbit": "太陽同期"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "key": "aviation:A6358/26",
+     "id": "A6358/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:19:00Z",
+     "end_utc": "2026-12-09T23:41:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        39.3333,
+        107.1667
+       ],
+       [
+        39.2167,
+        107.5833
+       ],
+       [
+        39.0333,
+        107.5
+       ],
+       [
+        39.15,
+        107.0833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6358/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3911N10719E012\r\nA)ZLHW B)2612092319 C)2612092341 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN392000E1071000-N391300E1073500-N390200E1073000-N390900E1070500,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    },
+    {
+     "key": "aviation:A6359/26",
+     "id": "A6359/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-09T23:45:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        38.8333,
+        109.2
+       ],
+       [
+        38.6333,
+        109.85
+       ],
+       [
+        38.3667,
+        109.7167
+       ],
+       [
+        38.55,
+        109.0667
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6359/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3835N10927E019\r\nA)ZLHW B)2612092320 C)2612092345 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN385000E1091200-N383800E1095100-N382200E1094300-N383300E1090400,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    }
+   ]
+  },
+  {
    "id": "2026-12-10T00:00Z:羅老",
    "window_start_utc": "2026-12-10T00:00Z",
    "window_end_utc": "2026-12-15T03:00Z",
@@ -439,6 +560,147 @@
  ],
  "launch_horizon_days": 7,
  "launches": [
+  {
+   "id": "notice:2026-12-09T23:19Z:酒泉",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-09T23:19:00Z",
+   "window_end_utc": "2026-12-09T23:45:00Z",
+   "orbit": "低軌道（宇宙ステーションと同じ約41度）",
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": {
+    "name": "酒泉",
+    "lat": 40.96,
+    "lon": 100.29,
+    "country": "CN",
+    "inland": true,
+    "pad": null
+   },
+   "azimuth_deg": 105.8,
+   "inclination_deg": 43.4,
+   "vehicle_candidates": [
+    {
+     "name": "長征2C/2D/4C号",
+     "orbit": "低軌道・太陽同期"
+    },
+    {
+     "name": "長征2F号（有人）",
+     "orbit": "宇宙ステーション（約41度）"
+    },
+    {
+     "name": "快舟1A/11号",
+     "orbit": "太陽同期"
+    },
+    {
+     "name": "谷神星1号",
+     "orbit": "太陽同期"
+    },
+    {
+     "name": "朱雀2E/3号",
+     "orbit": "太陽同期"
+    },
+    {
+     "name": "力箭1号",
+     "orbit": "太陽同期"
+    },
+    {
+     "name": "双曲線1号",
+     "orbit": "太陽同期"
+    }
+   ],
+   "estimated_window": {
+    "start_utc": "2026-12-09T23:20:00Z",
+    "end_utc": "2026-12-09T23:41:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6358/26",
+     "id": "A6358/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:19:00Z",
+     "end_utc": "2026-12-09T23:41:00Z",
+     "slot_start_utc": "2026-12-09T23:19:00Z",
+     "slot_end_utc": "2026-12-09T23:41:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        39.3333,
+        107.1667
+       ],
+       [
+        39.2167,
+        107.5833
+       ],
+       [
+        39.0333,
+        107.5
+       ],
+       [
+        39.15,
+        107.0833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6358/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3911N10719E012\r\nA)ZLHW B)2612092319 C)2612092341 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN392000E1071000-N391300E1073500-N390200E1073000-N390900E1070500,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    },
+    {
+     "key": "aviation:A6359/26",
+     "id": "A6359/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-09T23:45:00Z",
+     "slot_start_utc": "2026-12-09T23:20:00Z",
+     "slot_end_utc": "2026-12-09T23:45:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        38.8333,
+        109.2
+       ],
+       [
+        38.6333,
+        109.85
+       ],
+       [
+        38.3667,
+        109.7167
+       ],
+       [
+        38.55,
+        109.0667
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6359/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3835N10927E019\r\nA)ZLHW B)2612092320 C)2612092345 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN385000E1091200-N383800E1095100-N382200E1094300-N383300E1090400,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    }
+   ]
+  },
   {
    "id": "notice:2026-12-10T00:00Z:羅老",
    "basis": "notices",
