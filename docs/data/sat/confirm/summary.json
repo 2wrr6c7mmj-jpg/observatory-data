@@ -1,6 +1,6 @@
 {
  "version": "confirm-1",
- "generated_utc": "2026-12-03T09:33:37Z",
+ "generated_utc": "2026-12-04T16:28:41Z",
  "rule_version": "confirm-v1x",
  "frozen_utc": "2026-11-22T00:00:00Z",
  "auto_display": false,
@@ -90,8 +90,8 @@
      "waiting": 0
     },
     "unconfirmed": {
-     "expired": 54,
-     "superseded": 95
+     "expired": 60,
+     "superseded": 89
     },
     "new_sections": {
      "cells": 0,
@@ -710,8 +710,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 0,
-      "superseded": 14
+      "expired": 6,
+      "superseded": 8
      },
      "new_sections": {
       "cells": 0,
@@ -958,8 +958,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 54,
-      "superseded": 95
+      "expired": 60,
+      "superseded": 89
      },
      "new_sections": {
       "cells": 0,
@@ -1142,8 +1142,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 54,
-      "superseded": 37
+      "expired": 60,
+      "superseded": 31
      },
      "new_sections": {
       "cells": 0,
@@ -2561,10 +2561,10 @@
   }
  },
  "pictures": {
-  "as_of": "2026-12-03T09:33:37Z",
-  "needed": 5,
-  "drawn_from_this_run": 4,
-  "drawn_again": 1,
+  "as_of": "2026-12-04T16:28:41Z",
+  "needed": 0,
+  "drawn_from_this_run": 0,
+  "drawn_again": 0,
   "left_for_the_limits": 0,
   "not_found": [],
   "held_days": [],
