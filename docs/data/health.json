@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-04T02:11:38Z",
+ "generated_utc": "2026-12-04T02:13:18Z",
  "state": "warn",
  "summary": {
   "ok": 22,
@@ -192,7 +192,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-03T14:03:40Z",
-   "heartbeat_age_h": 12.1,
+   "heartbeat_age_h": 12.2,
    "data_date": "2026-12-03",
    "data_date_tz": "JST",
    "data_age_days": 1,
@@ -227,8 +227,8 @@
    "name": "分析の試作（proto）",
    "kind": "derived",
    "workflow": "proto.yml",
-   "heartbeat_utc": "2026-12-04T01:48:40Z",
-   "heartbeat_age_h": 0.4,
+   "heartbeat_utc": "2026-12-04T02:11:29Z",
+   "heartbeat_age_h": 0.0,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -262,7 +262,7 @@
    "kind": "derived",
    "workflow": "exercises.yml",
    "heartbeat_utc": "2026-12-04T02:09:02Z",
-   "heartbeat_age_h": 0.0,
+   "heartbeat_age_h": 0.1,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -945,13 +945,13 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-04T01:48:40Z",
-   "last_success_event": "workflow_dispatch",
+   "last_success_started_utc": "2026-12-04T02:11:29Z",
+   "last_success_event": "workflow_run",
    "last_scheduled": {
     "id": 47249644410,
     "started_utc": "2026-12-04T02:11:29Z",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47249644410"
    },
    "consecutive_failures": 0
@@ -994,14 +994,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-03T21:38:11Z",
+   "last_success_started_utc": "2026-12-04T02:12:21Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 47249644299,
-    "started_utc": "2026-12-04T02:11:29Z",
-    "status": "in_progress",
-    "conclusion": null,
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47249644299"
+    "id": 47249753420,
+    "started_utc": "2026-12-04T02:12:21Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47249753420"
    },
    "consecutive_failures": 0
   },
