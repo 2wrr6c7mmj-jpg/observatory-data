@@ -122,3 +122,5 @@ WHI,2026-12-02T21:55:54Z,sentinel-1c,descending,3,WHI-land-v1,naval-1,0,0,0,3,0,
 QJG,2026-12-02T21:56:19Z,sentinel-1c,descending,3,QJG-land-v1,naval-1,1,0,0,10,0,0,,,,,,
 QDH,2026-12-02T21:56:44Z,sentinel-1c,descending,3,QDH-land-v2,naval-1,0,0,0,5,1,0,,,,,,
 QGZ,2026-12-02T21:56:44Z,sentinel-1c,descending,3,QGZ-land-v1,naval-1,0,0,0,20,0,0,,,,,,
+WHI,2026-12-03T09:47:41Z,sentinel-1d,ascending,98,WHI-land-v1,naval-1,0,0,0,2,0,0,3,0,0,5,0,0
+LSN,2026-12-03T09:48:10Z,sentinel-1d,ascending,98,LSN-land-v1,naval-1,0,0,0,10,0,0,15,0,0,29,0,0
