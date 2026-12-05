@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-05T09:24:39Z",
+ "generated_utc": "2026-12-05T11:43:10Z",
  "today": "2026-12-05",
  "days": 31,
  "counts": {
-  "event": 2,
+  "event": 3,
   "notice": 5,
   "forecast": 0
  },
@@ -605,6 +605,615 @@
    "notices": [],
    "event_id": "007f9a6ecc687380",
    "ongoing": true
+  },
+  {
+   "id": "event:2cce5a96cb4c0525",
+   "kind": "event",
+   "name": "米軍、沖縄で空降訓練",
+   "countries": [
+    "米国",
+    "日本"
+   ],
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "lat": 26.3,
+   "lon": 127.6,
+   "region": "沖縄・南西諸島",
+   "confidence": "低",
+   "confidenceBasis": "1 系列のみ：毎日新聞 英語版",
+   "content": "空降訓練実施",
+   "forces": "米軍",
+   "sources": [
+    {
+     "url": "https://mainichi.jp/english/articles/20261205/p2g/00m/0na/020000c",
+     "title": "US military conducts parachute drill in Okinawa despite request to cancel",
+     "titleJa": "米軍が沖縄でパラシュート訓練を実施 一時中止を求める声にも",
+     "source": "mainichi",
+     "sourceName": "毎日新聞 英語版",
+     "kind": "報道",
+     "publishedAt": 1796461107000
+    }
+   ],
+   "notices": [
+    {
+     "key": "aviation:P5747/26",
+     "id": "P5747/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "launch",
+     "start_utc": "2026-11-16T02:36:00Z",
+     "end_utc": "2027-02-15T15:00:00Z",
+     "polygons": [
+      [
+       [
+        26.7386,
+        127.9581
+       ],
+       [
+        25.9386,
+        127.9581
+       ],
+       [
+        25.9386,
+        127.3581
+       ],
+       [
+        26.7386,
+        127.3581
+       ],
+       [
+        26.7386,
+        127.9581
+       ]
+      ],
+      [
+       [
+        25.3006,
+        125.625
+       ],
+       [
+        24.5006,
+        125.625
+       ],
+       [
+        24.5006,
+        125.025
+       ],
+       [
+        25.3006,
+        125.025
+       ],
+       [
+        25.3006,
+        125.625
+       ]
+      ],
+      [
+       [
+        24.9344,
+        124.4867
+       ],
+       [
+        24.1344,
+        124.4867
+       ],
+       [
+        24.1344,
+        123.8892
+       ],
+       [
+        24.9344,
+        123.8892
+       ],
+       [
+        24.9344,
+        124.4867
+       ]
+      ],
+      [
+       [
+        24.9772,
+        123.2544
+       ],
+       [
+        24.1772,
+        123.2544
+       ],
+       [
+        24.1772,
+        122.6544
+       ],
+       [
+        24.9772,
+        122.6544
+       ],
+       [
+        24.9772,
+        123.2544
+       ]
+      ]
+     ],
+     "text": "P5747/26 NOTAMR P3998/26\r\nQ)RJJJ/QRTCA/IV/BO/W/000/999/2530N12516E164\r\nA)RJJJ B)2611160236 C)2702151500EST\r\nE)ALL VFR ACFT ARE REQUESTED TO AVOID FLYING IN FOLLOWING AIRSPACE\r\nDUE TO THE ANTIBALLISTIC MISSILES MAY BE LAUNCHED\r\nFOR THE DESTRUCTION OF AN OBJECT PROPELLED BY ROCKET\r\nLAUNCHED FROM NORTH KOREA\r\n(1)AIRSPACE: BOUNDED BY FLW POINTS\r\n264419N1275729E - 255619N1275729E - 255619N1272129E - \r\n264419N1272129E - 264419N1275729E (NAHA-SHI)\r\n(2)AIRSPACE: BOUNDED BY FLW POINTS\r\n251802N1253730E - 243002N1253730E - 243002N1250130E - \r\n251802N1250130E - 251802N1253730E (MIYAKOJIMA)\r\n(3)AIRSPACE: BOUNDED BY FLW POINTS\r\n245604N1242912E - 240804N1242912E - 240804N1235321E - \r\n245604N1235321E - 245604N1242912E (ISHIGAKIJIMA)\r\n(4)AIRSPACE: BOUNDED BY FLW POINTS\r\n245838N1231516E - 241038N1231516E - 241038N1223916E - \r\n245838N1223916E - 245838N1231516E (YONAGUNIJIMA)\r\nRMK: 1)EXC ACFT OF GOVERNMENT AGENCIES,DOCTOR HEL AND\r\n  ACFT WITH PRIOR COORDINATION WITH JAPAN SELF DEFENSE FORCE.\r\n  MINISTRY OF DEFENSE JOINT STAFF OFFICE\r\n  TEL:03-3268-3111(EXT 30929)\r\n2)ALL VFR ACFT FLYING WI AIRSPACE(EXC EACH CTR AND INFO ZONE) ARE\r\n  REQUESTED TO CONTACT FLW FREQ\r\n  CALL SIGN : RODE RICK\r\n  FREQ      : ",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5748/26",
+     "id": "P5748/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "launch",
+     "start_utc": "2026-11-16T02:36:00Z",
+     "end_utc": "2027-02-15T15:00:00Z",
+     "polygons": [],
+     "text": "P5748/26 NOTAMR P3999/26\r\nQ)RJJJ/QWMLW/IV/BO/W/000/999/3310N14118E999\r\nA)RJJJ B)2611160236 C)2702151500EST\r\nE)ALL ACFT INTENDING TO FLY WI FUKUOKA FIR ARE ADVISED TO PAY\r\nSPECIAL ATTENTION TO THE FOLLOWING INFORMATION.\r\nIN ACCORDANCE WITH ARTICLE 82-3 OF JAPAN SELF DEFENSE FORCE LAW,\r\nANTIBALLISTIC MISSILES MAY BE LAUNCHED FOR THE DESTRUCTION OF THE\r\nROCKET EXPECTED TO BE LAUNCHED FROM NORTH KOREA.\r\n\r\nTHE ANTIBALLISTIC MISSILES ARE DEPLOYED AT POSITIONS BLW,\r\n(1)NAHA-SHI     : 261219N1273929E\r\n(2)MIYAKOJIMA   : 244602N1251930E\r\n(3)ISHIGAKIJIMA : 242404N1241121E\r\n(4)YONAGUNIJIMA : 242638N1225716E\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5772/26",
+     "id": "P5772/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "exercise",
+     "start_utc": "2026-11-30T22:00:00Z",
+     "end_utc": "2026-12-24T13:00:00Z",
+     "polygons": [
+      [
+       [
+        25.95,
+        127.3333
+       ],
+       [
+        25.9,
+        127.5
+       ],
+       [
+        25.5,
+        127.5
+       ],
+       [
+        25.5,
+        126.5
+       ],
+       [
+        25.95,
+        126.5
+       ],
+       [
+        25.95,
+        127.3333
+       ]
+      ]
+     ],
+     "text": "P5772/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/020/2543N12700E031\r\nA)RJJJ B)2611302200 C)2612241300\r\nD)30-DEC 03 06-10 13-17 20-23 2200/1300\r\nE)SAR TRNG :\r\n1.AREA    : BOUNDED BY FLW POINTS\r\n255700N1272000E - 255400N1273000E - 253000N1273000E - 253000N1263000E\r\n- 255700N1263000E - 255700N1272000E\r\n(THE-HIGH-SEAS AROUND OKINAWA)\r\n2.ACFT    : H60 X 3,H25B X 2\r\n3.DROPPING: DROPPING ACFT PARACHUTE FLARE X 10\r\n            ACFT FLARE X 60\r\n            ACFT SMOKE AND ILLUMINATION SIGNAL X 5\r\n            MARINE LOCATION MARKER X 3\r\n            SEA MARKER X 3\r\n4.RMK     : SOURCE/JSDF-A(ROAH)\r\n            NAHA RESCUE TEL 098-857-1191(EXTENSION:3805)\r\nF)SFC G)2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5773/26",
+     "id": "P5773/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "exercise",
+     "start_utc": "2026-11-30T22:00:00Z",
+     "end_utc": "2026-12-24T13:00:00Z",
+     "polygons": [
+      [
+       [
+        25.8931,
+        128.5
+       ],
+       [
+        25.7108,
+        130.9244
+       ],
+       [
+        24.9411,
+        130.2981
+       ],
+       [
+        24.6639,
+        129.6653
+       ],
+       [
+        23.7003,
+        128.9464
+       ],
+       [
+        24.4653,
+        127.0953
+       ],
+       [
+        25.3761,
+        127.7264
+       ],
+       [
+        25.8931,
+        128.5
+       ]
+      ]
+     ],
+     "text": "P5773/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/020/2506N12900E111\r\nA)RJJJ B)2611302200 C)2612241300\r\nD)30-DEC 03 06-10 13-17 20-23 2200/1300\r\nE)SAR TRNG :\r\n1.AREA    : BOUNDED BY FLW POINTS\r\n255335N1283000E - 254239N1305528E - 245628N1301753E - 243950N1293955E\r\n- 234201N1285647E - 242755N1270543E - 252234N1274335E -\r\n255335N1283000E\r\n(THE-HIGH-SEAS AROUND OKINAWA)\r\n2.ACFT    : H60 X 3,H25B X 2\r\n3.DROPPING: DROPPING ACFT PARACHUTE FLARE X 10\r\n            ACFT FLARE X 60\r\n            ACFT SMOKE AND ILLUMINATION SIGNAL X 5\r\n            MARINE LOCATION MARKER X 3\r\n            SEA MARKER X 3\r\n4.RMK     : SOURCE/JSDF-A(ROAH)\r\n            NAHA RESCUE TEL 098-857-1191(EXTENSION:3805)\r\nF)SFC G)2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5774/26",
+     "id": "P5774/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "exercise",
+     "start_utc": "2026-11-30T22:00:00Z",
+     "end_utc": "2026-12-24T13:00:00Z",
+     "polygons": [],
+     "text": "P5774/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/020/2549N12803E025\r\nA)RJJJ B)2611302200 C)2612241300\r\nD)30-DEC 03 06-10 13-17 20-23 2200/1300\r\nE)SAR TRNG :\r\n1.AREA    : BOUNDED BY FLW POINTS\r\n260700N1274700E - 255300N1283000E - 252500N1275700E -\r\n260300N1274200E - 260700N1274700E\r\n(EXCLUDE AREA WI 12NM FM COAST LINE)\r\n(THE-HIGH-SEAS AROUND OKINAWA)\r\n2.ACFT    : H60 X 3,H25B X 2\r\n3.DROPPING: DROPPING ACFT PARACHUTE FLARE X 10\r\n            ACFT FLARE X 60\r\n            ACFT SMOKE AND ILLUMINATION SIGNAL X 5\r\n            MARINE LOCATION MARKER X 3\r\n            SEA MARKER X 3\r\n4.RMK     : SOURCE/JSDF-A(ROAH)\r\n            NAHA RESCUE TEL 098-857-1191(EXTENSION:3805)\r\nF)SFC G)2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5775/26",
+     "id": "P5775/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "exercise",
+     "start_utc": "2026-11-30T22:00:00Z",
+     "end_utc": "2026-12-24T13:00:00Z",
+     "polygons": [],
+     "text": "P5775/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/020/2606N12839E048\r\nA)RJJJ B)2611302200 C)2612241300\r\nD)30-DEC 03 06-10 13-17 20-23 2200/1300\r\nE)SAR TRNG :\r\n1.AREA    : BOUNDED BY FLW POINTS\r\n261400N1274900E - 262300N1281900E - 261700N1293000E -\r\n254400N1292500E - 255300N1283000E - 260700N1274700E -\r\n261400N1274900E\r\n(EXCLUDE AREA WI 12NM FM COAST LINE)\r\n(NANJO-SHI IN OKINAWA,THE-HIGH-SEAS AROUND OKINAWA)\r\n2.ACFT    : H60 X 3,H25B X 2\r\n3.DROPPING: DROPPING ACFT PARACHUTE FLARE X 10\r\n            ACFT FLARE X 60\r\n            ACFT SMOKE AND ILLUMINATION SIGNAL X 5\r\n            MARINE LOCATION MARKER X 3\r\n            SEA MARKER X 3\r\n4.RMK     : SOURCE/JSDF-A(ROAH)\r\n            NAHA RESCUE TEL 098-857-1191(EXTENSION:3805)\r\nF)SFC G)2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5776/26",
+     "id": "P5776/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "exercise",
+     "start_utc": "2026-11-30T22:00:00Z",
+     "end_utc": "2026-12-24T13:00:00Z",
+     "polygons": [
+      [
+       [
+        27.6461,
+        130.5642
+       ],
+       [
+        27.6281,
+        132.0375
+       ],
+       [
+        26.7961,
+        131.8456
+       ],
+       [
+        26.1417,
+        131.2814
+       ],
+       [
+        26.3692,
+        128.5783
+       ],
+       [
+        26.79,
+        129.0672
+       ],
+       [
+        27.6461,
+        130.5642
+       ]
+      ]
+     ],
+     "text": "P5776/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/020/2658N13019E101\r\nA)RJJJ B)2611302200 C)2612241300\r\nD)30-DEC 03 06-10 13-17 20-23 2200/1300\r\nE)SAR TRNG :\r\n1.AREA    : BOUNDED BY FLW POINTS\r\n273846N1303351E - 273741N1320215E - 264746N1315044E - 260830N1311653E\r\n- 262209N1283442E - 264724N1290402E - 273846N1303351E\r\n(THE-HIGH-SEAS AROUND OKINAWA)\r\n2.ACFT    : H60 X 3,H25B X 2\r\n3.DROPPING: DROPPING ACFT PARACHUTE FLARE X 10\r\n            ACFT FLARE X 60\r\n            ACFT SMOKE AND ILLUMINATION SIGNAL X 5\r\n            MARINE LOCATION MARKER X 3\r\n            SEA MARKER X 3\r\n4.RMK     : SOURCE/JSDF-A(ROAH)\r\n            NAHA RESCUE TEL 098-857-1191(EXTENSION:3805)\r\nF)SFC G)2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5777/26",
+     "id": "P5777/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "exercise",
+     "start_utc": "2026-11-30T22:00:00Z",
+     "end_utc": "2026-12-24T13:00:00Z",
+     "polygons": [
+      [
+       [
+        26.9758,
+        124.9558
+       ],
+       [
+        26.2389,
+        125.6219
+       ],
+       [
+        26.2675,
+        126.1431
+       ],
+       [
+        27.2986,
+        127.2208
+       ],
+       [
+        27.8033,
+        127.3211
+       ],
+       [
+        28.4786,
+        127.0542
+       ],
+       [
+        26.9758,
+        124.9558
+       ]
+      ]
+     ],
+     "text": "P5777/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/020/2722N12619E078\r\nA)RJJJ B)2611302200 C)2612241300\r\nD)30-DEC 03 06-10 13-17 20-23 2200/1300\r\nE)SAR TRNG :\r\n1.AREA    : BOUNDED BY FLW POINTS\r\n265833N1245721E - 261420N1253719E - 261603N1260835E - 271755N1271315E\r\n- 274812N1271916E - 282843N1270315E - 265833N1245721E\r\n(THE-HIGH-SEAS AROUND OKINAWA)\r\n2.ACFT    : H60 X 3,H25B X 2\r\n3.DROPPING: DROPPING ACFT PARACHUTE FLARE X 10\r\n            ACFT FLARE X 60\r\n            ACFT SMOKE AND ILLUMINATION SIGNAL X 5\r\n            MARINE LOCATION MARKER X 3\r\n            SEA MARKER X 3\r\n4.RMK     : SOURCE/JSDF-A(ROAH)\r\n            NAHA RESCUE TEL 098-857-1191(EXTENSION:3805)\r\nF)SFC G)2000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5859/26",
+     "id": "P5859/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "military",
+     "start_utc": "2026-11-29T21:00:00Z",
+     "end_utc": "2026-12-05T15:00:00Z",
+     "polygons": [
+      [
+       [
+        25.4625,
+        128.06
+       ],
+       [
+        24.3797,
+        127.3061
+       ],
+       [
+        24.4653,
+        127.0953
+       ],
+       [
+        25.3761,
+        127.7264
+       ],
+       [
+        25.3804,
+        127.7418
+       ],
+       [
+        25.382,
+        127.7576
+       ],
+       [
+        25.3839,
+        127.7732
+       ],
+       [
+        25.386,
+        127.7889
+       ],
+       [
+        25.3884,
+        127.8045
+       ],
+       [
+        25.391,
+        127.82
+       ],
+       [
+        25.3938,
+        127.8355
+       ],
+       [
+        25.3969,
+        127.851
+       ],
+       [
+        25.4003,
+        127.8663
+       ],
+       [
+        25.4038,
+        127.8817
+       ],
+       [
+        25.4076,
+        127.8969
+       ],
+       [
+        25.4116,
+        127.9121
+       ],
+       [
+        25.4159,
+        127.9272
+       ],
+       [
+        25.4204,
+        127.9422
+       ],
+       [
+        25.4251,
+        127.9571
+       ],
+       [
+        25.4301,
+        127.972
+       ],
+       [
+        25.4353,
+        127.9867
+       ],
+       [
+        25.4407,
+        128.0014
+       ],
+       [
+        25.4463,
+        128.0159
+       ],
+       [
+        25.4521,
+        128.0303
+       ],
+       [
+        25.4582,
+        128.0447
+       ],
+       [
+        25.4625,
+        128.06
+       ]
+      ]
+     ],
+     "text": "P5859/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/000/600/2542N12733E082\r\nA)RJJJ B)2611292100 C)2612051500\r\nD)2100/1500\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n252745N1280336E - 242247N1271822E - 242755N1270543E - 252234N1274335E\r\n- 252745N1280336E,\r\nTHE LINE CONNECTING 252234N1274335E TO 252745N1280336E IS THE MINOR\r\nARC WITH A RADIUS OF 50NM FM 261230N1273834E.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nRMK: MISSION NAME : LION-WEST\r\nF)SFC G)FL600",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5860/26",
+     "id": "P5860/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "military",
+     "start_utc": "2026-11-29T21:00:00Z",
+     "end_utc": "2026-12-05T15:00:00Z",
+     "polygons": [
+      [
+       [
+        25.5186,
+        128.1647
+       ],
+       [
+        24.3911,
+        129.4603
+       ],
+       [
+        23.7003,
+        128.9464
+       ],
+       [
+        24.3797,
+        127.3061
+       ],
+       [
+        25.4625,
+        128.06
+       ],
+       [
+        25.4708,
+        128.0724
+       ],
+       [
+        25.4772,
+        128.0858
+       ],
+       [
+        25.4839,
+        128.0991
+       ],
+       [
+        25.4907,
+        128.1123
+       ],
+       [
+        25.4977,
+        128.1253
+       ],
+       [
+        25.505,
+        128.1382
+       ],
+       [
+        25.5124,
+        128.151
+       ],
+       [
+        25.5186,
+        128.1647
+       ]
+      ]
+     ],
+     "text": "P5860/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/000/600/2519N12806E110\r\nA)RJJJ B)2611292100 C)2612051500\r\nD)2100/1500\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n253107N1280953E - 242328N1292737E - 234201N1285647E - 242247N1271822E\r\n- 252745N1280336E - 253107N1280953E,\r\nTHE LINE CONNECTING 252745N1280336E TO 253107N1280953E IS THE MINOR\r\nARC WITH A RADIUS OF 50NM FM 261230N1273834E.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nRMK: MISSION NAME : LION-CENTER\r\nF)SFC G)FL600",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5864/26",
+     "id": "P5864/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "military",
+     "start_utc": "2026-11-29T21:00:00Z",
+     "end_utc": "2026-12-05T15:00:00Z",
+     "polygons": [
+      [
+       [
+        28.2047,
+        130.9386
+       ],
+       [
+        28.1892,
+        132.0503
+       ],
+       [
+        27.6281,
+        132.0375
+       ],
+       [
+        27.6431,
+        130.9317
+       ],
+       [
+        28.2047,
+        130.9386
+       ]
+      ]
+     ],
+     "text": "P5864/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/200/250/2755N13129E035\r\nA)RJJJ B)2611292100 C)2612051500\r\nD)2100/1500\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n281217N1305619E - 281121N1320301E - 273741N1320215E - 273835N1305554E\r\n- 281217N1305619E \r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nRMK: MISSION NAME EDIX-TIGER\r\nF)FL200 G)FL250",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:P5865/26",
+     "id": "P5865/26",
+     "issuer": "RJJJ",
+     "country": "JP",
+     "category": "military",
+     "start_utc": "2026-11-29T21:00:00Z",
+     "end_utc": "2026-12-05T15:00:00Z",
+     "polygons": [
+      [
+       [
+        24.4856,
+        127.045
+       ],
+       [
+        24.0839,
+        128.0275
+       ],
+       [
+        23.5711,
+        127.7769
+       ],
+       [
+        23.9714,
+        126.7978
+       ],
+       [
+        24.4856,
+        127.045
+       ]
+      ]
+     ],
+     "text": "P5865/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/200/250/2402N12725E035\r\nA)RJJJ B)2611292100 C)2612051500\r\nD)2100/1500\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n242908N1270242E - 240502N1280139E - 233416N1274637E - 235817N1264752E\r\n- 242908N1270242E \r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nRMK: MISSION NAME EDIX-LION\r\nF)FL200 G)FL250",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    }
+   ],
+   "event_id": "2cce5a96cb4c0525"
   },
   {
    "id": "notice:maritime:LYG181/2026",
