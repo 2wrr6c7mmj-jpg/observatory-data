@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1796416402944,
+ "createdAt": 1796502775350,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,68 +14,78 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 105.16,
-  "bytes": 841728
+  "seconds": 98.65,
+  "bytes": 789696
  },
  "counts": {
-  "records": 946,
-  "sources": 80,
-  "clusters": 823,
-  "multiSource": 50
+  "records": 463,
+  "sources": 64,
+  "clusters": 380,
+  "multiSource": 28
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 100.23,
+  "start": 93.72,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 17.11,
+   "end": 13.09,
    "category": "military",
-   "label": "軍事 · 台湾周辺",
-   "country": "TW",
+   "label": "軍事 · フィリピン",
+   "country": "PH",
    "countries": [
-    "TW",
+    "PH",
     "CN"
    ],
-   "place": null,
-   "anim": {
-    "kind": "aircraft"
+   "place": {
+    "name": "イロコス・ノルテ州沖",
+    "lon": 120.58,
+    "lat": 18.52
    },
-   "headline": "中国軍機、台湾の中間線を越える",
+   "anim": {
+    "kind": "ship"
+   },
+   "headline": "中国海警局がフィリピン船に放水",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "台湾の国防部は、中国軍の戦闘機や爆撃機が出動し、一部が中間線を越えて台湾の空域に進入したと発表しました。"
+     "text": "フィリピンの海岸警備隊は、中国海警局の船が巡視船に放水したと発表しました。"
     },
     {
-     "start": 11.48,
+     "start": 8.58,
      "sub": "",
-     "text": "中国の艦艇と連携した「聯合戦備警巡」と称する動きだと、国防部は説明しています。"
+     "text": "中国海警局は、調査船に近づいた船に放水したと発表しました。"
     }
    ],
    "sources": {
-    "count": 2,
+    "count": 3,
     "countries": 1,
     "names": [
      "中央広播電台",
+     "新頭殼",
      "中央通訊社"
     ],
     "items": [
      {
       "source": "rti",
-      "title": "[政治] 15架次共機越中線配合共艦擾台 國軍嚴密掌握應處",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1055640"
+      "title": "[國際] 菲律賓海防隊：中國海警船發射水砲 阻撓菲方監控科研船",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1055778"
      },
      {
-      "source": "cna",
-      "title": "15架次共機越中線配合共艦擾台 國軍嚴密掌握應處",
-      "url": "https://www.cna.com.tw/news/aipl/202612040245.aspx"
+      "source": "newtalk",
+      "title": "菲律賓海防隊：中國海警船發射水砲 阻撓菲方監控科研船",
+      "url": "https://newtalk.tw/news/view/2026-12-05/1075567"
+     },
+     {
+      "source": "cna-intl",
+      "title": "菲律賓海防隊：中國海警船發射水砲 阻撓菲方監控科研船",
+      "url": "https://www.cna.com.tw/news/aopl/202612050198.aspx"
      }
     ]
    },
@@ -83,33 +93,72 @@
     "rank": 1,
     "families": [
      "cna-tw",
+     "newtalk",
      "rti"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": [
-     {
-      "class": "aircraft",
-      "values": {
-       "15": [
-        "cna-tw",
-        "rti"
-       ],
-       "19": [
-        "cna-tw",
-        "rti"
-       ],
-       "20": [
-        "rti"
-       ]
-      }
-     }
-    ]
+    "numberConflicts": []
    }
   },
   {
-   "start": 18.01,
-   "end": 26.21,
+   "start": 13.99,
+   "end": 22.6,
+   "category": "military",
+   "label": "軍事 · 尖閣諸島",
+   "country": "JP",
+   "countries": [
+    "JP",
+    "CN"
+   ],
+   "place": {
+    "name": "尖閣諸島",
+    "lon": 123.47,
+    "lat": 25.75
+   },
+   "anim": {
+    "kind": "ship"
+   },
+   "headline": "中国海警局の船2隻、尖閣沖の領海に侵入",
+   "lines": [
+    {
+     "start": 13.99,
+     "sub": "",
+     "text": "中国海警局の船2隻が、尖閣諸島の沖合で日本の領海に侵入しました。"
+    },
+    {
+     "start": 19.42,
+     "sub": "",
+     "text": "海上保安本部は、警告と監視を続けています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "日本放送協会 国際"
+    ],
+    "items": [
+     {
+      "source": "nhk",
+      "title": "中国海警局の船2隻 尖閣諸島沖で日本の領海に侵入",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261205de86901"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "nhk"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 23.5,
+   "end": 35.68,
    "category": "military",
    "label": "軍事 · 中国",
    "country": "CN",
@@ -118,164 +167,19 @@
    ],
    "place": null,
    "anim": {
-    "kind": "alert"
+    "kind": "launch"
    },
-   "headline": "中国、衛星兵器でミサイル迎撃試験",
+   "headline": "ロイター、中国の衛星からの武器試験を報道",
    "lines": [
     {
-     "start": 18.01,
+     "start": 23.5,
      "sub": "",
-     "text": "ストレーツ・タイムズは、中国が衛星兵器をミサイルに向けて発射する、前例のない宇宙での試験を行ったと関係者の話として伝えました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "straitstimes",
-      "title": "China fired satellite weapon at missile in unprecedented space test, sources say",
-      "url": "https://www.straitstimes.com/asia/east-asia/china-fired-satellite-weapon-at-missile-in-unprecedented-space-test-sources-say"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "straitstimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 27.11,
-   "end": 34.88,
-   "category": "military",
-   "label": "軍事 · 南シナ海",
-   "country": "PH",
-   "countries": [
-    "PH",
-    "CN"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "ship"
-   },
-   "headline": "南シナ海で米空母が活動",
-   "lines": [
-    {
-     "start": 27.11,
-     "sub": "",
-     "text": "米海軍の専門報道によると、空母ジョージ・ワシントンと艦載機部隊が、護衛の駆逐艦とともに南シナ海で活動しています。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "USNI News"
-    ],
-    "items": [
-     {
-      "source": "usni",
-      "title": "USNI News Western Pacific Pulse: Dec. 4, 2026",
-      "url": "https://news.usni.org/2026/12/04/usni-news-western-pacific-pulse-dec-4-2026"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "usni"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 35.78,
-   "end": 48.74,
-   "category": "military",
-   "label": "軍事 · 北朝鮮",
-   "country": "KP",
-   "countries": [
-    "KP",
-    "KR"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "北朝鮮の原潜、建造が最終段階",
-   "lines": [
-    {
-     "start": 35.78,
-     "sub": "",
-     "text": "韓国軍は、北朝鮮の初の原子力潜水艦が建造の最終段階にあると明らかにしました。"
+     "text": "ロイター通信は、中国が10月下旬に衛星から武器を発射し、地上から打ち上げたミサイルの迎撃を試みたと報じました。"
     },
     {
-     "start": 41.88,
+     "start": 31.3,
      "sub": "",
-     "text": "聯合ニュースによると、軍の情報当局は、外観の上では建造が終わる段階に入ったと推定しています。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "ジャパンタイムズ",
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "japantimes",
-      "title": "North Korea’s first nuclear-powered submarine in final construction stage, Seoul says",
-      "url": "https://www.japantimes.co.jp/news/2026/12/04/asia-pacific/north-korea-nuclear-submarine/"
-     },
-     {
-      "source": "straitstimes",
-      "title": "North Korea’s first nuclear-powered submarine in final construction stage, Seoul says",
-      "url": "https://www.straitstimes.com/asia/east-asia/north-koreas-first-nuclear-powered-submarine-in-final-construction-stage-seoul-says"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 4,
-    "families": [
-     "japantimes",
-     "straitstimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 49.64,
-   "end": 58.55,
-   "category": "conflict",
-   "label": "紛争 · 朝鮮半島",
-   "country": "KR",
-   "countries": [
-    "KR",
-    "KP"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "米韓、第三国の介入に備える班を新設",
-   "lines": [
-    {
-     "start": 49.64,
-     "sub": "",
-     "text": "在韓米軍のブランソン司令官は、中国やロシアが朝鮮半島の紛争に介入する事態に備え、米韓が共同の対応チームを設けたと述べました。"
+     "text": "中国の国営メディアは、この衛星を科学実験用と説明していました。"
     }
    ],
    "sources": {
@@ -287,13 +191,13 @@
     "items": [
      {
       "source": "newtalk",
-      "title": "不只防北韓！美韓軍事部署升級 「這2國」介入朝鮮半島衝突也納演練",
-      "url": "https://newtalk.tw/news/view/2026-12-04/1075487"
+      "title": "太空軍備競賽升溫！路透揭中國秘密測試「天基武器」 美國高度警戒",
+      "url": "https://newtalk.tw/news/view/2026-12-05/1075519"
      }
     ]
    },
    "debug": {
-    "rank": 5,
+    "rank": 3,
     "families": [
      "newtalk"
     ],
@@ -303,157 +207,163 @@
    }
   },
   {
-   "start": 59.45,
-   "end": 73.78,
-   "category": "conflict",
-   "label": "紛争 · ロシア",
-   "country": "RU",
-   "countries": [
-    "RU"
-   ],
-   "place": {
-    "name": "サロフ",
-    "lon": 43.32,
-    "lat": 54.93
-   },
-   "anim": {
-    "kind": "strike"
-   },
-   "headline": "ロシアの核研究施設で火災、5人死亡",
-   "lines": [
-    {
-     "start": 59.45,
-     "sub": "",
-     "text": "ロシア中部ニジニノヴゴロド州のサロフにある核研究センターで火災があり、従業員5人が死亡したと、地元の緊急当局が発表しました。"
-    },
-    {
-     "start": 68.31,
-     "sub": "",
-     "text": "この施設は核兵器の開発と研究を行っており、当局は周辺に脅威はないとしています。"
-    }
-   ],
-   "sources": {
-    "count": 9,
-    "countries": 8,
-    "names": [
-     "英国公共放送 国際",
-     "ガーディアン ロシア",
-     "中央通訊社"
-    ],
-    "items": [
-     {
-      "source": "bbc",
-      "title": "Five killed in explosion at Russian nuclear centre, officials say",
-      "url": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo"
-     },
-     {
-      "source": "guardian-russia",
-      "title": "Five killed in fire at Russian nuclear research centre",
-      "url": "https://www.theguardian.com/world/2026/dec/04/russian-nuclear-research-centre-serious-incident"
-     },
-     {
-      "source": "cna-intl",
-      "title": "俄核研究中心火警釀5死 起火原因調查中",
-      "url": "https://www.cna.com.tw/news/aopl/202612040261.aspx"
-     },
-     {
-      "source": "thehindu",
-      "title": "Emergency at Russia's main nuclear research centre leaves five dead",
-      "url": "https://www.thehindu.com/news/international/emergency-at-russias-main-nuclear-research-centre-leaves-five-dead/article71776566.ece"
-     },
-     {
-      "source": "meduza",
-      "title": "Five killed in fire at Russia’s largest nuclear weapons center",
-      "url": "https://meduza.io/en/news/2026/12/04/five-killed-in-fire-at-russia-s-largest-nuclear-weapons-center"
-     },
-     {
-      "source": "kyivindependent",
-      "title": "'Serious' incident at Russian nuclear research facility kills 5, authorities say",
-      "url": "https://kyivindependent.com/breaking-5-dead-after-serious-incident-at-russian-nuclear-research-facility/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "aj",
-     "bbc",
-     "cna-tw",
-     "guardian",
-     "kyivindependent",
-     "meduza",
-     "moscowtimes",
-     "ru-state",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 74.68,
-   "end": 87.89,
+   "start": 36.58,
+   "end": 49.92,
    "category": "military",
-   "label": "軍事 · リトアニア",
-   "country": "LT",
+   "label": "軍事 · 台湾",
+   "country": "TW",
    "countries": [
-    "LT",
-    "RU"
+    "TW",
+    "CN"
    ],
    "place": {
-    "name": "カリーニングラード",
-    "lon": 20.51,
-    "lat": 54.71
+    "name": "台湾海峡",
+    "lon": 119.5,
+    "lat": 24.5
    },
    "anim": {
-    "kind": "alert"
+    "kind": "aircraft"
    },
-   "headline": "リトアニア、国境への増派を中止",
+   "headline": "台湾周辺で中国軍の航空機と艦艇9隻が活動",
    "lines": [
     {
-     "start": 74.68,
+     "start": 36.58,
      "sub": "",
-     "text": "リトアニアのカウナス国防相は、ロシアのカリーニングラード州境への部隊の追加派遣を、12月1日付で取りやめたと明らかにしました。"
+     "text": "台湾の国防部は、中国軍の航空機と艦艇9隻、公務船1隻が台湾の周辺で活動したと発表しました。"
     },
     {
-     "start": 83.28,
+     "start": 44.24,
      "sub": "",
-     "text": "ロシアは、欧州諸国が同州の封鎖と併合を企てていると主張しています。"
+     "text": "国防部は、中国軍が「戦備警戒の巡航」と称して戦闘機や爆撃機などを出したとしています。"
     }
    ],
    "sources": {
     "count": 3,
-    "countries": 3,
+    "countries": 1,
     "names": [
-     "キーウ・インディペンデント",
-     "メドゥーザ 英語版",
-     "タス通信"
+     "新頭殼",
+     "中央広播電台",
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "kyivindependent",
-      "title": "Lithuania suspends additional troop deployments along Kaliningrad border",
-      "url": "https://kyivindependent.com/lithuania-suspends-additional-troop-deployments-along-kaliningrad-border/"
+      "source": "newtalk",
+      "title": "中共33機艦船台海周邊活動 國軍嚴密監控應處",
+      "url": "https://newtalk.tw/news/view/2026-12-05/1075520"
      },
      {
-      "source": "meduza",
-      "title": "Lithuania suspends deployment of additional troops to the Kaliningrad border",
-      "url": "https://meduza.io/en/news/2026/12/04/lithuania-suspends-deployment-of-additional-troops-to-the-kaliningrad-border"
+      "source": "rti",
+      "title": "[政治] 中共33機艦船台海周邊活動 國軍嚴密監控應處",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1055713"
      },
      {
-      "source": "tass",
-      "title": "Lithuania suspends troop redeployment to border with Kaliningrad Region: what is known",
-      "url": "https://tass.com/world/2229489"
+      "source": "cna",
+      "title": "中共33機艦船台海周邊活動 國軍嚴密監控應處",
+      "url": "https://www.cna.com.tw/news/aipl/202612050032.aspx"
      }
     ]
    },
    "debug": {
-    "rank": 7,
+    "rank": 4,
     "families": [
-     "kyivindependent",
-     "meduza",
-     "ru-state"
+     "cna-tw",
+     "newtalk",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": [
+     {
+      "class": "aircraft",
+      "values": {
+       "13": [
+        "newtalk",
+        "rti"
+       ],
+       "15": [
+        "newtalk",
+        "rti"
+       ],
+       "18": [
+        "cna-tw",
+        "newtalk",
+        "rti"
+       ],
+       "19": [
+        "newtalk",
+        "rti"
+       ],
+       "20": [
+        "newtalk",
+        "rti"
+       ],
+       "23": [
+        "cna-tw",
+        "newtalk",
+        "rti"
+       ],
+       "33": [
+        "cna-tw",
+        "newtalk",
+        "rti"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "start": 50.82,
+   "end": 59.38,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "US"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "台湾への武器売却、トランプ氏が決定へ",
+   "lines": [
+    {
+     "start": 50.82,
+     "sub": "",
+     "text": "トランプ大統領は12月4日、台湾への140億ドルの武器売却について「決定する」と述べました。"
+    },
+    {
+     "start": 57.39,
+     "sub": "",
+     "text": "決定の時期は明らかにしていません。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "中央通訊社",
+     "中央広播電台"
+    ],
+    "items": [
+     {
+      "source": "focustaiwan",
+      "title": "Trump says decision will be made on US$14 billion Taiwan arms sale",
+      "url": "https://focustaiwan.tw/politics/202612050004"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 對台140億美元軍售案 川普：將作出決定",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1055717"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "cna-tw",
+     "rti"
     ],
     "notes": [],
     "tries": [],
@@ -461,51 +371,156 @@
    }
   },
   {
-   "start": 88.79,
-   "end": 99.33,
+   "start": 60.28,
+   "end": 69.38,
    "category": "military",
-   "label": "軍事 · 北欧との国境",
-   "country": "RU",
+   "label": "軍事 · 尖閣諸島",
+   "country": "JP",
    "countries": [
-    "RU",
-    "FI",
-    "NO"
+    "JP",
+    "RU"
    ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
+   "place": {
+    "name": "尖閣諸島",
+    "lon": 123.47,
+    "lat": 25.75
    },
-   "headline": "ロシア、北欧国境近くで軍事施設拡充",
+   "anim": {
+    "kind": "aircraft"
+   },
+   "headline": "ロシア軍ヘリが尖閣周辺を飛行、空自が緊急発進",
    "lines": [
     {
-     "start": 88.79,
+     "start": 60.28,
      "sub": "",
-     "text": "ロイターは、ロシアがフィンランドやノルウェーとの国境近くで、軍事施設を拡充していると報じました。"
+     "text": "ロシア軍の艦艇から飛び立ったヘリコプターが尖閣諸島の近くを飛行し、日本は戦闘機を緊急発進させました。"
     },
     {
-     "start": 94.84,
+     "start": 67.23,
      "sub": "",
-     "text": "衛星画像と研究者の分析から、5か所で建設の動きがあるとしています。"
+     "text": "こうした飛行は10年以上ぶりです。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "メドゥーザ 英語版"
+     "ジャパンタイムズ"
     ],
     "items": [
      {
-      "source": "meduza",
-      "title": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites",
-      "url": "https://meduza.io/en/news/2026/12/04/russia-expands-military-infrastructure-near-the-borders-with-finland-and-norway-with-signs-of-construction-at-five-sites"
+      "source": "japantimes",
+      "title": "Japan scrambles fighter jets after Russian military helicopter flight near Senkakus",
+      "url": "https://www.japantimes.co.jp/news/2026/12/05/japan/japan-russia-helicopter-senkaku/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "japantimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 70.28,
+   "end": 82.83,
+   "category": "conflict",
+   "label": "紛争 · エストニア",
+   "country": "EE",
+   "countries": [
+    "EE",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "仏英軍、エストニアでロシアの攻撃を想定した演習",
+   "lines": [
+    {
+     "start": 70.28,
+     "sub": "",
+     "text": "フランス24によると、NATO加盟国のフランスと英国が、ロシアの攻撃を想定した軍事演習をエストニアで行いました。"
+    },
+    {
+     "start": 78.19,
+     "sub": "",
+     "text": "エストニアは数日前、ロシアとの国境の検問所3か所を閉鎖していました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "フランス24"
+    ],
+    "items": [
+     {
+      "source": "f24",
+      "title": "French-British military exercises in Estonia test NATO's readiness for Russian attack",
+      "url": "https://www.france24.com/en/is-nato-ready-for-a-russian-attack-on-estonia-military-exercises-on-the-border"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "france24"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 83.73,
+   "end": 92.82,
+   "category": "military",
+   "label": "軍事 · ロシア",
+   "country": "RU",
+   "countries": [
+    "RU",
+    "FI"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "ロシア、フィンランド近くの軍事拠点を拡張",
+   "lines": [
+    {
+     "start": 83.73,
+     "sub": "",
+     "text": "衛星画像によると、ロシアはフィンランド近くの複数の軍事拠点を急速に拡張しました。"
+    },
+    {
+     "start": 89.75,
+     "sub": "",
+     "text": "フィンランドとスウェーデンがNATOに加盟して以降の動きです。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "ジャパンタイムズ"
+    ],
+    "items": [
+     {
+      "source": "japantimes",
+      "title": "Russia expands military sites near Finland as tensions with Europe mount",
+      "url": "https://www.japantimes.co.jp/news/2026/12/05/world/russia-military-finland-analysis/"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "meduza"
+     "japantimes"
     ],
     "notes": [],
     "tries": [],
@@ -519,27 +534,30 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.06,
-   "scriptSec": 0.0,
-   "audioSec": 19.6,
-   "totalSec": 21.1
+   "clusterSec": 0.03,
+   "scriptSec": 0.1,
+   "audioSec": 30.5,
+   "totalSec": 31.5
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "タイワ'ンノ/コク'ボオブワ、チュウゴク'グンノ/セントオ'キヤ/バクゲキ'キガ/_シュツドオシ'、イチ'ブガ/チュウカンセンオ'/コエテ'/タイワ'ンノ/クウイキニ'/シンニュウ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "0.1": "チュ'ウゴクノ/カンテエト'/レンケエ'/_シタ'/レンゴオセンビケ'エジュント/ショオス'ル/ウゴキ'ダト、コク'ボオブワ/セツメエ'/_シテ'/イマ'_ス",
-   "1.0": "_ストレ'エツ/タ'イムズワ、チュ'ウゴクガ/エエセエヘ'エキオ/ミサ'イルニ/ムケテ'/ハッシャ'/スル'、ゼンレエノ'/ナ'イ/ウ'チュウデノ/_シケ'ンオ/オコナッタ'ト/カンケエシャノ'/ハナシ'ト/_シテ'/_ツタエマ'_シタ",
-   "2.0": "ベエカ'イグンノ/センモンホ'オドオニ/ヨルト'、ク'ウボ/ジョ'オジ/ワシ'ントント/カンサイ'キ/ブ'タイガ、ゴエエノ'/_クチ_クカント'/トモニ'/ミナミシナ'カイデ/カツドオ'/_シテ'/イマ'_ス",
-   "3.0": "カンコク'グンワ、_キタチョオセ'ンノ/ハツ'ノ/ゲンシリョ_クセンスイカンガ'/ケンゾオノ'/サイシュウダ'ンカイニ/ア'ルト/アキ'ラカニ/シマ'_シタ",
-   "3.1": "レンゴオニュ'ウスニ/ヨルト'、グ'ンノ/ジョオホオト'オキョクワ、ガイカンノ'/ウエデワ'/ケンゾオガ'/オワル'/ダンカイニ'/ハ'イッタト/スイテエ'/_シテ'/イマ'_ス",
-   "4.0": "ザイ'カンベエグンノ/ブランソンシレエ'カンワ、チュ'ウゴクヤ/ロ'シアガ/チョオセンハ'ントオノ/フンソオニ'/カイニュウ'/スル'/ジ'タイニ/ソナエ'、ベエ'カンガ/キョオドオノ'/タイオオチ'イムオ/モオケ'タト/ノベマ'_シタ",
-   "5.0": "ロ'シア/チュウブ'/ニジニノブゴロド'シュウノ/サロ'フニ/ア'ル/カ_クケンキュウセ'ンタアデ/カサイガ'/ア'リ、ジュウギョオ'イン/ゴ'ニンガ/シボオ'/_シタ'ト、ジモトノ'/キンキュウ'/ト'オキョクガ/ハッピョオ'/シマ'_シタ",
-   "5.1": "コノ'/シ'セツワ/カ_クヘ'エキノ/カイハ_ツト'/ケンキュウオ'/イッテ'/オ'リ、ト'オキョクワ/シュウヘンニ'/キョ'オイワ/ナ'イト/_シテ'/イマ'_ス",
-   "6.0": "リトアニアノ'/カウナ_スコクボオ'ショオワ、ロ'シアノ/カリイニングラアド'シュウ/サカ'イエノ/ブ'タイノ/ツイカハ'ケンオ、ジュウニガツ'/ツイタチズケデ'/トリヤメ'タト/アキ'ラカニ/シマ'_シタ",
-   "6.1": "ロ'シアワ、オオシュウショ'コクガ/ドオ'シュウノ/フウサト'/ヘエゴオオ'/クワダテ'テ/イルト'/_シュチョオ'/_シテ'/イマ'_ス",
-   "7.0": "ロ'イタアワ、ロ'シアガ/フィ'ンランドヤ/ノルウェ'エトノ/コッキョオ'/チ'カクデ、グンジシ'セツオ/カクジュウ'/_シテ'/イルト'/ホオジマ'_シタ",
-   "7.1": "エエセエガ'ゾオト/ケンキュウシャノ'/ブンセ_キカラ'、ゴカ'ショデ/ケンセツノ'/ウゴキ'ガ/ア'ルト/_シテ'/イマ'_ス",
+   "0.0": "フィ'リピンノ/カイガンケエビタイワ'、チュウゴ_クカイケイキョクノ'/フ'ネガ/ジュンシ'センニ/ホオスイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "0.1": "チュウゴ_クカイケイキョクワ'、チョオサ'センニ/_チカズ'イタ/フ'ネニ/ホオスイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "1.0": "チュウゴ_クカイケイキョクノ'/フ'ネ/ニ'セキガ、センカク'ショトオノ/オキアイデ'/ニッポ'ンノ/リョオカイニ'/シンニュウ'/シマ'_シタ",
+   "1.1": "カイジョオホアンホ'ンブワ、ケエコ_クト'/カンシオ'/ツズケテ'/イマ'_ス",
+   "2.0": "ロイタアツ'ウシンワ、チュ'ウゴクガ/ジュウガツ'/ゲジュンニ'/エエセエカラ'/ブ'キオ/ハッシャ'/シ'、チジョオカラ'/ウチアゲタ'/ミサ'イルノ/ゲエゲキオ'/ココロミタ'ト/ホオジマ'_シタ",
+   "2.1": "チュ'ウゴクノ/コクエエメ'ディアワ、コノ'/エエセエオ'/カガクジッケン'ヨオト/セツメエ'/_シテ'/イマ'_シタ",
+   "3.0": "タイワ'ンノ/コク'ボオブワ、チュウゴク'グンノ/コオク'ウ_キト/カンテエ'/キュウ'セキ、コオム'セン/イッ'セキガ/タイワ'ンノ/シュウヘンデ'/カツドオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "3.1": "コク'ボオブワ、チュウゴク'グンガ/センビケ'エカイノ/ジュンコオト'/ショ'オ_シテ/セントオ'キヤ/バクゲキ'キナドオ/ダ'_シタト/_シテ'/イマ'_ス",
+   "4.0": "トランプダイト'オリョオワ/ジュウニガツ'/ヨッカ'、タイワ'ンエノ/ヒャクヨンジュウオクド'ルノ/ブキバ'イキャクニ/ツ'イテ/ケッテエ'/スルト'/ノベマ'_シタ",
+   "4.1": "ケッテエノ'/ジ'キワ/アキ'ラカニ/_シテ'/イマセ'ン",
+   "5.0": "ロシア'グンノ/カンテエカラ'/トビタ'ッタ/ヘリコ'_プタアガ/センカク'ショトオノ/チ'カクオ/_ヒコオ'/シ'、ニッポ'ンワ/セントオ'キオ/キンキュウ'/ハッシン'/サセマ'_シタ",
+   "5.1": "コオ_シタ'/_ヒコオワ'/ジュウ'ネン/イジョオブリデ'_ス",
+   "6.0": "フランスニジュウヨンニ'/ヨルト'、ナトオカメエ'コクノ/フラン_スト'/エエコクガ'、ロ'シアノ/コオゲキオ'/ソオテエ'/_シタ'/グンジエ'ンシュウオ/エ_ストニアデ'/オコナイマ'_シタ",
+   "6.1": "エ_ストニアワ'/スウジツ'/マ'エ、ロ'シアトノ/コッキョオノ'/ケンモンショ'/サンカ'ショオ/ヘエサ'/_シテ'/イマ'_シタ",
+   "7.0": "エエセエガ'ゾオニ/ヨルト'、ロ'シアワ/フィンランドチ'カクノ/_フクス'ウノ/グンジキョ'テンオ/キュウソクニ'/カ_クチョオ'/シマ'_シタ",
+   "7.1": "フィ'ンランドト/スウェ'エデンガ/ナ'トオニ/カメエ'/_シテ'/イ'コオノ/ウゴキ'デ_ス",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
