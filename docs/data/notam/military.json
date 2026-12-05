@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T23:43:24Z",
+ "generated_utc": "2026-12-05T00:14:48Z",
  "snapshot": "snapshot-76a8195167842410.json",
  "items": [
   {
@@ -71137,88 +71137,6 @@
    "launch": null
   },
   {
-   "key": "aviation:Y0055/26",
-   "id": "Y0055/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-11-29T00:00:00Z",
-    "end_utc": "2026-12-04T23:59:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        49.1781,
-        142.0831
-       ],
-       [
-        49.1731,
-        142.0672
-       ],
-       [
-        49.1594,
-        142.0217
-       ],
-       [
-        48.9242,
-        142.1414
-       ],
-       [
-        48.9433,
-        142.2142
-       ],
-       [
-        49.1781,
-        142.0831
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "Y0055/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/010/4903N14207E008\r\nA)UHHH B)2611290000 C)2612042359\r\nE)AIRSPACE CLSD WI AREA:\r\n491041N1420459E-491023N1420402E-490934N1420118E-\r\n485527N1420829E-485636N1421251E-491041N1420459E.\r\nF)SFC  G)100M AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y0055/26",
-    "snapshot": "snapshot-76a8195167842410.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:E5445/26",
    "id": "E5445/26",
    "dataset": "aviation",
@@ -77045,7 +76963,7 @@
     "start_utc": "2026-12-05T00:00:00Z",
     "end_utc": "2026-12-06T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0800"
    },
@@ -77108,7 +77026,7 @@
     "start_utc": "2026-12-05T00:00:00Z",
     "end_utc": "2026-12-27T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "05-06 12-13 19-20 26-27 0000-0900"
    },
@@ -77171,7 +77089,7 @@
     "start_utc": "2026-12-05T00:00:00Z",
     "end_utc": "2026-12-10T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -77253,7 +77171,7 @@
     "start_utc": "2026-12-05T00:00:00Z",
     "end_utc": "2026-12-13T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "05 0000-0400, 06 0400-0800, 07 0600-1000, 09 0000-0400, 11\r\n  0600-1000, 13 0200-0600"
    },
