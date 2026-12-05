@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-05T07:42:20Z",
+ "generated_utc": "2026-12-05T09:29:56Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -308,37 +308,14 @@
    },
    "orbit": "低軌道（宇宙ステーションと同じ約41度）",
    "vehicle": {
-    "basis": "site",
-    "candidates": [
-     {
-      "name": "長征2C/2D/4C号",
-      "orbit": "低軌道・太陽同期"
-     },
-     {
-      "name": "長征2F号（有人）",
-      "orbit": "宇宙ステーション（約41度）"
-     },
-     {
-      "name": "快舟1A/11号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "谷神星1号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "朱雀2E/3号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "力箭1号",
-      "orbit": "太陽同期"
-     },
-     {
-      "name": "双曲線1号",
-      "orbit": "太陽同期"
-     }
-    ]
+    "basis": "ll2",
+    "name": "長征4B号",
+    "rocket_ll2": "Long March 4B",
+    "mission": "Long March 4B | Unknown Payload",
+    "orbit": "N/A",
+    "status": "Go",
+    "net_utc": "2026-12-09T23:25:00Z",
+    "pad": "Launch Area 94 (SLS-2 / 603)"
    },
    "notices": [
     {
@@ -645,60 +622,28 @@
  "launch_horizon_days": 7,
  "launches": [
   {
-   "id": "notice:2026-12-09T23:19Z:酒泉",
-   "basis": "notices",
-   "name": null,
-   "rocket": null,
-   "rocket_ja": null,
-   "provider": null,
-   "status": null,
-   "net_utc": null,
+   "id": "ll2:269aaac7-1875-4fd8-88df-dadfdea16c50",
+   "basis": "ll2",
+   "name": "Long March 4B | Unknown Payload",
+   "rocket": "Long March 4B",
+   "rocket_ja": "長征4B号",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "status": "Go",
+   "net_utc": "2026-12-09T23:25:00Z",
    "window_start_utc": "2026-12-09T23:19:00Z",
-   "window_end_utc": "2026-12-09T23:48:00Z",
-   "orbit": "低軌道（宇宙ステーションと同じ約41度）",
-   "mission_type": null,
-   "url": null,
-   "slug": null,
+   "window_end_utc": "2026-12-09T23:41:00Z",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+   "slug": "long-march-4b-unknown-payload",
    "site": {
     "name": "酒泉",
-    "lat": 40.96,
-    "lon": 100.29,
+    "lat": 40.960482,
+    "lon": 100.298059,
     "country": "CN",
     "inland": true,
-    "pad": null
+    "pad": "Launch Area 94 (SLS-2 / 603)"
    },
-   "azimuth_deg": 106.8,
-   "inclination_deg": 43.7,
-   "vehicle_candidates": [
-    {
-     "name": "長征2C/2D/4C号",
-     "orbit": "低軌道・太陽同期"
-    },
-    {
-     "name": "長征2F号（有人）",
-     "orbit": "宇宙ステーション（約41度）"
-    },
-    {
-     "name": "快舟1A/11号",
-     "orbit": "太陽同期"
-    },
-    {
-     "name": "谷神星1号",
-     "orbit": "太陽同期"
-    },
-    {
-     "name": "朱雀2E/3号",
-     "orbit": "太陽同期"
-    },
-    {
-     "name": "力箭1号",
-     "orbit": "太陽同期"
-    },
-    {
-     "name": "双曲線1号",
-     "orbit": "太陽同期"
-    }
-   ],
    "estimated_window": {
     "start_utc": "2026-12-09T23:21:00Z",
     "end_utc": "2026-12-09T23:41:00Z"

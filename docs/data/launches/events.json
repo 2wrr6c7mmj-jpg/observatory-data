@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-05T07:42:20Z",
+ "generated_utc": "2026-12-05T09:29:56Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1042,7 +1042,18 @@
    "country": "CN",
    "azimuth_deg": 106.8,
    "bearing_spread_deg": 4.3,
-   "inclination_deg": 43.7
+   "inclination_deg": 43.7,
+   "recorded_launches": [
+    {
+     "ll2_id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
+     "name": "Long March 4B | Unknown Payload",
+     "status": "Go",
+     "net_utc": "2026-12-09T23:25:00Z",
+     "rocket": "Long March 4B",
+     "orbit": "N/A",
+     "pad": "Launch Area 94 (SLS-2 / 603)"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-10T00:00Z",
@@ -1487,6 +1498,24 @@
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
    "slug": "kuaizhou-11-dear-6-dear-11",
    "event_index": null
+  },
+  {
+   "ll2_id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
+   "name": "Long March 4B | Unknown Payload",
+   "status": "Go",
+   "net_utc": "2026-12-09T23:25:00Z",
+   "rocket": "Long March 4B",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "pad": "Launch Area 94 (SLS-2 / 603)",
+   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "country": "CHN",
+   "lat": 40.960482,
+   "lon": 100.298059,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+   "slug": "long-march-4b-unknown-payload",
+   "event_index": 43
   },
   {
    "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
