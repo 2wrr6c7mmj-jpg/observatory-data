@@ -10186,7 +10186,7 @@
   }
  ],
  "last_run": {
-  "run_utc": "2026-12-05T14:39:44Z",
+  "run_utc": "2026-12-06T14:39:17Z",
   "sites": [
    {
     "site_id": "ZJG",
@@ -10197,7 +10197,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "SYL",
@@ -10208,7 +10208,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "SLP",
@@ -10219,7 +10219,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "QGZ",
@@ -10230,7 +10230,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "ZDH",
@@ -10241,7 +10241,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "QDH",
@@ -10252,7 +10252,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "XSN",
@@ -10263,7 +10263,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "SWS",
@@ -10274,7 +10274,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "QJG",
@@ -10285,7 +10285,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "LSN",
@@ -10296,7 +10296,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "XMN",
@@ -10307,7 +10307,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "STU",
@@ -10318,7 +10318,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "MAW",
@@ -10329,7 +10329,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "PDG",
@@ -10340,7 +10340,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "NDS",
@@ -10351,7 +10351,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "DXE",
@@ -10362,7 +10362,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "BHI",
@@ -10373,7 +10373,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "XCD",
@@ -10384,7 +10384,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "LYG",
@@ -10395,7 +10395,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "JMN",
@@ -10406,7 +10406,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "HPU",
@@ -10417,18 +10417,18 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 968.24
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "HKG",
     "lookback_days": 6,
     "catalog_items": 1,
     "acquisitions": 1,
-    "new": 1,
-    "counted": 1,
+    "new": 0,
+    "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 967.91
+    "budget_left_pu": 967.86
    },
    {
     "site_id": "WHI",
@@ -10439,7 +10439,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 967.91
+    "budget_left_pu": 967.86
    }
   ],
   "s2": [
@@ -10478,10 +10478,10 @@
    },
    {
     "site_id": "QGZ",
-    "days": 0,
+    "days": 1,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -10489,21 +10489,21 @@
    },
    {
     "site_id": "ZDH",
-    "days": 1,
-    "clear": 0,
-    "cloudy": 1,
-    "skipped": 0,
-    "deferred": 0,
-    "errors": 0,
-    "processing_units": 0.014,
-    "requests": 2
-   },
-   {
-    "site_id": "QDH",
     "days": 0,
     "clear": 0,
     "cloudy": 0,
     "skipped": 0,
+    "deferred": 0,
+    "errors": 0,
+    "processing_units": 0.0,
+    "requests": 1
+   },
+   {
+    "site_id": "QDH",
+    "days": 1,
+    "clear": 0,
+    "cloudy": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -10511,28 +10511,6 @@
    },
    {
     "site_id": "XSN",
-    "days": 1,
-    "clear": 0,
-    "cloudy": 1,
-    "skipped": 0,
-    "deferred": 0,
-    "errors": 0,
-    "processing_units": 0.008,
-    "requests": 2
-   },
-   {
-    "site_id": "SWS",
-    "days": 1,
-    "clear": 0,
-    "cloudy": 1,
-    "skipped": 0,
-    "deferred": 0,
-    "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
-   },
-   {
-    "site_id": "QJG",
     "days": 0,
     "clear": 0,
     "cloudy": 0,
@@ -10543,11 +10521,33 @@
     "requests": 1
    },
    {
-    "site_id": "LSN",
+    "site_id": "SWS",
     "days": 0,
     "clear": 0,
     "cloudy": 0,
     "skipped": 0,
+    "deferred": 0,
+    "errors": 0,
+    "processing_units": 0.0,
+    "requests": 1
+   },
+   {
+    "site_id": "QJG",
+    "days": 1,
+    "clear": 0,
+    "cloudy": 0,
+    "skipped": 1,
+    "deferred": 0,
+    "errors": 0,
+    "processing_units": 0.0,
+    "requests": 1
+   },
+   {
+    "site_id": "LSN",
+    "days": 1,
+    "clear": 0,
+    "cloudy": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -10566,14 +10566,14 @@
    },
    {
     "site_id": "STU",
-    "days": 0,
+    "days": 1,
     "clear": 0,
-    "cloudy": 0,
+    "cloudy": 1,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.0,
-    "requests": 1
+    "processing_units": 0.008,
+    "requests": 2
    },
    {
     "site_id": "MAW",
@@ -10588,14 +10588,14 @@
    },
    {
     "site_id": "PDG",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "NDS",
@@ -10610,43 +10610,43 @@
    },
    {
     "site_id": "DXE",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "BHI",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "XCD",
     "days": 1,
     "clear": 0,
-    "cloudy": 1,
-    "skipped": 0,
+    "cloudy": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "LYG",
-    "days": 0,
+    "days": 1,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -10697,16 +10697,16 @@
     "requests": 1
    }
   ],
-  "s2_requests": 30,
-  "s2_processing_units": 0.048,
-  "requests": 54,
-  "processing_units": 0.378,
+  "s2_requests": 24,
+  "s2_processing_units": 0.008,
+  "requests": 47,
+  "processing_units": 0.008,
   "pu_source": "header",
-  "scenes": 1,
-  "month_pu_before": 31.759,
+  "scenes": 0,
+  "month_pu_before": 32.137,
   "month_pu_cap": 1000.0
  },
- "updated_utc": "2026-12-05T14:39:44Z",
+ "updated_utc": "2026-12-06T14:39:17Z",
  "series_breaks": [
   {
    "site_id": "ZJG",
