@@ -111,6 +111,99 @@
     }
    },
    "rv_s": 120.0
+  },
+  {
+   "area": "HKS",
+   "acquired_utc": "2026-12-04T10:24:50Z",
+   "platform": "sentinel-1d",
+   "relative_orbit": 113,
+   "orbit_direction": "ascending",
+   "recorded_window_utc": [
+    "2026-12-04T10:13:52Z",
+    "2026-12-04T10:44:56Z"
+   ],
+   "evaluated_utc": "2026-12-06T01:21:31Z",
+   "status": "evaluated",
+   "t_center_utc": "2026-12-04T10:24:55Z",
+   "osm_obstacles": true,
+   "ais": {
+    "ships_with_positions": 134,
+    "ships_usable": 85,
+    "ships_reference": 3,
+    "excluded": {
+     "no_length": 46,
+     "stale": 49,
+     "motion_unknown": 0,
+     "outside_seen": 2,
+     "near_coast": 34,
+     "static": 0
+    },
+    "messages": 546
+   },
+   "candidates": {
+    "n": 50,
+    "n_v2": 50,
+    "by_ais": {
+     "200": {
+      "matched": 1,
+      "unmatched": 16,
+      "no_ais_coverage": 33
+     },
+     "300": {
+      "matched": 3,
+      "unmatched": 14,
+      "no_ais_coverage": 33
+     }
+    }
+   },
+   "detection": {
+    "v1": {
+     "200": {
+      "ge100": {
+       "n": 1,
+       "hit": 0
+      },
+      "50_100": {
+       "n": 1,
+       "hit": 0
+      }
+     },
+     "300": {
+      "ge100": {
+       "n": 1,
+       "hit": 0
+      },
+      "50_100": {
+       "n": 1,
+       "hit": 0
+      }
+     }
+    },
+    "v2": {
+     "200": {
+      "ge100": {
+       "n": 1,
+       "hit": 0
+      },
+      "50_100": {
+       "n": 1,
+       "hit": 0
+      }
+     },
+     "300": {
+      "ge100": {
+       "n": 1,
+       "hit": 0
+      },
+      "50_100": {
+       "n": 1,
+       "hit": 0
+      }
+     }
+    }
+   },
+   "length_diff_m": {},
+   "rv_s": 120.0
   }
  ]
 }

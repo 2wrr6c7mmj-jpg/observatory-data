@@ -1,46 +1,46 @@
 {
  "version": "ais-eval-1",
- "passes_evaluated": 1,
+ "passes_evaluated": 2,
  "passes_not_evaluated": 0,
  "detection": {
   "v1": {
    "200": {
     "ge100": {
-     "n": 1,
+     "n": 2,
      "hit": 1,
-     "rate": 1.0,
+     "rate": 0.5,
      "ci95": [
-      0.207,
-      1.0
+      0.095,
+      0.905
      ]
     },
     "50_100": {
-     "n": 4,
+     "n": 5,
      "hit": 1,
-     "rate": 0.25,
+     "rate": 0.2,
      "ci95": [
-      0.046,
-      0.699
+      0.036,
+      0.624
      ]
     }
    },
    "300": {
     "ge100": {
-     "n": 1,
+     "n": 2,
      "hit": 1,
-     "rate": 1.0,
+     "rate": 0.5,
      "ci95": [
-      0.207,
-      1.0
+      0.095,
+      0.905
      ]
     },
     "50_100": {
-     "n": 4,
+     "n": 5,
      "hit": 1,
-     "rate": 0.25,
+     "rate": 0.2,
      "ci95": [
-      0.046,
-      0.699
+      0.036,
+      0.624
      ]
     }
    }
@@ -48,41 +48,41 @@
   "v2": {
    "200": {
     "ge100": {
-     "n": 1,
+     "n": 2,
      "hit": 1,
-     "rate": 1.0,
+     "rate": 0.5,
      "ci95": [
-      0.207,
-      1.0
+      0.095,
+      0.905
      ]
     },
     "50_100": {
-     "n": 4,
+     "n": 5,
      "hit": 1,
-     "rate": 0.25,
+     "rate": 0.2,
      "ci95": [
-      0.046,
-      0.699
+      0.036,
+      0.624
      ]
     }
    },
    "300": {
     "ge100": {
-     "n": 1,
+     "n": 2,
      "hit": 1,
-     "rate": 1.0,
+     "rate": 0.5,
      "ci95": [
-      0.207,
-      1.0
+      0.095,
+      0.905
      ]
     },
     "50_100": {
-     "n": 4,
+     "n": 5,
      "hit": 1,
-     "rate": 0.25,
+     "rate": 0.2,
      "ci95": [
-      0.046,
-      0.699
+      0.036,
+      0.624
      ]
     }
    }
@@ -99,17 +99,17 @@
   }
  },
  "candidates": {
-  "n": 213,
+  "n": 263,
   "by_ais": {
    "200": {
-    "matched": 4,
-    "unmatched": 35,
-    "no_ais_coverage": 174
+    "matched": 5,
+    "unmatched": 51,
+    "no_ais_coverage": 207
    },
    "300": {
-    "matched": 5,
-    "unmatched": 34,
-    "no_ais_coverage": 174
+    "matched": 8,
+    "unmatched": 48,
+    "no_ais_coverage": 207
    }
   }
  },
@@ -117,5 +117,5 @@
   "min_n_to_show": 20,
   "note": "show 'rate (n)' only when n >= min_n_to_show; the rate is for HKS at 40 m, ocean-monitor-1 candidates, within the radius; ships not covered by the AIS receivers are not in n"
  },
- "updated_utc": "2026-11-04T00:29:59Z"
+ "updated_utc": "2026-12-06T01:21:32Z"
 }
