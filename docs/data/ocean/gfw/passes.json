@@ -725,7 +725,7 @@
   {
    "area": "MYK",
    "acquired_utc": "2026-11-27T09:44:01Z",
-   "checked_utc": "2026-12-05T12:38:24Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
    "gfw_cells_ais": 0,
    "gfw_cells_no_ais": 0,
    "status": "waiting",
@@ -764,7 +764,7 @@
   {
    "area": "BASHI",
    "acquired_utc": "2026-11-27T21:51:22Z",
-   "checked_utc": "2026-12-05T12:38:24Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
    "gfw_cells_ais": 8,
    "gfw_cells_no_ais": 2,
    "status": "done",
@@ -779,7 +779,7 @@
   {
    "area": "TSS",
    "acquired_utc": "2026-11-27T21:51:22Z",
-   "checked_utc": "2026-12-05T12:38:24Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
    "gfw_cells_ais": 59,
    "gfw_cells_no_ais": 17,
    "status": "done",
@@ -794,7 +794,7 @@
   {
    "area": "OKI",
    "acquired_utc": "2026-11-29T09:28:04Z",
-   "checked_utc": "2026-12-05T12:38:24Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
    "gfw_cells_ais": 52,
    "gfw_cells_no_ais": 39,
    "status": "done",
@@ -809,7 +809,7 @@
   {
    "area": "TSW",
    "acquired_utc": "2026-11-29T10:16:49Z",
-   "checked_utc": "2026-12-05T12:38:24Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
    "gfw_cells_ais": 107,
    "gfw_cells_no_ais": 16,
    "status": "done",
@@ -820,6 +820,51 @@
    "B_no_ais": 1,
    "B_none": 11,
    "first_done_utc": "2026-12-05T12:38:24Z"
+  },
+  {
+   "area": "TSM",
+   "acquired_utc": "2026-12-01T10:00:27Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
+   "gfw_cells_ais": 154,
+   "gfw_cells_no_ais": 65,
+   "status": "done",
+   "A_ais": 46,
+   "A_no_ais": 3,
+   "A_none": 2,
+   "B_ais": 18,
+   "B_no_ais": 5,
+   "B_none": 44,
+   "first_done_utc": "2026-12-06T12:38:21Z"
+  },
+  {
+   "area": "TSN",
+   "acquired_utc": "2026-12-01T10:00:27Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
+   "gfw_cells_ais": 341,
+   "gfw_cells_no_ais": 173,
+   "status": "done",
+   "A_ais": 111,
+   "A_no_ais": 8,
+   "A_none": 6,
+   "B_ais": 87,
+   "B_no_ais": 34,
+   "B_none": 32,
+   "first_done_utc": "2026-12-06T12:38:21Z"
+  },
+  {
+   "area": "TWN",
+   "acquired_utc": "2026-12-01T10:00:27Z",
+   "checked_utc": "2026-12-06T12:38:21Z",
+   "gfw_cells_ais": 307,
+   "gfw_cells_no_ais": 56,
+   "status": "done",
+   "A_ais": 42,
+   "A_no_ais": 13,
+   "A_none": 1,
+   "B_ais": 102,
+   "B_no_ais": 10,
+   "B_none": 5,
+   "first_done_utc": "2026-12-06T12:38:21Z"
   }
  ]
 }
