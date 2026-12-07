@@ -49,3 +49,4 @@ run_utc,requests,processing_units,pu_source,scenes,s2_requests,s2_processing_uni
 2026-12-04T06:16:08Z,52,3.102,header,2,27,1.141
 2026-12-05T14:39:44Z,54,0.378,header,1,30,0.048
 2026-12-06T14:39:17Z,47,0.008,header,0,24,0.008
+2026-12-07T17:22:21Z,64,12.701,header,6,35,4.595
