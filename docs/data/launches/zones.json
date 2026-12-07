@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T12:21:46Z",
+ "generated_utc": "2026-12-07T14:17:55Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -701,32 +701,152 @@
    ]
   },
   {
-   "id": "2026-12-17T02:00Z:種子島",
-   "window_start_utc": "2026-12-17T02:00Z",
-   "window_end_utc": "2026-12-22T06:00Z",
+   "id": "2026-12-14T07:18Z:文昌",
+   "window_start_utc": "2026-12-14T07:18Z",
+   "window_end_utc": "2026-12-14T07:48Z",
    "site": {
-    "name": "種子島",
-    "lat": 30.4,
-    "lon": 130.97,
-    "country": "JP",
+    "name": "文昌",
+    "lat": 19.61,
+    "lon": 110.95,
+    "country": "CN",
     "method": "nearest-only",
-    "distance_km": 475
+    "distance_km": 1464
    },
    "orbit": null,
    "vehicle": {
     "basis": "site",
     "candidates": [
      {
-      "name": "H3",
-      "orbit": "太陽同期・静止遷移"
+      "name": "長征5号",
+      "orbit": "低軌道・静止遷移・月惑星"
      },
      {
-      "name": "H-IIA",
-      "orbit": "太陽同期・静止遷移"
+      "name": "長征7号/7A号",
+      "orbit": "低軌道・静止遷移"
+     },
+     {
+      "name": "長征8号/8A号",
+      "orbit": "低軌道・太陽同期"
+     },
+     {
+      "name": "長征12号",
+      "orbit": "低軌道（千帆などの通信衛星群）"
      }
     ]
    },
    "notices": [
+    {
+     "key": "aviation:B6480/26",
+     "id": "B6480/26",
+     "dataset": "aviation",
+     "kind": "fall",
+     "issuer": "フィリピン（航空当局 RPHI）",
+     "country": "PH",
+     "start_utc": "2026-12-14T07:18:00Z",
+     "end_utc": "2026-12-14T07:48:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        9.2667,
+        118.95
+       ],
+       [
+        9.4667,
+        119.2167
+       ],
+       [
+        8.95,
+        119.6
+       ],
+       [
+        8.75,
+        119.3333
+       ],
+       [
+        9.2667,
+        118.95
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "B6480/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\r\nA) RPHI B) 2612140718 C) 2612140748\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n091600N 1185700E - \r\n092800N 1191300E - \r\n085700N 1193600E - \r\n084500N 1192000E - \r\n091600N 1185700E\r\n(27NM SOUTHEAST OF RPVP).\r\nF) SFC G) UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16T23:45Z:related",
+   "window_start_utc": "2026-12-16T23:45Z",
+   "window_end_utc": "2026-12-23T03:16Z",
+   "site": null,
+   "orbit": null,
+   "vehicle": null,
+   "notices": [
+    {
+     "key": "aviation:P6201/26",
+     "id": "P6201/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-16T23:45:00Z",
+     "end_utc": "2026-12-23T03:16:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        26.3333,
+        151.7
+       ],
+       [
+        26.9833,
+        153.8333
+       ],
+       [
+        27.95,
+        157.85
+       ],
+       [
+        29.45,
+        165
+       ],
+       [
+        28.4,
+        165
+       ],
+       [
+        28.2,
+        163.75
+       ],
+       [
+        27,
+        157.8167
+       ],
+       [
+        27,
+        155
+       ],
+       [
+        26.3167,
+        155
+       ],
+       [
+        25.55,
+        152.2167
+       ],
+       [
+        26.3333,
+        151.7
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6201/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2804N15815E366\r\nA)RJJJ B)2612162345 C)2612230316\r\nD)2345/0316\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 16-23\r\n2026,2345-0316 DLY.\r\n\r\nAREA:\r\n2620N15142E - 2659N15350E - 2757N15751E - 2927N16500E - 2824N16500E -\r\n2812N16345E - 2700N15749E - 2700N15500E - 2619N15500E - 2533N15213E -\r\n2620N15142E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
     {
      "key": "aviation:P6145/26",
      "id": "P6145/26",

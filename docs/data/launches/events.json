@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T12:21:46Z",
+ "generated_utc": "2026-12-07T14:17:55Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1109,21 +1109,40 @@
    "inclination_deg": 90.8
   },
   {
-   "window_start_utc": "2026-12-17T02:00Z",
-   "window_end_utc": "2026-12-22T06:00Z",
+   "window_start_utc": "2026-12-14T07:18Z",
+   "window_end_utc": "2026-12-14T07:48Z",
    "areas": [
+    [
+     9.14,
+     119.21
+    ]
+   ],
+   "notices": [
+    "aviation:B6480/26"
+   ],
+   "method": "nearest-only",
+   "site": "文昌",
+   "country": "CN",
+   "distance_km": 1464
+  },
+  {
+   "window_start_utc": "2026-12-16T23:45Z",
+   "window_end_utc": "2026-12-23T03:16Z",
+   "areas": [
+    [
+     27.316,
+     157.121
+    ],
     [
      26.244,
      129.841
     ]
    ],
    "notices": [
+    "aviation:P6201/26",
     "aviation:P6145/26"
    ],
-   "method": "nearest-only",
-   "site": "種子島",
-   "country": "JP",
-   "distance_km": 475
+   "method": "unaligned"
   }
  ],
  "recorded_launches": [
