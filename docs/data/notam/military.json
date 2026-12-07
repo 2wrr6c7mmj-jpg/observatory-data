@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T05:17:58Z",
+ "generated_utc": "2026-12-07T07:07:36Z",
  "snapshot": "snapshot-c15341bab5a461a0.json",
  "items": [
   {
@@ -1767,7 +1767,7 @@
    },
    "launch": {
     "notice_key": "aviation:P6145/26",
-    "event_index": 45,
+    "event_index": 46,
     "site": "種子島",
     "method": "nearest-only",
     "window_start_utc": "2026-12-17T02:00Z",
@@ -24193,8 +24193,8 @@
     "start_utc": "2026-12-05T07:00:00Z",
     "end_utc": "2026-12-08T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
-    "basis": "period",
+    "status": "active",
+    "basis": "activity-period",
     "periods": [
      {
       "start_utc": "2026-12-05T07:00:00Z",
@@ -24290,8 +24290,8 @@
     "start_utc": "2026-12-05T07:00:00Z",
     "end_utc": "2026-12-08T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
-    "basis": "period",
+    "status": "active",
+    "basis": "activity-period",
     "periods": [
      {
       "start_utc": "2026-12-05T07:00:00Z",
@@ -24885,87 +24885,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "maritime",
     "id": "TW-FA-1380",
-    "snapshot": "snapshot-c15341bab5a461a0.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6093/26",
-   "id": "P6093/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWMLW",
-   "category": "firing",
-   "categories": [
-    "firing",
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "firing",
-     "rule": "firing",
-     "matched": "FRNG"
-    },
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-source",
-     "matched": "SOURCE/JSDF"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-06T22:00:00Z",
-    "end_utc": "2026-12-07T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        35.3125,
-        138.8117
-       ],
-       [
-        35.2947,
-        138.8525
-       ],
-       [
-        35.2903,
-        138.8058
-       ],
-       [
-        35.3125,
-        138.8117
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6093/26 NOTAMN\r\nQ)RJJJ/QWMLW/IV/BO/W/000/091/3518N13850E002\r\nA)RJJJ B)2612062200 C)2612070700\r\nE)FRNG EXER\r\nWEAPON: 120MORTAR\r\nAREA  : BOUNDED BY FLW POINTS\r\n        351845N1384842E - 351741N1385109E -\r\n        351725N1384821E - 351845N1384842E\r\n        R-114(HIGASHIFUJI MANEUVERING AREA)\r\n        (GOTENBA-SHI IN SHIZUOKA)\r\nRMK   : SOURCE/JSDF-G(RJAT)\r\nF)SFC G)9100FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6093/26",
     "snapshot": "snapshot-c15341bab5a461a0.json"
    },
    "launch": null
@@ -46621,7 +46540,7 @@
     "start_utc": "2026-12-07T05:30:00Z",
     "end_utc": "2026-12-08T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0530-0900"
    },
@@ -78391,69 +78310,6 @@
    "launch": null
   },
   {
-   "key": "aviation:D3788/26",
-   "id": "D3788/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRPCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RP",
-     "matched": "QRPCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-07T04:40:00Z",
-    "end_utc": "2026-12-07T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        37.435,
-        126.4583
-       ]
-      ],
-      "radius_m": 5556
-     }
-    ]
-   },
-   "original": {
-    "text": "D3788/26 NOTAMN  \r\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3726N12628E014\r\nA)RKRR B)2612070440 C)2612070700\r\nE)TEMPO PROHIBITED AREA ACT AS FLW:\r\n1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 372606N1262730E\r\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\r\n                 10NM \r\n3. RMK : \r\n - EXC CIV ACFT USING AWY, EMERG MISSION ACFT\r\n - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\r\n - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\r\n   ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\r\n   OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\r\nF)SFC G)UNL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3788/26",
-    "snapshot": "snapshot-c15341bab5a461a0.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3738/26",
    "id": "D3738/26",
    "dataset": "aviation",
@@ -78640,7 +78496,7 @@
     "start_utc": "2026-12-07T05:30:00Z",
     "end_utc": "2026-12-08T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0530-0900"
    },
@@ -78696,88 +78552,6 @@
    "launch": null
   },
   {
-   "key": "aviation:E5581/26",
-   "id": "E5581/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-07T05:45:00Z",
-    "end_utc": "2026-12-07T06:15:00Z",
-    "permanent": false,
-    "status": "upcoming",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        33.1667,
-        124.5014
-       ],
-       [
-        33.1672,
-        125.7661
-       ],
-       [
-        32.3122,
-        125.7633
-       ],
-       [
-        32.1111,
-        125.6789
-       ],
-       [
-        32.1069,
-        124.5094
-       ],
-       [
-        33.1667,
-        124.5014
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "E5581/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/000/170/3238N12508E046\r\nA)RKRR B)2612070545 C)2612070615\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nAREA BOUNDED BY THE FOLLOWING\r\n331000N1243005E-331002N1254558E-321844N1254548E-320640N1254044E-32062\r\n5N1243034E-331000N1243005E\r\nF)SFC G)FL170"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "E5581/26",
-    "snapshot": "snapshot-c15341bab5a461a0.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3750/26",
    "id": "D3750/26",
    "dataset": "aviation",
@@ -78804,7 +78578,7 @@
     "start_utc": "2026-12-07T06:00:00Z",
     "end_utc": "2026-12-12T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "07 0600-0900, 11 12 0400-0900"
    },
@@ -78882,7 +78656,7 @@
     "start_utc": "2026-12-07T06:00:00Z",
     "end_utc": "2026-12-08T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "07 0600-2359, 08 0700-1000"
    },
@@ -86684,7 +86458,14 @@
     "id": "A6387/26",
     "snapshot": "snapshot-c15341bab5a461a0.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:A6387/26",
+    "event_index": 45,
+    "site": "文昌",
+    "method": "aligned",
+    "window_start_utc": "2026-12-11T03:03Z",
+    "window_end_utc": "2026-12-11T03:36Z"
+   }
   },
   {
    "key": "aviation:A6388/26",
@@ -86762,7 +86543,14 @@
     "id": "A6388/26",
     "snapshot": "snapshot-c15341bab5a461a0.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:A6388/26",
+    "event_index": 45,
+    "site": "文昌",
+    "method": "aligned",
+    "window_start_utc": "2026-12-11T03:03Z",
+    "window_end_utc": "2026-12-11T03:36Z"
+   }
   },
   {
    "key": "aviation:Y0121/26",
