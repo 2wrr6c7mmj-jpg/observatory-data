@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1796589363212,
+ "createdAt": 1796675829429,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,101 +14,69 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 107.38,
-  "bytes": 859584
+  "seconds": 109.87,
+  "bytes": 879360
  },
  "counts": {
-  "records": 480,
-  "sources": 53,
-  "clusters": 391,
-  "multiSource": 36
+  "records": 861,
+  "sources": 76,
+  "clusters": 733,
+  "multiSource": 51
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 102.45,
+  "start": 104.94,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 15.77,
-   "category": "military",
-   "label": "軍事 · 中国",
-   "country": "CN",
+   "end": 17.72,
+   "category": "conflict",
+   "label": "紛争 · フィリピン",
+   "country": "PH",
    "countries": [
-    "CN",
-    "US"
+    "PH",
+    "CN"
    ],
    "place": null,
    "anim": {
-    "kind": "alert"
+    "kind": "ship"
    },
-   "headline": "中国、衛星から兵器発射の試験",
+   "headline": "中国海警、比巡視船に放水",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "アメリカのインド太平洋軍のパパロ司令官は、中国が初めて軌道上の衛星から兵器を発射する試験を行ったと述べました。"
+     "text": "フィリピン外務省は、5日に中国海警局の船がフィリピンの巡視船へ放水したとして、中国に抗議したと発表しました。"
     },
     {
      "start": 10.53,
      "sub": "",
-     "text": "ロイター通信は、10月下旬に地上から発射したミサイルの迎撃を試みたと報じました。"
+     "text": "中国海警局は、調査船「探索二号」にフィリピン船が近づいたため、警告や放水の措置を取ったと発表しました。"
     }
    ],
    "sources": {
-    "count": 6,
-    "countries": 4,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "サウスチャイナ・モーニング・ポスト 中国",
-     "新頭殼",
-     "中央広播電台"
+     "GMA ニュース"
     ],
     "items": [
      {
-      "source": "scmp-china",
-      "title": "China’s ‘brazen’ satellite weapon test poses a challenge: US Pacific commander Paparo",
-      "url": "https://www.scmp.com/news/china/military/article/3377024/chinas-brazen-satellite-weapon-test-poses-challenge-us-pacific-commander-paparo"
-     },
-     {
-      "source": "newtalk",
-      "title": "美軍印太司令：中國首度測試太空軌道武器 太空戰爭「面紗已揭開」",
-      "url": "https://newtalk.tw/news/view/2026-12-06/1075600"
-     },
-     {
-      "source": "rti",
-      "title": "[國際] 美軍印太司令：中國公然測試太空武器 揭開太空戰面紗",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1055807"
-     },
-     {
-      "source": "cna-intl",
-      "title": "美軍印太司令：中國公然測試太空武器 揭開太空戰面紗",
-      "url": "https://www.cna.com.tw/news/aopl/202612060017.aspx"
-     },
-     {
-      "source": "japantimes",
-      "title": "China’s ‘brazen’ weapon test lifts veil on space warfare, U.S. Pacific Command chief says",
-      "url": "https://www.japantimes.co.jp/news/2026/12/06/asia-pacific/china-test-space-warfare/"
-     },
-     {
-      "source": "straitstimes",
-      "title": "China’s ‘brazen’ weapon test lifts veil on space warfare, US admiral says",
-      "url": "https://www.straitstimes.com/asia/chinas-brazen-weapon-test-lifts-veil-on-space-warfare-us-admiral-says"
+      "source": "gma",
+      "title": "EU: China's water cannon attack on PH vessel undermines South China Sea stability",
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1011928/eu-china-s-water-cannon-attack-on-ph-vessel-undermines-south-china-sea-stability/story/"
      }
     ]
    },
    "debug": {
     "rank": 1,
     "families": [
-     "cna-tw",
-     "japantimes",
-     "newtalk",
-     "rti",
-     "scmp",
-     "straitstimes"
+     "gma"
     ],
     "notes": [],
     "tries": [],
@@ -116,92 +84,34 @@
    }
   },
   {
-   "start": 16.67,
-   "end": 29.43,
-   "category": "diplomacy",
-   "label": "外交 · フィリピン",
-   "country": "PH",
+   "start": 18.62,
+   "end": 32.28,
+   "category": "military",
+   "label": "軍事 · 尖閣諸島",
+   "country": "JP",
    "countries": [
-    "PH",
+    "JP",
     "CN"
    ],
    "place": {
-    "name": "イロコスノルテ州沖",
-    "lon": 120.5,
-    "lat": 18.2
+    "name": "尖閣諸島",
+    "lon": 123.47,
+    "lat": 25.75
    },
    "anim": {
     "kind": "ship"
    },
-   "headline": "中国海警局の船がフィリピン船に放水",
+   "headline": "中国海警、尖閣周辺で巡航",
    "lines": [
     {
-     "start": 16.67,
+     "start": 18.62,
      "sub": "",
-     "text": "フィリピン外務省は、中国海警局の船がルソン島北部沖でフィリピンの巡視船に放水したとして、中国に外交抗議したと発表しました。"
+     "text": "中国海警局は7日、尖閣諸島周辺の「領海」で海警艦艇が巡航したと発表しました。"
     },
     {
-     "start": 25.31,
+     "start": 24.8,
      "sub": "",
-     "text": "中国側は、放水は正当で抑制的だったと主張しています。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 2,
-    "names": [
-     "ザ・ヒンドゥー 国際",
-     "ジャパンタイムズ"
-    ],
-    "items": [
-     {
-      "source": "thehindu",
-      "title": "China fires water cannon at Philippine vessel in South China Sea",
-      "url": "https://www.thehindu.com/news/international/china-fires-water-cannon-at-philippine-vessel-in-south-china-sea/article71783055.ece"
-     },
-     {
-      "source": "japantimes",
-      "title": "Philippines says China fired water cannon at ship in latest row",
-      "url": "https://www.japantimes.co.jp/news/2026/12/06/asia-pacific/philippines-china-water-cannon/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "japantimes",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 30.33,
-   "end": 42.22,
-   "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
-   "countries": [
-    "TW",
-    "CN"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "台湾周辺で中国軍の艦艇と航空機を確認",
-   "lines": [
-    {
-     "start": 30.33,
-     "sub": "",
-     "text": "台湾国防部は、中国軍の艦艇7隻と公務船1隻、航空機延べ2機を確認したと発表しました。"
-    },
-    {
-     "start": 37.23,
-     "sub": "",
-     "text": "うち1機は中間線を越えて台湾北部の空域に入り、国軍が対処しました。"
+     "text": "日本の第11管区海上保安本部は、5日から2隻が日本の領海に入り、機関砲を搭載していたと発表しました。"
     }
    ],
    "sources": {
@@ -214,18 +124,18 @@
     "items": [
      {
       "source": "rti",
-      "title": "[兩岸] 7艘共艦1艘公務船擾台 國軍監控應處",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1055803"
+      "title": "[國際] 中國海警釣魚台海域驅離日船後 再赴周邊巡航",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1056070"
      },
      {
-      "source": "cna",
-      "title": "7艘共艦1艘公務船擾台 國軍嚴密監控",
-      "url": "https://www.cna.com.tw/news/aipl/202612060015.aspx"
+      "source": "cna-mainland",
+      "title": "中國海警釣魚台海域驅離日船後 再赴周邊巡航",
+      "url": "https://www.cna.com.tw/news/acn/202612070258.aspx"
      }
     ]
    },
    "debug": {
-    "rank": 3,
+    "rank": 2,
     "families": [
      "cna-tw",
      "rti"
@@ -236,116 +146,8 @@
    }
   },
   {
-   "start": 43.12,
-   "end": 56.29,
-   "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
-   "countries": [
-    "TW",
-    "CN"
-   ],
-   "place": {
-    "name": "東沙島",
-    "lon": 116.72,
-    "lat": 20.7
-   },
-   "anim": {
-    "kind": "ship"
-   },
-   "headline": "中国海警局の艦、東沙の制限水域に入る",
-   "lines": [
-    {
-     "start": 43.12,
-     "sub": "",
-     "text": "台湾の海巡署は、中国海警局の「3101」艦がAISを切って東沙諸島の制限水域に入ったと発表しました。"
-    },
-    {
-     "start": 50.76,
-     "sub": "",
-     "text": "海巡署の「台南」が監視と退去の呼びかけを行い、両艦は最短で1海里まで近づきました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "新頭殼"
-    ],
-    "items": [
-     {
-      "source": "newtalk",
-      "title": "（影）中國海警關AIS闖東沙限制水域 台南艦最近僅1浬對峙",
-      "url": "https://newtalk.tw/news/view/2026-12-06/1075662"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 4,
-    "families": [
-     "newtalk"
-    ],
-    "notes": [
-     "読みの表に無い英字: AIS"
-    ],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 57.19,
-   "end": 68.47,
-   "category": "military",
-   "label": "軍事 · 日中の係争海域",
-   "country": "JP",
-   "countries": [
-    "JP",
-    "CN"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "ship"
-   },
-   "headline": "中国海警局、日本の漁船を追い払ったと発表",
-   "lines": [
-    {
-     "start": 57.19,
-     "sub": "",
-     "text": "中国海警局は、日中両国が領有を主張する島々の近くで、日本の漁船を追い払ったと発表しました。"
-    },
-    {
-     "start": 64.26,
-     "sub": "",
-     "text": "海警局は、この漁船が中国の海域に入ったと主張しています。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "ジャパンタイムズ"
-    ],
-    "items": [
-     {
-      "source": "japantimes",
-      "title": "China Coast Guard expels Japanese fishing boat from disputed waters",
-      "url": "https://www.japantimes.co.jp/news/2026/12/06/japan/china-expels-japanese-fishing-boat-senkakus/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 5,
-    "families": [
-     "japantimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 69.37,
-   "end": 78.3,
+   "start": 33.18,
+   "end": 47.24,
    "category": "military",
    "label": "軍事 · 中国",
    "country": "CN",
@@ -353,44 +155,200 @@
     "CN"
    ],
    "place": {
-    "name": "上海",
-    "lon": 121.47,
-    "lat": 31.23
+    "name": "珠海",
+    "lon": 113.58,
+    "lat": 22.27
    },
    "anim": {
     "kind": "none"
    },
-   "headline": "上海の造船所で三胴型の艦を確認",
+   "headline": "中国の航空ショーで艦艇も公開",
    "lines": [
     {
-     "start": 69.37,
+     "start": 33.18,
      "sub": "",
-     "text": "上海の造船所で、三胴型の艦が確認されました。"
+     "text": "中国最大の航空ショーが7日に広東省珠海で始まり、ステルス戦闘機や軍用ドローンが披露されました。"
     },
     {
-     "start": 73.27,
+     "start": 39.87,
      "sub": "",
-     "text": "アメリカの専門メディアは、コンテナ式の兵器とセンサーを載せる無人の艦だと伝えています。"
+     "text": "軍は055型駆逐艦「珠海」を公開し、076型の両用攻撃艦「四川」は近く戦闘序列に加わると述べました。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "ザ・ウォー・ゾーン"
+     "アルジャジーラ"
     ],
     "items": [
      {
-      "source": "twz",
-      "title": "China’s Mysterious Trimaran Is An Ultra-Modular Uncrewed Arsenal Ship (Updated)",
-      "url": "https://www.twz.com/sea/mystery-chinese-trimaran-is-a-stealthy-drone-arsenal-ship-built-around-containerized-weapons"
+      "source": "aj",
+      "title": "China flaunts military hardware in biggest air show",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/china-flaunts-military-hardware-in-biggest-air-show?traffic_source=rss"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "aj"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 48.14,
+   "end": 60.58,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "aircraft"
+   },
+   "headline": "台湾周辺で中国軍艦艇6隻",
+   "lines": [
+    {
+     "start": 48.14,
+     "sub": "",
+     "text": "台湾の国防部は、中国軍の艦艇6隻と公務船2隻、軍用機3機を確認したと発表しました。"
+    },
+    {
+     "start": 54.97,
+     "sub": "",
+     "text": "国防部は、このうち軍用機2機が中間線を越えて北部の空域に入ったと説明しています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "中央広播電台"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[政治] 6艘共艦2艘公務船擾台 國軍嚴密監控",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1055913"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 61.48,
+   "end": 74.1,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "台湾空軍、無人機MQ-9Bを受領",
+   "lines": [
+    {
+     "start": 61.48,
+     "sub": "",
+     "text": "中央社によると、台湾軍は8日、米国製の無人機MQ-9B 2機の接装式を行います。"
+    },
+    {
+     "start": 68.24,
+     "sub": "",
+     "text": "評価と手続きを終えた後は運用に入り、台湾周辺の海空域の監視を強める計画です。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[政治] 空軍首批2架MQ-9B無人機8日接裝 強化海空監偵",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1055933"
+     },
+     {
+      "source": "cna",
+      "title": "空軍首批2架MQ-9B無人機 8日接裝強化海空監偵",
+      "url": "https://www.cna.com.tw/news/aipl/202612070038.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "cna-tw",
+     "rti"
+    ],
+    "notes": [
+     "読みの表に無い英字: MQ-"
+    ],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 75.0,
+   "end": 81.34,
+   "category": "military",
+   "label": "軍事 · 中国・台湾",
+   "country": "CN",
+   "countries": [
+    "CN",
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "中国、無人機空母が就役へ",
+   "lines": [
+    {
+     "start": 75.0,
+     "sub": "",
+     "text": "中国で、台湾での作戦を想定した「無人機空母」が就役へ向かっていると、時事通信が伝えました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "時事通信"
+    ],
+    "items": [
+     {
+      "source": "jiji",
+      "title": "「無人機空母」就役へ 台湾作戦を想定―中国",
+      "url": "https://www.jiji.com/jc/article?k=2026120700660&g=int&m=rss"
      }
     ]
    },
    "debug": {
     "rank": 6,
     "families": [
-     "twz"
+     "jiji"
     ],
     "notes": [],
     "tries": [],
@@ -398,69 +356,49 @@
    }
   },
   {
-   "start": 79.2,
-   "end": 91.12,
-   "category": "diplomacy",
-   "label": "外交 · ロシア",
-   "country": "RU",
+   "start": 82.24,
+   "end": 92.86,
+   "category": "military",
+   "label": "軍事 · 北朝鮮",
+   "country": "KP",
    "countries": [
-    "RU",
-    "US"
+    "KP"
    ],
-   "place": {
-    "name": "ヴヌコヴォ空港",
-    "lon": 37.26,
-    "lat": 55.59
-   },
+   "place": null,
    "anim": {
-    "kind": "aircraft",
-    "from": [
-     24.1,
-     56.95
-    ],
-    "to": [
-     37.26,
-     55.59
-    ]
+    "kind": "none"
    },
-   "headline": "米司法省運航の政府機がモスクワに着陸",
+   "headline": "北朝鮮、軍艦建造へ寄付募る",
    "lines": [
     {
-     "start": 79.2,
+     "start": 82.24,
      "sub": "",
-     "text": "アメリカ司法省が運航する政府機が、ラトビアのリガを出発し、モスクワのヴヌコヴォ空港に着陸しました。"
+     "text": "北朝鮮の国営テレビは、市民が電子的に寄付して軍艦の建造資金に充てる様子を放映しました。"
     },
     {
-     "start": 85.94,
+     "start": 88.51,
      "sub": "",
-     "text": "公式な訪問の発表はなく、ロイター通信によると機体は短時間で離陸しました。"
+     "text": "アルジャジーラは、北朝鮮が海軍の拡張を加速させていると伝えました。"
     }
    ],
    "sources": {
-    "count": 2,
-    "countries": 2,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "モスクワ・タイムズ",
-     "キーウ・インディペンデント"
+     "アルジャジーラ"
     ],
     "items": [
      {
-      "source": "moscowtimes",
-      "title": "U.S.-Registered Government Plane Lands in Moscow Without Announced Visit",
-      "url": "https://www.themoscowtimes.com/2026/12/06/u-s-registered-government-plane-lands-in-moscow-without-announced-visit-a812462"
-     },
-     {
-      "source": "kyivindependent",
-      "title": "US government plane lands briefly in Moscow, no official visit announced",
-      "url": "https://kyivindependent.com/us-government-plane-lands-in-moscow-with-no-visit-publicly-announced-flight-tracking-data-shows/"
+      "source": "aj",
+      "title": "North Korea turns to crowdfunding to finance warship construction",
+      "url": "https://www.aljazeera.com/news/2026/12/7/north-korea-turns-to-crowdfunding-to-finance-warship-construction?traffic_source=rss"
      }
     ]
    },
    "debug": {
     "rank": 7,
     "families": [
-     "kyivindependent",
-     "moscowtimes"
+     "aj"
     ],
     "notes": [],
     "tries": [],
@@ -468,89 +406,53 @@
    }
   },
   {
-   "start": 92.02,
-   "end": 101.55,
-   "category": "conflict",
-   "label": "紛争 · ガザ地区",
-   "country": "PS",
+   "start": 93.76,
+   "end": 104.04,
+   "category": "military",
+   "label": "軍事 · ロシア",
+   "country": "RU",
    "countries": [
-    "PS",
-    "IL"
+    "RU"
    ],
-   "place": {
-    "name": "ガザ市",
-    "lon": 34.47,
-    "lat": 31.52
-   },
+   "place": null,
    "anim": {
-    "kind": "strike"
+    "kind": "alert"
    },
-   "headline": "ハマス軍事部門トップ殺害をイスラエル軍が発表",
+   "headline": "米、放射線偵察機を欧州へ派遣",
    "lines": [
     {
-     "start": 92.02,
+     "start": 93.76,
      "sub": "",
-     "text": "イスラエル軍は、ガザ市への夜間の空爆でハマスの軍事部門のトップを殺害したと発表しました。"
+     "text": "米国は、放射線の偵察機WC-135Rを欧州に派遣しました。"
     },
     {
-     "start": 97.73,
+     "start": 99.31,
      "sub": "",
-     "text": "ハマス側は、ほかに司令官3人も死亡したと明らかにしました。"
+     "text": "メドゥーザは、ロシアの核センターで「異常な状況」があった後の派遣だと伝えています。"
     }
    ],
    "sources": {
-    "count": 7,
-    "countries": 6,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "フランス24",
-     "ザ・ヒンドゥー 国際",
-     "アルジャジーラ"
+     "メドゥーザ 英語版"
     ],
     "items": [
      {
-      "source": "f24",
-      "title": "Israeli military kills chief of Hamas' armed wing in Gaza strike",
-      "url": "https://www.france24.com/en/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike"
-     },
-     {
-      "source": "thehindu",
-      "title": "Israeli strike kills Hamas’ military chief Nafez Sabih in Gaza",
-      "url": "https://www.thehindu.com/news/international/israel-says-it-killed-hamas-military-chief-in-gaza/article71783252.ece"
-     },
-     {
-      "source": "aj",
-      "title": "Israel kills fifth Hamas commander, highlighting Gaza’s ‘ceasefire trap’",
-      "url": "https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone?traffic_source=rss"
-     },
-     {
-      "source": "bbc",
-      "title": "Hamas military chief killed in overnight Gaza strike",
-      "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo"
-     },
-     {
-      "source": "almonitor",
-      "title": "Israel kills Hamas military chief in Gaza",
-      "url": "https://www.al-monitor.com/originals/2026/12/israel-kills-hamas-military-chief-gaza"
-     },
-     {
-      "source": "mee",
-      "title": "Israel says Hamas military commander killed in Gaza airstrike",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-says-hamas-military-commander-killed-gaza-airstrike"
+      "source": "meduza",
+      "title": "US sends radiation reconnaissance plane to Europe after ‘abnormal situation’ at Russian nuclear center",
+      "url": "https://meduza.io/en/news/2026/12/07/us-sends-radiation-reconnaissance-plane-to-europe-after-abnormal-situation-at-russian-nuclear-center"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "aj",
-     "almonitor",
-     "bbc",
-     "france24",
-     "mee",
-     "ru-state",
-     "thehindu"
+     "meduza"
     ],
-    "notes": [],
+    "notes": [
+     "読みの表に無い英字: WC-"
+    ],
     "tries": [],
     "numberConflicts": []
    }
@@ -562,30 +464,29 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.03,
+   "clusterSec": 0.07,
    "scriptSec": 0.1,
-   "audioSec": 33.8,
-   "totalSec": 34.3
+   "audioSec": 35.8,
+   "totalSec": 37.4
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "アメリカノ'/インドタイヘエヨ'オグンノ/パパロシレエ'カンワ、チュ'ウゴクガ/ハジ'メテ/キドオジョオノ'/エエセエカラ'/ヘ'エキオ/ハッシャスル'/_シケ'ンオ/オコナッタ'ト/ノベマ'_シタ",
-   "0.1": "ロイタアツ'ウシンワ、ジュウガツ'/ゲジュンニ'/チジョオカラ'/ハッシャ_シタ'/ミサ'イルノ/ゲエゲキオ'/ココロミタ'ト/ホオジマ'_シタ",
-   "1.0": "フィリピンガイム'ショオワ、チュウゴ_クカイケイキョクノ'/フ'ネガ/ルソントオホクブ'オキデ/フィ'リピンノ/ジュンシ'センニ/ホオスイ_シタト_シテ'、チュ'ウゴクニ/ガイコオコ'オギ/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "1.1": "チュウゴクガワワ'、ホオスイワ'/セエトオデ'/ヨ_クセエ'テキダッタト/_シュチョオ_シテ'/イマ'_ス",
-   "2.0": "タイワ'ンコクボオブワ、チュウゴク'グンノ/カンテエ'/ナナ'セ_キト/コオム'セン/イッ'セキ、コオクウキノ'ベ/ニ'キオ/カクニン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "2.1": "ウチ'/イッ'キワ/チュウカンセンオ'/コエテ'/タイワンホ'クブノ/クウイキニ'/ハ'イリ、コクグンガ'/タ'イショ/シマ'_シタ",
-   "3.0": "タイワ'ンノ/カイジュンショワ'、チュウゴ_クカイケイキョクノ'/サンイチゼロイ_チカンガ'/エエアイエ'スオ/キ'ッテ/トオサショトオノ'/セエゲンス'イイキニ/ハ'イッタト/ハッピョオ'/シマ'_シタ",
-   "3.1": "カイジュンショノ'/タイナンガ'/カン_シト'/タ'イキョノ/ヨビカケオ'/オコナイ'、リョオカンワ'/サイタンデ'/イッ'カイリマデ/_チカズキマ'_シタ",
-   "4.0": "チュウゴ_クカイケイキョクワ'、ニッチュウリョ'オコクガ/リョオユウオ'/_シュチョオスル'/シマ'ジマノ/チ'カクデ、ニッポ'ンノ/ギョセンオ'/オイハラ'ッタト/ハッピョオ'/シマ'_シタ",
-   "4.1": "カイケイ'キョクワ、コノ'/ギョセンガ'/チュ'ウゴクノ/カイイキニ'/ハ'イッタト/_シュチョオ_シテ'/イマ'_ス",
-   "5.0": "シャ'ンハイノ/ゾオセンジョデ'、サンドオガタノ'/カ'ンガ/カクニン'/サレマ'_シタ",
-   "5.1": "アメリカノ'/センモンメ'ディアワ、コンテナ'_シキノ/ヘ'エ_キト/セ'ンサアオ/ノセル'/ムジンノ'/カ'ンダト/_ツタエテ'/イマ'_ス",
-   "6.0": "アメリカ_シホ'オショオガ/ウンコオスル'/セエフ'キガ、ラトビアノ'/リ'ガオ/シュッパ_ツシ'、モ_スクワノ'/ヴヌコヴォク'ウコオニ/チャクリ_ク'/シマ'_シタ",
-   "6.1": "コオ_シキナ'/ホオモンノ'/ハッピョオワナク'、ロイタアツ'ウシンニ/ヨルト'/_キタイワ'/タンジ'カンデ/リリ_ク'/シマ'_シタ",
-   "7.0": "イスラエル'グンワ、ガザ'シエノ/ヤ'カンノ/クウバクデ'/ハ'マスノ/グンジブ'モンノ/ト'ップオ/サツガイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "7.1": "ハマスガワワ'、ホカニ'/シレエ'カン/サン'ニンモ/シボオ'/_シタ'ト/アキ'ラカニ/シマ'_シタ",
+   "0.0": "フィ'リピン/ガイム'ショオワ、イ_ツカニ'/チュウゴ_クカイケイキョクノ'/フ'ネガ/フィ'リピンノ/ジュンシ'センエ/ホオスイ'/_シタ'ト/_シテ'、チュ'ウゴクニ/コ'オギ/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "0.1": "チュウゴ_クカイケイキョクワ'、チョオサ'セン/タンサクニゴオニ'/フィリピン'センガ/_チカズ'イタ/タメ'、ケエコクヤ'/ホオスイノ'/ソ'チオ/ト'ッタト/ハッピョオ'/シマ'_シタ",
+   "1.0": "チュウゴ_クカイケイキョクワ'/ナノカ'、センカ_クショ'トオ/シュウヘンノ'/リョオカイデ'/カイケイカ'ンテエガ/ジュンコオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "1.1": "ニッポ'ンノ/ダイジュウイッカン_クカイジョオホアンホンブワ'、イ_ツカカラ'/ニ'セキガ/ニッポ'ンノ/リョオカイニ'/ハイリ'、_キカンホオオ'/トオサイ'/_シテ'/イタ'ト/ハッピョオ'/シマ'_シタ",
+   "2.0": "チュウゴ_クサ'イダイノ/コオクウ'ショオガ/ナノカニ'/カントン'ショオ/シュ'カイデ/ハジマリ'、_ステルスセントオ'キヤ/グンヨオドロ'オンガ/ヒ'ロオ/サレマ'_シタ",
+   "2.1": "グ'ンワ/ゼロゴオゴオガタ_クチ_クカン'/シュ'カイオ/コオカイ'/シ'、ゼロナナロクガタノ'/リョオヨオコオゲ_キカン'/_シセンワ'/チ'カ_ク/セントオジョ'レツニ/クワワルト'/ノベマ'_シタ",
+   "3.0": "タイワ'ンノ/コク'ボオブワ、チュウゴク'グンノ/カンテエ'/ロク'セ_キト/コオム'セン/ニ'セキ、グンヨオ'_キ/サン'キオ/カクニン'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "3.1": "コク'ボオブワ、コノ'/ウチグンヨオ'キ/ニ'キガ/チュウカンセンオ'/コエテ'/ホ'クブノ/クウイキニ'/ハ'イッタト/セツメエ'/_シテ'/イマ'_ス",
+   "4.0": "チュウオオ'シャニ/ヨルト'、タイワン'グンワ/ヨオカ'、ベエコ_クセエノ'/ムジン'キ/エムキュウ'/ナインビイ'/ニ'キノ/セッソオ_シキオ'/オコナイマ'_ス",
+   "4.1": "ヒョ'オカト/テツ'ズキオ/オエタ'/ア'トワ/ウンヨオニ'/ハイリ'、タイワンシュ'ウヘンノ/カイクウイキノ'/カンシオ'/ツヨメ'ル/ケエカクデ'_ス",
+   "5.0": "チュ'ウゴクデ、タイワ'ンデノ/サ_クセンオ'/ソオテエ'/_シタ'/ムジン'_キ/ク'ウボガ/シュウエキエ'/ムカッテ'/イルト'、ジジツ'ウシンガ/_ツタエマ'_シタ",
+   "6.0": "_キタチョオセ'ンノ/コクエエテ'レビワ、シ'ミンガ/デンシ'テキニ/キ'フ/_シテ'/グンカンノ'/ケンゾオシ'キンニ/アテル'/ヨオスオ'/ホオエエ'/シマ'_シタ",
+   "6.1": "アルジャジ'イラワ、_キタチョオセ'ンガ/カ'イグンノ/カ_クチョオオ'/カソ_ク'/サセテ'/イルト'/_ツタエマ'_シタ",
+   "7.0": "ベエコクワ'、ホオシャセンノ'/テエサツ'キ/ダブリュウシ'イ、イ_チサ'ンゴオ/ア'アルオ/オ'オシュウニ/ハケン'/シマ'_シタ",
+   "7.1": "メドゥウザワ'、ロ'シアノ/カ_クセ'ンタアデ/イジョオナ'/ジョオキョオガ'/ア'ッタ/ア'トノ/ハケンダト'/_ツタエテ'/イマ'_ス",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
