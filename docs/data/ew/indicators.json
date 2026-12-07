@@ -1,7 +1,7 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-12-06T15:57:38Z",
- "as_of": "2026-12-06",
+ "generated_utc": "2026-12-07T01:41:29Z",
+ "as_of": "2026-12-07",
  "verdict": "normal",
  "layers": [
   {
@@ -37,7 +37,7 @@
    "lead": "数時間前",
    "mean": 0.0,
    "max": 0,
-   "collected": 5,
+   "collected": 4,
    "total": 6
   }
  ],
@@ -330,7 +330,7 @@
    "z": null,
    "score": null,
    "reason": "直近 7 日のデータが足りない",
-   "as_of": "2026-12-06",
+   "as_of": "2026-12-07",
    "group": "taiwan",
    "note": "国防部の日報の自動取得を 2026-10-31 に止め、PLA Tracker は 2026-03 下旬から公務船と合わせた数しか無いため、それ以降は値が無い（過去事例の検証用）",
    "series": [
@@ -443,7 +443,7 @@
     {
      "label": "台湾国防部の発表の一覧",
      "url": "https://www.mnd.gov.tw/en/news/plaactlist/1",
-     "at": "2026-12-06"
+     "at": "2026-12-07"
     },
     {
      "label": "PLA Activity Tracker",
@@ -598,17 +598,11 @@
    "source": "海上保安庁",
    "kind": "count-7d",
    "status": "collected",
-   "value": 32.0,
-   "baseline_median": 27.5,
-   "band": [
-    20.0,
-    32.0
-   ],
-   "scale": 4.12,
-   "z": 1.09,
-   "score": 0,
-   "weeks": 50,
-   "as_of": "2026-12-03",
+   "value": null,
+   "z": null,
+   "score": null,
+   "reason": "直近 7 日のデータが足りない",
+   "as_of": "2026-12-07",
    "series": [
     [
      "2026-06-11",
@@ -719,10 +713,6 @@
     {
      "label": "海上保安庁の公表資料（2026年12月）",
      "url": "https://www.kaiho.mlit.go.jp/mission/senkaku/data_R8_12.pdf"
-    },
-    {
-     "label": "海上保安庁の公表資料（2026年11月）",
-     "url": "https://www.kaiho.mlit.go.jp/mission/senkaku/data_R8_11.pdf"
     }
    ]
   },
