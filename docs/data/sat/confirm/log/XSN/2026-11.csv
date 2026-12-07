@@ -238,3 +238,12 @@ XSN,286601560:L:00,2026-11-05,2026-12-04T16:28:41Z,pres3o-202611,confirm-v1x,0.1
 XSN,286601560:R:00,2026-11-05,2026-12-04T16:28:41Z,pres3o-202611,confirm-v1x,0.678873,unconfirmed,,,expired,pending,,2026-01-09,6,6,2026-01-09,1,0,,0,,,1
 XSN,286601563:L:00,2026-11-05,2026-12-04T16:28:41Z,pres3o-202611,confirm-v1x,0.006798,unconfirmed,,,expired,pending,,2026-09-18,8,8,2026-09-18,0,0,,0,,,1
 XSN,286601576:R:00,2026-11-05,2026-12-04T16:28:41Z,pres3o-202611,confirm-v1x,0.092175,unconfirmed,,,expired,pending,,2026-09-18,8,8,2026-09-18,1,0,,0,,,1
+XSN,286601551:L:01,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.224859,unconfirmed,,,superseded,pending,,2026-11-20,7,7,2026-11-20,0,0,,0,,,1
+XSN,286601551:R:02,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.032236,excluded,,,excluded:berth_false,pending,,2026-09-18,8,8,2026-09-18,0,0,,0,,,1
+XSN,286601557:R:01,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.875525,unconfirmed,,,superseded,pending,,2026-09-18,8,8,2026-09-18,1,0,,0,,,1
+XSN,286601557:R:02,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.878927,unconfirmed,,,superseded,pending,,2026-03-15,4,4,2026-03-15,1,0,,0,,,1
+XSN,286601576:R:00,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.805836,unconfirmed,,,superseded,pending,,2026-09-18,8,8,2026-09-18,1,0,,0,,,1
+XSN,XSN-W-L:L:00,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,,unconfirmed,,,superseded,pending,,,0,0,,,0,,0,,,2
+XSN,XSN-W-L:L:01,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,,unconfirmed,,,superseded,pending,,,0,0,,,0,,0,,,2
+XSN,XSN-W-L:R:00,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,,unconfirmed,,,superseded,pending,,,0,0,,,0,,0,,,2
+XSN,XSN-W-L:R:01,2026-11-30,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,,unconfirmed,,,superseded,pending,,,0,0,,,0,,0,,,2
