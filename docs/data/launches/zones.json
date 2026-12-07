@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T03:27:45Z",
+ "generated_utc": "2026-12-07T05:18:00Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -584,6 +584,123 @@
    ]
   },
   {
+   "id": "2026-12-11T03:03Z:文昌",
+   "window_start_utc": "2026-12-11T03:03Z",
+   "window_end_utc": "2026-12-11T03:36Z",
+   "site": {
+    "name": "文昌",
+    "lat": 19.61,
+    "lon": 110.95,
+    "country": "CN",
+    "method": "aligned",
+    "azimuth_deg": 359.2,
+    "bearing_spread_deg": 0.3,
+    "inclination_deg": 90.8
+   },
+   "orbit": "極軌道",
+   "vehicle": {
+    "basis": "site",
+    "candidates": [
+     {
+      "name": "長征5号",
+      "orbit": "低軌道・静止遷移・月惑星"
+     },
+     {
+      "name": "長征7号/7A号",
+      "orbit": "低軌道・静止遷移"
+     },
+     {
+      "name": "長征8号/8A号",
+      "orbit": "低軌道・太陽同期"
+     },
+     {
+      "name": "長征12号",
+      "orbit": "低軌道（千帆などの通信衛星群）"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "key": "aviation:A6387/26",
+     "id": "A6387/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "issuer": "中国（航空当局 ZXXX）",
+     "country": "CN",
+     "start_utc": "2026-12-11T03:03:00Z",
+     "end_utc": "2026-12-11T03:31:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        33.5,
+        110.6833
+       ],
+       [
+        33.4833,
+        110.9
+       ],
+       [
+        33.1333,
+        110.8667
+       ],
+       [
+        33.15,
+        110.6333
+       ],
+       [
+        33.5,
+        110.6833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6387/26 NOTAMN\r\nQ)ZXXX/QRDCA/IV/BO/W/000/999/3319N11046E012\r\nA)ZHWH ZLHW B)2612110303 C)2612110331 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN333000E1104100-N332900E1105400-N330800E1105200-N330900E1103800,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    },
+    {
+     "key": "aviation:A6388/26",
+     "id": "A6388/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "issuer": "中国（航空当局 ZHWH）",
+     "country": "CN",
+     "start_utc": "2026-12-11T03:04:00Z",
+     "end_utc": "2026-12-11T03:36:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        30.3167,
+        110.6167
+       ],
+       [
+        30.2833,
+        111
+       ],
+       [
+        29.6333,
+        110.95
+       ],
+       [
+        29.6667,
+        110.5667
+       ],
+       [
+        30.3167,
+        110.6167
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6388/26 NOTAMN\r\nQ)ZHWH/QRDCA/IV/BO/W/000/999/2958N11047E022\r\nA)ZHWH B)2612110304 C)2612110336 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN301900E1103700-N301700E1110000-N293800E1105700-N294000E1103400,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZHWH"
+    }
+   ]
+  },
+  {
    "id": "2026-12-17T02:00Z:種子島",
    "window_start_utc": "2026-12-17T02:00Z",
    "window_end_utc": "2026-12-22T06:00Z",
@@ -809,6 +926,143 @@
    "estimated_window": null,
    "notice_state": "waiting",
    "notices": []
+  },
+  {
+   "id": "notice:2026-12-11T03:03Z:文昌",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-11T03:03:00Z",
+   "window_end_utc": "2026-12-11T03:36:00Z",
+   "orbit": "極軌道",
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": {
+    "name": "文昌",
+    "lat": 19.61,
+    "lon": 110.95,
+    "country": "CN",
+    "inland": false,
+    "pad": null
+   },
+   "azimuth_deg": 359.2,
+   "inclination_deg": 90.8,
+   "vehicle_candidates": [
+    {
+     "name": "長征5号",
+     "orbit": "低軌道・静止遷移・月惑星"
+    },
+    {
+     "name": "長征7号/7A号",
+     "orbit": "低軌道・静止遷移"
+    },
+    {
+     "name": "長征8号/8A号",
+     "orbit": "低軌道・太陽同期"
+    },
+    {
+     "name": "長征12号",
+     "orbit": "低軌道（千帆などの通信衛星群）"
+    }
+   ],
+   "estimated_window": {
+    "start_utc": "2026-12-11T03:04:00Z",
+    "end_utc": "2026-12-11T03:31:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6387/26",
+     "id": "A6387/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZXXX）",
+     "country": "CN",
+     "start_utc": "2026-12-11T03:03:00Z",
+     "end_utc": "2026-12-11T03:31:00Z",
+     "slot_start_utc": "2026-12-11T03:03:00Z",
+     "slot_end_utc": "2026-12-11T03:31:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        33.5,
+        110.6833
+       ],
+       [
+        33.4833,
+        110.9
+       ],
+       [
+        33.1333,
+        110.8667
+       ],
+       [
+        33.15,
+        110.6333
+       ],
+       [
+        33.5,
+        110.6833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6387/26 NOTAMN\r\nQ)ZXXX/QRDCA/IV/BO/W/000/999/3319N11046E012\r\nA)ZHWH ZLHW B)2612110303 C)2612110331 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN333000E1104100-N332900E1105400-N330800E1105200-N330900E1103800,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    },
+    {
+     "key": "aviation:A6388/26",
+     "id": "A6388/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZHWH）",
+     "country": "CN",
+     "start_utc": "2026-12-11T03:04:00Z",
+     "end_utc": "2026-12-11T03:36:00Z",
+     "slot_start_utc": "2026-12-11T03:04:00Z",
+     "slot_end_utc": "2026-12-11T03:36:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.3167,
+        110.6167
+       ],
+       [
+        30.2833,
+        111
+       ],
+       [
+        29.6333,
+        110.95
+       ],
+       [
+        29.6667,
+        110.5667
+       ],
+       [
+        30.3167,
+        110.6167
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6388/26 NOTAMN\r\nQ)ZHWH/QRDCA/IV/BO/W/000/999/2958N11047E022\r\nA)ZHWH B)2612110304 C)2612110336 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN301900E1103700-N301700E1110000-N293800E1105700-N294000E1103400,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZHWH"
+    }
+   ]
   }
  ]
 }

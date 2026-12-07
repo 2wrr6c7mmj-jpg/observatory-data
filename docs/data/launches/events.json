@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T03:27:45Z",
+ "generated_utc": "2026-12-07T05:18:00Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1083,6 +1083,30 @@
     "maritime:琼航警263/2026"
    ],
    "method": "unaligned"
+  },
+  {
+   "window_start_utc": "2026-12-11T03:03Z",
+   "window_end_utc": "2026-12-11T03:36Z",
+   "areas": [
+    [
+     33.353,
+     110.753
+    ],
+    [
+     30.043,
+     110.75
+    ]
+   ],
+   "notices": [
+    "aviation:A6387/26",
+    "aviation:A6388/26"
+   ],
+   "method": "aligned",
+   "site": "文昌",
+   "country": "CN",
+   "azimuth_deg": 359.2,
+   "bearing_spread_deg": 0.3,
+   "inclination_deg": 90.8
   },
   {
    "window_start_utc": "2026-12-17T02:00Z",
