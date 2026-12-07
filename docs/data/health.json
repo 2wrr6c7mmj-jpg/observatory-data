@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-07T10:04:17Z",
+ "generated_utc": "2026-12-07T10:05:50Z",
  "state": "warn",
  "summary": {
   "ok": 21,
@@ -145,7 +145,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-12-06T12:38:02Z",
-   "heartbeat_age_h": 21.4,
+   "heartbeat_age_h": 21.5,
    "data_date": "2026-12-03",
    "data_date_tz": "JST",
    "data_age_days": 4,
@@ -253,8 +253,8 @@
    "name": "分析の試作（proto）",
    "kind": "derived",
    "workflow": "proto.yml",
-   "heartbeat_utc": "2026-12-07T09:03:52Z",
-   "heartbeat_age_h": 1.0,
+   "heartbeat_utc": "2026-12-07T10:04:00Z",
+   "heartbeat_age_h": 0.0,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -971,13 +971,13 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-07T09:03:52Z",
-   "last_success_event": "workflow_dispatch",
+   "last_success_started_utc": "2026-12-07T10:04:00Z",
+   "last_success_event": "workflow_run",
    "last_scheduled": {
     "id": 47796337719,
     "started_utc": "2026-12-07T10:04:00Z",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/47796337719"
    },
    "consecutive_failures": 0
