@@ -1,12 +1,12 @@
 {
- "built_utc": "2026-12-06T09:02:52Z",
- "releases": 1599,
+ "built_utc": "2026-12-07T07:35:59Z",
+ "releases": 1600,
  "first_release": "2007-07-04",
- "last_release": "2026-12-04",
- "passages": 1043,
+ "last_release": "2026-12-07",
+ "passages": 1044,
  "by_nation": {
   "CN": 558,
-  "RU": 466,
+  "RU": 467,
   "CNRU": 19
  },
  "inferred_strait": 76,
@@ -16,18 +16,18 @@
   "repeated_in_later_release": 27
  },
  "round_trips": {
-  "stated": 269,
-  "hull-match": 129
+  "stated": 270,
+  "hull-match": 130
  },
  "round_trips_by_direction": {
-  "進出→帰投": 340,
+  "進出→帰投": 342,
   "帰投→再進出": 46,
   "不明": 12
  },
  "round_trips_return_without_strait": 36,
  "stay_days": {
-  "stated": 216,
-  "hull-match": 89
+  "stated": 217,
+  "hull-match": 90
  },
  "context_window_days": 14,
  "with_mnd_counts": 486
