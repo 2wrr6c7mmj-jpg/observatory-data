@@ -16,7 +16,7 @@ if np is not None:
     from sat.grid import Grid
     from sat.port_archive import LimitedClient
 
-NOW = datetime(2026, 11, 3, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
 SITE = {"id": "TSR", "bbox": [110.0, 21.0, 110.01, 21.01], "pixel_m": 10}
 
 
@@ -29,7 +29,7 @@ def chip(h, w):
 
 class Fake(LimitedClient if np is not None else object):   # no numpy in the collect workflows
     def __init__(self, cap, **kw):
-        super().__init__(cap, 100, 1000.0, 1000, budget_month="2026-11", utcnow=lambda: NOW, sleep=lambda s: None,
+        super().__init__(cap, 100, 1000.0, 1000, budget_month="2026-12", utcnow=lambda: NOW, sleep=lambda s: None,
                          client_id="x", client_secret="y")
         self.sent = []
 
@@ -63,7 +63,7 @@ def write_plan(out: Path, sid: str, times, dts=None):
 @unittest.skipUnless(np is not None, "numpy not installed")
 class RecountTest(unittest.TestCase):
     def run_main(self, d: Path, extra=(), client=None):
-        args = ["--site", "TSR", "--out", str(d / "out"), "--raw", str(d / "raw"), "--budget-month", "2026-11",
+        args = ["--site", "TSR", "--out", str(d / "out"), "--raw", str(d / "raw"), "--budget-month", "2026-12",
                 "--global-cap", "9000", "--global-margin", "450", "--ocean-cap", "7000",
                 "--usage-out", str(d / "out" / "s1_recount_usage.csv"), *extra]
         import contextlib
@@ -100,21 +100,33 @@ class RecountTest(unittest.TestCase):
             d = Path(d)
             write_plan(d / "out", "TSR", ["2026-10-14T10:48:16Z"])
             (d / "out" / "s1_recount_usage.csv").write_text(
-                "run_utc,site_id,probe_version,requests,processing_units\n2026-11-03T01:00:00Z,SYL+SLP,s1-recount-1,10,99.99\n")
+                "run_utc,site_id,probe_version,requests,processing_units\n2026-11-03T01:00:00Z,SYL+SLP,s1-recount-1,10,146.79\n")
             rc, s = self.run_main(d, client=Fake(0.01))
             self.assertEqual(s["cap_this_run"], 0.01)
             self.assertEqual(s["sites"], [])
-            self.assertIn("上限", s["stopped"])
+            self.assertIn("上限", s["error"])   # the estimate (one scene) is above the 0.01 PU left: nothing sent
 
     def test_constants_are_explicit(self):
-        self.assertEqual(r.MAX_PU_TOTAL, 100.0)   # 40 until 2026-11-13 (three ports); five more ports with the owner's consent
-        self.assertEqual(r.BUDGET_MONTH, "2026-11")
+        # 40 until 2026-11-13 (three ports), 100 until 2026-12-08 (five more ports), then the 96.884 spent (ops-3 24.305 on
+        # probe/sat-s1-recount-ops3, ops-4 30.575, ops-5 42.004) + 50 (14 more ports); each step with the owner's consent
+        self.assertEqual(r.MAX_PU_TOTAL, 146.8)
+        self.assertLessEqual(r.MAX_PU_TOTAL, 24.305 + 25.519 + 5.056 + 42.004 + 50)
+        self.assertEqual(r.BUDGET_MONTH, "2026-12")
+        wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "sat-s1-recount.yml").read_text(encoding="utf-8")
+        self.assertIn(f"BUDGET_MONTH: '{r.BUDGET_MONTH}'", wf)
+        self.assertIn(f"--budget-month {r.BUDGET_MONTH} ", wf)
+        pa = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "ports-archive.yml").read_text(encoding="utf-8")
+        import re
+        for key in ("OCEAN_CAP", "BUDGET_MONTH"):   # the same month's own caps as the port archive
+            self.assertEqual(re.search(key + r": '([^']+)'", wf).group(1), re.search(key + r": '([^']+)'", pa).group(1))
+        for opt in ("--global-cap", "--global-margin"):
+            self.assertEqual(re.search(opt + r" (\S+?)['\s]", wf).group(1), re.search(opt + r" (\S+?)['\s]", pa).group(1))
 
     def test_other_month_sends_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             write_plan(d / "out", "TSR", ["2026-10-14T10:48:16Z"])
-            args = ["--site", "TSR", "--out", str(d / "out"), "--raw", str(d / "raw"), "--budget-month", "2026-12",
+            args = ["--site", "TSR", "--out", str(d / "out"), "--raw", str(d / "raw"), "--budget-month", "2026-11",
                     "--global-cap", "9000", "--global-margin", "450", "--ocean-cap", "7000", "--usage-out", str(d / "u.csv")]
             import contextlib
             import io
@@ -169,6 +181,58 @@ class RecountTest(unittest.TestCase):
             self.assertEqual(c.requests, 2)
         self.assertEqual(r.recount_copies([Path("x/other-docs_data_sat_s1_recount_usage.csv--3.csv"), Path("x/other-docs_data_ocean_usage.csv--0.csv"),
                                            Path("x/sat.csv")]), [Path("x/other-docs_data_sat_s1_recount_usage.csv--3.csv")])
+
+    def test_unpaired_days_are_paired_by_catalog_and_fetched(self):
+        """Ops-6: a port archived with Sentinel-2 only (review days without s1_near; plan without scenes): one catalog request
+        over +-4 days per day picks the nearest scene of a baseline orbit and fetches it; a second run sends nothing."""
+        site = {**SITE, "baseline": {"orbits": [157]}}
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            lab = d / "out" / "labels" / "TSR"
+            lab.mkdir(parents=True)
+            days = [{"date": "2026-10-14", "acquired_utc": "2026-10-14T03:00:00Z", "s1_near": []},
+                    {"date": "2026-10-20", "acquired_utc": "2026-10-20T03:00:00Z", "s1_near": []}]
+            (lab / "review.json").write_text(json.dumps({"days": days, "sections": []}))
+            (lab / "s1_recount_plan.json").write_text(json.dumps({"scenes": [], "per_day": [{"date": x["date"], "s1": None, "dt_h": None} for x in days]}))
+            import contextlib
+            import io
+
+            def go(c):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+                    rc = r.main(["--site", "TSR", "--out", str(d / "out"), "--raw", str(d / "raw"), "--budget-month", "2026-12",
+                                 "--global-cap", "9000", "--global-margin", "450", "--ocean-cap", "6000",
+                                 "--usage-out", str(d / "out" / "u.csv")], client=c, sites=[site], utcnow=lambda: NOW)
+                return rc, json.loads(buf.getvalue().strip().splitlines()[-1])
+            c = Fake(40.0)
+            rc, s = go(c)
+            self.assertEqual(rc, 0)
+            self.assertEqual(s["estimate"]["sites"][0]["days_to_pair"], 2)
+            st = s["sites"][0]
+            self.assertEqual(len(st["fetched"]), 2)
+            self.assertEqual([p["date"] for p in st["paired"]], ["2026-10-14", "2026-10-20"])
+            self.assertEqual(c.requests, 4)   # 2 catalog + 2 process
+            meta = json.loads(r.raw_path(d / "raw", "TSR", st["fetched"][0]).with_suffix(".json").read_text())
+            self.assertEqual(meta["paired_s2_date"], "2026-10-14")
+            c2 = Fake(40.0)
+            rc, s = go(c2)
+            self.assertEqual((s["estimate"]["pu"], c2.requests, len(s["sites"][0]["had"])), (0.0, 0, 2))
+            # a saved chip of another orbit does not cover the day
+            self.assertIsNone(r.covered(days[0], [{"acquired_utc": "2026-10-14T10:00:00Z", "relative_orbit": 11}], {"157"}))
+            self.assertIsNone(r.covered(days[0], [{"acquired_utc": "2026-10-19T10:00:00Z", "relative_orbit": 157}], {"157"}))
+
+    def test_estimate_above_the_cap_sends_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            write_plan(d / "out", "TSR", ["2026-10-14T10:48:16Z", "2026-10-26T10:48:16Z"])
+            (d / "out" / "s1_recount_usage.csv").write_text(
+                f"run_utc,site_id,probe_version,requests,processing_units\n2026-11-03T01:00:00Z,SYL+SLP,s1-recount-1,10,{r.MAX_PU_TOTAL - 0.011}\n")
+            c = Fake(40.0)
+            rc, s = self.run_main(d, client=c)
+            self.assertEqual(rc, 1)
+            self.assertIn("見積もり", s["error"])
+            self.assertEqual((c.requests, s["sites"]), (0, []))
+            self.assertFalse((d / "raw").exists())
 
     def test_max_scenes_format_error(self):
         with tempfile.TemporaryDirectory() as d:
@@ -225,16 +289,16 @@ class RecountTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             sat = d / "sat.csv"
-            sat.write_text("run_utc,requests,processing_units\n2026-11-02T01:00:00Z,10,100\n2026-10-30T01:00:00Z,10,999\n")
+            sat.write_text("run_utc,requests,processing_units\n2026-12-02T01:00:00Z,10,100\n2026-11-30T01:00:00Z,10,999\n")
             oc = d / "other-docs_data_ocean_usage.csv--0.csv"
-            oc.write_text("run_utc,site_id,probe_version,requests,processing_units\n2026-11-02T02:00:00Z,x,o,5,2000\n")
+            oc.write_text("run_utc,site_id,probe_version,requests,processing_units\n2026-12-02T02:00:00Z,x,o,5,2000\n")
             pt = d / "ports-all--0.csv"
-            pt.write_text("run_utc,site_id,archive_version,requests,processing_units\n2026-11-01T02:00:00Z,SYL,ports-1,5,250\n")
-            m = r.month_left("2026-11", NOW, 9000, 450, 7000, [sat, oc], [pt])
+            pt.write_text("run_utc,site_id,archive_version,requests,processing_units\n2026-12-01T02:00:00Z,SYL,ports-1,5,250\n")
+            m = r.month_left("2026-12", NOW, 9000, 450, 7000, [sat, oc], [pt])
             # 9000 - 450 - (100 + 2000) - (7000 - 2000) - 250
             self.assertEqual(m["left"], 1200.0)
             with self.assertRaises(ValueError):
-                r.month_left("2026-12", NOW, 9000, 450, 7000, [], [])
+                r.month_left("2026-11", NOW, 9000, 450, 7000, [], [])
 
 
 if __name__ == "__main__":

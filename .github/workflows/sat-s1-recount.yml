@@ -1,10 +1,12 @@
 name: Sentinel-1 recount probe (answered days)
 # 目視確認の答えの日の Sentinel-1 だけを取り直す probe（sat/s1_recount.py。ユーザー了承 2026-11-03：SYL・SLP・QGZ、合計 40 PU まで。
-# 2026-11-13：ZDH・LSN・QDH・QJG・XSN を足し、合計 100 PU まで）。
+# 2026-11-13：ZDH・LSN・QDH・QJG・XSN を足し、合計 100 PU まで。2026-12-08：確認セットのある残りの 14 港に約 45 PU、合計 146.8 PU
+# まで＝それまでの使用 96.9 PU〔ops-3・ops-4・ops-5〕＋50）。S2 だけのアーカイブの港は、答えの日ごとに前後 4 日のカタログから基準の軌道の最も近い撮影を選ぶ。
+# 取得の前の見積もりが残りの上限を超えれば、何も送らずに止まる。
 # est-2 に既にある撮影と labels/<港>-s2-s1-match.csv にある撮影は飛ばす（--skip-est2・matched）。経過は docs/data/sat/CHANGES.md。
 # probe 用ブランチ（probe/sat-s1-recount-*）への push でだけ動く。main は読むだけで変えない。取得した σ0（float16 の npz）と
 # usage の行は同じ probe ブランチにだけ commit する（公開しない）。
-# PU：この仕事の合計の上限 100 PU（sat/s1_recount.py の MAX_PU_TOTAL）と、月の自主上限（全体 9,000・余裕 450・外洋 7,000 の予約、
+# PU：この仕事の合計の上限 146.8 PU（sat/s1_recount.py の MAX_PU_TOTAL）と、月の自主上限（全体 9,000・余裕 450・外洋 6,000 の予約、
 # ports-archive.yml と同じ値）の残りの小さい方。BUDGET_MONTH 以外の月は要求の前に止まる。
 # concurrency group は港の probe と同じ（probe-ports-archive）：同じ残り枠を二重に割り当てない。
 on:
@@ -16,11 +18,11 @@ concurrency:
   group: probe-ports-archive
   cancel-in-progress: false
 env:
-  BUDGET_MONTH: '2026-11'
-  OCEAN_CAP: '7000'
-  GUARD_ARGS: '--budget-month 2026-11 --global-cap 9000 --global-margin 450'
-  # 取り直す港。SYL・SLP・QGZ は 2026-11-07 までに済み（match 表にある撮影は飛ばすが、ここには並べない）。
-  RECOUNT_SITES: 'ZDH LSN QDH QJG XSN'
+  BUDGET_MONTH: '2026-12'
+  OCEAN_CAP: '6000'
+  GUARD_ARGS: '--budget-month 2026-12 --global-cap 9000 --global-margin 450'
+  # 取り直す港。SYL・SLP・QGZ は 2026-11-07、ZDH・LSN・QDH・QJG・XSN は 2026-11-13 に済み（ここには並べない）。
+  RECOUNT_SITES: 'SWS PDG NDS JMN HKG WHI DXE BHI LYG XCD HPU STU XMN MAW'
 jobs:
   recount:
     if: ${{ !contains(github.event.head_commit.message, '[s1-recount-result]') }}
