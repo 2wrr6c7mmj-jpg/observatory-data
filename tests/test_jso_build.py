@@ -140,6 +140,37 @@ class HullPairs(unittest.TestCase):
         pairs = [{"out_sighting": 1595, "in_sighting": 1598, "_air": True}, {"out_sighting": 1, "in_sighting": 2, "_air": False}]
         self.assertEqual([x["out_sighting"] for x in build.ship_pairs(pairs)], [1])
 
+    def test_a_stated_pair_of_other_ships_is_marked_and_no_stay(self):
+        # 審査 #236 再々: both sentences name hull numbers and none is shared (1713 547 -> 1722 103 and the like)
+        self.assertEqual(build.pair_note({"_out_hulls": {"547"}, "_in_hulls": {"103"}}), "艦番号不一致")
+        self.assertIsNone(build.pair_note({"_out_hulls": {"547"}, "_in_hulls": {"547", "103"}}))
+        self.assertIsNone(build.pair_note({"_out_hulls": {"547"}, "_in_hulls": None}))
+        self.assertFalse(build.is_stay({"direction": "進出→帰投", "in_strait": "tsushima", "pair_note": "艦番号不一致"}))
+
+    def test_a_hand_fix_corrects_the_hull_numbers_of_the_base_database(self):
+        # 審査 #236 再々: 2026/p20260810_03 events 3-4 are 921 924 and an Amga (the base database had 916 946).
+        # With the fix the 7/20 -> 8/27 hull-number pair goes and only the stated 8/10 -> 8/27 pair stays.
+        import sqlite3
+        import tempfile
+        from pathlib import Path
+        from jso import update
+        with tempfile.TemporaryDirectory() as d:
+            con = sqlite3.connect(update.working_db(Path(d) / "jso.sqlite"))
+            units = con.execute("SELECT s.seq, u.hull_no, u.class_jp FROM sighting_units u JOIN sightings s USING(sighting_id) "
+                                "WHERE s.release_id='2026/p20260810_03' AND s.seq IN (3, 4) ORDER BY s.seq, u.id").fetchall()
+            c = con.cursor()
+            raw, merged = build.load_passages(c)
+            ps, alias, _ = build.dedupe(raw)
+            for k, v in merged.items():
+                alias[k] = alias.get(v, v)
+            stated = build.ship_pairs(build.stated_pairs(c))
+            pairs = build.hull_pairs(ps, stated, alias)
+            con.close()
+        self.assertEqual([u[1] for u in units], ["921", "924", None, "921", "924", None])
+        self.assertIn("アムガ級", units[2][2])
+        self.assertFalse([x for x in pairs if (x["out_date"], x["in_date"]) == ("2026-07-20", "2026-08-27")])
+        self.assertTrue([x for x in stated if (x["out_date"], x["in_date"]) == ("2026-08-10", "2026-08-27")])
+
     def test_stated_pairs_are_written_with_the_rows_they_were_merged_into(self):
         pairs = [{"out_sighting": 1713, "in_sighting": 1723}, {"out_sighting": 5, "in_sighting": 6}]
         self.assertEqual(build.resolve_pairs(pairs, {1723: 1722, 1713: 1711}),
@@ -263,6 +294,19 @@ class MultiParagraph(unittest.TestCase):
                dir="S", date="2022-03-20")])
         self.assertEqual([r["sighting_id"] for r in rows], [1296])
         self.assertEqual(alias, {1295: 1296})
+
+    def test_ships_of_a_first_sighting_counted_in_the_passage_are_kept(self):
+        # 審査 #236 再々（任意）: 2023/p20231030_02 "これら計3隻" passed 奄美; 795 was named only in the first sighting
+        ev = self.ev
+        rows, alias = build.group_rows([
+            ev(1868, "amami_yokoate", "太平洋", "ドンディアオ級情報収集艦(795)", "…横当島の南西約70kmの海域において…確認した。",
+               dir="NE", inferred=1, date="2023-10-29"),
+            ev(1869, "amami_yokoate", "太平洋", "レンハイ級ミサイル駆逐艦(101) / フチ級補給艦(903)", "…横当島の西約60kmの海域において…",
+               dir="NE", inferred=1, date="2023-10-29"),
+            dict(ev(1870, "amami_yokoate", "太平洋", "レンハイ級ミサイル駆逐艦(101) / フチ級補給艦(903)",
+                    "その後、…これら計3隻の艦艇が奄美大島（鹿児島県）と横当島との間の海域を北東進し…", dir="NE", date="2023-10-29"),
+                 n_units=3)])
+        self.assertEqual([(r["sighting_id"], r["hulls"], r["n_units"]) for r in rows], [(1870, "101 795 903", 3)])
 
     def test_two_passages_the_other_way_stay_apart(self):
         ev = self.ev

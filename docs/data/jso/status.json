@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-08T21:43:13Z",
+ "built_utc": "2026-12-08T22:43:16Z",
  "releases": 1600,
  "first_release": "2007-07-04",
  "last_release": "2026-12-07",
@@ -29,7 +29,7 @@
  },
  "round_trips_return_without_strait": 36,
  "stay_days": {
-  "stated": 183,
+  "stated": 166,
   "hull-match": 130
  },
  "context_window_days": 14,
