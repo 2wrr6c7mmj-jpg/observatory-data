@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-08T12:01:45Z",
+ "generated_utc": "2026-12-08T12:04:33Z",
  "state": "warn",
  "summary": {
-  "ok": 23,
-  "warn": 2,
+  "ok": 22,
+  "warn": 3,
   "alert": 0,
   "halt": 1,
   "info": 1,
@@ -206,7 +206,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-08T11:59:54Z",
-   "heartbeat_age_h": 0.0,
+   "heartbeat_age_h": 0.1,
    "data_date": "2026-12-07",
    "data_date_tz": "JST",
    "data_age_days": 1,
@@ -224,7 +224,7 @@
    "kind": "daily",
    "workflow": "collect.yml",
    "heartbeat_utc": "2026-12-08T10:00:03Z",
-   "heartbeat_age_h": 2.0,
+   "heartbeat_age_h": 2.1,
    "data_date": "2026-12-08",
    "data_date_tz": "UTC",
    "data_age_days": 0,
@@ -242,7 +242,7 @@
    "kind": "derived",
    "workflow": "proto.yml",
    "heartbeat_utc": "2026-12-08T12:00:02Z",
-   "heartbeat_age_h": 0.0,
+   "heartbeat_age_h": 0.1,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -276,7 +276,7 @@
    "kind": "derived",
    "workflow": "exercises.yml",
    "heartbeat_utc": "2026-12-08T11:36:06Z",
-   "heartbeat_age_h": 0.4,
+   "heartbeat_age_h": 0.5,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -295,7 +295,7 @@
    "kind": "daily",
    "workflow": "briefing-publish.yml",
    "heartbeat_utc": "2026-12-07T20:37:09Z",
-   "heartbeat_age_h": 15.4,
+   "heartbeat_age_h": 15.5,
    "data_date": "2026-12-08",
    "data_date_tz": "JST",
    "data_age_days": 0,
@@ -1095,19 +1095,25 @@
    "sources": [
     "ocean"
    ],
-   "state": "ok",
-   "reasons": [],
+   "state": "warn",
+   "reasons": [
+    {
+     "level": "warn",
+     "code": "failed",
+     "text": "schedule の実行 2026-12-08T11:58:00Z が failure"
+    }
+   ],
    "last_success_started_utc": "2026-12-07T01:27:54Z",
    "last_success_event": "schedule",
    "last_scheduled": {
     "id": 48003038115,
     "started_utc": "2026-12-08T11:58:00Z",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48003038115",
     "delay_h": 16.3
    },
-   "consecutive_failures": 0
+   "consecutive_failures": 1
   },
   {
    "file": "ocean-gfw.yml",
@@ -1172,11 +1178,11 @@
    "last_success_started_utc": "2026-12-08T06:42:36Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 48004453679,
-    "started_utc": "2026-12-08T06:42:36Z",
-    "status": "completed",
-    "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48004453679"
+    "id": 48055897407,
+    "started_utc": "2026-12-08T12:04:24Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48055897407"
    },
    "consecutive_failures": 0
   },
