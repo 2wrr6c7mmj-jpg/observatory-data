@@ -28,6 +28,7 @@ import collections
 import csv
 import datetime as dt
 import json
+import re
 import sqlite3
 import tempfile
 from pathlib import Path
@@ -82,6 +83,73 @@ def passage_key(p: dict) -> tuple:
     return (p["release_id"], p["strait"], p["date"], sea(p["waters_to"]) or p["dir"] or "")
 
 
+HULL_RX = re.compile(r"\(([0-9A-Za-z]+)\)")
+POSITION_RX = re.compile(r"[^、。]{1,15}の[東西南北]{1,3}約[\d.]+km")
+_strait_rx = None
+
+
+def states_passage(strait: str, sentence: str | None) -> bool:
+    """The sentence names the strait as the way the ships went, not only as the place they were seen
+    ("対馬の東北東約40kmの海域において" is a position; "対馬海峡を南下し" is a passage)."""
+    global _strait_rx
+    if _strait_rx is None:
+        from jso import update
+        _strait_rx = {x["strait_key"]: x["_rx"] for x in update.jsoparse().STRAITS}
+    rx = _strait_rx.get(strait)
+    return bool(rx and rx.search(POSITION_RX.sub("", sentence or "")))
+
+
+def unit_set(p: dict) -> set[str]:
+    return set((p["units"] or "").split(" / ")) - {""}
+
+
+def group_rows(rows: list[dict]) -> tuple[list[dict], dict[int, int]]:
+    """Sightings -> passage rows (merge_rows), and {sighting -> the row's sighting_id} for the ones merged or dropped.
+
+    Sightings of one release, strait and day are split by direction (passage_key). A sighting without a direction
+    (e.g. "…を航行したことを確認したのは初めてである") joins the first directed group. When there are groups of two
+    directions, a sighting whose ships all appear in the other direction's group and that does not state the passage
+    (states_passage: the first position report of ships that later turned back) is dropped (審査 #236-2).
+    """
+    days: dict[tuple, list[dict]] = {}
+    for r in rows:
+        days.setdefault((r["release_id"], r["strait"], r["date"]), []).append(r)
+    out, alias = [], {}
+    for g in days.values():
+        subs: dict[str, list[dict]] = {}
+        for r in g:
+            k = passage_key(r)[3]
+            if k:
+                subs.setdefault(k, []).append(r)
+        if not subs:
+            subs[""] = []
+        first = next(iter(subs))
+        subs[first] += [r for r in g if not passage_key(r)[3]]
+        drop = {}
+        if len(subs) > 1:
+            for k, members in subs.items():
+                others = {k2: set().union(*(unit_set(x) for x in m)) for k2, m in subs.items() if k2 != k}
+                for r in members:
+                    if unit_set(r) and not states_passage(r["strait"], r.get("sentence")):
+                        home = next((k2 for k2, us in others.items() if unit_set(r) <= us), None)
+                        if home is not None:
+                            drop[r["sighting_id"]] = home
+        rows_by_key = {}
+        for k, members in subs.items():
+            kept = [r for r in members if r["sighting_id"] not in drop]
+            if kept:
+                rows_by_key[k] = merge_rows(sorted(kept, key=lambda r: (r["date"], r["sighting_id"])))
+                out.append(rows_by_key[k])
+                alias.update({x["sighting_id"]: rows_by_key[k]["sighting_id"] for x in kept
+                              if x["sighting_id"] != rows_by_key[k]["sighting_id"]})
+        for sid, k in drop.items():
+            if k in rows_by_key:
+                alias[sid] = rows_by_key[k]["sighting_id"]
+    for r in out:
+        r.pop("sentence", None)
+    return out, alias
+
+
 def merge_rows(group: list[dict]) -> dict:
     """Sightings of one passage (passage_key) as one row.
 
@@ -124,25 +192,21 @@ def load_passages(c: sqlite3.Cursor) -> tuple[list[dict], dict[int, int]]:
              (select count(*) from sighting_units u where u.sighting_id = s.sighting_id and u.kind = 'sub'),
              (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = s.sighting_id
                 and v.type_cat in ('DDG','DD','CG','CGN','FFG','FF','FFL','PGG')),
-             s.same_as_release
+             s.same_as_release, s.sentence
         from sightings s join releases r using (release_id)
        where r.domain = 'ship' and s.strait is not null and s.observed_date is not null
        order by s.observed_date, s.sighting_id""").fetchall()
-    groups: dict[tuple, list[dict]] = {}
-    for (sid, rid, nat, pub, d, de, st, sd, wf, wt, inf, act, n, title, url, units, hulls, cv, aor, agi, sub, comb, same) in rows:
+    found = []
+    for (sid, rid, nat, pub, d, de, st, sd, wf, wt, inf, act, n, title, url, units, hulls, cv, aor, agi, sub, comb, same,
+         sentence) in rows:
         p = dict(sighting_id=sid, release_id=rid, nation=nat, pub_date=pub, date=d, date_end=de or None,
                  strait=st, strait_jp=NAMES.get(st, st), dir=sd or None, waters_from=wf or None, waters_to=wt or None,
                  inferred=int(inf or 0), activity=act or None, n_units=n, units=units or None,
                  hulls=" ".join(sorted(set((hulls or "").split()))) or None,
                  has_cv=cv, has_aor=aor, has_agi=agi, has_sub=sub, n_combat=comb, linked_release=same or None,
-                 title=title, url=url)
-        groups.setdefault(passage_key(p), []).append(p)
-    out, alias = [], {}
-    for g in groups.values():
-        row = merge_rows(g)
-        out.append(row)
-        alias.update({x["sighting_id"]: row["sighting_id"] for x in g if x["sighting_id"] != row["sighting_id"]})
-    return out, alias
+                 title=title, url=url, sentence=sentence)
+        found.append(p)
+    return group_rows(found)
 
 
 def hulls_match(a: str | None, b: str | None) -> bool:
@@ -208,10 +272,15 @@ def direction(nation: str, out_waters_to: str | None, out_waters_from: str | Non
 
 
 def pair_direction(nation: str, out_from: str | None, out_to: str | None, in_from: str | None, in_to: str | None) -> str:
-    """direction() of a stated pair, or 継続 when the linked passage heads further from home (leg +1) after an
-    outbound one: "同一である" then names the same ships going on (対馬南下 → 与那国南下), not a return."""
-    if leg(dict(nation=nation, waters_from=in_from, waters_to=in_to)) == 1 \
-            and leg(dict(nation=nation, waters_from=out_from, waters_to=out_to)) != -1:
+    """direction() of a stated pair, with two cases a "同一である" link names that are not a stay:
+    継続 when the linked passage heads further from home after an outbound one (対馬南下 → 与那国南下), and
+    帰投途中 when both head home (与那国 太平洋→東シナ海 → 対馬 東シナ海→日本海). A homeward passage followed by
+    an outbound one is 帰投→再進出."""
+    lo = leg(dict(nation=nation, waters_from=out_from, waters_to=out_to))
+    li = leg(dict(nation=nation, waters_from=in_from, waters_to=in_to))
+    if lo == -1:
+        return "帰投→再進出" if li == 1 else "帰投途中"
+    if li == 1:
         return "継続"
     return direction(nation, out_to, out_from)
 
@@ -227,12 +296,15 @@ def is_stay(p: dict) -> bool:
 
 def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
     out = []
-    for o_sid, i_sid, od, ost, idt, ist, days, nat, units, aor, cv, orel, irel, url, oto, ofrom, ifrom, ito in c.execute("""
+    for (o_sid, i_sid, od, ost, idt, ist, days, nat, units, aor, cv, orel, irel, url, oto, ofrom, ifrom, ito, oh,
+         ih) in c.execute("""
         select o.sighting_id, i.sighting_id, o.observed_date, o.strait, i.observed_date, i.strait, p.days_away, r.nation,
                (select group_concat(class_jp || coalesce('(' || hull_no || ')', ''), ' / ') from sighting_units u where u.sighting_id = o.sighting_id),
                (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = o.sighting_id and v.type_cat in ('AOR','AKS')),
                (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = o.sighting_id and v.type_cat = 'CV'),
-               o.release_id, i.release_id, r.url, o.waters_to, o.waters_from, i.waters_from, i.waters_to
+               o.release_id, i.release_id, r.url, o.waters_to, o.waters_from, i.waters_from, i.waters_to,
+               (select group_concat(hull_no, ' ') from sighting_units u where u.sighting_id = o.sighting_id and hull_no is not null),
+               (select group_concat(hull_no, ' ') from sighting_units u where u.sighting_id = i.sighting_id and hull_no is not null)
           from transit_pairs p join sightings o on o.sighting_id = p.out_sighting_id
           join sightings i on i.sighting_id = p.in_sighting_id join releases r on r.release_id = i.release_id
          where p.days_away between 0 and 200 order by 3"""):
@@ -240,7 +312,8 @@ def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
                         out_strait_jp=NAMES.get(ost, ost), in_date=idt, in_strait=ist, in_strait_jp=NAMES.get(ist, ist),
                         days_away=days, direction=pair_direction(nat, ofrom, oto, ifrom, ito), nation=nat, units=units,
                         with_aor=int(bool(aor)),
-                        has_cv=int(bool(cv)), out_release=orel, in_release=irel, in_url=url, shared_hulls=None))
+                        has_cv=int(bool(cv)), out_release=orel, in_release=irel, in_url=url,
+                        shared_hulls=" ".join(sorted(set((oh or "").split()) & set((ih or "").split()))) or None))
     return out
 
 
@@ -272,13 +345,27 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
     to the kept row, so a pair stated on them also blocks it.
     """
     alias = alias or {}
-    used = {alias.get(s, s) for p in stated if p.get("direction") != "継続" for s in (p["out_sighting"], p["in_sighting"])}
+    used: dict[int, set | None] = {}  # row -> the ships its stated pairs cover (None: unknown, every ship)
+    for p in stated:
+        if p.get("direction") in ("継続", "帰投途中"):
+            continue
+        cover = set((p["shared_hulls"] or "").split()) if "shared_hulls" in p else None
+        for sid in (p["out_sighting"], p["in_sighting"]):
+            k = alias.get(sid, sid)
+            used[k] = None if cover is None or used.get(k, set()) is None else used.get(k, set()) | cover
+
+    def blocked(sid: int, ships: set) -> bool:
+        """A stated pair covers at least half of these ships on that row (審査 #236-1)."""
+        if sid not in used:
+            return False
+        cover = used[sid]
+        return cover is None or len(ships & cover) * 2 >= len(ships)
     hs = lambda p: set((p["hulls"] or "").split())
     rank = lambda p, k: RANK.get(p["nation"], {}).get(sea(p[k]))
     ordered = sorted((p for p in passages if p["hulls"] and p["waters_from"] and p["waters_to"]), key=lambda p: p["date"])
     out, taken = [], set()
     for i, a in enumerate(ordered):
-        if a["sighting_id"] in used or a["sighting_id"] in taken or leg(a) != 1:
+        if a["sighting_id"] in taken or leg(a) != 1 or blocked(a["sighting_id"], hs(a)):
             continue
         ha, origin = hs(a), rank(a, "waters_from")
         for b in ordered[i + 1:]:
@@ -295,7 +382,7 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
                 break  # out again from home side: the return was not reported
             if leg(b) != -1 or rank(b, "waters_to") > origin:
                 continue  # further out, sideways, or part of the way back
-            if b["sighting_id"] not in used and b["sighting_id"] not in taken:
+            if not blocked(b["sighting_id"], shared) and b["sighting_id"] not in taken:
                 taken |= {a["sighting_id"], b["sighting_id"]}
                 out.append(dict(method="hull-match", out_sighting=a["sighting_id"], in_sighting=b["sighting_id"],
                                 out_date=a["date"], out_strait=a["strait"], out_strait_jp=a["strait_jp"], in_date=b["date"],
@@ -306,6 +393,12 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
                                 shared_hulls=" ".join(sorted(shared))))
             break
     return out
+
+
+def resolve_pairs(pairs: list[dict], alias: dict[int, int]) -> list[dict]:
+    """Pairs whose sightings were merged or dropped (load_passages, dedupe) point at the rows kept for them."""
+    return [dict(p, out_sighting=alias.get(p["out_sighting"], p["out_sighting"]),
+                 in_sighting=alias.get(p["in_sighting"], p["in_sighting"])) for p in pairs]
 
 
 def mnd_daily() -> dict[str, dict]:
@@ -336,7 +429,7 @@ def build(con: sqlite3.Connection) -> int:
         alias[s_] = alias.get(t, t)
     stated = stated_pairs(c)
     inferred = hull_pairs(passages, stated, alias)
-    pairs = sorted(stated + inferred, key=lambda p: (p["out_date"], p["method"]))
+    pairs = sorted(resolve_pairs(stated, alias) + inferred, key=lambda p: (p["out_date"], p["method"]))
     stay = {}
     for p in pairs:  # see is_stay()
         if is_stay(p):
