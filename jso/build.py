@@ -300,11 +300,12 @@ def pair_direction(nation: str, out_from: str | None, out_to: str | None, in_fro
     return direction(nation, out_to, out_from)
 
 
-def pair_note(p: dict) -> str | None:
-    """艦番号不一致: both sentences of a stated pair name hull numbers and none is shared (the "同一である" link was
-    resolved to another group's sighting, e.g. 1713 547 -> 1722 103). Kept, but not a stay."""
-    oh, ih = p.get("_out_hulls"), p.get("_in_hulls")
-    return "艦番号不一致" if oh and ih and not (set(oh) & set(ih)) else None
+def pair_note(p: dict, rows: dict[int, set]) -> str | None:
+    """艦番号不一致: the rows of both sides (after merging the paragraphs, resolve_pairs) name hull numbers and none is
+    shared — the "同一である" link was resolved to another group's sighting (e.g. 1713 547 -> 1722 103). Kept, but no stay.
+    rows: {sighting_id of a passage row: its hull numbers}."""
+    ro, ri = rows.get(p["out_sighting"]), rows.get(p["in_sighting"])
+    return "艦番号不一致" if ro and ri and not (ro & ri) else None
 
 
 def is_stay(p: dict) -> bool:
@@ -339,7 +340,7 @@ def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
                         shared_hulls=" ".join(sorted(set((oh or "").split()) & set((ih or "").split()))) or None,
                         _out_hulls=set((oh or "").split()) or None, _in_hulls=set((ih or "").split()) or None,
                         _air="ship" not in (odom, idom) or odom != idom))
-        out[-1]["pair_note"] = pair_note(out[-1])
+        out[-1]["pair_note"] = None  # set on the merged rows in compute()
     return out
 
 
@@ -465,8 +466,8 @@ def main() -> int:
             con.close()
 
 
-def build(con: sqlite3.Connection) -> int:
-    c = con.cursor()
+def compute(c: sqlite3.Cursor) -> tuple[list[dict], dict, list[dict]]:
+    """(passage rows with their context and stay, counts and parts for status.json, round trips)."""
     events = [(D(a), D(b or a), actor, cat, name, reg) for a, b, actor, cat, name, reg in
               c.execute("select date_start, date_end, actor, category, name, region from context_events")]
     raw, merged = load_passages(c)
@@ -476,7 +477,11 @@ def build(con: sqlite3.Connection) -> int:
     stated_all = stated_pairs(c)
     stated = ship_pairs(stated_all)
     inferred = hull_pairs(passages, stated, alias)
-    pairs = sorted(resolve_pairs(stated, alias) + inferred, key=lambda p: (p["out_date"], p["method"]))
+    resolved = resolve_pairs(stated, alias)
+    rows = {p["sighting_id"]: set((p["hulls"] or "").split()) for p in passages}
+    for p in resolved:  # on the merged rows, not on the sentences (審査 #236 4回目)
+        p["pair_note"] = pair_note(p, rows)
+    pairs = sorted(resolved + inferred, key=lambda p: (p["out_date"], p["method"]))
     stay = {}
     for p in pairs:  # see is_stay()
         if is_stay(p):
@@ -490,6 +495,14 @@ def build(con: sqlite3.Connection) -> int:
         m = mnd.get(p["date"])
         p["mnd_aircraft"] = int(m["aircraft"]) if m and m["aircraft"] else None
         p["mnd_plan_vessels"] = int(m["plan_vessels"]) if m and m["plan_vessels"] else None
+    return passages, {"raw": raw, "removed": removed, "stated": stated, "stated_all": stated_all,
+                      "inferred": inferred}, pairs
+
+
+def build(con: sqlite3.Connection) -> int:
+    c = con.cursor()
+    passages, parts, pairs = compute(c)
+    raw, removed, stated, stated_all, inferred = (parts[k] for k in ("raw", "removed", "stated", "stated_all", "inferred"))
 
     OUT.mkdir(parents=True, exist_ok=True)
     pcols = list(passages[0])

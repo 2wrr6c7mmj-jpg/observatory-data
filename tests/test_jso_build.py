@@ -141,11 +141,40 @@ class HullPairs(unittest.TestCase):
         self.assertEqual([x["out_sighting"] for x in build.ship_pairs(pairs)], [1])
 
     def test_a_stated_pair_of_other_ships_is_marked_and_no_stay(self):
-        # 審査 #236 再々: both sentences name hull numbers and none is shared (1713 547 -> 1722 103 and the like)
-        self.assertEqual(build.pair_note({"_out_hulls": {"547"}, "_in_hulls": {"103"}}), "艦番号不一致")
-        self.assertIsNone(build.pair_note({"_out_hulls": {"547"}, "_in_hulls": {"547", "103"}}))
-        self.assertIsNone(build.pair_note({"_out_hulls": {"547"}, "_in_hulls": None}))
+        # 審査 #236 再々: the rows of both sides (after merging) name hull numbers and none is shared
+        rows = {1713: {"547"}, 1722: {"103"}, 474: {"112", "116", "538"}, 484: {"116"}, 9: set()}
+        self.assertEqual(build.pair_note({"out_sighting": 1713, "in_sighting": 1722}, rows), "艦番号不一致")
+        self.assertIsNone(build.pair_note({"out_sighting": 474, "in_sighting": 484}, rows))
+        self.assertIsNone(build.pair_note({"out_sighting": 1713, "in_sighting": 9}, rows))     # a side without numbers
+        self.assertIsNone(build.pair_note({"out_sighting": 1713, "in_sighting": 77}, rows))    # no row
         self.assertFalse(build.is_stay({"direction": "進出→帰投", "in_strait": "tsushima", "pair_note": "艦番号不一致"}))
+
+    def test_mismatch_is_judged_on_the_merged_rows(self):
+        # 審査 #236 4回目: the sentences of these stated pairs name other paragraphs' ships, but the merged rows share
+        # the ships the release calls the same; they are stays. The rest keep the mark.
+        import sqlite3
+        import tempfile
+        from pathlib import Path
+        from jso import update
+        with tempfile.TemporaryDirectory() as d:
+            con = sqlite3.connect(update.working_db(Path(d) / "jso.sqlite"))
+            passages, _, pairs = build.compute(con.cursor())
+            con.close()
+        rows = {p["sighting_id"]: p for p in passages}
+        right = {(474, 484), (549, 553), (1870, 1888), (2140, 2182), (2845, 2877)}
+        got = {(p["out_sighting"], p["in_sighting"]): p for p in pairs if p["method"] == "stated"}
+        for k in right:
+            self.assertIsNone(got[k]["pair_note"], k)
+            self.assertTrue(build.is_stay(got[k]), k)
+            self.assertEqual(rows[k[1]]["days_away"], got[k]["days_away"], k)
+        marked = [k for k, p in got.items() if p["pair_note"]]
+        self.assertEqual(len(marked), 19)
+        for k in marked:
+            self.assertFalse(set(rows[k[0]]["hulls"].split()) & set(rows[k[1]]["hulls"].split()), k)
+        # the other 16 of the 35 marked before have no row on one side (the return is no strait passage): no mark, no stay
+        rowless = [p for k, p in got.items() if k[1] not in rows and k[0] in (1321, 1383, 1562, 2744)]
+        self.assertGreaterEqual(len(rowless), 16)
+        self.assertFalse([p for p in rowless if p["pair_note"] or build.is_stay(p)])
 
     def test_a_hand_fix_corrects_the_hull_numbers_of_the_base_database(self):
         # 審査 #236 再々: 2026/p20260810_03 events 3-4 are 921 924 and an Amga (the base database had 916 946).
