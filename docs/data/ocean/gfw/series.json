@@ -715,7 +715,7 @@
    "B_none": 44,
    "gfw_cells_ais": 154,
    "gfw_cells_no_ais": 65,
-   "checked_utc": "2026-12-07T14:14:23Z"
+   "checked_utc": "2026-12-08T14:54:56Z"
   },
   {
    "area": "TSN",
@@ -728,7 +728,7 @@
    "B_none": 32,
    "gfw_cells_ais": 341,
    "gfw_cells_no_ais": 173,
-   "checked_utc": "2026-12-07T14:14:23Z"
+   "checked_utc": "2026-12-08T14:54:56Z"
   },
   {
    "area": "TWN",
@@ -741,7 +741,7 @@
    "B_none": 5,
    "gfw_cells_ais": 307,
    "gfw_cells_no_ais": 56,
-   "checked_utc": "2026-12-07T14:14:23Z"
+   "checked_utc": "2026-12-08T14:54:56Z"
   },
   {
    "area": "SAKI_S",
@@ -754,7 +754,7 @@
    "B_none": 22,
    "gfw_cells_ais": 1,
    "gfw_cells_no_ais": 6,
-   "checked_utc": "2026-12-07T14:14:23Z"
+   "checked_utc": "2026-12-08T14:54:56Z"
   },
   {
    "area": "SENKAKU",
@@ -767,7 +767,7 @@
    "B_none": 0,
    "gfw_cells_ais": 3,
    "gfw_cells_no_ais": 9,
-   "checked_utc": "2026-12-07T14:14:23Z"
+   "checked_utc": "2026-12-08T14:54:56Z"
   },
   {
    "area": "TWNE",
@@ -780,7 +780,7 @@
    "B_none": 0,
    "gfw_cells_ais": 2,
    "gfw_cells_no_ais": 7,
-   "checked_utc": "2026-12-07T14:14:23Z"
+   "checked_utc": "2026-12-08T14:54:56Z"
   },
   {
    "area": "YNG",
@@ -793,7 +793,7 @@
    "B_none": 0,
    "gfw_cells_ais": 34,
    "gfw_cells_no_ais": 4,
-   "checked_utc": "2026-12-07T14:14:23Z"
+   "checked_utc": "2026-12-08T14:54:56Z"
   }
  ]
 }
