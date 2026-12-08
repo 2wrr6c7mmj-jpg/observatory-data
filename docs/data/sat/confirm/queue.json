@@ -1,7 +1,7 @@
 {
  "version": "confirm-queue-1",
- "queue_version": "2026-12-07-d57b953d",
- "generated_utc": "2026-12-07T21:06:59Z",
+ "queue_version": "2026-12-08-d57b953d",
+ "generated_utc": "2026-12-08T19:51:29Z",
  "rule_version": "confirm-v1x",
  "zoom": 8,
  "frame_m": 120.0,
@@ -6916,8 +6916,8 @@
   }
  },
  "images": {
-  "LSN|2026-12-03": {
-   "src": "confirm/img/LSN/2026-12-03.webp",
+  "LSN|2026-11-30": {
+   "src": "confirm/img/LSN/2026-11-30.webp",
    "grid": {
     "west": 121.225,
     "south": 38.785,
@@ -6938,8 +6938,8 @@
     "height": 442
    }
   },
-  "LSN|2026-11-30": {
-   "src": "confirm/img/LSN/2026-11-30.webp",
+  "LSN|2026-12-03": {
+   "src": "confirm/img/LSN/2026-12-03.webp",
    "grid": {
     "west": 121.225,
     "south": 38.785,
@@ -6960,8 +6960,8 @@
     "height": 497
    }
   },
-  "QDH|2026-11-10": {
-   "src": "confirm/img/QDH/2026-11-10.webp",
+  "QDH|2026-11-11": {
+   "src": "confirm/img/QDH/2026-11-11.webp",
    "grid": {
     "west": 120.29,
     "south": 36.065,
@@ -6971,8 +6971,8 @@
     "height": 497
    }
   },
-  "QDH|2026-11-11": {
-   "src": "confirm/img/QDH/2026-11-11.webp",
+  "QDH|2026-11-10": {
+   "src": "confirm/img/QDH/2026-11-10.webp",
    "grid": {
     "west": 120.29,
     "south": 36.065,
@@ -7037,30 +7037,30 @@
     "height": 298
    }
   },
-  "SLP|2026-12-02": {
-   "src": "confirm/img/SLP/2026-12-02.webp",
-   "grid": {
-    "west": 109.665,
-    "south": 18.185,
-    "east": 109.715,
-    "north": 18.242,
-    "width": 529,
-    "height": 630
-   }
-  },
-  "SLP|2026-11-17": {
-   "src": "confirm/img/SLP/2026-11-17.webp",
-   "grid": {
-    "west": 109.665,
-    "south": 18.185,
-    "east": 109.715,
-    "north": 18.242,
-    "width": 529,
-    "height": 630
-   }
-  },
   "SLP|2026-12-07": {
    "src": "confirm/img/SLP/2026-12-07.webp",
+   "grid": {
+    "west": 109.665,
+    "south": 18.185,
+    "east": 109.715,
+    "north": 18.242,
+    "width": 529,
+    "height": 630
+   }
+  },
+  "SLP|2026-11-07": {
+   "src": "confirm/img/SLP/2026-11-07.webp",
+   "grid": {
+    "west": 109.665,
+    "south": 18.185,
+    "east": 109.715,
+    "north": 18.242,
+    "width": 529,
+    "height": 630
+   }
+  },
+  "SLP|2026-12-02": {
+   "src": "confirm/img/SLP/2026-12-02.webp",
    "grid": {
     "west": 109.665,
     "south": 18.185,
@@ -7081,8 +7081,8 @@
     "height": 630
    }
   },
-  "SLP|2026-11-07": {
-   "src": "confirm/img/SLP/2026-11-07.webp",
+  "SLP|2026-11-17": {
+   "src": "confirm/img/SLP/2026-11-17.webp",
    "grid": {
     "west": 109.665,
     "south": 18.185,
@@ -7114,8 +7114,8 @@
     "height": 663
    }
   },
-  "SYL|2026-11-17": {
-   "src": "confirm/img/SYL/2026-11-17.webp",
+  "SYL|2026-11-02": {
+   "src": "confirm/img/SYL/2026-11-02.webp",
    "grid": {
     "west": 109.525,
     "south": 18.185,
@@ -7125,8 +7125,8 @@
     "height": 663
    }
   },
-  "SYL|2026-11-02": {
-   "src": "confirm/img/SYL/2026-11-02.webp",
+  "SYL|2026-11-17": {
+   "src": "confirm/img/SYL/2026-11-17.webp",
    "grid": {
     "west": 109.525,
     "south": 18.185,
@@ -7144,17 +7144,6 @@
     "east": 121.8,
     "north": 29.555,
     "width": 1172,
-    "height": 442
-   }
-  },
-  "XSN|2026-11-20": {
-   "src": "confirm/img/XSN/2026-11-20.webp",
-   "grid": {
-    "west": 121.745,
-    "south": 29.515,
-    "east": 121.8,
-    "north": 29.555,
-    "width": 533,
     "height": 442
    }
   },
@@ -7191,6 +7180,17 @@
     "height": 443
    }
   },
+  "XSN|2026-11-20": {
+   "src": "confirm/img/XSN/2026-11-20.webp",
+   "grid": {
+    "west": 121.745,
+    "south": 29.515,
+    "east": 121.8,
+    "north": 29.555,
+    "width": 533,
+    "height": 442
+   }
+  },
   "ZDH|2026-12-07": {
    "src": "confirm/img/ZDH/2026-12-07.webp",
    "grid": {
@@ -7224,6 +7224,39 @@
     "height": 774
    }
   },
+  "ZJG|2026-11-02": {
+   "src": "confirm/img/ZJG/2026-11-02.webp",
+   "grid": {
+    "west": 110.425,
+    "south": 21.195,
+    "east": 110.455,
+    "north": 21.265,
+    "width": 311,
+    "height": 774
+   }
+  },
+  "ZJG|2026-11-17": {
+   "src": "confirm/img/ZJG/2026-11-17.webp",
+   "grid": {
+    "west": 110.425,
+    "south": 21.195,
+    "east": 110.455,
+    "north": 21.265,
+    "width": 311,
+    "height": 774
+   }
+  },
+  "ZJG|2026-11-29": {
+   "src": "confirm/img/ZJG/2026-11-29.webp",
+   "grid": {
+    "west": 110.425,
+    "south": 21.195,
+    "east": 110.455,
+    "north": 21.265,
+    "width": 311,
+    "height": 774
+   }
+  },
   "ZJG|2026-10-23": {
    "src": "confirm/img/ZJG/2026-10-23.webp",
    "grid": {
@@ -7246,41 +7279,8 @@
     "height": 774
    }
   },
-  "ZJG|2026-11-17": {
-   "src": "confirm/img/ZJG/2026-11-17.webp",
-   "grid": {
-    "west": 110.425,
-    "south": 21.195,
-    "east": 110.455,
-    "north": 21.265,
-    "width": 311,
-    "height": 774
-   }
-  },
-  "ZJG|2026-11-02": {
-   "src": "confirm/img/ZJG/2026-11-02.webp",
-   "grid": {
-    "west": 110.425,
-    "south": 21.195,
-    "east": 110.455,
-    "north": 21.265,
-    "width": 311,
-    "height": 774
-   }
-  },
   "ZJG|2025-11-22": {
    "src": "confirm/img/ZJG/2025-11-22.webp",
-   "grid": {
-    "west": 110.425,
-    "south": 21.195,
-    "east": 110.455,
-    "north": 21.265,
-    "width": 311,
-    "height": 774
-   }
-  },
-  "ZJG|2026-11-29": {
-   "src": "confirm/img/ZJG/2026-11-29.webp",
    "grid": {
     "west": 110.425,
     "south": 21.195,
