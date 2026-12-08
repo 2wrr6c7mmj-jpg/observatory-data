@@ -20,6 +20,7 @@ import collections
 import csv
 import datetime as dt
 import json
+import math
 import statistics
 import sqlite3
 import sys
@@ -33,6 +34,9 @@ TRACK_DAYS = 60
 CONTEXT_DAYS = 14
 NEWS_DAYS = 3
 SEASON_YEARS = 5
+UNLOCATED_MIN = 120     # days out without any report before a deployment is called 所在不明
+UNLOCATED_LONG = 365    # the same with a replenishment ship along or a far-deployment report
+LONG_DAYS = 30          # no 統幕 report for this long: the screen's 長期展開 section
 MIN_EXAMPLES = 3
 EXERCISES = ROOT / "docs" / "data" / "exercises"
 TRANSITS = ROOT / "docs" / "data" / "transits" / "events.json"
@@ -102,16 +106,16 @@ def read_sightings() -> list[dict]:
 
 def sightings_from(con: sqlite3.Connection) -> list[dict]:
     rows = con.execute("""
-      select s.sighting_id, r.release_id, r.nation, s.observed_date, s.observed_time, s.ref_point, s.bearing_jp, s.distance_km,
+      select s.sighting_id, r.release_id, r.nation, r.pub_date, s.observed_date, s.observed_time, s.ref_point, s.bearing_jp, s.distance_km,
              s.lat, s.lon, s.heading_jp, s.activity, s.activity_count, s.sentence, r.url,
              (select group_concat(hull_no, ' ') from sighting_units u where u.sighting_id = s.sighting_id and hull_no is not null),
              (select group_concat(class_jp || coalesce('(' || hull_no || ')', ''), ' / ') from sighting_units u where u.sighting_id = s.sighting_id)
         from sightings s join releases r using (release_id)
        where r.domain = 'ship' and s.strait is null and s.observed_date is not null""").fetchall()
     out = []
-    for sid, rid, nat, d, tm, ref, brg, km, lat, lon, hd, act, n, sent, url, hulls, units in rows:
+    for sid, rid, nat, pub, d, tm, ref, brg, km, lat, lon, hd, act, n, sent, url, hulls, units in rows:
         place = f"{ref}の{brg or ''}約{km:g}km" if ref and km else ref
-        out.append(dict(sighting_id=sid, release_id=rid, nation=nat, date=d, time=tm, place=place, lat=lat, lon=lon,
+        out.append(dict(sighting_id=sid, release_id=rid, nation=nat, pub_date=pub, date=d, time=tm, place=place, lat=lat, lon=lon,
                         heading=hd, activity=act, activity_count=n, text=sent, url=url, units=units,
                         hulls=" ".join(sorted(set((hulls or "").split()))) or None))
     return out
@@ -186,23 +190,131 @@ def history(hulls: set[str], nation: str, data: dict, today: dt.date, days: int 
                             lon=s.get("lon"), heading=s.get("heading"), activity=s.get("activity"),
                             activity_count=s.get("activity_count"), text=s.get("text"), units=s.get("units"),
                             hulls=s.get("hulls"), release_id=s["release_id"], url=s["url"]))
+    done, cur = deployments(hulls, nation, data, today)
+    for d in done:
+        r = d["ret"]
+        if r["method"] == "inferred-by-next-out" and r["before"] >= since:
+            out.append(dict(kind="return_inferred", date=r["before"], after=r["after"], before=r["before"],
+                            method=r["method"], out_date=d["out_date"], url=r["url"],
+                            text=f"{r['after']}〜{r['before']} に帰投（帰路の公表なし。次の出航の公表から）"))
+    for e in evidence_for(hulls, nation, data, since):
+        out.append(dict(kind="report", date=e["date"], report=e["kind"], place=e.get("place"), text=e.get("text"),
+                        url=e["url"], item=e["item"]))
+    if cur and cur["status"] == "unlocated":
+        out.append(dict(kind="unlocated", date=today.isoformat(), since=cur["last_pub"],
+                        days_without_report=cur["days_without_report"], limit_days=cur["limit_days"],
+                        text=f"所在不明（公表なし {cur['days_without_report']} 日）"))
     return sorted(out, key=lambda r: (r["date"], r["kind"] == "passage"), reverse=True)
 
 
+def evidence_for(hulls: set[str], nation: str, data: dict, since: str | None = None) -> list[dict]:
+    """Reports written into the estimates (basis / news with kind return or sighting) about these ships."""
+    return sorted((e for e in data.get("evidence") or [] if navy_ok(nation, e["nation"]) and set(e["hulls"]) & hulls
+                   and (since is None or e["date"] >= since)), key=lambda e: e["date"])
+
+
+def _rank(p: dict, k: str):
+    from jso import build
+    return build.RANK.get(p["nation"], {}).get(sea(p[k]))
+
+
+def deployments(hulls: set[str], nation: str, data: dict, today: dt.date) -> tuple[list[dict], dict | None]:
+    """(finished deployments, the current one) of these ships from their passages and the reports in the estimates.
+
+    A deployment starts with a passage away from home (leg +1) and ends with a passage home to the side it left
+    (published), with a new departure from the home side (its return was not published: inferred-by-next-out, between
+    the last report and that departure), or with a return report in an estimate (reported). A current deployment is
+    out, far-deployment (a report of the ships outside Japan's waters) or unlocated (no report for longer than
+    unlocated_limit()); unlocated is no return, and a later report changes it.
+    """
+    mine = sorted((p for p in data["passages"] if has_hulls(p, hulls, nation, data)), key=lambda p: (p["date"], p["sighting_id"]))
+    done, cur = [], None
+
+    def start(p):
+        return {"out_date": p["date"], "out_strait": p["strait"], "out_strait_jp": p.get("strait_jp"),
+                "waters_to": p.get("waters_to"), "units": p.get("units"), "url": p["url"], "row": p,
+                "origin": _rank(p, "waters_from"), "last_date": p["date"], "last_pub": p.get("pub_date") or p["date"]}
+    for p in mine:
+        lg = leg(p)
+        if cur is None:
+            if lg == 1:
+                cur = start(p)
+            continue
+        if lg == 1 and _rank(p, "waters_from") == 0:  # out again from the home side
+            done.append(dict(cur, status="returned", ret={"method": "inferred-by-next-out", "after": cur["last_pub"],
+                                                          "before": p["date"], "url": p["url"]}))
+            cur = start(p)
+            continue
+        cur["last_date"], cur["last_pub"] = p["date"], p.get("pub_date") or p["date"]
+        if lg == -1 and _rank(p, "waters_to") is not None and cur["origin"] is not None and _rank(p, "waters_to") <= cur["origin"]:
+            done.append(dict(cur, status="returned", ret={"method": "published", "date": p["date"], "strait": p["strait"],
+                                                          "strait_jp": p.get("strait_jp"), "url": p["url"]}))
+            cur = None
+    if cur is None:
+        return done, None
+    ev = evidence_for(hulls, nation, data, cur["out_date"])
+    back = [e for e in ev if e["kind"] == "return"]
+    if back:
+        e = back[0]
+        done.append(dict(cur, status="returned", ret={"method": "reported", "date": e["date"], "url": e["url"],
+                                                      "place": e.get("place"), "item": e["item"]}))
+        return done, None
+    seen = [e for e in ev if e["kind"] == "sighting"]
+    cur["days_out"] = (today - D(cur["out_date"])).days
+    cur["limit_days"] = unlocated_limit(cur["row"], hulls, nation, data, bool(seen))
+    if seen:
+        e = seen[-1]
+        cur["status"] = "far-deployment"
+        cur["last_seen"] = {"date": e["date"], "place": e.get("place"), "url": e["url"], "item": e["item"]}
+        quiet_since = e["date"]
+    else:
+        cur["status"] = "out"
+        quiet_since = cur["last_pub"]
+    cur["days_without_report"] = (today - D(quiet_since)).days
+    if cur["days_without_report"] > cur["limit_days"]:
+        cur["status"] = "unlocated"
+    return done, cur
+
+
+def unlocated_limit(row: dict, hulls: set[str], nation: str, data: dict, far: bool) -> int:
+    """Days without a report before 所在不明: 1.5 x the longest like trip, at least UNLOCATED_MIN; UNLOCATED_LONG with
+    a replenishment ship along or a far-deployment report (some deployments take most of a year)."""
+    if far or row.get("has_aor"):
+        return UNLOCATED_LONG
+    b = base_rates(row, hulls, nation, data, with_unreported=False)
+    d = (b or {}).get("days_to_return") or {}
+    if d.get("n", 0) < MIN_EXAMPLES:
+        return UNLOCATED_MIN
+    return max(UNLOCATED_MIN, math.ceil(d["max"] * 1.5))
+
+
+def leg_view(d: dict | None, today: dt.date) -> dict | None:
+    if not d:
+        return None
+    out = {k: d.get(k) for k in ("status", "out_date", "out_strait", "out_strait_jp", "waters_to", "units", "url",
+                                 "last_date", "last_pub", "days_out", "days_without_report", "limit_days", "last_seen")}
+    out["since"] = d["out_date"]
+    if d.get("ret"):
+        out["return"] = d["ret"]
+    return {k: v for k, v in out.items() if v is not None}
+
+
 def open_leg(hulls: set[str], nation: str, data: dict, today: dt.date) -> dict | None:
-    """The latest passage of these ships, when it heads away from home and no return is paired with it yet."""
-    mine = [p for p in data["passages"] if has_hulls(p, hulls, nation, data)]
-    if not mine:
-        return None
-    last = max(mine, key=lambda p: (p["date"], p["sighting_id"]))
-    if leg(last) != 1:
-        return None
-    if any(int(r["out_sighting"]) == int(last["sighting_id"]) and r["direction"] != "継続"
-           for r in data.get("round_trips") or []):
-        return None
-    return {"since": last["date"], "days_out": (today - D(last["date"])).days, "strait": last["strait"],
-            "strait_jp": last.get("strait_jp"), "waters_to": last.get("waters_to"), "units": last.get("units"),
-            "release_id": last["release_id"], "url": last["url"]}
+    """The current deployment (status out, far-deployment or unlocated), else None (at home)."""
+    return leg_view(deployments(hulls, nation, data, today)[1], today)
+
+
+def last_info_date(hulls: set[str], nation: str, data: dict) -> str | None:
+    """The newest 統幕 publication that names these ships."""
+    dates = [p.get("pub_date") or p["date"] for p in data["passages"] if has_hulls(p, hulls, nation, data)]
+    dates += [s.get("pub_date") or s["date"] for s in data.get("sightings") or [] if has_hulls(s, hulls, nation, data)]
+    return max(dates) if dates else None
+
+
+def long_deployment(info_date: str | None, leg: dict | None, today: dt.date) -> bool:
+    if leg and leg.get("status") in ("far-deployment", "unlocated"):
+        return True
+    return bool(info_date) and (today - D(info_date)).days >= LONG_DAYS
 
 
 def reference(hulls: set[str], nation: str, data: dict) -> dict | None:
@@ -213,7 +325,7 @@ def reference(hulls: set[str], nation: str, data: dict) -> dict | None:
 
 
 # ------------------------------------------------------------------ base rates
-def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict) -> dict | None:
+def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict, with_unreported: bool = True) -> dict | None:
     if not ref:
         return None
     by_sid = {int(p["sighting_id"]): p for p in data["passages"]}
@@ -232,6 +344,13 @@ def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict) -> di
     for s in sorted(stays, key=lambda s: (s["days"], s["method"] != "stated")):
         first.setdefault(s["out_sighting"], s)  # one trip per outbound passage: its first return
     stays = list(first.values())
+    far_ev = [e for e in data.get("evidence") or [] if e["kind"] == "sighting"]
+
+    def far(s):  # a report outside Japan's waters during the trip: a far deployment, kept apart
+        return any(navy_ok(s["nation"], e["nation"]) and set(e["hulls"]) & s["hulls"] and s["out_date"] <= e["date"] <= s["in_date"]
+                   for e in far_ev)
+    far_trips = [s for s in stays if far(s)]
+    stays = [s for s in stays if not far(s)]
     want = dict(nation=ref["nation"], strait=ref["strait"], to=sea(ref.get("waters_to")),
                 aor=int(bool(ref.get("has_aor"))), cv=int(bool(ref.get("has_cv"))), agi=int(bool(ref.get("has_agi"))))
     tests = {"nation": lambda s: s["nation"] == want["nation"], "strait": lambda s: s["out_strait"] == want["strait"],
@@ -250,6 +369,17 @@ def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict) -> di
                         in_strait_jp=s["in_strait_jp"], days=s["days"], units=s["units"], method=s["method"],
                         out_url=s["out_url"], in_url=s["in_url"])
     own = [s for s in stays if s["nation"] == nation and s["hulls"] & hulls]
+    unreported = None
+    if with_unreported:  # like outbound passages whose return was never published (a later departure or a report closed them)
+        back_rows = {int(r["out_sighting"]) for r in data.get("round_trips") or []
+                     if r["direction"] == "進出→帰投" and r.get("in_strait")}
+        outs = [p for p in data["passages"] if p["date"] < ref["date"] and leg(p) == 1 and p["nation"] == want["nation"]
+                and p["strait"] == want["strait"] and sea(p.get("waters_to")) == want["to"]
+                and ("make_up" not in keys or (int(bool(p.get("has_aor"))), int(bool(p.get("has_cv"))),
+                                               int(bool(p.get("has_agi")))) == (want["aor"], want["cv"], want["agi"]))]
+        m = sum(1 for p in outs if int(p["sighting_id"]) not in back_rows)
+        unreported = {"outbound": len(outs), "without_published_return": m,
+                      "text": f"帰路の公表なし：{len(outs)} 件中 {m} 件"}
     return {
         "reference": {"date": ref["date"], "strait": ref["strait"], "strait_jp": ref.get("strait_jp"),
                       "waters_to": ref.get("waters_to"), "with_aor": want["aor"], "has_cv": want["cv"], "has_agi": want["agi"],
@@ -260,10 +390,14 @@ def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict) -> di
         "examples": [ex(s) for s in sorted(like, key=lambda s: s["out_date"], reverse=True)[:10]],
         "same_hulls": [dict(ex(s), shared_hulls=" ".join(sorted(s["hulls"] & hulls)))
                        for s in sorted(own, key=lambda s: s["out_date"], reverse=True)[:10]],
+        "unreported_returns": unreported,
+        "far_deployment": {**pct([s["days"] for s in far_trips]), "examples": [ex(s) for s in far_trips[:10]]},
         "source": PUBLIC + "jso/round_trips.csv",
         "rule": "進出→帰投で復路に海峡がある往復（明記・艦番号の一致による推定）のうち、往路の通過が passages にあって自国側から"
                 "離れる向きのもの。同じ海軍・往路の海峡・行先の海域・艦の構成（補給艦・空母・情報収集艦の有無）が同じもの。"
-                "3 件に満たなければ構成の条件だけを外す（matched_on）。それでも少なければ少ないまま出す",
+                "3 件に満たなければ構成の条件だけを外す（matched_on）。それでも少なければ少ないまま出す。帰りが海峡の通過で"
+                "ない組・帰路の公表がない組は日数の分布に入れず unreported_returns に数える。途中で日本の外での確認（見積もりの"
+                "kind:sighting）がある組は far_deployment に分ける",
     }
 
 
@@ -358,7 +492,10 @@ def months_between(a: dt.date, b: dt.date) -> list[int]:
 # ------------------------------------------------------------------ bundles
 def bundle(hulls: set[str], nation: str, data: dict, today: dt.date, straits=None, months=None) -> dict:
     ref = reference(hulls, nation, data)
-    return {"history": history(hulls, nation, data, today), "open_leg": open_leg(hulls, nation, data, today),
+    cur = open_leg(hulls, nation, data, today)
+    info = last_info_date(hulls, nation, data)
+    return {"last_info_date": info, "long_deployment": long_deployment(info, cur, today),
+            "history": history(hulls, nation, data, today), "open_leg": cur,
             "base_rates": base_rates(ref, hulls, nation, data), "context": context(ref, data, nation),
             "news": news(ref, hulls, nation, data, today),
             "season": season(nation, straits or ([ref["strait"]] if ref else None), months or [today.month], data, today)}
@@ -423,7 +560,7 @@ def tracks(data: dict, today: dt.date, scored: list[dict]) -> dict:
                     "units": last and last["units"], "last_passage": last and last["date"],
                     "estimates": [s["id"] for s in scored if navy_ok(s["nation"], nat) and set(s["hulls"]) & hs],
                     **b})
-    out.sort(key=lambda g: (g["last_passage"] or "", g["id"]), reverse=True)
+    out.sort(key=lambda g: (g["last_info_date"] or "", g["id"]), reverse=True)
     return {"window_days": TRACK_DAYS, "history_days": HISTORY_DAYS,
             "rule": f"直近 {TRACK_DAYS} 日に通過のあった艦番号を、同じ資料に一緒に載った艦どうしでまとめた群（国ごと）",
             "groups": out}

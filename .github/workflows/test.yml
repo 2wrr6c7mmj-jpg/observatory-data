@@ -25,7 +25,9 @@ jobs:
         run: python -m sat.fixed_registry check
       # the estimates written by hand (estimates/items/<id>.json) are valid before they are merged; the judging run
       # itself skips a broken one with a warning, so this check is here and not in front of a collection
-      # main にある見積もりの変更・削除も拒む（置き換えは supersedes だけ）。created がファイルを足した commit より後でないこと
+      # main にある見積もりの変更・削除と、main の ledger.json の登録・判定の書き換えを拒む（置き換えは supersedes だけ）。
+      # created がファイルを足した commit より後でないこと。main への push のときは基準（origin/main）が自分自身になり、
+      # 比べる相手が無いので、変更・削除の確かめは PR の CI だけで効く
       - name: Estimates check
         run: |
           git fetch -q --depth=1 origin main || echo "::warning title=estimates::main を取得できませんでした"
