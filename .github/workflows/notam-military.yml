@@ -45,8 +45,10 @@ jobs:
         run: |
           git add docs/data/notam docs/data/launches/notices.json docs/data/launches/events.json docs/data/launches/zones.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git -c user.name="observatory-data bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "データ更新: NOTAM・航行警報 軍事・発射 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          # exported, not git -c: the rebase in tools/push_retry.sh makes new commits too
+          export GIT_AUTHOR_NAME="observatory-data bot" GIT_COMMITTER_NAME="observatory-data bot"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "データ更新: NOTAM・航行警報 軍事・発射 ($(date -u +%Y-%m-%dT%H:%MZ))"
           # Other workflows push to main (other directories); rebase onto them.
           # rebase onto main; a failed rebase is aborted and tried again (tools/push_retry.sh)
           bash tools/push_retry.sh --tries 4 --title notam-military
