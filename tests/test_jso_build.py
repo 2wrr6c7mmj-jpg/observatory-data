@@ -47,6 +47,46 @@ class HullPairs(unittest.TestCase):
         self.assertEqual(len(build.hull_pairs(ps, stated)), 1)
         self.assertEqual(build.hull_pairs(ps, stated, {9: 1}), [])
 
+    def test_ships_heading_further_out_are_not_a_return(self):
+        # RU 339: 対馬海峡 日本海→東シナ海 on 12/2, then 与那国－西表 東シナ海→太平洋 on 12/4 (still outbound).
+        ps = [p(1, "2026-12-02", "339", "日本海", "東シナ海", nation="RU"),
+              p(2, "2026-12-04", "339", "東シナ海", "太平洋", nation="RU")]
+        self.assertEqual(build.hull_pairs(ps, []), [])
+
+    def test_two_stage_route_pairs_each_leg_with_its_homeward_passage(self):
+        # 対馬南下 → 与那国南下 → (weeks) 与那国北上 → 対馬北上, as the 2026 RU deployments.
+        ps = [p(1, "2026-02-14", "339 343", "日本海", "東シナ海", nation="RU"),
+              p(2, "2026-02-16", "339 343", "東シナ海", "太平洋", nation="RU"),
+              p(3, "2026-04-20", "339 343", "太平洋", "東シナ海", nation="RU"),
+              p(4, "2026-04-23", "339 343", "東シナ海", "日本海", nation="RU")]
+        pairs = build.hull_pairs(ps, [])
+        self.assertEqual(sorted((x["out_sighting"], x["in_sighting"], x["days_away"]) for x in pairs),
+                         [(1, 4, 68), (2, 3, 63)])
+        self.assertEqual({x["direction"] for x in pairs}, {"進出→帰投"})
+
+    def test_round_the_islands_returns_through_another_strait(self):
+        # CN: 対馬 東シナ海→日本海, 津軽 日本海→太平洋 (onward, not a return), 宮古 太平洋→東シナ海 (home).
+        ps = [p(1, "2025-06-01", "101 102", "東シナ海", "日本海"), p(2, "2025-06-05", "101 102", "日本海", "太平洋"),
+              p(3, "2025-06-12", "101 102", "太平洋", "東シナ海")]
+        self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, [])], [(1, 3)])
+
+    def test_a_leg_heading_home_is_never_the_outbound_leg(self):
+        ps = [p(1, "2025-03-01", "101", "太平洋", "東シナ海"), p(2, "2025-03-09", "101", "東シナ海", "太平洋")]
+        self.assertEqual(build.hull_pairs(ps, []), [])
+
+    def test_return_reaches_the_side_it_left(self):
+        # RU 333 335 (2023): 対馬 日本海→東シナ海, (太平洋へは未公表) 宮古 太平洋→東シナ海, 対馬 東シナ海→日本海.
+        ps = [p(1, "2023-05-12", "333 335", "日本海", "東シナ海", nation="RU"),
+              p(2, "2023-06-30", "333 335", "太平洋", "東シナ海", nation="RU"),
+              p(3, "2023-07-12", "333 335", "東シナ海", "日本海", nation="RU")]
+        self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, [])], [(1, 3)])
+
+    def test_new_departure_ends_the_search(self):
+        # CN 530 (2025): out 5/16, out again 7/02 (return not reported), back 7/06 -> only the second trip.
+        ps = [p(1, "2025-05-16", "530", "東シナ海", "太平洋"), p(2, "2025-07-02", "530", "東シナ海", "太平洋"),
+              p(3, "2025-07-06", "530", "太平洋", "東シナ海")]
+        self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, [])], [(2, 3)])
+
 
 def row(sid, rid, date, strait, inferred=0, hulls="101", to="太平洋", dir="SE", pub="2025-03-01", nation="CN"):
     return dict(sighting_id=sid, release_id=rid, pub_date=pub, date=date, strait=strait, inferred=inferred, hulls=hulls,
@@ -93,12 +133,70 @@ class Dedupe(unittest.TestCase):
         self.assertEqual(alias, {2: 1})
 
 
+class MultiParagraph(unittest.TestCase):
+    """2026/p20261202_01: 102 in the first paragraph, 117 and 546 in the second ("また、同日、…"), the same strait,
+    day and direction. One passage row with all three ships (it kept only 102)."""
+    TEXT = (
+        "令和８年１２月２日\n統 合 幕 僚 監 部\n（お知らせ）\n中国海軍艦艇の動向について\n\n"
+        "令和８年１２月１日（火）午前８時頃、海上自衛隊は、対馬（長崎県）の東約５０\nｋｍの海域において、同海域を南西進する"
+        "中国海軍レンハイ級ミサイル駆逐艦（艦\n番号「１０２」）を確認した。\nその後、当該艦艇が対馬海峡を南西進し、東シナ海へ向けて"
+        "航行したことを確認し\nた。\nまた、同日、午前１１時頃、海上自衛隊は、対馬（長崎県）の北東約９０ｋｍの海\n域において、"
+        "同海域を南西進する中国海軍ルーヤンⅢ級ミサイル駆逐艦（艦番号「１\n１７」）及びジャンカイⅡ級フリゲート（艦番号「５４６」）"
+        "の計２隻を確認した。\nその後、これらの艦艇が対馬海峡を南西進し、東シナ海へ向けて航行したことを確\n認した。\n"
+        "なお、これらの艦艇は、１１月２６日（木）に対馬海峡を北東進したものと同一で\nある。\n")
+
+    def test_ships_of_every_paragraph_are_kept(self):
+        import shutil
+        import sqlite3
+        import tempfile
+        from pathlib import Path
+        from jso import update
+        with tempfile.TemporaryDirectory() as d:
+            db = Path(d) / "jso.sqlite"
+            shutil.copyfile(update.BASE_DB, db)
+            con = sqlite3.connect(db)
+            k = "2026/p20261202_01"
+            update.apply(con, [dict(release_id=k, pub_date="2026-12-02", pages=1, text=self.TEXT,
+                                    title="2026年12月02日 公表 中国海軍艦艇の動向について（レンハイ、ルーヤンⅢ、ジャンカイⅡ／対馬海峡南西進）")])
+            sids = [r[0] for r in con.execute("SELECT sighting_id FROM sightings WHERE release_id=? ORDER BY seq", (k,))]
+            rows, alias = build.load_passages(con.cursor())
+            con.close()
+        mine = [r for r in rows if r["release_id"] == k]
+        self.assertEqual([(r["date"], r["strait"], r["hulls"], r["n_units"]) for r in mine],
+                         [("2026-12-01", "tsushima", "102 117 546", 3)])
+        self.assertIn("ジャンカイⅡ級フリゲート(546)", mine[0]["units"])
+        # the sighting that carries "同一である" (the last one) points at the kept row
+        self.assertEqual(alias.get(sids[-1], sids[-1]), mine[0]["sighting_id"])
+
+    def test_merge_keeps_opposite_directions_apart(self):
+        a = dict(sighting_id=1, release_id="r", strait="soya", date="2015-09-27", dir="E", waters_to="オホーツク海",
+                 inferred=0, units="A(1)", hulls="1", n_units=1)
+        b = dict(a, sighting_id=2, dir="W", waters_to="日本海", units="B(2)", hulls="2")
+        self.assertEqual(build.passage_key(a) == build.passage_key(b), False)
+
+
 class Stay(unittest.TestCase):
     def test_return_without_a_strait_is_not_a_stay(self):
         self.assertTrue(build.is_stay({"direction": "進出→帰投", "in_strait": "miyako"}))
         self.assertFalse(build.is_stay({"direction": "進出→帰投", "in_strait": None}))  # e.g. flight operations next day
         self.assertFalse(build.is_stay({"direction": "帰投→再進出", "in_strait": "miyako"}))
         self.assertFalse(build.is_stay({"direction": "不明", "in_strait": "miyako"}))
+
+    def test_stated_link_to_a_passage_heading_further_out_is_onward_not_a_return(self):
+        # 2026/p20261204: 339 at 与那国－西表 "is the same as" the 12/2 対馬 passage, heading further out.
+        self.assertEqual(build.pair_direction("RU", "日本海", "東シナ海", "東シナ海", "太平洋"), "継続")
+        self.assertEqual(build.pair_direction("RU", "日本海", "東シナ海", "東シナ海", "日本海"), "進出→帰投")
+        self.assertEqual(build.pair_direction("CN", "太平洋", "東シナ海", "東シナ海", "太平洋"), "帰投→再進出")
+        self.assertFalse(build.is_stay({"direction": "継続", "in_strait": "yonaguni_iriomote"}))
+
+    def test_onward_stated_link_does_not_block_the_return(self):
+        ps = [p(1, "2026-12-02", "339", "日本海", "東シナ海", nation="RU"),
+              p(2, "2026-12-04", "339", "東シナ海", "太平洋", nation="RU"),
+              p(3, "2027-01-20", "339", "太平洋", "東シナ海", nation="RU"),
+              p(4, "2027-01-23", "339", "東シナ海", "日本海", nation="RU")]
+        stated = [{"out_sighting": 1, "in_sighting": 2, "direction": "継続"}]
+        self.assertEqual(sorted((x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, stated)),
+                         [(1, 4), (2, 3)])
 
 
 class Direction(unittest.TestCase):

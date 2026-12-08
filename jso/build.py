@@ -4,7 +4,8 @@ Reads jso/source/jso.sqlite (parsed press releases, see jso/HANDOFF.md) with the
 releases collected since (jso/source/updates.jsonl, added by jso/update.py) and
 writes docs/data/jso/ for GitHub Pages:
 
-  passages.csv / .json   one row per release x strait x day (ship passages)
+  passages.csv / .json   one row per release x strait x day x direction (ship passages; every
+                         paragraph's ships, see merge_rows)
   round_trips.csv        outbound + return pairs; method = stated | hull-match
   context.csv            exercises and political events used for matching
   summary.json           yearly / monthly counts for the Observatory site
@@ -14,7 +15,8 @@ Changes from the original build_datasets.py:
   - Context events are matched only within +-WINDOW days (the original took
     the nearest event at any distance, e.g. 5,039 days away).
   - Return passages are also inferred from matching hull numbers, flagged
-    method=hull-match and kept apart from pairs the releases state.
+    method=hull-match and kept apart from pairs the releases state. Only a
+    passage heading home is a return (see hull_pairs, RANK).
   - Each passage carries the Taiwan MND daily counts for the same date, when
     that dataset covers it (around-Taiwan format only).
 
@@ -75,7 +77,41 @@ def nearest(day: dt.date, events, match, window=WINDOW):
     return best or (None, None)
 
 
-def load_passages(c: sqlite3.Cursor) -> list[dict]:
+def passage_key(p: dict) -> tuple:
+    """One passage row per release x strait x day x direction (destination basin, else the compass heading)."""
+    return (p["release_id"], p["strait"], p["date"], sea(p["waters_to"]) or p["dir"] or "")
+
+
+def merge_rows(group: list[dict]) -> dict:
+    """Sightings of one passage (passage_key) as one row.
+
+    A release can report the ships of one passage in several paragraphs (e.g. 2026/p20261202_01: 102 first,
+    then "また、同日、…" 117 and 546). Every distinct ship group is kept. A stated strait beats an inferred one:
+    when some sightings state the strait, only those are merged (the inferred one is usually the first sighting
+    of the same ships). The first chosen sighting gives the row its id, time and position.
+    """
+    chosen = [g for g in group if not g["inferred"]] or group
+    out = dict(chosen[0])
+    groups, seen = [], set()
+    for g in chosen:
+        if g["units"] and g["units"] not in seen:
+            seen.add(g["units"])
+            groups.append(g)
+    if len(groups) > 1:
+        out["units"] = " / ".join(g["units"] for g in groups)
+        out["hulls"] = " ".join(sorted({h for g in groups for h in (g["hulls"] or "").split()})) or None
+        for k in ("n_units", "has_cv", "has_aor", "has_agi", "has_sub", "n_combat"):
+            out[k] = sum(g[k] or 0 for g in groups)
+    acts = [g["activity"] for g in chosen if g["activity"]]
+    out["activity"] = "、".join(dict.fromkeys(acts)) or None
+    ends = [g["date_end"] for g in chosen if g["date_end"]]
+    out["date_end"] = max(ends) if ends else None
+    out["linked_release"] = next((g["linked_release"] for g in group if g["linked_release"]), None)
+    return out
+
+
+def load_passages(c: sqlite3.Cursor) -> tuple[list[dict], dict[int, int]]:
+    """Passage rows (see passage_key, merge_rows) and {merged sighting -> the row's sighting_id}."""
     rows = c.execute("""
       select s.sighting_id, r.release_id, r.nation, r.pub_date, s.observed_date, s.observed_date_end, s.strait, s.strait_dir,
              s.waters_from, s.waters_to, s.strait_inferred, s.activity, s.unit_count, r.title, r.url,
@@ -92,18 +128,21 @@ def load_passages(c: sqlite3.Cursor) -> list[dict]:
         from sightings s join releases r using (release_id)
        where r.domain = 'ship' and s.strait is not null and s.observed_date is not null
        order by s.observed_date, s.sighting_id""").fetchall()
-    seen: dict[tuple, dict] = {}
+    groups: dict[tuple, list[dict]] = {}
     for (sid, rid, nat, pub, d, de, st, sd, wf, wt, inf, act, n, title, url, units, hulls, cv, aor, agi, sub, comb, same) in rows:
-        key = (rid, st, d)
-        if key in seen and not (seen[key]["inferred"] and not inf):
-            continue  # keep one row per release x strait x day; a stated strait beats an inferred one
-        seen[key] = dict(sighting_id=sid, release_id=rid, nation=nat, pub_date=pub, date=d, date_end=de or None,
-                         strait=st, strait_jp=NAMES.get(st, st), dir=sd or None, waters_from=wf or None, waters_to=wt or None,
-                         inferred=int(inf or 0), activity=act or None, n_units=n, units=units or None,
-                         hulls=" ".join(sorted(set((hulls or "").split()))) or None,
-                         has_cv=cv, has_aor=aor, has_agi=agi, has_sub=sub, n_combat=comb, linked_release=same or None,
-                         title=title, url=url)
-    return list(seen.values())
+        p = dict(sighting_id=sid, release_id=rid, nation=nat, pub_date=pub, date=d, date_end=de or None,
+                 strait=st, strait_jp=NAMES.get(st, st), dir=sd or None, waters_from=wf or None, waters_to=wt or None,
+                 inferred=int(inf or 0), activity=act or None, n_units=n, units=units or None,
+                 hulls=" ".join(sorted(set((hulls or "").split()))) or None,
+                 has_cv=cv, has_aor=aor, has_agi=agi, has_sub=sub, n_combat=comb, linked_release=same or None,
+                 title=title, url=url)
+        groups.setdefault(passage_key(p), []).append(p)
+    out, alias = [], {}
+    for g in groups.values():
+        row = merge_rows(g)
+        out.append(row)
+        alias.update({x["sighting_id"]: row["sighting_id"] for x in g if x["sighting_id"] != row["sighting_id"]})
+    return out, alias
 
 
 def hulls_match(a: str | None, b: str | None) -> bool:
@@ -168,6 +207,15 @@ def direction(nation: str, out_waters_to: str | None, out_waters_from: str | Non
     return "帰投→再進出" if sea(out_waters_to) in HOME.get(nation, set()) else "進出→帰投"
 
 
+def pair_direction(nation: str, out_from: str | None, out_to: str | None, in_from: str | None, in_to: str | None) -> str:
+    """direction() of a stated pair, or 継続 when the linked passage heads further from home (leg +1) after an
+    outbound one: "同一である" then names the same ships going on (対馬南下 → 与那国南下), not a return."""
+    if leg(dict(nation=nation, waters_from=in_from, waters_to=in_to)) == 1 \
+            and leg(dict(nation=nation, waters_from=out_from, waters_to=out_to)) != -1:
+        return "継続"
+    return direction(nation, out_to, out_from)
+
+
 def is_stay(p: dict) -> bool:
     """A pair measures a stay only when it left home waters first and the return is a strait passage.
 
@@ -179,40 +227,60 @@ def is_stay(p: dict) -> bool:
 
 def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
     out = []
-    for o_sid, i_sid, od, ost, idt, ist, days, nat, units, aor, cv, orel, irel, url, oto, ofrom in c.execute("""
+    for o_sid, i_sid, od, ost, idt, ist, days, nat, units, aor, cv, orel, irel, url, oto, ofrom, ifrom, ito in c.execute("""
         select o.sighting_id, i.sighting_id, o.observed_date, o.strait, i.observed_date, i.strait, p.days_away, r.nation,
                (select group_concat(class_jp || coalesce('(' || hull_no || ')', ''), ' / ') from sighting_units u where u.sighting_id = o.sighting_id),
                (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = o.sighting_id and v.type_cat in ('AOR','AKS')),
                (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = o.sighting_id and v.type_cat = 'CV'),
-               o.release_id, i.release_id, r.url, o.waters_to, o.waters_from
+               o.release_id, i.release_id, r.url, o.waters_to, o.waters_from, i.waters_from, i.waters_to
           from transit_pairs p join sightings o on o.sighting_id = p.out_sighting_id
           join sightings i on i.sighting_id = p.in_sighting_id join releases r on r.release_id = i.release_id
          where p.days_away between 0 and 200 order by 3"""):
         out.append(dict(method="stated", out_sighting=o_sid, in_sighting=i_sid, out_date=od, out_strait=ost,
                         out_strait_jp=NAMES.get(ost, ost), in_date=idt, in_strait=ist, in_strait_jp=NAMES.get(ist, ist),
-                        days_away=days, direction=direction(nat, oto, ofrom), nation=nat, units=units, with_aor=int(bool(aor)),
+                        days_away=days, direction=pair_direction(nat, ofrom, oto, ifrom, ito), nation=nat, units=units,
+                        with_aor=int(bool(aor)),
                         has_cv=int(bool(cv)), out_release=orel, in_release=irel, in_url=url, shared_hulls=None))
     return out
+
+
+# Basins by distance from each navy's home side (HOME): a passage to a lower rank heads home.
+RANK = {"CN": {"東シナ海": 0, "日本海": 1, "太平洋": 1, "オホーツク海": 2},
+        "RU": {"日本海": 0, "オホーツク海": 1, "東シナ海": 1, "太平洋": 2},
+        "CNRU": {"東シナ海": 0, "日本海": 0, "太平洋": 1, "オホーツク海": 1}}
+
+
+def leg(p: dict) -> int:
+    """+1 heads away from home, -1 heads home, 0 neither (same rank, or a basin without a rank)."""
+    r = RANK.get(p["nation"], {})
+    a, b = r.get(sea(p["waters_from"])), r.get(sea(p["waters_to"]))
+    if a is None or b is None or a == b:
+        return 0
+    return 1 if b > a else -1
 
 
 def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] | None = None) -> list[dict]:
     """Infer return passages from hull numbers.
 
-    A passage B is the return of A when the same nation's ships (at least half
-    of the smaller hull set) leave the basin A entered (sea(B.from) ==
-    sea(A.to)), B is the first such passage after A, and no pair is already
-    stated for either side. alias maps repeats dropped by dedupe() to the kept
-    row, so a pair stated on a repeat also blocks the kept row (1部 審査).
+    Only an outbound passage A (leg +1, see RANK) gets a return, and only a passage heading home is one: the
+    first later passage B of the same nation's ships (at least half of the smaller hull set) that heads home
+    (leg -1) and reaches the basin A left or one nearer home. Passages between them that go further out or
+    come part of the way back are the same deployment (対馬南下 → 与那国南下 → 与那国北上 → 対馬北上 gives
+    対馬-対馬 and 与那国-与那国). A new departure from A's side or nearer home ends the search without a pair (the
+    return was not reported). No pair is inferred where one is already stated for either side (a stated 継続
+    link, see pair_direction(), is not a pair). alias maps rows dropped or merged (dedupe(), load_passages())
+    to the kept row, so a pair stated on them also blocks it.
     """
     alias = alias or {}
-    used = {alias.get(s, s) for p in stated for s in (p["out_sighting"], p["in_sighting"])}
+    used = {alias.get(s, s) for p in stated if p.get("direction") != "継続" for s in (p["out_sighting"], p["in_sighting"])}
     hs = lambda p: set((p["hulls"] or "").split())
+    rank = lambda p, k: RANK.get(p["nation"], {}).get(sea(p[k]))
     ordered = sorted((p for p in passages if p["hulls"] and p["waters_from"] and p["waters_to"]), key=lambda p: p["date"])
     out, taken = [], set()
     for i, a in enumerate(ordered):
-        if a["sighting_id"] in used or a["sighting_id"] in taken:
+        if a["sighting_id"] in used or a["sighting_id"] in taken or leg(a) != 1:
             continue
-        ha = hs(a)
+        ha, origin = hs(a), rank(a, "waters_from")
         for b in ordered[i + 1:]:
             days = (D(b["date"]) - D(a["date"])).days
             if days > PAIR_MAX_DAYS:
@@ -223,9 +291,11 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
                 continue
             if days < 1:
                 continue  # same-day sightings of the same group (another strait or report)
-            # The next sighting of these ships decides: a return only if it leaves the basin they entered.
-            if sea(b["waters_from"]) == sea(a["waters_to"]) and sea(b["waters_to"]) != sea(a["waters_to"]) \
-                    and b["sighting_id"] not in used and b["sighting_id"] not in taken:
+            if leg(b) == 1 and rank(b, "waters_from") <= origin:
+                break  # out again from home side: the return was not reported
+            if leg(b) != -1 or rank(b, "waters_to") > origin:
+                continue  # further out, sideways, or part of the way back
+            if b["sighting_id"] not in used and b["sighting_id"] not in taken:
                 taken |= {a["sighting_id"], b["sighting_id"]}
                 out.append(dict(method="hull-match", out_sighting=a["sighting_id"], in_sighting=b["sighting_id"],
                                 out_date=a["date"], out_strait=a["strait"], out_strait_jp=a["strait_jp"], in_date=b["date"],
@@ -260,8 +330,10 @@ def build(con: sqlite3.Connection) -> int:
     c = con.cursor()
     events = [(D(a), D(b or a), actor, cat, name, reg) for a, b, actor, cat, name, reg in
               c.execute("select date_start, date_end, actor, category, name, region from context_events")]
-    raw = load_passages(c)
+    raw, merged = load_passages(c)
     passages, alias, removed = dedupe(raw)
+    for s_, t in merged.items():  # merged paragraphs point at the row kept for theirs
+        alias[s_] = alias.get(t, t)
     stated = stated_pairs(c)
     inferred = hull_pairs(passages, stated, alias)
     pairs = sorted(stated + inferred, key=lambda p: (p["out_date"], p["method"]))
