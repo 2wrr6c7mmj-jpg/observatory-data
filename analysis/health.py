@@ -65,6 +65,9 @@ THRESHOLDS = {
     # 演習：最後の収集（exercises/status.json の generatedAt）からの時間。3 時間ごとの収集＋schedule の遅れ約 6 h まで OK、
     # >9 h WARN（3 回分の抜け）、>24 h ALERT（止まっていると判断）
     "exercises_h": {"warn": 9, "alert": 24},
+    # 報道のまとめ：latest.json の createdAt（作成の時刻）からの時間。毎朝 06:00 の公開＋遅れ 2 h まで OK、
+    # >26 h WARN（その朝のまとめが出ていない）、>48 h ALERT（2 朝続けて出ていない）。画面は 36 h で古いまとめを外す
+    "briefing_h": {"warn": 26, "alert": 48},
     # 発射：NOTAM Watch 側の notices[].last_seen_utc の最大からの時間。>30 h で WARN（NOTAM Watch が古い）
     "notam_seen_h": {"warn": 30},
     # 尖閣：最後の実行の結果が ok 以外の回数（前回の health.json から数える。jcg_senkaku.py は停止でも exit 0 のことがある）
@@ -706,6 +709,38 @@ def check_exercises(now: datetime, data: Path) -> dict:
     return src.done()
 
 
+def check_briefing(now: datetime, data: Path) -> dict:
+    """報道のまとめ（毎朝 06:00 JST、briefing-publish.yml）。新しさは latest.json の createdAt（ミリ秒の UNIX 時刻）。
+    公開の実行が成功しても、その朝のまとめができていなければここで分かる（2026-12-03 の朝は台本の実行が始まらなかった）。"""
+    src = Source("briefing", "報道のまとめ（過去24時間）", "daily", "briefing-publish.yml")
+    th = THRESHOLDS["briefing_h"]
+    try:
+        st = load_json(data / "briefing" / "latest.json")
+    except Unreadable as e:
+        unreadable(src, e)
+        return src.done()
+    ms = st.get("createdAt")
+    made = datetime.fromtimestamp(ms / 1000, timezone.utc) if isinstance(ms, (int, float)) and ms > 0 else None
+    src.d["heartbeat_utc"] = iso(made)
+    src.d["heartbeat_age_h"] = hours(now, made)
+    src.data_date(made.astimezone(JST).date() if made else None, "JST", now.astimezone(JST).date())
+    src.d["values"].update({"events": len(st.get("events") or []), "hold": bool(st.get("hold")),
+                            "seconds": (st.get("audio") or {}).get("seconds")})
+    if made is None:
+        src.add("warn", "heartbeat_unknown", "まとめの作成時刻（createdAt）が読めない")
+    else:
+        age = (now - made).total_seconds() / 3600
+        if age > th["alert"]:
+            src.add("alert", "briefing_old", f"最新のまとめの作成から {age:.0f} h（>{th['alert']} h：2 朝続けて出ていない）")
+        elif age > th["warn"]:
+            src.add("warn", "briefing_old", f"最新のまとめの作成から {age:.0f} h（>{th['warn']} h：最新の朝のまとめが出ていない）")
+    # briefing-publish.yml は保留の朝は公開のファイルを書き換えないので、今は保留も作成時刻の古さとして出る。
+    # 公開の側が保留を書くようになったときのために残す。
+    if st.get("hold"):
+        src.add("warn", "briefing_hold", f"まとめが保留になっている（{st.get('holdReason') or '理由なし'}）")
+    return src.done()
+
+
 def check_proto(now: datetime, data: Path, workflows: list[dict], inputs_hb: list[datetime]) -> dict:
     """分析の試作。各 JSON は中身が変わらなければ書き直さない（analysis/proto.py）ので computed_utc は心拍に使えない。
     心拍は proto.yml の最後の成功（Actions REST）。入力（収集の心拍）より古ければ WARN。"""
@@ -1062,7 +1097,8 @@ def build(now: datetime | None = None, data: Path = DATA, repo: Path = ROOT, fet
     proto = check_proto(now, data, workflows, [i for i in inputs if i])
     ocean = check_ocean(now, data)
     exercises = check_exercises(now, data)
-    sources = [sat, jcg, pla, mnd, jso, launches, proto, ocean, exercises]
+    briefing = check_briefing(now, data)
+    sources = [sat, jcg, pla, mnd, jso, launches, proto, ocean, exercises, briefing]
     states = [s["state"] for s in sources] + [w["state"] for w in workflows]
     summary = {k: states.count(k) for k in ("ok", "warn", "alert", "halt", "info", "unknown")}
     latest = {**latest_sat, **latest_jcg, **latest_pla, **latest_launch}

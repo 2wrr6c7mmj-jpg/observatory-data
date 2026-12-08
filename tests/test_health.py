@@ -66,6 +66,8 @@ def good_files() -> dict:
         "taiwan-mnd/status.json": {"collection": "robots.txt が拒否しているため停止中", "last_day": "2026-10-30",
                                    "generated_utc": ago(days=1)},
         "jso/status.json": {"built_utc": ago(hours=3), "last_release": "2026-10-27", "passages": 1024},
+        "briefing/latest.json": {"version": 1, "createdAt": int((NOW - timedelta(hours=5)).timestamp() * 1000), "hold": False,
+                                 "events": [{}, {}], "audio": {"seconds": 110}},
         "exercises/status.json": {"generatedAt": int((NOW - timedelta(hours=2)).timestamp() * 1000), "events": 22,
                                   "current": 8, "failed": 0, "fetchFailed": 1},
         "launches/events.json": {"generated_utc": ago(hours=3), "events": [
@@ -316,6 +318,19 @@ class OtherSourcesTest(Base):
             self.assertEqual(src(out, "exercises")["state"], want, hours_ago)
         out = self.make(mutate=lambda f: f["exercises/status.json"].pop("generatedAt")).build()
         self.assertIn("heartbeat_unknown", codes(src(out, "exercises")))
+
+    def test_briefing_age(self):
+        # 毎朝のまとめ：作成から 26 h を超えたら WARN（その朝の分が無い）、48 h を超えたら ALERT
+        for hours_ago, want in ((5, "ok"), (25, "ok"), (31, "warn"), (50, "alert")):
+            ms = int((NOW - timedelta(hours=hours_ago)).timestamp() * 1000)
+            out = self.make(mutate=lambda f: f["briefing/latest.json"].update(createdAt=ms)).build()
+            self.assertEqual(src(out, "briefing")["state"], want, hours_ago)
+        out = self.make(mutate=lambda f: f["briefing/latest.json"].pop("createdAt")).build()
+        self.assertIn("heartbeat_unknown", codes(src(out, "briefing")))
+        out = self.make(mutate=lambda f: f["briefing/latest.json"].update(hold=True, holdReason="記事が少ない")).build()
+        self.assertIn("briefing_hold", codes(src(out, "briefing")))
+        out = self.make(mutate=lambda f: f.pop("briefing/latest.json")).build()
+        self.assertEqual(src(out, "briefing")["state"], "warn")
 
     def test_proto_older_than_input(self):
         runs = good_runs()

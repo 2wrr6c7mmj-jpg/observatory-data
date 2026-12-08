@@ -224,5 +224,67 @@ class Main(unittest.TestCase):
                 self.assertEqual((pub['updatedAt'], pub['pending'], pub['items']),
                                  (NOW, 2, [{'original': 'Pentagon budget', 'translated': '米国防総省の予算'}]))
 
+
+class Names(unittest.TestCase):
+    """聯合ニュースの「李대통령」（李は互換漢字 U+F9E1）が「文在寅大統領」と訳されていた（2026-12-04 に 3 件）。"""
+    YONHAP = '李대통령 "韓, 대체불가 무역강국으로 우뚝…실용국익외교 지속"'
+
+    def test_compatibility_ideographs_are_folded_for_the_model(self):
+        self.assertEqual(H.plain(self.YONHAP)[0], '李')
+        self.assertEqual(H.plain('Pentagon budget'), 'Pentagon budget')
+
+    def test_a_name_the_headline_does_not_have_is_refused(self):
+        self.assertFalse(valid(self.YONHAP, '文在寅大統領「韓国、代替不可能な貿易強国として立つ」'))
+        self.assertTrue(valid(self.YONHAP, '李大統領「韓国、代替不可能な貿易強国として立つ」'))
+        self.assertTrue(valid('문재인 전 대통령, 평산 책방서 강연', '文在寅前大統領、平山の書店で講演'))
+        self.assertTrue(valid('文대통령 비서실장 출신 인사 출마', '文在寅元大統領の秘書室長出身の人物が出馬'))
+        self.assertFalse(valid('Former South Korean president speaks', '尹錫悦前大統領が発言'))
+        self.assertTrue(valid("Seoul court reduces Yoon's jail sentence to 23 years", 'ソウルの裁判所、尹錫悦被告の刑を23年に減刑'))
+        self.assertTrue(valid('濫權、通敵兩罪合併計算 尹錫悅無人機案二審減刑至23年', '職権乱用と利敵の2罪 尹錫悦氏の無人機事件、二審で23年に減刑'))
+        self.assertFalse(valid('Xi backs Seoul’s push for US-North Korea dialogue', '習近平氏が李明博氏との会談で米朝対話を支持'))
+        # the short forms in a translation count as naming the person
+        self.assertFalse(valid('\uf9e1, 푸틴과 취임 후 첫 대면', '文大統領、プーチン氏と就任後初対面'))
+        self.assertFalse(valid('South Korea’s dilemma over Kim’s China trip', '韓国の文大統領の中国訪問のジレンマ'))
+        self.assertTrue(valid('\uf9e1, 푸틴과 취임 후 첫 대면', '李大統領、プーチン氏と就任後初対面'))
+        # a lone 尹 or 文 inside Korean text, and 윤 전 대통령, name the person; 文 in a Chinese word does not
+        self.assertTrue(valid('“\uf9e1가 尹탄핵 반대” 내분', '「李氏が尹錫悦弾劾に反対」内紛'))
+        self.assertTrue(valid('윤 전 대통령 재판 출석', '尹前大統領が裁判に出廷'))
+        self.assertTrue(valid('文 정부 때 결정', '文政権の時の決定'))
+        self.assertFalse(valid('國防部公布文件', '国防部が文大統領の文書を公表'))
+        self.assertTrue(valid('Мун Чжэ Ин выступил', '文在寅氏が演説'))
+        self.assertTrue(valid('蔣萬安：蔡英文任內核定', '蒋万安氏「蔡英文政権の時に決定」'))
+
+    def test_the_model_gets_the_folded_title_and_the_key_stays_the_original(self):
+        sent = []
+
+        def model(server, body):
+            text = body['messages'][1]['content']
+            numbered = json.loads(text[text.index('\n') + 1:])
+            sent.extend(x['title'] for x in numbered)
+            return answer([(x['n'], '李大統領「貿易強国」') for x in numbered])
+
+        with tempfile.TemporaryDirectory() as out:
+            feed = {'records': [{'title': self.YONHAP, 'source': 'yonhap', 'scope': 'KR', 'publishedAt': 1}]}
+            with mock.patch.object(H, 'get_json', return_value=feed), mock.patch.object(H, 'chat', model), \
+                    mock.patch.object(H.time, 'time', return_value=NOW / 1000), mock.patch('builtins.print'):
+                self.assertEqual(H.main(['--out', out, '--model', 'm']), 0)
+            self.assertEqual(sent, [H.plain(self.YONHAP)])
+            with open(os.path.join(out, 'headlines-ja.json'), encoding='utf-8') as f:
+                self.assertEqual(json.load(f)['items'], [{'original': self.YONHAP, 'translated': '李大統領「貿易強国」'}])
+
+    def test_saved_wrong_names_are_translated_again(self):
+        with tempfile.TemporaryDirectory() as out:
+            H.write(os.path.join(out, 'cache.json'), {'items': {
+                H.key(self.YONHAP): {'o': self.YONHAP, 't': '文在寅大統領「貿易強国」', 'seen': NOW - DAY}}})
+            feed = {'records': [{'title': self.YONHAP, 'source': 'yonhap', 'scope': 'KR', 'publishedAt': 1}]}
+            model = FakeModel({H.plain(self.YONHAP): '李大統領「貿易強国」'})
+            with mock.patch.object(H, 'get_json', return_value=feed), mock.patch.object(H, 'chat', model), \
+                    mock.patch.object(H.time, 'time', return_value=NOW / 1000), mock.patch('builtins.print'):
+                self.assertEqual(H.main(['--out', out, '--model', 'm']), 0)
+            self.assertEqual(model.calls, 1)
+            with open(os.path.join(out, 'cache.json'), encoding='utf-8') as f:
+                self.assertEqual(json.load(f)['items'][H.key(self.YONHAP)]['t'], '李大統領「貿易強国」')
+
+
 if __name__ == '__main__':
     unittest.main()

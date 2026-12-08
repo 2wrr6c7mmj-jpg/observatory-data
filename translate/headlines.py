@@ -14,7 +14,7 @@ exits non-zero (a translation dropped one by one is not a failure). The model nu
 translation whose number is missing, repeated or out of range, or that carries a
 number found only in another headline of the batch, is not used.
 """
-import argparse, hashlib, json, os, re, sys, time, urllib.request
+import argparse, hashlib, json, os, re, sys, time, unicodedata, urllib.request
 
 FEED = 'https://observatory-watch.pages.dev/api/feeds'
 OUT_DIR = 'docs/data/translations'
@@ -67,11 +67,40 @@ def pending_titles(records):
     return out
 
 
+# People the model puts in where the headline does not name them (聯合ニュースの「李대통령」became 文在寅大統領 in 12 of
+# its headlines by 2026-12-04). A translation that names one of them (in full, or as 文大統領・文前大統領・文政権 and the
+# like) is used only when the headline names the same person: in hangul, in hanja (a lone 尹・文 inside Korean text
+# counts: 尹탄핵, 文 정부), in English or in Russian. 李 is left out: 李大統領 is the president the headlines mean.
+KOREAN_NEXT = r'(?=[\uac00-\ud7af\s,，、·…\'"“”‘’])'
+NAMED = (
+    (re.compile(r'文在寅|(?<!英)文(?:前|元)?大統領|(?<!英)文政権'),
+     re.compile(r'문재인|문 전|文在寅|文' + KOREAN_NEXT + r'|moon jae|мун чжэ', re.I)),
+    (re.compile(r'尹錫悦|尹(?:前|元)?大統領|尹政権'),
+     re.compile(r'윤석열|윤 전|尹錫悦|尹錫悅|尹锡悦|尹' + KOREAN_NEXT + r'|yoon|юн сок', re.I)),
+    (re.compile(r'朴槿恵|朴(?:前|元)?大統領|朴政権'),
+     re.compile(r'박근혜|朴槿惠|朴槿恵|park geun|пак кын', re.I)),
+    (re.compile(r'李明博'), re.compile(r'이명박|李明博|lee myung|ли мён', re.I)),
+    (re.compile(r'盧武鉉'), re.compile(r'노무현|盧武鉉|卢武铉|roh moo|но му', re.I)),
+)
+
+
+def plain(title):
+    """The headline as the model gets it: compatibility ideographs folded to the usual ones (NFC). Yonhap writes 李 as
+    U+F9E1, which the model did not read as 李. The original title stays the key that pairs a translation with its headline."""
+    return unicodedata.normalize('NFC', title)
+
+
+def named_ok(original, translated):
+    o = plain(original)
+    return all(said.search(o) for named, said in NAMED if named.search(translated))
+
+
 def valid(original, translated):
     if not isinstance(translated, str):
         return False
     t = translated.strip()
-    return bool(t) and bool(JAPANESE.search(t)) and len(t) <= max(400, 4 * len(original)) and t != original
+    return (bool(t) and bool(JAPANESE.search(t)) and len(t) <= max(400, 4 * len(original)) and t != original
+            and named_ok(original, t))
 
 
 def get_json(url, timeout=60):
@@ -209,6 +238,8 @@ def main(argv=None):
     started, now = time.time(), int(time.time() * 1000)
     cache_path, pub_path = a.out + '/cache.json', a.out + '/headlines-ja.json'
     cache = load(cache_path, {'items': {}})['items']
+    # A saved translation that the checks now refuse (a name the headline does not have) is made again.
+    cache = {k: v for k, v in cache.items() if valid(v.get('o', ''), v.get('t'))}
     try:
         records = feed_records(get_json(FEED))
     except Exception as e:  # network error, not JSON: nothing to do this run
@@ -229,7 +260,7 @@ def main(argv=None):
         chunk = todo[i:i + BATCH]
         batches += 1
         try:
-            ja = translate_batch(a.server, chunk)
+            ja = translate_batch(a.server, [plain(t) for t in chunk])
         except Exception as e:  # one bad batch must not stop the rest
             print(f'batch failed: {type(e).__name__}: {e}', file=sys.stderr)
             ja = None
