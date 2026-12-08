@@ -279,9 +279,14 @@
    "first_seen": "2026-11-25",
    "first_value": 7830,
    "value": 7830
+  },
+  "2026-11": {
+   "first_seen": "2026-12-08",
+   "first_value": 7894,
+   "value": 7894
   }
  },
- "retrieved_utc": "2026-12-04T11:06:49Z",
+ "retrieved_utc": "2026-12-08T07:46:53Z",
  "source": "国家外汇管理局「官方储备资产」（月）",
  "unit": "万盎司",
  "url": "https://www.safe.gov.cn/safe/whcb/index.html"
