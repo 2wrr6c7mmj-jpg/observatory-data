@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08T12:16:00Z",
+ "generated_utc": "2026-12-08T12:24:11Z",
  "snapshot": "snapshot-a775c983adc7c525.json",
  "items": [
   {
@@ -1324,7 +1324,14 @@
     "id": "ZJ434/26",
     "snapshot": "snapshot-a775c983adc7c525.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "maritime:ZJ434/26",
+    "event_index": 43,
+    "site": null,
+    "method": "unaligned",
+    "window_start_utc": "2026-12-09T23:19Z",
+    "window_end_utc": "2026-12-15T03:00Z"
+   }
   },
   {
    "key": "maritime:浙航警1110/2026",
