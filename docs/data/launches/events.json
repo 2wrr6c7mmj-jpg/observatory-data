@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08T10:00:03Z",
+ "generated_utc": "2026-12-08T12:16:02Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1047,9 +1047,10 @@
    "notices": [
     "aviation:A6358/26",
     "aviation:A6359/26",
-    "maritime:浙航警1110/2026",
     "maritime:ZJ434/2026",
+    "maritime:浙航警1110/2026",
     "maritime:浙航警1110/26",
+    "maritime:ZJ434/26",
     "aviation:P6153/26",
     "aviation:D3775/26",
     "aviation:P6086/26",
@@ -1097,7 +1098,18 @@
    "method": "nearest-only",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 1464
+   "distance_km": 1464,
+   "recorded_launches": [
+    {
+     "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
+     "name": "Long March 12 | SatNet LEO Group TBD?",
+     "status": "Go",
+     "net_utc": "2026-12-14T07:25:00Z",
+     "rocket": "Long March 12",
+     "orbit": "LEO",
+     "pad": "Commercial LC-2"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-16T23:45Z",
@@ -1535,10 +1547,28 @@
    "event_index": null
   },
   {
+   "ll2_id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
+   "name": "Long March 4B | Unknown Payload",
+   "status": "Go",
+   "net_utc": "2026-12-11T03:10:00Z",
+   "rocket": "Long March 4B",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "pad": "Launch Complex 9",
+   "location": "Taiyuan Satellite Launch Center, People's Republic of China",
+   "country": "CHN",
+   "lat": 38.863128,
+   "lon": 111.589567,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
+   "slug": "long-march-4b-unknown-payload-2",
+   "event_index": null
+  },
+  {
    "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
    "name": "Long March 12 | SatNet LEO Group TBD?",
-   "status": "TBC",
-   "net_utc": "2026-12-10T07:00:00Z",
+   "status": "Go",
+   "net_utc": "2026-12-14T07:25:00Z",
    "rocket": "Long March 12",
    "provider": "China Aerospace Science and Technology Corporation",
    "orbit": "LEO",
@@ -1550,7 +1580,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": null
+   "event_index": 45
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -1662,7 +1692,7 @@
   },
   {
    "ll2_id": "21561fba-dc41-41b3-9d18-e13339fc3396",
-   "name": "H3-30 | IGS Optical Diversification 1",
+   "name": "H3-30 | IGS Optical Time Diversification 1",
    "status": "Go",
    "net_utc": "2027-01-10T23:00:00Z",
    "rocket": "H3-30",
@@ -1675,7 +1705,7 @@
    "lat": 30.400938,
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/",
-   "slug": "h3-30-igs-optical-diversification-1",
+   "slug": "h3-30-igs-optical-time-diversification-1",
    "event_index": null
   },
   {
@@ -1718,7 +1748,7 @@
    "ll2_id": "2cbdca30-7ede-47c3-bc09-61edc815dfb8",
    "name": "H3-22 | JSDF SDA satellite",
    "status": "TBD",
-   "net_utc": "2027-06-30T00:00:00Z",
+   "net_utc": "2027-03-31T00:00:00Z",
    "rocket": "H3-22",
    "provider": "Mitsubishi Heavy Industries",
    "orbit": "GTO",
@@ -1730,6 +1760,24 @@
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/",
    "slug": "h3-22-jsdf-sda-satellite",
+   "event_index": null
+  },
+  {
+   "ll2_id": "a2234679-5efe-4a00-9aff-cf82dbac22b0",
+   "name": "H3-24 | HTV-X2",
+   "status": "TBD",
+   "net_utc": "2027-06-30T00:00:00Z",
+   "rocket": "H3-24",
+   "provider": "Mitsubishi Heavy Industries",
+   "orbit": "LEO",
+   "mission_type": "Resupply",
+   "pad": "Yoshinobu Launch Complex LP-2",
+   "location": "Tanegashima Space Center, Japan",
+   "country": "JPN",
+   "lat": 30.400938,
+   "lon": 130.97564,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/a2234679-5efe-4a00-9aff-cf82dbac22b0/",
+   "slug": "h3-24-htv-x2",
    "event_index": null
   },
   {
@@ -1748,6 +1796,24 @@
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
    "slug": "h3-22-ets-9",
+   "event_index": null
+  },
+  {
+   "ll2_id": "cb926da0-0247-4534-845f-76c1d3e093f4",
+   "name": "H3-30 | IGS Optical 9",
+   "status": "TBD",
+   "net_utc": "2027-06-30T00:00:00Z",
+   "rocket": "H3-30",
+   "provider": "Mitsubishi Heavy Industries",
+   "orbit": "SSO",
+   "mission_type": "Government/Top Secret",
+   "pad": "Yoshinobu Launch Complex LP-2",
+   "location": "Tanegashima Space Center, Japan",
+   "country": "JPN",
+   "lat": 30.400938,
+   "lon": 130.97564,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb926da0-0247-4534-845f-76c1d3e093f4/",
+   "slug": "h3-30-igs-optical-9",
    "event_index": null
   }
  ]
