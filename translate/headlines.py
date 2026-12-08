@@ -68,15 +68,20 @@ def pending_titles(records):
 
 
 # People the model puts in where the headline does not name them (聯合ニュースの「李대통령」became 文在寅大統領 in 12 of
-# its headlines by 2026-12-04). A translation that names one of them is used only when the headline names the same person,
-# in hangul, in hanja or in English.
-NAMED = {
-    '文在寅': ('문재인', '文在寅', '文대통령', '文 전 대통령', '文전대통령', 'moon jae'),
-    '尹錫悦': ('윤석열', '尹錫悦', '尹錫悅', '尹锡悦', '尹대통령', '尹 전 대통령', '尹전대통령', 'yoon'),
-    '朴槿恵': ('박근혜', '朴槿惠', '朴槿恵', 'park geun'),
-    '李明博': ('이명박', '李明博', 'lee myung'),
-    '盧武鉉': ('노무현', '盧武鉉', '卢武铉', 'roh moo'),
-}
+# its headlines by 2026-12-04). A translation that names one of them (in full, or as 文大統領・文前大統領・文政権 and the
+# like) is used only when the headline names the same person: in hangul, in hanja (a lone 尹・文 inside Korean text
+# counts: 尹탄핵, 文 정부), in English or in Russian. 李 is left out: 李大統領 is the president the headlines mean.
+KOREAN_NEXT = r'(?=[\uac00-\ud7af\s,，、·…\'"“”‘’])'
+NAMED = (
+    (re.compile(r'文在寅|(?<!英)文(?:前|元)?大統領|(?<!英)文政権'),
+     re.compile(r'문재인|문 전|文在寅|文' + KOREAN_NEXT + r'|moon jae|мун чжэ', re.I)),
+    (re.compile(r'尹錫悦|尹(?:前|元)?大統領|尹政権'),
+     re.compile(r'윤석열|윤 전|尹錫悦|尹錫悅|尹锡悦|尹' + KOREAN_NEXT + r'|yoon|юн сок', re.I)),
+    (re.compile(r'朴槿恵|朴(?:前|元)?大統領|朴政権'),
+     re.compile(r'박근혜|朴槿惠|朴槿恵|park geun|пак кын', re.I)),
+    (re.compile(r'李明博'), re.compile(r'이명박|李明博|lee myung|ли мён', re.I)),
+    (re.compile(r'盧武鉉'), re.compile(r'노무현|盧武鉉|卢武铉|roh moo|но му', re.I)),
+)
 
 
 def plain(title):
@@ -86,8 +91,8 @@ def plain(title):
 
 
 def named_ok(original, translated):
-    o = plain(original).lower()
-    return all(any(f in o for f in forms) for name, forms in NAMED.items() if name in translated)
+    o = plain(original)
+    return all(said.search(o) for named, said in NAMED if named.search(translated))
 
 
 def valid(original, translated):

@@ -733,7 +733,9 @@ def check_briefing(now: datetime, data: Path) -> dict:
         if age > th["alert"]:
             src.add("alert", "briefing_old", f"最新のまとめの作成から {age:.0f} h（>{th['alert']} h：2 朝続けて出ていない）")
         elif age > th["warn"]:
-            src.add("warn", "briefing_old", f"最新のまとめの作成から {age:.0f} h（>{th['warn']} h：今朝のまとめが出ていない）")
+            src.add("warn", "briefing_old", f"最新のまとめの作成から {age:.0f} h（>{th['warn']} h：最新の朝のまとめが出ていない）")
+    # briefing-publish.yml は保留の朝は公開のファイルを書き換えないので、今は保留も作成時刻の古さとして出る。
+    # 公開の側が保留を書くようになったときのために残す。
     if st.get("hold"):
         src.add("warn", "briefing_hold", f"まとめが保留になっている（{st.get('holdReason') or '理由なし'}）")
     return src.done()
