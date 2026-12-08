@@ -87,6 +87,28 @@ class HullPairs(unittest.TestCase):
               p(3, "2025-07-06", "530", "太平洋", "東シナ海")]
         self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, [])], [(2, 3)])
 
+    def test_stated_pair_blocks_only_its_own_ships(self):
+        # 審査 #236-1: rows merged from paragraphs carry several groups; a stated pair blocks a row only for its ships.
+        # 2023: the stated pair 1713 (547) -> 1723 (103) shares no ship; 1723 was merged into 1722.
+        ps = [p(1711, "2023-06-03", "103", "東シナ海", "日本海"), p(1722, "2023-06-07", "103", "日本海", "東シナ海")]
+        stated = [{"out_sighting": 1713, "in_sighting": 1723, "shared_hulls": None, "direction": "進出→帰投"}]
+        self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, stated, {1723: 1722})],
+                         [(1711, 1722)])
+        # 2026: 117・546 stated 2921 -> 2963 (merged into 2962 with 102・903); 102・903 left 10-27 through 宮古 (2919)
+        ps = [p(2919, "2026-10-27", "102 903", "東シナ海", "太平洋"), p(2921, "2026-10-27", "117 546", "東シナ海", "太平洋"),
+              p(2962, "2026-11-24", "102 117 546 903", "太平洋", "東シナ海")]
+        stated = [{"out_sighting": 2921, "in_sighting": 2963, "shared_hulls": "117 546", "direction": "進出→帰投"}]
+        self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, stated, {2963: 2962})],
+                         [(2919, 2962)])
+        # the stated ships themselves stay out of hull matching
+        ps = [p(2921, "2026-10-27", "117 546", "東シナ海", "太平洋"), p(2962, "2026-11-24", "117 546", "太平洋", "東シナ海")]
+        self.assertEqual(build.hull_pairs(ps, stated, {2963: 2962}), [])
+
+    def test_stated_pairs_are_written_with_the_rows_they_were_merged_into(self):
+        pairs = [{"out_sighting": 1713, "in_sighting": 1723}, {"out_sighting": 5, "in_sighting": 6}]
+        self.assertEqual(build.resolve_pairs(pairs, {1723: 1722, 1713: 1711}),
+                         [{"out_sighting": 1711, "in_sighting": 1722}, {"out_sighting": 5, "in_sighting": 6}])
+
 
 def row(sid, rid, date, strait, inferred=0, hulls="101", to="太平洋", dir="SE", pub="2025-03-01", nation="CN"):
     return dict(sighting_id=sid, release_id=rid, pub_date=pub, date=date, strait=strait, inferred=inferred, hulls=hulls,
@@ -174,6 +196,45 @@ class MultiParagraph(unittest.TestCase):
         b = dict(a, sighting_id=2, dir="W", waters_to="日本海", units="B(2)", hulls="2")
         self.assertEqual(build.passage_key(a) == build.passage_key(b), False)
 
+    @staticmethod
+    def ev(sid, strait, to, units, sentence, dir="SW", inferred=0, rid="r", date="2024-12-03", frm=None):
+        return dict(sighting_id=sid, release_id=rid, nation="RU", pub_date=date, date=date, date_end=None, strait=strait,
+                    strait_jp=strait, dir=dir, waters_from=frm, waters_to=to, inferred=inferred, activity=None,
+                    n_units=len(units.split(" / ")), units=units, hulls=" ".join(build.HULL_RX.findall(units)) or None,
+                    has_cv=0, has_aor=0, has_agi=0, has_sub=0, n_combat=0, linked_release=None, title="t", url="u",
+                    sentence=sentence)
+
+    def test_an_event_without_a_direction_joins_the_passage(self):
+        # 審査 #236-2: 2024/p20241203_01 「…航行したことを確認したのは初めてである」 is no second passage.
+        ev = self.ev
+        rows, alias = build.group_rows([
+            ev(2240, "yonaguni_iriomote", "東シナ海", "イングル級救難えい船 / キロ改級潜水艦",
+               "その後、これらの艦艇が与那国島と西表島（沖縄県）との間の海域を北東進し、東シナ海へ向けて航行したことを確認した。", dir="NE"),
+            ev(2241, "yonaguni_iriomote", None, "イングル級救難えい船 / キロ改級潜水艦",
+               "なお、ロシア海軍の潜水艦が与那国島と西表島との間の海域を航行したことを確認したのは初めてである。", dir=None)])
+        self.assertEqual([r["sighting_id"] for r in rows], [2240])
+        self.assertEqual(alias, {2241: 2240})
+
+    def test_a_first_sighting_of_ships_that_turned_back_is_dropped(self):
+        # 審査 #236-2: 2022/p20220322_01: 535 seen heading SW near 対馬, then went down the strait, turned and came back north.
+        ev = self.ev
+        rows, alias = build.group_rows([
+            ev(1295, "tsushima", "東シナ海", "ヴィシニャ級情報収集艦(535)",
+               "3月20日（日）午前2時頃、海上自衛隊は、対馬の東北東約40kmの海域において、同海域を南西進するロシア海軍ヴィシニャ級情報収集艦を確認した。",
+               date="2022-03-20"),
+            ev(1296, "tsushima", "日本海", "ヴィシニャ級情報収集艦(535)",
+               "その後、当該艦艇が対馬海峡を南下し、対馬の南西約70kmの海域において反転し、対馬海峡を北上して日本海へ向けて航行したことを確認した。",
+               dir="S", date="2022-03-20")])
+        self.assertEqual([r["sighting_id"] for r in rows], [1296])
+        self.assertEqual(alias, {1295: 1296})
+
+    def test_two_passages_the_other_way_stay_apart(self):
+        ev = self.ev
+        rows, _ = build.group_rows([
+            ev(1, "soya", "オホーツク海", "スラバ級ミサイル巡洋艦(011)", "その後、当該艦艇が宗谷海峡を東進したことを確認した。", dir="E"),
+            ev(2, "soya", "日本海", "ウダロイⅠ級駆逐艦(548)", "また、当該艦艇が宗谷海峡を西進したことを確認した。", dir="W")])
+        self.assertEqual(sorted(r["sighting_id"] for r in rows), [1, 2])
+
 
 class Stay(unittest.TestCase):
     def test_return_without_a_strait_is_not_a_stay(self):
@@ -197,6 +258,12 @@ class Stay(unittest.TestCase):
         stated = [{"out_sighting": 1, "in_sighting": 2, "direction": "継続"}]
         self.assertEqual(sorted((x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, stated)),
                          [(1, 4), (2, 3)])
+
+    def test_a_stated_pair_on_the_way_home_is_not_a_stay(self):
+        # 審査 #236-4: RU 2025-06-13 与那国 太平洋→東シナ海, then 06-15 対馬 東シナ海→日本海 (both homeward)
+        self.assertEqual(build.pair_direction("RU", "太平洋", "東シナ海", "東シナ海", "日本海"), "帰投途中")
+        self.assertEqual(build.pair_direction("RU", "太平洋", "東シナ海", "東シナ海", "太平洋"), "帰投→再進出")
+        self.assertFalse(build.is_stay({"direction": "帰投途中", "in_strait": "tsushima"}))
 
 
 class Direction(unittest.TestCase):
