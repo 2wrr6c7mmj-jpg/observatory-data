@@ -280,6 +280,7 @@ def context(ref: dict | None, data: dict) -> dict | None:
             events.append(dict(start=e["start"], end=e.get("end") or e["start"], actor=" ".join(e.get("countries") or []),
                                category="exercise", name=e["name"], region=e.get("region"), offset=offset(a, b),
                                url=e.get("url"), source=e.get("source", "exercises")))
+    events = list({(e["name"], e["start"]): e for e in reversed(events)}.values())  # the same event from two lists: once
     events.sort(key=lambda e: (abs(e["offset"]), e["start"]))
     nearest = {k: {"offset": ref.get(f"{k}_offset"), "name": ref.get(f"{k}_name")}
                for k in ("pla_ex", "allied_ex", "pol") if ref.get(f"{k}_name")}
