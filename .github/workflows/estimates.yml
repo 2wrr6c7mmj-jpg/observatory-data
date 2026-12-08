@@ -1,0 +1,44 @@
+name: Judge estimates
+# 艦艇の見積もり（estimates/items/<id>.json、人が書く）の当たり外れを公開データで付け、docs/data/estimates を作り直す
+# （estimates/judge.py・estimates/history.py）。毎回すべての見積もりを判定し直す（冪等）。形の誤りのある見積もりは
+# 飛ばして警告を出し、ほかの判定は続ける。書き込むのは docs/data/estimates だけ。
+# 起動：統幕の取り込み（jso-update.yml）が公開した後と、衛星の毎日の実行（sat-ships.yml）の後に dispatch される。
+# 見積もりを main に入れたとき（人の push・マージ）にも動く。定期実行はその鎖が止まったときの予備（期限の判定を毎日進める）。
+# probe/estimates への push では判定までを行い、commit しない。
+on:
+  push:
+    branches: [main, 'probe/estimates']
+    paths: ['estimates/**', '.github/workflows/estimates.yml']
+  schedule:
+    - cron: '43 15 * * *'  # 00:43 JST（予備）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: estimates
+  cancel-in-progress: false
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests
+        run: python -m unittest tests.test_estimates
+      - name: Judge
+        run: python -m estimates.judge run 2> "$RUNNER_TEMP/err.log" || { tail -c 1500 "$RUNNER_TEMP/err.log" | tr '\n' ' ' | sed 's/^/::error title=estimates::/'; echo; exit 1; }
+      - name: Publish
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          git add docs/data/estimates
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          export GIT_AUTHOR_NAME="observatory-data bot" GIT_COMMITTER_NAME="observatory-data bot"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "データ更新: 見積もりの判定 ($(date -u +%Y-%m-%d))"
+          # rebase onto main; a failed rebase is aborted and tried again (tools/push_retry.sh)
+          bash tools/push_retry.sh --tries 4 --title estimates

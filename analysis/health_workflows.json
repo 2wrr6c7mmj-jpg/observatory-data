@@ -99,6 +99,19 @@
   ]
  },
  {
+  "file": "estimates.yml",
+  "label": "見積もりの判定",
+  "event": [
+   "workflow_dispatch",
+   "schedule"
+  ],
+  "sources": [],
+  "heartbeat_h": {
+   "warn": 30,
+   "alert": 72
+  }
+ },
+ {
   "file": "ew2-collect.yml",
   "label": "警戒の源の収集",
   "event": [

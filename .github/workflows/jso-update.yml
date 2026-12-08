@@ -68,6 +68,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/proto.yml/dispatches" -f ref=main || echo "::warning title=proto-dispatch::proto.yml を起動できませんでした"
+      - name: Judge the estimates (estimates.yml)
+        # 新しい通過で見積もりの当たり外れが変わる。GITHUB_TOKEN の push では estimates.yml の push は起きないので dispatch する
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/estimates.yml/dispatches" -f ref=main || echo "::warning title=estimates-dispatch::estimates.yml を起動できませんでした"
       - name: Cloudflare D1
         if: ${{ github.event_name != 'push' && github.ref == 'refs/heads/main' }}
         env:
