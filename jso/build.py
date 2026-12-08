@@ -297,14 +297,15 @@ def is_stay(p: dict) -> bool:
 def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
     out = []
     for (o_sid, i_sid, od, ost, idt, ist, days, nat, units, aor, cv, orel, irel, url, oto, ofrom, ifrom, ito, oh,
-         ih) in c.execute("""
+         ih, odom, idom) in c.execute("""
         select o.sighting_id, i.sighting_id, o.observed_date, o.strait, i.observed_date, i.strait, p.days_away, r.nation,
                (select group_concat(class_jp || coalesce('(' || hull_no || ')', ''), ' / ') from sighting_units u where u.sighting_id = o.sighting_id),
                (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = o.sighting_id and v.type_cat in ('AOR','AKS')),
                (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = o.sighting_id and v.type_cat = 'CV'),
                o.release_id, i.release_id, r.url, o.waters_to, o.waters_from, i.waters_from, i.waters_to,
                (select group_concat(hull_no, ' ') from sighting_units u where u.sighting_id = o.sighting_id and hull_no is not null),
-               (select group_concat(hull_no, ' ') from sighting_units u where u.sighting_id = i.sighting_id and hull_no is not null)
+               (select group_concat(hull_no, ' ') from sighting_units u where u.sighting_id = i.sighting_id and hull_no is not null),
+               (select domain from releases x where x.release_id = o.release_id), r.domain
           from transit_pairs p join sightings o on o.sighting_id = p.out_sighting_id
           join sightings i on i.sighting_id = p.in_sighting_id join releases r on r.release_id = i.release_id
          where p.days_away between 0 and 200 order by 3"""):
@@ -313,7 +314,9 @@ def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
                         days_away=days, direction=pair_direction(nat, ofrom, oto, ifrom, ito), nation=nat, units=units,
                         with_aor=int(bool(aor)),
                         has_cv=int(bool(cv)), out_release=orel, in_release=irel, in_url=url,
-                        shared_hulls=" ".join(sorted(set((oh or "").split()) & set((ih or "").split()))) or None))
+                        shared_hulls=" ".join(sorted(set((oh or "").split()) & set((ih or "").split()))) or None,
+                        _out_hulls=set((oh or "").split()) or None, _in_hulls=set((ih or "").split()) or None,
+                        _air="ship" not in (odom, idom) or odom != idom))
     return out
 
 
@@ -345,13 +348,25 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
     to the kept row, so a pair stated on them also blocks it.
     """
     alias = alias or {}
-    used: dict[int, set | None] = {}  # row -> the ships its stated pairs cover (None: unknown, every ship)
+    used: dict[int, set | None] = {}  # row -> the ships its stated pairs cover (None: every ship on the row)
+    row_hulls = {p["sighting_id"]: set((p["hulls"] or "").split()) for p in passages}
+    pair_rows: set[tuple] = set()  # (out row, in row) of the stated pairs: never inferred again
     for p in stated:
-        if p.get("direction") in ("継続", "帰投途中"):
-            continue
-        cover = set((p["shared_hulls"] or "").split()) if "shared_hulls" in p else None
-        for sid in (p["out_sighting"], p["in_sighting"]):
-            k = alias.get(sid, sid)
+        if p.get("direction") in ("継続", "帰投途中") or p.get("_air"):
+            continue  # not a round trip / a link to an aircraft sighting
+        ko, ki = alias.get(p["out_sighting"], p["out_sighting"]), alias.get(p["in_sighting"], p["in_sighting"])
+        if "shared_hulls" not in p:
+            cover = None
+        else:
+            # the ships common to the rows the two sightings were merged into (審査 #236 再)
+            ro, ri = row_hulls.get(ko), row_hulls.get(ki)
+            cover = (ro & ri) if ro and ri else set()
+            if not cover:
+                # nothing in common: two sentences naming other ships is a link of other ships (blocks nothing, 2023-06
+                # 547 -> 103); a side without hull numbers or without a row blocks the whole row
+                cover = set() if p.get("_out_hulls") and p.get("_in_hulls") and ro and ri else None
+        pair_rows.add((ko, ki))
+        for k in (ko, ki):
             used[k] = None if cover is None or used.get(k, set()) is None else used.get(k, set()) | cover
 
     def blocked(sid: int, ships: set) -> bool:
@@ -382,6 +397,8 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
                 break  # out again from home side: the return was not reported
             if leg(b) != -1 or rank(b, "waters_to") > origin:
                 continue  # further out, sideways, or part of the way back
+            if (a["sighting_id"], b["sighting_id"]) in pair_rows:
+                break
             if not blocked(b["sighting_id"], shared) and b["sighting_id"] not in taken:
                 taken |= {a["sighting_id"], b["sighting_id"]}
                 out.append(dict(method="hull-match", out_sighting=a["sighting_id"], in_sighting=b["sighting_id"],
@@ -393,6 +410,12 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
                                 shared_hulls=" ".join(sorted(shared))))
             break
     return out
+
+
+def ship_pairs(stated: list[dict]) -> list[dict]:
+    """Stated pairs between ship sightings. A "同一である" resolved to an aircraft release (e.g. a ship's return linked
+    to a WZ-7 drone sighting of the same day) is no round trip of ships and is left out (審査 #236 再)."""
+    return [p for p in stated if not p.get("_air")]
 
 
 def resolve_pairs(pairs: list[dict], alias: dict[int, int]) -> list[dict]:
@@ -427,7 +450,8 @@ def build(con: sqlite3.Connection) -> int:
     passages, alias, removed = dedupe(raw)
     for s_, t in merged.items():  # merged paragraphs point at the row kept for theirs
         alias[s_] = alias.get(t, t)
-    stated = stated_pairs(c)
+    stated_all = stated_pairs(c)
+    stated = ship_pairs(stated_all)
     inferred = hull_pairs(passages, stated, alias)
     pairs = sorted(resolve_pairs(stated, alias) + inferred, key=lambda p: (p["out_date"], p["method"]))
     stay = {}
@@ -449,7 +473,7 @@ def build(con: sqlite3.Connection) -> int:
     write_csv(OUT / "passages.csv", pcols, passages)
     (OUT / "passages.json").write_text(json.dumps({"fields": pcols, "rows": [[p[k] for k in pcols] for p in passages]},
                                                   ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    write_csv(OUT / "round_trips.csv", list(pairs[0]), pairs)
+    write_csv(OUT / "round_trips.csv", [k for k in pairs[0] if not k.startswith("_")], pairs)
     ctx = c.execute("select date_start, coalesce(date_end, date_start), actor, category, name, region, notes, source_url "
                     "from context_events order by date_start").fetchall()
     write_csv(OUT / "context.csv", ["date_start", "date_end", "actor", "category", "name", "region", "notes", "source_url"],
@@ -476,6 +500,7 @@ def build(con: sqlite3.Connection) -> int:
         "inferred_strait_before_dedupe": sum(p["inferred"] for p in raw),
         "removed_duplicates": removed,
         "round_trips": {"stated": len(stated), "hull-match": len(inferred)},
+        "stated_links_to_aircraft_dropped": len(stated_all) - len(stated),
         "round_trips_by_direction": dict(collections.Counter(p["direction"] for p in pairs)),
         "round_trips_return_without_strait": sum(1 for p in pairs if not p["in_strait"]),
         "stay_days": {m: len(v) for m, v in summary["stay_days"].items()},

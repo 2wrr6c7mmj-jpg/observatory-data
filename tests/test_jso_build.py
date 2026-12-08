@@ -90,19 +90,55 @@ class HullPairs(unittest.TestCase):
     def test_stated_pair_blocks_only_its_own_ships(self):
         # 審査 #236-1: rows merged from paragraphs carry several groups; a stated pair blocks a row only for its ships.
         # 2023: the stated pair 1713 (547) -> 1723 (103) shares no ship; 1723 was merged into 1722.
-        ps = [p(1711, "2023-06-03", "103", "東シナ海", "日本海"), p(1722, "2023-06-07", "103", "日本海", "東シナ海")]
-        stated = [{"out_sighting": 1713, "in_sighting": 1723, "shared_hulls": None, "direction": "進出→帰投"}]
+        ps = [p(1711, "2023-06-03", "103", "東シナ海", "日本海"), p(1713, "2023-06-04", "547", "東シナ海", "日本海"),
+              p(1722, "2023-06-07", "103", "日本海", "東シナ海")]
+        stated = [{"out_sighting": 1713, "in_sighting": 1723, "shared_hulls": None, "direction": "進出→帰投",
+                   "_out_hulls": {"547"}, "_in_hulls": {"103"}}]
         self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, stated, {1723: 1722})],
                          [(1711, 1722)])
         # 2026: 117・546 stated 2921 -> 2963 (merged into 2962 with 102・903); 102・903 left 10-27 through 宮古 (2919)
         ps = [p(2919, "2026-10-27", "102 903", "東シナ海", "太平洋"), p(2921, "2026-10-27", "117 546", "東シナ海", "太平洋"),
               p(2962, "2026-11-24", "102 117 546 903", "太平洋", "東シナ海")]
-        stated = [{"out_sighting": 2921, "in_sighting": 2963, "shared_hulls": "117 546", "direction": "進出→帰投"}]
+        stated = [{"out_sighting": 2921, "in_sighting": 2963, "shared_hulls": "117 546", "direction": "進出→帰投",
+                   "_out_hulls": {"117", "546"}, "_in_hulls": {"102", "117", "546", "903"}}]
         self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, stated, {2963: 2962})],
                          [(2919, 2962)])
         # the stated ships themselves stay out of hull matching
         ps = [p(2921, "2026-10-27", "117 546", "東シナ海", "太平洋"), p(2962, "2026-11-24", "117 546", "太平洋", "東シナ海")]
         self.assertEqual(build.hull_pairs(ps, stated, {2963: 2962}), [])
+
+    def test_a_stated_pair_without_hull_numbers_on_one_side_blocks_by_the_rows(self):
+        # 審査 #236 再: the sentence of one side names no hull number, so the stated ships are taken from the rows.
+        # 2026-07-01 対馬 011 -> its return stated on a sighting that is no strait row: the outbound row is taken.
+        ps = [p(1, "2026-07-01", "011", "日本海", "東シナ海", nation="RU"), p(2, "2026-07-15", "011", "東シナ海", "日本海", nation="RU")]
+        stated = [{"out_sighting": 1, "in_sighting": 9, "shared_hulls": None, "direction": "進出→帰投",
+                   "_out_hulls": {"011"}, "_in_hulls": None}]
+        self.assertEqual(build.hull_pairs(ps, stated), [])
+        # 2014-12-04 大隅 -> 12-15 宮古 (116): both rows exist, the in sentence names no hull number
+        ps = [p(1, "2014-12-04", "116 538", "東シナ海", "太平洋"), p(2, "2014-12-15", "116 538", "太平洋", "東シナ海")]
+        stated = [{"out_sighting": 1, "in_sighting": 7, "shared_hulls": None, "direction": "進出→帰投",
+                   "_out_hulls": {"116", "538"}, "_in_hulls": None}]
+        self.assertEqual(build.hull_pairs(ps, stated, {7: 2}), [])
+
+    def test_an_outbound_row_with_a_stated_return_gets_no_other_return(self):
+        # 2021-08-22 対馬 101 119 903: stated return 08-24; hull matching must not add 09-11 大隅 as well
+        # (the stated return is a sighting that is no strait row, 2021-09-10)
+        ps = [p(1, "2021-08-22", "101 119 903", "東シナ海", "日本海"), p(3, "2021-09-11", "101 119 903", "太平洋", "東シナ海")]
+        stated = [{"out_sighting": 1, "in_sighting": 8, "shared_hulls": None, "direction": "進出→帰投",
+                   "_out_hulls": {"101", "119", "903"}, "_in_hulls": None}]
+        self.assertEqual(build.hull_pairs(ps, stated), [])
+
+    def test_a_stated_pair_of_an_aircraft_release_blocks_nothing(self):
+        # 2026-11-02: the WZ-7 drone sighting linked to the ship's return; 121 went out 11-02 and back 11-04
+        ps = [p(1, "2026-11-02", "121", "東シナ海", "太平洋"), p(2, "2026-11-04", "121", "太平洋", "東シナ海")]
+        stated = [{"out_sighting": 7, "in_sighting": 2, "shared_hulls": None, "direction": "不明",
+                   "_out_hulls": None, "_in_hulls": {"121"}, "_air": True}]
+        self.assertEqual([(x["out_sighting"], x["in_sighting"]) for x in build.hull_pairs(ps, stated)], [(1, 2)])
+
+    def test_stated_links_to_aircraft_sightings_are_not_round_trips(self):
+        # 2023-01-19 (BZK-005) and 2026-11-02 (WZ-7): "同一である" was resolved to a drone release
+        pairs = [{"out_sighting": 1595, "in_sighting": 1598, "_air": True}, {"out_sighting": 1, "in_sighting": 2, "_air": False}]
+        self.assertEqual([x["out_sighting"] for x in build.ship_pairs(pairs)], [1])
 
     def test_stated_pairs_are_written_with_the_rows_they_were_merged_into(self):
         pairs = [{"out_sighting": 1713, "in_sighting": 1723}, {"out_sighting": 5, "in_sighting": 6}]

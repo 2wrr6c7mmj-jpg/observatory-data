@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-08T18:03:59Z",
+ "built_utc": "2026-12-08T21:43:13Z",
  "releases": 1600,
  "first_release": "2007-07-04",
  "last_release": "2026-12-07",
@@ -16,20 +16,21 @@
   "repeated_in_later_release": 27
  },
  "round_trips": {
-  "stated": 270,
-  "hull-match": 136
+  "stated": 267,
+  "hull-match": 130
  },
+ "stated_links_to_aircraft_dropped": 3,
  "round_trips_by_direction": {
-  "進出→帰投": 354,
+  "進出→帰投": 347,
   "継続": 31,
   "帰投→再進出": 9,
   "帰投途中": 8,
-  "不明": 4
+  "不明": 2
  },
  "round_trips_return_without_strait": 36,
  "stay_days": {
-  "stated": 184,
-  "hull-match": 136
+  "stated": 183,
+  "hull-match": 130
  },
  "context_window_days": 14,
  "with_mnd_counts": 488
