@@ -511,7 +511,8 @@
     "od:docs/data/sat/",
     "od:docs/data/exercises/",
     "od:docs/data/transits/events.json",
-    "jso/source/"
+    "jso/source/",
+    "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/"
    ],
    "writes": [
     "docs/data/estimates/"
@@ -522,7 +523,7 @@
    "gate": [
     "tests.test_estimates"
    ],
-   "note": "見積もり（estimates/items、人が書く）の当たり外れと艦の経過。jso-update の公開の後・sat-ships の本番の後に dispatch される。schedule は期限の判定を進める予備。",
+   "note": "見積もり（estimates/items、人が書く）の当たり外れと艦の経過。データはチェックアウトから読み、github.io の URL は出力の出典の欄に書くだけ。jso-update の公開の後・sat-ships の本番の後に dispatch される。schedule は期限の判定を進める予備。",
    "monitor": {
     "health": {
      "label": "見積もりの判定",

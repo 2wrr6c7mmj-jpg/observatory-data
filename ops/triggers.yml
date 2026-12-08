@@ -192,11 +192,12 @@ nodes:
       - {dispatch: true, role: main}
       - {push: {branches: [main, 'probe/estimates'], paths: ['estimates/**', '.github/workflows/estimates.yml']}, fires_for: human_only}
       - {schedule: '43 15 * * *', role: fallback}
-    reads: [od:docs/data/jso/, od:docs/data/sat/, od:docs/data/exercises/, od:docs/data/transits/events.json, jso/source/]
+    reads: [od:docs/data/jso/, od:docs/data/sat/, od:docs/data/exercises/, od:docs/data/transits/events.json, jso/source/,
+            https://2wrr6c7mmj-jpg.github.io/observatory-data/data/]
     writes: [docs/data/estimates/]
     code: [estimates/**]
     gate: [tests.test_estimates]
-    note: 見積もり（estimates/items、人が書く）の当たり外れと艦の経過。jso-update の公開の後・sat-ships の本番の後に dispatch される。schedule は期限の判定を進める予備。
+    note: 見積もり（estimates/items、人が書く）の当たり外れと艦の経過。データはチェックアウトから読み、github.io の URL は出力の出典の欄に書くだけ。jso-update の公開の後・sat-ships の本番の後に dispatch される。schedule は期限の判定を進める予備。
     monitor:
       health: {label: 見積もりの判定, event: [workflow_dispatch, schedule], sources: [], heartbeat_h: {warn: 30, alert: 72}}
 
