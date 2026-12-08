@@ -312,7 +312,11 @@ def last_info_date(hulls: set[str], nation: str, data: dict) -> str | None:
 
 
 def long_deployment(info_date: str | None, leg: dict | None, today: dt.date) -> bool:
-    if leg and leg.get("status") in ("far-deployment", "unlocated"):
+    """Out now (an open deployment) and either far away / unlocated or without a 統幕 report for LONG_DAYS. A group back
+    home is never one, however old its newest release (審査 #237 再々-5)."""
+    if not leg:
+        return False
+    if leg.get("status") in ("far-deployment", "unlocated"):
         return True
     return bool(info_date) and (today - D(info_date)).days >= LONG_DAYS
 

@@ -189,6 +189,53 @@ class Transit(unittest.TestCase):
         r = judge.score_all([item()], self.data_for([old]), D("2026-12-26"), ledger)[0][0]["result"]
         self.assertEqual(r["status"], "open")   # published before it was registered
 
+    def test_part_of_the_way_home_is_not_another_way(self):
+        # 審査 #237 再々-3: "対馬を北上して日本海へ" (toward 日本海); 与那国 太平洋→東シナ海 is on the way, not a miss
+        c = chk(straits=["tsushima"], toward="日本海")
+        r = self.judge([passage(2, "2027-01-10", "yonaguni_iriomote", "太平洋", "東シナ海", "339")], "2027-01-11", check=c)
+        self.assertEqual(r["status"], "open")
+        r = self.judge([passage(2, "2027-01-10", "tsugaru", "太平洋", "日本海", "339")], "2027-01-11", check=c)
+        self.assertEqual(r["status"], "miss")
+
+    def test_match_all_counts_another_way_home_only_for_all_the_ships(self):
+        # 審査 #237 再々-7: one ship of two going home another way is no miss of "all"
+        c = chk(hulls=["339", "343"], match="all")
+        r = self.judge([passage(2, "2027-01-10", "osumi", "太平洋", "東シナ海", "339")], "2027-01-11", check=c, hulls=["339", "343"])
+        self.assertEqual(r["status"], "open")
+        r = self.judge([passage(2, "2027-01-10", "osumi", "太平洋", "東シナ海", "339 343")], "2027-01-11", check=c,
+                       hulls=["339", "343"])
+        self.assertEqual(r["status"], "miss")
+
+    def test_the_registration_day_itself_does_not_count(self):
+        # 審査 #237 再々-2: from and the releases used must be after the day the estimate was registered
+        ledger = {"2026-12-09-ru339-return": {"registered_utc": "2026-12-20T00:00:00Z", "item_sha": "x"}}   # 09:00 JST 12-20
+        r = judge.score_all([item()], self.data_for([]), D("2026-12-21"), ledger)[0][0]["result"]
+        self.assertEqual(r["status"], "void")          # from 12-20 is the registration day
+        ledger["2026-12-09-ru339-return"]["registered_utc"] = "2026-12-12T00:00:00Z"
+        same_day = passage(2, "2026-12-21", "miyako", "太平洋", "東シナ海", "339", pub_date="2026-12-12")
+        r = judge.score_all([item()], self.data_for([same_day]), D("2026-12-26"), ledger)[0][0]["result"]
+        self.assertEqual(r["status"], "open")
+
+    def test_reports_come_only_from_estimates_registered_before_the_due_date(self):
+        # 審査 #237 再々-4: a report written into another estimate later does not change this one
+        rep = {"text": "帰港", "url": "https://example.org/r", "kind": "return", "date": "2027-02-10", "title": "帰港"}
+        other = item(id="2027-03-20-ru339-note", created="2027-03-20T09:00:00+09:00", news=[rep],
+                     check=chk(**{"from": "2027-03-21", "to": "2027-04-30"}))
+        ledger = {"2026-12-09-ru339-return": {"registered_utc": "2026-12-09T01:00:00Z", "item_sha": "x"},
+                  "2027-03-20-ru339-note": {"registered_utc": "2027-03-20T01:00:00Z", "item_sha": "y"}}
+        out = {r["id"]: r["result"] for r in judge.score_all([item(), other], self.data_for([]), D("2027-03-21"), ledger)[0]}
+        self.assertEqual(out["2026-12-09-ru339-return"]["status"], "open")   # registered after 03-10, the due date
+        ledger["2027-03-20-ru339-note"]["registered_utc"] = "2027-02-12T01:00:00Z"
+        other["check"] = chk(**{"from": "2027-02-13", "to": "2027-04-30"})
+        out = {r["id"]: r["result"] for r in judge.score_all([item(), other], self.data_for([]), D("2027-03-21"), ledger)[0]}
+        self.assertEqual(out["2026-12-09-ru339-return"]["status"], "void")
+        self.assertEqual(out["2026-12-09-ru339-return"]["reports_used"][0]["item"], "2027-03-20-ru339-note")
+
+    def test_a_reported_return_after_the_due_date_is_no_void(self):
+        rep = {"text": "帰港", "url": "https://example.org/r", "kind": "return", "date": "2027-03-15", "title": "帰港"}
+        r = judge.score_all([item(news=[rep])], self.data_for([]), D("2027-03-16"))[0][0]["result"]
+        self.assertEqual(r["status"], "open")
+
     def test_a_match_before_the_period_is_a_miss_on_timing(self):
         r = self.judge([passage(2, "2026-12-12", "miyako", "太平洋", "東シナ海", "339"),
                         passage(3, "2027-01-20", "miyako", "太平洋", "東シナ海", "339")], "2027-01-25")
@@ -218,7 +265,7 @@ class Transit(unittest.TestCase):
     def test_match_all_needs_every_hull_in_one_passage(self):
         c = chk(hulls=["339", "343"], match="all")
         self.assertEqual(self.judge([passage(2, "2027-01-20", "miyako", "太平洋", "東シナ海", "339")], "2027-03-20",
-                                    check=c)["status"], "miss")
+                                    check=c)["status"], "open")   # 343 not seen: no hit, and only one ship went home
         self.assertEqual(self.judge([passage(2, "2027-01-20", "miyako", "太平洋", "東シナ海", "339 343")], "2027-01-21",
                                     check=c)["status"], "hit")
 
@@ -349,7 +396,10 @@ class Ledger(unittest.TestCase):
         self.assertEqual(len(judge.ledger_errors(base, now)), 2)   # a changed, b removed
         grown = json.dumps({"entries": {"a": {"registered_utc": "t1", "result": {"status": "hit"}},
                                         "b": {"registered_utc": "t2", "result": {"status": "void"}}, "c": {}}})
-        self.assertEqual(judge.ledger_errors(base, grown), [])     # results and estimates are added
+        # 審査 #237 再々-1: only the daily run adds to the ledger; a PR's ledger is main's as it is
+        self.assertEqual(len(judge.ledger_errors(base, grown)), 2)
+        self.assertEqual(len(judge.ledger_errors(None, json.dumps({"entries": {"c": {"registered_utc": "t0"}}}))), 1)
+        self.assertEqual(judge.ledger_errors(None, json.dumps({"entries": {}})), [])
 
     def test_an_unreadable_ledger_stops_the_run(self):
         with tempfile.TemporaryDirectory() as d:
@@ -391,6 +441,12 @@ class Check(unittest.TestCase):
     def test_an_unknown_base_is_an_error(self):
         err = judge.check("no-such-ref-xyz")
         self.assertTrue(any("no such commit" in e for e in err))
+
+    def test_a_period_starting_too_soon_warns(self):
+        # 審査 #237 再々-8: the daily run registers the estimate after the merge; a period from today may start before it
+        it = item(check=chk(**{"from": "2026-12-10"}))
+        self.assertTrue(judge.soon_warnings(it, D("2026-12-09")))
+        self.assertEqual(judge.soon_warnings(item(check=chk(**{"from": "2026-12-11"})), D("2026-12-09")), [])
 
     def test_created_must_not_be_after_the_commit(self):
         it = item()
@@ -479,7 +535,11 @@ class History(unittest.TestCase):
         g = history.bundle({"339"}, "RU", self.data(), D("2026-12-09"))
         self.assertEqual((g["last_info_date"], g["long_deployment"]), ("2026-12-07", False))   # the sighting's release
         g = history.bundle({"339"}, "RU", self.data(), D("2027-01-06"))
-        self.assertTrue(g["long_deployment"])   # 30 days since the newest release
+        self.assertTrue(g["long_deployment"])   # out, and 30 days since the newest release
+        # 審査 #237 再々-5: a group back home is never 長期展開, however old its newest release
+        d = self.data()
+        d["passages"].append(passage(22, "2026-12-08", "tsushima", "東シナ海", "日本海", "339"))
+        self.assertFalse(history.bundle({"339"}, "RU", d, D("2027-03-01"))["long_deployment"])
 
     def test_base_rates_from_like_trips(self):
         b = history.bundle({"339"}, "RU", self.data(), D("2026-12-09"))["base_rates"]

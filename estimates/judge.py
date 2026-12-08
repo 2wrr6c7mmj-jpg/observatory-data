@@ -300,6 +300,11 @@ def passage_evidence(p: dict) -> dict:
             "units": p.get("units"), "release_id": p["release_id"], "url": p["url"]}
 
 
+def home_rank(nation: str, basin: str | None):
+    from jso import build
+    return build.RANK.get(nation, {}).get(sea(basin))
+
+
 def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | None = None) -> dict:
     """See the module docstring. registered: the day the estimate was first seen on main (the scores start there)."""
     from estimates import history
@@ -307,12 +312,12 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
     f, t = D(c["from"]), D(c["to"])
     start = registered or created_day(item)
     due = t + dt.timedelta(days=GRACE_DAYS)
-    if f < start:
-        return res("void", f"期間の始まり {f} が、見積もりが main に入った日 {start} より前（後から書いた見積もりは判定しない）",
+    if f <= start:
+        return res("void", f"期間の始まり {f} が、見積もりが main に入った日 {start} の後でない（後から書いた見積もりは判定しない）",
                    [], due.isoformat())
     trig = set(item.get("trigger") or [])
     hulls, nation = set(c["hulls"]), item["nation"]
-    fresh = lambda p: p["release_id"] not in trig and (p.get("pub_date") or p["date"]) >= start.isoformat()
+    fresh = lambda p: p["release_id"] not in trig and (p.get("pub_date") or p["date"]) > start.isoformat()
     rows = [p for p in transit_matches(c, nation, data["passages"], data.get("classes")) if fresh(p)]
     early = [p for p in rows if D(p["date"]) < f]
     inside = [p for p in rows if f <= D(p["date"]) <= t]
@@ -332,8 +337,16 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
     if late:
         return res("miss", "期限の後に条件に合う通過（期限まで外にいた）", [passage_evidence(late[0])], due.isoformat())
     matched = {p["sighting_id"] for p in rows}
-    other = [p for p in data["passages"] if fresh(p) and p["sighting_id"] not in matched and history.leg(p) == -1
-             and history.has_hulls(p, hulls, nation, data) and D(p["date"]) >= start]
+    goal = home_rank(nation, c["toward"])
+    classes = data.get("classes") or class_navies(data["passages"])
+
+    def home_way(p):  # went home another way: the ships asked for (match) reached the toward side or nearer home
+        hs = row_hulls(p, nation, classes)
+        ok = hulls <= hs if (c.get("match") or "any") == "all" else bool(hulls & hs)
+        rk = home_rank(p["nation"] if p["nation"] != "CNRU" else nation, p.get("waters_to"))
+        return ok and history.leg(p) == -1 and rk is not None and goal is not None and rk <= goal
+    other = [p for p in data["passages"] if fresh(p) and p["sighting_id"] not in matched and D(p["date"]) > start
+             and home_way(p)]
     if other:
         p = min(other, key=lambda p: p["date"])
         return res("miss", "条件と別の経路で戻った通過が公表された", [passage_evidence(p)], due.isoformat())
@@ -341,7 +354,9 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
     for d in done:
         r = d["ret"]
         when = r.get("before") or r.get("date")
-        if r["method"] in ("inferred-by-next-out", "reported") and when >= start.isoformat():
+        if r["method"] == "reported" and when >= due.isoformat():
+            continue  # a return reported after the due date says nothing of the period
+        if r["method"] in ("inferred-by-next-out", "reported") and when > start.isoformat():
             how = (f"{r['after']}〜{r['before']} に戻った（次の出航の公表から）" if r["method"] == "inferred-by-next-out"
                    else f"{r['date']} に戻ったとの報告")
             return res("void", f"帰路の公表なし：{how}", [{"kind": "return", **r}], due.isoformat())
@@ -371,8 +386,8 @@ def judge_sat(item: dict, sat: dict[str, list[dict]], today: dt.date, registered
     c = item["check"]
     start = registered or created_day(item)
     due = (D(c["to"]) + dt.timedelta(days=GRACE_DAYS)).isoformat()
-    if D(c["from"]) < start:
-        return res("void", f"期間の始まり {c['from']} が、見積もりが main に入った日 {start} より前（後から書いた見積もりは判定しない）",
+    if D(c["from"]) <= start:
+        return res("void", f"期間の始まり {c['from']} が、見積もりが main に入った日 {start} の後でない（後から書いた見積もりは判定しない）",
                    [], due)
     f, t = c["from"], c["to"]
     sites = c["sites"]
@@ -485,19 +500,30 @@ def score_all(items: list[dict], data: dict, today: dt.date, ledger: dict | None
     ledger = {k: dict(v) for k, v in (ledger or {}).items()}
     now = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data.setdefault("classes", class_navies(data.get("passages") or []))
-    data["evidence"] = item_evidence(items)
+    all_ev = item_evidence(items)
+    data["evidence"] = all_ev   # the history shows every report
+    for i in items:
+        ledger.setdefault(i["id"], {"registered_utc": now, "item_sha": item_hash(i)})
+    reg_day = {k: dt.datetime.fromisoformat(v["registered_utc"].replace("Z", "+00:00")).astimezone(JST).date()
+               for k, v in ledger.items() if v.get("registered_utc")}
     by = {i["supersedes"]: i["id"] for i in items if i.get("supersedes")}
     out, failed = [], []
     for i in sorted(items, key=lambda i: (i["created"], i["id"]), reverse=True):
         try:
-            entry = ledger.setdefault(i["id"], {"registered_utc": now, "item_sha": item_hash(i)})
-            reg = dt.datetime.fromisoformat(entry["registered_utc"].replace("Z", "+00:00")).astimezone(JST).date()
+            entry = ledger[i["id"]]
+            reg = reg_day[i["id"]]
             if entry.get("result"):
                 r = dict(entry["result"])
                 if entry.get("item_sha") != item_hash(i):
                     r["item_changed"] = True
             else:
-                r = judge(i, data, today, reg)
+                # reports only from estimates registered before this one's due date (審査 #237 再々-4)
+                due = D(i["check"]["to"]) + dt.timedelta(days=GRACE_DAYS)
+                ev = [e for e in all_ev if reg_day.get(e["item"], today) < due]
+                r = judge(i, dict(data, evidence=ev), today, reg)
+                mine = [e for e in ev if navy_ok(i["nation"], e["nation"]) and set(e["hulls"]) & set(i["hulls"])]
+                if mine:
+                    r["reports_used"] = [{k: e.get(k) for k in ("item", "kind", "date", "place", "url")} for e in mine]
                 if r["status"] in SETTLED:
                     r["settled_utc"] = now
                     entry["result"] = r
@@ -608,10 +634,11 @@ def frozen_errors(base: dict[str, str], now: dict[str, str]) -> list[str]:
     return err
 
 
-def ledger_errors(base_text: str, now_text: str) -> list[str]:
-    """Every entry of the ledger on the base stays as it is (registrations and fixed results are never rewritten)."""
+def ledger_errors(base_text: str | None, now_text: str) -> list[str]:
+    """The ledger of a change is main's as it is: only the daily run on main adds registrations and results, and
+    nothing on main is removed or rewritten (審査 #237 再々-1). base_text None: main has no ledger yet."""
     try:
-        base = json.loads(base_text).get("entries", {})
+        base = json.loads(base_text).get("entries", {}) if base_text else {}
         now = json.loads(now_text).get("entries", {})
     except (ValueError, AttributeError):
         return ["ledger.json: not readable"]
@@ -619,9 +646,18 @@ def ledger_errors(base_text: str, now_text: str) -> list[str]:
     for k, v in sorted(base.items()):
         if k not in now:
             err.append(f"ledger.json: {k} は main にあり、消せない")
-        elif now[k].get("registered_utc") != v.get("registered_utc") or (v.get("result") and now[k].get("result") != v["result"]):
+        elif now[k] != v:
             err.append(f"ledger.json: {k} の登録・判定は main のものから変えられない")
+    err += [f"ledger.json: {k} は main に無い（登録は main の毎日の実行だけが足す）" for k in sorted(set(now) - set(base))]
     return err
+
+
+def soon_warnings(item: dict, today: dt.date) -> list[str]:
+    """The daily run registers an estimate after the merge, and from must be after that day: warn when it is close."""
+    f = _date((item.get("check") or {}).get("from"))
+    if f and f < today + dt.timedelta(days=2):
+        return [f"{item.get('id')}: from {f} is less than 2 days ahead; it is void if the run registers it on or after that day"]
+    return []
 
 
 def created_errors(item: dict, committed: str | None, now: dt.datetime | None = None) -> list[str]:
@@ -660,12 +696,11 @@ def check(base: str | None, commit: str | None = None) -> list[str]:
             print(f"::warning title=estimates::{base} has no {rel}; nothing merged to compare")
         lrel = (OUT / "ledger.json").relative_to(ROOT).as_posix()
         base_ledger = _git("show", f"{base}:{lrel}")
-        if base_ledger is not None:
-            try:
-                now_ledger = (OUT / "ledger.json").read_text(encoding="utf-8")
-            except OSError:
-                now_ledger = "{}"
-            err += ledger_errors(base_ledger, now_ledger)
+        try:
+            now_ledger = (OUT / "ledger.json").read_text(encoding="utf-8")
+        except OSError:
+            now_ledger = '{"entries": {}}'
+        err += ledger_errors(base_ledger, now_ledger)
         for name in (listing or "").split():
             if name.endswith(".json"):
                 on_base[name] = _git("show", f"{base}:{rel}/{name}") or ""
@@ -681,6 +716,8 @@ def check(base: str | None, commit: str | None = None) -> list[str]:
         else:
             committed = (_git("log", "--diff-filter=A", "--format=%cI", "-1", "--", f"{rel}/{name}") or "").strip() or None
         err += [f"{name}: {e}" for e in created_errors(i, committed)]
+        for w in soon_warnings(i, dt.datetime.now(JST).date()):
+            print(f"::warning title=estimates::{w}")
     return err
 
 

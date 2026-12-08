@@ -8,7 +8,7 @@
  },
  "coverage": "estimates/items にある見積もりすべて。毎日の実行が初めて読んだ時刻を登録し（registered_utc）、判定はその日から始める。判定が付いた（hit・miss・void）結果は ledger.json に固定して以後は変えない",
  "files": {
-  "estimates.json": "items＝見積もりの全件。各件は estimates/items の欄すべてと、registered_utc（毎日の実行が初めて読んだ時刻。画面の作成日はこれを使う）、last_info_date（その艦番号が載った最新の統幕の公表日。無ければ registered の日）、long_deployment（判定日から 30 日以上公表が無いか、所在不明・遠方展開中なら true）、result（判定）、auto（艦の経過など、実行のたびに自動で作る）",
+  "estimates.json": "items＝見積もりの全件。各件は estimates/items の欄すべてと、registered_utc（毎日の実行が初めて読んだ時刻。画面の作成日はこれを使う）、last_info_date（その艦番号が載った最新の統幕の公表日。無ければ registered の日）、long_deployment（その艦の今の展開（auto.open_leg）があり、所在不明・遠方展開中か、最新の公表から 30 日以上たっていれば true。帰投済みは false）、result（判定）、auto（艦の経過など、実行のたびに自動で作る）",
   "summary.json": "的中率：all・by_nation・by_type・by_confidence ごとに open・hit・miss・void・superseded の件数、judged（hit＋miss）、hit_rate（hit÷judged、judged が 0 なら null）",
   "tracks.json": "groups＝直近 60 日に通過のあった艦の群（last_info_date の新しい順）。id＝国-艦番号、hulls、units、last_passage、last_info_date、long_deployment、estimates＝紐付く見積もりの id、history・open_leg・base_rates・context・news・season は estimates.json の auto と同じ形",
   "status.json": "実行の時刻、件数、判定の内訳、settled（ledger の件数）、飛ばした見積もり（invalid：ファイルと誤り）、途中で失敗した見積もり（failed：id・段・誤り）、使ったデータの最新の日付（統幕の最新の公表・衛星の最新の撮影）",
@@ -35,18 +35,19 @@
   "sat_count": "{type, sites（sat/sites.json の港キー）, op: >=|<=|change>=|change<=, value, baseline_days?（change 系の基準の日数、7〜90、既定 30）, from, to}"
  },
  "rules": [
-  "判定の起点は registered（毎日の実行が初めて見積もりを読んだ日、JST）。期間の始まり from が registered より前の見積もりは void（後から書いた見積もりは判定しない）。証拠は registered の日以降に公表された資料（衛星は撮影日が registered 以降）だけ",
-  "transit：期間内（from〜to、通過日）に条件に合う通過があれば hit。from の前に条件に合う通過があれば miss（外れ・時期）。to の後に条件に合う通過が公表されたら miss（期限まで外にいた）。条件と別の経路で自国側へ戻る通過が公表されたら miss。帰路が公表されないまま戻ったと分かったら void（帰路の公表なし）：同じ艦番号が自国側から再び出ていく通過が公表された（inferred-by-next-out）か、見積もりに kind:return の報告がある。遠方展開中（kind:sighting の報告）で、最後の確認が to より後なら、to＋10 日の後に miss。所在不明が上限を過ぎ to＋10 日を過ぎたら void（所在不明）。どれにも当たらなければ open（通過の公表が無いことだけでは外れにしない）",
+  "判定の起点は registered（毎日の実行が初めて見積もりを読んだ日、JST）。期間の始まり from は registered の翌日以降（当日以前なら void。後から書いた見積もりは判定しない）。証拠は registered の翌日以降に公表された資料（衛星は撮影日が registered の翌日以降）だけ",
+  "transit：期間内（from〜to、通過日）に条件に合う通過があれば hit。from の前に条件に合う通過があれば miss（外れ・時期）。to の後に条件に合う通過が公表されたら miss（期限まで外にいた）。条件と別の経路で、条件の行先（toward）と同じかそれより自国側の海に入る通過（match＝all なら全部の艦、any ならどれかの艦）が公表されたら miss。帰路が公表されないまま戻ったと分かったら void（帰路の公表なし）：同じ艦番号が自国側から再び出ていく通過が公表された（inferred-by-next-out）か、期限（to＋10 日）より前の日付の kind:return の報告がある。遠方展開中（kind:sighting の報告）で、最後の確認が to より後なら、to＋10 日の後に miss。所在不明が上限を過ぎ to＋10 日を過ぎたら void（所在不明）。どれにも当たらなければ open",
   "no_transit：期間内に条件に合う通過があれば miss。to＋10 日（公表の遅れの猶予）を過ぎ、統幕の最新の公表日（docs/data/jso/status.json の last_release）がそこまで届いても通過がなければ hit",
   "展開の状態（auto.open_leg.status）：自国側から離れる通過で始まり、出発した側の海へ戻る通過（published）、自国側から再び出る通過（inferred-by-next-out、帰りは前の公表日〜次の出航日の間）、kind:return の報告（reported）で終わる。終わっていない展開は out（展開中）・far-deployment（遠方展開中：kind:sighting の報告がある。最後に確認された場所と日付を last_seen に出す）・unlocated（所在不明：公表・報告の無い日数が上限を超えた。帰投の扱いにはせず、後で報告や次の出航が出れば変わる）。上限は類例の最長×1.5（最低 120 日）。補給艦が同行している群と遠方展開の報告がある群は 365 日。衛星の母港の数は展開の状態の根拠にしない",
-  "sat_count：数は est-2 の軍艦の隻数の中央値（quay_est2.csv・quay_est2/<港>.csv の warship_median、今の範囲版 mask_version の行だけ）。撮影日は撮影時刻の日本時間の日付。全港に to 以降の撮影が出るまで open。期限（to＋10 日）から 30 日を過ぎても撮影が止まっている港があれば void。港ごとに期間内の全撮影の中央値を取る",
+  "sat_count：数は est-2 の軍艦の隻数の中央値（quay_est2.csv・quay_est2/<港>.csv の warship_median、今の範囲版 mask_version の行だけ）。撮影日は撮影時刻の日本時間の日付（registered の翌日以降の撮影だけを期間に使う。from が registered の翌日以降なので同じ）。全港に to 以降の撮影が出るまで open。期限（to＋10 日）から 30 日を過ぎても撮影が止まっている港があれば void。港ごとに期間内の全撮影の中央値を取る",
   "sat_count の >=・<=：港ごとの中央値の合計で判定。期間内に撮影の無い港が 1 つでもあれば void（判定不能）",
   "sat_count の change>=・change<=：見積もりを書く前の baseline_days 日（既定 30 日）の撮影の中央値との差。基準の撮影が 3 枚以上あり期間内にも撮影のある港どうしで比べ、外した港は reason に書く。期間内の中央値の合計が基準の揺れの幅（港ごとの基準の撮影の p10〜p90 の合計）の内なら void（変化と言えない）",
   "superseded：後の見積もりが supersedes で置き換えたもの。result.judged に元の判定を残す",
   "結果の固定：hit・miss・void が付いたら ledger.json に結果と根拠を書き、以後の実行は作り直さない（後からデータが直っても変えない）。open はそのつど判定し直す",
   "的中率は hit÷(hit＋miss)。void・open・superseded は分母に入れない",
   "形の誤り（必須の欄の欠け、未知の欄・海峡キー・港キー、from＞to、from が created より前、toward の欠け、日付の無い所在の報告など）のある見積もりは判定から外し、status.json の invalid と実行の警告に出す（ほかの見積もりの判定は続ける）。判定や経過の作成の途中で失敗した見積もりも飛ばして status.json の failed に出す",
-  "CI（test.yml の python -m estimates.judge check --base origin/main）：形の誤り、main にある見積もりの変更・削除（置き換えは supersedes だけ）、main の ledger.json の項目の削除・書き換え、created がそのファイルを足した commit の時刻より後・未来の見積もりを落とす。基準の commit が無ければ誤り（フォルダが無いときだけ警告）"
+  "CI（test.yml の python -m estimates.judge check --base origin/main）：形の誤り、main にある見積もりの変更・削除（置き換えは supersedes だけ）、ledger.json が main のものと違うこと（登録・判定を足すのは main の毎日の実行だけ）、created がそのファイルを足した commit の時刻より後・未来の見積もりを落とす。基準の commit が無ければ誤り（フォルダが無いときだけ警告）。from が今日の 2 日後より前の見積もりには警告を出す（登録がマージの後になるため）",
+  "判定に使う所在の報告（kind:return・sighting）は、判定する見積もりの期限より前に登録された見積もりに書かれたものだけ。使った報告は result.reports_used に残す（ledger に固定される）"
  ],
  "statuses": {
   "open": "判定待ち",
@@ -70,13 +71,14 @@
   "context": "reference の通過日の前後 14 日に重なる演習・訓練・政治の行事（jso の context.csv と docs/data/exercises の記録・今後 1 か月の掲示）。offset＝行事の日−通過日（負＝行事が先、0＝期間中）。nearest_in_passages は passages の pla_ex・allied_ex・pol の欄。ロシアの見積もり・群には中国だけの行事を、中国のものにはロシアだけの行事を出さない",
   "news": "docs/data/transits/events.json（報道・各国の公表で集めた通過の記録）のうち、直近 180 日の同じ艦番号のものと、同じ海軍で reference の前後 3 日のもの（最大 5 件、url つき）",
   "season": "その国の通過の、過去 5 年（今年を除く）の月別件数。見積もりは判定の期間の月と条件の海峡で、艦の群は今の月と最新の往路の海峡で数える。期間の件数が月平均×月数の 1.25 倍以上なら多い、0.8 倍以下なら少ない",
-  "last_info_date / long_deployment": "last_info_date＝その艦番号が載った最新の統幕の公表日。long_deployment＝判定日の 30 日以上前か、所在不明・遠方展開中なら true（画面の「長期展開」の段）"
+  "last_info_date / long_deployment": "last_info_date＝その艦番号が載った最新の統幕の公表日。long_deployment＝今の展開（open_leg）があり、所在不明・遠方展開中か、判定日が last_info_date の 30 日以上後なら true（画面の「長期展開」の段）。帰投済みの群は false で、last_info_date の順に上の段に並ぶ"
  },
  "limitations": [
   "見積もりの数が少ないうちは的中率の意味は小さい",
   "判定は公表された通過だけを見る（統幕は全部の通過を公表しない）。公表されない通過は外れに数える",
   "報道の収集（/api/feeds）は保持が短く、ここからは読めない。読んだ報道は見積もりの news 欄に書く",
-  "衛星の数は推定（est-2、試行）。撮影ごとの揺れが大きい（湛江では隣の撮影どうしで 16→10→11）ので、期間内の全撮影の中央値と、基準の期間の揺れの幅で判定する。範囲版が変わった港は今の版の撮影だけを使う"
+  "衛星の数は推定（est-2、試行）。撮影ごとの揺れが大きい（湛江では隣の撮影どうしで 16→10→11）ので、期間内の全撮影の中央値と、基準の期間の揺れの幅で判定する。範囲版が変わった港は今の版の撮影だけを使う",
+  "transit の見積もりは、帰りの通峡が公表されなければ外れにならず、帰ったことが次の出航の公表や帰港の報告で分かったときに判定不能（void、帰路の公表なし）になる。的中率は、帰りの公表があった見積もりと、別の経路・期限後の帰投が公表された見積もりで決まる"
  ],
  "statuses_open_leg": {
   "out": "展開中",
