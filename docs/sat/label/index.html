@@ -118,7 +118,7 @@ const NAMES = {SYL: '三亜・楡林', SLP: '三亜・亜龍湾', QGZ: '青島�
   PDG: '上海・浦東', NDS: '寧徳・三都澳', DXE: '寧波・大榭島', BHI: '北海', XCD: '台山・下川島', LYG: '連雲港・連島', JMN: '江門・崖門', HPU: '広州・黄埔', HKG: '香港・昂船洲', WHI: '威海', SWS: '上海・呉淞'};
 const PORTS = ['SYL', 'SLP', 'QGZ', 'ZDH', 'LSN', 'QDH', 'QJG', 'XSN', 'XMN', 'STU', 'MAW', 'PDG', 'NDS', 'DXE', 'BHI', 'XCD', 'LYG', 'JMN', 'HPU', 'HKG', 'WHI', 'SWS'];
 // The ports with the S1 check (labels/<port>/review-s1.json, made by sat/s2_answers.py prepare --s1)
-const S1_PORTS = ['QGZ', 'SLP', 'SYL', 'ZDH', 'LSN', 'QDH', 'QJG', 'XSN'];
+const S1_PORTS = ['QGZ', 'SLP', 'SYL', 'ZDH', 'LSN', 'QDH', 'QJG', 'XSN', 'XMN', 'STU', 'MAW', 'PDG', 'NDS', 'DXE', 'BHI', 'XCD', 'LYG', 'JMN', 'HPU', 'HKG', 'WHI', 'SWS'];
 document.getElementById('ports').innerHTML = '港：' + PORTS.map(p => `<a href="?site=${p}">${NAMES[p]}</a>`).join('') + '<a href="?site=ZJG&oos=1">湛江（標本外）</a>'
   + '<br>S1 の同じ時刻の正解：' + S1_PORTS.map(p => `<a href="?site=${p}&s1=1">${NAMES[p]}</a>`).join('');
 document.getElementById('ports-s1').innerHTML = '港：' + S1_PORTS.map(p => `<a href="?site=${p}&s1=1">${NAMES[p]}</a>`).join('') + '<a href="?site=' + (SITE || 'QGZ') + '">S2 の確認に戻る</a>';
