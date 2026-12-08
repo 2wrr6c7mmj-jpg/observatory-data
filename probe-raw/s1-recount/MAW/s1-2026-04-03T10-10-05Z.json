@@ -1,0 +1,1 @@
+{"site_id": "MAW", "acquired_utc": "2026-04-03T10:10:05Z", "platform": "sentinel-1a", "orbit_direction": "ascending", "relative_orbit": 142, "width": 401, "height": 332, "bbox": [119.425, 25.975, 119.465, 26.005], "processing_units": 0.6771443886700581, "probe_version": "s1-recount-1", "credit": "Contains modified Copernicus Sentinel data 2026"}
