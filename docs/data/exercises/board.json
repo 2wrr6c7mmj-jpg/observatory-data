@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-08T14:43:35Z",
- "today": "2026-12-08",
+ "generated_utc": "2026-12-08T17:12:33Z",
+ "today": "2026-12-09",
  "days": 31,
  "counts": {
   "event": 2,
@@ -706,8 +706,27 @@
      "category": "exercise",
      "start_utc": "2026-12-09T00:30:00Z",
      "end_utc": "2026-12-09T04:00:00Z",
-     "polygons": [],
-     "text": "HN263/26 SOUTH CHINA SEA MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 19-30.56N /110-53.30E、19-31.21N/110-53.30E、19-31.21N/110-110-54.03E AND 19-30.56N/110-54.03E FROM 090030 UTC TO 090400 UTC DEC . ENTERING PROHIBITED. HAINAN MSA CHINA.",
+     "polygons": [
+      [
+       [
+        19.5093,
+        110.8883
+       ],
+       [
+        19.5202,
+        110.8883
+       ],
+       [
+        19.5202,
+        110.9005
+       ],
+       [
+        19.5093,
+        110.9005
+       ]
+      ]
+     ],
+     "text": "HN263/26 SOUTH CHINA SEA MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 19-30.56N /110-53.30E、19-31.21N/110-53.30E、19-31.21N/110-54.03E AND 19-30.56N/110-54.03E FROM 090030 UTC TO 090400 UTC DEC . ENTERING PROHIBITED. HAINAN MSA CHINA.",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/37c64419a03c92ab.html",
      "location": null
     },
@@ -730,12 +749,16 @@
         110.8883
        ],
        [
+        19.5202,
+        110.9005
+       ],
+       [
         19.5093,
         110.9005
        ]
       ]
      ],
-     "text": "琼航警271/26，南海，12月9日0830时至1200时，在19-30.56N /110-53.30E、19-31.21N/110-53.30E、19-31.21N/110-110-54.03E和在19-30.56N/110-54.03E 诸点连线水域范围内开展军事训练，禁止驶入。",
+     "text": "琼航警271/26，南海，12月9日0830时至1200时，在19-30.56N /110-53.30E、19-31.21N/110-53.30E、19-31.21N/110-54.03E和在19-30.56N/110-54.03E 诸点连线水域范围内开展军事训练，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/b55f379608ca45ec90ff46001da09a67.html",
      "location": null
     }
