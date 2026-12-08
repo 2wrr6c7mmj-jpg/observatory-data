@@ -49,6 +49,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE_DB = ROOT / "jso" / "source" / "jso.sqlite"
 UPDATES = ROOT / "jso" / "source" / "updates.jsonl"
+FIXES = ROOT / "jso" / "source" / "fixes.json"
 POST_LOAD = ROOT / "jso" / "pipeline" / "post_load.sql"
 LIST_URL = "https://www.mod.go.jp/js/press/index.html"
 PDF_URL = "https://www.mod.go.jp/js/pdf/{key}.pdf"
@@ -316,12 +317,36 @@ def apply(con: sqlite3.Connection, records: list[dict]) -> list[str]:
     return [r["release"]["release_id"] for r in parsed]
 
 
+def apply_fixes(con: sqlite3.Connection, path: Path | None = None) -> int:
+    """Hand corrections of the base database (jso/source/fixes.json): the units of the named sightings are replaced.
+    transit_pairs and vessels are rebuilt. Returns the number of sightings changed."""
+    path = path or FIXES
+    if not path.exists():
+        return 0
+    n = 0
+    with con:
+        for f in json.loads(path.read_text(encoding="utf-8")).get("fixes", []):
+            for seq in f["seq"]:
+                row = con.execute("SELECT sighting_id FROM sightings WHERE release_id=? AND seq=?", (f["release_id"], seq)).fetchone()
+                if not row:
+                    raise ValueError(f"fixes.json: {f['release_id']} has no sighting {seq}")
+                con.execute("DELETE FROM sighting_units WHERE sighting_id=?", row)
+                for u in f["units"]:
+                    _insert(con, "sighting_units", dict(u, sighting_id=row[0]))
+                n += 1
+        if n:
+            for stmt in post_load_statements():
+                con.execute(stmt)
+    return n
+
+
 def working_db(dest: Path) -> Path:
-    """A copy of the base database with updates.jsonl applied (used by jso.build)."""
+    """A copy of the base database with updates.jsonl and the hand fixes (fixes.json) applied (used by jso.build)."""
     shutil.copyfile(BASE_DB, dest)
     con = sqlite3.connect(dest)
     try:
         apply(con, read_updates())
+        apply_fixes(con)
     finally:
         con.close()
     return dest
