@@ -25,8 +25,13 @@ jobs:
         run: python -m sat.fixed_registry check
       # the estimates written by hand (estimates/items/<id>.json) are valid before they are merged; the judging run
       # itself skips a broken one with a warning, so this check is here and not in front of a collection
+      # main にある見積もりの変更・削除も拒む（置き換えは supersedes だけ）。created がファイルを足した commit より後でないこと
       - name: Estimates check
-        run: python -m estimates.judge check
+        run: |
+          git fetch -q --depth=1 origin main || echo "::warning title=estimates::main を取得できませんでした"
+          head="${{ github.event.pull_request.head.sha || github.sha }}"
+          git fetch -q --depth=1 origin "$head" || true
+          python -m estimates.judge check --base origin/main --commit "$head"
       - run: python -m pip install --disable-pip-version-check -q numpy==2.2.6 pillow==12.3.0 pyyaml==6.0.3
       - run: python -m unittest discover -s tests -t . -v
         env:

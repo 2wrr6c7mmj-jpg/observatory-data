@@ -1,12 +1,15 @@
 {
- "generated_utc": "2026-12-08T17:04:53Z",
+ "generated_utc": "2026-12-08T21:04:13Z",
  "today_jst": "2026-12-09",
  "items": 0,
  "by_status": {},
  "invalid": [],
+ "failed": [],
  "tracks": 12,
+ "settled": 0,
  "data": {
   "passages_last_date": "2026-12-04",
+  "jso_last_release": "2026-12-07",
   "sat_last_scene": "2026-12-07T10:49:25Z"
  }
 }

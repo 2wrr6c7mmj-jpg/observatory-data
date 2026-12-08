@@ -20,14 +20,13 @@ import collections
 import csv
 import datetime as dt
 import json
-import re
 import statistics
 import sqlite3
 import sys
 import tempfile
 from pathlib import Path
 
-from estimates.judge import D, JSO, PUBLIC, ROOT, navy_ok, sea
+from estimates.judge import D, JSO, PUBLIC, ROOT, class_navies, navy_ok, row_hulls, sea
 
 HISTORY_DAYS = 180
 TRACK_DAYS = 60
@@ -37,8 +36,6 @@ SEASON_YEARS = 5
 MIN_EXAMPLES = 3
 EXERCISES = ROOT / "docs" / "data" / "exercises"
 TRANSITS = ROOT / "docs" / "data" / "transits" / "events.json"
-PDF = "https://www.mod.go.jp/js/pdf/{}.pdf"
-HULL_RX = re.compile(r"\(([0-9A-Za-z]+)\)")
 
 
 # ------------------------------------------------------------------ sources
@@ -125,8 +122,21 @@ def hullset(v) -> set[str]:
     return set(v.split()) if isinstance(v, str) else set(v or [])
 
 
-def has_hulls(row: dict, hulls: set[str], nation: str) -> bool:
-    return navy_ok(nation, row["nation"]) and bool(hullset(row.get("hulls")) & hulls)
+_classes: dict = {}
+
+
+def has_hulls(row: dict, hulls: set[str], nation: str, data: dict | None = None) -> bool:
+    """The row names one of these hull numbers for this navy (a joint CN-RU row: by the ship's class, 審査 #237-10)."""
+    if not navy_ok(nation, row["nation"]):
+        return False
+    if row["nation"] == "CNRU" and nation != "CNRU":
+        classes = (data or {}).get("classes")
+        if classes is None:
+            classes = class_navies((data or {}).get("passages") or [])
+            if data is not None:
+                data["classes"] = classes
+        return bool(row_hulls(row, nation, classes) & hulls)
+    return bool(hullset(row.get("hulls")) & hulls)
 
 
 def pair_index(round_trips: list[dict]) -> dict[int, list[dict]]:
@@ -157,7 +167,7 @@ def history(hulls: set[str], nation: str, data: dict, today: dt.date, days: int 
     pairs = pair_index(data.get("round_trips") or [])
     out = []
     for p in data["passages"]:
-        if p["date"] < since or not has_hulls(p, hulls, nation):
+        if p["date"] < since or not has_hulls(p, hulls, nation, data):
             continue
         row = dict(kind="passage", date=p["date"], strait=p["strait"], strait_jp=p.get("strait_jp"),
                    waters_from=p.get("waters_from"), waters_to=p.get("waters_to"), units=p.get("units"),
@@ -171,7 +181,7 @@ def history(hulls: set[str], nation: str, data: dict, today: dt.date, days: int 
                                      url=r.get("in_url") or None))
         out.append(row)
     for s in data.get("sightings") or []:
-        if s["date"] >= since and has_hulls(s, hulls, nation):
+        if s["date"] >= since and has_hulls(s, hulls, nation, data):
             out.append(dict(kind="sighting", date=s["date"], time=s.get("time"), place=s.get("place"), lat=s.get("lat"),
                             lon=s.get("lon"), heading=s.get("heading"), activity=s.get("activity"),
                             activity_count=s.get("activity_count"), text=s.get("text"), units=s.get("units"),
@@ -181,7 +191,7 @@ def history(hulls: set[str], nation: str, data: dict, today: dt.date, days: int 
 
 def open_leg(hulls: set[str], nation: str, data: dict, today: dt.date) -> dict | None:
     """The latest passage of these ships, when it heads away from home and no return is paired with it yet."""
-    mine = [p for p in data["passages"] if has_hulls(p, hulls, nation)]
+    mine = [p for p in data["passages"] if has_hulls(p, hulls, nation, data)]
     if not mine:
         return None
     last = max(mine, key=lambda p: (p["date"], p["sighting_id"]))
@@ -197,7 +207,7 @@ def open_leg(hulls: set[str], nation: str, data: dict, today: dt.date) -> dict |
 
 def reference(hulls: set[str], nation: str, data: dict) -> dict | None:
     """The latest outbound passage of these ships (else their latest passage): what the base rates compare with."""
-    mine = sorted((p for p in data["passages"] if has_hulls(p, hulls, nation)), key=lambda p: (p["date"], p["sighting_id"]))
+    mine = sorted((p for p in data["passages"] if has_hulls(p, hulls, nation, data)), key=lambda p: (p["date"], p["sighting_id"]))
     out = [p for p in mine if leg(p) == 1]
     return (out or mine or [None])[-1]
 
@@ -214,9 +224,10 @@ def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict) -> di
         if r["out_date"] >= ref["date"]:
             continue
         o = by_sid.get(int(r["out_sighting"]))
-        stays.append(dict(r, days=int(r["days_away"]), out_to=sea(o["waters_to"]) if o else None,
-                          agi=int(bool(o and o.get("has_agi"))), out_url=o["url"] if o else PDF.format(r["out_release"]),
-                          hulls=hullset(o["hulls"]) if o else set(HULL_RX.findall(r.get("units") or ""))))
+        if not o or leg(o) != 1:
+            continue  # the outbound passage must be known and head away from home (審査 #237-5b)
+        stays.append(dict(r, days=int(r["days_away"]), out_to=sea(o["waters_to"]), agi=int(bool(o.get("has_agi"))),
+                          out_url=o["url"], hulls=hullset(o["hulls"])))
     first = {}
     for s in sorted(stays, key=lambda s: (s["days"], s["method"] != "stated")):
         first.setdefault(s["out_sighting"], s)  # one trip per outbound passage: its first return
@@ -224,9 +235,9 @@ def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict) -> di
     want = dict(nation=ref["nation"], strait=ref["strait"], to=sea(ref.get("waters_to")),
                 aor=int(bool(ref.get("has_aor"))), cv=int(bool(ref.get("has_cv"))), agi=int(bool(ref.get("has_agi"))))
     tests = {"nation": lambda s: s["nation"] == want["nation"], "strait": lambda s: s["out_strait"] == want["strait"],
-             "toward": lambda s: s["out_to"] in (None, want["to"]),
+             "toward": lambda s: s["out_to"] == want["to"],
              "make_up": lambda s: (int(s["with_aor"]), int(s["has_cv"]), s["agi"]) == (want["aor"], want["cv"], want["agi"])}
-    levels = [["nation", "strait", "toward", "make_up"], ["nation", "strait", "toward"], ["nation", "strait"]]
+    levels = [["nation", "strait", "toward", "make_up"], ["nation", "strait", "toward"]]  # never looser: few stay few
     for keys in levels:
         like = [s for s in stays if all(tests[k](s) for k in keys)]
         if len(like) >= MIN_EXAMPLES:
@@ -250,15 +261,21 @@ def base_rates(ref: dict | None, hulls: set[str], nation: str, data: dict) -> di
         "same_hulls": [dict(ex(s), shared_hulls=" ".join(sorted(s["hulls"] & hulls)))
                        for s in sorted(own, key=lambda s: s["out_date"], reverse=True)[:10]],
         "source": PUBLIC + "jso/round_trips.csv",
-        "rule": "進出→帰投で復路に海峡がある往復（明記・艦番号の一致による推定）。同じ海軍・往路の海峡・行先の海域・艦の構成"
-                "（補給艦・空母・情報収集艦の有無）が同じもの。3 件に満たなければ構成、次に行先の条件を外す（matched_on）",
+        "rule": "進出→帰投で復路に海峡がある往復（明記・艦番号の一致による推定）のうち、往路の通過が passages にあって自国側から"
+                "離れる向きのもの。同じ海軍・往路の海峡・行先の海域・艦の構成（補給艦・空母・情報収集艦の有無）が同じもの。"
+                "3 件に満たなければ構成の条件だけを外す（matched_on）。それでも少なければ少ないまま出す",
     }
 
 
 # ------------------------------------------------------------------ context, news, season
-def context(ref: dict | None, data: dict) -> dict | None:
+OTHER_NAVY = {"RU": ({"CN"}, {"中国"}), "CN": ({"RU"}, {"ロシア"})}
+
+
+def context(ref: dict | None, data: dict, nation: str | None = None) -> dict | None:
+    """Events near the passage. For a Russian group the events of China alone are left out, and the other way round."""
     if not ref:
         return None
+    skip_actor, skip_country = OTHER_NAVY.get(nation or ref["nation"], (set(), set()))
     d = D(ref["date"])
     lo, hi = d - dt.timedelta(days=CONTEXT_DAYS), d + dt.timedelta(days=CONTEXT_DAYS)
 
@@ -267,6 +284,8 @@ def context(ref: dict | None, data: dict) -> dict | None:
     events = []
     for e in data.get("context") or []:
         a, b = D(e["date_start"]), D(e.get("date_end") or e["date_start"])
+        if e["actor"] in skip_actor:
+            continue
         if a <= hi and b >= lo:
             events.append(dict(start=e["date_start"], end=e.get("date_end") or e["date_start"], actor=e["actor"],
                                category=e["category"], name=e["name"], region=e.get("region"), offset=offset(a, b),
@@ -275,6 +294,8 @@ def context(ref: dict | None, data: dict) -> dict | None:
         try:
             a, b = D(e["start"]), D(e.get("end") or e["start"])
         except ValueError:
+            continue
+        if e.get("countries") and set(e["countries"]) <= skip_country:
             continue
         if a <= hi and b >= lo:
             events.append(dict(start=e["start"], end=e.get("end") or e["start"], actor=" ".join(e.get("countries") or []),
@@ -288,12 +309,14 @@ def context(ref: dict | None, data: dict) -> dict | None:
             "sources": [PUBLIC + "jso/context.csv", PUBLIC + "exercises/board.json"]}
 
 
-def news(ref: dict | None, hulls: set[str], nation: str, data: dict) -> list[dict]:
+def news(ref: dict | None, hulls: set[str], nation: str, data: dict, today: dt.date) -> list[dict]:
+    """Same hull numbers within the history period, or the same navy within +-NEWS_DAYS of the reference passage."""
+    since = (today - dt.timedelta(days=HISTORY_DAYS)).isoformat()
     out = []
     for r in data.get("news") or []:
         if not r.get("url") or not r.get("date"):
             continue
-        same_hull = has_hulls(r, hulls, nation)
+        same_hull = r["date"] >= since and has_hulls(r, hulls, nation, data)
         near = ref and navy_ok(nation, r["nation"]) and abs((D(r["date"]) - D(ref["date"])).days) <= NEWS_DAYS
         if same_hull or near:
             out.append(dict(date=r["date"], title=r.get("title"), reporter=r.get("reporter"), strait=r.get("strait"),
@@ -302,35 +325,50 @@ def news(ref: dict | None, hulls: set[str], nation: str, data: dict) -> list[dic
     return sorted(out, key=lambda r: r["date"], reverse=True)[:5]
 
 
-def season(nation: str, strait: str | None, data: dict, today: dt.date) -> dict | None:
-    if not strait:
+def season(nation: str, straits: list[str] | None, months: list[int], data: dict, today: dt.date) -> dict | None:
+    """Passages of the navy through the straits by month, over the last SEASON_YEARS full years; the months asked
+    against the monthly mean."""
+    if not straits:
         return None
     years = list(range(today.year - SEASON_YEARS, today.year))
     by = [0] * 12
     for p in data["passages"]:
-        if p["strait"] == strait and navy_ok(nation, p["nation"]) and int(p["date"][:4]) in years:
+        if p["strait"] in straits and navy_ok(nation, p["nation"]) and int(p["date"][:4]) in years:
             by[int(p["date"][5:7]) - 1] += 1
     total = sum(by)
-    mean = total / 12
-    this = by[today.month - 1]
-    ratio = round(this / mean, 2) if mean else None
+    expect = total / 12 * len(months)
+    got = sum(by[m - 1] for m in months)
+    ratio = round(got / expect, 2) if expect else None
     label = None if ratio is None else ("多い" if ratio >= 1.25 else "少ない" if ratio <= 0.8 else "平年並み")
-    return {"nation": nation, "strait": strait, "years": [years[0], years[-1]], "by_month": by, "month": today.month,
-            "this_month": this, "mean_month": round(mean, 2), "ratio": ratio, "label": label,
-            "rule": "過去 5 年（今年を除く）の月別の通過件数の合計。今の月が月平均の 1.25 倍以上なら多い、0.8 倍以下なら少ない",
+    return {"nation": nation, "straits": sorted(straits), "years": [years[0], years[-1]], "by_month": by, "months": months,
+            "period_count": got, "mean_for_months": round(expect, 2), "ratio": ratio, "label": label,
+            "rule": f"過去 {SEASON_YEARS} 年（今年を除く）の月別の通過件数の合計。months の件数が月平均×月数の 1.25 倍以上なら多い、"
+                    "0.8 倍以下なら少ない。見積もりは判定の期間の月と条件の海峡、艦の群は今の月と最新の往路の海峡",
             "source": PUBLIC + "jso/passages.json"}
 
 
+def months_between(a: dt.date, b: dt.date) -> list[int]:
+    out, y, m = [], a.year, a.month
+    while (y, m) <= (b.year, b.month) and len(out) < 12:
+        out.append(m)
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
 # ------------------------------------------------------------------ bundles
-def bundle(hulls: set[str], nation: str, data: dict, today: dt.date) -> dict:
+def bundle(hulls: set[str], nation: str, data: dict, today: dt.date, straits=None, months=None) -> dict:
     ref = reference(hulls, nation, data)
     return {"history": history(hulls, nation, data, today), "open_leg": open_leg(hulls, nation, data, today),
-            "base_rates": base_rates(ref, hulls, nation, data), "context": context(ref, data),
-            "news": news(ref, hulls, nation, data), "season": season(nation, ref and ref["strait"], data, today)}
+            "base_rates": base_rates(ref, hulls, nation, data), "context": context(ref, data, nation),
+            "news": news(ref, hulls, nation, data, today),
+            "season": season(nation, straits or ([ref["strait"]] if ref else None), months or [today.month], data, today)}
 
 
 def for_item(item: dict, data: dict, today: dt.date) -> dict:
-    return bundle(set(item["hulls"]), item["nation"], data, today)
+    c = item["check"]
+    straits = c.get("straits") if c["type"] in ("transit", "no_transit") else None
+    return bundle(set(item["hulls"]), item["nation"], data, today, straits=straits,
+                  months=months_between(D(c["from"]), D(c["to"])))
 
 
 def groups(data: dict, today: dt.date, days: int = TRACK_DAYS) -> list[tuple[str, set[str]]]:

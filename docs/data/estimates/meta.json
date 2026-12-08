@@ -6,16 +6,17 @@
   "position": "見積もりは分析者の判断。判定に使うのは統合幕僚監部の公表（docs/data/jso）と Sentinel-1 の岸壁の数（docs/data/sat の est-2）",
   "rating_note": "見積もりの確度（confidence：高・中・低）は書いた人の評価。判定の証拠には元の公表の URL を付ける"
  },
- "coverage": "estimates/items にある見積もりすべて。判定は実行のたびに全件を作り直す（冪等。後からデータが直れば結果も変わる）",
+ "coverage": "estimates/items にある見積もりすべて。判定待ち（open）の見積もりは実行のたびに判定し直し、判定が付いた（hit・miss・void）結果は ledger.json に固定して以後は変えない",
  "files": {
   "estimates.json": "items＝見積もりの全件（新しい順）。各件は estimates/items の欄すべてと、result（判定）・auto（行動の経過など、実行のたびに自動で作る）",
   "summary.json": "的中率：all・by_nation・by_type・by_confidence ごとに open・hit・miss・void・superseded の件数、judged（hit＋miss）、hit_rate（hit÷judged、judged が 0 なら null）",
   "tracks.json": "groups＝直近 60 日に通過のあった艦の群ごとの自動の経過（id＝国-艦番号、hulls、units、last_passage、estimates＝紐付く見積もりの id、history・open_leg・base_rates・context・news・season は estimates.json の auto と同じ形）",
-  "status.json": "実行の時刻、件数、判定の内訳、飛ばした見積もり（invalid：ファイルと誤り）、使ったデータの最新の日付"
+  "status.json": "実行の時刻、件数、判定の内訳、settled（ledger の件数）、飛ばした見積もり（invalid：ファイルと誤り）、途中で失敗した見積もり（failed：id・段・誤り）、使ったデータの最新の日付（統幕の最新の公表・衛星の最新の撮影）",
+  "ledger.json": "entries＝見積もりの id ごとに、判定が付いた時点の結果（status・reason・evidence・due・value）と settled_utc（判定が付いた時刻）・item_sha（判定したときの見積もりの内容の要約）。以後の実行はこれを使う"
  },
  "item_fields": {
   "id": "YYYY-MM-DD-<英小文字・数字・ハイフン>。ファイル名と同じ",
-  "created": "書いた日時（JST、+09:00 付きの ISO 8601）",
+  "created": "書いた日時（JST、+09:00 付きの ISO 8601）。そのファイルを足した commit の時刻より後にしない（CI で確かめる）",
   "trigger": "もとになった統幕資料の release_id の配列（例 2026/p20261207_01）",
   "nation": "CN・RU・CNRU",
   "hulls": "艦番号の配列（文字列）",
@@ -23,23 +24,28 @@
   "estimate": "見積もりの本文（数文）",
   "basis": "根拠の配列：{text, url}。url は元の公表元",
   "confidence": "高・中・低",
-  "check": "機械判定の条件（checks）",
+  "check": "機械判定の条件（checks）。期間の始まり from は created の日付以降",
   "supersedes": "任意。置き換える前の見積もりの id",
   "activity_summary": "任意。そのときまでの行動のまとめ（数文）。画面は auto.history と並べて出す",
   "news": "任意。書くときに読んだ報道の配列：{title, source, date, url}（報道の収集データは保持が短いため、見積もりの側に残す）"
  },
  "checks": {
-  "transit": "{type, hulls, match: any|all, straits?（海峡キー、省略で全海峡）, toward?（向かう先の海域：東シナ海・太平洋・日本海・オホーツク海。passages の waters_to の括弧を除いた名と照合）, from, to}。any＝艦番号のどれかが載った通過、all＝全部が 1 行の通過に載ったもの。国は見積もりの nation（中露共同の資料はどちらとも合う）。見積もりのもとになった資料（trigger）の通過は数えない",
+  "transit": "{type, hulls, match: any|all, straits?（海峡キー、省略で全海峡）, toward（必須。向かう先の海域：東シナ海・太平洋・日本海・オホーツク海。passages の waters_to の括弧を除いた名と照合）, from, to}。any＝艦番号のどれかが載った通過、all＝全部が 1 行の通過に載ったもの。国は見積もりの nation（中露共同の資料はどちらとも合う）。見積もりのもとになった資料（trigger）の通過と、見積もりを書いた日より前に公表された資料の通過は数えない。中露共同の資料の行では、艦番号の艦種がその国の艦種として他の資料に出ているものだけを数える（中露の艦番号は重なる。例 548）",
   "no_transit": "transit と同じ欄",
-  "sat_count": "{type, sites（sat/sites.json の港キー）, op: >=|<=|change>=|change<=, value, baseline_date（change 系の基準の撮影日、JST）, from, to}"
+  "sat_count": "{type, sites（sat/sites.json の港キー）, op: >=|<=|change>=|change<=, value, baseline_days?（change 系の基準の日数、7〜90、既定 30）, from, to}"
  },
  "rules": [
-  "transit：期間内（from〜to、通過日）に条件に合う通過があれば hit。見積もりを書いた日から from の前までに条件に合う通過があれば miss（外れ・時期）。to＋3 日（公表の遅れの猶予）を過ぎてもなければ miss。それまでは open",
-  "no_transit：期間内に条件に合う通過があれば miss。to＋3 日を過ぎてもなければ hit",
-  "sat_count：数は est-2 の軍艦の隻数の中央値（quay_est2.csv・quay_est2/<港>.csv の warship_median、今の範囲版 mask_version の行だけ）。撮影日は撮影時刻の日本時間の日付。期間内の撮影が全港にそろった最初の時点で、各港のその時点までの最新の撮影の数を合計して判定する。to＋3 日を過ぎても撮影のない港があれば、撮影のある港の期間内の最新で判定し、どの港にも撮影がなければ void（判定不能）。change 系は baseline_date の撮影（各港の最初）との差。基準の撮影がなければ void",
+  "transit：期間内（from〜to、通過日）に条件に合う通過があれば hit。見積もりを書いた日から from の前までに条件に合う通過があれば miss（外れ・時期）。to＋10 日（公表の遅れの猶予。2020 年以降の約 5% は 4 日以上、年末年始は 6〜9 日遅れた）を過ぎ、かつ統幕の最新の公表日（docs/data/jso/status.json の last_release）がそこまで届いても通過がなければ miss。それまでは open（収集が止まっても外れを付けない）",
+  "no_transit：期間内に条件に合う通過があれば miss。to＋10 日を過ぎ、統幕の最新の公表日がそこまで届いても通過がなければ hit",
+  "通過の証拠にするのは、見積もりを書いた日（created の JST の日付）以降に公表された資料だけ",
+  "sat_count：数は est-2 の軍艦の隻数の中央値（quay_est2.csv・quay_est2/<港>.csv の warship_median、今の範囲版 mask_version の行だけ）。撮影日は撮影時刻の日本時間の日付。全港に to 以降の撮影が出るまで open（収集が止まっても判定しない）。港ごとに期間内の全撮影の中央値を取る",
+  "sat_count の >=・<=：港ごとの中央値の合計で判定。期間内に撮影の無い港が 1 つでもあれば void（判定不能）",
+  "sat_count の change>=・change<=：見積もりを書く前の baseline_days 日（既定 30 日）の撮影の中央値との差。基準の撮影が 3 枚以上あり期間内にも撮影のある港どうしで比べ、外した港は reason に書く。期間内の中央値の合計が基準の揺れの幅（港ごとの基準の撮影の p10〜p90 の合計）の内なら void（変化と言えない）",
   "superseded：後の見積もりが supersedes で置き換えたもの。result.judged に元の判定を残す",
+  "結果の固定：hit・miss・void が付いたら ledger.json に結果と根拠を書き、以後の実行は作り直さない（後からデータが直っても変えない）。open はそのつど判定し直す",
   "的中率は hit÷(hit＋miss)。void・open・superseded は分母に入れない",
-  "形の誤り（必須の欄の欠け、未知の欄・海峡キー・港キー、from＞to など）のある見積もりは判定から外し、status.json の invalid と実行の警告に出す（ほかの見積もりの判定は続ける）。CI（test.yml）の python -m estimates.judge check が PR の時点で落とす"
+  "形の誤り（必須の欄の欠け、未知の欄・海峡キー・港キー、from＞to、from が created より前、toward の欠けなど）のある見積もりは判定から外し、status.json の invalid と実行の警告に出す（ほかの見積もりの判定は続ける）。判定や経過の作成の途中で失敗した見積もりも飛ばして status.json の failed に出す",
+  "CI（test.yml の python -m estimates.judge check --base origin/main）：形の誤り、main にある見積もりの変更・削除（置き換えは supersedes だけ）、created がそのファイルを足した commit の時刻より後・未来の見積もりを落とす"
  ],
  "statuses": {
   "open": "判定待ち",
@@ -51,22 +57,23 @@
  "result_fields": {
   "status": "statuses のどれか",
   "reason": "判定の理由（日本語）",
-  "evidence": "判定に使った証拠：kind＝passage（統幕資料の url・日付・海峡・艦）／sat（港キー・撮影時刻・撮影日・隻数と 80% 区間・範囲版・データの url）／sat_baseline",
-  "due": "判定の期限（to＋3 日）",
-  "value": "sat_count の判定に使った数（change 系は差）"
+  "evidence": "判定に使った証拠：kind＝passage（統幕資料の url・日付・海峡・艦）／sat（港キー・期間内の撮影の枚数・最初と最後の撮影時刻・各撮影の隻数 counts・中央値 median・範囲版・データの url）／sat_baseline（基準の期間 since〜until・撮影の隻数・中央値・p10・p90）",
+  "due": "判定の期限（to＋10 日）",
+  "value": "sat_count の判定に使った数（change 系は差）",
+  "settled_utc": "判定が付いた時刻（ledger に固定した時刻）"
  },
  "auto": {
   "history": "艦番号が載った統幕の記録（新しい順、直近 180 日）。kind＝passage：通過（日付・海峡・waters_from→waters_to・同行した艦 units・行動 activity・資料の url、pairs＝往復の組：role out/in・日数 days_away・相手の日付と海峡・method・direction）。kind＝sighting：海峡の通過でない確認（位置 place・lat/lon・針路・行動 activity と回数・資料の本文 text・url）",
   "open_leg": "その艦の最新の通過が自国側から離れる向きで、まだ復路がないとき：出た日 since・出てからの日数 days_out（判定の実行日まで）・海峡・行先",
-  "base_rates": "過去の類例：最新の往路（reference）と同じ海軍・往路の海峡・行先の海域・構成（補給艦・空母・情報収集艦の有無）の過去の往復（進出→帰投で復路に海峡があるもの、往路 1 回につき最初の復路）。3 件に満たなければ構成、次に行先の条件を外す（matched_on）。days_to_return（件数・中央値・25/75% 点・最短・最長）、return_straits（復路の海峡の割合）、same_season（往路の月の前後 1 か月）、examples（最大 10 件）、same_hulls（同じ艦番号の過去の往復、最大 10 件）。出典は round_trips.csv と各統幕資料の url",
-  "context": "reference の通過日の前後 14 日に重なる演習・訓練・政治の行事（jso の context.csv と docs/data/exercises の記録・今後 1 か月の掲示）。offset＝行事の日−通過日（負＝行事が先、0＝期間中）。nearest_in_passages は passages の pla_ex・allied_ex・pol の欄",
-  "news": "docs/data/transits/events.json（報道・各国の公表で集めた通過の記録）のうち、同じ艦番号か、同じ海軍で reference の前後 3 日のもの（最大 5 件、url つき）",
-  "season": "その国・その海峡の過去 5 年（今年を除く）の月別の通過件数。今の月が月平均の 1.25 倍以上なら多い、0.8 倍以下なら少ない"
+  "base_rates": "過去の類例：最新の往路（reference）と同じ海軍・往路の海峡・行先の海域・構成（補給艦・空母・情報収集艦の有無）の過去の往復（進出→帰投で復路に海峡があるもの、往路 1 回につき最初の復路）。3 件に満たなければ構成の条件だけを外す（matched_on）。それでも少なければ少ないまま出す。往路の通過が passages に無い組と、往路が自国側から離れる向きでない組は使わない。days_to_return（件数・中央値・25/75% 点・最短・最長）、return_straits（復路の海峡の割合）、same_season（往路の月の前後 1 か月）、examples（最大 10 件）、same_hulls（同じ艦番号の過去の往復、最大 10 件）。出典は round_trips.csv と各統幕資料の url",
+  "context": "reference の通過日の前後 14 日に重なる演習・訓練・政治の行事（jso の context.csv と docs/data/exercises の記録・今後 1 か月の掲示）。offset＝行事の日−通過日（負＝行事が先、0＝期間中）。nearest_in_passages は passages の pla_ex・allied_ex・pol の欄。ロシアの見積もり・群には中国だけの行事を、中国のものにはロシアだけの行事を出さない",
+  "news": "docs/data/transits/events.json（報道・各国の公表で集めた通過の記録）のうち、直近 180 日の同じ艦番号のものと、同じ海軍で reference の前後 3 日のもの（最大 5 件、url つき）",
+  "season": "その国の通過の、過去 5 年（今年を除く）の月別件数。見積もりは判定の期間の月と条件の海峡で、艦の群は今の月と最新の往路の海峡で数える。期間の件数が月平均×月数の 1.25 倍以上なら多い、0.8 倍以下なら少ない"
  },
  "limitations": [
   "見積もりの数が少ないうちは的中率の意味は小さい",
   "判定は公表された通過だけを見る（統幕は全部の通過を公表しない）。公表されない通過は外れに数える",
-  "衛星の数は推定（est-2、試行）で、80% 区間を evidence に付ける。範囲版が変わった港は、今の版の撮影だけを使う",
-  "報道の収集（/api/feeds）は保持が短く、ここからは読めない。読んだ報道は見積もりの news 欄に書く"
+  "報道の収集（/api/feeds）は保持が短く、ここからは読めない。読んだ報道は見積もりの news 欄に書く",
+  "衛星の数は推定（est-2、試行）。撮影ごとの揺れが大きい（湛江では隣の撮影どうしで 16→10→11）ので、期間内の全撮影の中央値と、基準の期間の揺れの幅で判定する。範囲版が変わった港は今の版の撮影だけを使う"
  ]
 }
