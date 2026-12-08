@@ -9,13 +9,15 @@ The chip is saved as float16 dB (``--raw``: <raw>/<site>/s1-<stamp>.npz, NaN = n
 
 Budget, explicit here and checked before every request (port_archive.LimitedClient):
 
-* ``MAX_PU_TOTAL`` (40 PU until 2026-11-13, 100 PU since) for all runs of this job together: the PU of this job's
+* ``MAX_PU_TOTAL`` (40 PU until 2026-11-13, 100 PU until 2026-12-08, 122.5 PU since) for all runs of this job together: the PU of this job's
   earlier rows in ``--usage-out`` are subtracted;
 * what is left of the month's own caps (``month_left``, the same rule as port_archive.guard): the global cap
   (``--global-cap`` 9,000) minus its margin (450), the other usage of the month (main's sat usage and every
   branch's usage CSVs, ``--usage``; each record once), the port archive's usage (``--ports-usage``, one pool) and
   the reserve of the ocean (``--ocean-cap`` minus the ocean usage already in the files); and ``--budget-month``
-  (2026-11): in any other UTC month nothing is sent;
+  (2026-12): in any other UTC month nothing is sent;
+* the estimate before any request (``estimate``: the scenes to fetch and the days still to pair, each at
+  ``cdse.estimate_pu`` x ``PU_PER_ESTIMATE``): above what is left of the caps, nothing is sent (``error``);
 * the scenes already saved in ``--raw`` are not fetched again, nor the scenes already in labels/<site>-s2-s1-match.csv
   (``matched``: fetched on an earlier probe branch and merged; the chips stay on that branch, so cut the next probe branch from
   it, probe/sat-s1-recount-ops4, when the chips are needed again);
@@ -34,6 +36,14 @@ Ops-5 (2026-11-13, the owner's consent "go ahead" to about 67 PU more): the owne
 ports (Dinghai, Lushun, Qingdao harbour, Jianggezhuang, Xiangshan; 39 answered days), whose Sentinel-1 scenes are not stored,
 so the presence evaluation had almost no cell for them. The plans add up to 66.8 PU by the 3-band estimate (about 45 PU for
 the 2 bands of the request). The cap of all runs together goes from 40 to 100 PU (about 30.6 PU spent by ops-4).
+
+Ops-6 (2026-12-08, the owner's consent to about 45 PU for the other 14 ports with a review set: SWS PDG NDS JMN HKG WHI DXE
+BHI LYG XCD HPU STU XMN MAW): the cap of all runs together goes from 100 to 122.5 PU (72.6 PU spent by ops-4 and ops-5,
++ 50 at most), the month to 2026-12. Ten of them (archived with Sentinel-2 only, ``prepare --no-s1``) have no Sentinel-1
+scene in their review days (s1_near empty, so no scene in the plan): for such a day (per_day s1 null) one catalog request
+over +-4 days of the Sentinel-2 acquisition picks the nearest scene of the site's baseline orbits (``pair_day``), which is
+then fetched like a planned scene; a day that a saved chip of a baseline orbit already covers within +-4 days is not
+searched again (a second run sends nothing for it).
 
 ``--match`` (no CDSE, PU 0): labels/<site>-s2-s1-match.csv from the saved chips, in the shape of Zhanjiang's table
 (sat/s2_labels.MATCH_FIELDS): one row per section the owner was asked about (labels/<site>/review*.json) x label day, with
@@ -67,8 +77,12 @@ from .grid import Grid
 
 PROBE_VERSION = "s1-recount-1"
 RAW_SUBDIR = "probe-raw/s1-recount"   # where the chips are saved on the probe branch (--raw), read again by sat/s2_answers --s1
-MAX_PU_TOTAL = 100.0         # the owner's consents: about 37 PU (2026-11-03, cap 40) + about 67 PU for five more ports (2026-11-13)
-BUDGET_MONTH = "2026-11"     # the month the cap was set for
+MAX_PU_TOTAL = 122.5         # the owner's consents: about 37 PU (2026-11-03, cap 40) + about 67 PU for five more ports (2026-11-13,
+                             # cap 100; 72.579 PU spent) + about 45 PU for 14 more ports (2026-12-08: spent + 50 at most)
+BUDGET_MONTH = "2026-12"     # the month the cap was set for
+PU_PER_ESTIMATE = 2 / 3      # the header PU of a 2-band S1 request / cdse.estimate_pu (ops-4: 25.5 PU for a 38.3 PU estimate)
+MAX_REQUESTS = 300           # per run: a catalog request per unpaired day, a catalog and a process request per scene
+PAIR_WINDOW = timedelta(days=4)
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data" / "sat"
 USAGE_FIELDS = ["run_utc", "site_id", "probe_version", "requests", "processing_units", "pu_source", "scenes", "cap_pu"]
@@ -184,6 +198,78 @@ def month_left(month: str, now: datetime, global_cap: float, global_margin: floa
             "reserve_pu": round(reserve, 1), "ports_pu": round(ports, 1), "global_cap": global_cap, "global_margin": global_margin}
 
 
+def site_orbits(site: dict) -> set:
+    """The relative orbits of the site's baselines (sites.json baseline.orbits), as strings."""
+    return {str(o) for o in ((site.get("baseline") or {}).get("orbits") or [])}
+
+
+def unpaired_days(out: Path, site_id: str, plan: dict) -> list[dict]:
+    """The review days (labels/<site>/review.json) the plan has no scene for (per_day s1 null, or no per_day entry):
+    [{date, acquired_utc (of the Sentinel-2 day)}]."""
+    p = out / "labels" / site_id / "review.json"
+    if not p.exists():
+        return []
+    paired = {d["date"] for d in plan.get("per_day", []) if d.get("s1")}
+    return [{"date": d["date"], "acquired_utc": d["acquired_utc"]} for d in json.loads(p.read_text(encoding="utf-8")).get("days", [])
+            if d["date"] not in paired and d.get("acquired_utc")]
+
+
+def saved_chips(raw: Path, site_id: str) -> list[dict]:
+    """The metadata of the chips saved for the site (acquired_utc, relative_orbit)."""
+    d = raw / site_id
+    res = []
+    for p in sorted(d.glob("s1-*.json")) if d.is_dir() else []:
+        if p.with_suffix(".npz").exists():
+            m = json.loads(p.read_text(encoding="utf-8"))
+            if m.get("acquired_utc"):
+                res.append(m)
+    return res
+
+
+def covered(day: dict, chips: list[dict], orbits: set) -> str | None:
+    """The saved chip of a baseline orbit nearest to the day within PAIR_WINDOW (acquired_utc), or None."""
+    t = cdse.parse_time(day["acquired_utc"])
+    best = None
+    for m in chips:
+        if orbits and str(m.get("relative_orbit")) not in orbits:
+            continue
+        dt = abs((cdse.parse_time(m["acquired_utc"]) - t).total_seconds())
+        if dt <= PAIR_WINDOW.total_seconds() and (best is None or dt < best[0]):
+            best = (dt, m["acquired_utc"])
+    return None if best is None else best[1]
+
+
+def pair_day(client, grid: Grid, orbits: set, day: dict) -> dict | None:
+    """One catalog request over +-PAIR_WINDOW of the Sentinel-2 acquisition: the nearest acquisition of the baseline
+    orbits (cdse.acquisitions, with dt_h = S1 - S2 in hours), or None."""
+    t = cdse.parse_time(day["acquired_utc"])
+    acqs = [a for a in cdse.acquisitions(client.catalog(grid.bbox, t - PAIR_WINDOW, t + PAIR_WINDOW))
+            if not orbits or str(a["relative_orbit"]) in orbits]
+    if not acqs:
+        return None
+    a = min(acqs, key=lambda a: abs((a["time"] - t).total_seconds()))
+    return {**a, "dt_h": round((a["time"] - t).total_seconds() / 3600.0, 1)}
+
+
+def estimate(site: dict, raw: Path, out: Path = OUT, skip_est2: bool = False, max_scenes: int | None = None) -> dict:
+    """What a run would fetch for the site, before any request: the plan's scenes not saved, matched or in est-2 (as
+    fetch_site), and the unpaired days not covered by a saved chip (one scene each at most); PU = n x estimate_pu x
+    PU_PER_ESTIMATE."""
+    grid = Grid.for_site(site)
+    p_plan = out / "labels" / site["id"] / "s1_recount_plan.json"
+    plan = json.loads(p_plan.read_text(encoding="utf-8")) if p_plan.exists() else {}
+    scenes, _, _ = pick_scenes(plan, est2_acquired(out, site["id"]) if skip_est2 else frozenset(), max_scenes)
+    matched = matched_acquired(out, site["id"])
+    n_plan = sum(1 for sc in scenes if not raw_path(raw, site["id"], sc["acquired_utc"]).exists() and sc["acquired_utc"] not in matched)
+    chips, orbits = saved_chips(raw, site["id"]), site_orbits(site)
+    days = [d for d in unpaired_days(out, site["id"], plan) if covered(d, chips, orbits) is None]
+    n = n_plan + len(days)
+    if max_scenes is not None:
+        n = min(n, max_scenes)
+    per = cdse.estimate_pu(grid.width, grid.height, 2) * PU_PER_ESTIMATE
+    return {"site_id": site["id"], "scenes": n_plan, "days_to_pair": len(days), "pu": round(n * per, 3)}
+
+
 def fetch_site(client, site: dict, raw: Path, out: Path = OUT, log=print, skip_est2: bool = False,
                max_scenes: int | None = None) -> dict:
     """Fetch the plan's scenes of one site that are not in ``raw`` (nor, with ``skip_est2``, in est-2; at most
@@ -194,7 +280,7 @@ def fetch_site(client, site: dict, raw: Path, out: Path = OUT, log=print, skip_e
     plan = json.loads(p_plan.read_text(encoding="utf-8")) if p_plan.exists() else {}
     scenes, skipped, deferred = pick_scenes(plan, est2_acquired(out, site["id"]) if skip_est2 else frozenset(), max_scenes)
     res = {"site_id": site["id"], "planned": len(plan.get("scenes", [])), "fetched": [], "had": [], "matched": [], "missing": [],
-           "errors": [], "skipped_est2": skipped, "deferred": deferred}
+           "errors": [], "skipped_est2": skipped, "deferred": deferred, "paired": [], "unpaired": []}
     matched = matched_acquired(out, site["id"])
     for sc in scenes:
         p = raw_path(raw, site["id"], sc["acquired_utc"])
@@ -228,6 +314,41 @@ def fetch_site(client, site: dict, raw: Path, out: Path = OUT, log=print, skip_e
                          "credit": f"Contains modified Copernicus Sentinel data {a['acquired_utc'][:4]}"})
         res["fetched"].append(a["acquired_utc"])
         log(f"{site['id']} {a['acquired_utc']} 軌道{a['relative_orbit']}: {pu} PU")
+    # the review days without a planned scene (ports archived with Sentinel-2 only): pair, then fetch
+    orbits = site_orbits(site)
+    for day in unpaired_days(out, site["id"], plan):
+        if max_scenes is not None and len(res["fetched"]) >= max_scenes:
+            res["deferred"].append(day["date"])
+            continue
+        have = covered(day, saved_chips(raw, site["id"]), orbits)
+        if have is not None:
+            res["had"].append(have)
+            continue
+        a = pair_day(client, grid, orbits, day)
+        if a is None:
+            res["unpaired"].append(day["date"])
+            log(f"{site['id']} {day['date']}: 前後 4 日に基準の軌道の S1 が無い")
+            continue
+        res["paired"].append({"date": day["date"], "s1": a["acquired_utc"], "relative_orbit": str(a["relative_orbit"]), "dt_h": a["dt_h"]})
+        p = raw_path(raw, site["id"], a["acquired_utc"])
+        if p.exists():
+            res["had"].append(a["acquired_utc"])
+            continue
+        try:
+            data, pu = client.process(grid.bbox, grid.width, grid.height, a["t_from"], a["t_to"], False)
+            vv, vh, _ = decode_chip(data)
+        except cdse.CredentialError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            res["errors"].append(f"{a['acquired_utc']}: {str(e)[:200]}")
+            continue
+        save(p, vv, vh, {"site_id": site["id"], "acquired_utc": a["acquired_utc"], "platform": a["platform"],
+                         "orbit_direction": a["orbit_direction"], "relative_orbit": a["relative_orbit"],
+                         "width": grid.width, "height": grid.height, "bbox": grid.bbox, "processing_units": pu,
+                         "probe_version": PROBE_VERSION, "paired_s2_date": day["date"], "dt_h": a["dt_h"],
+                         "credit": f"Contains modified Copernicus Sentinel data {a['acquired_utc'][:4]}"})
+        res["fetched"].append(a["acquired_utc"])
+        log(f"{site['id']} {day['date']} → {a['acquired_utc']} 軌道{a['relative_orbit']}（{a['dt_h']:+} h）: {pu} PU")
     return res
 
 
@@ -395,7 +516,13 @@ def main(argv=None, client=None, sites=None, utcnow=lambda: datetime.now(timezon
         print(json.dumps(summ, ensure_ascii=False))
         return 0
     all_sites = {s["id"]: s for s in (sites if sites is not None else load_sites())}
-    client = client if client is not None else LimitedClient(left, 200, 80.0, 80, deadline=time.monotonic() + a.max_minutes * 60,
+    est = [estimate(all_sites[sid], a.raw, a.out, a.skip_est2, limits.get(sid)) for sid in a.site]
+    summ["estimate"] = {"pu": round(sum(e["pu"] for e in est), 3), "sites": est, "pu_per_estimate": round(PU_PER_ESTIMATE, 3)}
+    if summ["estimate"]["pu"] > left:
+        summ["error"] = f"取得の前の見積もり {summ['estimate']['pu']} PU が残りの上限 {left} PU を超えるため取得しない"
+        print(json.dumps(summ, ensure_ascii=False))
+        return 1
+    client = client if client is not None else LimitedClient(left, MAX_REQUESTS, 80.0, 80, deadline=time.monotonic() + a.max_minutes * 60,
                                                              budget_month=a.budget_month, utcnow=utcnow)
     rc = 0
     try:
