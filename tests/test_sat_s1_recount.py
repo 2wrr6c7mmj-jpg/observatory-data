@@ -100,17 +100,17 @@ class RecountTest(unittest.TestCase):
             d = Path(d)
             write_plan(d / "out", "TSR", ["2026-10-14T10:48:16Z"])
             (d / "out" / "s1_recount_usage.csv").write_text(
-                "run_utc,site_id,probe_version,requests,processing_units\n2026-11-03T01:00:00Z,SYL+SLP,s1-recount-1,10,122.49\n")
+                "run_utc,site_id,probe_version,requests,processing_units\n2026-11-03T01:00:00Z,SYL+SLP,s1-recount-1,10,146.79\n")
             rc, s = self.run_main(d, client=Fake(0.01))
             self.assertEqual(s["cap_this_run"], 0.01)
             self.assertEqual(s["sites"], [])
             self.assertIn("上限", s["error"])   # the estimate (one scene) is above the 0.01 PU left: nothing sent
 
     def test_constants_are_explicit(self):
-        # 40 until 2026-11-13 (three ports), 100 until 2026-12-08 (five more ports), then 72.579 spent + 50 (14 more ports);
-        # each step with the owner's consent
-        self.assertEqual(r.MAX_PU_TOTAL, 122.5)
-        self.assertLessEqual(r.MAX_PU_TOTAL, 72.579 + 50)
+        # 40 until 2026-11-13 (three ports), 100 until 2026-12-08 (five more ports), then the 96.884 spent (ops-3 24.305 on
+        # probe/sat-s1-recount-ops3, ops-4 30.575, ops-5 42.004) + 50 (14 more ports); each step with the owner's consent
+        self.assertEqual(r.MAX_PU_TOTAL, 146.8)
+        self.assertLessEqual(r.MAX_PU_TOTAL, 24.305 + 25.519 + 5.056 + 42.004 + 50)
         self.assertEqual(r.BUDGET_MONTH, "2026-12")
         wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "sat-s1-recount.yml").read_text(encoding="utf-8")
         self.assertIn(f"BUDGET_MONTH: '{r.BUDGET_MONTH}'", wf)

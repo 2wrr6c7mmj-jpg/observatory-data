@@ -9,7 +9,7 @@ The chip is saved as float16 dB (``--raw``: <raw>/<site>/s1-<stamp>.npz, NaN = n
 
 Budget, explicit here and checked before every request (port_archive.LimitedClient):
 
-* ``MAX_PU_TOTAL`` (40 PU until 2026-11-13, 100 PU until 2026-12-08, 122.5 PU since) for all runs of this job together: the PU of this job's
+* ``MAX_PU_TOTAL`` (40 PU until 2026-11-13, 100 PU until 2026-12-08, 146.8 PU since) for all runs of this job together: the PU of this job's
   earlier rows in ``--usage-out`` are subtracted;
 * what is left of the month's own caps (``month_left``, the same rule as port_archive.guard): the global cap
   (``--global-cap`` 9,000) minus its margin (450), the other usage of the month (main's sat usage and every
@@ -38,7 +38,7 @@ so the presence evaluation had almost no cell for them. The plans add up to 66.8
 the 2 bands of the request). The cap of all runs together goes from 40 to 100 PU (about 30.6 PU spent by ops-4).
 
 Ops-6 (2026-12-08, the owner's consent to about 45 PU for the other 14 ports with a review set: SWS PDG NDS JMN HKG WHI DXE
-BHI LYG XCD HPU STU XMN MAW): the cap of all runs together goes from 100 to 122.5 PU (72.6 PU spent by ops-4 and ops-5,
+BHI LYG XCD HPU STU XMN MAW): the cap of all runs together goes from 100 to 146.8 PU (96.9 PU spent by ops-3, ops-4 and ops-5,
 + 50 at most), the month to 2026-12. Ten of them (archived with Sentinel-2 only, ``prepare --no-s1``) have no Sentinel-1
 scene in their review days (s1_near empty, so no scene in the plan): for such a day (per_day s1 null) one catalog request
 over +-4 days of the Sentinel-2 acquisition picks the nearest scene of the site's baseline orbits (``pair_day``), which is
@@ -77,8 +77,9 @@ from .grid import Grid
 
 PROBE_VERSION = "s1-recount-1"
 RAW_SUBDIR = "probe-raw/s1-recount"   # where the chips are saved on the probe branch (--raw), read again by sat/s2_answers --s1
-MAX_PU_TOTAL = 122.5         # the owner's consents: about 37 PU (2026-11-03, cap 40) + about 67 PU for five more ports (2026-11-13,
-                             # cap 100; 72.579 PU spent) + about 45 PU for 14 more ports (2026-12-08: spent + 50 at most)
+MAX_PU_TOTAL = 146.8         # the owner's consents: about 37 PU (2026-11-03, cap 40) + about 67 PU for five more ports (2026-11-13,
+                             # cap 100; 96.884 PU spent: ops-3 24.305 + ops-4 30.575 + ops-5 42.004) + about 45 PU for 14 more ports
+                             # (2026-12-08: spent + 50 at most)
 BUDGET_MONTH = "2026-12"     # the month the cap was set for
 PU_PER_ESTIMATE = 2 / 3      # the header PU of a 2-band S1 request / cdse.estimate_pu (ops-4: 25.5 PU for a 38.3 PU estimate)
 MAX_REQUESTS = 300           # per run: a catalog request per unpaired day, a catalog and a process request per scene
