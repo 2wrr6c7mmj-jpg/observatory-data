@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08T08:11:17Z",
+ "generated_utc": "2026-12-08T10:00:03Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -293,30 +293,12 @@
    ]
   },
   {
-   "id": "2026-12-09T23:19Z:酒泉",
+   "id": "2026-12-09T23:19Z:closure+fall+related+rocket",
    "window_start_utc": "2026-12-09T23:19Z",
-   "window_end_utc": "2026-12-09T23:48Z",
-   "site": {
-    "name": "酒泉",
-    "lat": 40.96,
-    "lon": 100.29,
-    "country": "CN",
-    "method": "aligned",
-    "azimuth_deg": 106.8,
-    "bearing_spread_deg": 4.3,
-    "inclination_deg": 43.7
-   },
-   "orbit": "低軌道（宇宙ステーションと同じ約41度）",
-   "vehicle": {
-    "basis": "ll2",
-    "name": "長征4B号",
-    "rocket_ll2": "Long March 4B",
-    "mission": "Long March 4B | Unknown Payload",
-    "orbit": "N/A",
-    "status": "Go",
-    "net_utc": "2026-12-09T23:25:00Z",
-    "pad": "Launch Area 94 (SLS-2 / 603)"
-   },
+   "window_end_utc": "2026-12-15T03:00Z",
+   "site": null,
+   "orbit": null,
+   "vehicle": null,
    "notices": [
     {
      "key": "aviation:A6358/26",
@@ -389,6 +371,123 @@
      "location": "ZLHW"
     },
     {
+     "key": "maritime:浙航警1110/2026",
+     "id": "浙航警1110/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-10T00:21:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        30.578,
+        125.997
+       ],
+       [
+        30.068,
+        126.855
+       ],
+       [
+        29.622,
+        126.503
+       ],
+       [
+        30.129,
+        125.647
+       ],
+       [
+        30.578,
+        125.997
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "浙航警1110/26，东海，12月10日0720时至0821时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/738806f56c33406a99f8109bfd0a6ffa.html",
+     "location": "东海"
+    },
+    {
+     "key": "maritime:ZJ434/2026",
+     "id": "ZJ434/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-10T00:21:00Z",
+     "period_basis": "text",
+     "polygons": [
+      [
+       [
+        30.578,
+        125.997
+       ],
+       [
+        30.068,
+        126.855
+       ],
+       [
+        29.622,
+        126.503
+       ],
+       [
+        30.129,
+        125.647
+       ],
+       [
+        30.578,
+        125.997
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "ZJ434/26 EAST CHINA SEA ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E AND 30-34.68N 125-59.82E （CGCS2000）FROM 092320UTC TO 100021UTC DEC.ENTERING PROHIBITED. ZHEJIANG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/81a946b0b5ea1acb.html",
+     "location": "中国沿海"
+    },
+    {
+     "key": "maritime:浙航警1110/26",
+     "id": "浙航警1110/26",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-10T00:21:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        30.578,
+        125.997
+       ],
+       [
+        30.068,
+        126.855
+       ],
+       [
+        29.622,
+        126.503
+       ],
+       [
+        30.129,
+        125.647
+       ],
+       [
+        30.578,
+        125.997
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "浙航警1110/26，东海，12月10日0720时至0821时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.zj.msa.gov.cn/ZJ/wszw/bmcx/hsskcx/hxjg/202612/t20261208_22617.html",
+     "location": "东海"
+    },
+    {
      "key": "aviation:P6153/26",
      "id": "P6153/26",
      "dataset": "aviation",
@@ -426,17 +525,7 @@
      "text": "P6153/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3006N12615E033\r\nA)RJJJ B)2612092321 C)2612092348\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 09 2026.\r\n\r\nAREA:\r\n303500N1255900E - 300400N1265200E - 293700N1263100E - 300800N1253800E\r\n- 303500N1255900E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-10T00:00Z:fall+related+rocket",
-   "window_start_utc": "2026-12-10T00:00Z",
-   "window_end_utc": "2026-12-15T03:00Z",
-   "site": null,
-   "orbit": null,
-   "vehicle": null,
-   "notices": [
+    },
     {
      "key": "aviation:D3775/26",
      "id": "D3775/26",
@@ -976,6 +1065,135 @@
      "location": "ZLHW"
     },
     {
+     "key": "maritime:浙航警1110/2026",
+     "id": "浙航警1110/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-10T00:21:00Z",
+     "slot_start_utc": "2026-12-09T23:20:00Z",
+     "slot_end_utc": "2026-12-10T00:21:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.578,
+        125.997
+       ],
+       [
+        30.068,
+        126.855
+       ],
+       [
+        29.622,
+        126.503
+       ],
+       [
+        30.129,
+        125.647
+       ],
+       [
+        30.578,
+        125.997
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "浙航警1110/26，东海，12月10日0720时至0821时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/738806f56c33406a99f8109bfd0a6ffa.html",
+     "location": "东海"
+    },
+    {
+     "key": "maritime:ZJ434/2026",
+     "id": "ZJ434/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-10T00:21:00Z",
+     "slot_start_utc": "2026-12-09T23:20:00Z",
+     "slot_end_utc": "2026-12-10T00:21:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.578,
+        125.997
+       ],
+       [
+        30.068,
+        126.855
+       ],
+       [
+        29.622,
+        126.503
+       ],
+       [
+        30.129,
+        125.647
+       ],
+       [
+        30.578,
+        125.997
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "ZJ434/26 EAST CHINA SEA ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E AND 30-34.68N 125-59.82E （CGCS2000）FROM 092320UTC TO 100021UTC DEC.ENTERING PROHIBITED. ZHEJIANG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/81a946b0b5ea1acb.html",
+     "location": "中国沿海"
+    },
+    {
+     "key": "maritime:浙航警1110/26",
+     "id": "浙航警1110/26",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-09T23:20:00Z",
+     "end_utc": "2026-12-10T00:21:00Z",
+     "slot_start_utc": "2026-12-09T23:20:00Z",
+     "slot_end_utc": "2026-12-10T00:21:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.578,
+        125.997
+       ],
+       [
+        30.068,
+        126.855
+       ],
+       [
+        29.622,
+        126.503
+       ],
+       [
+        30.129,
+        125.647
+       ],
+       [
+        30.578,
+        125.997
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "浙航警1110/26，东海，12月10日0720时至0821时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.zj.msa.gov.cn/ZJ/wszw/bmcx/hsskcx/hxjg/202612/t20261208_22617.html",
+     "location": "东海"
+    },
+    {
      "key": "aviation:P6153/26",
      "id": "P6153/26",
      "dataset": "aviation",
@@ -1017,6 +1235,166 @@
      "text": "P6153/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3006N12615E033\r\nA)RJJJ B)2612092321 C)2612092348\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 09 2026.\r\n\r\nAREA:\r\n303500N1255900E - 300400N1265200E - 293700N1263100E - 300800N1253800E\r\n- 303500N1255900E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
+    },
+    {
+     "key": "aviation:D3775/26",
+     "id": "D3775/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "韓国（航空当局 RKRR）",
+     "country": "KR",
+     "start_utc": "2026-12-10T00:00:00Z",
+     "end_utc": "2026-12-15T03:00:00Z",
+     "slot_start_utc": "2026-12-10T00:00:00Z",
+     "slot_end_utc": "2026-12-15T03:00:00Z",
+     "role": "long",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.3167,
+        125.3833
+       ],
+       [
+        30.7667,
+        125.75
+       ],
+       [
+        30.7217,
+        125.8256
+       ],
+       [
+        30.2219,
+        125.5425
+       ],
+       [
+        30.3167,
+        125.3833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "D3775/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/999/3030N12539E019\r\nA)RKRR B)2612100000 C)2612150300\r\nD)0000-0300\r\nE)TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY AREA\r\nBOUNDED BY THE FOLLOWING \r\n301900N1252300E-304600N1254500E-304318N1254932E-301319N1253233E-30190\r\n0N1252300E \r\n\r\nRMK : \r\nNOTAM VALID TIME IS BASED ON CHINA AEROSPACE FLIGHT ACTIVITY TENT\r\nSCHEDULE PROVIDED BY THE CAAC. A REPLACEMENT NOTAM WILL BE ISSUED\r\nACCORDINGLY ONCE THE EXACT SCHEDULED IS DISSEMINATED.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RKRR"
+    },
+    {
+     "key": "aviation:P6086/26",
+     "id": "P6086/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-10T00:00:00Z",
+     "end_utc": "2026-12-15T03:00:00Z",
+     "slot_start_utc": "2026-12-10T00:00:00Z",
+     "slot_end_utc": "2026-12-15T03:00:00Z",
+     "role": "long",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        30.25,
+        126.6
+       ],
+       [
+        29.8,
+        126.25
+       ],
+       [
+        30.2167,
+        125.5333
+       ],
+       [
+        30.7167,
+        125.8167
+       ],
+       [
+        30.25,
+        126.6
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
+    },
+    {
+     "key": "aviation:B6158/26",
+     "id": "B6158/26",
+     "dataset": "aviation",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "フィリピン（航空当局 RPHI）",
+     "country": "PH",
+     "start_utc": "2026-12-10T07:00:00Z",
+     "end_utc": "2026-12-13T10:00:00Z",
+     "slot_start_utc": "2026-12-10T07:00:00Z",
+     "slot_end_utc": "2026-12-13T10:00:00Z",
+     "role": "long",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        9.2667,
+        118.95
+       ],
+       [
+        9.4667,
+        119.2167
+       ],
+       [
+        8.95,
+        119.6
+       ],
+       [
+        8.75,
+        119.3333
+       ],
+       [
+        9.2667,
+        118.95
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "B6158/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\r\nA) RPHI B) 2612100700 C) 2612131000\r\nD) 0700-1000\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n091600N 1185700E - \r\n092800N 1191300E - \r\n085700N 1193600E - \r\n084500N 1192000E - \r\n091600N 1185700E\r\n(27NM SOUTHEAST OF PUERTO PRINCESA INTL AP).\r\nF) SFC G) UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "maritime:琼航警263/2026",
+     "id": "琼航警263/2026",
+     "dataset": "maritime",
+     "kind": "rocket",
+     "kind_ja": "ロケット打上げ",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-10T07:40:00Z",
+     "end_utc": "2026-12-11T09:40:00Z",
+     "slot_start_utc": "2026-12-10T07:40:00Z",
+     "slot_end_utc": "2026-12-11T09:40:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         19.5975,
+         110.9363
+        ]
+       ],
+       "radius": 10000.800000000001
+      }
+     ],
+     "text": "琼航警263/26，南海，自12月10日至12月11日，每日1540时至1740时，在以19-35.85N 110-56.18E为中心，5.4海里为半径的圆形区域内进行火箭发射，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/a2ebfbde401f421f8930bd21a45b724e.html",
+     "location": "南海"
     }
    ]
   },
