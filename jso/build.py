@@ -165,11 +165,26 @@ def merge_rows(group: list[dict]) -> dict:
         if g["units"] and g["units"] not in seen:
             seen.add(g["units"])
             groups.append(g)
-    if len(groups) > 1:
-        out["units"] = " / ".join(g["units"] for g in groups)
-        out["hulls"] = " ".join(sorted({h for g in groups for h in (g["hulls"] or "").split()})) or None
-        for k in ("n_units", "has_cv", "has_aor", "has_agi", "has_sub", "n_combat"):
-            out[k] = sum(g[k] or 0 for g in groups)
+    # "これら計3隻" in a stated passage that lists fewer ships: the ships of the first sightings it counts are added
+    # (2023/p20231030_02: 795 was named only in the first, inferred sighting)
+    listed = lambda g: sum(int(m.group(1)) if (m := re.search(r"×(\d+)$", u)) else 1 for u in (g["units"] or "").split(" / ") if u)
+    need = max((g["n_units"] or 0) for g in chosen) - sum(listed(g) for g in groups)
+    fill = []
+    if need > 0 and len(chosen) < len(group):
+        have = set().union(*(unit_set(g) for g in groups)) if groups else set()
+        for g in group:
+            if g in chosen or not g["units"] or unit_set(g) & have or listed(g) > need:
+                continue
+            fill.append(g)
+            have |= unit_set(g)
+            need -= listed(g)
+    if len(groups) + len(fill) > 1:
+        both = groups + fill
+        out["units"] = " / ".join(g["units"] for g in both)
+        out["hulls"] = " ".join(sorted({h for g in both for h in (g["hulls"] or "").split()})) or None
+        for k in ("has_cv", "has_aor", "has_agi", "has_sub", "n_combat"):
+            out[k] = sum(g[k] or 0 for g in both)
+        out["n_units"] = sum(g["n_units"] or 0 for g in groups) if len(groups) > 1 else out["n_units"]
     acts = [g["activity"] for g in chosen if g["activity"]]
     out["activity"] = "、".join(dict.fromkeys(acts)) or None
     ends = [g["date_end"] for g in chosen if g["date_end"]]
@@ -285,13 +300,20 @@ def pair_direction(nation: str, out_from: str | None, out_to: str | None, in_fro
     return direction(nation, out_to, out_from)
 
 
+def pair_note(p: dict) -> str | None:
+    """艦番号不一致: both sentences of a stated pair name hull numbers and none is shared (the "同一である" link was
+    resolved to another group's sighting, e.g. 1713 547 -> 1722 103). Kept, but not a stay."""
+    oh, ih = p.get("_out_hulls"), p.get("_in_hulls")
+    return "艦番号不一致" if oh and ih and not (set(oh) & set(ih)) else None
+
+
 def is_stay(p: dict) -> bool:
     """A pair measures a stay only when it left home waters first and the return is a strait passage.
 
     Stated returns without a strait (e.g. carrier flight operations the next day)
     stay in round_trips.csv but are not stays (1部 審査).
     """
-    return p["direction"] == "進出→帰投" and bool(p["in_strait"])
+    return p["direction"] == "進出→帰投" and bool(p["in_strait"]) and not p.get("pair_note")
 
 
 def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
@@ -317,6 +339,7 @@ def stated_pairs(c: sqlite3.Cursor) -> list[dict]:
                         shared_hulls=" ".join(sorted(set((oh or "").split()) & set((ih or "").split()))) or None,
                         _out_hulls=set((oh or "").split()) or None, _in_hulls=set((ih or "").split()) or None,
                         _air="ship" not in (odom, idom) or odom != idom))
+        out[-1]["pair_note"] = pair_note(out[-1])
     return out
 
 
@@ -407,7 +430,7 @@ def hull_pairs(passages: list[dict], stated: list[dict], alias: dict[int, int] |
                                 direction=direction(a["nation"], a["waters_to"], a["waters_from"]), nation=a["nation"],
                                 units=a["units"], with_aor=int(bool(a["has_aor"])), has_cv=int(bool(a["has_cv"])),
                                 out_release=a["release_id"], in_release=b["release_id"], in_url=b["url"],
-                                shared_hulls=" ".join(sorted(shared))))
+                                shared_hulls=" ".join(sorted(shared)), pair_note=None))
             break
     return out
 

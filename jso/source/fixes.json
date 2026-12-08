@@ -1,0 +1,15 @@
+{
+ "note": "手作業の基のデータベース（jso.sqlite）の読み違いの訂正。jso.update.working_db が updates.jsonl を足した後に当てる（jso.sqlite そのものは書き換えない）。units は、その事象の艦の並びをそっくり置き換える。理由と、確かめた本文の箇所を reason に書く。",
+ "fixes": [
+  {
+   "release_id": "2026/p20260810_03",
+   "seq": [3, 4],
+   "units": [
+    {"nation": "RU", "kind": "ship", "class_jp": "タランタルⅢ級ミサイル護衛哨戒艇", "class_key": "タランタル3", "hull_no": "921", "name": null, "count": 1},
+    {"nation": "RU", "kind": "ship", "class_jp": "タランタルⅢ級ミサイル護衛哨戒艇", "class_key": "タランタル3", "hull_no": "924", "name": null, "count": 1},
+    {"nation": "RU", "kind": "ship", "class_jp": "アムガ級ミサイル補給艦", "class_key": "アムガ", "hull_no": null, "name": null, "count": 1}
+   ],
+   "reason": "本文の 2 段落目「タランタルⅢ級ミサイル護衛哨戒艇２隻（艦番号「９２１」「９２４」）及びアムガ級ミサイル補給艦の計３隻」。基のデータベースは 1 段落目の 916・946 と、艦級の無い「ミサイル補給艦」になっていた（1部 審査、2026-12）"
+  }
+ ]
+}
