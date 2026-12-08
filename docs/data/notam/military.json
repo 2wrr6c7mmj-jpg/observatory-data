@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T23:22:48Z",
+ "generated_utc": "2026-12-08T00:49:20Z",
  "snapshot": "snapshot-4534936329259683.json",
  "items": [
   {
@@ -25112,7 +25112,7 @@
     "start_utc": "2026-12-07T23:30:00Z",
     "end_utc": "2026-12-09T07:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "2330/0730"
    },
@@ -25201,7 +25201,7 @@
     "start_utc": "2026-12-08T00:00:00Z",
     "end_utc": "2026-12-10T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "08-10 0000-0400 0500-0900"
    },
@@ -25286,7 +25286,7 @@
     "start_utc": "2026-12-08T00:00:00Z",
     "end_utc": "2026-12-10T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0400 0500-0900"
    },
@@ -25372,7 +25372,7 @@
     "start_utc": "2026-12-08T00:00:00Z",
     "end_utc": "2026-12-08T04:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "periods": [
      {
@@ -39996,179 +39996,6 @@
    "launch": null
   },
   {
-   "key": "maritime:HN258/2026",
-   "id": "HN258/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "清澜海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "MILITARY EXERCISES"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-07T00:00:00Z",
-    "end_utc": "2026-12-08T00:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "activity-period",
-    "periods": [
-     {
-      "start_utc": "2026-12-07T00:00:00Z",
-      "end_utc": "2026-12-08T00:00:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "point",
-      "points": [
-       [
-        19.355,
-        110.89
-       ]
-      ]
-     },
-     {
-      "kind": "point",
-      "points": [
-       [
-        19.355,
-        110.94
-       ]
-      ]
-     },
-     {
-      "kind": "point",
-      "points": [
-       [
-        19.305,
-        110.94
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "HN258/26 SOUTH CHINA SEA .MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 19-21.3N /110-53.4E、19-21.3N/110-56.4E、19-18.3N/110-56.4E AND19-18.3N/110-53.4E FROM 070000 UTC TO 080000 UTC DEC. ENTERING PROHIBITED. HAINAN MSA CHINA."
-   },
-   "source": {
-    "name": "清澜海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/72fa4491cf7cc49c.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "HN258/2026",
-    "snapshot": "snapshot-4534936329259683.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:琼航警266/2026",
-   "id": "琼航警266/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "清澜海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "exercise",
-   "categories": [
-    "exercise",
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "军事训练"
-    },
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-activity",
-     "matched": "军事训练"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-07T00:00:00Z",
-    "end_utc": "2026-12-08T00:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "periods": [
-     {
-      "start_utc": "2026-12-07T00:00:00Z",
-      "end_utc": "2026-12-08T00:00:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        19.355,
-        110.89
-       ],
-       [
-        19.355,
-        110.94
-       ],
-       [
-        19.305,
-        110.94
-       ],
-       [
-        19.305,
-        110.89
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "琼航警266/26，12月7日0800时至12月8日0800时，在19-21.3N /110-53.4E、19-21.3N/110-56.4E、19-18.3N/110-56.4E和19-18.3N/110-53.4E 诸点连线水域范围内开展军事训练，禁止驶入。"
-   },
-   "source": {
-    "name": "清澜海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/bf3befba6b8c489c88cc2828db682de7.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "琼航警266/2026",
-    "snapshot": "snapshot-4534936329259683.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:U3137/26",
    "id": "U3137/26",
    "dataset": "aviation",
@@ -40369,7 +40196,7 @@
     "start_utc": "2026-12-08T00:00:00Z",
     "end_utc": "2026-12-11T03:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "08-10 0000/0330 0800/1130 11 0000/0330"
    },
@@ -80861,7 +80688,7 @@
     "start_utc": "2026-12-07T23:30:00Z",
     "end_utc": "2026-12-10T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "07-08 10 2330-2359"
    },
@@ -80943,7 +80770,7 @@
     "start_utc": "2026-12-07T23:30:00Z",
     "end_utc": "2026-12-10T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "07-08 10 2330-2359"
    },
