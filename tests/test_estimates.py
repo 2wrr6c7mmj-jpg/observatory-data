@@ -184,6 +184,8 @@ class Transit(unittest.TestCase):
         r = judge.score_all([item()], self.data_for([]), D("2026-12-26"), ledger)[0][0]
         self.assertEqual(r["result"]["status"], "void")
         self.assertEqual(r["registered_utc"], "2026-12-25T00:00:00Z")
+        self.assertIn("登録された日", r["result"]["reason"])
+        self.assertNotIn("main", r["result"]["reason"])   # the reason is shown on the site: no word of how it is run
         ledger["2026-12-09-ru339-return"]["registered_utc"] = "2026-12-12T00:00:00Z"
         old = passage(2, "2026-12-21", "miyako", "太平洋", "東シナ海", "339", pub_date="2026-12-11")
         r = judge.score_all([item()], self.data_for([old]), D("2026-12-26"), ledger)[0][0]["result"]
@@ -323,6 +325,15 @@ class SatCount(unittest.TestCase):
                                 ("2026-12-11", 9), ("2026-12-14", 8), ("2026-12-20", 9), ("2026-12-27", 12)])
         r = self.run_check("2026-12-28", sat={"ZJG": steady}, op="change<=", value=-3)
         self.assertEqual((r["status"], r["value"]), ("hit", -7))
+        self.assertTrue(r["reason"].endswith("条件 3 隻以上の減り"), r["reason"])
+
+    def test_the_condition_in_the_reason_is_in_words(self):
+        self.assertEqual([judge.op_text(o, v) for o, v in [(">=", 5), ("<=", 10), ("change>=", 2), ("change>=", -1),
+                                                            ("change<=", -3), ("change<=", 1)]],
+                         ["5 隻以上", "10 隻以下", "2 隻以上の増え", "減りが 1 隻以内", "3 隻以上の減り", "増えが 1 隻以内"])
+        r = self.run_check("2026-12-28")
+        self.assertTrue(r["reason"].endswith("条件 10 隻以下"), r["reason"])
+        self.assertNotRegex(r["reason"], r"[<>]=|change")
 
     def test_change_uses_the_ports_with_both_and_says_so(self):
         steady = series("ZJG", [("2026-11-12", 16), ("2026-11-20", 16), ("2026-11-25", 15), ("2026-12-01", 16),

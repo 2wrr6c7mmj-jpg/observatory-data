@@ -313,7 +313,7 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
     start = registered or created_day(item)
     due = t + dt.timedelta(days=GRACE_DAYS)
     if f <= start:
-        return res("void", f"期間の始まり {f} が、見積もりが main に入った日 {start} の後でない（後から書いた見積もりは判定しない）",
+        return res("void", f"期間の始まり {f} が、見積もりが登録された日 {start} の後でない（後から書いた見積もりは判定しない）",
                    [], due.isoformat())
     trig = set(item.get("trigger") or [])
     hulls, nation = set(c["hulls"]), item["nation"]
@@ -387,7 +387,7 @@ def judge_sat(item: dict, sat: dict[str, list[dict]], today: dt.date, registered
     start = registered or created_day(item)
     due = (D(c["to"]) + dt.timedelta(days=GRACE_DAYS)).isoformat()
     if D(c["from"]) <= start:
-        return res("void", f"期間の始まり {c['from']} が、見積もりが main に入った日 {start} の後でない（後から書いた見積もりは判定しない）",
+        return res("void", f"期間の始まり {c['from']} が、見積もりが登録された日 {start} の後でない（後から書いた見積もりは判定しない）",
                    [], due)
     f, t = c["from"], c["to"]
     sites = c["sites"]
@@ -409,7 +409,7 @@ def judge_sat(item: dict, sat: dict[str, list[dict]], today: dt.date, registered
             return res("void", f"期間内に撮影の無い港がある（{' '.join(missing)}）。判定不能", ev, due)
         total = sum(now.values())
         ok = compare(c["op"], total, c["value"])
-        return res("hit" if ok else "miss", f"期間内の撮影の中央値の合計 {total:g} 隻、条件 {c['op']} {c['value']:g}", ev, due,
+        return res("hit" if ok else "miss", f"期間内の撮影の中央値の合計 {total:g} 隻、条件 {op_text(c['op'], c['value'])}", ev, due,
                    value=total)
     days = c.get("baseline_days", BASELINE_DAYS)
     cd = created_day(item)
@@ -431,7 +431,20 @@ def judge_sat(item: dict, sat: dict[str, list[dict]], today: dt.date, registered
     if lo <= sum(now[s] for s in used) <= hi:
         return res("void", f"{txt}：基準の揺れの幅の内で、変化と言えない。判定不能", ev, due, value=x)
     ok = compare(c["op"], x, c["value"])
-    return res("hit" if ok else "miss", f"{txt}、条件 {c['op']} {c['value']:g}", ev, due, value=x)
+    return res("hit" if ok else "miss", f"{txt}、条件 {op_text(c['op'], c['value'])}", ev, due, value=x)
+
+
+def op_text(op: str, value: float) -> str:
+    """The condition of a satellite check in words for the reason shown on the site (">= 5" -> "5 隻以上")."""
+    if op == ">=":
+        return f"{value:g} 隻以上"
+    if op == "<=":
+        return f"{value:g} 隻以下"
+    if op == "change>=":
+        return f"{value:g} 隻以上の増え" if value >= 0 else f"減りが {-value:g} 隻以内"
+    if op == "change<=":
+        return f"{-value:g} 隻以上の減り" if value <= 0 else f"増えが {value:g} 隻以内"
+    return f"{op} {value:g}"
 
 
 def res(status: str, reason: str, evidence: list, due: str, **kw) -> dict:
