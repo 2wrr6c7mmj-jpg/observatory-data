@@ -884,7 +884,13 @@ def area_osm(out: Path, area: dict, cfg: dict, overpass, now: datetime, log, dry
     g = Grid(w, s, e, n, 10, 10)
     seamark_re = cfg["osm_static"]["seamark_types"]
     q = cp.overpass_query(g, seamark_re).replace("[timeout:120]", "[timeout:300]")
-    data = compact_osm(overpass(q), seamark_re)
+    try:
+        data = compact_osm(overpass(q), seamark_re)
+    except Exception as ex:  # Overpass unreachable or busy: the saved elements stand in until the next run's refresh
+        if old and old.get("elements") is not None:
+            log(f"OSM {area['id']}: 更新できず {old['fetched_utc']} の保存を使う（{type(ex).__name__}: {str(ex)[:120]}）")
+            return old
+        raise
     data.update({"area": area["id"], "bbox": area["bbox"], "fetched_utc": cdse.iso(now),
                  "source": "OpenStreetMap via Overpass API",
                  "license": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"})

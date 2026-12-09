@@ -1004,3 +1004,36 @@ class PlanMonthTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(np is not None, "numpy not installed")
+class AreaOsmFallbackTest(unittest.TestCase):
+    """2026-12-05・12-08: Overpass に届かず（Network is unreachable）、30 日を過ぎた域の通過が落ちた。"""
+
+    def _old(self, out, area_id, fetched):
+        p = m.osm_path(out, area_id)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"area": area_id, "fetched_utc": fetched, "elements": [{"type": "node", "id": 1}]}),
+                     encoding="utf-8")
+
+    def _fail(self, q):
+        raise OSError("Network is unreachable")
+
+    def test_stale_saved_elements_used_when_overpass_fails(self):
+        cfg = {"osm_refresh_days": 30, "osm_static": {"seamark_types": "^x$"}}
+        area = {"id": "T", "bbox": [123.5, 24.5, 125.5, 26.5]}
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            self._old(out, "T", "2026-09-01T00:00:00Z")
+            logs = []
+            data = m.area_osm(out, area, cfg, self._fail, NOW, logs.append)
+            self.assertEqual(data["elements"], [{"type": "node", "id": 1}])
+            self.assertEqual(data["fetched_utc"], "2026-09-01T00:00:00Z")   # the next run tries the refresh again
+            self.assertTrue(any("更新できず" in x for x in logs))
+
+    def test_failure_raised_without_saved_elements(self):
+        cfg = {"osm_refresh_days": 30, "osm_static": {"seamark_types": "^x$"}}
+        area = {"id": "T", "bbox": [123.5, 24.5, 125.5, 26.5]}
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(OSError):
+                m.area_osm(Path(d), area, cfg, self._fail, NOW, lambda x: None)
