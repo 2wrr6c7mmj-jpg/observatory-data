@@ -2,7 +2,7 @@
  "covered": [
   [
    "2026-11-24T02:35Z",
-   "2026-12-08T18:59Z"
+   "2026-12-09T06:50Z"
   ]
  ],
  "items": {
@@ -18,6 +18,12 @@
     "source": "rti",
     "title": "[專題] 選後新局／中共介選目標轉向 不求在地代理人勝選但求分化台灣",
     "url": "https://www.rti.org.tw/news?uid=3&pid=1055068"
+   },
+   {
+    "date": "2026-12-09",
+    "source": "newtalk",
+    "title": "外交部推國情影片 林佳龍：持續與友邦分享經驗與技術",
+    "url": "https://newtalk.tw/news/view/2026-12-09/1076049"
    }
   ],
   "conscription": [],
@@ -30,7 +36,7 @@
    }
   ]
  },
- "retrieved_utc": "2026-12-08T18:59:26Z",
+ "retrieved_utc": "2026-12-09T06:50:31Z",
  "source": "東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語",
  "url": "https://observatory-watch.pages.dev/api/feeds"
 }
