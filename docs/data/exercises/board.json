@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-09T11:04:07Z",
+ "generated_utc": "2026-12-09T13:07:28Z",
  "today": "2026-12-09",
  "days": 31,
  "counts": {
-  "event": 2,
+  "event": 3,
   "notice": 5,
   "forecast": 0
  },
@@ -157,42 +157,6 @@
     }
    ],
    "notices": [
-    {
-     "key": "aviation:B6215/26",
-     "id": "B6215/26",
-     "issuer": "RPHI",
-     "country": "PH",
-     "category": "firing",
-     "start_utc": "2026-11-25T00:00:00Z",
-     "end_utc": "2026-12-09T10:00:00Z",
-     "polygons": [
-      [
-       [
-        14.6662,
-        119.5014
-       ],
-       [
-        14.6662,
-        119.6678
-       ],
-       [
-        14.4979,
-        119.6678
-       ],
-       [
-        14.4979,
-        119.5014
-       ],
-       [
-        14.6662,
-        119.5014
-       ]
-      ]
-     ],
-     "text": "B6215/26 NOTAMN\r\nQ) RPHI/QRTCA/IV/BO /W /000/003/1435N11935E008\r\nA) RPHI B) 2611250000 C) 2612091000\r\nD) 0000-1000\r\nE) TEMPO RESTRICTED AREA ACT WI:\r\n143958.44N 1193005.04E - \r\n143958.44N 1194003.96E - \r\n142952.44N 1194003.96E - \r\n142952.44N 1193005.04E - \r\n143958.44N 1193005.04E\r\n(33NM SOUTHWEST OF GRANDE ISLAND, SUBIC BAY).\r\n\r\nRMK: TEST FRNG. ALL FLT NOT ALLOWED.\r\nF) SFC G) 300FT AMSL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    },
     {
      "key": "aviation:B4315/26",
      "id": "B4315/26",
@@ -491,6 +455,46 @@
       ]
      ],
      "text": "B4776/26 NOTAMN\r\nQ) RPHI/QRRCH/IV/BO /W /000/080/1353N12110E012\r\nA) RPHI B) 2610010000 C) 2612312359\r\nE) RP-R72 HR OF OPS CHANGED TO: H24.\r\nF) SFC G) 8000FT AMSL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B5330/26",
+     "id": "B5330/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "danger_area",
+     "start_utc": "2026-10-13T22:00:00Z",
+     "end_utc": "2026-12-31T16:00:00Z",
+     "polygons": [
+      [
+       [
+        10.5056,
+        124.3714
+       ],
+       [
+        10.8386,
+        125.0547
+       ],
+       [
+        10.2206,
+        125.1731
+       ],
+       [
+        10.2856,
+        124.4147
+       ],
+       [
+        10.5056,
+        124.3714
+       ],
+       [
+        10.5056,
+        124.3714
+       ]
+      ]
+     ],
+     "text": "B5330/26 NOTAMN\r\nQ) RPHI/QRACA/IV/NBO/W /060/240/1028N12449E027\r\nA) RPHI B) 2610132200 C) 2612311600\r\nD) 2200-1600\r\nE) RP-T16 ACT.\r\nF) 6000FT AMSL G) FL240",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RPHI"
     }
@@ -940,6 +944,37 @@
      "location": null
     }
    ]
+  },
+  {
+   "id": "event:3f584d6c864926a5",
+   "kind": "event",
+   "name": "金龙-2026",
+   "countries": [
+    "中国",
+    "カンボジア"
+   ],
+   "start": "2026-12-09",
+   "end": "2026-12-09",
+   "lat": 34.0,
+   "lon": 110.0,
+   "region": "中国本土",
+   "confidence": "高",
+   "confidenceBasis": "公式：中国国防部 军事行动（実施国の発表）",
+   "content": "陸空方向実兵総合演習を実施",
+   "forces": "中柬参演兵力",
+   "sources": [
+    {
+     "url": "http://www.mod.gov.cn/gfbw/jsxd/ly/16504884.html",
+     "title": "中柬“金龙-2026”联合演习落下帷幕",
+     "titleJa": "中柬“金龙-2026”联合演习落下帷幕",
+     "source": "cn-mod",
+     "sourceName": "中国国防部 军事行动",
+     "kind": "公式",
+     "publishedAt": 1796774400000
+    }
+   ],
+   "notices": [],
+   "event_id": "3f584d6c864926a5"
   },
   {
    "id": "notice:maritime:鲁航警1069/2026",
