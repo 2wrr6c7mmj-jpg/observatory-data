@@ -21,6 +21,7 @@ on:
         default: ''
 permissions:
   contents: write
+  actions: write   # estimates.yml を起動する（本番の実行の後）
 concurrency:
   # probe（push）は本番（schedule・dispatch）と別の group：probe の再 push で本番の待ちが取り消されない
   group: collect-sat-ships${{ github.event_name == 'push' && format('-probe-{0}', github.ref_name) || '' }}
@@ -107,6 +108,12 @@ jobs:
           # chips/index.json is shared with ocean-monitor: the ports' part is copied onto the latest main before
           # each push (a failed rebase is aborted and tried again), see sat/publish.sh
           bash sat/publish.sh "データ更新: Sentinel-1 港内候補 ($(date -u +%Y-%m-%d))"
+      - name: Judge the estimates (estimates.yml)
+        # 港の軍艦数の見積もり（sat_count）を新しい撮影で判定する。GITHUB_TOKEN の push は他のワークフローを起こさないので dispatch する
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' && !inputs.probe && github.event_name != 'push' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/estimates.yml/dispatches" -f ref=main || echo "::warning title=estimates-dispatch::estimates.yml を起動できませんでした"
       - name: Keep the chips (sat-raw/<day> branch, never main or docs/)
         # raw-1: the chips of this run go to the branch sat-raw/<run date UTC> (a commit with no parent), and the
         # sat-raw/YYYY-MM-DD branches older than 14 days are deleted (sat/raw_store.py). After the data is published:

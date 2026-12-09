@@ -1,0 +1,33 @@
+{
+ "id": "2026-12-09-zjg-count",
+ "created": "2026-12-09T09:40:00+09:00",
+ "trigger": [
+  "2026/p20261202_01"
+ ],
+ "nation": "CN",
+ "hulls": [
+  "102",
+  "117",
+  "546"
+ ],
+ "title": "湛江の岸壁の軍艦数は 12 月中旬に 3 隻以上減る",
+ "estimate": "南海艦隊の水上艦が出港する時期に、湛江の岸壁の軍艦の数（期間内の撮影の中央値）が、見積もりを書く前の 30 日の中央値より 3 隻以上少なくなると見る。",
+ "basis": [
+  {
+   "text": "湛江の岸壁の数（est-2）",
+   "url": "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/sat/quay_est2.csv"
+  }
+ ],
+ "confidence": "低",
+ "check": {
+  "type": "sat_count",
+  "sites": [
+   "ZJG"
+  ],
+  "op": "change<=",
+  "value": -3,
+  "baseline_days": 30,
+  "from": "2026-12-10",
+  "to": "2026-12-25"
+ }
+}
