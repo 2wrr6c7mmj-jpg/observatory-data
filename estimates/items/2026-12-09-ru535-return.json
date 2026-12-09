@@ -1,0 +1,60 @@
+{
+ "id": "2026-12-09-ru535-return",
+ "created": "2026-12-09T09:00:00+09:00",
+ "trigger": [
+  "2026/p20261028_02",
+  "2026/p20261102_02"
+ ],
+ "nation": "RU",
+ "hulls": [
+  "535"
+ ],
+ "title": "情報収集艦 535 は 1 月末までに南西諸島を北上して東シナ海へ戻る",
+ "estimate": "535 は 10/27〜28 に対馬海峡を南下し、久米島の北西〜西で遊弋した後、10/31 に沖縄本島と宮古島の間から太平洋へ出た。同艦の秋〜冬の太平洋への展開は 2025 年が 73 日（12/18 に与那国島・西表島間を北上）、2024〜25 年が 89 日（2/9 に大隅海峡を西進）。今回はその間の 1 月上旬〜下旬に、南西諸島のどこかを北上すると見る。",
+ "basis": [
+  {
+   "text": "535 の対馬海峡の南西進（10/27〜28）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261028_02.pdf"
+  },
+  {
+   "text": "535 の久米島周辺での遊弋と宮古島間の南進（10/30〜31）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261102_02.pdf"
+  },
+  {
+   "text": "535 の 2025 年の展開：10/6 に出て 12/18 に戻る（73 日）",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20251219_01.pdf"
+  },
+  {
+   "text": "535 の 2024〜25 年の展開：11/11 に出て 2/9 に大隅海峡から戻る（89 日）",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20250210_01.pdf"
+  }
+ ],
+ "confidence": "中",
+ "activity_summary": "1 月にも対馬海峡を南下して与那国島・宮古島の周りを 2 週間あまり航行し、1/25〜26 に対馬海峡から日本海へ戻っている。",
+ "news": [
+  {
+   "title": "Russian Surveillance Ship Departs Japan’s Southwest Region, Chinese Surveillance Ship Passes Through",
+   "source": "USNI News",
+   "date": "2026-01-27",
+   "url": "https://news.usni.org/2026/01/27/russian-surveillance-ship-departs-japans-region-chinese-surveillance-ship-passes-through"
+  }
+ ],
+ "check": {
+  "type": "transit",
+  "hulls": [
+   "535"
+  ],
+  "match": "any",
+  "straits": [
+   "yonaguni_iriomote",
+   "yonaguni_taiwan",
+   "miyako",
+   "osumi",
+   "amami_yokoate",
+   "kikai"
+  ],
+  "toward": "東シナ海",
+  "from": "2026-12-11",
+  "to": "2027-01-31"
+ }
+}
