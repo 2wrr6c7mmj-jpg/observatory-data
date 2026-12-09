@@ -26,14 +26,21 @@ jobs:
       # the estimates written by hand (estimates/items/<id>.json) are valid before they are merged; the judging run
       # itself skips a broken one with a warning, so this check is here and not in front of a collection
       # main にある見積もりの変更・削除と、main の ledger.json の登録・判定の書き換えを拒む（置き換えは supersedes だけ）。
-      # created がファイルを足した commit より後でないこと。main への push のときは基準（origin/main）が自分自身になり、
-      # 比べる相手が無いので、変更・削除の確かめは PR の CI だけで効く
+      # created がファイルを足した commit より後でないこと。PR は取り込み後の木（main＋PR）を origin/main と比べる。
+      # main への push は、push の直前の main（github.event.before）と比べる。origin/main は push の後に毎日の実行が
+      # ledger を進めていることがあり、それと比べると push した木の ledger が「消した」ように見える（2026-12-09）
       - name: Estimates check
         run: |
-          git fetch -q --depth=1 origin main || echo "::warning title=estimates::main を取得できませんでした"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            base="${{ github.event.before }}"
+            git fetch -q --depth=1 origin "$base" || echo "::warning title=estimates::push の前の main を取得できませんでした"
+          else
+            base=origin/main
+            git fetch -q --depth=1 origin main || echo "::warning title=estimates::main を取得できませんでした"
+          fi
           head="${{ github.event.pull_request.head.sha || github.sha }}"
           git fetch -q --depth=1 origin "$head" || true
-          python -m estimates.judge check --base origin/main --commit "$head"
+          python -m estimates.judge check --base "$base" --commit "$head"
       - run: python -m pip install --disable-pip-version-check -q numpy==2.2.6 pillow==12.3.0 pyyaml==6.0.3
       - run: python -m unittest discover -s tests -t . -v
         env:
