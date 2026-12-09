@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09T13:17:49Z",
+ "generated_utc": "2026-12-09T13:42:41Z",
  "snapshot": "snapshot-ed64ef9362468cc4.json",
  "items": [
   {
@@ -80240,70 +80240,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "B6216/26",
-    "snapshot": "snapshot-ed64ef9362468cc4.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6180/26",
-   "id": "P6180/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RA",
-     "matched": "QRACA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-08T22:00:00Z",
-    "end_utc": "2026-12-09T13:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        32.8167,
-        132.05
-       ]
-      ],
-      "radius_m": 374104,
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "P6180/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/000/999/3249N13203E202\r\nA)RJJJ B)2612082200 C)2612091330\r\nE)IWAKUNI TEMPO RESERVED AIRSPACE ACT AS FLW,\r\nNAME/ID      ALT           PERIOD\r\nITRA-E       SFC/FL250     2612082200/2612091330\r\nITRA-N1      SFC/FL180     2612082200/2612091330\r\nITRA-N2      SFC/FL600     2612082200/2612091330\r\nITRA-N3      SFC/FL240     2612082200/2612091330\r\nITRA-S10     SFC/FL600     2612082200/2612091330\r\nITRA-S11     SFC/FL600     2612082200/2612091330\r\nITRA-S12     SFC/FL600     2612082200/2612091330\r\nITRA-S13     SFC/FL600     2612082200/2612091330\r\nITRA-S14     SFC/FL600     2612082200/2612091330\r\nITRA-S15     SFC/FL600     2612082200/2612091330\r\nITRA-S16     SFC/FL600     2612082200/2612091330\r\nITRA-S20     SFC/FL450     2612082200/2612091330\r\nITRA-S21     SFC/FL450     2612082200/2612091330\r\nITRA-S22     SFC/FL450     2612082200/2612091330\r\nITRA-S23     SFC/FL450     2612082200/2612091330\r\nITRA-S24     SFC/FL450     2612082200/2612091330\r\nITRA-S25     SFC/FL450     2612082200/2612091330\r\nITRA-S30     SFC/FL250     2612082200/2612091330\r\nITRA-S31     SFC/FL250     2612082200/2612091330\r\nITRA-S32     SFC/FL250     2612082200/2612091330\r\nITRA-S33     SFC/FL250     2612082200/2612091330\r\nRMK: REF AIP SUP 023/26"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6180/26",
     "snapshot": "snapshot-ed64ef9362468cc4.json"
    },
    "launch": null
