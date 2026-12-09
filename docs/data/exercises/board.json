@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-09T03:00:35Z",
+ "generated_utc": "2026-12-09T04:19:28Z",
  "today": "2026-12-09",
  "days": 31,
  "counts": {
   "event": 2,
-  "notice": 5,
+  "notice": 6,
   "forecast": 0
  },
  "rules": {
@@ -760,6 +760,53 @@
      ],
      "text": "琼航警271/26，南海，12月9日0830时至1200时，在19-30.56N /110-53.30E、19-31.21N/110-53.30E、19-31.21N/110-54.03E和在19-30.56N/110-54.03E 诸点连线水域范围内开展军事训练，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/b55f379608ca45ec90ff46001da09a67.html",
+     "location": null
+    }
+   ]
+  },
+  {
+   "id": "notice:maritime:鲁航警1069/2026",
+   "kind": "notice",
+   "name": "演習（日照海事局）",
+   "countries": [
+    "中国"
+   ],
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "lat": 35.38,
+   "lon": 122.46,
+   "region": null,
+   "notices": [
+    {
+     "key": "maritime:鲁航警1069/2026",
+     "id": "鲁航警1069/2026",
+     "issuer": "日照海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-12-11T16:00:00Z",
+     "end_utc": "2026-12-13T16:00:00Z",
+     "polygons": [
+      [
+       [
+        35,
+        122
+       ],
+       [
+        35,
+        122.9167
+       ],
+       [
+        35.75,
+        122.9167
+       ],
+       [
+        35.75,
+        122
+       ]
+      ]
+     ],
+     "text": "鲁航警1069/26，黄海，自12月12日0000时至14日0000时，在35-00.00N 122-00.00E、35-00.00N 122-55.00E、35-45.00N 122-55.00E、35-45.00N 122-00.00E四点连线范围内进行军事演习。禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/aec5623a927d44a6999b84165f26d052.html",
      "location": null
     }
    ]
