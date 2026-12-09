@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-09T00:36:22Z",
+ "generated_utc": "2026-12-09T00:57:31Z",
  "state": "warn",
  "summary": {
   "ok": 23,
@@ -79,7 +79,7 @@
    "kind": "daily",
    "workflow": "sat-ships.yml",
    "heartbeat_utc": "2026-12-08T17:03:19Z",
-   "heartbeat_age_h": 7.6,
+   "heartbeat_age_h": 7.9,
    "data_date": "2026-12-08",
    "data_date_tz": "UTC",
    "data_age_days": 1,
@@ -119,7 +119,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-12-08T14:55:23Z",
-   "heartbeat_age_h": 9.7,
+   "heartbeat_age_h": 10.0,
    "data_date": "2026-12-07",
    "data_date_tz": "JST",
    "data_age_days": 2,
@@ -142,7 +142,7 @@
    "kind": "daily",
    "workflow": "pla-tracker.yml",
    "heartbeat_utc": "2026-12-08T19:01:02Z",
-   "heartbeat_age_h": 5.6,
+   "heartbeat_age_h": 5.9,
    "data_date": "2026-12-08",
    "data_date_tz": "TWT",
    "data_age_days": 1,
@@ -186,7 +186,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-08T23:30:11Z",
-   "heartbeat_age_h": 1.1,
+   "heartbeat_age_h": 1.5,
    "data_date": "2026-12-07",
    "data_date_tz": "JST",
    "data_age_days": 2,
@@ -204,7 +204,7 @@
    "kind": "daily",
    "workflow": "collect.yml",
    "heartbeat_utc": "2026-12-09T00:21:55Z",
-   "heartbeat_age_h": 0.2,
+   "heartbeat_age_h": 0.6,
    "data_date": "2026-12-09",
    "data_date_tz": "UTC",
    "data_age_days": 0,
@@ -222,7 +222,7 @@
    "kind": "derived",
    "workflow": "proto.yml",
    "heartbeat_utc": "2026-12-09T00:22:00Z",
-   "heartbeat_age_h": 0.2,
+   "heartbeat_age_h": 0.6,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -255,16 +255,16 @@
    "name": "演習・訓練（ニュースと公式発表）",
    "kind": "derived",
    "workflow": "exercises.yml",
-   "heartbeat_utc": "2026-12-08T23:32:26Z",
-   "heartbeat_age_h": 1.1,
+   "heartbeat_utc": "2026-12-09T00:40:21Z",
+   "heartbeat_age_h": 0.3,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
    "state": "ok",
    "reasons": [],
    "values": {
-    "events": 62,
-    "current": 38,
+    "events": 63,
+    "current": 39,
     "failed": 0,
     "fetch_failed": 0
    }
@@ -275,7 +275,7 @@
    "kind": "daily",
    "workflow": "briefing-publish.yml",
    "heartbeat_utc": "2026-12-08T21:26:52Z",
-   "heartbeat_age_h": 3.2,
+   "heartbeat_age_h": 3.5,
    "data_date": "2026-12-09",
    "data_date_tz": "JST",
    "data_age_days": 0,
@@ -1022,14 +1022,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-09T00:02:47Z",
+   "last_success_started_utc": "2026-12-09T00:44:17Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 48192369276,
-    "started_utc": "2026-12-09T00:02:47Z",
+    "id": 48198686174,
+    "started_utc": "2026-12-09T00:44:17Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48192369276"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48198686174"
    },
    "consecutive_failures": 0
   },
@@ -1099,7 +1099,7 @@
      "text": "schedule の実行 2026-12-08T11:58:00Z が failure（その後の手動等の実行で成功）"
     }
    ],
-   "last_success_started_utc": "2026-12-09T00:31:53Z",
+   "last_success_started_utc": "2026-12-09T00:36:43Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
     "id": 48003038115,
@@ -1171,14 +1171,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-08T12:04:24Z",
+   "last_success_started_utc": "2026-12-09T00:36:13Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 48197495083,
-    "started_utc": "2026-12-09T00:36:13Z",
+    "id": 48200600486,
+    "started_utc": "2026-12-09T00:57:16Z",
     "status": "in_progress",
     "conclusion": null,
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48197495083"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48200600486"
    },
    "consecutive_failures": 0
   },
@@ -1493,7 +1493,7 @@
      "text": "演習の E1 が 1 件：a93f2cf3f1f81ba3"
     }
    ],
-   "events": 38,
+   "events": 39,
    "notices": 21,
    "checks": {
     "E1": {
