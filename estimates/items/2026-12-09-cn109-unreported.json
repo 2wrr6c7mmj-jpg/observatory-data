@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-09-cn109-unreported",
+ "created": "2026-12-09T09:00:00+09:00",
+ "trigger": [
+  "2026/p20261028_01"
+ ],
+ "nation": "CN",
+ "hulls": [
+  "109",
+  "133",
+  "530"
+ ],
+ "title": "109・133・530 の戻りは南西諸島では公表されない（公表のない経路ですでに戻った）",
+ "estimate": "3 隻は 10/27 に大隅海峡から太平洋へ出たが、43 日たっても戻りの公表がない。同じ型（補給艦なし・大隅海峡から太平洋へ）の過去 9 例の最長は 32 日。同じ時期、補給艦の往来で遼寧の空母群を支える動きが南西諸島で続いていた。3 隻は空母群と合流して南方へ回り、台湾の東かバシー海峡を経て戻ったと見る。12 月中に南西諸島を北上する公表は出ない。",
+ "basis": [
+  {
+   "text": "109・133・530 の大隅海峡の東進（10/27）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261028_01.pdf"
+  },
+  {
+   "text": "133 の前回の展開：8/22 に宮古、9/15 に奄美・横当から戻る（24 日）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260916_01.pdf"
+  },
+  {
+   "text": "CSIS：What China’s Recent Military Surge Was—and Wasn’t",
+   "url": "https://www.csis.org/analysis/what-chinas-recent-military-surge-was-and-wasnt"
+  }
+ ],
+ "confidence": "中",
+ "check": {
+  "type": "no_transit",
+  "hulls": [
+   "109",
+   "133",
+   "530"
+  ],
+  "match": "any",
+  "toward": "東シナ海",
+  "from": "2026-12-11",
+  "to": "2026-12-31"
+ }
+}

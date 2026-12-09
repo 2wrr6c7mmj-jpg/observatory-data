@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-09-cn16-unreported",
+ "created": "2026-12-09T09:00:00+09:00",
+ "trigger": [
+  "2026/p20261014_01"
+ ],
+ "nation": "CN",
+ "hulls": [
+  "16"
+ ],
+ "title": "空母遼寧は南西諸島を通らずに青島へ戻る",
+ "estimate": "遼寧の空母群は 10/14 に宮古海峡から太平洋へ出て 56 日、戻りの公表がない。11 月中旬まで補給艦が宮古海峡と大隅海峡を少なくとも 8 回往来して支えていた。6 月の展開も 40 日あまりで、戻りは宮古海峡の北上が公表されたが、10 月の展開は南シナ海へ向かったと報じられている。南シナ海から台湾海峡を経て青島へ戻る経路をとり、12 月中に南西諸島の北上は公表されないと見る。",
+ "basis": [
+  {
+   "text": "遼寧・103・104・123 の宮古海峡の南東進（10/14）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261014_01.pdf"
+  },
+  {
+   "text": "6 月の展開の戻り：6/20 に宮古海峡を北西進",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260622_03.pdf"
+  },
+  {
+   "text": "SCMP：How China’s carrier ‘nannies’ are powering Liaoning’s long Pacific push",
+   "url": "https://www.scmp.com/news/china/military/article/3374918/how-chinas-carrier-nannies-are-powering-liaonings-long-pacific-push"
+  }
+ ],
+ "confidence": "中",
+ "news": [
+  {
+   "title": "Chinese Carrier Strike Group Heads to South China Sea After Philippine Sea Drills",
+   "source": "USNI News",
+   "date": "2026-10-14",
+   "url": "https://news.usni.org/2026/10/14/chinese-carrier-strike-group-drills-in-the-philippine-sea"
+  }
+ ],
+ "check": {
+  "type": "no_transit",
+  "hulls": [
+   "16"
+  ],
+  "match": "any",
+  "toward": "東シナ海",
+  "from": "2026-12-11",
+  "to": "2026-12-31"
+ }
+}
