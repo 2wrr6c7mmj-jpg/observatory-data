@@ -1,8 +1,8 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-12-09T06:51:04Z",
+ "generated_utc": "2026-12-09T13:07:59Z",
  "as_of": "2026-12-09",
- "verdict": "normal",
+ "verdict": "exercise",
  "layers": [
   {
    "id": "strategic",
@@ -26,8 +26,8 @@
    "id": "deployment",
    "name": "展開層",
    "lead": "数日前",
-   "mean": 0.25,
-   "max": 1,
+   "mean": 0.75,
+   "max": 2,
    "collected": 4,
    "total": 5
   },
@@ -42,7 +42,9 @@
   }
  ],
  "hot_logistics": [],
- "hot_ops": [],
+ "hot_ops": [
+  "exercises"
+ ],
  "trial_hot": [],
  "ceiling": null,
  "ceiling_note": null,
@@ -863,10 +865,15 @@
    "source": "exercises（統幕・中国国防部・報道の照合）と analysis/exercises.json",
    "kind": "event",
    "status": "collected",
-   "score": 0,
+   "score": 2,
    "value": null,
-   "note": "該当なし",
-   "links": []
+   "note": "中柬共同演習終了（確度 高）",
+   "links": [
+    {
+     "label": "中国国防部 军事行动",
+     "url": "http://www.mod.gov.cn/gfbw/jsxd/ly/16504884.html"
+    }
+   ]
   },
   {
    "layer": "strategic",
