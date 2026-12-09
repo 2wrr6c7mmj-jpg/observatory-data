@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09T13:42:42Z",
+ "generated_utc": "2026-12-09T15:37:56Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -289,47 +289,6 @@
      "text": "A6142/26 NOTAMN\r\nQ)ZGZU/QRDCA/IV/BO/W/000/999/2108N11240E011\r\nA)ZGZU B)2612010138 C)2612010203 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED,THE AREA WITHIN A CIRCLE \r\nCENTERED AT N210800E1124100 WITH RADIUS OF 20KM.\r\nVERTICAL LIMITS:SFC-UNL.RELATED HONGKONG ATC OPERATION.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZGZU"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-09T07:35Z:羅老",
-   "window_start_utc": "2026-12-09T07:35Z",
-   "window_end_utc": "2026-12-09T15:00Z",
-   "site": {
-    "name": "羅老",
-    "lat": 34.43,
-    "lon": 127.53,
-    "country": "KR",
-    "method": "nearest-only",
-    "distance_km": 137
-   },
-   "orbit": null,
-   "vehicle": {
-    "basis": "site",
-    "candidates": [
-     {
-      "name": "ヌリ",
-      "orbit": "太陽同期"
-     }
-    ]
-   },
-   "notices": [
-    {
-     "key": "aviation:Z0933/26",
-     "id": "Z0933/26",
-     "dataset": "aviation",
-     "kind": "rocket",
-     "issuer": "韓国（航空当局 RKRR）",
-     "country": "KR",
-     "start_utc": "2026-12-09T07:35:00Z",
-     "end_utc": "2026-12-09T15:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [],
-     "text": "Z0933/26 NOTAMN  \r\nQ)RKRR/QWMLW/IV/BO/W/000/999/3535N12700E999\r\nA)RKRR B)2612090735 C)2612091500\r\nE)MISSILE LAUNCHED FROM NORTH KOREA \r\nIN THE INTEREST OF AVIATION SAFETY, WI INCHEON FIR ALL ACFT ARE\r\nSTRONGLY ADVISED TO KEEP LISTENING TO THE FREQUENCY AND FOLLOW THE\r\nINSTRUCTION OF ATC",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RKRR"
     }
    ]
   },
@@ -1044,6 +1003,131 @@
      "text": "P6145/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2618N12945E040\r\nA)RJJJ B)2612170200 C)2612220600\r\nD)0200/0600\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 17-22 2026.\r\n\r\nAREA1:\r\n2553N13019E - 2543N13005E - 2627N12925E - 2637N12939E - 2553N13019E\r\n\r\nAREA2:\r\n2609N13005E - 2559N12951E - 2643N12911E - 2653N12925E - 2609N13005E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20T23:00Z:文昌",
+   "window_start_utc": "2026-12-20T23:00Z",
+   "window_end_utc": "2026-12-24T02:00Z",
+   "site": {
+    "name": "文昌",
+    "lat": 19.61,
+    "lon": 110.95,
+    "country": "CN",
+    "method": "aligned",
+    "azimuth_deg": 140.6,
+    "bearing_spread_deg": 0.1,
+    "inclination_deg": 53.3
+   },
+   "orbit": "低軌道",
+   "vehicle": {
+    "basis": "site",
+    "candidates": [
+     {
+      "name": "長征5号",
+      "orbit": "低軌道・静止遷移・月惑星"
+     },
+     {
+      "name": "長征7号/7A号",
+      "orbit": "低軌道・静止遷移"
+     },
+     {
+      "name": "長征8号/8A号",
+      "orbit": "低軌道・太陽同期"
+     },
+     {
+      "name": "長征12号",
+      "orbit": "低軌道（千帆などの通信衛星群）"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "key": "aviation:B6526/26",
+     "id": "B6526/26",
+     "dataset": "aviation",
+     "kind": "fall",
+     "issuer": "フィリピン（航空当局 RPHI）",
+     "country": "PH",
+     "start_utc": "2026-12-20T23:00:00Z",
+     "end_utc": "2026-12-24T02:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        13.2833,
+        115.9167
+       ],
+       [
+        13.6167,
+        116.35
+       ],
+       [
+        12.7667,
+        117.05
+       ],
+       [
+        12.4333,
+        116.6167
+       ],
+       [
+        13.2833,
+        115.9167
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "B6526/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/1302N11629E038\r\nA) RPHI B) 2612202300 C) 2612240200\r\nD) 2300-0200\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n131700N 1155500E - \r\n133700N 1162100E - \r\n124600N 1170300E - \r\n122600N 1163700E - \r\n131700N 1155500E\r\n(206NM NORTHWEST OF RPVP).\r\nF) SFC G) UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B6527/26",
+     "id": "B6527/26",
+     "dataset": "aviation",
+     "kind": "fall",
+     "issuer": "フィリピン（航空当局 RPHI）",
+     "country": "PH",
+     "start_utc": "2026-12-20T23:00:00Z",
+     "end_utc": "2026-12-24T02:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        8,
+        119.9667
+       ],
+       [
+        8.4333,
+        120.5333
+       ],
+       [
+        7.5833,
+        121.2
+       ],
+       [
+        7.4667,
+        121.1667
+       ],
+       [
+        7.15,
+        120.7333
+       ],
+       [
+        7.1333,
+        120.6167
+       ],
+       [
+        8,
+        119.9667
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "B6527/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0747N12035E041\r\nA) RPHI B) 2612202300 C) 2612240200\r\nD) 2300-0200\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n080000N 1195800E - \r\n082600N 1203200E - \r\n073500N 1211200E - \r\n072800N 1211000E - \r\n070900N 1204400E - \r\n070800N 1203700E -\r\n080000N 1195800E\r\n(62NM NORTHWEST OF RPMZ).\r\nF) SFC G) UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
     }
    ]
   }
