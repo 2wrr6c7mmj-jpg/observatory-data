@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1796765212952,
+ "createdAt": 1796848511105,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,142 +14,73 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 99.95,
-  "bytes": 800064
+  "seconds": 103.33,
+  "bytes": 827136
  },
  "counts": {
-  "records": 950,
-  "sources": 85,
-  "clusters": 818,
-  "multiSource": 56
+  "records": 956,
+  "sources": 81,
+  "clusters": 811,
+  "multiSource": 44
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 95.02,
+  "start": 98.4,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 15.78,
+   "end": 17.67,
    "category": "military",
-   "label": "軍事 · 金門",
-   "country": "TW",
+   "label": "軍事 · 尖閣諸島",
+   "country": "JP",
    "countries": [
-    "TW",
+    "JP",
     "CN"
    ],
    "place": {
-    "name": "金門",
-    "lon": 118.32,
-    "lat": 24.44
+    "name": "尖閣諸島",
+    "lon": 123.47,
+    "lat": 25.74
    },
    "anim": {
     "kind": "ship"
    },
-   "headline": "中国海警局の船4隻、金門の水域に",
+   "headline": "中国公船、尖閣周辺の領海に4日連続",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "台湾の海巡署は、中国海警局の船4隻が金門の制限水域に入り、巡視艇が並走して退去を求めたと発表しました。"
+     "text": "共同通信によると、中国の公務船が尖閣諸島周辺の領海に入ったのは4日連続で、今年24日目です。"
     },
     {
-     "start": 11.38,
+     "start": 10.77,
      "sub": "",
-     "text": "海巡署によると、4隻はその後、全て水域の外へ出ました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 1,
-    "names": [
-     "新頭殼",
-     "中央広播電台",
-     "中央通訊社"
-    ],
-    "items": [
-     {
-      "source": "newtalk",
-      "title": "中國海警4天兩犯再竄金門水域破壞區域和平！海巡全程併航監控、強勢驅離",
-      "url": "https://newtalk.tw/news/view/2026-12-08/1075985"
-     },
-     {
-      "source": "rti",
-      "title": "[政治] 4中國海警船侵擾金門水域 海巡艇併航監控要求航離",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1056287"
-     },
-     {
-      "source": "cna-mainland",
-      "title": "4中國海警船侵擾金門水域 海巡艇併航監控要求航離",
-      "url": "https://www.cna.com.tw/news/acn/202612080266.aspx"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 1,
-    "families": [
-     "cna-tw",
-     "newtalk",
-     "rti"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 16.68,
-   "end": 27.94,
-   "category": "military",
-   "label": "軍事 · フィリピン",
-   "country": "PH",
-   "countries": [
-    "PH",
-    "CN"
-   ],
-   "place": {
-    "name": "ルソン海峡",
-    "lon": 120.9,
-    "lat": 20.4
-   },
-   "anim": {
-    "kind": "ship"
-   },
-   "headline": "ルソン海峡で中国とフィリピンの船が対峙",
-   "lines": [
-    {
-     "start": 16.68,
-     "sub": "",
-     "text": "中国海警局の船が、ルソン海峡の近くで活動する中国の調査船を護衛しています。"
-    },
-    {
-     "start": 22.57,
-     "sub": "",
-     "text": "フィリピンの巡視船が調査船に対応した際には、より大きな海警局の船が現れました。"
+     "text": "中国海警局は、日本の漁船が釣魚島周辺の「領海」に入ったため、警告して退去させたと発表しました。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "USNI News"
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "usni",
-      "title": "Chinese, Philippine Cutters Spar in Luzon Strait Dispute",
-      "url": "https://news.usni.org/2026/12/08/chinese-philippine-cutters-spar-in-luzon-strait-dispute"
+      "source": "cna-mainland",
+      "title": "日本：中國海警船連續4天駛入釣魚台「領海」",
+      "url": "https://www.cna.com.tw/news/acn/202612090038.aspx"
      }
     ]
    },
    "debug": {
-    "rank": 2,
+    "rank": 1,
     "families": [
-     "usni"
+     "cna-tw"
     ],
     "notes": [],
     "tries": [],
@@ -157,8 +88,8 @@
    }
   },
   {
-   "start": 28.84,
-   "end": 38.19,
+   "start": 18.57,
+   "end": 32.11,
    "category": "military",
    "label": "軍事 · 中国",
    "country": "CN",
@@ -173,135 +104,17 @@
    "anim": {
     "kind": "none"
    },
-   "headline": "中国、艦載の対潜ヘリを公開",
+   "headline": "中国、片道攻撃ドローンを公開",
    "lines": [
     {
-     "start": 28.84,
+     "start": 18.57,
      "sub": "",
-     "text": "中国の軍用機メーカーは、珠海の航空ショーで、艦載の対潜ヘリコプターを公開しました。"
+     "text": "AVIC傘下の企業が、珠海の航空宇宙博覧会で、片道攻撃型のジェットドローン2機種を公開しました。"
     },
     {
-     "start": 34.9,
+     "start": 25.84,
      "sub": "",
-     "text": "潜水艦を探す装置と対潜魚雷を積むことができます。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 2,
-    "names": [
-     "ディフェンス・ニュース",
-     "gCaptain",
-     "ザ・ヒンドゥー 国際"
-    ],
-    "items": [
-     {
-      "source": "defensenews",
-      "title": "China unveils new submarine hunting capabilities as it seeks to protect aircraft carriers",
-      "url": "https://www.defensenews.com/global/asia-pacific/2026/12/08/china-unveils-new-submarine-hunting-capabilities-as-it-seeks-to-protect-aircraft-carriers/"
-     },
-     {
-      "source": "gcaptain",
-      "title": "China Unveils New Submarine Hunting Capabilities as it Seeks to Protect Aircraft Carriers",
-      "url": "https://gcaptain.com/china-unveils-new-submarine-hunting-capabilities-as-it-seeks-to-protect-aircraft-carriers/"
-     },
-     {
-      "source": "thehindu",
-      "title": "China unveils new submarine hunting capabilities as it seeks to protect aircraft carriers",
-      "url": "https://www.thehindu.com/news/international/china-unveils-new-submarine-hunting-capabilities-as-it-seeks-to-protect-aircraft-carriers/article71790266.ece"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "gcaptain",
-     "sightline",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 39.09,
-   "end": 49.63,
-   "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
-   "countries": [
-    "TW"
-   ],
-   "place": {
-    "name": "台東",
-    "lon": 121.15,
-    "lat": 22.76
-   },
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "台湾の東部の演習にドローン",
-   "lines": [
-    {
-     "start": 39.09,
-     "sub": "",
-     "text": "台湾は、東部の台東県で毎年行う防衛演習の実弾射撃に、初めてドローンによる攻撃を取り入れました。"
-    },
-    {
-     "start": 46.25,
-     "sub": "",
-     "text": "人民解放軍による上陸作戦への備えを急いでいます。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "サウスチャイナ・モーニング・ポスト 中国"
-    ],
-    "items": [
-     {
-      "source": "scmp-china",
-      "title": "Drones debut in Taiwan live-fire drill as PLA piles pressure on its eastern side",
-      "url": "https://www.scmp.com/news/china/military/article/3377266/drones-debut-taiwan-live-fire-drill-pla-piles-pressure-its-eastern-side"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 4,
-    "families": [
-     "scmp"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 50.53,
-   "end": 60.81,
-   "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
-   "countries": [
-    "TW"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "台湾、MQ-9Bの配備を開始",
-   "lines": [
-    {
-     "start": 50.53,
-     "sub": "",
-     "text": "台湾で、アメリカ製の無人機「MQ-9B」の最初の2機が、正式に配備されました。"
-    },
-    {
-     "start": 56.67,
-     "sub": "",
-     "text": "台湾空軍は、無人機による戦闘の能力が高まると発表しました。"
+     "text": "サウスチャイナ・モーニング・ポストは、自動車と同じ方式で作り、15分に1機を生産できると伝えました。"
     }
    ],
    "sources": {
@@ -313,68 +126,134 @@
     "items": [
      {
       "source": "straitstimes",
-      "title": "Taiwan's first new US-made 'SkyGuardian' drones enter service",
-      "url": "https://www.straitstimes.com/asia/taiwans-first-new-us-made-skyguardian-drones-enter-service"
+      "title": "China displays swarm and strike drones at air show as rivals assess capabilities",
+      "url": "https://www.straitstimes.com/asia/east-asia/china-displays-swarm-and-strike-drones-at-air-show-as-rivals-assess-capabilities"
      }
     ]
    },
    "debug": {
-    "rank": 5,
+    "rank": 2,
     "families": [
      "straitstimes"
     ],
     "notes": [
-     "読みの表に無い英字: MQ-"
+     "読みの表に無い英字: AVIC"
     ],
     "tries": [],
     "numberConflicts": []
    }
   },
   {
-   "start": 61.71,
-   "end": 71.83,
+   "start": 33.01,
+   "end": 44.9,
    "category": "military",
-   "label": "軍事 · ロシア",
-   "country": "RU",
+   "label": "軍事 · 台湾",
+   "country": "TW",
    "countries": [
-    "RU",
-    "FI"
+    "TW"
    ],
-   "place": null,
+   "place": {
+    "name": "花蓮空軍基地",
+    "lon": 121.62,
+    "lat": 24.02
+   },
    "anim": {
     "kind": "alert"
    },
-   "headline": "ロシア、フィンランド国境で施設を拡張",
+   "headline": "台湾空軍、MQ-9Bを就役させる",
    "lines": [
     {
-     "start": 61.71,
+     "start": 33.01,
      "sub": "",
-     "text": "衛星画像から、ロシアがフィンランドとの国境沿いで、軍の施設を広げていることが分かりました。"
+     "text": "台湾空軍は、米国製の無人機MQ-9Bの最初の2機を、東部の花蓮の空軍基地で就役させました。"
     },
     {
-     "start": 67.61,
+     "start": 39.99,
      "sub": "",
-     "text": "工事は、レニングラード州から北極圏までの5か所で確認されました。"
+     "text": "USNIニュースは、台湾を取り囲む中国軍の監視任務に当たると伝えました。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "フランス24"
+     "USNI News"
     ],
     "items": [
      {
-      "source": "f24",
-      "title": "Satellite images show Russian military infrastructure build-up on Finnish border",
-      "url": "https://www.france24.com/en/satellite-images-show-russian-military-infrastructure-build-up-on-finnish-border"
+      "source": "usni",
+      "title": "Taiwan’s Air Force Commissions First Batch of MQ-9 Drones",
+      "url": "https://news.usni.org/2026/12/09/taiwans-air-force-commissions-first-batch-of-mq-9-drones"
      }
     ]
    },
    "debug": {
-    "rank": 6,
+    "rank": 3,
     "families": [
-     "france24"
+     "usni"
+    ],
+    "notes": [
+     "読みの表に無い英字: MQ- USNI"
+    ],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 45.8,
+   "end": 56.16,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": {
+    "name": "太麻里",
+    "lon": 120.99,
+    "lat": 22.62
+   },
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "台湾陸軍、台東で反装甲ミサイル射撃",
+   "lines": [
+    {
+     "start": 45.8,
+     "sub": "",
+     "text": "台湾陸軍は、東部の台東県の海岸で、反装甲ミサイルの実弾射撃訓練を行いました。"
+    },
+    {
+     "start": 51.95,
+     "sub": "",
+     "text": "敵の上陸を退ける能力を高めるためだと、中央社が伝えました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[政治] 國軍「天馬操演」台東登場 拖式飛彈精準射擊場面震撼",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1056437"
+     },
+     {
+      "source": "cna",
+      "title": "「天馬操演」台東登場 拖式飛彈精準射擊場面震撼",
+      "url": "https://www.cna.com.tw/news/aipl/202612090137.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "cna-tw",
+     "rti"
     ],
     "notes": [],
     "tries": [],
@@ -382,10 +261,106 @@
    }
   },
   {
-   "start": 72.73,
-   "end": 83.44,
+   "start": 57.06,
+   "end": 70.57,
    "category": "military",
-   "label": "軍事 · 日本",
+   "label": "軍事 · 北朝鮮",
+   "country": "KP",
+   "countries": [
+    "KP",
+    "JP",
+    "KR"
+   ],
+   "place": {
+    "name": "平壌",
+    "lon": 125.75,
+    "lat": 39.02
+   },
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "北朝鮮、短距離弾道ミサイル数発発射",
+   "lines": [
+    {
+     "start": 57.06,
+     "sub": "",
+     "text": "韓国軍は、北朝鮮が平壌周辺から東の海へ向けて短距離弾道ミサイル数発を発射したと発表しました。"
+    },
+    {
+     "start": 64.19,
+     "sub": "",
+     "text": "日本の防衛省は、少なくとも2発を確認し、日本の排他的経済水域への飛来はないとしています。"
+    }
+   ],
+   "sources": {
+    "count": 14,
+    "countries": 9,
+    "names": [
+     "新頭殼",
+     "中央通訊社",
+     "聯合ニュース 英語版"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "北韓又「導彈」！自平壤一帶發射多枚短程彈道飛彈 飛行距離逾800公里",
+      "url": "https://newtalk.tw/news/view/2026-12-09/1076220"
+     },
+     {
+      "source": "cna-intl",
+      "title": "北韓朝日本海發射多枚短程彈道飛彈 金正恩訪中國後不久",
+      "url": "https://www.cna.com.tw/news/aopl/202612090280.aspx"
+     },
+     {
+      "source": "yonhap",
+      "title": "(2nd LD) N. Korea fires short-range ballistic missiles after Seoul-Washington's nuclear deterrence talks",
+      "url": "https://en.yna.co.kr/view/AEN20261209009252315"
+     },
+     {
+      "source": "jiji",
+      "title": "北朝鮮が短距離弾数発発射 日本海向け、ＥＥＺ外に落下",
+      "url": "https://www.jiji.com/jc/article?k=2026120900977&g=pol&m=rss"
+     },
+     {
+      "source": "thehindu",
+      "title": "South Korea says North Korea launched unidentified projectile toward sea",
+      "url": "https://www.thehindu.com/news/international/south-korea-says-north-korea-launched-unidentified-projectile-toward-sea/article71794791.ece"
+     },
+     {
+      "source": "scmp-asia",
+      "title": "North Korea fires multiple ballistic missiles towards East Sea, Seoul says",
+      "url": "https://www.scmp.com/news/asia/east-asia/article/3377444/north-korea-fires-multiple-ballistic-missiles-towards-east-sea-seoul-says"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "aj",
+     "asahi",
+     "cna-tw",
+     "france24",
+     "japantimes",
+     "jiji",
+     "jp-gov",
+     "newtalk",
+     "nknews",
+     "ru-state",
+     "scmp",
+     "straitstimes",
+     "thehindu",
+     "yonhap"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 71.47,
+   "end": 82.69,
+   "category": "military",
+   "label": "軍事 · 北海道",
    "country": "JP",
    "countries": [
     "JP",
@@ -397,53 +372,46 @@
     "lat": 43.2
    },
    "anim": {
-    "kind": "alert"
+    "kind": "none"
    },
-   "headline": "ロシア、日本のミサイル配備に抗議",
+   "headline": "ロシア、北海道へのミサイル配備に抗議",
    "lines": [
     {
-     "start": 72.73,
+     "start": 71.47,
      "sub": "",
-     "text": "ロシア外務省は、日本が北海道に新しいミサイルを配備する計画について、日本に抗議したと発表しました。"
+     "text": "ロシア外務省は、北海道への長射程ミサイルの配備を「断じて容認できない」とする声明を発表しました。"
     },
     {
-     "start": 79.69,
+     "start": 77.92,
      "sub": "",
-     "text": "計画どおりに配備されれば、対抗措置をとると警告しました。"
+     "text": "極超音速の滑空ミサイルを常駐させれば、対抗措置を取ると警告しました。"
     }
    ],
    "sources": {
-    "count": 3,
-    "countries": 3,
+    "count": 2,
+    "countries": 2,
     "names": [
-     "モスクワ・タイムズ",
-     "ストレーツ・タイムズ アジア",
-     "タス通信"
+     "時事通信",
+     "中国国際テレビ"
     ],
     "items": [
      {
-      "source": "moscowtimes",
-      "title": "Moscow Protests Japan’s Plan to Deploy Hypersonic Missiles Near Disputed Islands",
-      "url": "https://www.themoscowtimes.com/2026/12/08/moscow-protests-japan-s-plan-to-deploy-hypersonic-missiles-near-disputed-islands-a812480"
+      "source": "jiji",
+      "title": "北海道へのミサイル配備に抗議 対抗措置を警告―ロシア",
+      "url": "https://www.jiji.com/jc/article?k=2026120900237&g=pol&m=rss"
      },
      {
-      "source": "straitstimes",
-      "title": "Russia protests to Japan over missile deployment, vows response",
-      "url": "https://www.straitstimes.com/asia/russia-protests-to-japan-over-missile-deployment-vows-response"
-     },
-     {
-      "source": "tass",
-      "title": "Russia lodges protest over Japan’s plans to deploy missiles on Hokkaido — MFA",
-      "url": "https://tass.com/politics/2231387"
+      "source": "cgtn-world",
+      "title": "Russia warns Japan against deploying hypersonic missiles in Hokkaido",
+      "url": "https://news.cgtn.com/news/2026-12-09/Russia-warns-Japan-against-deploying-hypersonic-missiles-in-Hokkaido-1SJ0PQWvlIs/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World"
      }
     ]
    },
    "debug": {
-    "rank": 7,
+    "rank": 6,
     "families": [
-     "moscowtimes",
-     "ru-state",
-     "straitstimes"
+     "cn-state",
+     "jiji"
     ],
     "notes": [],
     "tries": [],
@@ -451,67 +419,134 @@
    }
   },
   {
-   "start": 84.34,
-   "end": 94.12,
+   "start": 83.59,
+   "end": 90.08,
    "category": "military",
-   "label": "軍事 · イラン",
-   "country": "IR",
+   "label": "軍事 · ロシア・中国",
+   "country": "RU",
    "countries": [
-    "IR",
-    "OM"
+    "RU",
+    "CN"
    ],
-   "place": {
-    "name": "ホルムズ海峡",
-    "lon": 56.4,
-    "lat": 26.6
-   },
+   "place": null,
    "anim": {
-    "kind": "strike"
+    "kind": "none"
    },
-   "headline": "ホルムズ海峡でタンカーが機雷に",
+   "headline": "ロシア、中国から深海ロボットを購入",
    "lines": [
     {
-     "start": 84.34,
+     "start": 83.59,
      "sub": "",
-     "text": "イラン海軍は、ホルムズ海峡の東側で、タンカー2隻が機雷に触れたと発表しました。"
-    },
-    {
-     "start": 90.04,
-     "sub": "",
-     "text": "イラン軍は、ホルムズ海峡は自由に通れる航路ではないとしています。"
+     "text": "ブルームバーグは、ロシアが過去6年にわたり、中国から軍事にも使える深海ロボットを買っていると報じました。"
     }
    ],
    "sources": {
     "count": 3,
     "countries": 3,
     "names": [
-     "ミドル・イースト・アイ",
-     "ザ・ヒンドゥー 国際",
-     "タス通信"
+     "キーウ・インディペンデント",
+     "メドゥーザ 英語版",
+     "ジャパンタイムズ"
     ],
     "items": [
      {
-      "source": "mee",
-      "title": "Iran’s navy says two oil tankers hit naval mines in Hormuz in last few hours",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irans-navy-says-two-oil-tankers-hit-naval-mines-hormuz-last-few-hours"
+      "source": "kyivindependent",
+      "title": "Russia turns to China for deep-sea robots with potential military applications, Bloomberg reports",
+      "url": "https://kyivindependent.com/russia-turns-to-china-for-deep-sea-robots-with-potential-military-applications-bloomberg-reports/"
      },
+     {
+      "source": "meduza",
+      "title": "Russia is buying deep-sea robots from China that could also be used for military purposes, Bloomberg reports",
+      "url": "https://meduza.io/en/news/2026/12/09/russia-is-buying-deep-sea-robots-from-china-that-could-also-be-used-for-military-purposes-bloomberg-reports"
+     },
+     {
+      "source": "japantimes",
+      "title": "Russia buys Chinese deep-sea robots with potential military use",
+      "url": "https://www.japantimes.co.jp/news/2026/12/09/asia-pacific/russia-chinese-deep-sea-robots/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "japantimes",
+     "kyivindependent",
+     "meduza"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 90.98,
+   "end": 97.5,
+   "category": "conflict",
+   "label": "紛争 · サウジアラビア",
+   "country": "SA",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "place": {
+    "name": "リヤド",
+    "lon": 46.68,
+    "lat": 24.71
+   },
+   "anim": {
+    "kind": "strike"
+   },
+   "headline": "フーシ派、リヤドの高層ビルを攻撃",
+   "lines": [
+    {
+     "start": 90.98,
+     "sub": "",
+     "text": "ロイター通信は、フーシ派が放った飛翔体がリヤドの超高層ビルに当たり、13人が負傷したと伝えました。"
+    }
+   ],
+   "sources": {
+    "count": 5,
+    "countries": 5,
+    "names": [
+     "ザ・ヒンドゥー 国際",
+     "ジャパンタイムズ",
+     "ラップラー"
+    ],
+    "items": [
      {
       "source": "thehindu",
-      "title": "Iran says four tankers on fire after hitting mines in Hormuz",
-      "url": "https://www.thehindu.com/news/international/iran-says-four-tankers-on-fire-after-hitting-mines-in-hormuz/article71789827.ece"
+      "title": "Indian among 13 injured in Houthi attack in Saudi Arabia’s Riyadh",
+      "url": "https://www.thehindu.com/news/international/yemens-houthis-struck-a-tower-in-riyadh/article71794095.ece"
      },
      {
-      "source": "tass",
-      "title": "Another tanker strikes mine in Strait of Hormuz — Iranian military",
-      "url": "https://tass.com/world/2231527"
+      "source": "japantimes",
+      "title": "Saudi Kingdom Tower damaged and 13 injured in latest Houthi attack on a Riyadh landmark",
+      "url": "https://www.japantimes.co.jp/news/2026/12/09/world/politics/houthis-saudi-landmark-warning/"
+     },
+     {
+      "source": "rappler",
+      "title": "Saudi skyscraper damaged in Houthi attack in latest strike on landmark",
+      "url": "https://www.rappler.com/world/middle-east/saudi-kingdom-tower-damaged-houthi-latest-strike-landmark/"
+     },
+     {
+      "source": "aj",
+      "title": "Houthi missile attack on Riyadh’s Kingdom Tower in Saudi Arabia injures 13",
+      "url": "https://www.aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site?traffic_source=rss"
+     },
+     {
+      "source": "almonitor",
+      "title": "Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark",
+      "url": "https://www.al-monitor.com/originals/2026/12/saudi-kingdom-tower-damaged-13-wounded-latest-houthi-attack-riyadh-landmark"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "mee",
-     "ru-state",
+     "aj",
+     "almonitor",
+     "japantimes",
+     "rappler",
      "thehindu"
     ],
     "notes": [],
@@ -528,28 +563,26 @@
   "timing": {
    "clusterSec": 0.07,
    "scriptSec": 0.1,
-   "audioSec": 31.4,
-   "totalSec": 32.5
+   "audioSec": 30.0,
+   "totalSec": 31.5
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "タイワ'ンノ/カイジュンショワ'、チュウゴ_クカイケイキョクノ'/フ'ネ/ヨン'セキガ/キン'モンノ/セエゲンス'イイキニ/ハイリ'、ジュン_シテエガ'/ヘエソオ'/_シテ'/タ'イキョオ/モトメ'タト/ハッピョオ'/シマ'_シタ",
-   "0.1": "カイジュンショニ'/ヨルト'、ヨン'セキワ/ソノゴ'、ス'ベテ/スイイキノ'/ソ'トエ/デマ'_シタ",
-   "1.0": "チュウゴ_クカイケイキョクノ'/フ'ネガ、ルソンカ'イキョオノ/チ'カクデ/カツドオ'/スル'/チュ'ウゴクノ/チョオサ'センオ/ゴエエ'/_シテ'/イマ'_ス",
-   "1.1": "フィ'リピンノ/ジュンシ'センガ/チョオサ'センニ/タイオオ'/_シタ'/サ'イニワ、ヨリ'/オ'オキナ/カイケイ'キョクノ/フ'ネガ/アラワレマ'_シタ",
-   "2.0": "チュ'ウゴクノ/グンヨオ'キ/メ'エカアワ、シュ'カイノ/コオクウ'ショオデ、カンサイノ'/タイセンヘリコ'_プタアオ/コオカイ'/シマ'_シタ",
-   "2.1": "センスイカンオ'/サガス'/ソ'オ_チト/タイセンギョ'ライオ/ツム'/コト'ガ/デキマ'_ス",
-   "3.0": "タイワ'ンワ、ト'オブノ/タイトオ'ケンデ/マイトシ'/オコナウ'/ボオエエエ'ンシュウノ/ジツダンシャ'ゲキニ、ハジ'メテ/ドロ'オンニ/ヨル'/コオゲキオ'/トリイレマ'_シタ",
-   "3.1": "ジンミンカイホ'オグンニ/ヨル'/ジョオリ_クサ'_クセンエノ/ソナエ'オ/イソ'イデ/イマ'_ス",
-   "4.0": "タイワ'ンデ、アメリカセエノ'/ムジン'キ/エ'ム/キュ'ウ、キュ'ウ/ビ'イ/ノ'/サイショノ'/ニ'キガ、セエ_シキニ'/ハ'イビ/サレマ'_シタ",
-   "4.1": "タイワンク'ウグンワ、ムジン'キニ/ヨル'/セントオノ'/ノ'オリョクガ/タカマ'ルト/ハッピョオ'/シマ'_シタ",
-   "5.0": "エエセエガ'ゾオカラ、ロ'シアガ/フィ'ンランドトノ/コッキョオゾイデ'、グ'ンノ/シ'セツオ/ヒロゲテ'/イル'/コト'ガ/ワカリマ'_シタ",
-   "5.1": "コ'オジワ、レニングラアド'シュウカラ/ホッキョク'ケンマデノ/ゴカ'ショデ/カクニン'/サレマ'_シタ",
-   "6.0": "ロシアガイム'ショオワ、ニッポ'ンガ/ホッカ'イドオニ/アタラシ'イ/ミサ'イルオ/ハ'イビ/スル'/ケエカクニ'/ツ'イテ、ニッポ'ンニ/コ'オギ/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "6.1": "ケエカク'ドオリニ/ハ'イビ/サレレ'バ、タイコオ'ソチオ/ト'ルト/ケエコ_ク'/シマ'_シタ",
-   "7.0": "イランカ'イグンワ、ホルムズカ'イキョオノ/ヒガシガワデ'、タ'ンカア/ニ'セキガ/キライニ'/フレタ'ト/ハッピョオ'/シマ'_シタ",
-   "7.1": "イラン'グンワ、ホルムズカ'イキョオワ/ジユ'ウニ/トオレ'ル/コ'オロデワ/ナ'イト/_シテ'/イマ'_ス",
+   "0.0": "キョオドオツウシンニヨルト'、チュ'ウゴクノ/コオム'センガ/センカ_クショトオ'/シュウヘンノ'/リョオカイニ'/ハ'イッタ/ノワ'/ヨッカ'/レンゾクデ'、コトシ'/ニ'ジュウ/ヨッカ'メデ_ス",
+   "0.1": "チュウゴ_クカイケイキョクワ'、ニッポ'ンノ/ギョセンガ'/チョオギョトオ'/シュウヘンノ'/リョオカイニ'/ハ'イッタ/タメ'、ケエコク'/_シテ'/タ'イキョ/サセタ'ト/ハッピョオ'/シマ'_シタ",
+   "1.0": "エエブイアイシイサ'ンカノ/キ'ギョオガ、シュ'カイノ/コオクウウチュウ'/ハクランカイデ'、カタミ_チ'/コオゲキガタノ'/ジェットドロオンニ'_キシュオ/コオカイ'/シマ'_シタ",
+   "1.1": "サウ_スチャ'イナ/モ'オニング/ポ'_ストワ、ジド'オシャト/オナジ'/ホオ_シキデ'/_ツクリ'、ジュウゴフンニ'/イッ'キオ/セエサン'/デキ'ルト/_ツタエマ'_シタ",
+   "2.0": "タイワンク'ウグンワ、ベエコ_クセエノ'/ムジン'キ/エムキュウナ'インビイノ/サイショノ'/ニ'キオ、ト'オブノ/カレンノ'/クウグン'_キチデ/シュウエ_キ'/サセマ'_シタ",
+   "2.1": "ユウエスエヌアイニュ'ウスワ、タイワ'ンオ/トリカコム'/チュウゴク'グンノ/カンシニ'ンムニ/アタルト'/_ツタエマ'_シタ",
+   "3.0": "タイワンリク'グンワ、ト'オブノ/タイトオ'ケンノ/カイガンデ'、ハンソオコオミサ'イルノ/ジツダンシャゲ_キク'ンレンオ/オコナイマ'_シタ",
+   "3.1": "テキノ'/ジョオリクオ'/シリゾケ'ル/ノ'オリョクオ/タカメ'ル/タメ'ダト、チュウオオ'シャガ/_ツタエマ'_シタ",
+   "4.0": "カンコク'グンワ、_キタチョオセ'ンガ/ピョンヤンシュ'ウヘンカラ/ヒガシノ'/ウ'ミエ/ムケテ'/タンキョリダンドオミサ'イル/スウ'ハツオ/ハッシャ_シタト'/ハッピョオ'/シマ'_シタ",
+   "4.1": "ニッポ'ンノ/ボオエエ'ショオワ、_スクナ'_クトモ/ニ'ハツオ/カクニンシ'、ニッポ'ンノ/ハイタ'テ_キ/ケエザイス'イイキエノ/ヒライワ'/ナ'イト/_シテ'/イマ'_ス",
+   "5.0": "ロシアガイム'ショオワ、ホッカ'イドオエノ/チョオシャテエミサ'イルノ/ハ'イビオ/ダ'ンジテ/ヨオニン'/デキ'ナイト/スル'/セエメエオ'/ハッピョオ'/シマ'_シタ",
+   "5.1": "ゴ'_ク/チョオオ'ンソクノ/カックウミサ'イルオ/ジョオチュウ'/サセレ'バ、タイコオ'ソチオ/ト'ルト/ケエコ_ク'/シマ'_シタ",
+   "6.0": "ブルウムバ'アグワ、ロ'シアガ/カ'コ/ロク'ネンニ/ワタリ'、チュ'ウゴ_クカラ/グ'ンジニモ/_ツカエ'ル/シンカイロ'ボットオ/カッテ'/イルト'/ホオジマ'_シタ",
+   "7.0": "ロイタアツウシンワ'、フウ_シハガ'/ハナ'ッタ/_ヒショオタ'イガ/リヤ'ドノ/チョオコオソオ'ビルニ/アタリ'、ジュウサンニンガ'/_フショオ_シタト'/_ツタエマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
