@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09T07:41:37Z",
+ "generated_utc": "2026-12-09T09:32:56Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1016,6 +1016,23 @@
    "distance_km": 151
   },
   {
+   "window_start_utc": "2026-12-09T07:35Z",
+   "window_end_utc": "2026-12-09T15:00Z",
+   "areas": [
+    [
+     35.583,
+     127.0
+    ]
+   ],
+   "notices": [
+    "aviation:Z0933/26"
+   ],
+   "method": "nearest-only",
+   "site": "羅老",
+   "country": "KR",
+   "distance_km": 137
+  },
+  {
    "window_start_utc": "2026-12-09T23:19Z",
    "window_end_utc": "2026-12-15T03:00Z",
    "areas": [
@@ -1060,9 +1077,13 @@
    "method": "unaligned"
   },
   {
-   "window_start_utc": "2026-12-11T03:03Z",
-   "window_end_utc": "2026-12-11T03:36Z",
+   "window_start_utc": "2026-12-11T02:30Z",
+   "window_end_utc": "2026-12-11T04:00Z",
    "areas": [
+    [
+     14.831,
+     110.461
+    ],
     [
      33.353,
      110.753
@@ -1073,15 +1094,27 @@
     ]
    ],
    "notices": [
+    "maritime:琼航警273/2026",
     "aviation:A6387/26",
     "aviation:A6388/26"
    ],
    "method": "aligned",
-   "site": "文昌",
+   "site": "太原",
    "country": "CN",
-   "azimuth_deg": 359.2,
-   "bearing_spread_deg": 0.3,
-   "inclination_deg": 90.8
+   "azimuth_deg": 185.0,
+   "bearing_spread_deg": 4.9,
+   "inclination_deg": 93.9,
+   "recorded_launches": [
+    {
+     "ll2_id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
+     "name": "Long March 4B | Unknown Payload",
+     "status": "Go",
+     "net_utc": "2026-12-11T03:10:00Z",
+     "rocket": "Long March 4B",
+     "orbit": "N/A",
+     "pad": "Launch Complex 9"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-14T07:18Z",
@@ -1562,7 +1595,7 @@
    "lon": 111.589567,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
    "slug": "long-march-4b-unknown-payload-2",
-   "event_index": null
+   "event_index": 45
   },
   {
    "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
@@ -1580,7 +1613,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 45
+   "event_index": 46
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",

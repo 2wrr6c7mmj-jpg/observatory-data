@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09T07:41:37Z",
+ "generated_utc": "2026-12-09T09:32:56Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -289,6 +289,47 @@
      "text": "A6142/26 NOTAMN\r\nQ)ZGZU/QRDCA/IV/BO/W/000/999/2108N11240E011\r\nA)ZGZU B)2612010138 C)2612010203 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED,THE AREA WITHIN A CIRCLE \r\nCENTERED AT N210800E1124100 WITH RADIUS OF 20KM.\r\nVERTICAL LIMITS:SFC-UNL.RELATED HONGKONG ATC OPERATION.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZGZU"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09T07:35Z:羅老",
+   "window_start_utc": "2026-12-09T07:35Z",
+   "window_end_utc": "2026-12-09T15:00Z",
+   "site": {
+    "name": "羅老",
+    "lat": 34.43,
+    "lon": 127.53,
+    "country": "KR",
+    "method": "nearest-only",
+    "distance_km": 137
+   },
+   "orbit": null,
+   "vehicle": {
+    "basis": "site",
+    "candidates": [
+     {
+      "name": "ヌリ",
+      "orbit": "太陽同期"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "key": "aviation:Z0933/26",
+     "id": "Z0933/26",
+     "dataset": "aviation",
+     "kind": "rocket",
+     "issuer": "韓国（航空当局 RKRR）",
+     "country": "KR",
+     "start_utc": "2026-12-09T07:35:00Z",
+     "end_utc": "2026-12-09T15:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [],
+     "circles": [],
+     "text": "Z0933/26 NOTAMN  \r\nQ)RKRR/QWMLW/IV/BO/W/000/999/3535N12700E999\r\nA)RKRR B)2612090735 C)2612091500\r\nE)MISSILE LAUNCHED FROM NORTH KOREA \r\nIN THE INTEREST OF AVIATION SAFETY, WI INCHEON FIR ALL ACFT ARE\r\nSTRONGLY ADVISED TO KEEP LISTENING TO THE FREQUENCY AND FOLLOW THE\r\nINSTRUCTION OF ATC",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RKRR"
     }
    ]
   },
@@ -712,42 +753,66 @@
    ]
   },
   {
-   "id": "2026-12-11T03:03Z:文昌",
-   "window_start_utc": "2026-12-11T03:03Z",
-   "window_end_utc": "2026-12-11T03:36Z",
+   "id": "2026-12-11T02:30Z:太原",
+   "window_start_utc": "2026-12-11T02:30Z",
+   "window_end_utc": "2026-12-11T04:00Z",
    "site": {
-    "name": "文昌",
-    "lat": 19.61,
-    "lon": 110.95,
+    "name": "太原",
+    "lat": 38.85,
+    "lon": 111.61,
     "country": "CN",
     "method": "aligned",
-    "azimuth_deg": 359.2,
-    "bearing_spread_deg": 0.3,
-    "inclination_deg": 90.8
+    "azimuth_deg": 185.0,
+    "bearing_spread_deg": 4.9,
+    "inclination_deg": 93.9
    },
    "orbit": "極軌道",
    "vehicle": {
-    "basis": "site",
-    "candidates": [
-     {
-      "name": "長征5号",
-      "orbit": "低軌道・静止遷移・月惑星"
-     },
-     {
-      "name": "長征7号/7A号",
-      "orbit": "低軌道・静止遷移"
-     },
-     {
-      "name": "長征8号/8A号",
-      "orbit": "低軌道・太陽同期"
-     },
-     {
-      "name": "長征12号",
-      "orbit": "低軌道（千帆などの通信衛星群）"
-     }
-    ]
+    "basis": "ll2",
+    "name": "長征4B号",
+    "rocket_ll2": "Long March 4B",
+    "mission": "Long March 4B | Unknown Payload",
+    "orbit": "N/A",
+    "status": "Go",
+    "net_utc": "2026-12-11T03:10:00Z",
+    "pad": "Launch Complex 9"
    },
    "notices": [
+    {
+     "key": "maritime:琼航警273/2026",
+     "id": "琼航警273/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-11T02:30:00Z",
+     "end_utc": "2026-12-11T04:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        15.2725,
+        110.7575
+       ],
+       [
+        14.3695,
+        110.7212
+       ],
+       [
+        14.39,
+        110.1653
+       ],
+       [
+        15.293,
+        110.1992
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "琼航警273/26，南海，自2026年12月11日1030时至1200时，在15-16.35N 110-45.45E、14-22.17N 110-43.27E、14-23.40N 110-09.92E、15-17.58N 110-11.95E诸点连线水域范围内有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/960a3ac80fd6404094154ecd89d7473f.html",
+     "location": "南海"
+    },
     {
      "key": "aviation:A6387/26",
      "id": "A6387/26",
@@ -1971,6 +2036,45 @@
      ],
      "text": "琼航警263/26，南海，自12月10日至12月11日，每日1540时至1740时，在以19-35.85N 110-56.18E为中心，5.4海里为半径的圆形区域内进行火箭发射，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/a2ebfbde401f421f8930bd21a45b724e.html",
+     "location": "南海"
+    },
+    {
+     "key": "maritime:琼航警273/2026",
+     "id": "琼航警273/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-11T02:30:00Z",
+     "end_utc": "2026-12-11T04:00:00Z",
+     "slot_start_utc": "2026-12-11T02:30:00Z",
+     "slot_end_utc": "2026-12-11T04:00:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        15.2725,
+        110.7575
+       ],
+       [
+        14.3695,
+        110.7212
+       ],
+       [
+        14.39,
+        110.1653
+       ],
+       [
+        15.293,
+        110.1992
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "琼航警273/26，南海，自2026年12月11日1030时至1200时，在15-16.35N 110-45.45E、14-22.17N 110-43.27E、14-23.40N 110-09.92E、15-17.58N 110-11.95E诸点连线水域范围内有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/960a3ac80fd6404094154ecd89d7473f.html",
      "location": "南海"
     },
     {
