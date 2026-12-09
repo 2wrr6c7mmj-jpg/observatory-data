@@ -1,8 +1,10 @@
 {
- "generated_utc": "2026-12-09T00:01:05Z",
+ "generated_utc": "2026-12-09T00:17:46Z",
  "today_jst": "2026-12-09",
- "items": 0,
- "by_status": {},
+ "items": 7,
+ "by_status": {
+  "open": 7
+ },
  "invalid": [],
  "failed": [],
  "tracks": 12,

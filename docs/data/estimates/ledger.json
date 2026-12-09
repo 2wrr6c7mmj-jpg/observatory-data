@@ -1,4 +1,33 @@
 {
  "note": "見積もりごとに、registered_utc（毎日の実行が初めて読んだ時刻。判定はこの日から）、item_sha（その時の見積もりの内容の要約）、result（判定が付いた hit・miss・void の結果と根拠。以後の実行はこれを使い、作り直さない）",
- "entries": {}
+ "entries": {
+  "2026-12-09-cn102-rest": {
+   "registered_utc": "2026-12-09T00:17:46Z",
+   "item_sha": "c86bc98feedf13a1"
+  },
+  "2026-12-09-cn109-unreported": {
+   "registered_utc": "2026-12-09T00:17:46Z",
+   "item_sha": "bbe09c74283bbbf1"
+  },
+  "2026-12-09-cn16-unreported": {
+   "registered_utc": "2026-12-09T00:17:46Z",
+   "item_sha": "956ba6926bb5cd5c"
+  },
+  "2026-12-09-qingdao-count": {
+   "registered_utc": "2026-12-09T00:17:46Z",
+   "item_sha": "dae4476aff122d8f"
+  },
+  "2026-12-09-ru339-no-early-return": {
+   "registered_utc": "2026-12-09T00:17:46Z",
+   "item_sha": "ef55acbdcc9c4a51"
+  },
+  "2026-12-09-ru339-return": {
+   "registered_utc": "2026-12-09T00:17:46Z",
+   "item_sha": "9c8280101f0f3f8a"
+  },
+  "2026-12-09-ru535-return": {
+   "registered_utc": "2026-12-09T00:17:46Z",
+   "item_sha": "914cb0d8c6ae4130"
+  }
+ }
 }
