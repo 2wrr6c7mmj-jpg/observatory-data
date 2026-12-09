@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08T23:31:44Z",
+ "generated_utc": "2026-12-09T00:21:53Z",
  "snapshot": "snapshot-cac882688dfdd8a2.json",
  "items": [
   {
@@ -26278,7 +26278,7 @@
     "start_utc": "2026-12-09T00:00:00Z",
     "end_utc": "2026-12-09T12:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0300 0500-0800 1000-1200"
    },
@@ -79915,7 +79915,7 @@
     "start_utc": "2026-12-09T00:00:00Z",
     "end_utc": "2026-12-10T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -79997,7 +79997,7 @@
     "start_utc": "2026-12-09T00:00:00Z",
     "end_utc": "2026-12-10T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -80075,7 +80075,7 @@
     "start_utc": "2026-12-09T00:00:00Z",
     "end_utc": "2026-12-14T07:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "09-14 0000-0700"
    },
