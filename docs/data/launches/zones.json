@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10T12:17:09Z",
+ "generated_utc": "2026-12-10T14:06:31Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -869,9 +869,9 @@
    ]
   },
   {
-   "id": "2026-12-14T07:18Z:文昌",
-   "window_start_utc": "2026-12-14T07:18Z",
-   "window_end_utc": "2026-12-14T07:48Z",
+   "id": "2026-12-14T05:00Z:文昌",
+   "window_start_utc": "2026-12-14T05:00Z",
+   "window_end_utc": "2026-12-14T11:00Z",
    "site": {
     "name": "文昌",
     "lat": 19.61,
@@ -892,6 +892,59 @@
     "pad": "Commercial LC-2"
    },
    "notices": [
+    {
+     "key": "maritime:NAVAREA XI 26-0548",
+     "id": "NAVAREA XI 26-0548",
+     "dataset": "maritime",
+     "kind": "fall",
+     "issuer": "日本（海上保安庁）",
+     "country": "JP",
+     "start_utc": "2026-12-14T05:00:00Z",
+     "end_utc": "2026-12-14T11:00:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        9.28,
+        118.99
+       ],
+       [
+        9.4,
+        119.15
+       ],
+       [
+        9.1,
+        119.37
+       ],
+       [
+        8.99,
+        119.21
+       ]
+      ],
+      [
+       [
+        9.27,
+        118.95
+       ],
+       [
+        9.47,
+        119.21
+       ],
+       [
+        8.95,
+        119.6
+       ],
+       [
+        8.75,
+        119.33
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "NO.26-0548 　　　発表日時：2026年12月10日 21時\n\n\nSULU SEA.\nSPACE DEBRIS.\n140500Z TO 141100Z DEC. AREAS BOUNDED BY\nA. 09-16.8N 118-59.4E\n   09-24.0N 119-09.0E\n   09-06.0N 119-22.2E\n   08-59.4N 119-12.6E.\nB. 09-16.2N 118-57.0E\n   09-28.2N 119-12.6E\n   08-57.0N 119-36.0E\n   08-45.0N 119-19.8E.\nCANCEL THIS MSG 141200Z DEC.",
+     "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260548&LANG=JP",
+     "location": "スールー海、宇宙ゴミ落下"
+    },
     {
      "key": "aviation:B6480/26",
      "id": "B6480/26",
@@ -1622,6 +1675,63 @@
    },
    "notice_state": "matched",
    "notices": [
+    {
+     "key": "maritime:NAVAREA XI 26-0548",
+     "id": "NAVAREA XI 26-0548",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "日本（海上保安庁）",
+     "country": "JP",
+     "start_utc": "2026-12-14T05:00:00Z",
+     "end_utc": "2026-12-14T11:00:00Z",
+     "slot_start_utc": "2026-12-14T05:00:00Z",
+     "slot_end_utc": "2026-12-14T11:00:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        9.28,
+        118.99
+       ],
+       [
+        9.4,
+        119.15
+       ],
+       [
+        9.1,
+        119.37
+       ],
+       [
+        8.99,
+        119.21
+       ]
+      ],
+      [
+       [
+        9.27,
+        118.95
+       ],
+       [
+        9.47,
+        119.21
+       ],
+       [
+        8.95,
+        119.6
+       ],
+       [
+        8.75,
+        119.33
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "NO.26-0548 　　　発表日時：2026年12月10日 21時\n\n\nSULU SEA.\nSPACE DEBRIS.\n140500Z TO 141100Z DEC. AREAS BOUNDED BY\nA. 09-16.8N 118-59.4E\n   09-24.0N 119-09.0E\n   09-06.0N 119-22.2E\n   08-59.4N 119-12.6E.\nB. 09-16.2N 118-57.0E\n   09-28.2N 119-12.6E\n   08-57.0N 119-36.0E\n   08-45.0N 119-19.8E.\nCANCEL THIS MSG 141200Z DEC.",
+     "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260548&LANG=JP",
+     "location": "スールー海、宇宙ゴミ落下"
+    },
     {
      "key": "aviation:B6480/26",
      "id": "B6480/26",
