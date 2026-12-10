@@ -166,7 +166,8 @@ def fix_path(site_id: str, mask_dir: Path = MASK_DIR) -> Path:
 
 
 def load_land_fix(site_id: str, version: int, mask_dir: Path = MASK_DIR) -> list[dict]:
-    """The land fixes of a site that apply to mask ``version`` ([] without a fix file)."""
+    """The land fixes of a site that apply to mask ``version`` ([] without a fix file): from ``since_mask_version``,
+    and up to ``until_mask_version`` when the fix is given one (a fix for an artefact of an older extent)."""
     p = fix_path(site_id, mask_dir)
     if not p.exists():
         return []
@@ -175,7 +176,7 @@ def load_land_fix(site_id: str, version: int, mask_dir: Path = MASK_DIR) -> list
         pr, geom = f["properties"], f["geometry"]
         if geom["type"] != "Polygon":
             raise ValueError(f"{p.name}: {pr.get('id')} は Polygon でない")
-        if int(pr["since_mask_version"]) > version:
+        if int(pr["since_mask_version"]) > version or ("until_mask_version" in pr and int(pr["until_mask_version"]) < version):
             continue
         out.append({"id": pr["id"], "polygon": [[float(x), float(y)] for x, y in geom["coordinates"][0]],
                     "whole_regions": bool(pr.get("whole_regions")), "max_pixels": int(pr.get("max_pixels", 500))})

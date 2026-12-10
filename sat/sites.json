@@ -16,7 +16,8 @@
    "center_lon": 110.44,
    "pixel_m": 10,
    "windows": {"version": "win-1", "since_utc": "2026-11-04", "band_m": 80, "min_channel_m": 30},
-   "mask_version": 2,
+   "mask_version": 3,
+   "quay_lines_version": 2,
    "sectors": [
     {
      "id": "A",
@@ -92,7 +93,7 @@
    "kind": "naval",
    "bbox": [
     109.525,
-    18.185,
+    18.18,
     109.585,
     18.245
    ],
@@ -100,8 +101,8 @@
    "center_lon": 109.555,
    "pixel_m": 10,
    "windows": {"version": "win-1", "since_utc": "2026-11-04", "band_m": 80, "min_channel_m": 30},
-   "mask_version": 2,
-   "quay_lines_version": 2,
+   "mask_version": 3,
+   "quay_lines_version": 3,
    "sectors": [
     {
      "id": "A1",
@@ -424,15 +425,15 @@
    "bbox": [
     119.955,
     35.7,
-    120.01,
+    120.032,
     35.745
    ],
    "center_lat": 35.7233,
    "center_lon": 119.9817,
    "pixel_m": 10,
    "windows": {"version": "win-1", "since_utc": "2026-11-04", "band_m": 80, "min_channel_m": 30},
-   "mask_version": 1,
-   "quay_lines_version": 1,
+   "mask_version": 3,
+   "quay_lines_version": 2,
    "sectors": [
     {
      "id": "A1",
@@ -1989,7 +1990,7 @@
    "group": "広州",
    "kind": "naval",
    "bbox": [
-    113.41,
+    113.402,
     23.08,
     113.432,
     23.099
@@ -2004,8 +2005,8 @@
     "min_channel_m": 30
    },
    "mask_water": "osm_polygons",
-   "mask_version": 1,
-   "quay_lines_version": 1,
+   "mask_version": 2,
+   "quay_lines_version": 2,
    "sectors": [
     {
      "id": "A1",

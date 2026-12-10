@@ -7,14 +7,14 @@
    "group": "三亜",
    "bbox": [
     109.525,
-    18.185,
+    18.18,
     109.585,
     18.245
    ],
    "center_lat": 18.215,
    "center_lon": 109.555,
    "pixel_m": 10,
-   "mask_version": 2,
+   "mask_version": 3,
    "enabled": true,
    "provisional": true,
    "priority": 1,
@@ -102,13 +102,13 @@
    "bbox": [
     119.955,
     35.7,
-    120.01,
+    120.032,
     35.745
    ],
    "center_lat": 35.7233,
    "center_lon": 119.9817,
    "pixel_m": 10,
-   "mask_version": 1,
+   "mask_version": 3,
    "enabled": true,
    "provisional": true,
    "priority": 1,
@@ -1208,7 +1208,7 @@
    "name": "広州・黄埔（護衛艦第 17 支隊）",
    "group": "広州",
    "bbox": [
-    113.41,
+    113.402,
     23.08,
     113.432,
     23.099
@@ -1217,7 +1217,7 @@
    "center_lon": 113.421,
    "pixel_m": 10,
    "mask_water": "osm_polygons",
-   "mask_version": 1,
+   "mask_version": 2,
    "enabled": true,
    "provisional": true,
    "priority": 2,

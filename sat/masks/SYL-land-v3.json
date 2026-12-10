@@ -1,0 +1,29 @@
+{
+ "version": "SYL-land-v3",
+ "site": "SYL",
+ "built_utc": "2026-12-10T21:44:48Z",
+ "bbox": [
+  109.525,
+  18.18,
+  109.585,
+  18.245
+ ],
+ "width": 635,
+ "height": 719,
+ "values": {
+  "0": "water",
+  "1": "land",
+  "2": "structure (pier/breakwater/groyne/quay/bridge)"
+ },
+ "source": "OpenStreetMap via Overpass API",
+ "osm_base": "2026-12-10T21:43:23Z",
+ "query": "[out:json][timeout:90];(way[\"natural\"=\"coastline\"](18.18,109.525,18.245,109.585);way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"](18.18,109.525,18.245,109.585);way[\"bridge\"][\"highway\"](18.18,109.525,18.245,109.585);way[\"bridge\"][\"railway\"](18.18,109.525,18.245,109.585););out geom;",
+ "license": "(c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+ "coastline_ways": 7,
+ "structure_ways": 15,
+ "regions": 51,
+ "regions_without_votes": 22,
+ "water_fraction": 0.4292,
+ "land_fraction": 0.5606,
+ "structure_fraction": 0.0101
+}
