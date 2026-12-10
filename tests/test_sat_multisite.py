@@ -826,9 +826,9 @@ class AllPortsTest(unittest.TestCase):
     陸マスク・基準・岸壁線（OSM、probe/quaylines-8ports で 2026-11-01 に取得）がそろい、daily true。"""
 
     EXPECT = {  # site: (mask version, baseline orbits, pu_month_cap, naval sectors)
-        "QJG": (1, [171], 13, 1), "QDH": (2, [171], 46, 1), "XSN": (1, [171], 17, 1), "LSN": (1, [171, 98], 40, 1),
+        "QJG": (1, [171], 13, 1), "QDH": (2, [171], 46, 1), "XSN": (1, [171], 17, 1), "LSN": (1, [171, 98], 40, 2),
         # SWS: mask v2 since 2026-11-12 (v1 was made from the coastline alone: the Huangpu was land and no naval pier was sampled)
-        "SWS": (2, [171], 14, 1), "XMN": (1, [40, 142], 19, 1), "STU": (1, [40], 17, 2), "MAW": (2, [142], 9, 1),
+        "SWS": (2, [171], 14, 1), "XMN": (1, [40, 142], 19, 1), "STU": (1, [40], 17, 3), "MAW": (2, [142], 9, 1),
     }
 
     def sites(self):
@@ -923,7 +923,8 @@ class RosterPortsTest(unittest.TestCase):
             run.validate_site(x)
             for k in ("bbox", "center_lat", "center_lon", "mask_version", "sources"):
                 self.assertEqual(x[k], self.ports[sid][k], (sid, k))
-            self.assertEqual([c["role"] for c in run.site_sectors(x)], ["naval", "other"], sid)
+            # berth-review-1211 (2026-12-11): HPU A2, the NW floating piers of the naval area
+            self.assertEqual([c["role"] for c in run.site_sectors(x)], ["naval"] * {"HPU": 2}.get(sid, 1) + ["other"], sid)
             self.assertIn("区画は仮", x["sectors"][0]["source"], sid)
             self.assertTrue(x["home_unit"], sid)
             self.assertTrue(x["sources"] and all(c["url"].startswith("https://") for c in x["sources"]), sid)

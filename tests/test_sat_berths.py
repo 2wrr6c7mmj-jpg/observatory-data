@@ -251,6 +251,28 @@ class HiresAddedLinesTest(unittest.TestCase):
             self.assertTrue(added[0].get("added") and added[0].get("fixed") and added[0]["class"] == "naval", sid)
 
 
+class BerthReview1211Test(unittest.TestCase):
+    """berth-review-1211 (2026-12-11, the owner: every quay where warships berth is counted, none where they do not):
+    the NW quay of Longpo (SLP, coastline 14125006) is a naval berth in sector A4; the counted sections that fell in
+    sector B now sit in naval sectors; the Lianyungang jetty of the white government ships is civil."""
+
+    def test_slp_nw_quay(self):
+        b = berths.for_site(SITES["SLP"], naval=True)
+        self.assertEqual(b.line_class(14125006, 109.6916, 18.2197), "naval")
+        self.assertNotEqual(b.line_class(14125006, 109.7054, 18.2169), "naval")   # the open coast to the east
+        a4 = next(x for x in SITES["SLP"]["sectors"] if x["id"] == "A4")
+        self.assertEqual(a4["role"], "naval")
+
+    def test_new_naval_sectors(self):
+        want = {"LSN": "A2", "STU": "A3", "SYL": "A4", "HPU": "A2", "SLP": "A4"}
+        for sid, sec in want.items():
+            self.assertEqual(next(x for x in SITES[sid]["sectors"] if x["id"] == sec)["role"], "naval", sid)
+
+    def test_lyg_government_jetty(self):
+        b = berths.for_site(SITES["LYG"], naval=True)
+        self.assertEqual(b.line_class(1062479732, 119.4508, 34.7565), "civil")
+
+
 @unittest.skipUnless(np is not None, "numpy not installed")
 class EsriPiersTest(unittest.TestCase):
     """naval-1 (2026-11-05): the piers read from Esri World Imagery (QDH -1..-4, QJG -2 in place of the S2 line -1) are

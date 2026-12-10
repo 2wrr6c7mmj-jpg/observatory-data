@@ -684,6 +684,24 @@
     "溫約瑟の地図 wen-0005「潛艇第二基地」まで 451 m",
     "区画 A1（role naval）"
    ]
+  },
+  {
+   "way": 14125006,
+   "kind": "coastline",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "龍坡半島の北西の長い岸壁（約 800 m）。OSM では海岸線だけで、着く線に入っていなかった",
+   "basis": [
+    "OSM way/158981830「亚龙湾海军基地」（landuse=military・military=naval_base）の中",
+    "所有者の Google マップの目視（2026-12-11）：岸壁にフリゲート級 1 隻と小型艦、運動場の脇",
+    "2部の洗い直し（berth-review-1211、2026-12-11）の後の司令部の確かめ",
+    "区画 A4（role naval）"
+   ],
+   "part": {
+    "sector": "A4"
+   },
+   "added": true
   }
  ],
  "hires": {
