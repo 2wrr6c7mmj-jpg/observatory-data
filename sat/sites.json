@@ -259,7 +259,7 @@
     "lookback_days": 365,
     "max_scenes": 30,
     "min_scenes": 24,
-    "note": "ro157-bl-1 は probe で lookback 730 日・最大 26 で作成（12 か月より古い撮影は 0 枚）。毎日の実行は基準を作らない"
+    "note": "SYL-land-v3（2026-12-11、範囲を南へ 18.180N に）の ro157-bl-1（24 撮影、2026-03-17〜2026-12-01、確度 3）は probe/ports-baseline-rev1211-1（725d211、60.4 PU）で lookback 730 日・最大 26 で作成し、そのまま sat/baselines に置いた（12 か月より古い撮影は 0 枚）。SYL-land-v2 の基準は sat/baselines/SYL-land-v2 に残す。毎日の実行は基準を作らない"
    },
    "quay": {
     "tuning_scenes": [],
@@ -535,7 +535,7 @@
     "lookback_days": 365,
     "max_scenes": 30,
     "min_scenes": 24,
-    "note": "ro69-bl-1・ro171-bl-1（QGZ-land-v1）は probe/ports-baseline-oct-ops3（49c7e00、probe/ports-s2ext-ops3 4cfa9a5 と同じ中身）で lookback 730 日・最大 26 で作成（各 24 撮影。12 か月より古い撮影 ro69 3 枚・ro171 6 枚）。軌道 3・76 は 13・10 撮影で 24 に届かず使わない。毎日の実行は基準を作らない"
+    "note": "QGZ-land-v3（2026-12-11、範囲を東へ 120.032E に）の ro69-bl-1（25 撮影、2025-10-12〜2026-12-01）・ro171-bl-1（25 撮影、2025-09-25〜2026-12-08）は確度 3。probe/ports-baseline-rev1211q-1（2076372、95.5 PU）で lookback 730 日・各軌道の最新 27 撮影まで取って作成し、そのまま sat/baselines に置いた（写りの不足で各 2 撮影を使わず。12 か月より古い撮影 ro69 4 枚・ro171 7 枚）。1 回目の probe/ports-baseline-rev1211-1（最大 24、84.9 PU）は各 22 撮影で確度 4 だったので使わない。以下は旧版：ro69-bl-1・ro171-bl-1（QGZ-land-v1）は probe/ports-baseline-oct-ops3（49c7e00、probe/ports-s2ext-ops3 4cfa9a5 と同じ中身）で lookback 730 日・最大 26 で作成（各 24 撮影。12 か月より古い撮影 ro69 3 枚・ro171 6 枚）。軌道 3・76 は 13・10 撮影で 24 に届かず使わない。毎日の実行は基準を作らない"
    },
    "quay": {
     "tuning_scenes": [],
@@ -2121,7 +2121,7 @@
     "lookback_days": 365,
     "max_scenes": 30,
     "min_scenes": 24,
-    "note": "ro11-bl-1（24 撮影、2025-12-31〜2026-11-03、確度 3、probe/ports-baseline-new-hq（fea133b）） は HPU-land-v1 で作成し、そのまま sat/baselines に置いた。24 撮影に届かない軌道は使わない。毎日の実行は基準を作らない"
+    "note": "HPU-land-v2（2026-12-11、範囲を西へ 113.402E に）の ro11-bl-1（24 撮影、2026-02-05〜2026-12-09、確度 3）は probe/ports-baseline-rev1211-1（725d211、7.9 PU）で作成し、そのまま sat/baselines に置いた。HPU-land-v1 の ro11-bl-1（24 撮影、2025-12-31〜2026-11-03、probe/ports-baseline-new-hq（fea133b））は sat/baselines/HPU-land-v1 に残す。24 撮影に届かない軌道は使わない。毎日の実行は基準を作らない"
    },
    "quay": {
     "tuning_scenes": [],

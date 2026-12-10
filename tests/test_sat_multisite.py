@@ -668,8 +668,10 @@ class QingdaoZhoushanSitesTest(unittest.TestCase):
                 bl = baseline.load(x, o)[1]
                 self.assertEqual((bl["mask_version"], bl["bbox"], bl["width"], bl["height"]),
                                  (run.mask_tag(x), x["bbox"], g.width, g.height))
-                self.assertEqual((int(bl["scenes"]), bl["credibility"]), (24, "3"))
-                self.assertEqual(sum(1 for sc in bl["scene_list"] if sc.get("used")), 24)
+                # QGZ-land-v3 (2026-12-11): the newest 27 scenes per orbit, 25 of them used (two lacked coverage)
+                n = {"QGZ": 25}.get(sid, 24)
+                self.assertEqual((int(bl["scenes"]), bl["credibility"]), (n, "3"))
+                self.assertEqual(sum(1 for sc in bl["scene_list"] if sc.get("used")), n)
                 self.assertIn("Copernicus Sentinel data", bl["credit"])
         self.assertEqual([y["id"] for y in run.load_sites() if run.runs_daily(y)],
                          ["ZJG", "SYL", "SLP", "QGZ", "ZDH", "QJG", "QDH", "XSN", "LSN", "SWS", "XMN", "STU", "MAW"] + ROSTER_PORTS)

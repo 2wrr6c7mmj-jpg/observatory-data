@@ -448,7 +448,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual(g.bbox, [110.425, 21.195, 110.455, 21.265])
         self.assertAlmostEqual(g.area_km2(), 24.1, places=1)
         self.assertEqual((g.width, g.height), (311, 775))
-        self.assertEqual(run.mask_tag(zjg), "ZJG-land-v2")
+        self.assertEqual(run.mask_tag(zjg), "ZJG-land-v3")   # v3 (2026-12-11): the new big pier is a structure
         sec = run.site_sectors(zjg)
         self.assertEqual(run.sector_of(sec, 110.437, 21.22), "A")   # Mazhang piers
         self.assertEqual(run.sector_of(sec, 110.427, 21.22), "B")   # channel
@@ -457,7 +457,7 @@ class RunTest(unittest.TestCase):
         mask, meta = run.load_mask("ZJG", run.mask_version(zjg))
         self.assertEqual(mask.shape, (g.height, g.width))
         self.assertEqual(meta["bbox"], g.bbox)
-        self.assertEqual(meta["version"], "ZJG-land-v2")
+        self.assertEqual(meta["version"], "ZJG-land-v3")
 
     def test_month_usage(self):
         u = [{"run_utc": "2026-10-01T05:17:00Z", "requests": "3", "processing_units": "9.7"},
