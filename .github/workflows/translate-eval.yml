@@ -1,0 +1,64 @@
+name: Translate eval (probe)
+# Probe only (this file lives on probe/translate-eval and is not merged): the same 86 headlines translated by several
+# open models, so the translations can be compared. Results are committed to this branch (translate/eval/results/).
+on:
+  push:
+    branches: ['probe/translate-eval']
+    paths: ['translate/eval/**', '.github/workflows/translate-eval.yml']
+permissions:
+  contents: write
+concurrency:
+  group: probe-translate-eval
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: qwen3-8b-v2, style: json-v2, repo: unsloth/Qwen3-8B-GGUF, file: 'Q4_K_M\.gguf$'}
+          - {label: qwen3-14b-v2, style: json-v2, repo: unsloth/Qwen3-14B-GGUF, file: 'Q4_K_M\.gguf$'}
+          - {label: gemma3-12b-v2, style: json-v2, repo: unsloth/gemma-3-12b-it-GGUF, file: 'Q4_K_M\.gguf$'}
+          - {label: tgemma-12b, style: tgemma, repo: 'search:translategemma 12b', file: 'Q4_K_M\.gguf$'}
+          - {label: qwen3-30b-a3b-v2, style: json-v2, repo: unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF, file: '(Q3_K|Q2_K).*\.gguf$', max: '13000000000'}
+          - {label: mymemory, style: mymemory, repo: '', file: ''}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Start the model server
+        if: matrix.repo != ''
+        run: bash translate/eval/server.sh "${{ matrix.repo }}" "${{ matrix.file }}" ${{ matrix.max }}
+      - name: Translate
+        run: python -m translate.eval.run --style ${{ matrix.style }} --label ${{ matrix.label }} --out "$RUNNER_TEMP/${{ matrix.label }}.json"
+      - name: Speed
+        if: always() && matrix.repo != ''
+        run: grep -E "prompt eval time|eval time" "$RUNNER_TEMP/server.log" | tail -6 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.label }}
+          path: ${{ runner.temp }}/${{ matrix.label }}.json
+          if-no-files-found: ignore
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/res
+      - name: Commit the results to this branch
+        run: |
+          mkdir -p translate/eval/results
+          find "$RUNNER_TEMP/res" -name '*.json' -exec cp {} translate/eval/results/ \;
+          git add translate/eval/results
+          git diff --cached --quiet && exit 0
+          git -c user.name="observatory-data bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "probe: translation eval results"
+          git push origin HEAD:probe/translate-eval

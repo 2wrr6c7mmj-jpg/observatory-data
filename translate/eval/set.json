@@ -1,0 +1,518 @@
+[
+ {
+  "n": 1,
+  "lang": "en",
+  "title": "Houthis say they attacked gas treatment facilities, Jeddah port",
+  "baseline": "ホーチミンがガス処理施設とジッダ港を攻撃したと発表"
+ },
+ {
+  "n": 2,
+  "lang": "en",
+  "title": "NATO Allies at Odds Over Ukraine Drone Strikes in Baltic Sea",
+  "baseline": "ノルウェー同盟国がバルト海でのウクライナドローン攻撃について意見が分かれる"
+ },
+ {
+  "n": 3,
+  "lang": "en",
+  "title": "‘Squad’ Nations to Establish Coordination Hub in the Philippines, Defense Chiefs Say",
+  "baseline": "「スカッド」諸国、フィリピンで連携拠点を設置する方針、防衛長官が発表"
+ },
+ {
+  "n": 4,
+  "lang": "en",
+  "title": "Russian military transport plane crashes, 17 feared dead",
+  "baseline": "ロシア軍輸送機墜落、17人が死亡と恐れられる"
+ },
+ {
+  "n": 5,
+  "lang": "en",
+  "title": "13 injured as Russia terrorizes Kharkiv in daytime attacks",
+  "baseline": "ロシアが昼間の攻撃でハルキフで13人が負傷"
+ },
+ {
+  "n": 6,
+  "lang": "en",
+  "title": "Immigration intercepts Filipino recruited for Russia construction job",
+  "baseline": "移民当局、フィリピン人労働者をロシア建設作業に採用するため募集していたことを発覚"
+ },
+ {
+  "n": 7,
+  "lang": "en",
+  "title": "Atkinson joins Drill Sergeant Academy as 34th commandant",
+  "baseline": "アトキンソン氏がドリル・セントラル・アカデミーに加わる、34代指揮官"
+ },
+ {
+  "n": 8,
+  "lang": "en",
+  "title": "The case for a 5-way summit at the G20 in Miami",
+  "baseline": "G20でミアミでの5か国合同会議の意義"
+ },
+ {
+  "n": 9,
+  "lang": "en",
+  "title": "Iran war live: Trump says Gulf allies urged pause in Iran strikes",
+  "baseline": "イラン戦争中：トランプ氏、湾岸諸国がイラン攻撃を一時停止するよう求めた"
+ },
+ {
+  "n": 10,
+  "lang": "en",
+  "title": "German Defense Minister Pistorius addresses Putin in Russian, calls drone crash near Germany’s embassy in Kyiv a provocation",
+  "baseline": "ドイツ防衛相ピストリウス氏がロシア語でプーチン氏に宛てて発言、キエフのドイツ大使館近辺でのドローン墜落をプロイクションとして指摘"
+ },
+ {
+  "n": 11,
+  "lang": "en",
+  "title": "The US Air Force Wants the B-1B Lancer Bomber to Fire Hypersonic Weapons at China if a War Ever Started",
+  "baseline": "米空軍が戦争が起きた場合に中国に超音速兵器をB-1Bランサー爆撃機で発射する意向"
+ },
+ {
+  "n": 12,
+  "lang": "en",
+  "title": "US Navy pushes ahead with submarine-launched nuclear cruise missile programme",
+  "baseline": "米海軍、 submarine-launched nuclear cruise missile プログラムを推進"
+ },
+ {
+  "n": 13,
+  "lang": "en",
+  "title": "Pentagon undersecretary escalates Ukraine spat with UK defense secretary",
+  "baseline": "米国防副次官が英国防衛大臣とウクライナ問題で対立を激化させる"
+ },
+ {
+  "n": 14,
+  "lang": "en",
+  "title": "Xi’s robot curbs show Trump that China has cards to play",
+  "baseline": "習近平のロボット規制でトランプに中国の手札を見せつける"
+ },
+ {
+  "n": 15,
+  "lang": "en",
+  "title": "US to sell defense weapons to PH under $2B Trump deal",
+  "baseline": "米国、トランプ政権下でフィリピンに防衛兵器を売却"
+ },
+ {
+  "n": 16,
+  "lang": "en",
+  "title": "Despite Hegseth memo, Canada hasn’t seen changes to defense relationship with US, says DefMin",
+  "baseline": "ヘグセスメモにもかかわらず、カナダは米国との防衛関係に変化を確認していない、防衛省が発表"
+ },
+ {
+  "n": 17,
+  "lang": "en",
+  "title": "UK and JEF Allies Sign Landmark Northern Navies Initiative Aboard HMS Prince of Wales",
+  "baseline": "英国とJEF同盟国が HMS プリンス・オブ・ウェールズに乗りながらノーザン・ナヴィズ・イニシアチブを締結"
+ },
+ {
+  "n": 18,
+  "lang": "en",
+  "title": "Russian military aircraft see strong global demand — Sukhoi chief test pilot",
+  "baseline": "ロシア軍機は強いグローバルな需要 — ソコイ chief test pilot"
+ },
+ {
+  "n": 19,
+  "lang": "en",
+  "title": "Polar Star Heads to Antarctica for Annual Operation Deep Freeze",
+  "baseline": "ポーラースターが毎年行われるデプスフリーズ作戦のために南極へ"
+ },
+ {
+  "n": 20,
+  "lang": "zh",
+  "title": "[兩岸] 川普抵深圳出席APEC 習近平親自接機",
+  "baseline": "[两岸] 特朗普氏が深圳に到着 APEC出席へ 習近平氏が親自で機を出迎える"
+ },
+ {
+  "n": 21,
+  "lang": "zh",
+  "title": "[國際] 川普：普丁盼透過外交途徑 結束俄烏戰爭",
+  "baseline": "[国際] 特朗普氏「プーチン氏は外交を通じてロシア・ウクライナ戦争を終結させたい」"
+ },
+ {
+  "n": 22,
+  "lang": "zh",
+  "title": "美軍F-15EX戰機常駐沖繩基地 強化第一島鏈防衛",
+  "baseline": "米軍F-15EX戦闘機が沖繩基地に常駐、第一島嶼鏈の防衛強化"
+ },
+ {
+  "n": 23,
+  "lang": "zh",
+  "title": "輝達衝突脫離川普掌控? 黃仁勳赴國會作證引爆美國兩黨國安攻防",
+  "baseline": "輝達衝突で脱離川普掌控？ 黄仁勳国会証言で米国両党の安全保障攻防激化"
+ },
+ {
+  "n": 24,
+  "lang": "zh",
+  "title": "沈伯洋稱昨天直播有水軍灌流量、意圖降低推播",
+  "baseline": "沈伯洋氏、昨日のライブ配信に水軍が流量を詰め込もうとしたと称する"
+ },
+ {
+  "n": 25,
+  "lang": "ko",
+  "title": "[쇼츠] 美, 日 '패트리엇 증산' 요청 거부…\"핵심부품 부족\"",
+  "baseline": "[ショツ] 米国・日本が「パトリオット増産」を拒否…「ミサイル核心部品不足」"
+ },
+ {
+  "n": 26,
+  "lang": "ko",
+  "title": "국힘, 로텐더홀서 이틀째 연좌농성…'대법원장 탄핵 저지' 총력",
+  "baseline": "国힘、ロテンダーホールで2日目連座농성…『大法院長炭鉱阻止』総力"
+ },
+ {
+  "n": 27,
+  "lang": "ko",
+  "title": "[쇼츠] 日서 불뿜은 아파치·블랙호크…주한미군 헬기, 첫 해외 실사격",
+  "baseline": "ショッツ 日本で炎上するアパッチ・ブラックホック…主権軍ヘリコプター、初の海外実射訓練"
+ },
+ {
+  "n": 28,
+  "lang": "ko",
+  "title": "예인정-Ⅱ 선도함 해군 인도…3천t급 잠수함 입출항 지원",
+  "baseline": "예인정-Ⅱ先導艦 海軍に導入…3,000トン級潜水艦の入出港支援"
+ },
+ {
+  "n": 29,
+  "lang": "ko",
+  "title": "미중러, 한국 없는 테이블에 '한반도' 올리나…북핵 용인 우려(종합)",
+  "baseline": "米中露、韓国いないテーブルに『朝鮮半島』載せるか…北核容認懸念（종합）"
+ },
+ {
+  "n": 30,
+  "lang": "ko",
+  "title": "국힘, 연평도포격전 16주년에 \"軍기강 바로세우고 안보 강화\"",
+  "baseline": "国힘、連平島砲撃戦16周年に「軍機強を正しく立てて安保強化」"
+ },
+ {
+  "n": 31,
+  "lang": "en",
+  "title": "North Korea’s Kim urges wider tactical nuclear weapons deployment on facility tour: KCNA",
+  "baseline": "朝鮮の金正恩氏、施設視察で広範な戦術核兵器配備を呼びかける：朝鮮中央通信社"
+ },
+ {
+  "n": 32,
+  "lang": "en",
+  "title": "US military supremacy in Asia is over",
+  "baseline": "米国のアジアにおける軍事優位は終わった"
+ },
+ {
+  "n": 33,
+  "lang": "en",
+  "title": "Nepal and UN roll out $49.94m flood defense for Himalayan communities",
+  "baseline": "ネパールと国連がヒマラヤ地域のコミュニティ向けに4994万米ドルの洪水対策を実施"
+ },
+ {
+  "n": 34,
+  "lang": "en",
+  "title": "Russia’s war casualty toll in Ukraine up by 2,031 over past day",
+  "baseline": "ウクライナでのロシアの戦闘死傷者数、過去24時間で2,031人増加"
+ },
+ {
+  "n": 35,
+  "lang": "ko",
+  "title": "혁신당 \"曺, 사법 정치화로 독립성 훼손…韓판결, 탄핵과 무관\"",
+  "baseline": "革新党「曺、司法政治化で独立性を損なう…韓国判決、弾劾とは無関係」"
+ },
+ {
+  "n": 36,
+  "lang": "en",
+  "title": "MND releases image of Russian military aircraft in Taiwan's ADIZ",
+  "baseline": "台湾国防部、台湾防空識別圏内に現れたロシア軍機の画像公開"
+ },
+ {
+  "n": 37,
+  "lang": "en",
+  "title": "China-Cambodia naval task force rescues fisherman during joint exercise",
+  "baseline": "中国・カンボジア海軍合同演習中、漁師を救助する海軍作戦部隊"
+ },
+ {
+  "n": 38,
+  "lang": "zh",
+  "title": "[國際] 沙國首都摩天大樓再度遇襲11人傷 聯軍譴責恐怖攻擊",
+  "baseline": "国際 沙漠国首都の摩天大樓再び襲撃 11人が負傷 聯合軍恐怖攻撃を非難"
+ },
+ {
+  "n": 39,
+  "lang": "en",
+  "title": "China's deep-sea drilling vessel sets new record in sea trial of mud recovery system",
+  "baseline": "中国の深海掘削船、泥回収システムの海試で新記録を達成"
+ },
+ {
+  "n": 40,
+  "lang": "en",
+  "title": "Brothers in Art: Peking Opera meets Kung Fu | Episode 1",
+  "baseline": "芸術の兄弟：京劇と空手　第1話"
+ },
+ {
+  "n": 41,
+  "lang": "en",
+  "title": "Saab teams with Ukrainian interceptor drone maker NOCTIS",
+  "baseline": "サーブとウクライナのレーダードローンメーカーNOCTISが提携"
+ },
+ {
+  "n": 42,
+  "lang": "en",
+  "title": "China's '1+10' Dialogue highlights openness, innovation and common development: FM spokesperson",
+  "baseline": "中国の「1＋10」対話、開放性・革新・共同発展を強調：外務省広報官"
+ },
+ {
+  "n": 43,
+  "lang": "en",
+  "title": "Zelensky calls on allies to exchange missiles, provide 40 more F-16 jets for Ukraine",
+  "baseline": "ゼレンスキー氏が同盟国にミサイルの交換を呼びかけ　ウクライナへのF-16戦闘機40機の提供を求める"
+ },
+ {
+  "n": 44,
+  "lang": "en",
+  "title": "Ukraine curbing news reports on Russian strikes criticised by press freedom group",
+  "baseline": "ウクライナ、ロシアの爆撃に関するニュース報道を抑制　自由権保障団体批判"
+ },
+ {
+  "n": 45,
+  "lang": "en",
+  "title": "Operation Potok experience used in personnel training — deputy defense chief",
+  "baseline": "作戦ポトックの経験を人材育成に活用する－防衛副長官"
+ },
+ {
+  "n": 46,
+  "lang": "en",
+  "title": "Four Defense Health Network Pacific Rim hospitals and clinics earn 2026 Leapfrog recognition for patient safety and quality",
+  "baseline": "国防衛生ネットワーク・パシフィック・ライムの4つの病院・診療所が2026年のレープフロッグ認証を獲得"
+ },
+ {
+  "n": 47,
+  "lang": "en",
+  "title": "'Children may be trapped beneath the rubble' — Russian ballistic missiles slam homes in Kyiv, killing at least 1, injuring 2",
+  "baseline": "'子どもたちが瓦礫の下に閉じ込められている可能性がある' — キエフでロシアの弾道ミサイルが住宅を撃ち落とし、少なくとも1人が死亡、2人が負傷"
+ },
+ {
+  "n": 48,
+  "lang": "zh",
+  "title": "嚇阻俄羅斯侵略 英軍在愛沙尼亞邊境挖掘戰壕",
+  "baseline": "ロシアの侵攻を抑止 英軍、エストニア国境で壕を掘る"
+ },
+ {
+  "n": 49,
+  "lang": "en",
+  "title": "'Dark times have come' in Europe — top Russian senator",
+  "baseline": "「暗い時代がやってきた」 - トップロシア議員"
+ },
+ {
+  "n": 50,
+  "lang": "en",
+  "title": "China test-fires world’s first metal powder-fuelled afterburner for fighter jets",
+  "baseline": "中国、世界初の金属粉末燃料式ジェット戦闘機用アフターバーナーを試験発射"
+ },
+ {
+  "n": 51,
+  "lang": "en",
+  "title": "East Taiwan butterflies tagged with tiny transmitters in Asian first",
+  "baseline": "東台湾の蝶に小さな送信機を装着 アジア初の取り組み"
+ },
+ {
+  "n": 52,
+  "lang": "en",
+  "title": "India seizes Nepal flood crisis to rebuild influence as China gains ground",
+  "baseline": "インド、ネパール洪水危機を機に影響力回復を図るも中国の進出で不利"
+ },
+ {
+  "n": 53,
+  "lang": "zh",
+  "title": "[兩岸] 潮水退去之後 巴菲特謝幕與中港台的世代斷層",
+  "baseline": "[两岸] 潮水退去後 バフェットの謝幕と中港台の世代断層"
+ },
+ {
+  "n": 54,
+  "lang": "en",
+  "title": "US senator warns North Korea growing ‘more lethal’ due to Ukraine war",
+  "baseline": "米国議員、朝鮮半島がウクライナ戦争により「より致命的」に成長していると警告"
+ },
+ {
+  "n": 55,
+  "lang": "en",
+  "title": "(LEAD) N. Korean fishing boat repatriated, with 1 crewman opting to stay in S. Korea",
+  "baseline": "(LEAD) 北朝鮮の漁船が帰国、1名の乗組員が南朝鮮に残る"
+ },
+ {
+  "n": 56,
+  "lang": "en",
+  "title": "Four killed, six wounded in Ukrainian drone attacks on DPR in past day",
+  "baseline": "前日、 DPR へのウクライナドローン攻撃で4人が死亡、6人が負傷"
+ },
+ {
+  "n": 57,
+  "lang": "en",
+  "title": "Zelensky’s adviser says Western missiles not surefire against Russian drones",
+  "baseline": "ゼレンスキーのアドバイザー、西側のミサイルがロシアドローンに対して確実な効果を発揮しないと述べる"
+ },
+ {
+  "n": 58,
+  "lang": "en",
+  "title": "ClientEarth CEO: China's renewable energy technologies offer real opportunities for accelerating global decarbonization",
+  "baseline": "クライアント・イアスのCEO：中国の再生可能エネルギー技術は、グローバルな脱炭素化を加速する実際の機会を提供"
+ },
+ {
+  "n": 59,
+  "lang": "en",
+  "title": "Warmongers stepping up media attacks on Witkoff, Kushner — Russian presidential envoy",
+  "baseline": "戦争煽動者、ウィトコフ氏・カーシュナー氏へのメディア攻撃強化 ロシア大統領特使"
+ },
+ {
+  "n": 60,
+  "lang": "en",
+  "title": "Humphreys ACS team and director earn Army-wide honors",
+  "baseline": "ハムフリーACSチームとディレクターが軍全体で表彰"
+ },
+ {
+  "n": 61,
+  "lang": "zh",
+  "title": "CNBC：輝達晶片助訓練中國衛星AI 遭伊朗用於鎖定美軍目標",
+  "baseline": "CNBC：NVDAチップが中国衛星AI訓練を支援、イランが米軍目標に使用"
+ },
+ {
+  "n": 62,
+  "lang": "ko",
+  "title": "[속보] 與 \"曺 대법원장 탄핵소추안, 금주 처리\"…비공개 최고위서 결정",
+  "baseline": "[速報] 曺大法院長に対する弾劾案、今週処理…非公開最高位で決定"
+ },
+ {
+  "n": 63,
+  "lang": "ko",
+  "title": "한일·일한의원연맹, 도쿄서 총회…경제협력 특별결의문 첫 채택(종합)",
+  "baseline": "韓日・日韓議員連盟、東京で総会…経済協力特別決議案初採択（総合）"
+ },
+ {
+  "n": 64,
+  "lang": "ko",
+  "title": "“대법원장 탄핵해야지” 與의원에...이기인 “정신차리시라” 설전",
+  "baseline": "「大法院長は弾劾すべきだ」与野党議員…李在明「精神を引き締めよ」対決"
+ },
+ {
+  "n": 65,
+  "lang": "zh",
+  "title": "[兩岸] 冬天去哪兒了？12月中國罕見大回暖",
+  "baseline": "[两岸] 冬天どこへ行った？12月中国で珍しい大暖化"
+ },
+ {
+  "n": 66,
+  "lang": "ko",
+  "title": "외교차관, 아세안 사무총장에 \"양자관계 미래지향적 발전\"",
+  "baseline": "外務次官、ASEAN事務総長に「双方向関係の未来志向的発展」"
+ },
+ {
+  "n": 67,
+  "lang": "ko",
+  "title": "방중 김정은, G20 앞 북중 다지기부터…'핵인정' 요구 메시지",
+  "baseline": "訪中の金正恩、G20前北朝鮮・中国関係強化から…「核承認」要求メッセージ"
+ },
+ {
+  "n": 68,
+  "lang": "zh",
+  "title": "[政治] 「海鯤」交艦延宕滿一年 顧立雄重申：通過海測才動支後續艦預算",
+  "baseline": "[政治] 「海鯤」交艦遅延1年 顧立雄氏が再確認：海試を通じてから後続艦予算を動かす"
+ },
+ {
+  "n": 69,
+  "lang": "zh",
+  "title": "[國際] 克宮警告波蘭：勿擊落烏克蘭上空俄飛彈",
+  "baseline": "[国際] 克リムリンがポーランドに警告：ウクライナ上空のロシア飛行機を撃ち落とさないで"
+ },
+ {
+  "n": 70,
+  "lang": "zh",
+  "title": "[兩岸] 陳吉寧落馬 學者：海歸開明指標折損 習仰賴閩浙班底",
+  "baseline": "[两岸] 陳吉寧が落馬 学者：海帰開明指標折損 習氏が閩浙班底に依存"
+ },
+ {
+  "n": 71,
+  "lang": "zh",
+  "title": "[國際] 俄官媒記者遭美拘留 使館發出外交照會要求放人",
+  "baseline": "[国際] ロシア官報記者が米国に拘束 使館が外交照会を発し人質解放を求める"
+ },
+ {
+  "n": 72,
+  "lang": "zh",
+  "title": "中國發布軍機東海戰備巡航 聲稱回應日本侵權挑釁",
+  "baseline": "中国が軍機による東海戦備巡航を発表 聴取の「侵権的挑発」と称す"
+ },
+ {
+  "n": 73,
+  "lang": "zh",
+  "title": "[兩岸] 連國企也快撐不住！珠海華發負債逾2兆 恐成中國房市新地雷",
+  "baseline": "[两岸] 連国営企業も限界！珠海華發債務超過2兆円 恐い中国不動産市場新地雷"
+ },
+ {
+  "n": 74,
+  "lang": "zh",
+  "title": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+  "baseline": "議員が輝達とマイクロソフトと中国との秘密協議を暴露 承諾して关键技术を米国に移さない"
+ },
+ {
+  "n": 75,
+  "lang": "zh",
+  "title": "[政治] 網傳選務人員在選票寫字成廢票 查核中心：挪用美國謠言",
+  "baseline": "[政治] 網路上の選務員が選票に文字を書き込み廃票に至った　検証センター：アメリカの謠言を悪用した"
+ },
+ {
+  "n": 76,
+  "lang": "zh",
+  "title": "[兩岸] 梁文傑：台灣非深圳APEC重點 中方接機安排算合理",
+  "baseline": "[两岸] 梁文傑：台湾は深圳APECの重点ではない 中方の迎え入れの配慮は合理的"
+ },
+ {
+  "n": 77,
+  "lang": "zh",
+  "title": "[國際] 美參眾兩院《國防授權法案》草案 納三大措施打擊高階晶片流入中國",
+  "baseline": "[国際] 米参議院・下院『国防授權法案』案に3大措置、高級チップ流入中国を阻止"
+ },
+ {
+  "n": 78,
+  "lang": "zh",
+  "title": "台股開低摜破4萬點 跌破國安基金護盤前水準",
+  "baseline": "台湾株式市場下落し4万点を突破 跌破国家安保基金の守る水準"
+ },
+ {
+  "n": 79,
+  "lang": "ko",
+  "title": "\"韓정부 '지뢰 사과' 요구 이후 유엔사-북한군 대화 추진 무산\"",
+  "baseline": "\"韓国政府の『地雷謝罪』要請後 連合軍-朝鮮軍の対話推進が失敗\""
+ },
+ {
+  "n": 80,
+  "lang": "zh",
+  "title": "[國際] 韓國防股災 準備啟動護盤基金放寬庫藏股嚴管放空",
+  "baseline": "[国際] 韓国防株暴落 準備する護盤基金の運用を緩和し庫蔵株を厳格に規制"
+ },
+ {
+  "n": 81,
+  "lang": "ko",
+  "title": "靑 \"中, 北핵보유 인정 못할 것…침묵이 北에 대한 동의는 아냐\"",
+  "baseline": "青瓦台「中国・北朝鮮核保有を認められない…沈黙は北朝鮮に対する同意ではない」"
+ },
+ {
+  "n": 82,
+  "lang": "ko",
+  "title": "캄보디아, 유엔 대북 제재 위반 북한 화물 운송 선박 3척 압류",
+  "baseline": "カンボジア、国連対朝制裁違反の北朝鮮貨物輸送船3隻を押収"
+ },
+ {
+  "n": 83,
+  "lang": "ko",
+  "title": "[북한단신] 당 세포비서대회 참가자 강습·맹세모임",
+  "baseline": "【北朝鮮単信】党中央部党委員会大会参加者に対する強制教育・誓約集会"
+ },
+ {
+  "n": 84,
+  "lang": "ko",
+  "title": "與, 조희대 탄핵 추진단 꾸려 소추준비 속도…민생 부각 여론전도",
+  "baseline": "与党、趙希代の弾劾推進班編成…検察提起準備加速…民生問題の世論戦"
+ },
+ {
+  "n": 85,
+  "lang": "ko",
+  "title": "혁신, '曺탄핵안 내일 발의' 與에 \"본회의서 신속 의결해야\"",
+  "baseline": "革新、「曺文根の弾劾案 明日提出」与党に「本会議で迅速に採決すべき」"
+ },
+ {
+  "n": 86,
+  "lang": "ru",
+  "title": "From СOP28 to СOP31: How Hаs Uzbekistаn’s Climаte Diplomасy Chаnged?",
+  "baseline": "COP28からCOP31へ：ウズベキスタンの気候外交はどのように変化したか？"
+ }
+]
