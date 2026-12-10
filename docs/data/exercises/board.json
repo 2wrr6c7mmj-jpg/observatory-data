@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-09T13:07:28Z",
- "today": "2026-12-09",
+ "generated_utc": "2026-12-10T11:35:11Z",
+ "today": "2026-12-10",
  "days": 31,
  "counts": {
-  "event": 3,
+  "event": 2,
   "notice": 5,
   "forecast": 0
  },
@@ -23,7 +23,7 @@
    "start": "2026-11-01",
    "end": "2026-12-13",
    "lat": 34.91,
-   "lon": 119.38,
+   "lon": 119.42,
    "region": null,
    "notices": [
     {
@@ -124,6 +124,70 @@
      ],
      "text": "云航警177/26，黄海南部，11月2日至12月12日每日0500时至1830时，在34-55.500N 119-14.900E、34-55.500N 119-17.100E、34-52.800N 119-17.100E和34-52.800N 119-14.900E四点连线范围内以及34-56.696N 119-26.684E、34-56.404N 119-32.558E、34-54.583N 119-32.636E和34-53.606N 119-26.936E四点连线范围内进行军事活动，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8e756b9ca09b44949dc894d8417ce077.html",
+     "location": null
+    },
+    {
+     "key": "maritime:LYG185/2026",
+     "id": "LYG185/2026",
+     "issuer": "連雲港海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-12-10T08:00:00Z",
+     "end_utc": "2026-12-10T13:00:00Z",
+     "polygons": [
+      [
+       [
+        34.9348,
+        119.4175
+       ],
+       [
+        34.9348,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4175
+       ]
+      ]
+     ],
+     "text": "LYG185/26 SOUTH YELLOW SEA MILITARY ACTIVITIES IN AREA BOUNDED BY THE LINES JOINING 34-56.09N 119-25.05E，34-56.09N 119-29.02E，34-53.08N 119-29.02E AND 34-53.08N 119-25.05E 100800UTC TO 101300UTC DEC. ENTERING PROHIBITED. LIANYUNGANG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/eb970fab0e807cc3.html",
+     "location": null
+    },
+    {
+     "key": "maritime:云航警210/2026",
+     "id": "云航警210/2026",
+     "issuer": "連雲港海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-12-10T08:00:00Z",
+     "end_utc": "2026-12-10T13:00:00Z",
+     "polygons": [
+      [
+       [
+        34.9348,
+        119.4175
+       ],
+       [
+        34.9348,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4175
+       ]
+      ]
+     ],
+     "text": "云航警210/26，黄海南部，12月10日1600时至2100时，在34-56.09N 119-25.05E、34-56.09N 119-29.02E、34-53.08N 119-29.02E和34-53.08N 119-25.05E诸点连线范围内进行军事活动，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/652c449b8b8641f5aec25612d188c436.html",
      "location": null
     }
    ]
@@ -331,38 +395,74 @@
      "location": "RPLB"
     },
     {
-     "key": "aviation:B5790/26",
-     "id": "B5790/26",
+     "key": "aviation:B6485/26",
+     "id": "B6485/26",
      "issuer": "RPHI",
      "country": "PH",
      "category": "exercise",
-     "start_utc": "2026-12-03T16:00:00Z",
-     "end_utc": "2026-12-09T15:59:00Z",
+     "start_utc": "2026-12-10T23:00:00Z",
+     "end_utc": "2026-12-12T08:00:00Z",
      "polygons": [
       [
        [
-        15.9167,
-        118.5
+        13.5361,
+        120.0476
        ],
        [
-        15.9167,
-        119.4333
+        13.2503,
+        120.2288
        ],
        [
-        14.4333,
-        119.6833
+        12.2799,
+        119.7083
        ],
        [
-        14.4333,
-        118.5
+        12.9599,
+        119.2577
        ],
        [
-        15.9167,
-        118.5
+        13.5361,
+        120.0476
        ]
       ]
      ],
-     "text": "B5790/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/060/1510N11906E058\r\nA) RPHI B) 2612031600 C) 2612091559\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n155500N 1183000E -\r\n155500N 1192600E -\r\n142600N 1194100E -\r\n142600N 1183000E -\r\n155500N 1183000E\r\n(40NM EAST OF BAJO DE MASINLOC EXLUDING IMTA-1 AND IMTA-1C)\r\nF) SFC G) 6000FT AMSL",
+     "text": "B6485/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /000/260/1254N11953E040\r\nA) RPHI B) 2612102300 C) 2612120800\r\nD) 2300-0800\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n133209.96N 1200251.18E - \r\n131501.08N 1201343.62E - \r\n121647.46N 1194229.76E -\r\n125735.76N 1191527.72E -\r\n133209.96N 1200251.18E\r\n(17NM WEST OF PALUAN, OCCIDENTAL MINDORO).\r\nF) SFC G) FL260",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
+    },
+    {
+     "key": "aviation:B6486/26",
+     "id": "B6486/26",
+     "issuer": "RPHI",
+     "country": "PH",
+     "category": "exercise",
+     "start_utc": "2026-12-10T23:00:00Z",
+     "end_utc": "2026-12-12T08:00:00Z",
+     "polygons": [
+      [
+       [
+        11.7997,
+        120.9566
+       ],
+       [
+        10.6876,
+        121.1479
+       ],
+       [
+        10.5056,
+        120.5707
+       ],
+       [
+        11.5097,
+        120.1034
+       ],
+       [
+        11.7997,
+        120.9566
+       ]
+      ]
+     ],
+     "text": "B6486/26 NOTAMN\r\nQ) RPHI/QWELW/IV/BO /W /190/260/1110N12042E042\r\nA) RPHI B) 2612102300 C) 2612120800\r\nD) 2300-0800\r\nE) MIL EXER WILL TAKE PLACE WI:\r\n114759.10N 1205723.64E -\r\n104115.30N 1210852.56E - \r\n103020.22N 1203414.58E -\r\n113035.04N 1200612.30E -\r\n114759.10N 1205723.64E\r\n(26NM SOUTHWEST OF CORON, PALAWAN).\r\nF) FL190 G) FL260",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RPHI"
     },
@@ -455,46 +555,6 @@
       ]
      ],
      "text": "B4776/26 NOTAMN\r\nQ) RPHI/QRRCH/IV/BO /W /000/080/1353N12110E012\r\nA) RPHI B) 2610010000 C) 2612312359\r\nE) RP-R72 HR OF OPS CHANGED TO: H24.\r\nF) SFC G) 8000FT AMSL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    },
-    {
-     "key": "aviation:B5330/26",
-     "id": "B5330/26",
-     "issuer": "RPHI",
-     "country": "PH",
-     "category": "danger_area",
-     "start_utc": "2026-10-13T22:00:00Z",
-     "end_utc": "2026-12-31T16:00:00Z",
-     "polygons": [
-      [
-       [
-        10.5056,
-        124.3714
-       ],
-       [
-        10.8386,
-        125.0547
-       ],
-       [
-        10.2206,
-        125.1731
-       ],
-       [
-        10.2856,
-        124.4147
-       ],
-       [
-        10.5056,
-        124.3714
-       ],
-       [
-        10.5056,
-        124.3714
-       ]
-      ]
-     ],
-     "text": "B5330/26 NOTAMN\r\nQ) RPHI/QRACA/IV/NBO/W /060/240/1028N12449E027\r\nA) RPHI B) 2610132200 C) 2612311600\r\nD) 2200-1600\r\nE) RP-T16 ACT.\r\nF) 6000FT AMSL G) FL240",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RPHI"
     }
@@ -944,37 +1004,6 @@
      "location": null
     }
    ]
-  },
-  {
-   "id": "event:3f584d6c864926a5",
-   "kind": "event",
-   "name": "金龙-2026",
-   "countries": [
-    "中国",
-    "カンボジア"
-   ],
-   "start": "2026-12-09",
-   "end": "2026-12-09",
-   "lat": 34.0,
-   "lon": 110.0,
-   "region": "中国本土",
-   "confidence": "高",
-   "confidenceBasis": "公式：中国国防部 军事行动（実施国の発表）",
-   "content": "陸空方向実兵総合演習を実施",
-   "forces": "中柬参演兵力",
-   "sources": [
-    {
-     "url": "http://www.mod.gov.cn/gfbw/jsxd/ly/16504884.html",
-     "title": "中柬“金龙-2026”联合演习落下帷幕",
-     "titleJa": "中柬“金龙-2026”联合演习落下帷幕",
-     "source": "cn-mod",
-     "sourceName": "中国国防部 军事行动",
-     "kind": "公式",
-     "publishedAt": 1796774400000
-    }
-   ],
-   "notices": [],
-   "event_id": "3f584d6c864926a5"
   },
   {
    "id": "notice:maritime:鲁航警1069/2026",
