@@ -26,6 +26,11 @@ def _site(sid):
     return next(s for s in run.load_sites() if s["id"] == sid)
 
 
+def _qgz_v2():
+    """QGZ as it was when QGZ-land-v2 was made (v1's range; the range went east to 120.032E with v3, 2026-12-11)."""
+    return {**_site("QGZ"), "bbox": [119.955, 35.7, 120.01, 35.745], "mask_version": 2}
+
+
 def _old_zdh(site):
     sc = [dict(x) for x in site["sectors"]]
     a1 = sc[0]
@@ -97,9 +102,11 @@ class QgzLandFixTest(unittest.TestCase):
         self.assertEqual(fx["Q1"]["polygon"][:-1], self.Q1)
         self.assertTrue(fx["Q5"]["whole_regions"])
         self.assertEqual(osm_mask.load_land_fix("ZJG", 9), [])
+        # v3 (2026-12-11, the range east to 120.032E): Q5 was a pocket at the old east edge, now open sea
+        self.assertEqual([f["id"] for f in osm_mask.load_land_fix("QGZ", 3)], ["Q1"])
 
     def test_v2_is_v1_plus_fix(self):
-        q = _site("QGZ")
+        q = _qgz_v2()
         g = Grid.for_site(q)
         v1, m1 = run.load_mask("QGZ", 1)
         v2, m2 = run.load_mask("QGZ", 2)
@@ -118,16 +125,18 @@ class QgzLandFixTest(unittest.TestCase):
         self.assertEqual(int(q1.sum()), 169)
         q5 = ~q1
         self.assertTrue(((lon[q5] >= 120.0092) & (lon[q5] <= 120.0100) & (lat[q5] >= 35.7316) & (lat[q5] <= 35.7337)).all())
-        # Q1 lies in sector A2, Q5 in B
-        secs = run.site_sectors(q)
+        # Q1 lies in sector A2, Q5 in B (v1's sectors)
+        secs = run.site_sectors({**q, "sectors": [c for c in q["sectors"] if c["id"] != "A3"]})
         self.assertEqual({fsectors.sector_of(secs, float(a), float(b)) for a, b in zip(lon[q1], lat[q1])}, {"A2"})
         self.assertEqual({fsectors.sector_of(secs, float(a), float(b)) for a, b in zip(lon[q5], lat[q5])}, {"B"})
 
-    def test_v2_not_used_yet(self):
-        """QGZ stays on v1 until the baselines (ro69, ro171) are rebuilt on v2 (another PR, PU)."""
+    def test_v2_never_used(self):
+        """QGZ went from v1 to v3 (2026-12-11, the range east to 120.032E, with Q1): v2 was never used."""
         q = _site("QGZ")
-        self.assertEqual((q["mask_version"], run.mask_tag(q)), (1, "QGZ-land-v1"))
+        self.assertEqual((q["mask_version"], run.mask_tag(q)), (3, "QGZ-land-v3"))
         self.assertFalse((ROOT / "sat" / "baselines" / "QGZ-land-v2").exists())
+        m3 = run.load_mask("QGZ", 3)[1]
+        self.assertEqual((m3["bbox"], m3["land_fix"]), ([119.955, 35.7, 120.032, 35.745], [{"id": "Q1", "pixels": 170}]))
         hits = []
         for p in list((ROOT / "sat").rglob("*")) + list((ROOT / ".github").rglob("*")):
             if p.is_file() and p.suffix in (".py", ".json", ".yml", ".geojson") and p.name != "QGZ-land-v2.json":
@@ -158,7 +167,7 @@ class QgzLandFixTest(unittest.TestCase):
         _, info = osm_mask.build_mask(g, {"elements": []}, [{"id": "a", "polygon": poly}])
         self.assertEqual(info["land_fix"], [{"id": "a", "pixels": 9}])
         # --from-version reproduces the committed v2 without Overpass (same pixels)
-        q = _site("QGZ")
+        q = _qgz_v2()
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             for name in ("QGZ-land-v1.png", "QGZ-land-v1.json", "QGZ-land-fix.geojson"):

@@ -69,7 +69,7 @@
  },
  "sites": {
   "ZJG": {
-   "lines_version": "ZJG-quay-v1",
+   "lines_version": "ZJG-quay-v2",
    "zones": [
     {
      "id": "P1",
@@ -125,7 +125,7 @@
    }
   },
   "SYL": {
-   "lines_version": "SYL-quay-v2",
+   "lines_version": "SYL-quay-v3",
    "status": "provisional",
    "zones": [
     {
@@ -171,11 +171,14 @@
      "name": "東岸の短い桟橋 E1〜E3（約 250 m）",
      "ways": [
       839204443,
-      839204444
+      839204444,
+      1578280623,
+      1578280624,
+      1578280625
      ],
      "type": "medium",
      "conf": "未確認",
-     "note": "原潜用の可能性（NMF の推測）。確かめられたら submarine にする。OSM の線は E3 付近の 839204443・839204444 だけで、E1・E2 の OSM の線は無い（数えられない）"
+     "note": "原潜用の可能性（NMF の推測）。確かめられたら submarine にする。OSM の線は E3 付近の 839204443・839204444 だけで、E1・E2 の OSM の線は無い（数えられない）。2026-12-11（岸壁の洗い直しその 2）：区画 A3 の面の桟橋 3 本（OSM way 1578280623・1578280624・1578280625、SYL-quay-v3 で足した）を足した"
     }
    ],
    "default": {
@@ -250,7 +253,7 @@
    "note": "2部の調査（プロジェクト doc『調査_4港の艦種の重みと区画』 §5.2、2026-10-31）。way ごとの桟橋の型。潜水艦トンネルの入口は座標の公開の出典が無く、見えない所として後で blind に書く（設計 §7-2）。型の倍率は変えていない"
   },
   "QGZ": {
-   "lines_version": "QGZ-quay-v1",
+   "lines_version": "QGZ-quay-v2",
    "status": "provisional",
    "zones": [
     {

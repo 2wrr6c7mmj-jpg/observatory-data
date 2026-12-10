@@ -253,16 +253,20 @@ class RecountTest(unittest.TestCase):
         root = Path(__file__).resolve().parent.parent / "docs" / "data" / "sat"
         rv = json.loads((root / "labels" / "SYL" / "review.json").read_text(encoding="utf-8"))
         day = rv["days"][0]
+        # SYL-land-v3 (2026-12-11): OSM now draws the whole of the comb piers F1-F5, so the mask has them as structures and
+        # one side of the drawn lines -1, -4, -5 (S2 eye estimate, +-30 m) and of 1565313937 lies on the pier: no water there
+        drop = {"-1:L:00", "-4:L:00", "-4:L:02", "-5:L:00", "1565313937:R:01"}
+        kept = [x for x in rv["sections"] if x["id"] not in drop]
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             out = d / "out"
             (out / "labels" / "SYL").mkdir(parents=True)
             (out / "labels" / "SYL" / "review.json").write_text(json.dumps({"days": [day], "sections": rv["sections"]}))
-            sec = rv["sections"][0]["id"]
+            sec = kept[0]["id"]
             (out / "labels" / "SYL-s2-answers.csv").write_text(
                 "site_id,section_id,date,verified,verified_occupied,verified_c,verified_color,verified_by,verified_note\n"
                 f"SYL,{sec},{day['date']},1,0,0,,owner,\n"
-                f"SYL,{rv['sections'][1]['id']},{day['date']},0,,,,owner,\n")
+                f"SYL,{kept[1]['id']},{day['date']},0,,,,owner,\n")
             g = Grid.for_site(site)
             acq = day["s1_near"][0]["acquired_utc"]
             r.save(r.raw_path(d / "raw", "SYL", acq), np.full((g.height, g.width), -20.0), np.full((g.height, g.width), -27.0),
@@ -276,13 +280,13 @@ class RecountTest(unittest.TestCase):
             summ = json.loads(buf.getvalue())["match"][0]
             rows = list(csv.DictReader((out / "labels" / "SYL-s2-s1-match.csv").read_text(encoding="utf-8").splitlines()))
             self.assertEqual(list(rows[0].keys()), s2_labels.PORT_MATCH_FIELDS)
-            self.assertEqual(len(rows), len(rv["sections"]))
+            self.assertEqual({x["section_id"] for x in rows}, {x["id"] for x in kept})
             self.assertEqual(summ["scenes"], [acq])
             byid = {x["section_id"]: x for x in rows}
             self.assertEqual((byid[sec]["s2_status"], byid[sec]["s2_occupied"], byid[sec]["s1_occupied"]), ("owner", "0", "0"))
             self.assertEqual(byid[sec]["agree"], "1")
-            self.assertEqual(byid[rv["sections"][1]["id"]]["s2_occupied"], "")   # cannot judge: blank
-            self.assertEqual(byid[rv["sections"][2]["id"]]["s2_status"], "")     # not answered
+            self.assertEqual(byid[kept[1]["id"]]["s2_occupied"], "")   # cannot judge: blank
+            self.assertEqual(byid[kept[2]["id"]]["s2_status"], "")     # not answered
             self.assertTrue((out / "labels" / "SYL" / "s1_recount_match.json").exists())
 
     def test_month_left(self):

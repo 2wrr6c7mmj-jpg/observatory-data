@@ -2,7 +2,7 @@
  "site": "SYL",
  "name": "三亜・楡林（楡林海軍基地）",
  "version": "naval-1",
- "lines_version": "SYL-quay-v2",
+ "lines_version": "SYL-quay-v3",
  "default": "unknown",
  "built_utc": "2026-11-03T06:49:58Z",
  "osm_base": "2026-11-03T06:28:04Z",
@@ -3772,7 +3772,8 @@
    "why": "OSM の海軍の区域の岸壁。OSM では海岸線だけで、berth-1 の着く線に入っていなかった",
    "basis": [
     "OSM way/894654964（landuse=military・military=naval_base）の外形から 25 m 以内の海岸線（約 1429 m、範囲内）",
-    "溫約瑟の地図 wen-0001「三亞綜合保障基地」"
+    "溫約瑟の地図 wen-0001「三亞綜合保障基地」",
+    "2026-12-11（岸壁の洗い直しその 2）：範囲を南へ 18.180N に広げ SYL-land-v3 にしたら、大突堤の南面（区間 L:70〜L:72、hires-1 の旧 L:81 で W：灰色の艦 2018・2023-02・2024-12・2026-01）と北面の東端（L:65）の中点が外形から 25〜35 m になり外れたので、buffer_m を 25 から 38 にした（1部の審査、PR #246）。根元の岸（L:64、外形から約 39 m、高解像度の判読なし）は入らない"
    ],
    "part": {
     "polygon": [
@@ -3805,11 +3806,56 @@
       18.184528
      ]
     ],
-    "buffer_m": 25.0,
+    "buffer_m": 38.0,
     "osm": "way/894654964"
    },
    "added": true,
    "fixed": true
+  },
+  {
+   "way": 1578280623,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "区画 A3 の東岸の短い桟橋 E1〜E3（約 250〜280 m の面の桟橋）。OSM の海軍の区域 way/894654960 の脇",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1578280623（SYL-quay-v3 で足した線）",
+    "区画 A3 の設定（2部 10-31：東岸の短い桟橋 E1〜E3、約 250 m×3 本）と OSM の形が合う",
+    "艦の着いた記録は無い。着かない面（連絡橋）は次の高解像度の判読で berth false に",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1578280624,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "区画 A3 の東岸の短い桟橋 E1〜E3（約 250〜280 m の面の桟橋）。OSM の海軍の区域 way/894654960 の脇",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1578280624（SYL-quay-v3 で足した線）",
+    "区画 A3 の設定（2部 10-31：東岸の短い桟橋 E1〜E3、約 250 m×3 本）と OSM の形が合う",
+    "艦の着いた記録は無い。着かない面（連絡橋）は次の高解像度の判読で berth false に",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1578280625,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "区画 A3 の東岸の短い桟橋 E1〜E3（約 250〜280 m の面の桟橋）。OSM の海軍の区域 way/894654960 の脇",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1578280625（SYL-quay-v3 で足した線）",
+    "区画 A3 の設定（2部 10-31：東岸の短い桟橋 E1〜E3、約 250 m×3 本）と OSM の形が合う",
+    "艦の着いた記録は無い。着かない面（連絡橋）は次の高解像度の判読で berth false に",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
   }
  ],
  "hires": {

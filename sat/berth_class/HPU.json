@@ -2,7 +2,7 @@
  "site": "HPU",
  "name": "広州・黄埔（護衛艦第 17 支隊）",
  "version": "naval-1",
- "lines_version": "HPU-quay-v1",
+ "lines_version": "HPU-quay-v2",
  "default": "unknown",
  "built_utc": "2026-11-11T23:13:26Z",
  "osm_base": "2026-11-11T22:45:50Z",
@@ -232,6 +232,134 @@
     "OSM way/469207123「中国人民解放军海军海军4801工厂」（landuse=military・man_made=works）に含まれる",
     "溫約瑟の地図 wen-0011「廣州水警區」まで 473 m",
     "区画 A1（role naval）"
+   ]
+  },
+  {
+   "way": 1309470488,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "基地の北西の軍の区域（OSM way/1312997001・1312997002）の桟橋",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1309470488（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "隣の浮き桟橋 947993213・947993214 は hires-1 で W（フリゲート級 100〜130 m、2015〜2022）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A2（role naval）"
+   ]
+  },
+  {
+   "way": 1309470489,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "基地の北西の軍の区域（OSM way/1312997001・1312997002）の桟橋",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1309470489（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "隣の浮き桟橋 947993213・947993214 は hires-1 で W（フリゲート級 100〜130 m、2015〜2022）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A2（role naval）"
+   ]
+  },
+  {
+   "way": 947993211,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "基地の北西の軍の区域（OSM way/1312997001・1312997002）の桟橋",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/947993211（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "隣の浮き桟橋 947993213・947993214 は hires-1 で W（フリゲート級 100〜130 m、2015〜2022）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A2（role naval）"
+   ]
+  },
+  {
+   "way": 947993212,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "基地の北西の軍の区域（OSM way/1312997001・1312997002）の桟橋",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/947993212（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "隣の浮き桟橋 947993213・947993214 は hires-1 で W（フリゲート級 100〜130 m、2015〜2022）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A2（role naval）"
+   ]
+  },
+  {
+   "way": 807559314,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "西の黄埔文冲の長洲廠区（造船所）の岸の小桟橋。新造・艤装の船は配属ではないので数えない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/807559314（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）：文冲の造船所は unknown のまま"
+   ]
+  },
+  {
+   "way": 807559315,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "西の黄埔文冲の長洲廠区（造船所）の岸の小桟橋。新造・艤装の船は配属ではないので数えない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/807559315（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）：文冲の造船所は unknown のまま"
+   ]
+  },
+  {
+   "way": 807562927,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "西の黄埔文冲の長洲廠区（造船所）の岸の小桟橋。新造・艤装の船は配属ではないので数えない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/807562927（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）：文冲の造船所は unknown のまま"
+   ]
+  },
+  {
+   "way": 807562928,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "西の黄埔文冲の長洲廠区（造船所）の岸の小桟橋。新造・艤装の船は配属ではないので数えない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/807562928（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）：文冲の造船所は unknown のまま"
+   ]
+  },
+  {
+   "way": 807562930,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "西の黄埔文冲の長洲廠区（造船所）の岸の小桟橋。新造・艤装の船は配属ではないので数えない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/807562930（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）：文冲の造船所は unknown のまま"
+   ]
+  },
+  {
+   "way": 807562931,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "西の黄埔文冲の長洲廠区（造船所）の岸の小桟橋。新造・艤装の船は配属ではないので数えない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/807562931（HPU-quay-v2 で範囲を西へ 113.402E に広げて入った線）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）：文冲の造船所は unknown のまま"
    ]
   }
  ],

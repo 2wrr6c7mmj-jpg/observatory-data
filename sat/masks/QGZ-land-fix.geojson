@@ -49,6 +49,8 @@
     "id": "Q5",
     "name": "範囲の東の端で海岸線の出入りにできた小さな袋（v1 の領域 3、B）",
     "since_mask_version": 2,
+    "until_mask_version": 2,
+    "until_note": "QGZ-land-v3（2026-12-11）で範囲を東へ 120.032E まで広げたので、袋は外洋につながる（v3 には使わない）",
     "whole_regions": true,
     "max_pixels": 200,
     "source": "2部 情報部の検品（mask-check-qgz-zdh §2.2、2026-10-31）。Sentinel-2 L2A 自然色（主に 2026-09-22・2026-04-05・2025-11-01、probe/ports-s2ext-ops3 4cfa9a5）との重ね合わせ。Contains modified Copernicus Sentinel data 2026。v1 では水（行 126〜147・列 491〜497、90 画素）。CFAR の検出は 0"

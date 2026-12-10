@@ -68,6 +68,14 @@ class TrialFileTest(unittest.TestCase):
         texts = [(ROOT / "sat" / "berths.json").read_text(encoding="utf-8")]
         texts += [p.read_text(encoding="utf-8") for p in sorted((ROOT / "sat" / "berth_class").glob("*.json"))]
         texts += [(OUT / "labels" / s / "review.json").read_text(encoding="utf-8") for s in ("QGZ", "XSN")]
+        # berth-review-1211 その 2 (2026-12-11): QGZ's range now reaches the new piers east of the carrier pier, so their ways
+        # are in sat/berth_class/QGZ.json, but only as class unknown (never counted until S2 shows a warship there)
+        q = json.loads((ROOT / "sat" / "berth_class" / "QGZ.json").read_text(encoding="utf-8"))
+        for e in q["lines"]:
+            if e["way"] in (1564919265, 1564919266):
+                self.assertEqual((e["class"], e.get("added")), ("unknown", None), e["way"])
+        texts[1:1 + len(list((ROOT / "sat" / "berth_class").glob("*.json")))] = [
+            p.read_text(encoding="utf-8") for p in sorted((ROOT / "sat" / "berth_class").glob("*.json")) if p.name != "QGZ.json"]
         for t in texts:
             for w in ("1564919265", "1564919266", "XSN-W-L"):
                 self.assertNotIn(w, t)
