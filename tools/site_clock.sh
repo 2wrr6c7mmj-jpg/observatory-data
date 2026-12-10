@@ -6,9 +6,9 @@
 # job that hands over to the next run when it ends (see site-clock.yml).
 #
 # The tokens are not in this script's environment (site-clock.yml): PUSH_TOKEN_FILE and
-# UPKEEP_TOKEN_FILE name files (mode 600, in RUNNER_TEMP) that only tools/push_retry.sh and
-# tools/site_upkeep.sh read, when they need them. The translation runs as the same user and could read
-# the files too; what this avoids is handing the tokens to every child process through the environment
+# UPKEEP_TOKEN_FILE name files (mode 600, in RUNNER_TEMP) that only tools/push_retry.sh,
+# tools/site_upkeep.sh and the translation (UPKEEP_TOKEN_FILE, to hand translations to the site) read, when
+# they need them; what this avoids is handing the tokens to every child process through the environment
 # (the model server itself runs in a container that sees only the model, tools/llama_server.sh).
 #
 # Exit 1 (a red run, and site-clock.yml then does not hand over; the schedule restarts the chain) when
@@ -55,11 +55,41 @@ site_upkeep_version() {
 
 translate() {
   mkdir -p docs/data/translations
-  python -m translate.headlines --model "$MODEL" --minutes "$TRANSLATE_MINUTES" || return 1
+  local push=--push
+  [ "${quick_off:-false}" = true ] && push=   # the site does not hand out its headlines: read /api/feeds
+  python -m translate.headlines --model "$MODEL" --minutes "$TRANSLATE_MINUTES" $push || return 1
   git add docs/data/translations
   git diff --cached --quiet && return 0
   git commit -q -m "データ更新: 見出しの翻訳 ($(date -u +%Y-%m-%dT%H:%MZ))"
   bash "$here/push_retry.sh" --tries 3 --reset-on-fail --title "site clock"
+}
+
+# Right after each upkeep round (which collects), the new headlines are translated and handed to the site
+# (translate.headlines --push: GET and POST /api/maintenance/translations with the upkeep token), then a short
+# upkeep round rebuilds the news feed, so a headline is shown in Japanese minutes after it was collected. The
+# files are only written here; translate() commits them every hour (a push every 10 minutes would start a
+# GitHub Pages build each time). A failed quick round is only counted (the hourly round and the site's
+# 30-minute pull from Pages stay as before).
+QUICK_MINUTES=${QUICK_MINUTES:-6}
+QUICK_STEPS=${QUICK_STEPS:-6}
+# Stopped for the rest of the run when the site refuses (exit 4: 401/403/404, no UPKEEP_TOKEN on the site or another
+# value), with one warning. A passing failure (exit 3: network, 5xx) is only counted and the next round tries again.
+quick_rounds=0; quick_fails=0; quick_off=false
+translate_quick() {
+  [ "$quick_off" = false ] && [ -n "${UPKEEP_TOKEN_FILE:-}" ] && [ -s "$UPKEEP_TOKEN_FILE" ] || return 0
+  mkdir -p docs/data/translations
+  local out rc
+  out=$(python -m translate.headlines --model "$MODEL" --minutes "$QUICK_MINUTES" --push --site-only 2>&1); rc=$?
+  if [ $rc = 4 ]; then
+    quick_off=true
+    printf '%s\n' "$out" | grep '^::warning' || true
+    echo "::warning title=site clock::サイトが未訳の見出しの受け渡しを断った（上の警告。401/403/404 なら UPKEEP_TOKEN が両側で揃っているか、宛先違いなら SITE）: 取得直後の翻訳を止め、1 時間ごとの翻訳だけにする"
+    return 0
+  fi
+  printf '%s\n' "$out" | sed 's/^::notice title=translate::/quick translate: /'
+  if [ $rc != 0 ]; then quick_fails=$((quick_fails+1)); return 0; fi
+  quick_rounds=$((quick_rounds+1))
+  case "$out" in *'saved by the site '[1-9]*) sleep 5; upkeep "$QUICK_STEPS" >/dev/null || true ;; esac
 }
 
 # Start a workflow of this repository on main (workflow_dispatch) with the push token: echo the HTTP code (204 = started).
@@ -148,7 +178,7 @@ while :; do
     fi
     if [ "$steps" -gt 0 ]; then
       upkeep "$steps"; rc=$?
-      if [ $rc = 0 ]; then upkeeps=$((upkeeps+1))
+      if [ $rc = 0 ]; then upkeeps=$((upkeeps+1)); [ "$version" -ge 2 ] && translate_quick
       else
         fails=$((fails+1)); upkeep_fails=$((upkeep_fails+1))
         [ $rc = 3 ] && upkeep_denied=true
@@ -179,7 +209,7 @@ while :; do
   fi
   sleep "${TICK:-30}"
 done
-echo "::notice title=site clock::upkeep $upkeeps ok / $upkeep_fails failed, translation $translations, jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)"
+echo "::notice title=site clock::upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)"
 ok=true
 [ "$upkeep_denied" = true ] && { echo "::error title=site clock::/api/maintenance がトークンを拒否した（Secret UPKEEP_TOKEN をサイト側の値と合わせる）"; ok=false; }
 [ $((upkeep_fails * 2)) -gt $((upkeeps + upkeep_fails)) ] && { echo "::error title=site clock::背景更新が $((upkeeps + upkeep_fails)) 回中 $upkeep_fails 回失敗"; ok=false; }

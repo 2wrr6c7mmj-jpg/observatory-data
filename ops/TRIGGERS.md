@@ -40,6 +40,7 @@ flowchart LR
   end
   subgraph observatory_watch["observatory-watch"]
     ow_api_maintenance["ow/api-maintenance"]
+    ow_api_translations["ow/api-translations"]
   end
   subgraph external["external"]
     claude_briefing["claude/briefing"]
@@ -50,6 +51,7 @@ flowchart LR
   od_site_clock -->|dispatch bot| od_exercises
   od_site_clock -->|dispatch bot| od_site_clock
   od_site_clock ==>|呼ぶ| ow_api_maintenance
+  od_site_clock ==>|呼ぶ| ow_api_translations
   od_site_upkeep ==>|呼ぶ| ow_api_maintenance
   od_jso_update -->|dispatch bot| od_proto
   od_jso_update -->|dispatch bot| od_estimates
@@ -97,7 +99,7 @@ flowchart LR
 
 | ノード | ファイル・name | 起動 | 起こされる | 起こすもの | 待ち合わせ・timeout | 読む | 書く | 監視 | 試験の門 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| od/site-clock | `site-clock.yml`<br>Site clock | dispatch [main]<br>schedule `41 */3 * * *` [fallback] | od/site-clock（GITHUB_TOKEN） | od/jso-update（dispatch・GITHUB_TOKEN）<br>od/notam-military（dispatch・GITHUB_TOKEN）<br>od/exercises（dispatch・GITHUB_TOKEN）<br>od/site-clock（dispatch・GITHUB_TOKEN）<br>od/exercises（wr）<br>ow/api-maintenance（呼ぶ） | site-clock<br>355 分 | https://observatory-watch.pages.dev/api/status<br>https://observatory-watch.pages.dev/api/feeds<br>https://observatory-watch.pages.dev/api/maintenance<br>od:docs/data/notam/meta.json<br>od:docs/data/exercises/status.json | docs/data/translations/ | health.py（workflow_dispatch・schedule） | tests.test_translate_headlines |
+| od/site-clock | `site-clock.yml`<br>Site clock | dispatch [main]<br>schedule `41 */3 * * *` [fallback] | od/site-clock（GITHUB_TOKEN） | od/jso-update（dispatch・GITHUB_TOKEN）<br>od/notam-military（dispatch・GITHUB_TOKEN）<br>od/exercises（dispatch・GITHUB_TOKEN）<br>od/site-clock（dispatch・GITHUB_TOKEN）<br>od/exercises（wr）<br>ow/api-maintenance（呼ぶ）<br>ow/api-translations（呼ぶ） | site-clock<br>355 分 | https://observatory-watch.pages.dev/api/status<br>https://observatory-watch.pages.dev/api/feeds<br>https://observatory-watch.pages.dev/api/maintenance<br>https://observatory-watch.pages.dev/api/maintenance/translations<br>od:docs/data/notam/meta.json<br>od:docs/data/exercises/status.json | docs/data/translations/ | health.py（workflow_dispatch・schedule） | tests.test_translate_headlines |
 | od/site-upkeep | `site-upkeep.yml`<br>Site upkeep clock | schedule `7 1-23/3 * * *`<br>dispatch | — | ow/api-maintenance（呼ぶ） | site-upkeep-clock<br>15 分 | https://observatory-watch.pages.dev/api/maintenance | — | health.py（schedule） | — |
 | od/jso-update | `jso-update.yml`<br>Collect JSO transits | push（branches `probe/jso-update`）<br>schedule `17 3,12 * * *` [fallback]<br>dispatch [main] | od/site-clock（GITHUB_TOKEN） | od/proto（dispatch・GITHUB_TOKEN）<br>od/estimates（dispatch・GITHUB_TOKEN）<br>od/proto（wr）<br>od/proto（push）<br>od/ew（wr） | collect<br>20 分 | https://www.mod.go.jp/js/ | jso/source/updates.jsonl<br>docs/data/jso/ | health.py（workflow_dispatch） | unittest discover |
 | od/notam-military | `notam-military.yml`<br>NOTAM military notices (East Asia) | schedule `50 1-23/2 * * *` [main]<br>dispatch | od/site-clock（GITHUB_TOKEN） | od/proto（dispatch・GITHUB_TOKEN）<br>od/proto（push） | notam-military<br>15 分 | https://notam-watch.pages.dev/data/manifest.json | docs/data/notam/<br>docs/data/launches/notices.json<br>docs/data/launches/events.json<br>docs/data/launches/zones.json | health.py（workflow_dispatch・schedule） | notam/*.test.mjs<br>tests.test_launch_zones<br>tests.test_launches |
@@ -175,6 +177,7 @@ flowchart LR
 | ow/publish |  | push（branches `main`）<br>pull_request<br>dispatch | — | — | 20 分 | 両非公開リポジトリの Actions の使用分数 | site:https://observatory-watch.pages.dev/ | — | — |
 | ow/screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/<br>https://2wrr6c7mmj-jpg.github.io/observatory-data/data/translations/headlines-ja.json<br>同じサイトの /api/feeds・/api/naval・/api/exercises | — | — | — |
 | ow/api-maintenance | pages-function | — | — | — | — | 各報道源 | D1:報道・演習・艦艇（/api/feeds・/api/exercises・/api/naval が読む） | — | — |
+| ow/api-translations | pages-function | — | — | — | — | — | D1:見出しの日本語訳（japanese_texts・public_records） | — | — |
 | ow/feed-timer | cloudflare-cron | — | — | — | — | — | — | — | — |
 
 ## 外の起動（リポジトリに設定が無いもの）
