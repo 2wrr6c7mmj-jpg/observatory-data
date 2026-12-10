@@ -61,7 +61,6 @@
   "LYG": {"naval_since": "2026-10-01", "naval_since_note": "2026-11-12 に加えた港：naval-1 を初回の 30 日さかのぼりの撮影（2026-10 中旬〜）から効かせる（区分の設定 sat/berth_class は最初からある）", "coastline": [], "exclude_ways": []},
   "JMN": {"naval_since": "2026-10-01", "naval_since_note": "2026-11-12 に加えた港：naval-1 を初回の 30 日さかのぼりの撮影（2026-10 中旬〜）から効かせる（区分の設定 sat/berth_class は最初からある）", "coastline": [], "exclude_ways": []},
   "HPU": {"naval_since": "2026-10-01", "naval_since_note": "2026-11-12 に加えた港：naval-1 を初回の 30 日さかのぼりの撮影（2026-10 中旬〜）から効かせる（区分の設定 sat/berth_class は最初からある）", "coastline": [], "exclude_ways": []},
-  "WHI": {"naval_since": "2026-10-01", "naval_since_note": "2026-11-12 に加えた港：naval-1 を初回の 30 日さかのぼりの撮影（2026-10 中旬〜）から効かせる（区分の設定 sat/berth_class は最初からある）", "coastline": [], "exclude_ways": []},
-  "SLP": {"coastline": [{"way": 14125006, "sector": "A4", "note": "龍坡半島の北西の長い岸壁（約 800 m、区画 A4）。OSM では海岸線だけ（2026-12-11、berth-review-1211）"}], "exclude_ways": []}
+  "WHI": {"naval_since": "2026-10-01", "naval_since_note": "2026-11-12 に加えた港：naval-1 を初回の 30 日さかのぼりの撮影（2026-10 中旬〜）から効かせる（区分の設定 sat/berth_class は最初からある）", "coastline": [], "exclude_ways": []}
  }
 }

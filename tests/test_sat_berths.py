@@ -256,9 +256,11 @@ class BerthReview1211Test(unittest.TestCase):
     the NW quay of Longpo (SLP, coastline 14125006) is a naval berth in sector A4; the counted sections that fell in
     sector B now sit in naval sectors; the Lianyungang jetty of the white government ships is civil."""
 
+    @unittest.skipUnless(np is not None, "numpy not installed")   # quay_lines needs numpy
     def test_slp_nw_quay(self):
         b = berths.for_site(SITES["SLP"], naval=True)
         self.assertEqual(b.line_class(14125006, 109.6916, 18.2197), "naval")
+        self.assertNotEqual(b.line_class(14125006, 109.6885, 18.2168), "naval")   # south of A4: the sub-base shore (A1)
         self.assertNotEqual(b.line_class(14125006, 109.7054, 18.2169), "naval")   # the open coast to the east
         a4 = next(x for x in SITES["SLP"]["sectors"] if x["id"] == "A4")
         self.assertEqual(a4["role"], "naval")
@@ -268,6 +270,7 @@ class BerthReview1211Test(unittest.TestCase):
         for sid, sec in want.items():
             self.assertEqual(next(x for x in SITES[sid]["sectors"] if x["id"] == sec)["role"], "naval", sid)
 
+    @unittest.skipUnless(np is not None, "numpy not installed")
     def test_lyg_government_jetty(self):
         b = berths.for_site(SITES["LYG"], naval=True)
         self.assertEqual(b.line_class(1062479732, 119.4508, 34.7565), "civil")
