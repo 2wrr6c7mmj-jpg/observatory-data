@@ -579,7 +579,8 @@ def load_data() -> dict:
     return {"passages": read_passages(), "sat": read_sat(sites), "jso_last_release": last, **history.load_sources()}
 
 
-def run(today: dt.date | None = None, out: Path = OUT) -> int:
+def run(today: dt.date | None = None, out: Path = OUT, now: str | None = None) -> int:
+    """now: the registration time for estimates first seen in this run (default: the clock)."""
     today = today or dt.datetime.now(JST).date()
     items, bad = load_items()
     for b in bad:
@@ -595,7 +596,7 @@ def run(today: dt.date | None = None, out: Path = OUT) -> int:
             return 1
     else:
         ledger = {}
-    scored, ledger, failed = score_all(items, data, today, ledger)
+    scored, ledger, failed = score_all(items, data, today, ledger, now)
     for f in failed:
         print(f"::warning title=estimates::{f['id']} ({f['step']}) failed: {f['error']}")
     try:
