@@ -1,0 +1,116 @@
+{
+ "run_utc": "2026-12-10T22:03:35Z",
+ "cap_pu": 260.0,
+ "ports": [
+  {
+   "site_id": "QGZ",
+   "mask_version": "QGZ-land-v3",
+   "lookback_days": 730,
+   "catalog_by_orbit": {
+    "171": 47,
+    "3": 17,
+    "69": 52,
+    "76": 15
+   },
+   "footprint_dropped": 0,
+   "max_scenes_used": 24,
+   "min_scenes": 24,
+   "orbits": {
+    "69": {
+     "scenes": 22,
+     "used": 22,
+     "built": true,
+     "credibility": "4",
+     "first_utc": "2025-11-29T10:04:41Z",
+     "last_utc": "2026-12-01T10:03:51Z",
+     "png_bytes": {
+      "vv_p10": 159235,
+      "vv_p90": 144462,
+      "vh_p10": 175706
+     },
+     "older_than_12_months": 1,
+     "enough": false
+    },
+    "171": {
+     "scenes": 22,
+     "used": 22,
+     "built": true,
+     "credibility": "4",
+     "first_utc": "2025-10-31T09:56:16Z",
+     "last_utc": "2026-12-08T09:55:41Z",
+     "png_bytes": {
+      "vv_p10": 159398,
+      "vv_p90": 138720,
+      "vh_p10": 178008
+     },
+     "older_than_12_months": 4,
+     "enough": false
+    }
+   },
+   "processing_units": 84.913,
+   "requests": 50
+  },
+  {
+   "site_id": "SYL",
+   "mask_version": "SYL-land-v3",
+   "lookback_days": 730,
+   "catalog_by_orbit": {
+    "157": 55
+   },
+   "footprint_dropped": 52,
+   "max_scenes_used": 26,
+   "min_scenes": 24,
+   "orbits": {
+    "157": {
+     "scenes": 24,
+     "used": 24,
+     "built": true,
+     "credibility": "3",
+     "first_utc": "2026-03-17T10:48:09Z",
+     "last_utc": "2026-12-01T10:48:15Z",
+     "png_bytes": {
+      "vv_p10": 148392,
+      "vv_p90": 127273,
+      "vh_p10": 153250
+     },
+     "older_than_12_months": 0,
+     "enough": true
+    }
+   },
+   "processing_units": 60.377,
+   "requests": 28
+  },
+  {
+   "site_id": "HPU",
+   "mask_version": "HPU-land-v2",
+   "lookback_days": 730,
+   "catalog_by_orbit": {
+    "11": 53
+   },
+   "footprint_dropped": 0,
+   "max_scenes_used": 24,
+   "min_scenes": 24,
+   "orbits": {
+    "11": {
+     "scenes": 24,
+     "used": 24,
+     "built": true,
+     "credibility": "3",
+     "first_utc": "2026-02-05T10:33:56Z",
+     "last_utc": "2026-12-09T10:33:15Z",
+     "png_bytes": {
+      "vv_p10": 25740,
+      "vv_p90": 27086,
+      "vh_p10": 26468
+     },
+     "older_than_12_months": 0,
+     "enough": true
+    }
+   },
+   "processing_units": 7.87,
+   "requests": 25
+  }
+ ],
+ "processing_units": 153.16,
+ "requests": 103
+}
