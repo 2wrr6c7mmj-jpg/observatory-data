@@ -614,7 +614,7 @@ class Run(unittest.TestCase):
             try:
                 buf = io.StringIO()
                 with redirect_stdout(buf):
-                    judge.run(D("2026-12-12"), out=Path(d) / "out")
+                    judge.run(D("2026-12-12"), out=Path(d) / "out", now="2026-12-09T00:00:00Z")
             finally:
                 judge.ITEMS, judge.load_data = old
             out = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in (Path(d) / "out").glob("*.json")}
