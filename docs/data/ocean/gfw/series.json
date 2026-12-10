@@ -754,7 +754,7 @@
    "B_none": 22,
    "gfw_cells_ais": 1,
    "gfw_cells_no_ais": 6,
-   "checked_utc": "2026-12-09T17:22:52Z"
+   "checked_utc": "2026-12-10T18:56:24Z"
   },
   {
    "area": "SENKAKU",
@@ -767,7 +767,7 @@
    "B_none": 0,
    "gfw_cells_ais": 3,
    "gfw_cells_no_ais": 9,
-   "checked_utc": "2026-12-09T17:22:52Z"
+   "checked_utc": "2026-12-10T18:56:24Z"
   },
   {
    "area": "TWNE",
@@ -780,7 +780,7 @@
    "B_none": 0,
    "gfw_cells_ais": 2,
    "gfw_cells_no_ais": 7,
-   "checked_utc": "2026-12-09T17:22:52Z"
+   "checked_utc": "2026-12-10T18:56:24Z"
   },
   {
    "area": "YNG",
@@ -793,7 +793,7 @@
    "B_none": 0,
    "gfw_cells_ais": 34,
    "gfw_cells_no_ais": 4,
-   "checked_utc": "2026-12-09T17:22:52Z"
+   "checked_utc": "2026-12-10T18:56:24Z"
   },
   {
    "area": "MYK",
@@ -806,7 +806,7 @@
    "B_none": 0,
    "gfw_cells_ais": 6,
    "gfw_cells_no_ais": 4,
-   "checked_utc": "2026-12-09T17:22:52Z"
+   "checked_utc": "2026-12-10T18:56:24Z"
   },
   {
    "area": "HKS",
@@ -819,7 +819,7 @@
    "B_none": 1,
    "gfw_cells_ais": 95,
    "gfw_cells_no_ais": 4,
-   "checked_utc": "2026-12-09T17:22:52Z"
+   "checked_utc": "2026-12-10T18:56:24Z"
   }
  ]
 }

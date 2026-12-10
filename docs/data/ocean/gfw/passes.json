@@ -725,7 +725,7 @@
   {
    "area": "MYK",
    "acquired_utc": "2026-11-27T09:44:01Z",
-   "checked_utc": "2026-12-09T17:22:52Z",
+   "checked_utc": "2026-12-10T18:56:24Z",
    "gfw_cells_ais": 0,
    "gfw_cells_no_ais": 0,
    "status": "waiting",
@@ -869,7 +869,7 @@
   {
    "area": "SAKI_S",
    "acquired_utc": "2026-12-02T09:52:07Z",
-   "checked_utc": "2026-12-09T17:22:52Z",
+   "checked_utc": "2026-12-10T18:56:24Z",
    "gfw_cells_ais": 1,
    "gfw_cells_no_ais": 6,
    "status": "done",
@@ -884,7 +884,7 @@
   {
    "area": "SENKAKU",
    "acquired_utc": "2026-12-02T09:52:07Z",
-   "checked_utc": "2026-12-09T17:22:52Z",
+   "checked_utc": "2026-12-10T18:56:24Z",
    "gfw_cells_ais": 3,
    "gfw_cells_no_ais": 9,
    "status": "done",
@@ -899,7 +899,7 @@
   {
    "area": "TWNE",
    "acquired_utc": "2026-12-02T09:52:07Z",
-   "checked_utc": "2026-12-09T17:22:52Z",
+   "checked_utc": "2026-12-10T18:56:24Z",
    "gfw_cells_ais": 2,
    "gfw_cells_no_ais": 7,
    "status": "done",
@@ -914,7 +914,7 @@
   {
    "area": "YNG",
    "acquired_utc": "2026-12-02T09:52:07Z",
-   "checked_utc": "2026-12-09T17:22:52Z",
+   "checked_utc": "2026-12-10T18:56:24Z",
    "gfw_cells_ais": 34,
    "gfw_cells_no_ais": 4,
    "status": "done",
@@ -929,7 +929,7 @@
   {
    "area": "MYK",
    "acquired_utc": "2026-12-04T09:36:11Z",
-   "checked_utc": "2026-12-09T17:22:52Z",
+   "checked_utc": "2026-12-10T18:56:24Z",
    "gfw_cells_ais": 6,
    "gfw_cells_no_ais": 4,
    "status": "done",
@@ -944,7 +944,7 @@
   {
    "area": "HKS",
    "acquired_utc": "2026-12-04T10:24:50Z",
-   "checked_utc": "2026-12-09T17:22:52Z",
+   "checked_utc": "2026-12-10T18:56:24Z",
    "gfw_cells_ais": 95,
    "gfw_cells_no_ais": 4,
    "status": "done",
