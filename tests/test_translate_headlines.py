@@ -346,10 +346,15 @@ class Tidy(unittest.TestCase):
         # the model's own words for the label are one label, not two
         self.assertEqual(H.labelled('[쇼츠] 美 거부', '[ショツ] 米が拒否'), '［ショート動画］米が拒否')
         self.assertEqual(H.labelled('[단독] 판결', '【独占】判決'), '［独自］判決')
+        self.assertEqual(H.labelled('[속보][단독] 판결', '［速報］判決'), '［速報］判決')
+        self.assertEqual(H.labelled('[國際] 路透：俄船隊折返', '国際：ロイター、ロシア船団が引き返す'), '［国際］ロイター、ロシア船団が引き返す')
+        self.assertEqual(H.labelled('[Vantage Point] Who pays', '［展望］誰が払うのか'), '［展望］誰が払うのか')
 
     def test_place_and_personal_names_outside_shift_jis_are_kept(self):
         for t in ('漳州で演習', '大埕湾に上陸艦', '龔明鑫経済部長', '莆田の港', '林郁婷選手', '閩南語', '塡補', '鷗外'):
             self.assertFalse(H.foreign(t), t)
+        for t in ('你が知る', '中国の嗎', '陥阱に', '水壩が決壊'):
+            self.assertTrue(H.foreign(t), t)
 
 
 def http_error(code):

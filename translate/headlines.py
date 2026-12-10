@@ -144,7 +144,7 @@ OLD_FORMS = str.maketrans(
     '訪証評識訴詞訳試詩誠詢該詳語誤請諸読課誰調談謀諜謂謝謡謹譜負貢財責賢敗貨質販貪貧購貫貼貴貸貿費賀資賞賠賽賛趙躍軌輪軟轟軽'
     '載輸輛轄弁達遷過邁還連遅適逓邏遺郵隣鄭醤釈鐘鋼銭鉄銀鋳鎖銷鎖鋒錯鍵鎮鏡閉闖閑閘閲闊陽陰陳韋顧頒顔飄飯飲駐罵騙騒鶏')
 
-OLD_FORMS.update(str.maketrans('峽挾俠吳查步每园涉', '峡挟侠呉査歩毎園渉'))
+OLD_FORMS.update(str.maketrans('峽挾俠吳查步每园涉揭佔汙麵', '峡挟侠呉査歩毎園渉掲占汚麺'))
 
 # Names and tags the model keeps from the original. 川普 and 特朗普 are Trump in Taiwan and the mainland.
 TERMS = (
@@ -161,17 +161,15 @@ def _encodes(c, codec):
         return False
 
 
-# Kanji outside cp932 are allowed when JIS X 0213 has them (place and personal names the news writes: 漳州, 莆田,
-# 龔明鑫, 大埕湾, 婷, 閩; 2010 forms 塡 噓 剝; 鷗), except simplified forms (in GB2312, not in Big5: 宁 园 帮 筹) and
-# Chinese words that a Japanese headline does not use (found in saved translations, 2026-12-11).
-CHINESE_ONLY = set('宁另攔韌盼籲摒垃圾幫拚綁繫闆鋁鹼撾沉砍氮磺碳歧')
+# Kanji outside cp932 that Japanese news writes in names and words (place and personal names: 漳州, 莆田, 洱海, 龔明鑫,
+# 大埕湾, 林郁婷, 閩南, 頭份, 佀, 鑫, 跆拳道, 深圳; Korean names: 旼, 玹; Taiwanese: 瑋; the 2010 forms 塡 噓 剝; 鷗).
+# A list of what is allowed, not of what is refused: JIS X 0213 as a whole has thousands of Chinese-only characters
+# (你, 嗎, 呢, 宁, 帮).
+NAME_KANJI = set('漳莆洱龔鑫埕婷閩份佀跆旼玹瑋塡噓剝鷗圳崐萁')
 
 
 def japanese_kanji(c):
-    if _encodes(c, 'cp932'):
-        return True
-    return (_encodes(c, 'euc_jis_2004') and c not in CHINESE_ONLY
-            and not (_encodes(c, 'gb2312') and not _encodes(c, 'big5')))
+    return c in NAME_KANJI or _encodes(c, 'cp932')
 
 
 HANGUL = re.compile(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
@@ -186,6 +184,8 @@ LABELS = (
     (re.compile(r'^\s*[\[［](國際|国际)[\]］]'), '［国際］'), (re.compile(r'^\s*[\[［](政治)[\]］]'), '［政治］'),
 )
 HEAD_LABEL = re.compile(r'^\s*[\[［【〔]([^\[\]［］【】〔〕]{1,10})[\]］】〕]\s*')
+# Any label at the head of an original, also a long one ([Vantage Point], [2026 in review]).
+ANY_LABEL = re.compile(r'^\s*[\[［【〔][^\[\]［］【】〔〕]{1,40}[\]］】〕]')
 
 
 def head_labels(text):
@@ -198,22 +198,24 @@ def head_labels(text):
 
 def labelled(original, translated):
     """The translation with the original's head label: a known label in its Japanese form, put back when the model
-    dropped it, and written once when the model wrote it in its own words or brackets (【国際】, [独占], [ショツ]).
-    The model's first label is taken as its translation of the original's first label unless it wrote fewer labels
-    than the original has (it dropped one). Another label at the head goes into full-width brackets, and a label is
-    taken off when the original has none."""
-    for pattern, ja in LABELS:
-        if pattern.search(original):
-            t = translated.strip()
-            if head_labels(t) >= head_labels(original):
-                t = HEAD_LABEL.sub('', t, count=1)
-            return ja + HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', t, count=1)
+    dropped it, and written once when the model wrote it in its own words or brackets (【国際】, [独占], [ショツ],
+    国際：). The model's first label is taken as its translation of the original's first label when it is the same
+    label, or when it wrote as many labels as the original has (a label in its own words); with fewer, it dropped one.
+    Another label at the head goes into full-width brackets, and a label is taken off when the original has none."""
     t = translated.strip()
-    if not head_labels(original):  # a label the headline does not have ([政治] made up from a Taiwanese source)
-        while (m := HEAD_LABEL.match(t)):
-            t = t[m.end():]
+    for pattern, ja in LABELS:
+        m = pattern.search(original)
+        if m:
+            head = HEAD_LABEL.match(t)
+            if head and (head.group(1) in (ja[1:-1], m.group(1)) or head_labels(t) >= head_labels(original)):
+                t = t[head.end():]
+            t = re.sub('^' + re.escape(ja[1:-1]) + r'\s*[：:]\s*', '', t)
+            return ja + HEAD_LABEL.sub(lambda h: '［' + h.group(1) + '］', t, count=1)
+    if not ANY_LABEL.match(original):  # a label the headline does not have ([政治] made up from a Taiwanese source)
+        while (h := HEAD_LABEL.match(t)):
+            t = t[h.end():]
         return t
-    return HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', t, count=1)
+    return HEAD_LABEL.sub(lambda h: '［' + h.group(1) + '］', t, count=1)
 
 
 def tidy(translated):
