@@ -2,7 +2,7 @@
  "site": "QGZ",
  "name": "青島・古鎮口（楡池海軍基地）",
  "version": "naval-1",
- "lines_version": "QGZ-quay-v1",
+ "lines_version": "QGZ-quay-v2",
  "default": "unknown",
  "built_utc": "2026-11-03T06:49:58Z",
  "osm_base": "2026-11-03T06:30:06Z",
@@ -3749,6 +3749,76 @@
    },
    "berth": false,
    "fixed": true
+  },
+  {
+   "way": 1564919265,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "空母の桟橋の東の新しい桟橋（N-S 約 660 m）。海軍の区域（OSM way/510086495）の中だが、使い始めを S2 で確かめるまで数えない（S2 で灰色の艦が 2 日以上見えたら naval に）",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1564919265（QGZ-quay-v2 で範囲を東へ 120.032E に広げて入った線）",
+    "所有者の Google マップの目視（2026-12-11）は造成前の版で、空母の桟橋の東は空",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1564919266,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "空母の桟橋の東の新しい桟橋（約 370 m）。海軍の区域（OSM way/510086495）の中だが、使い始めを S2 で確かめるまで数えない（S2 で灰色の艦が 2 日以上見えたら naval に）",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1564919266（QGZ-quay-v2 で範囲を東へ 120.032E に広げて入った線）",
+    "所有者の Google マップの目視（2026-12-11）は造成前の版で、空母の桟橋の東は空",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1564919290,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "空母の桟橋の東の新しい桟橋（約 130 m）。海軍の区域（OSM way/510086495）の中だが、使い始めを S2 で確かめるまで数えない（S2 で灰色の艦が 2 日以上見えたら naval に）",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1564919290（QGZ-quay-v2 で範囲を東へ 120.032E に広げて入った線）",
+    "所有者の Google マップの目視（2026-12-11）は造成前の版で、空母の桟橋の東は空",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1564921458,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "空母の桟橋の東の新しい桟橋（約 480 m）。海軍の区域（OSM way/510086495）の中だが、使い始めを S2 で確かめるまで数えない（S2 で灰色の艦が 2 日以上見えたら naval に）",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1564921458（QGZ-quay-v2 で範囲を東へ 120.032E に広げて入った線）",
+    "所有者の Google マップの目視（2026-12-11）は造成前の版で、空母の桟橋の東は空",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1564921459,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "空母の桟橋の東の新しい桟橋（約 580 m）。海軍の区域（OSM way/510086495）の中だが、使い始めを S2 で確かめるまで数えない（S2 で灰色の艦が 2 日以上見えたら naval に）",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1564921459（QGZ-quay-v2 で範囲を東へ 120.032E に広げて入った線）",
+    "所有者の Google マップの目視（2026-12-11）は造成前の版で、空母の桟橋の東は空",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
   }
  ],
  "a1_checks_2026-11-07": [

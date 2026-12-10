@@ -2,7 +2,7 @@
  "site": "ZJG",
  "name": "湛江",
  "version": "naval-1",
- "lines_version": "ZJG-quay-v1",
+ "lines_version": "ZJG-quay-v2",
  "default": "unknown",
  "built_utc": "2026-11-03T06:49:58Z",
  "osm_base": "2026-11-03T06:26:00Z",
@@ -5242,6 +5242,46 @@
    "why": "軍・民間のどちらの根拠も無い",
    "basis": [
     "区画 B（role other）"
+   ]
+  },
+  {
+   "way": 1582265890,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "確認寄り",
+   "why": "湛江基地の南の大桟橋（約 1 km、連絡橋 2 本）。S2 の 4 日に西面へ大型艦、Google の画像に強襲揚陸艦級",
+   "basis": [
+    "Sentinel-2 10 m の保存画像（docs/data/sat/s2/ZJG/v2/）で西面に 150〜200 m 級の船体が 2026-06-02・06-22・09-03・10-23（04-06・04-11・05-26・08-09 は空か不明瞭）。Contains modified Copernicus Sentinel data 2026",
+    "所有者の Google マップの目視（2026-12-11、位置と用途の確認だけ）：西面に灰色の大型艦（強襲揚陸艦級）1 隻",
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1582265890（ZJG-quay-v2 で初めて入った線。海軍の湾の南の続き）",
+    "連絡橋と岸側の面は、次に高解像度の過去画像を読むまで berth true のまま（S2 で岸側に船は見えない）",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A（多角形、2026-12-11 に南西の切り欠きを足した）"
+   ]
+  },
+  {
+   "way": 1582265898,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "大桟橋の北東の小桟橋（約 50 m）。艦の着いた記録がない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1582265898",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）"
+   ]
+  },
+  {
+   "way": 1582265899,
+   "kind": "pier",
+   "class": "unknown",
+   "fixed": true,
+   "conf": "推定",
+   "why": "大桟橋の北東の小桟橋（約 90 m）。艦の着いた記録がない",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1582265899",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）"
    ]
   }
  ],

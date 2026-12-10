@@ -102,7 +102,8 @@ class ClassifyTest(unittest.TestCase):
         br = [x for x in run.series_breaks(sites) if x.get("kind") == "berth_only"]
         self.assertEqual({x["site_id"] for x in br}, {s["id"] for s in sites})
         self.assertTrue(all("岸壁に限定" in x["note"] and x["date_utc"] == berths.SINCE_UTC for x in br))
-        self.assertEqual(run.site_status(SITES["ZJG"])["quay"]["berths"]["berth_lines"], 12)
+        # 15 = 12 + the new big pier 1582265890 and the two small piers of ZJG-quay-v2 (2026-12-11)
+        self.assertEqual(run.site_status(SITES["ZJG"])["quay"]["berths"]["berth_lines"], 15)
 
 
 class NoBerthTest(unittest.TestCase):

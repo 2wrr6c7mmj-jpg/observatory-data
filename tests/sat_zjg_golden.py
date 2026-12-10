@@ -116,6 +116,7 @@ def cached_geometry(grid, mask, lines, *a, **k):
     return _G[key]
 
 site = next(s for s in run.load_sites() if s["id"] == "ZJG")
+site = {**site, **OVERRIDE.get("ZJG", {})}
 mask, _ = load_mask(site["id"], int(site.get("mask_version", 1)))
 layers, _m = fbase.load(site, 157)
 rng = np.random.default_rng(20261103)
@@ -238,6 +239,25 @@ def old_package(dest: Path) -> Path:
     return dest
 
 
+# berth-review-1211 その 2 (2026-12-11): Zhanjiang's land mask v3 (the new big pier as a structure), quay lines v2 and the
+# sector A polygon are a change of the facts, not of the code. The scenario compares the code, so the new code runs it
+# with Zhanjiang's settings as they were (ZJG-land-v2, ZJG-quay-v1, sector A the old rectangle, history without v2).
+def zjg_before_1211() -> dict:
+    from sat.run import load_sites
+    z = next(s for s in load_sites() if s["id"] == "ZJG")
+    a = {**z["sectors"][0], "bbox": [110.43, 21.2, 110.455, 21.265]}
+    a.pop("polygon", None)
+    a.pop("source", None)
+    return {"mask_version": 2, "quay_lines_version": 1, "sectors": [a] + z["sectors"][1:],
+            "history": [h for h in z.get("history") or [] if h.get("mask_version") == 1]}
+
+
+def with_pin(override: dict | None) -> dict:
+    ov = dict(override or {})
+    ov["ZJG"] = {**zjg_before_1211(), **ov.get("ZJG", {})}
+    return ov
+
+
 def start(root: Path, work: Path, override: dict | None = None) -> subprocess.Popen:
     work.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "PYTHONPATH": str(root), "PYTHONDONTWRITEBYTECODE": "1"}
@@ -261,7 +281,7 @@ def compare(tmp: Path, windows_since: str | None = None) -> tuple[dict, dict]:
         from sat.run import load_sites
         z = next(s for s in load_sites() if s["id"] == "ZJG")
         ov = {"ZJG": {"windows": {**(z.get("windows") or {}), "since_utc": windows_since}}}
-    pn = start(ROOT, tmp / "new", ov)
+    pn = start(ROOT, tmp / "new", with_pin(ov))
     return finish(po, "old (9e86565)"), finish(pn, "new")
 
 
@@ -280,8 +300,8 @@ def compare_naval(tmp: Path, since: str = "2026-11-01") -> tuple[dict, dict]:
     from sat.run import load_sites
     z = next(s for s in load_sites() if s["id"] == "ZJG")
     w = {"ZJG": {"windows": {**(z.get("windows") or {}), "since_utc": since}}}
-    pa = start(ROOT, tmp / "win", w)
-    pb = start(ROOT, tmp / "naval", {**w, "_naval_since": since})
+    pa = start(ROOT, tmp / "win", with_pin(w))
+    pb = start(ROOT, tmp / "naval", {**with_pin(w), "_naval_since": since})
     return finish(pa, "win-1"), finish(pb, "win-1 + naval-1")
 
 

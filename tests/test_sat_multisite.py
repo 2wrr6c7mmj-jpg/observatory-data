@@ -190,8 +190,10 @@ class SectorsTest(unittest.TestCase):
     def test_zjg_sectors_as_before(self):
         z = next(s for s in run.load_sites() if s["id"] == "ZJG")
         secs = run.site_sectors(z)
-        self.assertEqual([(s["id"], s["role"], s["bbox"]) for s in secs],
-                         [("A", "naval", [110.43, 21.2, 110.455, 21.265]), ("B", "other", None)])
+        # berth-review-1211 その 2 (2026-12-11): sector A is the old rectangle plus a notch to the south-west (the new big pier)
+        poly = [[110.43, 21.2], [110.455, 21.2], [110.455, 21.265], [110.43, 21.265], [110.43, 21.2095], [110.4255, 21.2095],
+                [110.4255, 21.199], [110.43, 21.199]]
+        self.assertEqual([(s["id"], s["role"], s.get("polygon")) for s in secs], [("A", "naval", poly), ("B", "other", None)])
         self.assertEqual(run.wide_sectors(secs), secs)
         self.assertEqual(run.tuning_scenes(z), {"2026-10-02T10:48:45Z", "2026-10-03T10:41:00Z", "2026-10-08T10:49:01Z",
                                                 "2026-10-14T10:48:45Z", "2026-10-15T10:41:00Z", "2026-10-26T10:48:45Z"})
@@ -201,7 +203,12 @@ class SectorsTest(unittest.TestCase):
         lon, lat = g.to_lonlat(np.arange(g.height)[:, None] + 0.5, np.arange(g.width)[None, :] + 0.5)
         lon, lat = np.broadcast_to(lon, a.shape), np.broadcast_to(lat, a.shape)
         b = [110.43, 21.2, 110.455, 21.265]
-        self.assertTrue(np.array_equal(a, (lon >= b[0]) & (lon < b[2]) & (lat >= b[1]) & (lat < b[3])))
+        notch = (lon >= 110.4255) & (lon < 110.43) & (lat >= 21.199) & (lat < 21.2095)
+        rect = (lon >= b[0]) & (lon < b[2]) & (lat >= b[1]) & (lat < b[3])
+        self.assertTrue(np.array_equal(a, fsectors.contains(secs[0], lon, lat)))
+        self.assertTrue(np.array_equal(a & ~notch, rect & ~notch))   # outside the notch: the old rectangle
+        self.assertGreater(int((a & notch).sum()), 300)
+        self.assertEqual(fsectors.sector_of(secs, 110.4280, 21.2020), "A")   # the new pier's south-west part
 
     def test_sites_json_is_consistent(self):
         sites = run.load_sites()
@@ -480,7 +487,7 @@ class SanyaSitesTest(unittest.TestCase):
 
     def test_settings(self):
         s = self.sites()
-        for sid, mv, lv in (("SYL", 2, 2), ("SLP", 2, 2)):  # PR-1c: SLP range v2 (north 18.242N), SYL lines v2 (OSM + F1-F5)
+        for sid, mv, lv in (("SYL", 3, 3), ("SLP", 2, 2)):   # berth-review-1211 その 2: SYL range v3 (south 18.180N), lines v3  # PR-1c: SLP range v2 (north 18.242N), SYL lines v2 (OSM + F1-F5)
             x = s[sid]
             self.assertEqual((x["kind"], x["publish"], x["layout"], x["png"], x["mask_version"]), ("naval", "trial", "per_site", False, mv))
             self.assertTrue(x["daily"])  # fetched daily from 2026-11-01 (quay lines, baseline and mask are in)
@@ -622,7 +629,7 @@ class QingdaoZhoushanSitesTest(unittest.TestCase):
     """古鎮口 QGZ・定海 ZDH（multi-site PR-3a）：設定・陸マスク・岸壁線・基準・区画・桟橋の型・艦種の重み。"""
 
     EXPECT = {  # site: (mask version, quay-lines version, baseline orbits)
-        "QGZ": (1, 1, [69, 171]),
+        "QGZ": (3, 2, [69, 171]),   # berth-review-1211 その 2 (2026-12-11): the range east to 120.032E
         "ZDH": (2, 1, [171]),
     }
 
@@ -637,8 +644,9 @@ class QingdaoZhoushanSitesTest(unittest.TestCase):
             self.assertEqual((x["kind"], x["publish"], x["layout"], x["png"], x["mask_version"]),
                              ("naval", "trial", "per_site", False, mv))
             self.assertTrue(x["daily"])  # fetched daily from 2026-11-01 (quay lines, baselines and mask are in)
-            # November 2026: QGZ 30, ZDH 22 PU a month for the first 30-day look-back (back to ~18 / ~14 in December)
-            self.assertEqual(x["pu_month_cap"], {"QGZ": 30, "ZDH": 22}[sid])
+            # November 2026: QGZ 30, ZDH 22 PU a month for the first 30-day look-back; QGZ 45 from 2026-12-11 (the range
+            # east to 120.032E: 1 S1 scene 1.90 -> 2.66 PU, and December's pace was already ~32 PU a month)
+            self.assertEqual(x["pu_month_cap"], {"QGZ": 45, "ZDH": 22}[sid])
             run.validate_site(x)  # passes the check of a daily site
             for k in ("bbox", "center_lat", "center_lon", "mask_version"):  # the same range as the archive
                 self.assertEqual(x[k], ports[sid][k], (sid, k))
@@ -669,8 +677,12 @@ class QingdaoZhoushanSitesTest(unittest.TestCase):
     def test_sectors(self):
         s = self.sites()
         q = run.site_sectors(s["QGZ"])
-        self.assertEqual([(c["id"], c["role"]) for c in q], [("A1", "naval"), ("A2", "naval"), ("B", "other")])
-        lines = {w["id"]: w for w in quay_lines.load("QGZ", 1)["ways"]}
+        self.assertEqual([(c["id"], c["role"]) for c in q], [("A1", "naval"), ("A2", "naval"), ("A3", "naval"), ("B", "other")])
+        lines = {w["id"]: w for w in quay_lines.load("QGZ", 2)["ways"]}
+        # berth-review-1211 その 2: the five new piers east of the carrier pier lie in A3 (class unknown: not counted)
+        for wid in (1564919265, 1564919266, 1564919290, 1564921458, 1564921459):
+            c = np.array(lines[wid]["coords"], float).mean(0)
+            self.assertEqual(fsectors.sector_of(q, c[0], c[1]), "A3", wid)
         # the three outer piers (O3 = NMF pier 5, the carrier pier) lie in A1
         for wid in (527583619, 694211538, 1564921460):
             c = np.array(lines[wid]["coords"], float).mean(0)
@@ -917,8 +929,9 @@ class RosterPortsTest(unittest.TestCase):
         from sat import berths
         for sid, (orbits, cred, cap) in self.EXPECT.items():
             x = self.sites[sid]
+            v = {"HPU": 2}.get(sid, 1)   # berth-review-1211 その 2 (2026-12-11): HPU's range west to 113.402E (HPU-land-v2, HPU-quay-v2)
             self.assertEqual((x["kind"], x["publish"], x["layout"], x["png"], x["mask_version"], x["quay_lines_version"],
-                              x["provisional"], x["pu_month_cap"]), ("naval", "trial", "per_site", False, 1, 1, True, cap), sid)
+                              x["provisional"], x["pu_month_cap"]), ("naval", "trial", "per_site", False, v, v, True, cap), sid)
             self.assertIs(x["daily"], True, sid)
             run.validate_site(x)
             for k in ("bbox", "center_lat", "center_lon", "mask_version", "sources"):
@@ -931,11 +944,11 @@ class RosterPortsTest(unittest.TestCase):
             # the rules hold from the first backfilled scene (30 days): windows and naval-1
             self.assertEqual(x["windows"]["since_utc"], "2026-10-01", sid)
             self.assertEqual(berths.naval_since(sid), "2026-10-01", sid)
-            lines = quay_lines.load(sid, 1)
-            self.assertEqual((lines["version"], lines["bbox"]), (f"{sid}-quay-v1", x["bbox"]), sid)
+            lines = quay_lines.load(sid, v)
+            self.assertEqual((lines["version"], lines["bbox"]), (f"{sid}-quay-v{v}", x["bbox"]), sid)
             self.assertIn("ODbL", lines["license"])
             self.assertEqual(sum(lines["counts"].values()), len(lines["ways"]), sid)
-            mask, info = run.load_mask(sid, 1)
+            mask, info = run.load_mask(sid, v)
             g = Grid.for_site(x)
             self.assertEqual(mask.shape, (g.height, g.width), sid)
             self.assertEqual(info["bbox"], x["bbox"], sid)
@@ -960,7 +973,7 @@ class RosterPortsTest(unittest.TestCase):
         for sid in self.EXPECT:
             x = self.sites[sid]
             a = x["sectors"][0]["bbox"]
-            lines = quay_lines.load(sid, 1)
+            lines = quay_lines.load(sid, x["quay_lines_version"])
             b = berths.Berths(x, lines, naval=True)
             self.assertIsNotNone(b.classes, sid)
             hit = 0
@@ -974,7 +987,7 @@ class RosterPortsTest(unittest.TestCase):
     def test_drawn_and_restored_lines(self):
         from sat import berths
         # Huangpu: a river bank without a coastline way; three quay lines follow the outlines of OSM's military areas
-        lines = quay_lines.load("HPU", 1)
+        lines = quay_lines.load("HPU", 2)   # v2 (2026-12-11): the OSM lines fetched again for the wider range, the drawn lines kept
         self.assertEqual(sorted(w["id"] for w in lines["ways"] if w["id"] < 0), [-3, -2, -1])
         self.assertEqual(lines["manual"]["ids"], [-1, -2, -3])
         gj = json.loads((self.root / lines["manual"]["file"]).read_text(encoding="utf-8"))

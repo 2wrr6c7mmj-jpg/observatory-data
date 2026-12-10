@@ -2,7 +2,7 @@
  "site": "SYL",
  "name": "三亜・楡林（楡林海軍基地）",
  "version": "naval-1",
- "lines_version": "SYL-quay-v2",
+ "lines_version": "SYL-quay-v3",
  "default": "unknown",
  "built_utc": "2026-11-03T06:49:58Z",
  "osm_base": "2026-11-03T06:28:04Z",
@@ -3810,6 +3810,51 @@
    },
    "added": true,
    "fixed": true
+  },
+  {
+   "way": 1578280623,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "区画 A3 の東岸の短い桟橋 E1〜E3（約 250〜280 m の面の桟橋）。OSM の海軍の区域 way/894654960 の脇",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1578280623（SYL-quay-v3 で足した線）",
+    "区画 A3 の設定（2部 10-31：東岸の短い桟橋 E1〜E3、約 250 m×3 本）と OSM の形が合う",
+    "艦の着いた記録は無い。着かない面（連絡橋）は次の高解像度の判読で berth false に",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1578280624,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "区画 A3 の東岸の短い桟橋 E1〜E3（約 250〜280 m の面の桟橋）。OSM の海軍の区域 way/894654960 の脇",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1578280624（SYL-quay-v3 で足した線）",
+    "区画 A3 の設定（2部 10-31：東岸の短い桟橋 E1〜E3、約 250 m×3 本）と OSM の形が合う",
+    "艦の着いた記録は無い。着かない面（連絡橋）は次の高解像度の判読で berth false に",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
+  },
+  {
+   "way": 1578280625,
+   "kind": "pier",
+   "class": "naval",
+   "fixed": true,
+   "conf": "推定",
+   "why": "区画 A3 の東岸の短い桟橋 E1〜E3（約 250〜280 m の面の桟橋）。OSM の海軍の区域 way/894654960 の脇",
+   "basis": [
+    "OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0） way/1578280625（SYL-quay-v3 で足した線）",
+    "区画 A3 の設定（2部 10-31：東岸の短い桟橋 E1〜E3、約 250 m×3 本）と OSM の形が合う",
+    "艦の着いた記録は無い。着かない面（連絡橋）は次の高解像度の判読で berth false に",
+    "2部の洗い直し（berth-review-1211、2026-12-11）・岸壁の洗い直しその 2（2026-12-11）",
+    "区画 A3（role naval）"
+   ]
   }
  ],
  "hires": {
