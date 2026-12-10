@@ -1,6 +1,6 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-12-10T02:56:36Z",
+ "generated_utc": "2026-12-10T03:34:34Z",
  "as_of": "2026-12-10",
  "verdict": "exercise",
  "layers": [
@@ -1382,7 +1382,7 @@
    "status": "collected",
    "value": 0,
    "score": 1,
-   "note": "7 日の障害 0 件、最長 0.0 時間（連江・金門・澎湖） 報道：From fridges to cyber-attacks, Russia is escalating its hybrid war on Europe. Isn’t it time we really hit back? | Simon Tisdall；[專題] 選後新局／中共介選目標轉向 不求在地代理人勝選但求分化台灣",
+   "note": "7 日の障害 0 件、最長 0.0 時間（連江・金門・澎湖） 報道：[專題] 選後新局／中共介選目標轉向 不求在地代理人勝選但求分化台灣；外交部推國情影片 林佳龍：持續與友邦分享經驗與技術",
    "judged": false,
    "links": [
     {
@@ -1390,14 +1390,14 @@
      "url": "https://ioda.inetintel.cc.gatech.edu/"
     },
     {
+     "label": "外交部推國情影片 林佳龍：持續與友邦分享經驗與技術",
+     "url": "https://newtalk.tw/news/view/2026-12-09/1076049",
+     "at": "2026-12-09"
+    },
+    {
      "label": "[專題] 選後新局／中共介選目標轉向 不求在地代理人勝選但求分化台灣",
      "url": "https://www.rti.org.tw/news?uid=3&pid=1055068",
      "at": "2026-12-03"
-    },
-    {
-     "label": "From fridges to cyber-attacks, Russia is escalating its hybrid war on Europe. Isn’t it time we really hit back? | Simon Tisdall",
-     "url": "https://www.theguardian.com/commentisfree/2026/dec/02/russia-escalating-hybrid-warfare-europe-hit-back",
-     "at": "2026-12-02"
     }
    ]
   },
