@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10T08:36:33Z",
+ "generated_utc": "2026-12-10T10:30:02Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1057,6 +1057,10 @@
      119.21
     ],
     [
+     35.583,
+     127.0
+    ],
+    [
      19.598,
      110.936
     ]
@@ -1072,6 +1076,7 @@
     "aviation:D3775/26",
     "aviation:P6086/26",
     "aviation:B6158/26",
+    "aviation:Z0935/26",
     "maritime:琼航警263/2026"
    ],
    "method": "unaligned"
@@ -1143,6 +1148,23 @@
      "pad": "Commercial LC-2"
     }
    ]
+  },
+  {
+   "window_start_utc": "2026-12-15T03:11Z",
+   "window_end_utc": "2026-12-15T04:26Z",
+   "areas": [
+    [
+     35.15,
+     120.767
+    ]
+   ],
+   "notices": [
+    "aviation:A6471/26"
+   ],
+   "method": "nearest-only",
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "distance_km": 113
   },
   {
    "window_start_utc": "2026-12-16T23:45Z",
