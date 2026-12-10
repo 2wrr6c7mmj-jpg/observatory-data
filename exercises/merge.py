@@ -27,7 +27,7 @@ FAMILY = {"xinhua": "中国国営", "xinhua-world": "中国国営", "globaltimes
           "chinadaily": "中国国営", "chinamil": "中国国営", "tass": "ロシア国営", "rt": "ロシア国営", "sputnik": "ロシア国営",
           "scmp-china": "SCMP", "scmp-military": "SCMP", "guardian-china": "Guardian", "guardian-russia": "Guardian",
           "bbc": "BBC", "bbc-china": "BBC", "bbc-africa": "BBC"}
-STALE_DAYS = 14   # an activity with a start but no end is taken as over 14 days after its last report
+STALE_DAYS = 3   # an activity with a start but no end is over 3 days after its last report or its start, whichever is later (owner, 2026-12-10; was 14 after the last report)
 STALE_UNDATED = 7   # one with no date at all, 7 days after its last report
 
 
@@ -163,18 +163,19 @@ def phase(e: dict, today: date) -> str:
     """now 実施中 / next 予定 / done 終了 / unknown（出さない）.
 
     - A period with an end: over after the end day.
-    - A start only: under way from the start; over when the reports say it ended, or STALE_DAYS after the last report.
+    - A start only: under way from the start; over when the reports say it ended, or STALE_DAYS after the last report or the
+      start, whichever is later (a start announced ahead is still shown on its first days).
     - No date: never under way. A plan reported in the last STALE_UNDATED days is next; otherwise over. Without a
       publication date there is nothing to measure from: unknown.
     """
     last_report = datetime.fromtimestamp((e.get("lastReported") or 0) / 1000, timezone.utc).date()
-    stale = (today - last_report).days > STALE_DAYS
     if e.get("start"):
         s = date.fromisoformat(e["start"])
         if s > today:
             return "next"
         if e.get("end"):
             return "done" if date.fromisoformat(e["end"]) < today else "now"
+        stale = (today - max(last_report, s)).days > STALE_DAYS
         return "done" if e.get("status") == "completed" or stale else "now"
     # No date: never "under way" (today cannot be inside a period nobody gave). A plan reported in the last STALE_UNDATED
     # days is "next"; the rest is over (with a publication date) or unknown (without one).
