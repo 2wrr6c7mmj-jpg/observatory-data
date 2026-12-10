@@ -1,0 +1,56 @@
+{
+ "run_utc": "2026-12-10T22:15:18Z",
+ "cap_pu": 150.0,
+ "ports": [
+  {
+   "site_id": "QGZ",
+   "mask_version": "QGZ-land-v3",
+   "lookback_days": 730,
+   "catalog_by_orbit": {
+    "171": 47,
+    "3": 17,
+    "69": 52,
+    "76": 15
+   },
+   "footprint_dropped": 0,
+   "max_scenes_used": 27,
+   "min_scenes": 24,
+   "orbits": {
+    "69": {
+     "scenes": 25,
+     "used": 25,
+     "built": true,
+     "credibility": "3",
+     "first_utc": "2025-10-12T10:04:44Z",
+     "last_utc": "2026-12-01T10:03:51Z",
+     "png_bytes": {
+      "vv_p10": 153640,
+      "vv_p90": 138267,
+      "vh_p10": 173099
+     },
+     "older_than_12_months": 4,
+     "enough": true
+    },
+    "171": {
+     "scenes": 25,
+     "used": 25,
+     "built": true,
+     "credibility": "3",
+     "first_utc": "2025-09-25T09:56:16Z",
+     "last_utc": "2026-12-08T09:55:41Z",
+     "png_bytes": {
+      "vv_p10": 152984,
+      "vv_p90": 132550,
+      "vh_p10": 175852
+     },
+     "older_than_12_months": 7,
+     "enough": true
+    }
+   },
+   "processing_units": 95.527,
+   "requests": 56
+  }
+ ],
+ "processing_units": 95.527,
+ "requests": 56
+}
