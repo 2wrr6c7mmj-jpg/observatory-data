@@ -144,7 +144,7 @@ OLD_FORMS = str.maketrans(
     '訪証評識訴詞訳試詩誠詢該詳語誤請諸読課誰調談謀諜謂謝謡謹譜負貢財責賢敗貨質販貪貧購貫貼貴貸貿費賀資賞賠賽賛趙躍軌輪軟轟軽'
     '載輸輛轄弁達遷過邁還連遅適逓邏遺郵隣鄭醤釈鐘鋼銭鉄銀鋳鎖銷鎖鋒錯鍵鎮鏡閉闖閑閘閲闊陽陰陳韋顧頒顔飄飯飲駐罵騙騒鶏')
 
-OLD_FORMS.update(str.maketrans('峽挾俠吳查', '峡挟侠呉査'))
+OLD_FORMS.update(str.maketrans('峽挾俠吳查步每园', '峡挟侠呉査歩毎園'))
 
 # Names and tags the model keeps from the original. 川普 and 特朗普 are Trump in Taiwan and the mainland.
 TERMS = (
@@ -153,6 +153,8 @@ TERMS = (
     (re.compile(r'[(（]종합[)）]'), '（総合）'), (re.compile(r'[(（]2보[)）]'), '（第2報）'), (re.compile(r'[(（]3보[)）]'), '（第3報）'),
     (re.compile(r'\[(兩岸|两岸)\]'), '［両岸］'), (re.compile(r'\[(國際|国际)\]'), '［国際］'), (re.compile(r'\[(政治)\]'), '［政治］'),
 )
+# Kanji outside cp932 that the Japanese news writes: 深圳 (APEC 2026), 傅崐萁, 剝奪.
+NAME_KANJI = set('圳崐萁剝')
 HANGUL = re.compile(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
 HAN = re.compile(r'[\u3400-\u9fff\uf900-\ufaff]')
 
@@ -162,7 +164,7 @@ HAN = re.compile(r'[\u3400-\u9fff\uf900-\ufaff]')
 LABELS = (
     (re.compile(r'^\s*[\[［](속보|速報)[\]］]'), '［速報］'), (re.compile(r'^\s*[\[［](단독|獨家|独家)[\]］]'), '［独自］'),
     (re.compile(r'^\s*[\[［](쇼츠|Shorts)[\]］]', re.I), '［ショート動画］'), (re.compile(r'^\s*[\[［](兩岸|两岸)[\]］]'), '［両岸］'),
-    (re.compile(r'^\s*[\[［](國際|国际)[\]］]'), '［国際］'), (re.compile(r'^\s*[\[［]政治[\]］]'), '［政治］'),
+    (re.compile(r'^\s*[\[［](國際|国际)[\]］]'), '［国際］'), (re.compile(r'^\s*[\[［](政治)[\]］]'), '［政治］'),
 )
 HEAD_LABEL = re.compile(r'^\s*[\[［【〔]([^\[\]［］【】〔〕]{1,10})[\]］】〕]\s*')
 
@@ -172,8 +174,11 @@ def labelled(original, translated):
     dropped it and written once when the model wrote it in other brackets (【国際】); another label at the head in
     full-width brackets."""
     for pattern, ja in LABELS:
-        if pattern.search(original):
-            return ja + HEAD_LABEL.sub('', translated, count=1).lstrip()
+        m = pattern.search(original)
+        if m:
+            head = HEAD_LABEL.match(translated)
+            same = head and head.group(1) in (ja[1:-1], m.group(1))  # the same label in other brackets
+            return ja + (translated[head.end():] if same else translated.lstrip())
     return HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', translated, count=1)
 
 
@@ -187,16 +192,26 @@ def tidy(translated):
 
 def foreign(text):
     """True when a translation still has hangul, or a character that Japanese text does not use (a simplified
-    form left after tidy). Japanese text here is JIS X 0213, which has the place and personal names that the news
-    writes in kanji outside the old Shift_JIS set (深圳, 傅崐萁, 剝)."""
+    form left after tidy). Japanese text here is Shift_JIS (cp932) and the few kanji outside it that the news writes
+    in names (NAME_KANJI). JIS X 0213 as a whole is too wide: it has simplified forms (宁, 园, 帮) too."""
     if HANGUL.search(text):
         return True
     for c in HAN.findall(text):
         try:
-            c.encode('euc_jis_2004')
+            if c not in NAME_KANJI:
+                c.encode('cp932')
         except UnicodeEncodeError:
             return True
     return False
+
+
+NOT_CHINESE = re.compile(r'[A-Za-z\u0400-\u04ff\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
+
+
+def chinese(original):
+    """A headline in Chinese: kanji and no Latin, Cyrillic or hangul letter. Its translation needs kana: one in kanji
+    alone is, in practice, the Chinese headline copied with a few characters changed."""
+    return bool(HAN.search(original)) and not NOT_CHINESE.search(original)
 
 
 def valid(original, translated):
@@ -204,7 +219,8 @@ def valid(original, translated):
         return False
     t = translated.strip()
     return (bool(t) and bool(JAPANESE.search(t)) and len(t) <= max(400, 4 * len(original)) and t != original
-            and t != tidy(original) and not foreign(t) and named_ok(original, t))
+            and t != tidy(original) and not foreign(t) and named_ok(original, t)
+            and not (chinese(original) and not KANA.search(t)))
 
 
 def get_json(url, timeout=60):
@@ -340,10 +356,14 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirect)
 
 
+class NotTheSite(ValueError):
+    pass
+
+
 def site_call(url, token, body=None, timeout=60):
     """GET (no body) or POST a JSON body to the site's translation endpoint with the upkeep token; the JSON answer."""
     if urllib.parse.urlsplit(url).hostname != TOKEN_HOST or not url.startswith('https://'):
-        raise ValueError('the upkeep token goes to the site only')
+        raise NotTheSite('the upkeep token goes to the site only')
     headers = {'Accept': 'application/json', 'User-Agent': 'observatory-data translator', 'x-upkeep-token': token}
     data = None
     if body is not None:
@@ -371,7 +391,10 @@ def waiting_records(site, token):
         print(f'::warning title=translate::the site did not give its untranslated headlines (HTTP {e.code}'
               + (': refused, check UPKEEP_TOKEN on both sides' if refused else '') + '); reading /api/feeds instead')
         return None, refused
-    except Exception as e:  # network error, timeout, not JSON
+    except NotTheSite as e:  # SITE is not the site: the token is never sent there
+        print(f'::warning title=translate::{e}; reading /api/feeds instead')
+        return None, True
+    except Exception as e:  # network error, timeout
         print(f'::warning title=translate::the site did not give its untranslated headlines ({type(e).__name__}: {e}); '
               'reading /api/feeds instead')
         return None, False
@@ -424,7 +447,8 @@ def main(argv=None):
     ap.add_argument('--minutes', type=float, default=40)
     ap.add_argument('--out', default=OUT_DIR)
     ap.add_argument('--site-only', action='store_true',
-                    help='with --push: when the site does not give its headlines, stop (exit 4) instead of reading /api/feeds')
+                    help='with --push: when the site does not give its headlines, stop instead of reading /api/feeds '
+                         '(exit 4 when it refused: 401/403/404; exit 3 for a passing failure: network, 5xx)')
     ap.add_argument('--push', action='store_true',
                     help='read the untranslated headlines from the site and hand the translations to it at once '
                          '(the token is read from the file UPKEEP_TOKEN_FILE names)')
@@ -495,7 +519,7 @@ def main(argv=None):
         return 1
     cutoff = now - KEEP_DAYS * 86400000
     cache = {k: v for k, v in cache.items() if v.get('seen', 0) >= cutoff}
-    misses = {k: v for k, v in misses.items() if v.get('seen', 0) >= now - 86400000}
+    misses = {k: v for k, v in misses.items() if v.get('next', 0) > now or v.get('seen', 0) >= now - 86400000}
     items = [{'original': t, 'translated': cache[key(t)]['t']} for t in titles if key(t) in cache][:PUBLISH_MAX]
     write(cache_path, {'items': cache, 'misses': misses})
     write(pub_path, {'updatedAt': now, 'model': a.model, 'pending': len(titles), 'items': items})

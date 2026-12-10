@@ -325,6 +325,20 @@ class Tidy(unittest.TestCase):
             self.assertFalse(H.foreign(H.tidy(t)), t)
         self.assertEqual(H.tidy('吳氏が調查'), '呉氏が調査')
         self.assertEqual(H.tidy('\uf9e1在明大統領'), '李在明大統領')  # compatibility ideograph (Yonhap)
+        self.assertFalse(H.foreign('髙橋氏が会見'))
+        self.assertEqual(H.tidy('步兵が每日'), '歩兵が毎日')
+
+    def test_simplified_forms_in_jis_x_0213_are_still_refused(self):
+        for t in ('［両岸］陳吉宁被査落馬', '外交部盼摒弃政治考量', '幫助', '呼籲停火', '筹備'):
+            self.assertTrue(H.foreign(H.tidy(t)), t)
+
+    def test_a_chinese_headline_copied_in_kanji_alone_is_not_a_translation(self):
+        self.assertFalse(valid('中共19機艦擾台 國軍嚴密監控應處', '中共19機艦擾台 国軍厳密監視応処'))
+        self.assertTrue(valid('中共19機艦擾台 國軍嚴密監控應處', '中国軍機19機が台湾周辺で活動　国軍が監視'))
+        self.assertTrue(valid('PLA drills near Taiwan', '台湾周辺演習'))  # not a Chinese headline: kanji alone is fine
+
+    def test_a_second_label_the_model_kept_is_not_lost(self):
+        self.assertEqual(H.labelled('[속보][단독] 판결', '［独自］判決'), '［速報］［独自］判決')
 
 
 def http_error(code):
@@ -409,6 +423,14 @@ class Push(unittest.TestCase):
         with mock.patch.object(H, 'site_call', side_effect=http_error(400)) as call, mock.patch('builtins.print'):
             self.assertIsNone(H.push('https://observatory-watch.pages.dev', 't', [{'original': 'a', 'translated': 'あ'}]))
         self.assertEqual(call.call_count, 1)  # a 4xx is not sent again
+
+    def test_a_site_address_that_is_not_the_site_is_a_refusal(self):
+        with mock.patch('builtins.print'):
+            self.assertEqual(H.waiting_records('https://example.com', 'secret'), (None, True))
+
+    def test_a_redirect_is_not_followed(self):
+        handler = H.NoRedirect()
+        self.assertIsNone(handler.redirect_request(None, None, 302, 'Found', {}, 'https://example.com/'))
 
     def test_the_token_goes_to_the_site_only(self):
         for url in ('https://example.com/api/maintenance/translations', 'http://observatory-watch.pages.dev/x',
