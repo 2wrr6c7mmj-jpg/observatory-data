@@ -72,8 +72,8 @@ translate() {
 # 30-minute pull from Pages stay as before).
 QUICK_MINUTES=${QUICK_MINUTES:-6}
 QUICK_STEPS=${QUICK_STEPS:-6}
-# Stopped for the rest of the run when the site does not hand out its headlines (exit 4: no UPKEEP_TOKEN on the
-# site, or another value), with one warning.
+# Stopped for the rest of the run when the site refuses (exit 4: 401/403/404, no UPKEEP_TOKEN on the site or another
+# value), with one warning. A passing failure (exit 3: network, 5xx) is only counted and the next round tries again.
 quick_rounds=0; quick_fails=0; quick_off=false
 translate_quick() {
   [ "$quick_off" = false ] && [ -n "${UPKEEP_TOKEN_FILE:-}" ] && [ -s "$UPKEEP_TOKEN_FILE" ] || return 0
@@ -82,7 +82,7 @@ translate_quick() {
   out=$(python -m translate.headlines --model "$MODEL" --minutes "$QUICK_MINUTES" --push --site-only 2>&1); rc=$?
   if [ $rc = 4 ]; then
     quick_off=true
-    echo "::warning title=site clock::サイトが未訳の見出しを渡さない（UPKEEP_TOKEN）: 取得直後の翻訳を止め、1 時間ごとの翻訳だけにする"
+    echo "::warning title=site clock::サイトが未訳の見出しの受け渡しを断った（401/403/404。UPKEEP_TOKEN が両側で揃っているか）: 取得直後の翻訳を止め、1 時間ごとの翻訳だけにする"
     return 0
   fi
   printf '%s\n' "$out" | sed 's/^::notice title=translate::/quick translate: /'

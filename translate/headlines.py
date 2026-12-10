@@ -20,12 +20,17 @@ exits non-zero (a translation dropped one by one is not a failure). The model nu
 translation whose number is missing, repeated or out of range, or that carries a
 number found only in another headline of the batch, is not used.
 """
-import argparse, hashlib, json, os, re, sys, time, unicodedata, urllib.request
+import argparse, hashlib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 SITE = os.environ.get('SITE', 'https://observatory-watch.pages.dev')
 FEED = SITE + '/api/feeds'
 PUSH_PATH = '/api/maintenance/translations'
 PUSH_MAX = 400
+# The token goes to this host only (SITE can be changed for a test, the token cannot follow it elsewhere).
+TOKEN_HOST = 'observatory-watch.pages.dev'
+# A headline whose translation the checks refused is tried again after these waits, then left until it leaves the
+# site (24 hours): one that keeps failing must not take the head of every round.
+RETRY_AFTER = (3600 * 1000, 6 * 3600 * 1000)
 OUT_DIR = 'docs/data/translations'
 SKIP_SOURCES = {'nhk', 'mofa', 'mod'}
 KANA = re.compile(r'[ぁ-んァ-ヶ]')
@@ -139,7 +144,7 @@ OLD_FORMS = str.maketrans(
     '訪証評識訴詞訳試詩誠詢該詳語誤請諸読課誰調談謀諜謂謝謡謹譜負貢財責賢敗貨質販貪貧購貫貼貴貸貿費賀資賞賠賽賛趙躍軌輪軟轟軽'
     '載輸輛轄弁達遷過邁還連遅適逓邏遺郵隣鄭醤釈鐘鋼銭鉄銀鋳鎖銷鎖鋒錯鍵鎮鏡閉闖閑閘閲闊陽陰陳韋顧頒顔飄飯飲駐罵騙騒鶏')
 
-OLD_FORMS.update(str.maketrans('峽挾俠', '峡挟侠'))
+OLD_FORMS.update(str.maketrans('峽挾俠吳查', '峡挟侠呉査'))
 
 # Names and tags the model keeps from the original. 川普 and 特朗普 are Trump in Taiwan and the mainland.
 TERMS = (
@@ -159,22 +164,22 @@ LABELS = (
     (re.compile(r'^\s*[\[［](쇼츠|Shorts)[\]］]', re.I), '［ショート動画］'), (re.compile(r'^\s*[\[［](兩岸|两岸)[\]］]'), '［両岸］'),
     (re.compile(r'^\s*[\[［](國際|国际)[\]］]'), '［国際］'), (re.compile(r'^\s*[\[［]政治[\]］]'), '［政治］'),
 )
-HEAD_LABEL = re.compile(r'^\s*\[([^\[\]]{1,10})\]\s*')
+HEAD_LABEL = re.compile(r'^\s*[\[［【〔]([^\[\]［］【】〔〕]{1,10})[\]］】〕]\s*')
 
 
 def labelled(original, translated):
-    """The translation with the original's head label: [x] at the head in full-width brackets, and a known label put
-    back when the model dropped it."""
-    t = HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', translated, count=1)
+    """The translation with the original's head label: a known label in its Japanese form, put back when the model
+    dropped it and written once when the model wrote it in other brackets (【国際】); another label at the head in
+    full-width brackets."""
     for pattern, ja in LABELS:
-        if pattern.search(original) and ja not in t:
-            return ja + t.lstrip()
-    return t
+        if pattern.search(original):
+            return ja + HEAD_LABEL.sub('', translated, count=1).lstrip()
+    return HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', translated, count=1)
 
 
 def tidy(translated):
     """A translation in Japanese forms: Chinese character forms and the names and tags above replaced."""
-    t = translated.strip()
+    t = unicodedata.normalize('NFC', translated.strip())
     for pattern, ja in TERMS:
         t = pattern.sub(ja, t)
     return t.translate(OLD_FORMS)
@@ -182,12 +187,13 @@ def tidy(translated):
 
 def foreign(text):
     """True when a translation still has hangul, or a character that Japanese text does not use (a simplified
-    form left after tidy)."""
+    form left after tidy). Japanese text here is JIS X 0213, which has the place and personal names that the news
+    writes in kanji outside the old Shift_JIS set (深圳, 傅崐萁, 剝)."""
     if HANGUL.search(text):
         return True
     for c in HAN.findall(text):
         try:
-            c.encode('cp932')
+            c.encode('euc_jis_2004')
         except UnicodeEncodeError:
             return True
     return False
@@ -326,48 +332,79 @@ def read_token(path):
         return ''
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None  # a redirect is an error: the token is not sent on to another address
+
+
+OPENER = urllib.request.build_opener(NoRedirect)
+
+
 def site_call(url, token, body=None, timeout=60):
     """GET (no body) or POST a JSON body to the site's translation endpoint with the upkeep token; the JSON answer."""
+    if urllib.parse.urlsplit(url).hostname != TOKEN_HOST or not url.startswith('https://'):
+        raise ValueError('the upkeep token goes to the site only')
     headers = {'Accept': 'application/json', 'User-Agent': 'observatory-data translator', 'x-upkeep-token': token}
     data = None
     if body is not None:
         data = json.dumps(body, ensure_ascii=False).encode('utf-8')
         headers['Content-Type'] = 'application/json'
     req = urllib.request.Request(url, data=data, headers=headers, method='POST' if data is not None else 'GET')
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with OPENER.open(req, timeout=timeout) as r:
         return json.loads(r.read().decode('utf-8'))
 
 
+REFUSED = (401, 403, 404)
+
+
 def waiting_records(site, token):
-    """The headlines the site still shows untranslated, read from the site itself right after a collection (its
-    /api/feeds is rebuilt only every 15 minutes), or None when the site does not answer (no token on the site,
-    a refused token, a network error): the run then reads /api/feeds as before."""
+    """(records, refused): the headlines the site still shows untranslated, read from the site itself right after a
+    collection (its /api/feeds is rebuilt only every 15 minutes). records is None when the site did not give them;
+    refused is True when it never will in this run (no token here, 401/403/404: no token on the site, another value,
+    no such endpoint), False for a passing failure (network, 5xx, not JSON). The run then reads /api/feeds."""
     if not token:
-        return None
+        return None, True
     try:
         answer = site_call(site + PUSH_PATH, token)
-    except Exception as e:  # 401 (no token on the site, or another value), network error, not JSON
+    except urllib.error.HTTPError as e:
+        refused = e.code in REFUSED
+        print(f'::warning title=translate::the site did not give its untranslated headlines (HTTP {e.code}'
+              + (': refused, check UPKEEP_TOKEN on both sides' if refused else '') + '); reading /api/feeds instead')
+        return None, refused
+    except Exception as e:  # network error, timeout, not JSON
         print(f'::warning title=translate::the site did not give its untranslated headlines ({type(e).__name__}: {e}); '
               'reading /api/feeds instead')
-        return None
+        return None, False
     records = answer.get('records') if isinstance(answer, dict) else None
     if not isinstance(records, list):
-        return None
-    return [r for r in records if isinstance(r, dict)]
+        return None, False
+    return [r for r in records if isinstance(r, dict)], False
 
 
 def push(site, token, items, tries=3, pause=20):
-    """Hands the translations to the site; the number it saved, or None when it never took them."""
+    """Hands the translations to the site; the number it saved, or None when it never took them. Sent again after a
+    pause when the site is busy (a step of the upkeep holds the lease, one minute at most), on a 5xx or a network
+    error; not after 4xx. A save that failed on the site ('failed:...') counts as not taken."""
     for attempt in range(tries):
         try:
             answer = site_call(site + PUSH_PATH, token, {'items': items[:PUSH_MAX]})
+        except urllib.error.HTTPError as e:
+            print(f'::warning title=translate::the site did not take the translations (HTTP {e.code})')
+            if e.code < 500:
+                return None
+            answer = None
         except Exception as e:
             print(f'::warning title=translate::the site did not take the translations ({type(e).__name__}: {e})')
-            return None
-        if isinstance(answer, dict) and answer.get('task') != 'busy':
-            return answer.get('saved')
+            answer = None
+        if isinstance(answer, dict):
+            task = str(answer.get('task', ''))
+            if task.startswith('failed'):
+                print(f'::warning title=translate::the site could not save the translations ({task})')
+                return None
+            if task != 'busy':
+                return answer.get('saved')
         if attempt + 1 < tries:
-            time.sleep(pause)  # a step of the upkeep holds the lease (one minute at most)
+            time.sleep(pause)
     return None
 
 
@@ -394,14 +431,19 @@ def main(argv=None):
     a = ap.parse_args(argv)
     started, now = time.time(), int(time.time() * 1000)
     cache_path, pub_path = a.out + '/cache.json', a.out + '/headlines-ja.json'
-    cache = load(cache_path, {'items': {}})['items']
-    # A saved translation that the checks now refuse (a name the headline does not have) is made again.
+    saved = load(cache_path, {'items': {}})
+    cache, misses = saved.get('items', {}), saved.get('misses', {})
+    # Saved translations get today's fixes (character forms, head labels); one that the checks now refuse (a name the
+    # headline does not have, hangul) is made again.
+    for v in cache.values():
+        if isinstance(v.get('t'), str):
+            v['t'] = labelled(v.get('o', ''), tidy(v['t']))
     cache = {k: v for k, v in cache.items() if valid(v.get('o', ''), v.get('t'))}
     token = read_token(os.environ.get('UPKEEP_TOKEN_FILE')) if a.push else ''
-    records = waiting_records(SITE, token)
+    records, refused = waiting_records(SITE, token) if a.push else (None, True)
     pushing = records is not None
     if not pushing and a.site_only:
-        return 4
+        return 4 if refused else 3
     if pushing and not records:
         print('::notice title=translate::the site has no untranslated headline')
         return 0
@@ -418,7 +460,7 @@ def main(argv=None):
     for t in titles:
         if key(t) in cache:
             cache[key(t)]['seen'] = now
-    todo = [t for t in titles if key(t) not in cache]
+    todo = [t for t in titles if key(t) not in cache and misses.get(key(t), {}).get('next', 0) <= now]
     made = failed = batches = answered = 0
     for i in range(0, len(todo), BATCH):
         if time.time() - started > a.minutes * 60:
@@ -438,9 +480,13 @@ def main(argv=None):
             t = labelled(o, tidy(t)) if isinstance(t, str) else t
             if valid(o, t):
                 cache[key(o)] = {'o': o, 't': t, 'seen': now}
+                misses.pop(key(o), None)
                 made += 1
             else:
                 failed += 1
+                n = misses.get(key(o), {}).get('n', 0)
+                wait = RETRY_AFTER[n] if n < len(RETRY_AFTER) else KEEP_DAYS * 86400000
+                misses[key(o)] = {'n': n + 1, 'next': now + wait, 'seen': now}
     # Non-zero only when the model never gave a usable answer (an error or a wrong shape in every batch).
     # Translations dropped one by one (a headline like "HIMARS" that stays as it is, a swap) are normal:
     # the files are written (seen refreshed, old entries pruned) and the run ends with 0.
@@ -449,8 +495,9 @@ def main(argv=None):
         return 1
     cutoff = now - KEEP_DAYS * 86400000
     cache = {k: v for k, v in cache.items() if v.get('seen', 0) >= cutoff}
+    misses = {k: v for k, v in misses.items() if v.get('seen', 0) >= now - 86400000}
     items = [{'original': t, 'translated': cache[key(t)]['t']} for t in titles if key(t) in cache][:PUBLISH_MAX]
-    write(cache_path, {'items': cache})
+    write(cache_path, {'items': cache, 'misses': misses})
     write(pub_path, {'updatedAt': now, 'model': a.model, 'pending': len(titles), 'items': items})
     left = len([t for t in titles if key(t) not in cache])
     sent = push(SITE, token, items) if pushing and items else None
