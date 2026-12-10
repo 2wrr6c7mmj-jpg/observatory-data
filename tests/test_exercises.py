@@ -162,8 +162,11 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(merge.phase(planned, date(2026, 11, 15)), "done")   # 7 days after the last report
         open_ended = {**ev("c", status="ongoing"), "end": None}   # 11-16 with no end, reported 11-06
         self.assertEqual(merge.phase(open_ended, date(2026, 11, 18)), "now")
-        self.assertEqual(merge.phase(open_ended, date(2026, 11, 22)), "done")   # 14 days after the last report
-        self.assertEqual(merge.phase({**open_ended, "lastReported": 1_795_200_000_000}, date(2026, 11, 22)), "now")
+        self.assertEqual(merge.phase(open_ended, date(2026, 11, 22)), "done")   # 3 days after the start (the report came before it)
+        self.assertEqual(merge.phase(open_ended, date(2026, 11, 19)), "now")    # 3 days after the start
+        self.assertEqual(merge.phase(open_ended, date(2026, 11, 20)), "done")
+        self.assertEqual(merge.phase({**open_ended, "lastReported": 1_795_200_000_000}, date(2026, 11, 22)), "now")   # reported 11-20
+        self.assertEqual(merge.phase({**open_ended, "lastReported": 1_795_200_000_000}, date(2026, 11, 24)), "done")
         self.assertEqual(merge.phase({**open_ended, "lastReported": 1_795_200_000_000, "status": "completed"}, date(2026, 11, 22)), "done")
         no_pub = {**undated, "_pub": False}
         self.assertEqual(merge.phase(no_pub, date(2026, 11, 12)), "unknown")
