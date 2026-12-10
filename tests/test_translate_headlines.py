@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+import urllib.error
 from unittest import mock
 
 from translate import headlines as H
@@ -284,6 +285,202 @@ class Names(unittest.TestCase):
             self.assertEqual(model.calls, 1)
             with open(os.path.join(out, 'cache.json'), encoding='utf-8') as f:
                 self.assertEqual(json.load(f)['items'][H.key(self.YONHAP)]['t'], '李大統領「貿易強国」')
+
+
+
+
+class Tidy(unittest.TestCase):
+    def test_chinese_forms_names_and_korean_tags_become_japanese(self):
+        self.assertEqual(H.tidy(' [兩岸]國防部：川普と習近平が會談 '), '［両岸］国防部：トランプと習近平が会談')
+        self.assertEqual(H.tidy('美军舰通过台灣海峽'), '美軍艦通過台湾海峡')
+        self.assertEqual(H.tidy('[속보] 尹前大統領に判決（종합）'), '［速報］ 尹前大統領に判決（総合）')
+        # names that keep their old form in Japanese stay
+        self.assertEqual(H.tidy('澤田氏、廣島へ'), '澤田氏、廣島へ')
+
+    def test_hangul_or_a_character_japanese_does_not_use_is_refused(self):
+        self.assertTrue(H.foreign('국힘が反発'))
+        self.assertTrue(H.foreign('他们が反発'))
+        self.assertFalse(H.foreign('国民の力が反発'))
+        self.assertFalse(valid('국힘 반발', '국힘が反発'))
+        self.assertTrue(valid('국힘 반발', '国民の力が反発'))
+
+    def test_a_copy_of_a_chinese_headline_is_not_a_translation(self):
+        self.assertFalse(valid('美国军舰通过台湾海峡', '美国軍艦通過台湾海峡'))
+        self.assertTrue(valid('美国军舰通过台湾海峡', '米軍艦が台湾海峡を通過'))
+
+
+    def test_a_head_label_dropped_by_the_model_is_put_back(self):
+        self.assertEqual(H.labelled('[쇼츠] 美, 日 요청 거부', '米、日本の要請を拒否'), '［ショート動画］米、日本の要請を拒否')
+        self.assertEqual(H.labelled('[國際] 克里姆林宮警告', '［国際］クレムリンが警告'), '［国際］クレムリンが警告')
+        self.assertEqual(H.labelled('[政治] 投票', '[政治] 投票用紙に書き込み'), '［政治］投票用紙に書き込み')
+        # a label the list does not know keeps the model's wording, in full-width brackets
+        self.assertEqual(H.labelled('[北韓單信] 黨細胞', '[北朝鮮短信] 党細胞'), '［北朝鮮短信］党細胞')
+        self.assertEqual(H.labelled('Kim visits plant', '金総書記が工場視察'), '金総書記が工場視察')
+        self.assertEqual(H.labelled('國防支出攀升 顧立雄：編特別預算', '［国防］国防費増額 顧立雄：特別予算を編成'),
+                         '国防費増額 顧立雄：特別予算を編成')  # a label the headline does not have
+        # written once when the model used other brackets
+        self.assertEqual(H.labelled('[國際] 克里姆林宮警告', '【国際】クレムリンが警告'), '［国際］クレムリンが警告')
+        self.assertEqual(H.labelled('[속보] 판결', '〔速報〕判決'), '［速報］判決')
+
+    def test_names_written_in_jis_x_0213_kanji_are_kept(self):
+        for t in ('深圳でAPEC首脳会議', '傅崐萁氏が訪米', '資格剝奪', '李在明大統領'):
+            self.assertFalse(H.foreign(H.tidy(t)), t)
+        self.assertEqual(H.tidy('吳氏が調查'), '呉氏が調査')
+        self.assertEqual(H.tidy('\uf9e1在明大統領'), '李在明大統領')  # compatibility ideograph (Yonhap)
+        self.assertFalse(H.foreign('髙橋氏が会見'))
+        self.assertEqual(H.tidy('步兵が每日'), '歩兵が毎日')
+
+    def test_simplified_forms_in_jis_x_0213_are_still_refused(self):
+        for t in ('［両岸］陳吉宁被査落馬', '外交部盼摒弃政治考量', '幫助', '呼籲停火', '筹備'):
+            self.assertTrue(H.foreign(H.tidy(t)), t)
+
+    def test_a_chinese_headline_copied_in_kanji_alone_is_not_a_translation(self):
+        self.assertFalse(valid('中共19機艦擾台 國軍嚴密監控應處', '中共19機艦擾台 国軍厳密監視応処'))
+        self.assertTrue(valid('中共19機艦擾台 國軍嚴密監控應處', '中国軍機19機が台湾周辺で活動　国軍が監視'))
+        self.assertTrue(valid('PLA drills near Taiwan', '台湾周辺演習'))  # not a Chinese headline: kanji alone is fine
+        # a few Latin letters do not make a Chinese headline something else
+        self.assertFalse(valid('DeepSeek設AI三級風險評估與倫理委員會', 'DeepSeek設AI三級風険評估与倫理委員会'))
+
+    def test_a_second_label_the_model_kept_is_not_lost(self):
+        self.assertEqual(H.labelled('[속보][단독] 판결', '［独自］判決'), '［速報］［独自］判決')
+        # the model's own words for the label are one label, not two
+        self.assertEqual(H.labelled('[쇼츠] 美 거부', '[ショツ] 米が拒否'), '［ショート動画］米が拒否')
+        self.assertEqual(H.labelled('[단독] 판결', '【独占】判決'), '［独自］判決')
+        self.assertEqual(H.labelled('[속보][단독] 판결', '［速報］判決'), '［速報］判決')
+        self.assertEqual(H.labelled('[國際] 路透：俄船隊折返', '国際：ロイター、ロシア船団が引き返す'), '［国際］ロイター、ロシア船団が引き返す')
+        self.assertEqual(H.labelled('[Vantage Point] Who pays', '［展望］誰が払うのか'), '［展望］誰が払うのか')
+
+    def test_place_and_personal_names_outside_shift_jis_are_kept(self):
+        for t in ('漳州で演習', '大埕湾に上陸艦', '龔明鑫経済部長', '莆田の港', '林郁婷選手', '閩南語', '塡補', '鷗外'):
+            self.assertFalse(H.foreign(t), t)
+        for t in ('你が知る', '中国の嗎', '陥阱に', '水壩が決壊'):
+            self.assertTrue(H.foreign(t), t)
+
+
+def http_error(code):
+    return urllib.error.HTTPError('https://observatory-watch.pages.dev/api/maintenance/translations', code, 'x', {}, None)
+
+
+class Push(unittest.TestCase):
+    """--push: the untranslated headlines come from the site and the translations go back to it at once."""
+    TABLE = Main.TABLE
+    setUp, feed, read = Main.setUp, Main.feed, Main.read
+
+    def run_push(self, site_answers, model, token='secret', extra=()):
+        calls = []
+
+        def site_call(url, tok, body=None, timeout=60):
+            calls.append((url, tok, body))
+            answer = site_answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        token_file = os.path.join(self.out, 'token')
+        with open(token_file, 'w') as f:
+            f.write(token)
+        feed = self.feed(['Pentagon budget'])
+        with mock.patch.object(H, 'site_call', site_call), mock.patch.object(H, 'get_json', return_value=feed) as get, \
+                mock.patch.object(H, 'chat', model), mock.patch.object(H.time, 'time', return_value=NOW / 1000), \
+                mock.patch.object(H.time, 'sleep'), mock.patch.dict(os.environ, {'UPKEEP_TOKEN_FILE': token_file}), \
+                mock.patch('builtins.print'):
+            code = H.main(['--out', self.out, '--model', 'm', '--push', *extra])
+        return code, calls, get.called
+
+    def test_translations_of_the_site_headlines_are_sent_back(self):
+        waiting = {'records': [{'title': 'PLA Navy drills', 'source': 'usni', 'publishedAt': 2},
+                               {'title': 'Coast Guard patrol', 'source': 'usni', 'publishedAt': 1}]}
+        code, calls, feed_read = self.run_push([waiting, {'task': 'translation-push:2', 'saved': 2}], FakeModel(self.TABLE))
+        self.assertEqual(code, 0)
+        self.assertFalse(feed_read)
+        self.assertEqual([c[1] for c in calls], ['secret', 'secret'])
+        self.assertTrue(calls[0][0].endswith('/api/maintenance/translations') and calls[0][2] is None)
+        self.assertEqual(calls[1][2], {'items': [{'original': 'PLA Navy drills', 'translated': '中国海軍が演習'},
+                                                 {'original': 'Coast Guard patrol', 'translated': '海警が巡視'}]})
+        self.assertEqual(len(self.read(self.pub_path)['items']), 2)
+
+    def test_a_busy_site_is_asked_again(self):
+        waiting = {'records': [{'title': 'PLA Navy drills', 'source': 'usni', 'publishedAt': 2}]}
+        code, calls, _ = self.run_push([waiting, {'task': 'busy', 'saved': 0}, {'task': 'translation-push:1', 'saved': 1}],
+                                       FakeModel(self.TABLE))
+        self.assertEqual((code, len(calls)), (0, 3))
+
+    def test_a_site_that_refuses_the_token_falls_back_to_the_feed(self):
+        code, calls, feed_read = self.run_push([http_error(401)], FakeModel(self.TABLE))
+        self.assertEqual(code, 0)
+        self.assertTrue(feed_read)
+        self.assertEqual(len(calls), 1)  # nothing is sent to a site that refused the token
+        self.assertEqual(self.read(self.pub_path)['items'], [{'original': 'Pentagon budget', 'translated': '米国防総省の予算'}])
+
+    def test_without_a_token_the_site_is_not_asked(self):
+        code, calls, feed_read = self.run_push([], FakeModel(self.TABLE), token='')
+        self.assertEqual((code, calls, feed_read), (0, [], True))
+
+    def test_nothing_waiting_writes_nothing(self):
+        code, calls, feed_read = self.run_push([{'records': []}], FakeModel(self.TABLE))
+        self.assertEqual((code, len(calls), feed_read), (0, 1, False))
+        self.assertFalse(os.path.exists(self.pub_path))
+
+    def test_site_only_tells_a_refusal_from_a_passing_failure(self):
+        for answer, code in ((http_error(401), 4), (http_error(404), 4), (http_error(503), 3), (OSError('reset'), 3)):
+            got, calls, feed_read = self.run_push([answer], FakeModel(self.TABLE), extra=('--site-only',))
+            self.assertEqual((got, len(calls), feed_read), (code, 1, False), answer)
+        got, calls, _ = self.run_push([], FakeModel(self.TABLE), token='', extra=('--site-only',))
+        self.assertEqual((got, calls), (4, []))
+
+    def test_a_5xx_is_sent_again_and_a_failed_save_is_not_counted(self):
+        waiting = {'records': [{'title': 'PLA Navy drills', 'source': 'usni', 'publishedAt': 2}]}
+        code, calls, _ = self.run_push([waiting, http_error(503), {'task': 'translation-push:1', 'saved': 1}],
+                                       FakeModel(self.TABLE))
+        self.assertEqual((code, len(calls)), (0, 3))
+        with mock.patch.object(H, 'site_call', return_value={'task': 'failed:translation-push', 'saved': 0}), \
+                mock.patch('builtins.print'):
+            self.assertIsNone(H.push('https://observatory-watch.pages.dev', 't', [{'original': 'a', 'translated': 'あ'}]))
+        with mock.patch.object(H, 'site_call', side_effect=http_error(400)) as call, mock.patch('builtins.print'):
+            self.assertIsNone(H.push('https://observatory-watch.pages.dev', 't', [{'original': 'a', 'translated': 'あ'}]))
+        self.assertEqual(call.call_count, 1)  # a 4xx is not sent again
+
+    def test_a_site_address_that_is_not_the_site_is_a_refusal(self):
+        with mock.patch('builtins.print'):
+            self.assertEqual(H.waiting_records('https://example.com', 'secret'), (None, True))
+
+    def test_a_redirect_is_not_followed(self):
+        handler = H.NoRedirect()
+        self.assertIsNone(handler.redirect_request(None, None, 302, 'Found', {}, 'https://example.com/'))
+
+    def test_the_token_goes_to_the_site_only(self):
+        for url in ('https://example.com/api/maintenance/translations', 'http://observatory-watch.pages.dev/x',
+                    'https://observatory-watch.pages.dev.example.com/x'):
+            with self.assertRaises(ValueError):
+                H.site_call(url, 'secret')
+
+
+class Misses(unittest.TestCase):
+    """A headline whose translation was refused waits before it is tried again, so it does not take every round."""
+    TABLE = Main.TABLE
+    setUp, feed, read, run_main = Main.setUp, Main.feed, Main.read, Main.run_main
+
+    def test_a_refused_headline_waits_one_hour_then_six(self):
+        feed = self.feed(['PLA Navy drills'])
+        model = FakeModel({'PLA Navy drills': '국힘が演習'})  # hangul: refused
+        self.run_main(feed, model)
+        self.assertEqual(model.calls, 1)
+        self.run_main(feed, model, now=NOW + 30 * 60 * 1000)
+        self.assertEqual(model.calls, 1)  # not yet
+        self.run_main(feed, model, now=NOW + 61 * 60 * 1000)
+        self.assertEqual(model.calls, 2)
+        self.run_main(feed, model, now=NOW + 3 * 3600 * 1000)
+        self.assertEqual(model.calls, 2)  # the second wait is six hours
+        good = FakeModel(self.TABLE)
+        self.run_main(feed, good, now=NOW + 8 * 3600 * 1000)
+        cache = self.read(self.cache_path)
+        self.assertEqual(cache['items'][H.key('PLA Navy drills')]['t'], '中国海軍が演習')
+        self.assertEqual(cache['misses'], {})
+
+    def test_saved_translations_get_the_character_fixes(self):
+        H.write(self.cache_path, {'items': {H.key('Customs'): {'o': 'Customs', 't': '海關が検査', 'seen': NOW}}})
+        self.run_main(self.feed(['Customs']), FakeModel({}))
+        self.assertEqual(self.read(self.pub_path)['items'], [{'original': 'Customs', 'translated': '海関が検査'}])
 
 
 if __name__ == '__main__':
