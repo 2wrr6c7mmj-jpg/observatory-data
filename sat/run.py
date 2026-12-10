@@ -743,8 +743,13 @@ def series_breaks(sites: list[dict]) -> list[dict]:
     """Where a site's counts start a new series (a new mask version = a new extent)."""
     out = []
     for site in sites:
-        for h in site.get("history") or []:
-            moved = bool(h.get("bbox")) and list(h["bbox"]) != list(site["bbox"])   # a history entry without bbox: same extent
+        hist = sorted(site.get("history") or [], key=lambda x: (str(x.get("until_utc") or ""), int(x["mask_version"])))
+        for i, h in enumerate(hist):
+            # the version that followed this one: the next history entry, else the current mask (ZJG v1 -> v2 -> v3)
+            nxt = hist[i + 1] if i + 1 < len(hist) else None
+            to_tag = f"{site['id']}-land-v{nxt['mask_version']}" if nxt else mask_tag(site)
+            to_bbox = (nxt.get("bbox") or site["bbox"]) if nxt else site["bbox"]
+            moved = bool(h.get("bbox")) and list(h["bbox"]) != list(to_bbox)   # a history entry without bbox: same extent
             old = f"旧版 v{h['mask_version']}：{h.get('note', '')}"
             if h.get("recount") is False:
                 note = (f"{'監視範囲と陸マスクを変更' if moved else '陸マスクを作り直した（範囲は同じ。'}"
@@ -760,7 +765,7 @@ def series_breaks(sites: list[dict]) -> list[dict]:
             out.append({
                 "site_id": site["id"],
                 "from_mask_version": f"{site['id']}-land-v{h['mask_version']}",
-                "to_mask_version": mask_tag(site),
+                "to_mask_version": to_tag,
                 "date_utc": h.get("until_utc"),
                 "note": note,
             })

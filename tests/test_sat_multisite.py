@@ -538,6 +538,19 @@ class SanyaSitesTest(unittest.TestCase):
             self.assertEqual(set(share), {"ZJG", "SYL"})
             self.assertLess(share["SYL"], 0.1)
 
+    def test_syl_carrier_pier_both_faces_naval(self):
+        """berth-review-1211 その 2 (1部 on PR #246): with SYL-land-v3 the section middles of the carrier pier's south face (hires-1 W)
+        and the east end of its north face lie 25-35 m from the naval area's outline: the class part reaches 38 m (the pier root's shore L:64, ~39 m, stays out)."""
+        from sat import berths
+        x = self.sites()["SYL"]
+        b = berths.Berths(x, quay_lines.load("SYL", 3), naval=True)
+        for lon, lat in ((109.56402, 18.18763), (109.56273, 18.18708), (109.56016, 18.18593), (109.55973, 18.18475),
+                         (109.56115, 18.18473), (109.56245, 18.18528), (109.56375, 18.18583)):   # L:65-L:72 of SYL-land-v3
+            self.assertTrue(b.point_ok("coastline", 14129398, lon, lat), (lon, lat))
+            self.assertEqual(b.line_class(14129398, lon, lat), "naval", (lon, lat))
+            self.assertEqual(fsectors.sector_of(run.site_sectors(x), lon, lat), "A4", (lon, lat))
+        self.assertNotEqual(b.line_class(14129398, 109.56518, 18.18825), "naval")   # L:64, the shore at the pier's root
+
     def test_slp_range_v2(self):
         """PR-1c: SLP reaches 18.242N so that the two ~960 m piers of the carriers (OSM 158981836, 158981837) are inside."""
         x = self.sites()["SLP"]
