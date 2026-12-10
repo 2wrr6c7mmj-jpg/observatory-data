@@ -1,43 +1,43 @@
 {
  "sources": {
   "feed": {
-   "at": "2026-12-10T03:34:14Z",
+   "at": "2026-12-10T10:30:37Z",
    "cables": 3,
    "conscription": 0,
    "mobilization": 1,
    "status": "ok"
   },
   "ferries": {
-   "at": "2026-12-09T06:50:42Z",
-   "bohai": 1210,
-   "fujian": 1210,
+   "at": "2026-12-10T10:31:02Z",
+   "bohai": 1211,
+   "fujian": 1211,
    "status": "ok"
   },
   "gold": {
-   "at": "2026-12-09T06:50:12Z",
+   "at": "2026-12-10T10:30:17Z",
    "months": 57,
    "skipped": "fetched within 3 days",
    "status": "ok"
   },
   "ioda": {
-   "at": "2026-12-09T06:50:37Z",
+   "at": "2026-12-10T10:30:56Z",
    "events": 117,
    "status": "ok"
   },
   "jwc": {
-   "at": "2026-12-09T06:50:15Z",
+   "at": "2026-12-10T10:30:20Z",
    "circulars": 1,
    "status": "ok"
   },
   "oil": {
-   "at": "2026-12-09T06:50:12Z",
+   "at": "2026-12-10T10:30:17Z",
    "months": 56,
    "skipped": "fetched within 3 days",
    "status": "ok"
   },
   "rmrb": {
-   "at": "2026-12-09T06:50:30Z",
-   "days": 1214,
+   "at": "2026-12-10T10:30:35Z",
+   "days": 1215,
    "new": 2,
    "status": "ok"
   }
