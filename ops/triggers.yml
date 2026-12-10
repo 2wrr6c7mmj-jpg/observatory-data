@@ -48,14 +48,15 @@ nodes:
       - {to: od/notam-military, via: tools/site_clock.sh, token: GITHUB_TOKEN}
       - {to: od/exercises, via: tools/site_clock.sh, token: GITHUB_TOKEN}
       - {to: od/site-clock, via: .github/workflows/site-clock.yml, token: GITHUB_TOKEN}
-    calls: [ow/api-maintenance]
+    calls: [ow/api-maintenance, ow/api-translations]
     reads: [https://observatory-watch.pages.dev/api/status, https://observatory-watch.pages.dev/api/feeds,
-            https://observatory-watch.pages.dev/api/maintenance, od:docs/data/notam/meta.json,
+            https://observatory-watch.pages.dev/api/maintenance, https://observatory-watch.pages.dev/api/maintenance/translations,
+            od:docs/data/notam/meta.json,
             od:docs/data/exercises/status.json]
     writes: [docs/data/translations/]
     code: [tools/site_clock.sh, tools/site_upkeep.sh, tools/llama_server.sh, translate/**]
     gate: [tests.test_translate_headlines]
-    note: 5 時間半の 1 本の実行。終わりに自分を dispatch する。jso-update は JST 8〜24 時 30 分ごと・夜 2 時間ごと、notam-military は前回から 105 分超、exercises は 150 分超（force=false）。
+    note: 5 時間半の 1 本の実行。終わりに自分を dispatch する。背景更新（10 分ごと）のたびに新しい見出しを訳してサイトへ直接渡し（/api/maintenance/translations）、翻訳ファイルのコミットは 1 時間ごと。jso-update は JST 8〜24 時 30 分ごと・夜 2 時間ごと、notam-military は前回から 105 分超、exercises は 150 分超（force=false）。
     monitor:
       health: {label: 時計（背景更新・翻訳・起動の鎖）, event: [workflow_dispatch, schedule], sources: [translations], heartbeat_h: {warn: 8, alert: 24}}
 
@@ -674,6 +675,11 @@ nodes:
     reads: [各報道源]
     writes: ['D1:報道・演習・艦艇（/api/feeds・/api/exercises・/api/naval が読む）']
     note: /api/maintenance。site-clock（10 分ごと）・site-upkeep（3 時間ごとの予備）・閲覧（3 分に 1 手まで）が進める。
+  ow/api-translations:
+    repo: observatory-watch
+    kind: pages-function
+    writes: ['D1:見出しの日本語訳（japanese_texts・public_records）']
+    note: /api/maintenance/translations。未訳の見出しを渡し（GET）、訳を受け取る（POST）。サイトに UPKEEP_TOKEN があり、同じ値を送ったときだけ開く。site-clock が背景更新のたびに叩く。
   ow/feed-timer:
     repo: observatory-watch
     kind: cloudflare-cron
