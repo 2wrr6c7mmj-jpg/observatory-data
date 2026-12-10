@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10T11:35:11Z",
+ "generated_utc": "2026-12-10T14:48:17Z",
  "today": "2026-12-10",
  "days": 31,
  "counts": {
@@ -23,7 +23,7 @@
    "start": "2026-11-01",
    "end": "2026-12-13",
    "lat": 34.91,
-   "lon": 119.42,
+   "lon": 119.38,
    "region": null,
    "notices": [
     {
@@ -124,70 +124,6 @@
      ],
      "text": "云航警177/26，黄海南部，11月2日至12月12日每日0500时至1830时，在34-55.500N 119-14.900E、34-55.500N 119-17.100E、34-52.800N 119-17.100E和34-52.800N 119-14.900E四点连线范围内以及34-56.696N 119-26.684E、34-56.404N 119-32.558E、34-54.583N 119-32.636E和34-53.606N 119-26.936E四点连线范围内进行军事活动，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8e756b9ca09b44949dc894d8417ce077.html",
-     "location": null
-    },
-    {
-     "key": "maritime:LYG185/2026",
-     "id": "LYG185/2026",
-     "issuer": "連雲港海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-10T08:00:00Z",
-     "end_utc": "2026-12-10T13:00:00Z",
-     "polygons": [
-      [
-       [
-        34.9348,
-        119.4175
-       ],
-       [
-        34.9348,
-        119.4837
-       ],
-       [
-        34.8847,
-        119.4837
-       ],
-       [
-        34.8847,
-        119.4175
-       ]
-      ]
-     ],
-     "text": "LYG185/26 SOUTH YELLOW SEA MILITARY ACTIVITIES IN AREA BOUNDED BY THE LINES JOINING 34-56.09N 119-25.05E，34-56.09N 119-29.02E，34-53.08N 119-29.02E AND 34-53.08N 119-25.05E 100800UTC TO 101300UTC DEC. ENTERING PROHIBITED. LIANYUNGANG MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/eb970fab0e807cc3.html",
-     "location": null
-    },
-    {
-     "key": "maritime:云航警210/2026",
-     "id": "云航警210/2026",
-     "issuer": "連雲港海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-10T08:00:00Z",
-     "end_utc": "2026-12-10T13:00:00Z",
-     "polygons": [
-      [
-       [
-        34.9348,
-        119.4175
-       ],
-       [
-        34.9348,
-        119.4837
-       ],
-       [
-        34.8847,
-        119.4837
-       ],
-       [
-        34.8847,
-        119.4175
-       ]
-      ]
-     ],
-     "text": "云航警210/26，黄海南部，12月10日1600时至2100时，在34-56.09N 119-25.05E、34-56.09N 119-29.02E、34-53.08N 119-29.02E和34-53.08N 119-25.05E诸点连线范围内进行军事活动，禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/652c449b8b8641f5aec25612d188c436.html",
      "location": null
     }
    ]
@@ -572,7 +508,7 @@
    "start": "2026-11-29",
    "end": "2026-12-13",
    "lat": 38.57,
-   "lon": 121.33,
+   "lon": 121.55,
    "region": null,
    "notices": [
     {
@@ -637,106 +573,6 @@
      ],
      "text": "辽航警493/26，渤海海峡黄海北部，自11月29日1600时至12月13日1600时在38-51.7N121-38.2E、38-34.2N121-38.2E、38-33.9N121-07.9E、38-48.2N121-14.1E诸点连线范围内执行军事任务。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/a375c5bfbe724ae0ad70a51dafcd08d5.html",
-     "location": null
-    },
-    {
-     "key": "maritime:LN443/2026",
-     "id": "LN443/2026",
-     "issuer": "大連海事局",
-     "country": "CN",
-     "category": "military",
-     "start_utc": "2026-12-09T22:00:00Z",
-     "end_utc": "2026-12-10T12:00:00Z",
-     "polygons": [
-      [
-       [
-        38.4513,
-        120.8938
-       ],
-       [
-        38.3588,
-        120.9512
-       ],
-       [
-        38.3803,
-        121.018
-       ],
-       [
-        38.48,
-        120.995
-       ]
-      ],
-      [
-       [
-        38.6428,
-        120.9225
-       ],
-       [
-        38.8138,
-        120.8497
-       ],
-       [
-        38.7912,
-        120.7622
-       ],
-       [
-        38.6203,
-        120.835
-       ]
-      ]
-     ],
-     "text": "LN443/26 BOHAI SEA AND BOHAI STRAIT MILITARY MISSION IN AREA BOUNDED BY THE LINES JOINING 38-27.08N120-53.63E,38-21.53N120-57.07E,38-22.82N121-01.08E,38-28.80N120-59.70E AND IN AREA BOUNDED BY THE LINES JOINING 38-38.57N120-55.35E,38-48.83N120-50.98E,38-47.47N120-45.73E,38-37.22N120-50.10E FROM 092200UTC TO 101200UTC DEC.ENTERING PROHIBITED. LIAONING MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/3a9984fa3eb9c348.html",
-     "location": null
-    },
-    {
-     "key": "maritime:辽航警511/2026",
-     "id": "辽航警511/2026",
-     "issuer": "大連海事局",
-     "country": "CN",
-     "category": "military",
-     "start_utc": "2026-12-09T22:00:00Z",
-     "end_utc": "2026-12-10T12:00:00Z",
-     "polygons": [
-      [
-       [
-        38.4513,
-        120.8938
-       ],
-       [
-        38.3588,
-        120.9512
-       ],
-       [
-        38.3803,
-        121.018
-       ],
-       [
-        38.48,
-        120.995
-       ]
-      ],
-      [
-       [
-        38.6428,
-        120.9225
-       ],
-       [
-        38.8138,
-        120.8497
-       ],
-       [
-        38.7912,
-        120.7622
-       ],
-       [
-        38.6203,
-        120.835
-       ]
-      ]
-     ],
-     "text": "辽航警511/26，渤海及渤海海峡，自12月10日0600时至2000时在38-27.08N120-53.63E、38-21.53N120-57.07E、38-22.82N121-01.08E、38-28.80N120-59.70E诸点连线范围内,在38-38.57N120-55.35E、38-48.83N120-50.98E、38-47.47N120-45.73E、38-37.22N120-50.10E诸点连线范围内执行军事任务。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/01f60705800e49849854bfcc8b01cc36.html",
      "location": null
     },
     {
