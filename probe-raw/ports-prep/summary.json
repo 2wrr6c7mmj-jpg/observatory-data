@@ -1,0 +1,148 @@
+{
+ "run_utc": "2026-12-10T22:00:32Z",
+ "sites": {
+  "ZJG": {
+   "mask": {
+    "version": "ZJG-land-v3",
+    "water_polygons": false,
+    "switched_to_water_polygons": false,
+    "coastline_ways": 4,
+    "structure_ways": 36,
+    "water_areas": null,
+    "water_fraction": 0.3186,
+    "land_fraction": 0.6652,
+    "structure_fraction": 0.0162,
+    "osm_base": "2026-12-10T21:38:20Z"
+   },
+   "lines": {
+    "version": "ZJG-quay-v2",
+    "counts": {
+     "pier": 16,
+     "quay": 0,
+     "coastline": 4
+    }
+   },
+   "areas": {
+    "features": 58,
+    "military": 9,
+    "military_names": [
+     "",
+     "",
+     "南海舰队",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "SYL": {
+   "mask": {
+    "version": "SYL-land-v3",
+    "water_polygons": false,
+    "switched_to_water_polygons": false,
+    "coastline_ways": 7,
+    "structure_ways": 15,
+    "water_areas": null,
+    "water_fraction": 0.4292,
+    "land_fraction": 0.5606,
+    "structure_fraction": 0.0101,
+    "osm_base": "2026-12-10T21:43:23Z"
+   },
+   "lines": {
+    "version": "SYL-quay-v3",
+    "counts": {
+     "pier": 12,
+     "quay": 0,
+     "coastline": 7
+    }
+   },
+   "areas": {
+    "features": 124,
+    "military": 21,
+    "military_names": [
+     "神角雷达站",
+     "榆林角雷达站",
+     "隔离岭雷达站",
+     "半山雷达站",
+     "",
+     "Missile Site",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "QGZ": {
+   "mask": {
+    "error": "land_fix Q5: 水の領域が 252425 画素で max_pixels を超える（海につながっている）"
+   },
+   "lines": {
+    "version": "QGZ-quay-v2",
+    "counts": {
+     "pier": 18,
+     "quay": 0,
+     "coastline": 6
+    }
+   },
+   "areas": {
+    "features": 32,
+    "military": 10,
+    "military_names": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "中国人民解放军海军青岛综合保障基地"
+    ]
+   }
+  },
+  "HPU": {
+   "mask": {
+    "version": "HPU-land-v2",
+    "water_polygons": true,
+    "switched_to_water_polygons": false,
+    "coastline_ways": 0,
+    "structure_ways": 31,
+    "water_areas": 5,
+    "water_fraction": 0.4025,
+    "land_fraction": 0.59,
+    "structure_fraction": 0.0075,
+    "osm_base": "2026-12-10T21:52:34Z"
+   },
+   "lines": {
+    "version": "HPU-quay-v2",
+    "counts": {
+     "pier": 26,
+     "quay": 0,
+     "coastline": 0
+    }
+   },
+   "areas": {
+    "features": 55,
+    "military": 6,
+    "military_names": [
+     "",
+     "",
+     "",
+     "中国海监第八支队",
+     "中国人民解放军海军海军4801工厂",
+     "广东海警局"
+    ]
+   }
+  }
+ },
+ "failed": [
+  "QGZ:mask"
+ ]
+}
