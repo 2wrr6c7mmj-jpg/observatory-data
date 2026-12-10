@@ -10,6 +10,7 @@ from pathlib import Path
 from estimates import history, judge
 
 D = dt.date.fromisoformat
+NOW = "2026-12-09T00:00:00Z"  # registration time for score_all; never the clock (the tests must not age)
 FIX = Path(__file__).parent / "fixtures" / "estimates" / "items"
 STRAITS = {"tsushima", "miyako", "yonaguni_iriomote", "yonaguni_taiwan", "osumi", "soya"}
 SITES = {"ZJG", "SYL"}
@@ -160,17 +161,17 @@ class Transit(unittest.TestCase):
 
     def test_a_reported_return_is_void(self):
         rep = {"text": "帰港の発表", "url": "https://example.org/r", "kind": "return", "date": "2027-02-10", "place": "ウラジオストク"}
-        r = judge.score_all([item(news=[dict(rep, title="帰港")])], self.data_for([]), D("2027-02-11"))[0][0]["result"]
+        r = judge.score_all([item(news=[dict(rep, title="帰港")])], self.data_for([]), D("2027-02-11"), now=NOW)[0][0]["result"]
         self.assertEqual(r["status"], "void")
         self.assertIn("報告", r["reason"])
 
     def test_far_deployment_after_the_period_is_a_miss_and_unlocated_is_void(self):
         seen = {"text": "寄港", "url": "https://example.org/s", "kind": "sighting", "date": "2027-03-08", "place": "ダナン"}
-        r = judge.score_all([item(news=[dict(seen, title="寄港")])], self.data_for([]), D("2027-03-11"))[0][0]["result"]
+        r = judge.score_all([item(news=[dict(seen, title="寄港")])], self.data_for([]), D("2027-03-11"), now=NOW)[0][0]["result"]
         self.assertEqual(r["status"], "miss")
         self.assertIn("日本の外", r["reason"])
         # no report at all: 所在不明 after the limit (at least 120 days without a report) -> void
-        r = judge.score_all([item()], self.data_for([]), D("2027-04-10"))[0][0]["result"]
+        r = judge.score_all([item()], self.data_for([]), D("2027-04-10"), now=NOW)[0][0]["result"]
         self.assertEqual(r["status"], "void")
         self.assertIn("所在不明", r["reason"])
 
@@ -235,7 +236,7 @@ class Transit(unittest.TestCase):
 
     def test_a_reported_return_after_the_due_date_is_no_void(self):
         rep = {"text": "帰港", "url": "https://example.org/r", "kind": "return", "date": "2027-03-15", "title": "帰港"}
-        r = judge.score_all([item(news=[rep])], self.data_for([]), D("2027-03-16"))[0][0]["result"]
+        r = judge.score_all([item(news=[rep])], self.data_for([]), D("2027-03-16"), now=NOW)[0][0]["result"]
         self.assertEqual(r["status"], "open")
 
     def test_a_match_before_the_period_is_a_miss_on_timing(self):
@@ -370,7 +371,7 @@ class Summary(unittest.TestCase):
         a, b = item(), item(id="2026-12-15-ru339-return-2", supersedes="2026-12-09-ru339-return")
         data = {"passages": [passage(2, "2027-03-05", "miyako", "太平洋", "東シナ海", "339")], "sat": {}, "round_trips": [],
                 "sightings": [], "jso_last_release": "2027-03-20"}
-        out = {r["id"]: r["result"] for r in judge.score_all([a, b], data, D("2027-03-20"))[0]}
+        out = {r["id"]: r["result"] for r in judge.score_all([a, b], data, D("2027-03-20"), now=NOW)[0]}
         self.assertEqual(out["2026-12-09-ru339-return"]["status"], "superseded")
         self.assertEqual(out["2026-12-09-ru339-return"]["judged"], "miss")
         self.assertEqual(out["2026-12-15-ru339-return-2"]["status"], "miss")
@@ -432,7 +433,7 @@ class Ledger(unittest.TestCase):
         bad = item(id="2026-12-09-bad")
         bad["check"] = dict(bad["check"], hulls=None)   # breaks the matcher
         data = {"passages": [], "sat": {}, "round_trips": [], "sightings": [], "jso_last_release": "2027-03-20"}
-        scored, _, failed = judge.score_all([item(), bad], data, D("2027-03-20"))
+        scored, _, failed = judge.score_all([item(), bad], data, D("2027-03-20"), now=NOW)
         self.assertEqual([r["id"] for r in scored], ["2026-12-09-ru339-return"])
         self.assertEqual([f["id"] for f in failed], ["2026-12-09-bad"])
 
@@ -614,7 +615,7 @@ class Run(unittest.TestCase):
             try:
                 buf = io.StringIO()
                 with redirect_stdout(buf):
-                    judge.run(D("2026-12-12"), out=Path(d) / "out", now="2026-12-09T00:00:00Z")
+                    judge.run(D("2026-12-12"), out=Path(d) / "out", now=NOW)
             finally:
                 judge.ITEMS, judge.load_data = old
             out = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in (Path(d) / "out").glob("*.json")}
