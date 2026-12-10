@@ -82,7 +82,8 @@ translate_quick() {
   out=$(python -m translate.headlines --model "$MODEL" --minutes "$QUICK_MINUTES" --push --site-only 2>&1); rc=$?
   if [ $rc = 4 ]; then
     quick_off=true
-    echo "::warning title=site clock::サイトが未訳の見出しの受け渡しを断った（401/403/404。UPKEEP_TOKEN が両側で揃っているか）: 取得直後の翻訳を止め、1 時間ごとの翻訳だけにする"
+    printf '%s\n' "$out" | grep '^::warning' || true
+    echo "::warning title=site clock::サイトが未訳の見出しの受け渡しを断った（上の警告。401/403/404 なら UPKEEP_TOKEN が両側で揃っているか、宛先違いなら SITE）: 取得直後の翻訳を止め、1 時間ごとの翻訳だけにする"
     return 0
   fi
   printf '%s\n' "$out" | sed 's/^::notice title=translate::/quick translate: /'

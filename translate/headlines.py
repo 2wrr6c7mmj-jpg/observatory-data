@@ -28,8 +28,8 @@ PUSH_PATH = '/api/maintenance/translations'
 PUSH_MAX = 400
 # The token goes to this host only (SITE can be changed for a test, the token cannot follow it elsewhere).
 TOKEN_HOST = 'observatory-watch.pages.dev'
-# A headline whose translation the checks refused is tried again after these waits, then left until it leaves the
-# site (24 hours): one that keeps failing must not take the head of every round.
+# A headline whose translation the checks refused is tried again after these waits, then left for KEEP_DAYS (it
+# leaves the site after 24 hours): one that keeps failing must not take the head of every round.
 RETRY_AFTER = (3600 * 1000, 6 * 3600 * 1000)
 OUT_DIR = 'docs/data/translations'
 SKIP_SOURCES = {'nhk', 'mofa', 'mod'}
@@ -144,7 +144,7 @@ OLD_FORMS = str.maketrans(
     '訪証評識訴詞訳試詩誠詢該詳語誤請諸読課誰調談謀諜謂謝謡謹譜負貢財責賢敗貨質販貪貧購貫貼貴貸貿費賀資賞賠賽賛趙躍軌輪軟轟軽'
     '載輸輛轄弁達遷過邁還連遅適逓邏遺郵隣鄭醤釈鐘鋼銭鉄銀鋳鎖銷鎖鋒錯鍵鎮鏡閉闖閑閘閲闊陽陰陳韋顧頒顔飄飯飲駐罵騙騒鶏')
 
-OLD_FORMS.update(str.maketrans('峽挾俠吳查步每园', '峡挟侠呉査歩毎園'))
+OLD_FORMS.update(str.maketrans('峽挾俠吳查步每园涉', '峡挟侠呉査歩毎園渉'))
 
 # Names and tags the model keeps from the original. 川普 and 特朗普 are Trump in Taiwan and the mainland.
 TERMS = (
@@ -153,8 +153,27 @@ TERMS = (
     (re.compile(r'[(（]종합[)）]'), '（総合）'), (re.compile(r'[(（]2보[)）]'), '（第2報）'), (re.compile(r'[(（]3보[)）]'), '（第3報）'),
     (re.compile(r'\[(兩岸|两岸)\]'), '［両岸］'), (re.compile(r'\[(國際|国际)\]'), '［国際］'), (re.compile(r'\[(政治)\]'), '［政治］'),
 )
-# Kanji outside cp932 that the Japanese news writes: 深圳 (APEC 2026), 傅崐萁, 剝奪.
-NAME_KANJI = set('圳崐萁剝')
+def _encodes(c, codec):
+    try:
+        c.encode(codec)
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
+# Kanji outside cp932 are allowed when JIS X 0213 has them (place and personal names the news writes: 漳州, 莆田,
+# 龔明鑫, 大埕湾, 婷, 閩; 2010 forms 塡 噓 剝; 鷗), except simplified forms (in GB2312, not in Big5: 宁 园 帮 筹) and
+# Chinese words that a Japanese headline does not use (found in saved translations, 2026-12-11).
+CHINESE_ONLY = set('宁另攔韌盼籲摒垃圾幫拚綁繫闆鋁鹼撾沉砍氮磺碳歧')
+
+
+def japanese_kanji(c):
+    if _encodes(c, 'cp932'):
+        return True
+    return (_encodes(c, 'euc_jis_2004') and c not in CHINESE_ONLY
+            and not (_encodes(c, 'gb2312') and not _encodes(c, 'big5')))
+
+
 HANGUL = re.compile(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
 HAN = re.compile(r'[\u3400-\u9fff\uf900-\ufaff]')
 
@@ -169,17 +188,32 @@ LABELS = (
 HEAD_LABEL = re.compile(r'^\s*[\[［【〔]([^\[\]［］【】〔〕]{1,10})[\]］】〕]\s*')
 
 
+def head_labels(text):
+    """The number of [x] labels at the head of a headline, in any brackets."""
+    n, rest = 0, text
+    while (m := HEAD_LABEL.match(rest)):
+        n, rest = n + 1, rest[m.end():]
+    return n
+
+
 def labelled(original, translated):
     """The translation with the original's head label: a known label in its Japanese form, put back when the model
-    dropped it and written once when the model wrote it in other brackets (【国際】); another label at the head in
-    full-width brackets."""
+    dropped it, and written once when the model wrote it in its own words or brackets (【国際】, [独占], [ショツ]).
+    The model's first label is taken as its translation of the original's first label unless it wrote fewer labels
+    than the original has (it dropped one). Another label at the head goes into full-width brackets, and a label is
+    taken off when the original has none."""
     for pattern, ja in LABELS:
-        m = pattern.search(original)
-        if m:
-            head = HEAD_LABEL.match(translated)
-            same = head and head.group(1) in (ja[1:-1], m.group(1))  # the same label in other brackets
-            return ja + (translated[head.end():] if same else translated.lstrip())
-    return HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', translated, count=1)
+        if pattern.search(original):
+            t = translated.strip()
+            if head_labels(t) >= head_labels(original):
+                t = HEAD_LABEL.sub('', t, count=1)
+            return ja + HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', t, count=1)
+    t = translated.strip()
+    if not head_labels(original):  # a label the headline does not have ([政治] made up from a Taiwanese source)
+        while (m := HEAD_LABEL.match(t)):
+            t = t[m.end():]
+        return t
+    return HEAD_LABEL.sub(lambda m: '［' + m.group(1) + '］', t, count=1)
 
 
 def tidy(translated):
@@ -191,27 +225,19 @@ def tidy(translated):
 
 
 def foreign(text):
-    """True when a translation still has hangul, or a character that Japanese text does not use (a simplified
-    form left after tidy). Japanese text here is Shift_JIS (cp932) and the few kanji outside it that the news writes
-    in names (NAME_KANJI). JIS X 0213 as a whole is too wide: it has simplified forms (宁, 园, 帮) too."""
-    if HANGUL.search(text):
-        return True
-    for c in HAN.findall(text):
-        try:
-            if c not in NAME_KANJI:
-                c.encode('cp932')
-        except UnicodeEncodeError:
-            return True
-    return False
+    """True when a translation still has hangul, or a kanji that Japanese text does not use (japanese_kanji)."""
+    return bool(HANGUL.search(text)) or not all(japanese_kanji(c) for c in HAN.findall(text))
 
 
-NOT_CHINESE = re.compile(r'[A-Za-z\u0400-\u04ff\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
+LATIN = re.compile(r'[A-Za-z]')
+NOT_CHINESE = re.compile(r'[\u0400-\u04ff\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
 
 
 def chinese(original):
-    """A headline in Chinese: kanji and no Latin, Cyrillic or hangul letter. Its translation needs kana: one in kanji
-    alone is, in practice, the Chinese headline copied with a few characters changed."""
-    return bool(HAN.search(original)) and not NOT_CHINESE.search(original)
+    """A headline in Chinese: more kanji than Latin letters (DeepSeek, AI and LIVE appear in Chinese headlines), no
+    Cyrillic or hangul. Its translation needs kana: one in kanji alone is, in practice, the Chinese headline copied
+    with a few characters changed."""
+    return (len(HAN.findall(original)) > len(LATIN.findall(original))) and not NOT_CHINESE.search(original)
 
 
 def valid(original, translated):

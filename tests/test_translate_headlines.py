@@ -316,6 +316,8 @@ class Tidy(unittest.TestCase):
         # a label the list does not know keeps the model's wording, in full-width brackets
         self.assertEqual(H.labelled('[北韓單信] 黨細胞', '[北朝鮮短信] 党細胞'), '［北朝鮮短信］党細胞')
         self.assertEqual(H.labelled('Kim visits plant', '金総書記が工場視察'), '金総書記が工場視察')
+        self.assertEqual(H.labelled('國防支出攀升 顧立雄：編特別預算', '［国防］国防費増額 顧立雄：特別予算を編成'),
+                         '国防費増額 顧立雄：特別予算を編成')  # a label the headline does not have
         # written once when the model used other brackets
         self.assertEqual(H.labelled('[國際] 克里姆林宮警告', '【国際】クレムリンが警告'), '［国際］クレムリンが警告')
         self.assertEqual(H.labelled('[속보] 판결', '〔速報〕判決'), '［速報］判決')
@@ -336,9 +338,18 @@ class Tidy(unittest.TestCase):
         self.assertFalse(valid('中共19機艦擾台 國軍嚴密監控應處', '中共19機艦擾台 国軍厳密監視応処'))
         self.assertTrue(valid('中共19機艦擾台 國軍嚴密監控應處', '中国軍機19機が台湾周辺で活動　国軍が監視'))
         self.assertTrue(valid('PLA drills near Taiwan', '台湾周辺演習'))  # not a Chinese headline: kanji alone is fine
+        # a few Latin letters do not make a Chinese headline something else
+        self.assertFalse(valid('DeepSeek設AI三級風險評估與倫理委員會', 'DeepSeek設AI三級風険評估与倫理委員会'))
 
     def test_a_second_label_the_model_kept_is_not_lost(self):
         self.assertEqual(H.labelled('[속보][단독] 판결', '［独自］判決'), '［速報］［独自］判決')
+        # the model's own words for the label are one label, not two
+        self.assertEqual(H.labelled('[쇼츠] 美 거부', '[ショツ] 米が拒否'), '［ショート動画］米が拒否')
+        self.assertEqual(H.labelled('[단독] 판결', '【独占】判決'), '［独自］判決')
+
+    def test_place_and_personal_names_outside_shift_jis_are_kept(self):
+        for t in ('漳州で演習', '大埕湾に上陸艦', '龔明鑫経済部長', '莆田の港', '林郁婷選手', '閩南語', '塡補', '鷗外'):
+            self.assertFalse(H.foreign(t), t)
 
 
 def http_error(code):
