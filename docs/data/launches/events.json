@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10T10:30:02Z",
+ "generated_utc": "2026-12-10T12:17:09Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1151,20 +1151,28 @@
   },
   {
    "window_start_utc": "2026-12-15T03:11Z",
-   "window_end_utc": "2026-12-15T04:26Z",
+   "window_end_utc": "2026-12-15T04:28Z",
    "areas": [
     [
      35.15,
      120.767
+    ],
+    [
+     34.413,
+     121.677
     ]
    ],
    "notices": [
-    "aviation:A6471/26"
+    "aviation:A6471/26",
+    "aviation:A6472/26"
    ],
-   "method": "nearest-only",
+   "method": "touching",
+   "site_latlon": [
+    35.0,
+    122.0
+   ],
    "site": "海陽（海上発射）",
-   "country": "CN",
-   "distance_km": 113
+   "country": "CN"
   },
   {
    "window_start_utc": "2026-12-16T23:45Z",
