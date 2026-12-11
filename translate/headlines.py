@@ -235,6 +235,8 @@ LABELS = (
     (re.compile(r'^\s*[\[［](속보|速報)[\]］]'), '［速報］'), (re.compile(r'^\s*[\[［](단독|獨家|独家)[\]］]'), '［独自］'),
     (re.compile(r'^\s*[\[［](쇼츠|Shorts)[\]］]', re.I), '［ショート動画］'), (re.compile(r'^\s*[\[［](兩岸|两岸)[\]］]'), '［両岸］'),
     (re.compile(r'^\s*[\[［](國際|国际)[\]］]'), '［国際］'), (re.compile(r'^\s*[\[［](政治)[\]］]'), '［政治］'),
+    (re.compile(r'^\s*[\[［](영상)[\]］]'), '［映像］'), (re.compile(r'^\s*[\[［](북한단신)[\]］]'), '［北朝鮮短信］'),
+    (re.compile(r'^\s*[\[［](게시판)[\]］]'), '［掲示板］'),
 )
 HEAD_LABEL = re.compile(r'^\s*[\[［【〔]([^\[\]［］【】〔〕]{1,10})[\]］】〕]\s*')
 # Any label at the head of an original, also a long one ([Vantage Point], [2026 in review]).
@@ -271,6 +273,20 @@ def labelled(original, translated):
     return HEAD_LABEL.sub(lambda h: '［' + h.group(1) + '］', t, count=1)
 
 
+# Yonhap's update marks at the end of a headline: (종합) → （総合）, (종합2보) → （総合第2報）, (2보) → （第2報）. Models
+# wrote （合同3報） and （統合） for them; the mark is taken from the original.
+UPDATE_MARK = re.compile(r'[(（](종합)?\s*(\d+)?(보)?[)）]\s*$')
+JA_MARK_AT_END = re.compile(r'\s*[(（\[［](?:総合|合同|統合)?\s*(?:第?\d+報)?[)）\]］][。.]?\s*$|\s*[(（]종합\s*\d*보?[)）]\s*$')
+
+
+def update_mark(original, translated):
+    m = UPDATE_MARK.search(original)
+    if not m or not (m.group(1) or (m.group(2) and m.group(3))):
+        return translated
+    mark = '（' + ('総合' if m.group(1) else '') + (f'第{m.group(2)}報' if m.group(2) and m.group(3) else '') + '）'
+    return JA_MARK_AT_END.sub('', translated) + mark
+
+
 def tidy(translated):
     """A translation in Japanese forms: Chinese character forms and the names and tags above replaced."""
     t = unicodedata.normalize('NFC', translated.strip())
@@ -279,9 +295,15 @@ def tidy(translated):
     return t.translate(OLD_FORMS)
 
 
+# Scripts a Japanese headline never has (Gemma wrote "गारंटर" for guarantors in a test translation; also Cyrillic, Hebrew,
+# Arabic, Thai).
+OTHER_SCRIPTS = re.compile(r'[\u0400-\u04ff\u0530-\u06ff\u0900-\u0dff\u0e00-\u0e7f\u10a0-\u10ff\ufb50-\ufdff\ufe70-\ufeff]')
+
+
 def foreign(text):
-    """True when a translation still has hangul, or a kanji that Japanese text does not use (japanese_kanji)."""
-    return bool(HANGUL.search(text)) or not all(japanese_kanji(c) for c in HAN.findall(text))
+    """True when a translation still has hangul or another script, or a kanji that Japanese text does not use."""
+    return (bool(HANGUL.search(text)) or bool(OTHER_SCRIPTS.search(text))
+            or not all(japanese_kanji(c) for c in HAN.findall(text)))
 
 
 LATIN = re.compile(r'[A-Za-z]')
@@ -559,7 +581,7 @@ def main(argv=None):
     # headline does not have, hangul) is made again.
     for v in cache.values():
         if isinstance(v.get('t'), str):
-            v['t'] = labelled(v.get('o', ''), tidy(v['t']))
+            v['t'] = update_mark(v.get('o', ''), labelled(v.get('o', ''), tidy(v['t'])))
     cache = {k: v for k, v in cache.items() if valid(v.get('o', ''), v.get('t'))}
     token = read_token(os.environ.get('UPKEEP_TOKEN_FILE')) if a.push else ''
     records, refused = waiting_records(SITE, token) if a.push else (None, True)
@@ -599,7 +621,7 @@ def main(argv=None):
             continue
         answered += 1
         for o, t in zip(chunk, ja):
-            t = labelled(o, tidy(t)) if isinstance(t, str) else t
+            t = update_mark(o, labelled(o, tidy(t))) if isinstance(t, str) else t
             if valid(o, t):
                 cache[key(o)] = {'o': o, 't': t, 'seen': now}
                 misses.pop(key(o), None)

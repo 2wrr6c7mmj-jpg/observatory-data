@@ -544,5 +544,41 @@ class SaidOnly(unittest.TestCase):
         self.assertFalse(valid('北約秘書長訪問法國', '北朝鮮総書記がフランス訪問'))
 
 
+
+class MarksAndScripts(unittest.TestCase):
+    def test_other_scripts_are_not_kept(self):
+        self.assertFalse(valid('Russia, CSTO still Armenia\'s only real security guarantors',
+                               'ロシアとCSTOのみがアルメニアの安全保障の गारंटर'))
+        self.assertFalse(valid('Kremlin says', 'Кремль 発表'))
+        self.assertFalse(valid("Albania's Rama visits", 'アلبانياのラマ首相が訪問'))
+
+    def test_yonhap_update_marks_come_from_the_original(self):
+        self.assertEqual(H.update_mark('임웅순 청문보고서…(종합)', 'イム氏の報告書（合同3報）'), 'イム氏の報告書（総合）')
+        self.assertEqual(H.update_mark('北, G20 목전 도발(종합3보)', '北朝鮮、G20直前に挑発（総合3報）'), '北朝鮮、G20直前に挑発（総合第3報）')
+        self.assertEqual(H.update_mark('속보 (2보)', '速報'), '速報（第2報）')
+        self.assertEqual(H.update_mark('China drills (2026)', '中国が演習（2026）'), '中国が演習（2026）')
+        self.assertEqual(H.update_mark('중국 발표(2보)', '中国の発表（新華社通信報道）'), '中国の発表（新華社通信報道）（第2報）')
+        self.assertEqual(H.update_mark('도발(종합2보)', '挑発（総合2報）。'), '挑発（総合第2報）')
+        self.assertEqual(H.update_mark('도발(종합2보)', '挑発［総合2報］'), '挑発（総合第2報）')
+        self.assertEqual(H.update_mark('발표(1보)', '発表'), '発表（第1報）')
+        self.assertEqual(H.update_mark('발표(보)', '発表'), '発表')
+        self.assertEqual(H.update_mark('발표()', '発表'), '発表')
+
+    def test_saved_translations_get_the_mark(self):
+        with tempfile.TemporaryDirectory() as out:
+            title = '北, 탄도미사일 도발(종합2보)'
+            with open(out + '/cache.json', 'w', encoding='utf-8') as f:
+                json.dump({'items': {H.key(title): {'o': title, 't': '北朝鮮、弾道ミサイル挑発（総合2報）', 'seen': NOW}}}, f, ensure_ascii=False)
+            with mock.patch.object(H, 'get_json', return_value={'records': [{'title': title, 'source': 'yna'}]}), \
+                    mock.patch.object(H, 'chat', side_effect=AssertionError('no model call')):
+                self.assertEqual(H.main(['--out', out, '--model', 'm']), 0)
+            pub = json.load(open(out + '/headlines-ja.json', encoding='utf-8'))
+            self.assertEqual(pub['items'][0]['translated'], '北朝鮮、弾道ミサイル挑発（総合第2報）')
+
+    def test_korean_labels(self):
+        self.assertEqual(H.labelled('[영상] 미 공군 APKWS 도입', '映像：米空軍がAPKWS導入'), '［映像］米空軍がAPKWS導入')
+        self.assertEqual(H.labelled('[북한단신] 자강도 발전소', '北朝鮮短信：慈江道に発電所'), '［北朝鮮短信］慈江道に発電所')
+
+
 if __name__ == '__main__':
     unittest.main()
