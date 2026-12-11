@@ -96,13 +96,18 @@ def main(argv=None) -> int:
 
     # 2. mark the no_ais candidates by GFW's fishing / non-fishing / unknown
     tot = {"A": {}, "B": {}}
+    latest: dict[str, str] = {}
+    lines: list[str] = []
     for p in passes:
         acq = parse_utc(p["acquired_utc"])
         bbox, days, hours = areas[p["area"]]["bbox"], date_range(acq), hours_of(acq)
         by_type, failed = {}, False
         for name, t in TYPES.items():
-            st, body = ask(token, bbox, days, syntax.format(t=t))
-            time.sleep(1)
+            for _ in range(3):
+                st, body = ask(token, bbox, days, syntax.format(t=t))
+                time.sleep(2)
+                if st == 200:
+                    break
             if st != 200 or not isinstance(body, dict):
                 print(f"::warning title=gfw-type::{p['area']} {p['acquired_utc']} {name}: {st} {str(body)[:120]}")
                 failed = True
@@ -117,9 +122,12 @@ def main(argv=None) -> int:
             m = nearest(lat, lon, by_type)
             line[cls][m] = line[cls].get(m, 0) + 1
             tot[cls][m] = tot[cls].get(m, 0) + 1
-        print(f"::notice title=gfw-type {p['area']} {p['acquired_utc']}::A {json.dumps(line['A'])} B {json.dumps(line['B'])} "
-              f"cells " + " ".join(f"{k}={len(v)}" for k, v in by_type.items()))
-    print(f"::notice title=gfw-type total::A {json.dumps(tot['A'])} B {json.dumps(tot['B'])}")
+        latest[p["area"]] = f"{p['acquired_utc']} A {json.dumps(line['A'])} B {json.dumps(line['B'])}"
+        lines.append(f"{p['area']} {p['acquired_utc']} A {json.dumps(line['A'])} B {json.dumps(line['B'])} cells "
+                     + " ".join(f"{k}={len(v)}" for k, v in by_type.items()))
+    out = ["TOTAL A " + json.dumps(tot["A"]) + " B " + json.dumps(tot["B"]), "LATEST PER AREA:"]
+    out += [f"{k} {v}" for k, v in sorted(latest.items())] + ["ALL:"] + lines
+    print("::notice title=gfw-type result::" + "%0A".join(out))
     return 0
 
 
