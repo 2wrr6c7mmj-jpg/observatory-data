@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T11:11:21Z",
+ "generated_utc": "2026-12-11T13:06:50Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1239,6 +1239,20 @@
      "pad": "Commercial LC-1"
     }
    ]
+  },
+  {
+   "window_start_utc": "2026-12-20T23:45Z",
+   "window_end_utc": "2026-12-27T03:16Z",
+   "areas": [
+    [
+     26.709,
+     154.741
+    ]
+   ],
+   "notices": [
+    "aviation:P6288/26"
+   ],
+   "method": "none"
   }
  ],
  "recorded_launches": [

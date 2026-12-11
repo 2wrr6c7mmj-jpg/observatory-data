@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T11:11:21Z",
+ "generated_utc": "2026-12-11T13:06:50Z",
  "horizon_days": 30,
  "kinds": {
   "rocket": "ロケット打上げ",
@@ -1136,6 +1136,79 @@
      "text": "B6527/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0747N12035E041\r\nA) RPHI B) 2612202300 C) 2612240200\r\nD) 2300-0200\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n080000N 1195800E - \r\n082600N 1203200E - \r\n073500N 1211200E - \r\n072800N 1211000E - \r\n070900N 1204400E - \r\n070800N 1203700E -\r\n080000N 1195800E\r\n(62NM NORTHWEST OF RPMZ).\r\nF) SFC G) UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RPHI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20T23:45Z:related",
+   "window_start_utc": "2026-12-20T23:45Z",
+   "window_end_utc": "2026-12-27T03:16Z",
+   "site": null,
+   "orbit": null,
+   "vehicle": null,
+   "notices": [
+    {
+     "key": "aviation:P6288/26",
+     "id": "P6288/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-20T23:45:00Z",
+     "end_utc": "2026-12-27T03:16:00Z",
+     "period_basis": "notam-watch",
+     "polygons": [
+      [
+       [
+        23.9333,
+        144.6167
+       ],
+       [
+        26.15,
+        151.2333
+       ],
+       [
+        27.7667,
+        156.6
+       ],
+       [
+        29.45,
+        165
+       ],
+       [
+        28.4,
+        165
+       ],
+       [
+        28.2,
+        163.75
+       ],
+       [
+        27,
+        157.8167
+       ],
+       [
+        27,
+        155
+       ],
+       [
+        26.3333,
+        155
+       ],
+       [
+        23.45,
+        144.8167
+       ],
+       [
+        23.9333,
+        144.6167
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6288/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2630N15445E573\r\nA)RJJJ B)2612202345 C)2612270316\r\nD)2345/0316\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 20-27 2026,\r\n2345-0316 DLY\r\n\r\nAREA:\r\n2356N14437E - 2609N15114E - 2746N15636E - 2927N16500E - 2824N16500E\r\n- 2812N16345E - 2700N15749E - 2700N15500E - 2620N15500E - 2327N14449E\r\n- 2356N14437E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     }
    ]
   }
