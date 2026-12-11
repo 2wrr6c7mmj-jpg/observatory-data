@@ -531,6 +531,11 @@ class SaidOnly(unittest.TestCase):
         self.assertTrue(valid('北韓連兩日發射短程彈道飛彈', '北朝鮮が2日連続で弾道ミサイルを発射'))
         self.assertTrue(valid('北, G20 목전 탄도미사일 도발', '北朝鮮、G20直前に弾道ミサイル'))
 
+    def test_chinese_place_names_are_not_kept(self):
+        self.assertFalse(valid('Congress probes Iran school blast', '議会、伊朗学校爆発を調査'))
+        self.assertTrue(valid('Congress probes Iran school blast', '議会、イランの学校爆発を調査'))
+        self.assertTrue(valid('Vietnam Defense Expo opens', 'ベトナム防衛展が開幕'))
+
     def test_yen_only_when_the_headline_says_so(self):
         self.assertFalse(valid('「馬德」涉國安法獲50萬交保', '「馬徳」が国家安全法違反で50万円で保釈'))
         self.assertTrue(valid('「馬德」涉國安法獲50萬交保', '「馬徳」が国家安全法違反で50万台湾ドルで保釈'))
