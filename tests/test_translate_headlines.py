@@ -485,3 +485,50 @@ class Misses(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Glossary(unittest.TestCase):
+    def test_the_file_loads_and_every_term_has_a_form(self):
+        self.assertGreater(len(H.GLOSSARY), 100)
+        for pattern, src, ja in H.GLOSSARY:
+            self.assertTrue(src.strip() and ja.strip(), src)
+
+    def test_hints_for_the_terms_in_the_batch_only(self):
+        hints = H.glossary_hints(['Russian invaders drop seven guided aerial bombs on Kherson CHP plant',
+                                  '[政治] 立陶宛部長稱設台灣代表處是錯誤'])
+        self.assertEqual(hints, ['Kherson→ヘルソン', '立陶宛→リトアニア'])
+        self.assertEqual(H.glossary_hints(['PLA Navy drills']), [])
+
+    def test_latin_terms_match_whole_words_in_any_case(self):
+        self.assertEqual(H.glossary_hints(['DPRK fires missiles']), [])
+        self.assertEqual(H.glossary_hints(['kyiv says']), ['kyiv→キーウ'])
+        self.assertEqual(len(H.glossary_hints(['DPR reports strike'])), 1)
+
+    def test_a_longer_term_wins_at_the_same_place(self):
+        hints = H.glossary_hints(['대법원장 탄핵소추 파문'])
+        self.assertIn('탄핵소추→弾劾訴追', hints)
+        self.assertNotIn('탄핵→弾劾', hints)
+
+    def test_hints_go_to_the_model_with_the_batch(self):
+        seen = {}
+
+        def fake(server, body):
+            seen['system'] = body['messages'][0]['content']
+            return answer([(1, 'ロシア軍、ヘルソンに誘導爆弾')])
+        with mock.patch.object(H, 'chat', fake):
+            H.translate_batch('http://x', ['Russia bombs Kherson'])
+        self.assertIn('語の訳', seen['system'])
+        self.assertIn('Kherson→ヘルソン', seen['system'])
+
+
+class SaidOnly(unittest.TestCase):
+    def test_north_korea_only_when_the_headline_says_so(self):
+        self.assertFalse(valid('DPR reports attempted Ukrainian drone strike', '北朝鮮が無人機攻撃を報告'))
+        self.assertTrue(valid('DPRK fires ballistic missile', '北朝鮮が弾道ミサイル発射'))
+        self.assertTrue(valid('北韓連兩日發射短程彈道飛彈', '北朝鮮が2日連続で弾道ミサイルを発射'))
+        self.assertTrue(valid('北, G20 목전 탄도미사일 도발', '北朝鮮、G20直前に弾道ミサイル'))
+
+    def test_yen_only_when_the_headline_says_so(self):
+        self.assertFalse(valid('「馬德」涉國安法獲50萬交保', '「馬徳」が国家安全法違反で50万円で保釈'))
+        self.assertTrue(valid('「馬德」涉國安法獲50萬交保', '「馬徳」が国家安全法違反で50万台湾ドルで保釈'))
+        self.assertTrue(valid('Yen slides past 160 per dollar', '円安が進み1ドル160円台に'))
