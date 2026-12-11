@@ -1,0 +1,50 @@
+name: Ocean GFW lanes probe 3
+# 試験だけ：gfw-match-3（航路の減点・受信の点検）を本番の GFW で回す。結果は注釈 1 件だけ。commit も push もしない。
+on:
+  push:
+    branches: ['probe/gfw-lanes-3']
+permissions:
+  contents: read
+concurrency:
+  group: probe-gfw-lanes-3
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests
+        run: python -m unittest tests.test_ocean_gfw_match
+      - name: Match (copy of docs/data/ocean/gfw, not committed)
+        env:
+          GFW_API_TOKEN: ${{ secrets.GFW_API_TOKEN }}
+        run: |
+          cp -r docs/data/ocean/gfw /tmp/gfw
+          /usr/bin/time -v python -m ocean.gfw_match --monitor docs/data/ocean/monitor --out /tmp/gfw --max-lane-passes 80 2> /tmp/time.txt
+          grep -E "Elapsed|Maximum resident" /tmp/time.txt
+      - name: Summary (one annotation)
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = Path("/tmp/gfw")
+          es = json.loads((d / "passes.json").read_text())["passes"]
+          lanes = json.loads((d / "lanes.json").read_text()) if (d / "lanes.json").exists() else {}
+          out = [f"grid {lanes.get('version')} cells " + ",".join(f"b{b}={len(v)}" for b, v in sorted((lanes.get('cells') or {}).items()))
+                 + f" size {(d / 'lanes.json').stat().st_size if lanes else 0}B"]
+          done = [e for e in es if e.get("status") == "done"]
+          out.append(f"done {len(done)} laned {sum(1 for e in done if e.get('lane_grid'))} rx_false {sum(1 for e in done if e.get('rx_ok') is False)} rx_null {sum(1 for e in done if e.get('lane_grid') and e.get('rx_ok') is None)}")
+          tot = lambda k: sum(e.get(k) or 0 for e in done if e.get("lane_grid"))
+          out.append(f"all A_nf {tot('A_no_ais_non_fishing')} counted {tot('A_no_ais_non_fishing_counted')} A_lane {tot('A_no_ais_non_fishing_lane')} B_lane {tot('B_no_ais_non_fishing_lane')}")
+          last = {}
+          for e in done:
+              last[e["area"]] = e
+          for a, e in sorted(last.items()):
+              out.append(f"{a} {e['acquired_utc'][:16]} A_nf {e.get('A_no_ais_non_fishing')} mid {e.get('A_no_ais_mid')} counted {e.get('A_no_ais_non_fishing_counted')} lane {e.get('A_no_ais_non_fishing_lane')} rx {e.get('rx_lane_matched')}/{e.get('rx_lane_unmatched')} rate {e.get('rx_rate')} ok {e.get('rx_ok')}")
+          print("::notice title=gfw-lanes-3::" + "%0A".join(out))
+          PY
