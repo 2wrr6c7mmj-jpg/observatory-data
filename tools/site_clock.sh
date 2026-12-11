@@ -37,7 +37,16 @@ TRANSLATE_MINUTES=${TRANSLATE_MINUTES:-15}
 MAX_STREAK=${MAX_STREAK:-3}
 MAX_FAILS=${MAX_FAILS:-10}
 here=$(cd "$(dirname "$0")" && pwd)
-start=$(date +%s); next_upkeep=$start; next_translate=$start; next_jso=$start; jso_starts=0
+# site-clock.yml passes the outcome of its model server step: anything but success (the download failed or
+# stalled) leaves this run without the translation, which is then neither tried nor counted as failing.
+no_model=false
+[ -n "${MODEL_SERVER:-}" ] && [ "$MODEL_SERVER" != success ] && {
+  no_model=true
+  echo "::warning title=site clock::モデルのサーバが起動していない（$MODEL_SERVER）: この回は翻訳せず、背景更新と起動だけを続ける"
+  docker rm -f llama >/dev/null 2>&1 || true   # one left starting when the step timed out
+}
+start=${CLOCK_START:-$(date +%s)}   # site-clock.yml: the start of the job
+next_upkeep=$start; next_translate=$start; next_jso=$start; jso_starts=0
 upkeeps=0; translations=0; fails=0
 upkeep_fails=0; upkeep_denied=false; last_legacy=""; translate_streak=0; worst_translate=0
 
@@ -76,7 +85,7 @@ QUICK_STEPS=${QUICK_STEPS:-6}
 # value), with one warning. A passing failure (exit 3: network, 5xx) is only counted and the next round tries again.
 quick_rounds=0; quick_fails=0; quick_off=false
 translate_quick() {
-  [ "$quick_off" = false ] && [ -n "${UPKEEP_TOKEN_FILE:-}" ] && [ -s "$UPKEEP_TOKEN_FILE" ] || return 0
+  [ "$no_model" = false ] && [ "$quick_off" = false ] && [ -n "${UPKEEP_TOKEN_FILE:-}" ] && [ -s "$UPKEEP_TOKEN_FILE" ] || return 0
   mkdir -p docs/data/translations
   local out rc
   out=$(python -m translate.headlines --model "$MODEL" --minutes "$QUICK_MINUTES" --push --site-only 2>&1); rc=$?
@@ -188,7 +197,8 @@ while :; do
   fi
   now=$(date +%s)
   if [ "$now" -ge "$next_translate" ] && [ $((now - start + TRANSLATE_MINUTES*60 + 120)) -lt "$RUN_SECONDS" ]; then
-    if translate; then translations=$((translations+1)); translate_streak=0
+    if [ "$no_model" = true ]; then :
+    elif translate; then translations=$((translations+1)); translate_streak=0
     else
       fails=$((fails+1)); translate_streak=$((translate_streak+1))
       echo "::warning title=site clock::翻訳または公開に失敗（$translate_streak 回続けて）"
@@ -209,7 +219,7 @@ while :; do
   fi
   sleep "${TICK:-30}"
 done
-echo "::notice title=site clock::upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)"
+echo "::notice title=site clock::$([ "$no_model" = true ] && echo "no model server, ")upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)"
 ok=true
 [ "$upkeep_denied" = true ] && { echo "::error title=site clock::/api/maintenance がトークンを拒否した（Secret UPKEEP_TOKEN をサイト側の値と合わせる）"; ok=false; }
 [ $((upkeep_fails * 2)) -gt $((upkeeps + upkeep_fails)) ] && { echo "::error title=site clock::背景更新が $((upkeeps + upkeep_fails)) 回中 $upkeep_fails 回失敗"; ok=false; }

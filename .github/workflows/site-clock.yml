@@ -18,7 +18,8 @@ concurrency:
   group: site-clock
   cancel-in-progress: false
 env:
-  MODEL: unsloth/Qwen3-8B-GGUF:Q4_K_M   # the name sent to the server; the file and its version: tools/llama_server.sh
+  MODEL: unsloth/gemma-3-12b-it-GGUF:Q4_K_M   # the name sent to the server; the file and its version: tools/llama_server.sh
+  LLAMA_MODEL: gemma3-12b   # tools/llama_server.sh (not kept in the Actions cache: downloaded at the start of each run)
   LLAMA_CACHE: /home/runner/.cache/llama
 jobs:
   clock:
@@ -28,6 +29,10 @@ jobs:
     steps:
       # No token in .git/config (this run has contents: write and actions: write): the push gets it from PUSH_TOKEN
       # (tools/push_retry.sh), the hand-over from GH_TOKEN, each in its own step only.
+      # The clock counts its 5 h 30 min from here, so slow steps before it (the model download) cannot push the
+      # job past its limit, which would skip the hand-over below.
+      - name: Start time
+        run: echo "CLOCK_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -37,12 +42,13 @@ jobs:
           python-version: '3.12'
       - name: Tests (translation)
         run: python -m unittest tests.test_translate_headlines
-      - uses: actions/cache@v4
-        with:
-          path: /home/runner/.cache/llama
-          key: llama-model-qwen3-8b-q4km-a6adef13   # MODEL_REV in tools/llama_server.sh
       # llama.cpp (pinned image, by digest) and the model (pinned commit, SHA-256 checked): tools/llama_server.sh
+      # A failed or stalled download stops only the translation: the upkeep, the other starts and the hand-over
+      # to the next run go on (MODEL_SERVER below, tools/site_clock.sh).
       - name: Start the model server
+        id: model
+        continue-on-error: true
+        timeout-minutes: 20
         run: bash tools/llama_server.sh
       # The tokens go to files (mode 600) that only tools/push_retry.sh and tools/site_upkeep.sh read; the clock
       # step and its children (the translation) do not get them in their environment.
@@ -60,6 +66,7 @@ jobs:
         env:
           PUSH_TOKEN_FILE: ${{ runner.temp }}/tokens/push
           UPKEEP_TOKEN_FILE: ${{ runner.temp }}/tokens/upkeep
+          MODEL_SERVER: ${{ steps.model.outcome }}
         run: |
           git config user.name "observatory-data bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
