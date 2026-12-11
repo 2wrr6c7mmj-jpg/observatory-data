@@ -39,7 +39,12 @@ jobs:
       - name: Tests (translation)
         run: python -m unittest tests.test_translate_headlines
       # llama.cpp (pinned image, by digest) and the model (pinned commit, SHA-256 checked): tools/llama_server.sh
+      # A failed or stalled download stops only the translation: the upkeep, the other starts and the hand-over
+      # to the next run go on (MODEL_SERVER below, tools/site_clock.sh).
       - name: Start the model server
+        id: model
+        continue-on-error: true
+        timeout-minutes: 45
         run: bash tools/llama_server.sh
       # The tokens go to files (mode 600) that only tools/push_retry.sh and tools/site_upkeep.sh read; the clock
       # step and its children (the translation) do not get them in their environment.
@@ -57,6 +62,7 @@ jobs:
         env:
           PUSH_TOKEN_FILE: ${{ runner.temp }}/tokens/push
           UPKEEP_TOKEN_FILE: ${{ runner.temp }}/tokens/upkeep
+          MODEL_SERVER: ${{ steps.model.outcome }}
         run: |
           git config user.name "observatory-data bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -18,8 +18,11 @@
 #                         as Qwen3-8B on the runner. Not kept in the Actions cache (7.3 GB beside Qwen3-8B's 5 GB would
 #                         go past the repository's 10 GB and push the exercises model out every few hours): downloaded
 #                         at the start of each run.
-# To move to newer versions, change the values below in one commit (and the cache key in the
-# workflows, which carries MODEL_REV).
+# To move to newer versions, change the values below in one commit (and, for qwen3-8b, the cache key in
+# exercises.yml and briefing-probe.yml, which carries MODEL_REV; gemma3-12b is not cached).
+#
+# The download gives up instead of hanging (slower than 1 MB/s for 2 minutes, 40 minutes in all) and resumes
+# after a dropped connection; site-clock.yml goes on without the translation when this step fails.
 #
 # The server log goes to $RUNNER_TEMP/server.log (LLAMA_LOG), as before.
 set -euo pipefail
@@ -49,7 +52,8 @@ verified() { [ -f "$path" ] && echo "$MODEL_SHA256  $path" | sha256sum -c --stat
 if ! verified; then
   [ -f "$path" ] && echo "::warning title=llama::cached model does not match its SHA-256, downloading again"
   rm -f "$path" "$path.part"
-  curl -fsSL --retry 3 --retry-delay 10 -o "$path.part" \
+  curl -fsSL --connect-timeout 30 --speed-limit 1048576 --speed-time 120 --max-time 2400 \
+    --retry 5 --retry-delay 15 --retry-all-errors -C - -o "$path.part" \
     "https://huggingface.co/$MODEL_REPO/resolve/$MODEL_REV/$MODEL_FILE"
   mv "$path.part" "$path"
   verified || { rm -f "$path"; echo "::error title=llama::$MODEL_FILE does not match the pinned SHA-256"; exit 1; }

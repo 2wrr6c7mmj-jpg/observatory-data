@@ -37,6 +37,13 @@ TRANSLATE_MINUTES=${TRANSLATE_MINUTES:-15}
 MAX_STREAK=${MAX_STREAK:-3}
 MAX_FAILS=${MAX_FAILS:-10}
 here=$(cd "$(dirname "$0")" && pwd)
+# site-clock.yml passes the outcome of its model server step: anything but success (the download failed or
+# stalled) leaves this run without the translation, which is then neither tried nor counted as failing.
+no_model=false
+[ -n "${MODEL_SERVER:-}" ] && [ "$MODEL_SERVER" != success ] && {
+  no_model=true
+  echo "::warning title=site clock::モデルのサーバが起動していない（$MODEL_SERVER）: この回は翻訳せず、背景更新と起動だけを続ける"
+}
 start=$(date +%s); next_upkeep=$start; next_translate=$start; next_jso=$start; jso_starts=0
 upkeeps=0; translations=0; fails=0
 upkeep_fails=0; upkeep_denied=false; last_legacy=""; translate_streak=0; worst_translate=0
@@ -76,7 +83,7 @@ QUICK_STEPS=${QUICK_STEPS:-6}
 # value), with one warning. A passing failure (exit 3: network, 5xx) is only counted and the next round tries again.
 quick_rounds=0; quick_fails=0; quick_off=false
 translate_quick() {
-  [ "$quick_off" = false ] && [ -n "${UPKEEP_TOKEN_FILE:-}" ] && [ -s "$UPKEEP_TOKEN_FILE" ] || return 0
+  [ "$no_model" = false ] && [ "$quick_off" = false ] && [ -n "${UPKEEP_TOKEN_FILE:-}" ] && [ -s "$UPKEEP_TOKEN_FILE" ] || return 0
   mkdir -p docs/data/translations
   local out rc
   out=$(python -m translate.headlines --model "$MODEL" --minutes "$QUICK_MINUTES" --push --site-only 2>&1); rc=$?
@@ -188,7 +195,8 @@ while :; do
   fi
   now=$(date +%s)
   if [ "$now" -ge "$next_translate" ] && [ $((now - start + TRANSLATE_MINUTES*60 + 120)) -lt "$RUN_SECONDS" ]; then
-    if translate; then translations=$((translations+1)); translate_streak=0
+    if [ "$no_model" = true ]; then :
+    elif translate; then translations=$((translations+1)); translate_streak=0
     else
       fails=$((fails+1)); translate_streak=$((translate_streak+1))
       echo "::warning title=site clock::翻訳または公開に失敗（$translate_streak 回続けて）"
