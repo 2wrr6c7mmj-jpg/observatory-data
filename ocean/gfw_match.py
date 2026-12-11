@@ -11,6 +11,15 @@ each of our candidates gets one of:
              AIS track fits it)
     none     GFW has no detection there (a false alarm of ours, a fixed object, or a vessel GFW missed)
 
+A no_ais candidate also gets GFW's fishing call of the detection (neural_vessel_type, a model on the SAR image
+chips): the nearest cell within RADIUS_KM among those of the "not matched" detections called "Likely Fishing"
+or "Likely non-fishing" gives
+
+    fishing      likely a fishing vessel
+    non_fishing  likely not a fishing vessel (warships, coast guard and merchant ships all fall here)
+    mid          neither: the model's fishing score is in between
+
+Passes matched before the type existed get it once, a few per run (TYPE_BACKFILL).
 Only this mark, the candidate's position and class, and counts are written (docs/data/ocean/gfw/). GFW's own
 rows are not stored or published, and vessel-level queries are not used. Standard library only.
 """
@@ -28,7 +37,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "gfw-match-1"
+VERSION = "gfw-match-2"
 URL = "https://gateway.api.globalfishingwatch.org/v3/4wings/report"
 DATASET = "public-global-sar-presence:latest"
 ATTRIBUTION = "Powered by Global Fishing Watch. https://globalfishingwatch.org"
@@ -39,11 +48,23 @@ LAG_DAYS = 5           # GFW serves detections up to five days ago
 RECHECK_DAYS = 4       # a pass is matched again each day for this long after it first becomes due (late arrivals)
 GIVE_UP_DAYS = 21      # a pass GFW still has nothing for is left as it is after this
 PAUSE_S = 1.0          # one report at a time per token
+TRIES = 3              # GFW now and then answers 404 for a moment (its own datasets lookup); asked again it works
+RETRY_S = 5.0
+TYPE_BACKFILL = 30     # passes matched before gfw-match-2 that get their type per run (2 reports each)
+TYPES = {"fishing": "Likely Fishing", "non_fishing": "Likely non-fishing"}   # "Other/Unknown" never has a cell
+FIELDS = ["lon", "lat", "class", "mark", "type"]
+SERIES_KEYS = ("area", "acquired_utc", "A_ais", "A_no_ais", "A_none", "B_ais", "B_no_ais", "B_none",
+               "A_no_ais_fishing", "A_no_ais_non_fishing", "A_no_ais_mid", "B_no_ais_fishing", "B_no_ais_non_fishing", "B_no_ais_mid",
+               "gfw_cells_ais", "gfw_cells_no_ais", "gfw_cells_fishing", "gfw_cells_non_fishing", "checked_utc")
 USER_AGENT = "observatory-data/1"
 
 
 class GfwError(Exception):
     """The report did not come back as usable JSON (status and a short reason; never the token)."""
+
+    def __init__(self, msg: str, retry: bool = False):
+        super().__init__(msg)
+        self.retry = retry
 
 
 def parse_utc(s: str) -> datetime:
@@ -82,9 +103,14 @@ def rows_of(doc) -> list[dict]:
     return out
 
 
-def http_report(token: str, bbox, days: str, matched: bool, timeout: float = 150) -> dict:
+def report_filter(matched: bool, vessel_type: str | None = None) -> str:
+    f = f"matched='{'true' if matched else 'false'}'"
+    return f + f" AND neural_vessel_type='{TYPES[vessel_type]}'" if vessel_type else f
+
+
+def http_report(token: str, bbox, days: str, matched: bool, vessel_type: str | None = None, timeout: float = 150) -> dict:
     q = {"spatial-resolution": "HIGH", "temporal-resolution": "HOURLY", "group-by": "FLAG", "datasets[0]": DATASET,
-         "date-range": days, "format": "JSON", "filters[0]": f"matched='{'true' if matched else 'false'}'"}
+         "date-range": days, "format": "JSON", "filters[0]": report_filter(matched, vessel_type)}
     req = urllib.request.Request(URL + "?" + urllib.parse.urlencode(q), data=json.dumps({"geojson": region(bbox)}).encode(),
                                  method="POST", headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
                                                          "User-Agent": USER_AGENT})
@@ -96,9 +122,22 @@ def http_report(token: str, bbox, days: str, matched: bool, timeout: float = 150
             detail = json.loads(e.read()).get("messages", [{}])[0].get("detail", "")
         except Exception:  # noqa: BLE001 - the body is only for the message
             detail = ""
-        raise GfwError(f"HTTP {e.code} {str(detail)[:160]}".strip()) from None
+        raise GfwError(f"HTTP {e.code} {str(detail)[:160]}".strip(), retry=e.code == 404 or e.code == 429 or e.code >= 500) from None
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
-        raise GfwError(type(e).__name__) from None
+        raise GfwError(type(e).__name__, retry=True) from None
+
+
+def retrying(report, tries: int = TRIES, wait: float = RETRY_S, pause=time.sleep):
+    """The report asked again after a passing failure (404 now and then, 429, 5xx, network); 401/403 at once."""
+    def ask(*args, **kw):
+        for i in range(tries):
+            try:
+                return report(*args, **kw)
+            except GfwError as e:
+                if not e.retry or i == tries - 1:
+                    raise
+                pause(wait * (i + 1))
+    return ask
 
 
 def cells(doc, hours: set[str]) -> list[tuple[float, float]]:
@@ -124,6 +163,34 @@ def classify(lat: float, lon: float, with_ais, without_ais, radius_km: float = R
     if min(da, dn) > radius_km:
         return "none"
     return "ais" if da <= dn else "no_ais"
+
+
+def vessel_type(lat: float, lon: float, by_type: dict[str, list], radius_km: float = RADIUS_KM) -> str:
+    """fishing / non_fishing / mid for a no_ais candidate: the nearest typed cell within the radius, else mid."""
+    best, out = radius_km, "mid"
+    for name in TYPES:
+        for a, b in by_type.get(name, []):
+            d = km(lat, lon, a, b)
+            if d <= best:
+                best, out = d, name
+    return out
+
+
+def add_types(entry: dict, marks: list, report, bbox, days: str, hours: set[str], now: datetime) -> None:
+    """Give every mark its fifth item (the type of a no_ais candidate, else None) and the counts to the entry.
+    The two reports are asked for only when there is a no_ais candidate. Raises GfwError (marks then untouched)."""
+    by_type = {}
+    if any(m[3] == "no_ais" for m in marks):
+        by_type = {name: cells(report(bbox, days, False, name), hours) for name in TYPES}
+    for m in marks:
+        del m[4:]
+        m.append(vessel_type(m[1], m[0], by_type) if m[3] == "no_ais" else None)
+    entry["gfw_cells_fishing"] = len(by_type["fishing"]) if by_type else None       # not asked: no no_ais candidate
+    entry["gfw_cells_non_fishing"] = len(by_type["non_fishing"]) if by_type else None
+    for cls in ("A", "B"):
+        for t in ("fishing", "non_fishing", "mid"):
+            entry[f"{cls}_no_ais_{t}"] = sum(1 for m in marks if m[2] == cls and m[4] == t)
+    entry["type_checked_utc"] = iso(now)
 
 
 def monitor_passes(monitor: Path) -> dict[tuple[str, str], list[tuple[float, float, str]]]:
@@ -164,7 +231,12 @@ def match_pass(area: str, acquired_utc: str, cands, bbox, report, now: datetime)
     for cls in ("A", "B"):
         for code in ("ais", "no_ais", "none"):
             entry[f"{cls}_{code}"] = sum(1 for m in marks if m[2] == cls and m[3] == code)
+    add_types(entry, marks, report, bbox, days, hours, now)
     return entry, marks
+
+
+def needs_type(entry: dict) -> bool:
+    return entry.get("status") == "done" and not entry.get("type_checked_utc")
 
 
 def meta() -> dict:
@@ -176,30 +248,63 @@ def meta() -> dict:
             "no_ais": f"候補から {RADIUS_KM} km 以内に、GFW が AIS と一致させられなかった検出がある（GFW も船と見たが、合う AIS の航跡がない）",
             "none": "GFW の検出がない（こちらの誤検出・固定物か、GFW の見逃し）",
         },
+        "types": {
+            "fishing": f"no_ais の候補から {RADIUS_KM} km 以内で最も近い検出を、GFW が漁船らしい（Likely Fishing）と判定した",
+            "non_fishing": f"no_ais の候補から {RADIUS_KM} km 以内で最も近い検出を、GFW が非漁船らしい（Likely non-fishing）と判定した。軍艦・海警・商船はどれもここに入る",
+            "mid": f"no_ais の候補から {RADIUS_KM} km 以内に、漁船・非漁船のどちらに判定された検出もない（GFW の漁船らしさの値が中間の検出）",
+            "null": "no_ais 以外の候補。no_ais で null は種別をまだ付けていない撮影",
+        },
         "method": (f"外洋の定期監視（docs/data/ocean/monitor/candidates/）の撮影ごとに、域の範囲・撮影の時刻の GFW の検出（0.01° の格子、"
                    f"AIS 一致と不一致の別）を 4Wings report で取り、候補の位置を格子の中心と比べる。両方が {RADIUS_KM} km 以内なら近い方。"
                    f"GFW に出るのは撮影の約 {LAG_DAYS} 日後。出てから {RECHECK_DAYS} 日は毎日照合し直す。"
-                   f"{GIVE_UP_DAYS} 日たっても GFW に検出がない撮影は no_gfw（印なし）"),
+                   f"{GIVE_UP_DAYS} 日たっても GFW に検出がない撮影は no_gfw（印なし）。"
+                   f"no_ais の候補には、AIS 不一致の検出のうち GFW の漁船判定（neural_vessel_type）が漁船・非漁船のものを別々に取り、"
+                   f"{RADIUS_KM} km 以内で最も近い格子の判定を種別にする。gfw-match-1 で照合済みの撮影には 1 回の実行で {TYPE_BACKFILL} 撮影まで後から付ける"),
         "statuses": {"done": "照合した", "waiting": "GFW にまだその撮影の検出がない", "no_gfw": "GFW に検出がないまま期限を過ぎた（印なし）"},
         "limits": [
             "GFW の一致は確率による突き合わせ。AIS を出している船が no_ais になることも、その逆もある。",
             "格子は 0.01°（約 1 km）。船が混んだ所では隣の船の印が付くことがある。",
             "GFW の受信網が弱い海では、AIS を出していても no_ais になりやすい。",
-            "no_ais は軍艦とは限らない（AIS を切った漁船・商船、AIS の義務がない船を含む）。艦種・国籍は分からない。",
+            "no_ais には AIS を切った漁船・商船、AIS の義務がない船も入る。艦種・国籍は分からない。",
+            "種別は GFW が Sentinel-1 の画像の切り出しで学習させたモデルの判定で、船の大きさと形による。非漁船は軍艦・海警・商船・作業船などをまとめたもの。",
             "GFW の行そのもの、船の識別子（MMSI・船名など）は保存も公開もしない。",
         ],
         "files": {"passes.json": "域×撮影ごとの照合の状態と件数", "series.json": "照合の済んだ撮影の件数の時系列",
-                  "matches/YYYY-MM-DD.json": "撮影日（UTC）ごとの候補の印（[経度, 緯度, クラス, 印]）"},
+                  "matches/YYYY-MM-DD.json": "撮影日（UTC）ごとの候補の印（[経度, 緯度, クラス, 印, 種別]）"},
     }
 
 
-def run(monitor: Path, out: Path, report, now: datetime, areas: dict[str, dict], max_passes: int = 80, pause=time.sleep) -> dict:
+def write_day(path: Path, by: dict) -> None:
+    """Put the passes of one day (by: (area, acquired) -> marks) into its file; every mark has the five FIELDS."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"passes": []}
+    keep = [p for p in doc.get("passes", []) if (p["area"], p["acquired_utc"]) not in by]
+    for p in keep:
+        p["candidates"] = [list(c[:4]) + [c[4] if len(c) > 4 else None] for c in p["candidates"]]
+    new = [{"area": a, "acquired_utc": t, "candidates": m} for (a, t), m in by.items()]
+    doc = {"version": VERSION, "attribution": ATTRIBUTION, "fields": FIELDS,
+           "passes": sorted(keep + new, key=lambda p: (p["acquired_utc"], p["area"]))}
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def published_marks(out: Path, area: str, acquired_utc: str) -> list | None:
+    path = out / "matches" / f"{acquired_utc[:10]}.json"
+    if not path.exists():
+        return None
+    for p in json.loads(path.read_text(encoding="utf-8")).get("passes", []):
+        if p["area"] == area and p["acquired_utc"] == acquired_utc:
+            return [list(c) for c in p["candidates"]]
+    return None
+
+
+def run(monitor: Path, out: Path, report, now: datetime, areas: dict[str, dict], max_passes: int = 80, pause=time.sleep,
+        max_type_passes: int = TYPE_BACKFILL) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     state_path = out / "passes.json"
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"passes": []}
     entries = {(e["area"], e["acquired_utc"]): e for e in state.get("passes", [])}
     passes = monitor_passes(monitor)
-    summary = {"asked": 0, "done": 0, "waiting": 0, "failed": 0, "errors": []}
+    summary = {"asked": 0, "done": 0, "waiting": 0, "failed": 0, "typed": 0, "type_asked": 0, "type_failed": 0, "errors": []}
     changed: dict[str, dict] = {}   # day -> {(area, acquired): marks}
     for (area, acq), cands in sorted(passes.items(), key=lambda kv: kv[0][1]):
         if summary["asked"] >= max_passes or area not in areas:
@@ -225,19 +330,42 @@ def run(monitor: Path, out: Path, report, now: datetime, areas: dict[str, dict],
         summary["done" if entry["status"] == "done" else "waiting"] += 1
         if entry["status"] == "done":
             changed.setdefault(acq[:10], {})[(area, acq)] = marks
+    # passes matched before the type existed (and out of their recheck days) get it once, a few per run
+    stop = summary["asked"] and summary["failed"] == summary["asked"] and summary["failed"] >= 3
+    for key in sorted((k for k, e in entries.items() if needs_type(e)), key=lambda k: k[1]):
+        if stop:
+            break
+        area, acq = key
+        if area not in areas or acq[:10] in changed and key in changed[acq[:10]]:
+            continue
+        marks = published_marks(out, area, acq)
+        if marks is None:
+            continue
+        acquired = parse_utc(acq)
+        entry = dict(entries[key])
+        asks = any(m[3] == "no_ais" for m in marks)
+        if asks and summary["type_asked"] >= max_type_passes:
+            continue   # the cap is on the passes that need the two reports; the others cost nothing
+        summary["type_asked"] += asks
+        try:
+            add_types(entry, marks, report, areas[area]["bbox"], date_range(acquired), hours_of(acquired), now)
+        except GfwError as e:
+            summary["type_failed"] += 1
+            summary["errors"].append(f"{area} {acq} (種別): {e}")
+            if summary["type_failed"] >= 3 and summary["typed"] == 0:
+                break
+            continue
+        finally:
+            if asks:
+                pause(PAUSE_S)
+        entries[key] = entry
+        summary["typed"] += 1
+        changed.setdefault(acq[:10], {})[key] = marks
     for day, by in changed.items():
-        path = out / "matches" / f"{day}.json"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"passes": []}
-        keep = [p for p in doc.get("passes", []) if (p["area"], p["acquired_utc"]) not in by]
-        new = [{"area": a, "acquired_utc": t, "candidates": m} for (a, t), m in by.items()]
-        doc = {"version": VERSION, "attribution": ATTRIBUTION, "fields": ["lon", "lat", "class", "mark"],
-               "passes": sorted(keep + new, key=lambda p: (p["acquired_utc"], p["area"]))}
-        path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        write_day(out / "matches" / f"{day}.json", by)
     ordered = sorted(entries.values(), key=lambda e: (e["acquired_utc"], e["area"]))
     state_path.write_text(json.dumps({"version": VERSION, "attribution": ATTRIBUTION, "passes": ordered}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    rows = [{k: e.get(k) for k in ("area", "acquired_utc", "A_ais", "A_no_ais", "A_none", "B_ais", "B_no_ais", "B_none", "gfw_cells_ais", "gfw_cells_no_ais", "checked_utc")}
-            for e in ordered if e.get("status") == "done"]
+    rows = [{k: e.get(k) for k in SERIES_KEYS} for e in ordered if e.get("status") == "done"]
     (out / "series.json").write_text(json.dumps({"version": VERSION, "attribution": ATTRIBUTION, "rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out / "meta.json").write_text(json.dumps(meta(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return summary
@@ -250,6 +378,7 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=str(Path(__file__).resolve().parent / "monitor.json"))
     ap.add_argument("--now")
     ap.add_argument("--max-passes", type=int, default=80)
+    ap.add_argument("--max-type-passes", type=int, default=TYPE_BACKFILL)
     a = ap.parse_args(argv)
     token = os.environ.get("GFW_API_TOKEN", "").strip()
     if not token:
@@ -257,8 +386,10 @@ def main(argv=None) -> int:
         return 0
     areas = {x["id"]: x for x in json.loads(Path(a.config).read_text(encoding="utf-8"))["areas"]}
     now = parse_utc(a.now) if a.now else datetime.now(timezone.utc)
-    s = run(Path(a.monitor), Path(a.out), lambda bbox, days, matched: http_report(token, bbox, days, matched), now, areas, a.max_passes)
-    print(f"::notice title=ocean-gfw::照合を試みた撮影 {s['asked']}（照合 {s['done']}・GFW 待ち {s['waiting']}・失敗 {s['failed']}）")
+    report = retrying(lambda bbox, days, matched, vessel_type=None: http_report(token, bbox, days, matched, vessel_type))
+    s = run(Path(a.monitor), Path(a.out), report, now, areas, a.max_passes, max_type_passes=a.max_type_passes)
+    print(f"::notice title=ocean-gfw::照合を試みた撮影 {s['asked']}（照合 {s['done']}・GFW 待ち {s['waiting']}・失敗 {s['failed']}）"
+          f"・照合済みの撮影に種別を付けた {s['typed']}（失敗 {s['type_failed']}）")
     for e in s["errors"][:5]:
         print(f"::warning title=ocean-gfw::{e}")
     return 1 if s["asked"] and s["failed"] == s["asked"] else 0

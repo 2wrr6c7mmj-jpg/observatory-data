@@ -30,14 +30,20 @@ def monitor_dir(root: Path, feats, day="2026-10-31"):
 
 
 class Fake:
-    def __init__(self, with_ais=(), without=(), fail=None):
-        self.with_ais, self.without, self.fail, self.calls = with_ais, without, fail, []
+    def __init__(self, with_ais=(), without=(), fail=None, fishing=(), non_fishing=(), fail_type=None, date="2026-10-31 10:00"):
+        self.date, self.with_ais, self.without, self.fail, self.calls = date, with_ais, without, fail, []
+        self.typed = {"fishing": fishing, "non_fishing": non_fishing}
+        self.fail_type = fail_type
 
-    def __call__(self, bbox, days, matched):
-        self.calls.append((tuple(bbox), days, matched))
+    def __call__(self, bbox, days, matched, vessel_type=None):
+        self.calls.append((tuple(bbox), days, matched) + ((vessel_type,) if vessel_type else ()))
         if self.fail:
             raise gm.GfwError(self.fail)
-        return report_doc(self.with_ais if matched else self.without)
+        if vessel_type:
+            if self.fail_type:
+                raise gm.GfwError(self.fail_type)
+            return report_doc(self.typed[vessel_type], date=self.date)
+        return report_doc(self.with_ais if matched else self.without, date=self.date)
 
 
 class GfwMatchTest(unittest.TestCase):
@@ -84,15 +90,18 @@ class GfwMatchTest(unittest.TestCase):
             now = T + timedelta(days=6)
             s = gm.run(mon, root / "gfw", fake, now, AREAS, pause=lambda _: None)
             self.assertEqual((s["asked"], s["done"], s["waiting"], s["failed"]), (1, 1, 0, 0))   # the unknown area is not asked for
-            self.assertEqual([c[2] for c in fake.calls], [True, False])
+            self.assertEqual([c[2:] for c in fake.calls], [(True,), (False,), (False, "fishing"), (False, "non_fishing")])
             self.assertEqual(fake.calls[0][:2], (tuple(BBOX), "2026-10-31,2026-11-01"))
             st = json.loads((root / "gfw" / "passes.json").read_text(encoding="utf-8"))
             e = st["passes"][0]
             self.assertEqual((e["status"], e["A_ais"], e["A_no_ais"], e["A_none"], e["B_ais"]), ("done", 1, 1, 1, 1))
             self.assertEqual(st["attribution"], gm.ATTRIBUTION)
             m = json.loads((root / "gfw" / "matches" / "2026-10-31.json").read_text(encoding="utf-8"))
-            self.assertEqual(m["passes"][0]["candidates"][0], [120.0, 25.5, "A", "ais"])
+            self.assertEqual(m["fields"], ["lon", "lat", "class", "mark", "type"])
+            self.assertEqual(m["passes"][0]["candidates"][0], [120.0, 25.5, "A", "ais", None])
             self.assertEqual(sorted(c[3] for c in m["passes"][0]["candidates"]), ["ais", "ais", "no_ais", "none"])
+            self.assertEqual([c[4] for c in m["passes"][0]["candidates"] if c[3] == "no_ais"], ["mid"])   # no typed cell near it
+            self.assertEqual((e["A_no_ais_mid"], e["A_no_ais_fishing"], e["gfw_cells_fishing"]), (1, 0, 0))
             rows = json.loads((root / "gfw" / "series.json").read_text(encoding="utf-8"))["rows"]
             self.assertEqual(rows[0]["A_no_ais"], 1)
             self.assertIn("Powered by Global Fishing Watch", json.loads((root / "gfw" / "meta.json").read_text(encoding="utf-8"))["attribution"])
@@ -104,6 +113,107 @@ class GfwMatchTest(unittest.TestCase):
             fake2 = Fake()
             s2 = gm.run(mon, root / "gfw", fake2, T + timedelta(days=12), AREAS, pause=lambda _: None)
             self.assertEqual((s2["asked"], fake2.calls), (0, []))
+
+    def test_filter_and_vessel_type(self):
+        self.assertEqual(gm.report_filter(True), "matched='true'")
+        self.assertEqual(gm.report_filter(False, "fishing"), "matched='false' AND neural_vessel_type='Likely Fishing'")
+        self.assertEqual(gm.report_filter(False, "non_fishing"), "matched='false' AND neural_vessel_type='Likely non-fishing'")
+        by = {"fishing": [(25.505, 120.0)], "non_fishing": [(25.502, 120.0)]}
+        self.assertEqual(gm.vessel_type(25.5, 120.0, by), "non_fishing")                       # the nearer wins
+        self.assertEqual(gm.vessel_type(25.508, 120.0, {"fishing": [(25.508, 120.0)]}), "fishing")
+        self.assertEqual(gm.vessel_type(25.5, 120.0, {"fishing": [(25.508, 120.0)]}), "mid")       # 0.88 km: outside the radius
+        self.assertEqual(gm.vessel_type(25.5, 120.0, {}), "mid")
+
+    def test_types_of_no_ais_and_series(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mon = monitor_dir(root, [(120.0, 25.5, "A", "TSN", ACQ), (120.1, 25.6, "A", "TSN", ACQ), (120.2, 25.7, "B", "TSN", ACQ),
+                                     (120.3, 25.8, "B", "TSN", ACQ)])
+            fake = Fake(with_ais=[(25.5, 120.0)], without=[(25.6, 120.1), (25.7, 120.2), (25.8, 120.3)],
+                        fishing=[(25.6, 120.1)], non_fishing=[(25.7, 120.2)])
+            gm.run(mon, root / "gfw", fake, T + timedelta(days=6), AREAS, pause=lambda _: None)
+            m = json.loads((root / "gfw" / "matches" / "2026-10-31.json").read_text(encoding="utf-8"))
+            self.assertEqual([c[3:] for c in m["passes"][0]["candidates"]],
+                             [["ais", None], ["no_ais", "fishing"], ["no_ais", "non_fishing"], ["no_ais", "mid"]])
+            row = json.loads((root / "gfw" / "series.json").read_text(encoding="utf-8"))["rows"][0]
+            self.assertEqual((row["A_no_ais_fishing"], row["B_no_ais_non_fishing"], row["B_no_ais_mid"], row["A_no_ais_mid"]), (1, 1, 1, 0))
+            self.assertEqual((row["gfw_cells_fishing"], row["gfw_cells_non_fishing"]), (1, 1))
+            self.assertEqual(json.loads((root / "gfw" / "meta.json").read_text(encoding="utf-8"))["version"], "gfw-match-2")
+            # no no_ais candidate: the two typed reports are not asked for
+            mon2 = monitor_dir(root / "b", [(120.0, 25.5, "A", "TSN", ACQ)])
+            fake2 = Fake(with_ais=[(25.5, 120.0)])
+            gm.run(mon2, root / "b" / "gfw", fake2, T + timedelta(days=6), AREAS, pause=lambda _: None)
+            self.assertEqual([c[2:] for c in fake2.calls], [(True,), (False,)])
+            e = json.loads((root / "b" / "gfw" / "passes.json").read_text(encoding="utf-8"))["passes"][0]
+            self.assertEqual((e["gfw_cells_fishing"], e["A_no_ais_mid"]), (None, 0))
+            self.assertTrue(e["type_checked_utc"])
+
+    def test_type_failure_keeps_the_pass_as_it_was(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mon = monitor_dir(root, [(120.1, 25.6, "A", "TSN", ACQ)])
+            s = gm.run(mon, root / "gfw", Fake(without=[(25.6, 120.1)], fail_type="HTTP 404"), T + timedelta(days=6), AREAS, pause=lambda _: None)
+            self.assertEqual((s["failed"], s["done"]), (1, 0))
+            self.assertEqual(json.loads((root / "gfw" / "passes.json").read_text(encoding="utf-8"))["passes"], [])
+            self.assertFalse((root / "gfw" / "matches").exists())
+
+    def test_backfill_of_passes_matched_before_the_type(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            acqs = [f"2026-10-{d:02d}T10:08:57Z" for d in (25, 26, 27)]
+            mon = monitor_dir(root, [(120.1, 25.6, "A", "TSN", a) for a in acqs])
+            out = root / "gfw"
+            (out / "matches").mkdir(parents=True)
+            # gfw-match-1 state: done, four fields, no type; the 26th has no no_ais candidate
+            entries, files = [], {}
+            for a in acqs:
+                mark = "ais" if a.startswith("2026-10-26") else "no_ais"
+                entries.append({"area": "TSN", "acquired_utc": a, "status": "done", "checked_utc": a, "first_done_utc": a,
+                                "A_ais": int(mark == "ais"), "A_no_ais": int(mark == "no_ais"), "A_none": 0, "B_ais": 0, "B_no_ais": 0, "B_none": 0,
+                                "gfw_cells_ais": 1, "gfw_cells_no_ais": 1})
+                (out / "matches" / f"{a[:10]}.json").write_text(json.dumps({"version": "gfw-match-1", "fields": ["lon", "lat", "class", "mark"],
+                    "passes": [{"area": "TSN", "acquired_utc": a, "candidates": [[120.1, 25.6, "A", mark]]}]}), encoding="utf-8")
+            (out / "passes.json").write_text(json.dumps({"passes": entries}), encoding="utf-8")
+            now = T + timedelta(days=20)                       # all out of their recheck days
+            fake = Fake(non_fishing=[(25.6, 120.1)], date="2026-10-25 10:00")
+            s = gm.run(mon, out, fake, now, AREAS, pause=lambda _: None, max_type_passes=1)
+            self.assertEqual((s["asked"], s["typed"], s["type_asked"]), (0, 2, 1))   # the 25th asked, the 26th needs no report; cap 1
+            self.assertEqual([c[3] for c in fake.calls], ["fishing", "non_fishing"])
+            self.assertEqual(fake.calls[0][1], "2026-10-25,2026-10-26")
+            m25 = json.loads((out / "matches" / "2026-10-25.json").read_text(encoding="utf-8"))
+            self.assertEqual((m25["fields"][4], m25["passes"][0]["candidates"][0]), ("type", [120.1, 25.6, "A", "no_ais", "non_fishing"]))
+            self.assertEqual(json.loads((out / "matches" / "2026-10-26.json").read_text(encoding="utf-8"))["passes"][0]["candidates"][0][4], None)
+            self.assertEqual(json.loads((out / "matches" / "2026-10-27.json").read_text(encoding="utf-8"))["fields"], ["lon", "lat", "class", "mark"])
+            st = {e["acquired_utc"][:10]: e for e in json.loads((out / "passes.json").read_text(encoding="utf-8"))["passes"]}
+            self.assertEqual((st["2026-10-25"]["A_no_ais_non_fishing"], st["2026-10-25"]["A_ais"], st["2026-10-25"]["checked_utc"]), (1, 0, acqs[0]))
+            self.assertNotIn("type_checked_utc", st["2026-10-27"])
+            # the next run: the 27th only, then nothing is asked again
+            fake2 = Fake(fishing=[(25.6, 120.1)], date="2026-10-27 10:00")
+            s2 = gm.run(mon, out, fake2, now, AREAS, pause=lambda _: None, max_type_passes=1)
+            self.assertEqual((s2["typed"], len(fake2.calls)), (1, 2))
+            fake3 = Fake()
+            gm.run(mon, out, fake3, now, AREAS, pause=lambda _: None)
+            self.assertEqual(fake3.calls, [])
+            self.assertEqual(json.loads((out / "series.json").read_text(encoding="utf-8"))["rows"][2]["A_no_ais_fishing"], 1)
+
+    def test_retrying(self):
+        calls, waits = [], []
+
+        def flaky(*a, **kw):
+            calls.append(a)
+            if len(calls) < 3:
+                raise gm.GfwError("HTTP 404", retry=True)
+            return {"ok": 1}
+        self.assertEqual(gm.retrying(flaky, pause=waits.append)(1, 2, False, "fishing"), {"ok": 1})
+        self.assertEqual((len(calls), len(waits)), (3, 2))
+        calls.clear()
+
+        def refused(*a, **kw):
+            calls.append(a)
+            raise gm.GfwError("HTTP 401")
+        with self.assertRaises(gm.GfwError):
+            gm.retrying(refused, pause=waits.append)(1, 2, True)
+        self.assertEqual(len(calls), 1)
 
     def test_waiting_then_done_and_never_taken_back(self):
         with tempfile.TemporaryDirectory() as tmp:
