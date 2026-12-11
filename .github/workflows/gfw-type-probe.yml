@@ -1,0 +1,37 @@
+name: Ocean GFW type probe
+# 試験だけ：ocean/gfw_match.py（gfw-match-2）を本番の GFW に当て、写しに書いて件数を注釈に出す。commit しない。
+on:
+  push:
+    branches: ['probe/gfw-type', 'probe/gfw-type-*']
+permissions:
+  contents: read
+concurrency:
+  group: probe-gfw-type-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe
+        env:
+          GFW_API_TOKEN: ${{ secrets.GFW_API_TOKEN }}
+        run: |
+          cp -r docs/data/ocean/gfw /tmp/gfw
+          python -m ocean.gfw_match --monitor docs/data/ocean/monitor --out /tmp/gfw
+          python - <<'P'
+          import json, collections
+          p = json.load(open('/tmp/gfw/passes.json'))['passes']
+          t = collections.Counter()
+          for e in p:
+              for c in ('A', 'B'):
+                  for k in ('fishing', 'non_fishing', 'mid'):
+                      t[f'{c}_{k}'] += e.get(f'{c}_no_ais_{k}') or 0
+          typed = sum(1 for e in p if e.get('type_checked_utc'))
+          untyped_no_ais = sum(1 for e in p if e.get('status') == 'done' and not e.get('type_checked_utc') and (e.get('A_no_ais', 0) + e.get('B_no_ais', 0)))
+          print(f"::notice title=gfw-match-2 probe::typed {typed}/{len(p)} untyped_with_no_ais {untyped_no_ais} totals {dict(t)}")
+          P
