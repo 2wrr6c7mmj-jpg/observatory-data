@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T12:39:31Z",
+ "generated_utc": "2026-12-11T13:44:16Z",
  "today": "2026-12-11",
  "days": 31,
  "counts": {
@@ -23,7 +23,7 @@
    "start": "2026-11-01",
    "end": "2026-12-13",
    "lat": 34.91,
-   "lon": 119.38,
+   "lon": 119.42,
    "region": null,
    "notices": [
     {
@@ -124,6 +124,70 @@
      ],
      "text": "云航警177/26，黄海南部，11月2日至12月12日每日0500时至1830时，在34-55.500N 119-14.900E、34-55.500N 119-17.100E、34-52.800N 119-17.100E和34-52.800N 119-14.900E四点连线范围内以及34-56.696N 119-26.684E、34-56.404N 119-32.558E、34-54.583N 119-32.636E和34-53.606N 119-26.936E四点连线范围内进行军事活动，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8e756b9ca09b44949dc894d8417ce077.html",
+     "location": null
+    },
+    {
+     "key": "maritime:LYG188/2026",
+     "id": "LYG188/2026",
+     "issuer": "連雲港海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-12-12T02:30:00Z",
+     "end_utc": "2026-12-12T13:00:00Z",
+     "polygons": [
+      [
+       [
+        34.9348,
+        119.4175
+       ],
+       [
+        34.9348,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4175
+       ]
+      ]
+     ],
+     "text": "LYG188/26 SOUTH YELLOW SEA MILITARY ACTIVITIES IN AREA BOUNDED BY THE LINES JOINING 34-56.09N 119-25.05E，34-56.09N 119-29.02E，34-53.08N 119-29.02E AND 34-53.08N 119-25.05E 120230UTC TO 121300UTC DEC. ENTERING PROHIBITED. LIANYUNGANG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/379eab390d58a583.html",
+     "location": null
+    },
+    {
+     "key": "maritime:云航警213/2026",
+     "id": "云航警213/2026",
+     "issuer": "連雲港海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-12-12T02:30:00Z",
+     "end_utc": "2026-12-12T13:00:00Z",
+     "polygons": [
+      [
+       [
+        34.9348,
+        119.4175
+       ],
+       [
+        34.9348,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4837
+       ],
+       [
+        34.8847,
+        119.4175
+       ]
+      ]
+     ],
+     "text": "云航警213/26，黄海南部，12月12日1030时至2100时，在34-56.09N 119-25.05E、34-56.09N 119-29.02E、34-53.08N 119-29.02E和34-53.08N 119-25.05E诸点连线范围内进行军事活动，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/adcd72ac5c6c49e682cea984f60e9340.html",
      "location": null
     }
    ]
