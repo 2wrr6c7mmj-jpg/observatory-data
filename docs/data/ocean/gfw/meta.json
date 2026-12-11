@@ -1,5 +1,5 @@
 {
- "version": "gfw-match-1",
+ "version": "gfw-match-2",
  "attribution": "Powered by Global Fishing Watch. https://globalfishingwatch.org",
  "source": "AIS との一致：Global Fishing Watch の Sentinel-1 の船の検出（public-global-sar-presence、CC BY-NC 4.0）。候補：Contains modified Copernicus Sentinel data",
  "dataset": "public-global-sar-presence:latest",
@@ -9,7 +9,13 @@
   "no_ais": "候補から 0.8 km 以内に、GFW が AIS と一致させられなかった検出がある（GFW も船と見たが、合う AIS の航跡がない）",
   "none": "GFW の検出がない（こちらの誤検出・固定物か、GFW の見逃し）"
  },
- "method": "外洋の定期監視（docs/data/ocean/monitor/candidates/）の撮影ごとに、域の範囲・撮影の時刻の GFW の検出（0.01° の格子、AIS 一致と不一致の別）を 4Wings report で取り、候補の位置を格子の中心と比べる。両方が 0.8 km 以内なら近い方。GFW に出るのは撮影の約 5 日後。出てから 4 日は毎日照合し直す。21 日たっても GFW に検出がない撮影は no_gfw（印なし）",
+ "types": {
+  "fishing": "no_ais の候補に最も近い AIS 不一致の格子（候補と一致させた検出）を、GFW が漁船らしい（Likely Fishing）と判定した",
+  "non_fishing": "no_ais の候補に最も近い AIS 不一致の格子を、GFW が非漁船らしい（Likely non-fishing）と判定した。軍艦・海警・商船はどれもここに入る",
+  "mid": "no_ais の候補に最も近い AIS 不一致の格子に、漁船・非漁船のどちらの判定もない（GFW の漁船らしさの値が中間）。同じ格子に両方の判定があるときも mid",
+  "null": "no_ais 以外の候補。no_ais で null は種別をまだ付けていない撮影（次の実行以降に付く）"
+ },
+ "method": "外洋の定期監視（docs/data/ocean/monitor/candidates/）の撮影ごとに、域の範囲・撮影の時刻の GFW の検出（0.01° の格子、AIS 一致と不一致の別）を 4Wings report で取り、候補の位置を格子の中心と比べる。両方が 0.8 km 以内なら近い方。GFW に出るのは撮影の約 5 日後。出てから 4 日は毎日照合し直す。21 日たっても GFW に検出がない撮影は no_gfw（印なし）。no_ais の候補には、AIS 不一致の検出のうち GFW の漁船判定（neural_vessel_type）が漁船・非漁船のものを別々に取り、候補に最も近い AIS 不一致の格子と同じ格子（0.001° 以内）の判定を種別にする。種別がまだ無い撮影（gfw-match-1 で照合済み、または種別の問い合わせが失敗した撮影）には、AIS 不一致の検出も取り直して 1 回の実行で 30 撮影まで後から付ける",
  "statuses": {
   "done": "照合した",
   "waiting": "GFW にまだその撮影の検出がない",
@@ -19,12 +25,14 @@
   "GFW の一致は確率による突き合わせ。AIS を出している船が no_ais になることも、その逆もある。",
   "格子は 0.01°（約 1 km）。船が混んだ所では隣の船の印が付くことがある。",
   "GFW の受信網が弱い海では、AIS を出していても no_ais になりやすい。",
-  "no_ais は軍艦とは限らない（AIS を切った漁船・商船、AIS の義務がない船を含む）。艦種・国籍は分からない。",
+  "no_ais には AIS を切った漁船・商船、AIS の義務がない船も入る。艦種・国籍は分からない。",
+  "種別は GFW の学習モデルの判定（Paolo et al. 2024, Nature）。入力は SAR で推定した船の長さと、検出の位置のまわりの環境（SAR の船の密度と平均の長さ、水深、港からの距離、AIS の非漁船の多さ、水温、流れの速さ、クロロフィルなど）で、正解は AIS の船の識別による。",
+  "判定は場所の文脈に強く左右される。漁船の多い海にいる軍艦・海警・商船は fishing になりうる。非漁船は軍艦・海警・商船・作業船などをまとめたもの。",
   "GFW の行そのもの、船の識別子（MMSI・船名など）は保存も公開もしない。"
  ],
  "files": {
   "passes.json": "域×撮影ごとの照合の状態と件数",
   "series.json": "照合の済んだ撮影の件数の時系列",
-  "matches/YYYY-MM-DD.json": "撮影日（UTC）ごとの候補の印（[経度, 緯度, クラス, 印]）"
+  "matches/YYYY-MM-DD.json": "撮影日（UTC）ごとの候補の印（[経度, 緯度, クラス, 印, 種別]）"
  }
 }
