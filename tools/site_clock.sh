@@ -43,8 +43,10 @@ no_model=false
 [ -n "${MODEL_SERVER:-}" ] && [ "$MODEL_SERVER" != success ] && {
   no_model=true
   echo "::warning title=site clock::モデルのサーバが起動していない（$MODEL_SERVER）: この回は翻訳せず、背景更新と起動だけを続ける"
+  docker rm -f llama >/dev/null 2>&1 || true   # one left starting when the step timed out
 }
-start=$(date +%s); next_upkeep=$start; next_translate=$start; next_jso=$start; jso_starts=0
+start=${CLOCK_START:-$(date +%s)}   # site-clock.yml: the start of the job
+next_upkeep=$start; next_translate=$start; next_jso=$start; jso_starts=0
 upkeeps=0; translations=0; fails=0
 upkeep_fails=0; upkeep_denied=false; last_legacy=""; translate_streak=0; worst_translate=0
 
@@ -217,7 +219,7 @@ while :; do
   fi
   sleep "${TICK:-30}"
 done
-echo "::notice title=site clock::upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)"
+echo "::notice title=site clock::$([ "$no_model" = true ] && echo "no model server, ")upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)"
 ok=true
 [ "$upkeep_denied" = true ] && { echo "::error title=site clock::/api/maintenance がトークンを拒否した（Secret UPKEEP_TOKEN をサイト側の値と合わせる）"; ok=false; }
 [ $((upkeep_fails * 2)) -gt $((upkeeps + upkeep_fails)) ] && { echo "::error title=site clock::背景更新が $((upkeeps + upkeep_fails)) 回中 $upkeep_fails 回失敗"; ok=false; }

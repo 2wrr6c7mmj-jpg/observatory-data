@@ -29,6 +29,10 @@ jobs:
     steps:
       # No token in .git/config (this run has contents: write and actions: write): the push gets it from PUSH_TOKEN
       # (tools/push_retry.sh), the hand-over from GH_TOKEN, each in its own step only.
+      # The clock counts its 5 h 30 min from here, so slow steps before it (the model download) cannot push the
+      # job past its limit, which would skip the hand-over below.
+      - name: Start time
+        run: echo "CLOCK_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -44,7 +48,7 @@ jobs:
       - name: Start the model server
         id: model
         continue-on-error: true
-        timeout-minutes: 45
+        timeout-minutes: 20
         run: bash tools/llama_server.sh
       # The tokens go to files (mode 600) that only tools/push_retry.sh and tools/site_upkeep.sh read; the clock
       # step and its children (the translation) do not get them in their environment.

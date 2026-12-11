@@ -21,8 +21,10 @@
 # To move to newer versions, change the values below in one commit (and, for qwen3-8b, the cache key in
 # exercises.yml and briefing-probe.yml, which carries MODEL_REV; gemma3-12b is not cached).
 #
-# The download gives up instead of hanging (slower than 1 MB/s for 2 minutes, 40 minutes in all) and resumes
-# after a dropped connection; site-clock.yml goes on without the translation when this step fails.
+# The download gives up instead of hanging: an attempt ends when it is slower than 1 MB/s for 2 minutes, a
+# dropped or cut attempt is resumed from where it stopped (curl -C -, up to 5 attempts), and all of it stops
+# after DOWNLOAD_SECONDS (15 min; it usually takes about 1). site-clock.yml goes on without the translation
+# when this step fails.
 #
 # The server log goes to $RUNNER_TEMP/server.log (LLAMA_LOG), as before.
 set -euo pipefail
@@ -52,9 +54,17 @@ verified() { [ -f "$path" ] && echo "$MODEL_SHA256  $path" | sha256sum -c --stat
 if ! verified; then
   [ -f "$path" ] && echo "::warning title=llama::cached model does not match its SHA-256, downloading again"
   rm -f "$path" "$path.part"
-  curl -fsSL --connect-timeout 30 --speed-limit 1048576 --speed-time 120 --max-time 2400 \
-    --retry 5 --retry-delay 15 --retry-all-errors -C - -o "$path.part" \
-    "https://huggingface.co/$MODEL_REPO/resolve/$MODEL_REV/$MODEL_FILE"
+  deadline=$(( $(date +%s) + ${DOWNLOAD_SECONDS:-900} )); got=false
+  for attempt in 1 2 3 4 5; do
+    left=$(( deadline - $(date +%s) )); [ "$left" -gt 30 ] || break
+    if curl -fsSL --connect-timeout 30 --speed-limit 1048576 --speed-time 120 --max-time "$left" -C - \
+        -o "$path.part" "https://huggingface.co/$MODEL_REPO/resolve/$MODEL_REV/$MODEL_FILE"; then
+      got=true; break
+    fi
+    echo "::warning title=llama::download attempt $attempt of $MODEL_FILE stopped, $(stat -c %s "$path.part" 2>/dev/null || echo 0) bytes so far"
+    sleep 15
+  done
+  [ "$got" = true ] || { rm -f "$path.part"; echo "::error title=llama::could not download $MODEL_FILE"; exit 1; }
   mv "$path.part" "$path"
   verified || { rm -f "$path"; echo "::error title=llama::$MODEL_FILE does not match the pinned SHA-256"; exit 1; }
 fi
