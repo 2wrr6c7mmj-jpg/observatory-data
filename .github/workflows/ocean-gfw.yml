@@ -2,6 +2,7 @@ name: Ocean GFW match
 # 外洋の定期監視の候補に、Global Fishing Watch（GFW）の Sentinel-1 の検出と AIS の一致の有無の印を付ける（ocean/gfw_match.py）。
 # GFW に出るのは撮影の約 5 日後なので、毎日 1 回、照合できる撮影だけを処理する。
 # 公開（main への commit）は docs/data/ocean/gfw/ だけ（候補ごとの印と件数）。GFW の行・船の識別子は保存も公開もしない。テストが通ったときだけ。
+# 月 1 回（2 日以降）、商船の航路の格子（貨物船の AIS の 12 か月平均、0.1°）を取り直して docs/data/ocean/gfw/lanes.json に帯だけ書く（gfw-match-3）。
 # CDSE には接続しない（PU 0）。secret GFW_API_TOKEN が無いときは ::notice を出して何もせず成功で終わる。
 # push 前に git pull --rebase を 3 回までやり直す。
 on:
