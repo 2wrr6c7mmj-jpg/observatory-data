@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T13:39:31Z",
+ "generated_utc": "2026-12-11T15:26:19Z",
  "snapshot": "snapshot-f1a485312fb6e151.json",
  "items": [
   {
@@ -1189,7 +1189,7 @@
    },
    "launch": {
     "notice_key": "aviation:P5747/26",
-    "event_index": 30,
+    "event_index": 29,
     "site": null,
     "method": "none",
     "window_start_utc": "2026-11-16T02:36Z",
@@ -1293,7 +1293,7 @@
    },
    "launch": {
     "notice_key": "aviation:P5748/26",
-    "event_index": 31,
+    "event_index": 30,
     "site": null,
     "method": "none",
     "window_start_utc": "2026-11-16T02:36Z",
@@ -1370,11 +1370,7 @@
    },
    "launch": {
     "notice_key": "aviation:B6230/26",
-    "event_index": 40,
-    "site": null,
-    "method": "unaligned",
-    "window_start_utc": "2026-11-30T22:00Z",
-    "window_end_utc": "2026-12-21T09:00Z"
+    "event_index": null
    }
   },
   {
@@ -1584,10 +1580,10 @@
    },
    "launch": {
     "notice_key": "maritime:NAVAREA XI 26-0548",
-    "event_index": 46,
+    "event_index": 44,
     "site": "文昌",
-    "method": "nearest-only",
-    "window_start_utc": "2026-12-14T05:00Z",
+    "method": "schedule",
+    "window_start_utc": "2026-12-10T07:40Z",
     "window_end_utc": "2026-12-14T11:00Z"
    }
   },
@@ -1682,10 +1678,10 @@
    },
    "launch": {
     "notice_key": "aviation:B6480/26",
-    "event_index": 46,
+    "event_index": 44,
     "site": "文昌",
-    "method": "nearest-only",
-    "window_start_utc": "2026-12-14T05:00Z",
+    "method": "schedule",
+    "window_start_utc": "2026-12-10T07:40Z",
     "window_end_utc": "2026-12-14T11:00Z"
    }
   },
@@ -1758,7 +1754,10 @@
     "id": "Q2958/26",
     "snapshot": "snapshot-f1a485312fb6e151.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:Q2958/26",
+    "event_index": null
+   }
   },
   {
    "key": "aviation:P6290/26",
@@ -1856,7 +1855,14 @@
     "id": "P6290/26",
     "snapshot": "snapshot-f1a485312fb6e151.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:P6290/26",
+    "event_index": 46,
+    "site": "海陽（海上発射）",
+    "method": "schedule",
+    "window_start_utc": "2026-12-15T03:11Z",
+    "window_end_utc": "2026-12-15T04:48Z"
+   }
   },
   {
    "key": "aviation:P6088/26",
@@ -2114,11 +2120,11 @@
    },
    "launch": {
     "notice_key": "aviation:B6526/26",
-    "event_index": 49,
+    "event_index": 47,
     "site": "文昌",
-    "method": "aligned",
+    "method": "schedule",
     "window_start_utc": "2026-12-20T23:00Z",
-    "window_end_utc": "2026-12-24T02:00Z"
+    "window_end_utc": "2026-12-21T02:00Z"
    }
   },
   {
@@ -2220,11 +2226,11 @@
    },
    "launch": {
     "notice_key": "aviation:B6527/26",
-    "event_index": 49,
+    "event_index": 47,
     "site": "文昌",
-    "method": "aligned",
+    "method": "schedule",
     "window_start_utc": "2026-12-20T23:00Z",
-    "window_end_utc": "2026-12-24T02:00Z"
+    "window_end_utc": "2026-12-21T02:00Z"
    }
   },
   {
@@ -2329,7 +2335,7 @@
    },
    "launch": {
     "notice_key": "aviation:P6288/26",
-    "event_index": 50,
+    "event_index": 48,
     "site": null,
     "method": "none",
     "window_start_utc": "2026-12-20T23:45Z",
@@ -46576,8 +46582,8 @@
     "start_utc": "2026-12-10T16:00:00Z",
     "end_utc": "2026-12-12T02:00:00Z",
     "permanent": false,
-    "status": "active",
-    "basis": "activity-period",
+    "status": "upcoming",
+    "basis": "period",
     "periods": [
      {
       "start_utc": "2026-12-10T16:00:00Z",
@@ -96881,11 +96887,11 @@
    },
    "launch": {
     "notice_key": "aviation:A6471/26",
-    "event_index": 47,
+    "event_index": 46,
     "site": "海陽（海上発射）",
-    "method": "touching",
+    "method": "schedule",
     "window_start_utc": "2026-12-15T03:11Z",
-    "window_end_utc": "2026-12-15T04:28Z"
+    "window_end_utc": "2026-12-15T04:48Z"
    }
   },
   {
@@ -96966,11 +96972,11 @@
    },
    "launch": {
     "notice_key": "aviation:A6472/26",
-    "event_index": 47,
+    "event_index": 46,
     "site": "海陽（海上発射）",
-    "method": "touching",
+    "method": "schedule",
     "window_start_utc": "2026-12-15T03:11Z",
-    "window_end_utc": "2026-12-15T04:28Z"
+    "window_end_utc": "2026-12-15T04:48Z"
    }
   },
   {
