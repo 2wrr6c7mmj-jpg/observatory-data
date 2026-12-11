@@ -33,7 +33,7 @@ flowchart LR
     nc_collect["nc/collect"]
     nc_hydropac_mirror["nc/hydropac-mirror"]
     nc_quality["nc/quality"]
-    nc_history_navwarn["nc/history-navwarn（予定）"]
+    nc_history_navwarn["nc/history-navwarn"]
   end
   subgraph notam_auto_update["notam-auto-update"]
     nw_publish_timer["nw/publish-timer"]
@@ -150,7 +150,7 @@ flowchart LR
 | nc/archive | `archive.yml`<br>Archive published NOTAM Watch snapshots | schedule `41 1-23/2 * * *` [main]<br>schedule `7 0-22/2 * * *` [fallback]<br>dispatch | — | — | notam-archive<br>15 分 | https://notam-watch.pages.dev/data/manifest.json | branch:archive | なし：記録の欠けは公開に響かない。nc/quality（予定）が archive の部品を使う | tests/archive-*.test.mjs |
 | nc/quality | `quality.yml`<br>Score NOTAM Watch quality | schedule `29 2 * * *` [main]<br>dispatch | nc/collect-clock（GITHUB_TOKEN・予定） | — | notam-quality<br>10 分 | https://notam-watch.pages.dev/data/manifest.json<br>https://notam-watch.pages.dev/data/<snapshot> | branch:quality（latest.json・days/・history.csv） | なし：採点は公開に響かない（失敗しても定時の公開は止まらない）。結果は quality 枝で 2部が週 1 回見る | tests/quality-*.test.mjs |
 | nc/check | `check.yml`<br>Check<br>**予定**（〜2027-01-02） | pull_request<br>push（branches `main`） | — | — | 10 分 | — | — | — | npm test |
-| nc/history-navwarn | `history-navwarn.yml`<br>Read past China MSA warnings into the history-navwarn branch<br>**予定**（〜2027-01-09） | dispatch [main]<br>schedule `47 2-23/3 * * *` [fallback] | nc/history-navwarn（GITHUB_TOKEN） | nc/history-navwarn（dispatch・GITHUB_TOKEN） | navwarn-history<br>345 分 | https://www.msa.gov.cn/ | branch:history-navwarn | なし：一度きりの取り込み（中国海事局の過去の航行警告）。公開に響かない。止まった理由は history-navwarn 枝の v1/state.json に残る | tests/history-cn-msa.test.mjs |
+| nc/history-navwarn | `history-navwarn.yml`<br>Read past China MSA warnings into the history-navwarn branch | dispatch [main]<br>schedule `47 2-23/3 * * *` [fallback] | nc/history-navwarn（GITHUB_TOKEN） | nc/history-navwarn（dispatch・GITHUB_TOKEN） | navwarn-history<br>345 分 | https://www.msa.gov.cn/ | branch:history-navwarn | なし：一度きりの取り込み（中国海事局の過去の航行警告）。公開に響かない。人の手が要るときは定期実行が失敗して持ち主に届き、理由は history-navwarn 枝の v1/state.json に残る | tests/history-cn-msa.test.mjs |
 | nc/aip-ru | `aip-ru.yml`<br>Re-read the Russian AIP for NOTAM Watch | schedule `23 4 * * *`<br>dispatch | — | — | aip-ru<br>30 分 | https://www.caica.ru/ | branch:aip-ru | なし：AIRAC（28 日）ごとの取り直し。失敗は前の版を残す | — |
 
 ## notam-auto-update

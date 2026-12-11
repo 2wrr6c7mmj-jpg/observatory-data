@@ -1786,8 +1786,6 @@
    "repo": "notam-collector",
    "file": "history-navwarn.yml",
    "name": "Read past China MSA warnings into the history-navwarn branch",
-   "state": "planned",
-   "until": "2027-01-09",
    "concurrency": "navwarn-history",
    "timeout_min": 345,
    "starts": [
@@ -1820,9 +1818,9 @@
     "tests/history-cn-msa.test.mjs"
    ],
    "monitor": {
-    "none": "一度きりの取り込み（中国海事局の過去の航行警告）。公開に響かない。止まった理由は history-navwarn 枝の v1/state.json に残る"
+    "none": "一度きりの取り込み（中国海事局の過去の航行警告）。公開に響かない。人の手が要るときは定期実行が失敗して持ち主に届き、理由は history-navwarn 枝の v1/state.json に残る"
    },
-   "note": "2024-12-01〜2026-12-03 の 13 局の航行警告を新しい日から読む。1 回 230 分読んで自分を dispatch する鎖。schedule は鎖が切れたときの予備。終わったら schedule を外す。変数 NAVWARN_HISTORY=off で止まる。",
+   "note": "2026-12-03 から一覧の一番古い行（2015-11）まで、www.msa.gov.cn の 16 局の航行警告を新しい日から読む。1 回 215 分読んで自分を dispatch する鎖。schedule は鎖が切れたときと、人に知らせるとき（失敗が持ち主に届く）の予備。読み終えたらワークフローを自分で無効にする。変数 NAVWARN_HISTORY=off で止まる。",
    "started_by": [
     "nc/history-navwarn"
    ]
