@@ -66,7 +66,9 @@ SYSTEM = (
 GLOSSARY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glossary.json')
 
 
-def _term_pattern(src):
+def _term_pattern(src, not_after=''):
+    if not_after:
+        return re.compile('(?<![' + re.escape(not_after) + '])' + re.escape(src))
     if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .'’-]*", src):
         return re.compile(r'(?<![A-Za-z0-9])' + re.escape(src) + r'(?![A-Za-z0-9])', re.I)
     return re.compile(re.escape(src))
@@ -84,7 +86,7 @@ def load_glossary(path=GLOSSARY_PATH):
         if isinstance(t, dict) and isinstance(t.get('ja'), str):
             for src in t.get('src', []):
                 if isinstance(src, str) and src.strip():
-                    out.append((_term_pattern(src), src, t['ja']))
+                    out.append((_term_pattern(src, t.get('not_after', '')), src, t['ja']))
     return sorted(out, key=lambda x: -len(x[1]))
 
 
@@ -296,8 +298,11 @@ def chinese(original):
 # Words a translation may use only when the headline says the same: the model wrote 北朝鮮 for DPR (the Donetsk
 # "republic") and 円 for a Taiwanese 50萬 (New Taiwan dollars).
 SAID_ONLY = (
-    (re.compile(r'北朝鮮'), re.compile(r'north korea|dprk|pyongyang|\bN\.? ?Korea|kim jong|北韓|朝鮮|北|북|평양|кндр|северн\w* коре', re.I)),
-    (re.compile(r'(?<![台湾米豪香港])円(?!安|高|相場|建て)|日本円'), re.compile(r'\byen\b|日圓|日元|円|엔|иен', re.I)),
+    # A lone 北 is North Korea in Korean headlines only (北, 北외무성); in Chinese it is 北約, 台北, 北京.
+    (re.compile(r'北朝鮮'), re.compile(r'north korea|dprk|pyongyang|\bN\.? ?Korea|kim jong|北韓|北朝鮮|朝鮮|북|평양|кндр|северн\w* коре'
+                                    r'|北(?=.*[\uac00-\ud7af])|[\uac00-\ud7af].*北', re.I)),
+    # 円 after a number (50万円, 183億円), not 円卓・円滑・円満.
+    (re.compile(r'[\d０-９万億兆千百十]円|日本円'), re.compile(r'\byen\b|日圓|日元|円|엔|иен', re.I)),
 )
 
 
