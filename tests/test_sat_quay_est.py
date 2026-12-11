@@ -31,6 +31,8 @@ class TableTest(unittest.TestCase):
         m = e.Model()
         self.assertEqual(m.zone_of("ZJG", 218405149, "A"), ("P1", "large"))
         self.assertEqual(m.zone_of("ZJG", 218404502, "A"), ("P5", "medium"))
+        # the new big pier of ZJG-quay-v2 (2026-12-11): large ships, not the shore type
+        self.assertEqual(m.zone_of("ZJG", 1582265890, "A"), ("P6", "large"))
         self.assertEqual(m.zone_of("ZJG", 13977070, "A"), ("SH", "shore"))
         self.assertEqual(m.zone_of("ZJG", 218405149, "B"), ("SH", "shore"))
         # the large-ship pier puts more weight on long ships than the shore
