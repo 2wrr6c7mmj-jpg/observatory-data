@@ -275,8 +275,8 @@ def labelled(original, translated):
 
 # Yonhap's update marks at the end of a headline: (종합) → （総合）, (종합2보) → （総合第2報）, (2보) → （第2報）. Models
 # wrote （合同3報） and （統合） for them; the mark is taken from the original.
-UPDATE_MARK = re.compile(r'[(（](종합)?(\d+)?(보)?[)）]\s*$')
-JA_MARK_AT_END = re.compile(r'\s*[(（][^()（）]{0,8}(?:総合|合同|統合|報)[^()（）]{0,4}[)）]\s*$')
+UPDATE_MARK = re.compile(r'[(（](종합)?\s*(\d+)?(보)?[)）]\s*$')
+JA_MARK_AT_END = re.compile(r'\s*[(（\[［](?:総合|合同|統合)?\s*(?:第?\d+報)?[)）\]］][。.]?\s*$|\s*[(（]종합\s*\d*보?[)）]\s*$')
 
 
 def update_mark(original, translated):
@@ -297,7 +297,7 @@ def tidy(translated):
 
 # Scripts a Japanese headline never has (Gemma wrote "गारंटर" for guarantors in a test translation; also Cyrillic, Hebrew,
 # Arabic, Thai).
-OTHER_SCRIPTS = re.compile(r'[\u0400-\u04ff\u0590-\u06ff\u0900-\u0dff\u0e00-\u0e7f]')
+OTHER_SCRIPTS = re.compile(r'[\u0400-\u04ff\u0530-\u06ff\u0900-\u0dff\u0e00-\u0e7f\u10a0-\u10ff\ufb50-\ufdff\ufe70-\ufeff]')
 
 
 def foreign(text):
@@ -581,7 +581,7 @@ def main(argv=None):
     # headline does not have, hangul) is made again.
     for v in cache.values():
         if isinstance(v.get('t'), str):
-            v['t'] = labelled(v.get('o', ''), tidy(v['t']))
+            v['t'] = update_mark(v.get('o', ''), labelled(v.get('o', ''), tidy(v['t'])))
     cache = {k: v for k, v in cache.items() if valid(v.get('o', ''), v.get('t'))}
     token = read_token(os.environ.get('UPKEEP_TOKEN_FILE')) if a.push else ''
     records, refused = waiting_records(SITE, token) if a.push else (None, True)
