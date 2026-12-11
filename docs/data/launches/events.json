@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T13:06:50Z",
+ "generated_utc": "2026-12-11T13:39:33Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -75,10 +75,15 @@
    "notices": [
     "maritime:云航警51/25"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
+   "method": "axis",
+   "site": "太原",
    "country": "CN",
-   "distance_km": 147
+   "site_latlon": [
+    38.86913,
+    111.57956
+   ],
+   "azimuth_deg": 116.4,
+   "inclination_deg": 45.8
   },
   {
    "window_start_utc": "2025-12-30T22:30Z",
@@ -92,27 +97,33 @@
    "notices": [
     "maritime:琼航警259/25"
    ],
-   "method": "nearest-only",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 1
+   "site_latlon": [
+    19.6187,
+    110.9553
+   ]
   },
   {
    "window_start_utc": "2026-07-19T22:00Z",
    "window_end_utc": "2026-07-22T04:00Z",
    "areas": [
     [
-     31.165,
+     31.161,
      123.715
     ]
    ],
    "notices": [
     "maritime:沪航警561/26"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
+   "method": "stated",
+   "site": null,
    "country": "CN",
-   "distance_km": 455
+   "site_latlon": [
+    31.203,
+    123.7115
+   ]
   },
   {
    "window_start_utc": "2026-07-22T01:30Z",
@@ -126,10 +137,9 @@
    "notices": [
     "maritime:浙航警627/26"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
-   "country": "CN",
-   "distance_km": 772
+   "method": "none",
+   "site": null,
+   "country": "CN"
   },
   {
    "window_start_utc": "2026-07-29T11:30Z",
@@ -143,32 +153,37 @@
    "notices": [
     "maritime:琼航警138/26"
    ],
-   "method": "nearest-only",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 1
+   "site_latlon": [
+    19.6187,
+    110.9553
+   ]
   },
   {
    "window_start_utc": "2026-08-03T06:00Z",
    "window_end_utc": "2026-08-05T04:00Z",
    "areas": [
     [
-     36.227,
-     121.366
+     36.606,
+     121.215
+    ],
+    [
+     35.842,
+     121.52
     ]
    ],
    "notices": [
     "maritime:鲁航警629/26"
    ],
-   "method": "touching",
-   "site_latlon": [
-    35.0,
-    122.0
-   ],
+   "method": "stated",
    "site": "海陽（海上発射）",
    "country": "CN",
-   "azimuth_deg": 337.4,
-   "inclination_deg": 108.3
+   "site_latlon": [
+    36.631,
+    121.198
+   ]
   },
   {
    "window_start_utc": "2026-08-04T07:50Z",
@@ -182,10 +197,13 @@
    "notices": [
     "maritime:琼航警130/26"
    ],
-   "method": "nearest-only",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 2
+   "site_latlon": [
+    19.6,
+    110.93
+   ]
   },
   {
    "window_start_utc": "2026-08-16T03:00Z",
@@ -199,39 +217,51 @@
    "notices": [
     "maritime:琼航警148/26"
    ],
-   "method": "nearest-only",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 2
+   "site_latlon": [
+    19.5975,
+    110.9363
+   ]
   },
   {
    "window_start_utc": "2026-08-17T07:09Z",
-   "window_end_utc": "2026-11-16T15:00Z",
+   "window_end_utc": "2026-11-16T02:36Z",
    "areas": [
     [
-     25.178,
-     125.081
+     26.339,
+     127.658
+    ],
+    [
+     24.901,
+     125.325
+    ],
+    [
+     24.535,
+     124.188
+    ],
+    [
+     24.577,
+     122.954
     ]
    ],
    "notices": [
     "aviation:P3998/26"
    ],
    "method": "none",
+   "site": null,
    "intercept": true
   },
   {
    "window_start_utc": "2026-08-17T07:09Z",
-   "window_end_utc": "2026-11-16T15:00Z",
-   "areas": [
-    [
-     24.964,
-     125.022
-    ]
-   ],
+   "window_end_utc": "2026-11-16T02:36Z",
+   "areas": [],
    "notices": [
     "aviation:P3999/26"
    ],
    "method": "none",
+   "site": null,
    "intercept": true
   },
   {
@@ -246,27 +276,35 @@
    "notices": [
     "maritime:浙航警807/26"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
+   "method": "axis",
+   "site": "酒泉",
    "country": "CN",
-   "distance_km": 644
+   "site_latlon": [
+    40.96,
+    100.29
+   ],
+   "azimuth_deg": 109.0,
+   "inclination_deg": 44.4
   },
   {
    "window_start_utc": "2026-09-13T22:00Z",
    "window_end_utc": "2026-09-15T23:00Z",
    "areas": [
     [
-     31.165,
+     31.161,
      123.711
     ]
    ],
    "notices": [
     "maritime:沪航警722/26"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
+   "method": "stated",
+   "site": null,
    "country": "CN",
-   "distance_km": 455
+   "site_latlon": [
+    31.203,
+    123.7115
+   ]
   },
   {
    "window_start_utc": "2026-09-15T16:00Z",
@@ -280,10 +318,9 @@
    "notices": [
     "maritime:浙航警841/26"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
-   "country": "CN",
-   "distance_km": 780
+   "method": "none",
+   "site": null,
+   "country": "CN"
   },
   {
    "window_start_utc": "2026-09-16T23:30Z",
@@ -297,10 +334,13 @@
    "notices": [
     "maritime:琼航警174/26"
    ],
-   "method": "nearest-only",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 2
+   "site_latlon": [
+    19.5975,
+    110.9363
+   ]
   },
   {
    "window_start_utc": "2026-09-23T12:32Z",
@@ -314,10 +354,13 @@
    "notices": [
     "maritime:琼航警185/2026"
    ],
-   "method": "nearest-only",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 2
+   "site_latlon": [
+    19.6,
+    110.93
+   ]
   },
   {
    "window_start_utc": "2026-09-24T08:00Z",
@@ -331,28 +374,56 @@
    "notices": [
     "maritime:琼航警182/2026"
    ],
-   "method": "nearest-only",
-   "site": "文昌",
+   "method": "axis",
+   "site": "太原",
    "country": "CN",
-   "distance_km": 241
+   "site_latlon": [
+    38.86913,
+    111.57956
+   ],
+   "azimuth_deg": 178.3,
+   "inclination_deg": 88.7
   },
   {
    "window_start_utc": "2026-10-07T03:33Z",
    "window_end_utc": "2026-10-07T05:53Z",
    "areas": [
     [
-     15.25,
-     130.016
+     19.996,
+     129.499
+    ],
+    [
+     10.5,
+     130.51
     ]
    ],
    "notices": [
     "maritime:NAVAREA XI 26-0439"
    ],
-   "method": "none"
+   "method": "schedule",
+   "site": "羅老",
+   "country": "KR",
+   "site_latlon": [
+    34.431867,
+    127.535069
+   ],
+   "azimuth_deg": 172.7,
+   "inclination_deg": 84.0,
+   "recorded_launches": [
+    {
+     "ll2_id": "e0741415-6c63-4236-9736-24a6c04485bc",
+     "name": "Nuri | NeonSat-2 to 6",
+     "status": "Success",
+     "net_utc": "2026-10-07T03:25:00Z",
+     "rocket": "KSLV-2 Nuri",
+     "orbit": "SSO",
+     "pad": "LC-2"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-10-09T18:30Z",
-   "window_end_utc": "2026-10-10T20:30Z",
+   "window_end_utc": "2026-10-09T20:30Z",
    "areas": [
     [
      19.598,
@@ -362,10 +433,13 @@
    "notices": [
     "maritime:琼航警190/2026"
    ],
-   "method": "nearest-only",
+   "method": "schedule",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 2,
+   "site_latlon": [
+    19.59755,
+    110.936481
+   ],
    "recorded_launches": [
     {
      "ll2_id": "a1bb0984-19d4-4b47-9bba-706d225573e2",
@@ -385,26 +459,23 @@
     [
      35.175,
      120.067
+    ],
+    [
+     35.392,
+     119.599
     ]
    ],
    "notices": [
-    "maritime:SD827/2026",
     "maritime:鲁航警906/2026"
    ],
-   "method": "nearest-only",
+   "method": "schedule",
    "site": "海陽（海上発射）",
    "country": "CN",
-   "distance_km": 177,
+   "site_latlon": [
+    35.391667,
+    119.598667
+   ],
    "recorded_launches": [
-    {
-     "ll2_id": "69ebbcd2-b257-4070-9ef9-21e7d1f8a883",
-     "name": "H3-24 | Martian Moons eXploration (MMX)",
-     "status": "Success",
-     "net_utc": "2026-10-19T19:41:03Z",
-     "rocket": "H3-24",
-     "orbit": "Mars",
-     "pad": "Yoshinobu Launch Complex LP-2"
-    },
     {
      "ll2_id": "c6f8b6b0-6bae-460a-99bb-c12a3d29effd",
      "name": "Ceres-1S | Xiguang-4 01",
@@ -428,10 +499,13 @@
    "notices": [
     "maritime:琼航警200/2026"
    ],
-   "method": "nearest-only",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 2
+   "site_latlon": [
+    19.6,
+    110.93
+   ]
   },
   {
    "window_start_utc": "2026-10-23T19:25Z",
@@ -443,17 +517,32 @@
     ]
    ],
    "notices": [
-    "maritime:浙航警960/2026",
-    "maritime:浙航警960/26"
+    "maritime:浙航警960/2026"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
+   "method": "schedule",
+   "site": "酒泉",
    "country": "CN",
-   "distance_km": 644
+   "site_latlon": [
+    40.960482,
+    100.298059
+   ],
+   "azimuth_deg": 109.0,
+   "inclination_deg": 44.5,
+   "recorded_launches": [
+    {
+     "ll2_id": "3621085f-deae-4f89-bd54-c0f96ee44421",
+     "name": "Long March 4B | Yaogan 53-07 to 09/56-19 to 21",
+     "status": "Success",
+     "net_utc": "2026-10-23T19:25:00Z",
+     "rocket": "Long March 4B",
+     "orbit": "LEO",
+     "pad": "Launch Area 94 (SLS-2 / 603)"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-10-25T01:00Z",
-   "window_end_utc": "2026-10-26T03:00Z",
+   "window_end_utc": "2026-10-25T03:00Z",
    "areas": [
     [
      19.6,
@@ -463,10 +552,13 @@
    "notices": [
     "maritime:琼航警210/2026"
    ],
-   "method": "nearest-only",
+   "method": "schedule",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 2,
+   "site_latlon": [
+    19.597275,
+    110.930753
+   ],
    "recorded_launches": [
     {
      "ll2_id": "6b95bcc8-1f88-4539-84fe-f63630138766",
@@ -491,10 +583,15 @@
    "notices": [
     "maritime:琼航警225/2026"
    ],
-   "method": "nearest-only",
-   "site": "文昌",
+   "method": "schedule",
+   "site": "西昌",
    "country": "CN",
-   "distance_km": 151,
+   "site_latlon": [
+    28.247059,
+    102.029008
+   ],
+   "azimuth_deg": 136.4,
+   "inclination_deg": 52.6,
    "recorded_launches": [
     {
      "ll2_id": "711de6bc-f755-475b-a12f-ec5240da3a11",
@@ -508,29 +605,24 @@
    ]
   },
   {
-   "window_start_utc": "2026-11-05T20:00Z",
-   "window_end_utc": "2026-11-09T23:00Z",
+   "window_start_utc": "2026-11-05T20:20Z",
+   "window_end_utc": "2026-11-06T22:20Z",
    "areas": [
-    [
-     9.14,
-     119.21
-    ],
     [
      19.598,
      110.936
     ]
    ],
    "notices": [
-    "aviation:B5731/26",
-    "maritime:琼航警221/2026",
-    "aviation:B5826/26"
+    "maritime:琼航警221/2026"
    ],
-   "method": "aligned",
-   "site": "西昌",
+   "method": "stated",
+   "site": "文昌",
    "country": "CN",
-   "azimuth_deg": 135.6,
-   "bearing_spread_deg": 1.6,
-   "inclination_deg": 52.0
+   "site_latlon": [
+    19.5975,
+    110.9363
+   ]
   },
   {
    "window_start_utc": "2026-11-08T18:00Z",
@@ -550,69 +642,46 @@
     "maritime:琼航警228/2026",
     "aviation:B5920/26"
    ],
-   "method": "aligned",
-   "site": "西昌",
+   "method": "schedule",
+   "site": "文昌",
    "country": "CN",
-   "azimuth_deg": 135.6,
-   "bearing_spread_deg": 1.5,
-   "inclination_deg": 52.0
+   "site_latlon": [
+    19.59755,
+    110.936481
+   ],
+   "azimuth_deg": 141.3,
+   "inclination_deg": 53.9,
+   "recorded_launches": [
+    {
+     "ll2_id": "a2423132-f965-423f-8b03-6891b775dc54",
+     "name": "Long March 12 | SatNet LEO Group 29",
+     "status": "Success",
+     "net_utc": "2026-11-08T20:24:00Z",
+     "rocket": "Long March 12",
+     "orbit": "LEO",
+     "pad": "Commercial LC-2"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-11-10T00:00Z",
-   "window_end_utc": "2026-11-30T09:34Z",
+   "window_end_utc": "2026-11-10T10:00Z",
    "areas": [
     [
      31.251,
      131.082
-    ],
-    [
-     33.039,
-     126.565
-    ],
-    [
-     27.03,
-     131.281
     ]
    ],
    "notices": [
-    "aviation:P5375/26",
-    "aviation:Z0834/26",
-    "aviation:P5538/26"
+    "aviation:P5375/26"
    ],
    "method": "stated",
+   "site": "内之浦",
+   "country": "JP",
    "site_latlon": [
-    33.145,
-    126.455
-   ],
-   "site": "済州沖（海上発射）",
-   "country": "KR"
-  },
-  {
-   "window_start_utc": "2026-11-11T05:00Z",
-   "window_end_utc": "2026-11-30T09:34Z",
-   "areas": [
-    [
-     33.039,
-     126.565
-    ],
-    [
-     27.03,
-     131.281
-    ]
-   ],
-   "notices": [
-    "aviation:Z0843/26",
-    "aviation:P5590/26"
-   ],
-   "method": "stated",
-   "site_latlon": [
-    33.145,
-    126.455
-   ],
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "azimuth_deg": 144.4,
-   "inclination_deg": 60.9
+    31.2509,
+    131.0824
+   ]
   },
   {
    "window_start_utc": "2026-11-12T14:00Z",
@@ -624,173 +693,157 @@
     ]
    ],
    "notices": [
-    "maritime:SD907/2026",
     "maritime:鲁航警993/2026"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
+   "method": "none",
+   "site": null,
    "country": "CN",
-   "distance_km": 151
+   "site_candidates": [
+    "太原",
+    "酒泉"
+   ]
   },
   {
-   "window_start_utc": "2026-11-13T05:00Z",
-   "window_end_utc": "2026-11-30T09:34Z",
+   "window_start_utc": "2026-11-14T01:30Z",
+   "window_end_utc": "2026-11-14T07:42Z",
    "areas": [
     [
-     33.039,
-     126.565
-    ],
-    [
-     27.03,
-     131.281
+     26.947,
+     155.779
     ]
    ],
    "notices": [
-    "aviation:Z0856/26",
-    "aviation:P5642/26"
+    "aviation:P5648/26"
    ],
-   "method": "stated",
-   "site_latlon": [
-    33.145,
-    126.455
-   ],
-   "site": "済州沖（海上発射）",
-   "country": "KR",
-   "azimuth_deg": 144.4,
-   "inclination_deg": 60.9
+   "method": "none",
+   "site": null,
+   "country": null
   },
   {
    "window_start_utc": "2026-11-14T01:30Z",
    "window_end_utc": "2026-11-20T05:01Z",
    "areas": [
     [
-     26.709,
-     154.739
+     26.947,
+     155.779
     ]
    ],
    "notices": [
-    "aviation:M0627/26",
-    "aviation:P5648/26"
+    "aviation:M0627/26"
    ],
-   "method": "none"
+   "method": "none",
+   "site": null,
+   "country": null
   },
   {
    "window_start_utc": "2026-11-16T02:36Z",
    "window_end_utc": "2027-02-15T15:00Z",
    "areas": [
     [
-     25.178,
-     125.081
+     26.339,
+     127.658
+    ],
+    [
+     24.901,
+     125.325
+    ],
+    [
+     24.535,
+     124.188
+    ],
+    [
+     24.577,
+     122.954
     ]
    ],
    "notices": [
     "aviation:P5747/26"
    ],
    "method": "none",
+   "site": null,
    "intercept": true
   },
   {
    "window_start_utc": "2026-11-16T02:36Z",
    "window_end_utc": "2027-02-15T15:00Z",
-   "areas": [
-    [
-     24.964,
-     125.022
-    ]
-   ],
+   "areas": [],
    "notices": [
     "aviation:P5748/26"
    ],
    "method": "none",
+   "site": null,
    "intercept": true
   },
   {
    "window_start_utc": "2026-11-20T10:00Z",
-   "window_end_utc": "2026-11-23T14:00Z",
+   "window_end_utc": "2026-11-20T16:00Z",
    "areas": [
     [
-     9.405,
-     119.33
+     12.73,
+     116.718
     ],
     [
-     12.81,
-     116.057
-    ],
-    [
-     8.338,
-     119.26
+     7.736,
+     120.615
     ],
     [
      19.6,
      110.93
-    ],
-    [
-     12.78,
-     116.6
-    ],
-    [
-     7.65,
-     120.61
     ]
    ],
    "notices": [
     "maritime:NAVAREA XI 26-0515",
-    "aviation:B5829/26",
-    "aviation:B5830/26",
     "maritime:琼航警239/2026",
     "aviation:B6120/26",
     "aviation:B6122/26"
    ],
-   "method": "aligned",
-   "site": "西昌",
-   "country": "CN",
-   "azimuth_deg": 136.1,
-   "bearing_spread_deg": 2.7,
-   "inclination_deg": 52.4
-  },
-  {
-   "window_start_utc": "2026-11-24T07:00Z",
-   "window_end_utc": "2026-11-27T10:00Z",
-   "areas": [
-    [
-     9.14,
-     119.21
-    ]
-   ],
-   "notices": [
-    "aviation:B5831/26"
-   ],
-   "method": "nearest-only",
+   "method": "schedule",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 1464
+   "site_latlon": [
+    19.597275,
+    110.930753
+   ],
+   "azimuth_deg": 140.2,
+   "inclination_deg": 53.0,
+   "recorded_launches": [
+    {
+     "ll2_id": "a2975167-7c6f-4403-99e1-b40df17c8140",
+     "name": "Long March 8A | SatNet LEO Group 30",
+     "status": "Success",
+     "net_utc": "2026-11-20T11:59:00Z",
+     "rocket": "Long March 8A",
+     "orbit": "LEO",
+     "pad": "Commercial LC-1"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-11-25T00:08Z",
    "window_end_utc": "2026-11-25T00:50Z",
    "areas": [
     [
-     38.783,
-     109.729
+     38.404,
+     110.845
     ],
     [
-     34.996,
-     122.139
+     34.691,
+     122.367
     ]
    ],
    "notices": [
     "aviation:A6094/26",
     "aviation:A6095/26"
    ],
-   "method": "touching",
-   "site_latlon": [
-    40.96,
-    100.29
-   ],
+   "method": "schedule",
    "site": "酒泉",
    "country": "CN",
-   "azimuth_deg": 102.9,
-   "inclination_deg": 42.6,
+   "site_latlon": [
+    40.957893,
+    100.290944
+   ],
+   "azimuth_deg": 102.7,
+   "inclination_deg": 42.5,
    "recorded_launches": [
     {
      "ll2_id": "c9605b67-8a53-4239-a8ae-577fe3b79799",
@@ -804,28 +857,47 @@
    ]
   },
   {
+   "window_start_utc": "2026-11-25T01:42Z",
+   "window_end_utc": "2026-11-25T02:22Z",
+   "areas": [
+    [
+     39.689,
+     82.72
+    ]
+   ],
+   "notices": [
+    "aviation:A6182/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-11-26T09:30Z",
    "window_end_utc": "2026-11-26T09:57Z",
    "areas": [
     [
-     26.85,
-     107.68
+     26.821,
+     107.717
     ],
     [
-     25.237,
-     112.077
+     25.188,
+     112.134
     ]
    ],
    "notices": [
     "aviation:A6099/26",
     "aviation:A6100/26"
    ],
-   "method": "aligned",
+   "method": "schedule",
    "site": "西昌",
    "country": "CN",
-   "azimuth_deg": 105.3,
-   "bearing_spread_deg": 2.0,
-   "inclination_deg": 31.8,
+   "site_latlon": [
+    28.247059,
+    102.029008
+   ],
+   "azimuth_deg": 105.4,
+   "inclination_deg": 31.9,
    "recorded_launches": [
     {
      "ll2_id": "b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4",
@@ -839,45 +911,59 @@
    ]
   },
   {
-   "window_start_utc": "2026-11-27T04:59Z",
-   "window_end_utc": "2026-11-27T05:28Z",
+   "window_start_utc": "2026-11-27T04:58Z",
+   "window_end_utc": "2026-11-27T05:38Z",
    "areas": [
     [
-     39.057,
+     39.431,
+     85.562
+    ],
+    [
+     39.05,
      109.8
     ]
    ],
    "notices": [
-    "aviation:A6149/26"
+    "aviation:A6218/26",
+    "aviation:A6149/26",
+    "aviation:A6150/26"
    ],
-   "method": "nearest-only",
+   "method": "aligned",
    "site": "太原",
    "country": "CN",
-   "distance_km": 158
+   "site_latlon": [
+    38.85,
+    111.61
+   ],
+   "azimuth_deg": 279.5,
+   "inclination_deg": 140.2
   },
   {
    "window_start_utc": "2026-11-27T12:51Z",
    "window_end_utc": "2026-11-27T13:37Z",
    "areas": [
     [
-     35.897,
-     101.653
+     35.814,
+     101.585
     ],
     [
-     38.02,
-     107.78
+     37.992,
+     107.742
     ]
    ],
    "notices": [
     "aviation:A6229/26",
     "aviation:A6107/26"
    ],
-   "method": "aligned",
+   "method": "schedule",
    "site": "太原",
    "country": "CN",
-   "azimuth_deg": 254.2,
-   "bearing_spread_deg": 3.1,
-   "inclination_deg": 138.5,
+   "site_latlon": [
+    38.8583,
+    111.5802
+   ],
+   "azimuth_deg": 253.6,
+   "inclination_deg": 138.3,
    "recorded_launches": [
     {
      "ll2_id": "a6421db3-7c8a-4cf7-a659-cec195140f7f",
@@ -895,24 +981,27 @@
    "window_end_utc": "2026-11-29T04:19Z",
    "areas": [
     [
-     28.267,
-     108.653
+     28.221,
+     108.675
     ],
     [
-     27.643,
-     108.503
+     27.571,
+     108.525
     ]
    ],
    "notices": [
     "aviation:A6105/26",
     "aviation:A6106/26"
    ],
-   "method": "aligned",
+   "method": "schedule",
    "site": "太原",
    "country": "CN",
-   "azimuth_deg": 193.9,
-   "bearing_spread_deg": 0.0,
-   "inclination_deg": 100.8,
+   "site_latlon": [
+    38.86913,
+    111.57956
+   ],
+   "azimuth_deg": 193.6,
+   "inclination_deg": 100.6,
    "recorded_launches": [
     {
      "ll2_id": "13270554-4bdb-42ae-916f-1bb54492204f",
@@ -927,36 +1016,11 @@
   },
   {
    "window_start_utc": "2026-11-29T16:00Z",
-   "window_end_utc": "2026-12-01T04:00Z",
+   "window_end_utc": "2026-12-01T06:00Z",
    "areas": [
     [
      21.137,
      112.687
-    ],
-    [
-     41.248,
-     100.401
-    ]
-   ],
-   "notices": [
-    "maritime:粤航警874/2026",
-    "aviation:A6096/26"
-   ],
-   "method": "touching",
-   "site_latlon": [
-    40.96,
-    100.29
-   ],
-   "site": "酒泉",
-   "country": "CN"
-  },
-  {
-   "window_start_utc": "2026-11-30T22:00Z",
-   "window_end_utc": "2026-12-21T09:00Z",
-   "areas": [
-    [
-     8.628,
-     124.944
     ],
     [
      19.968,
@@ -965,36 +1029,75 @@
     [
      6.272,
      108.719
-    ],
-    [
-     21.133,
-     112.683
     ]
    ],
    "notices": [
-    "aviation:B6230/26",
+    "maritime:粤航警874/2026",
     "maritime:粤航警879/2026",
     "maritime:NAVAREA XI 26-0528",
     "aviation:A6142/26"
    ],
-   "method": "unaligned"
+   "method": "schedule",
+   "site": "南シナ海（海上発射）",
+   "country": "CN",
+   "site_latlon": [
+    21.133333,
+    112.683333
+   ],
+   "azimuth_deg": 194.5,
+   "inclination_deg": 103.5,
+   "recorded_launches": [
+    {
+     "ll2_id": "8b46d360-6b3b-423f-9036-d5568e485624",
+     "name": "Kinetica 1 | Tiangang Group 01",
+     "status": "Success",
+     "net_utc": "2026-12-01T01:49:00Z",
+     "rocket": "Kinetica 1",
+     "orbit": "SSO",
+     "pad": "South China Sea (launch location 4)"
+    }
+   ]
   },
   {
-   "window_start_utc": "2026-12-01T02:15Z",
-   "window_end_utc": "2026-12-01T03:30Z",
+   "window_start_utc": "2026-11-29T21:06Z",
+   "window_end_utc": "2026-11-29T21:36Z",
    "areas": [
     [
-     36.69,
-     97.265
+     41.23,
+     100.524
     ]
    ],
    "notices": [
-    "aviation:A6238/26"
+    "aviation:A6096/26"
    ],
-   "method": "nearest-only",
+   "method": "touching",
    "site": "酒泉",
    "country": "CN",
-   "distance_km": 542
+   "site_latlon": [
+    40.96,
+    100.29
+   ]
+  },
+  {
+   "window_start_utc": "2026-12-01T02:15Z",
+   "window_end_utc": "2026-12-01T03:40Z",
+   "areas": [
+    [
+     36.71,
+     97.124
+    ],
+    [
+     39.112,
+     88.7
+    ]
+   ],
+   "notices": [
+    "aviation:A6238/26",
+    "aviation:A6239/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
   },
   {
    "window_start_utc": "2026-12-02T09:00Z",
@@ -1006,35 +1109,33 @@
     ]
    ],
    "notices": [
-    "maritime:SD958/2026",
     "maritime:鲁航警1050/2026",
     "aviation:A6234/26"
    ],
-   "method": "nearest-only",
-   "site": "海陽（海上発射）",
+   "method": "schedule",
+   "site": "酒泉",
    "country": "CN",
-   "distance_km": 151
-  },
-  {
-   "window_start_utc": "2026-12-09T07:35Z",
-   "window_end_utc": "2026-12-09T15:00Z",
-   "areas": [
-    [
-     35.583,
-     127.0
-    ]
+   "site_latlon": [
+    40.969117,
+    100.343333
    ],
-   "notices": [
-    "aviation:Z0933/26"
-   ],
-   "method": "nearest-only",
-   "site": "羅老",
-   "country": "KR",
-   "distance_km": 137
+   "azimuth_deg": 98.0,
+   "inclination_deg": 41.6,
+   "recorded_launches": [
+    {
+     "ll2_id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
+     "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
+     "status": "Success",
+     "net_utc": "2026-12-02T11:56:00Z",
+     "rocket": "Kuaizhou 11",
+     "orbit": "LEO",
+     "pad": "Launch Area 95A"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-09T23:19Z",
-   "window_end_utc": "2026-12-15T03:00Z",
+   "window_end_utc": "2026-12-10T00:21Z",
    "areas": [
     [
      39.184,
@@ -1045,99 +1146,83 @@
      109.459
     ],
     [
-     30.196,
-     126.201
-    ],
-    [
-     30.469,
-     125.577
-    ],
-    [
-     9.14,
-     119.21
-    ],
-    [
-     35.583,
-     127.0
-    ],
-    [
-     19.598,
-     110.936
+     30.1,
+     126.251
     ]
    ],
    "notices": [
     "aviation:A6358/26",
     "aviation:A6359/26",
-    "maritime:ZJ434/2026",
-    "maritime:ZJ434/26",
     "maritime:浙航警1110/2026",
-    "maritime:浙航警1110/26",
-    "aviation:P6153/26",
-    "aviation:D3775/26",
-    "aviation:P6086/26",
-    "aviation:B6158/26",
-    "aviation:Z0935/26",
-    "maritime:琼航警263/2026"
+    "aviation:P6153/26"
    ],
-   "method": "unaligned"
-  },
-  {
-   "window_start_utc": "2026-12-11T02:30Z",
-   "window_end_utc": "2026-12-11T04:00Z",
-   "areas": [
-    [
-     14.831,
-     110.461
-    ],
-    [
-     33.353,
-     110.753
-    ],
-    [
-     30.043,
-     110.75
-    ]
-   ],
-   "notices": [
-    "maritime:琼航警273/2026",
-    "aviation:A6387/26",
-    "aviation:A6388/26"
-   ],
-   "method": "aligned",
-   "site": "太原",
+   "method": "schedule",
+   "site": "酒泉",
    "country": "CN",
-   "azimuth_deg": 185.0,
-   "bearing_spread_deg": 4.9,
-   "inclination_deg": 93.9,
+   "site_latlon": [
+    40.960482,
+    100.298059
+   ],
+   "azimuth_deg": 107.4,
+   "inclination_deg": 43.9,
    "recorded_launches": [
     {
-     "ll2_id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
-     "name": "Long March 4B | Unknown Payload",
-     "status": "Go",
-     "net_utc": "2026-12-11T03:10:00Z",
+     "ll2_id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
+     "name": "Long March 4B | Yaogan 56-22 to 27",
+     "status": "Success",
+     "net_utc": "2026-12-09T23:27:00Z",
      "rocket": "Long March 4B",
-     "orbit": "N/A",
-     "pad": "Launch Complex 9"
+     "orbit": "LEO",
+     "pad": "Launch Area 94 (SLS-2 / 603)"
     }
    ]
   },
   {
-   "window_start_utc": "2026-12-14T05:00Z",
+   "window_start_utc": "2026-12-10T02:33Z",
+   "window_end_utc": "2026-12-10T03:59Z",
+   "areas": [
+    [
+     38.468,
+     88.027
+    ]
+   ],
+   "notices": [
+    "aviation:A6401/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
+   "window_start_utc": "2026-12-10T07:40Z",
    "window_end_utc": "2026-12-14T11:00Z",
    "areas": [
+    [
+     19.598,
+     110.936
+    ],
     [
      9.151,
      119.226
     ]
    ],
    "notices": [
+    "maritime:琼航警263/2026",
     "maritime:NAVAREA XI 26-0548",
     "aviation:B6480/26"
    ],
-   "method": "nearest-only",
+   "method": "schedule",
    "site": "文昌",
    "country": "CN",
-   "distance_km": 1464,
+   "site_latlon": [
+    19.59755,
+    110.936481
+   ],
+   "azimuth_deg": 141.3,
+   "inclination_deg": 53.9,
+   "other_day": [
+    "maritime:琼航警263/2026"
+   ],
    "recorded_launches": [
     {
      "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
@@ -1151,29 +1236,79 @@
    ]
   },
   {
+   "window_start_utc": "2026-12-11T02:30Z",
+   "window_end_utc": "2026-12-11T04:00Z",
+   "areas": [
+    [
+     14.831,
+     110.461
+    ],
+    [
+     33.317,
+     110.771
+    ],
+    [
+     29.975,
+     110.783
+    ]
+   ],
+   "notices": [
+    "maritime:琼航警273/2026",
+    "aviation:A6387/26",
+    "aviation:A6388/26"
+   ],
+   "method": "schedule",
+   "site": "太原",
+   "country": "CN",
+   "site_latlon": [
+    38.863128,
+    111.589567
+   ],
+   "azimuth_deg": 184.7,
+   "inclination_deg": 93.7,
+   "recorded_launches": [
+    {
+     "ll2_id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
+     "name": "Long March 4B | Unknown Payload",
+     "status": "Go",
+     "net_utc": "2026-12-11T03:10:00Z",
+     "rocket": "Long March 4B",
+     "orbit": "N/A",
+     "pad": "Launch Complex 9"
+    }
+   ]
+  },
+  {
    "window_start_utc": "2026-12-15T03:11Z",
-   "window_end_utc": "2026-12-15T04:28Z",
+   "window_end_utc": "2026-12-15T04:48Z",
    "areas": [
     [
      35.15,
      120.767
     ],
     [
-     34.413,
-     121.677
+     34.417,
+     121.629
+    ],
+    [
+     26.338,
+     129.716
     ]
    ],
    "notices": [
     "aviation:A6471/26",
-    "aviation:A6472/26"
+    "aviation:A6472/26",
+    "aviation:P6290/26"
    ],
-   "method": "touching",
-   "site_latlon": [
-    35.0,
-    122.0
-   ],
+   "method": "schedule",
    "site": "海陽（海上発射）",
    "country": "CN",
+   "site_latlon": [
+    35.15,
+    120.766667
+   ],
+   "azimuth_deg": 136.1,
+   "inclination_deg": 55.5,
    "recorded_launches": [
     {
      "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
@@ -1187,47 +1322,31 @@
    ]
   },
   {
-   "window_start_utc": "2026-12-16T23:45Z",
-   "window_end_utc": "2026-12-23T03:16Z",
-   "areas": [
-    [
-     27.316,
-     157.121
-    ],
-    [
-     26.244,
-     129.841
-    ]
-   ],
-   "notices": [
-    "aviation:P6201/26",
-    "aviation:P6145/26"
-   ],
-   "method": "unaligned"
-  },
-  {
    "window_start_utc": "2026-12-20T23:00Z",
-   "window_end_utc": "2026-12-24T02:00Z",
+   "window_end_utc": "2026-12-21T02:00Z",
    "areas": [
     [
-     13.077,
-     116.37
+     13.025,
+     116.484
     ],
     [
-     7.681,
-     120.598
+     7.628,
+     120.703
     ]
    ],
    "notices": [
     "aviation:B6526/26",
     "aviation:B6527/26"
    ],
-   "method": "aligned",
+   "method": "schedule",
    "site": "文昌",
    "country": "CN",
-   "azimuth_deg": 140.6,
-   "bearing_spread_deg": 0.1,
-   "inclination_deg": 53.3,
+   "site_latlon": [
+    19.597275,
+    110.930753
+   ],
+   "azimuth_deg": 140.2,
+   "inclination_deg": 52.9,
    "recorded_launches": [
     {
      "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
@@ -1245,14 +1364,16 @@
    "window_end_utc": "2026-12-27T03:16Z",
    "areas": [
     [
-     26.709,
-     154.741
+     26.947,
+     155.78
     ]
    ],
    "notices": [
     "aviation:P6288/26"
    ],
-   "method": "none"
+   "method": "none",
+   "site": null,
+   "country": null
   }
  ],
  "recorded_launches": [
@@ -1272,7 +1393,7 @@
    "lon": 127.535069,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e0741415-6c63-4236-9736-24a6c04485bc/",
    "slug": null,
-   "event_index": null
+   "event_index": 16
   },
   {
    "ll2_id": "a1bb0984-19d4-4b47-9bba-706d225573e2",
@@ -1326,7 +1447,7 @@
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/69ebbcd2-b257-4070-9ef9-21e7d1f8a883/",
    "slug": null,
-   "event_index": 18
+   "event_index": null
   },
   {
    "ll2_id": "c6f8b6b0-6bae-460a-99bb-c12a3d29effd",
@@ -1380,7 +1501,7 @@
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/3621085f-deae-4f89-bd54-c0f96ee44421/",
    "slug": null,
-   "event_index": null
+   "event_index": 20
   },
   {
    "ll2_id": "6b95bcc8-1f88-4539-84fe-f63630138766",
@@ -1470,7 +1591,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a2423132-f965-423f-8b03-6891b775dc54/",
    "slug": "long-march-12-satnet-leo-group-29",
-   "event_index": null
+   "event_index": 24
   },
   {
    "ll2_id": "d66590ab-b273-47ff-b85a-608b62851b4b",
@@ -1542,7 +1663,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a2975167-7c6f-4403-99e1-b40df17c8140/",
    "slug": "long-march-8a-satnet-leo-group-30",
-   "event_index": null
+   "event_index": 31
   },
   {
    "ll2_id": "c9605b67-8a53-4239-a8ae-577fe3b79799",
@@ -1560,7 +1681,7 @@
    "lon": 100.290944,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/c9605b67-8a53-4239-a8ae-577fe3b79799/",
    "slug": "long-march-2fg-shenzhou-24",
-   "event_index": 34
+   "event_index": 32
   },
   {
    "ll2_id": "b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4",
@@ -1578,7 +1699,7 @@
    "lon": 102.029008,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4/",
    "slug": "long-march-2d-yaogan-49-group-01",
-   "event_index": 35
+   "event_index": 34
   },
   {
    "ll2_id": "a6421db3-7c8a-4cf7-a659-cec195140f7f",
@@ -1596,7 +1717,7 @@
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/a6421db3-7c8a-4cf7-a659-cec195140f7f/",
    "slug": "long-march-6a-yaogan-50-04",
-   "event_index": 37
+   "event_index": 36
   },
   {
    "ll2_id": "13270554-4bdb-42ae-916f-1bb54492204f",
@@ -1614,7 +1735,7 @@
    "lon": 111.57956,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/",
    "slug": "long-march-6c-4-satellites",
-   "event_index": 38
+   "event_index": 37
   },
   {
    "ll2_id": "8b46d360-6b3b-423f-9036-d5568e485624",
@@ -1632,7 +1753,7 @@
    "lon": 112.683333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/",
    "slug": "kinetica-1-tiangang-group-01",
-   "event_index": null
+   "event_index": 38
   },
   {
    "ll2_id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
@@ -1650,7 +1771,7 @@
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
    "slug": "kuaizhou-11-dear-6-dear-11",
-   "event_index": null
+   "event_index": 41
   },
   {
    "ll2_id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
@@ -1668,7 +1789,7 @@
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/",
    "slug": "long-march-4b-yaogan-56-22-to-27",
-   "event_index": null
+   "event_index": 42
   },
   {
    "ll2_id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
@@ -1704,7 +1825,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 46
+   "event_index": 44
   },
   {
    "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
@@ -1722,7 +1843,7 @@
    "lon": 120.766667,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
    "slug": "kinetica-1-unknown-payload",
-   "event_index": 47
+   "event_index": 46
   },
   {
    "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
@@ -1740,7 +1861,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 49
+   "event_index": 47
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",

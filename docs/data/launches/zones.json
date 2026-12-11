@@ -1,6 +1,5 @@
 {
- "generated_utc": "2026-12-11T13:06:50Z",
- "horizon_days": 30,
+ "generated_utc": "2026-12-11T13:39:33Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -8,1211 +7,6 @@
   "intercept": "迎撃の備え",
   "closure": "飛行制限区域"
  },
- "events": [
-  {
-   "id": "2026-11-16T02:36Z:intercept",
-   "window_start_utc": "2026-11-16T02:36Z",
-   "window_end_utc": "2027-02-15T15:00Z",
-   "site": null,
-   "orbit": null,
-   "vehicle": null,
-   "notices": [
-    {
-     "key": "aviation:P5747/26",
-     "id": "P5747/26",
-     "dataset": "aviation",
-     "kind": "intercept",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-11-16T02:36:00Z",
-     "end_utc": "2027-02-15T15:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        26.7386,
-        127.9581
-       ],
-       [
-        25.9386,
-        127.9581
-       ],
-       [
-        25.9386,
-        127.3581
-       ],
-       [
-        26.7386,
-        127.3581
-       ],
-       [
-        26.7386,
-        127.9581
-       ]
-      ],
-      [
-       [
-        25.3006,
-        125.625
-       ],
-       [
-        24.5006,
-        125.625
-       ],
-       [
-        24.5006,
-        125.025
-       ],
-       [
-        25.3006,
-        125.025
-       ],
-       [
-        25.3006,
-        125.625
-       ]
-      ],
-      [
-       [
-        24.9344,
-        124.4867
-       ],
-       [
-        24.1344,
-        124.4867
-       ],
-       [
-        24.1344,
-        123.8892
-       ],
-       [
-        24.9344,
-        123.8892
-       ],
-       [
-        24.9344,
-        124.4867
-       ]
-      ],
-      [
-       [
-        24.9772,
-        123.2544
-       ],
-       [
-        24.1772,
-        123.2544
-       ],
-       [
-        24.1772,
-        122.6544
-       ],
-       [
-        24.9772,
-        122.6544
-       ],
-       [
-        24.9772,
-        123.2544
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P5747/26 NOTAMR P3998/26\r\nQ)RJJJ/QRTCA/IV/BO/W/000/999/2530N12516E164\r\nA)RJJJ B)2611160236 C)2702151500EST\r\nE)ALL VFR ACFT ARE REQUESTED TO AVOID FLYING IN FOLLOWING AIRSPACE\r\nDUE TO THE ANTIBALLISTIC MISSILES MAY BE LAUNCHED\r\nFOR THE DESTRUCTION OF AN OBJECT PROPELLED BY ROCKET\r\nLAUNCHED FROM NORTH KOREA\r\n(1)AIRSPACE: BOUNDED BY FLW POINTS\r\n264419N1275729E - 255619N1275729E - 255619N1272129E - \r\n264419N1272129E - 264419N1275729E (NAHA-SHI)\r\n(2)AIRSPACE: BOUNDED BY FLW POINTS\r\n251802N1253730E - 243002N1253730E - 243002N1250130E - \r\n251802N1250130E - 251802N1253730E (MIYAKOJIMA)\r\n(3)AIRSPACE: BOUNDED BY FLW POINTS\r\n245604N1242912E - 240804N1242912E - 240804N1235321E - \r\n245604N1235321E - 245604N1242912E (ISHIGAKIJIMA)\r\n(4)AIRSPACE: BOUNDED BY FLW POINTS\r\n245838N1231516E - 241038N1231516E - 241038N1223916E - \r\n245838N1223916E - 245838N1231516E (YONAGUNIJIMA)\r\nRMK: 1)EXC ACFT OF GOVERNMENT AGENCIES,DOCTOR HEL AND\r\n  ACFT WITH PRIOR COORDINATION WITH JAPAN SELF DEFENSE FORCE.\r\n  MINISTRY OF DEFENSE JOINT STAFF OFFICE\r\n  TEL:03-3268-3111(EXT 30929)\r\n2)ALL VFR ACFT FLYING WI AIRSPACE(EXC EACH CTR AND INFO ZONE) ARE\r\n  REQUESTED TO CONTACT FLW FREQ\r\n  CALL SIGN : RODE RICK\r\n  FREQ      : 123.1MHZ,138.05MHZ\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
-     "key": "aviation:P5748/26",
-     "id": "P5748/26",
-     "dataset": "aviation",
-     "kind": "intercept",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-11-16T02:36:00Z",
-     "end_utc": "2027-02-15T15:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [],
-     "text": "P5748/26 NOTAMR P3999/26\r\nQ)RJJJ/QWMLW/IV/BO/W/000/999/3310N14118E999\r\nA)RJJJ B)2611160236 C)2702151500EST\r\nE)ALL ACFT INTENDING TO FLY WI FUKUOKA FIR ARE ADVISED TO PAY\r\nSPECIAL ATTENTION TO THE FOLLOWING INFORMATION.\r\nIN ACCORDANCE WITH ARTICLE 82-3 OF JAPAN SELF DEFENSE FORCE LAW,\r\nANTIBALLISTIC MISSILES MAY BE LAUNCHED FOR THE DESTRUCTION OF THE\r\nROCKET EXPECTED TO BE LAUNCHED FROM NORTH KOREA.\r\n\r\nTHE ANTIBALLISTIC MISSILES ARE DEPLOYED AT POSITIONS BLW,\r\n(1)NAHA-SHI     : 261219N1273929E\r\n(2)MIYAKOJIMA   : 244602N1251930E\r\n(3)ISHIGAKIJIMA : 242404N1241121E\r\n(4)YONAGUNIJIMA : 242638N1225716E\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-30T22:00Z:closure+fall+rocket",
-   "window_start_utc": "2026-11-30T22:00Z",
-   "window_end_utc": "2026-12-21T09:00Z",
-   "site": null,
-   "orbit": null,
-   "vehicle": null,
-   "notices": [
-    {
-     "key": "aviation:B6230/26",
-     "id": "B6230/26",
-     "dataset": "aviation",
-     "kind": "rocket",
-     "issuer": "フィリピン（航空当局 RPHI）",
-     "country": "PH",
-     "start_utc": "2026-11-30T22:00:00Z",
-     "end_utc": "2026-12-21T09:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [
-      {
-       "kind": "circle",
-       "points": [
-        [
-         8.6277,
-         124.9438
-        ]
-       ],
-       "radius": 9260
-      }
-     ],
-     "text": "B6230/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/050/0838N12457E005\r\nA) RPHI B) 2611302200 C) 2612210900\r\nD) 2200-0900\r\nE) SMALL ROCKET LAUNCH ACT WILL TAKE PLACE WI:\r\n5NM RADIUS CENTERED ON 083739.56N 1245637.76E\r\n(HIRAYA FARM ESCAPE, CLAVERIA, MISAMIS ORIENTAL).\r\n\r\nRMK: EDUCATIONAL ROCKETRY ONLY.\r\n     VFR FLT AVOID THE AREA.\r\nF) SFC G) 5000FT AMSL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    },
-    {
-     "key": "maritime:粤航警879/2026",
-     "id": "粤航警879/2026",
-     "dataset": "maritime",
-     "kind": "fall",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-11-30T23:00:00Z",
-     "end_utc": "2026-12-01T04:30:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        20.1317,
-        112.2717
-       ],
-       [
-        20.0667,
-        112.5517
-       ],
-       [
-        19.805,
-        112.4817
-       ],
-       [
-        19.87,
-        112.2033
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "粤航警879/26，南海，12月1日0700时至1230时，在以下四点连线区域有火箭残骸掉落： （1）20-07.9N 112-16.3E； （2）20-04.0N 112-33.1E； （3）19-48.3N 112-28.9E； （4）19-52.2N 112-12.2E。请远离该区域。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/2ca5aa8f90584c958ad4ce5330c7cf96.html",
-     "location": "南海"
-    },
-    {
-     "key": "maritime:NAVAREA XI 26-0528",
-     "id": "NAVAREA XI 26-0528",
-     "dataset": "maritime",
-     "kind": "fall",
-     "issuer": "日本（海上保安庁）",
-     "country": "JP",
-     "start_utc": "2026-12-01T00:00:00Z",
-     "end_utc": "2026-12-01T06:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        6.9197,
-        108.6492
-       ],
-       [
-        6.81,
-        109.0883
-       ],
-       [
-        5.7635,
-        108.8232
-       ],
-       [
-        5.873,
-        108.3848
-       ]
-      ],
-      [
-       [
-        6.7803,
-        108.6143
-       ],
-       [
-        6.6707,
-        109.0533
-       ],
-       [
-        5.6242,
-        108.7883
-       ],
-       [
-        5.7337,
-        108.3502
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "NO.26-0528 　　　発表日時：2026年11月26日 21時\n\n\nSOUTH CHINA SEA, SOUTHERN PART.\nSPACE DEBRIS. 010000Z TO 010600Z DEC. \nAREAS BOUNDED BY\nA. 06-55.18N 108-38.95E\n   06-48.60N 109-05.30E\n   05-45.81N 108-49.39E\n   05-52.38N 108-23.09E.\nB. 06-46.82N 108-36.86E\n   06-40.24N 109-03.20E\n   05-37.45N 108-47.30E\n   05-44.02N 108-21.01E.\nCANCEL THIS MSG 010700Z DEC.",
-     "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260528&LANG=JP",
-     "location": "南シナ海南部及びインド洋東部、宇宙ゴミ落下"
-    },
-    {
-     "key": "aviation:A6142/26",
-     "id": "A6142/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZGZU）",
-     "country": "CN",
-     "start_utc": "2026-12-01T01:38:00Z",
-     "end_utc": "2026-12-01T02:03:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [
-      {
-       "kind": "circle",
-       "points": [
-        [
-         21.1333,
-         112.6833
-        ]
-       ],
-       "radius": 20000
-      }
-     ],
-     "text": "A6142/26 NOTAMN\r\nQ)ZGZU/QRDCA/IV/BO/W/000/999/2108N11240E011\r\nA)ZGZU B)2612010138 C)2612010203 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED,THE AREA WITHIN A CIRCLE \r\nCENTERED AT N210800E1124100 WITH RADIUS OF 20KM.\r\nVERTICAL LIMITS:SFC-UNL.RELATED HONGKONG ATC OPERATION.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZGZU"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-09T23:19Z:closure+fall+related+rocket",
-   "window_start_utc": "2026-12-09T23:19Z",
-   "window_end_utc": "2026-12-15T03:00Z",
-   "site": null,
-   "orbit": null,
-   "vehicle": null,
-   "notices": [
-    {
-     "key": "aviation:A6358/26",
-     "id": "A6358/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZLHW）",
-     "country": "CN",
-     "start_utc": "2026-12-09T23:19:00Z",
-     "end_utc": "2026-12-09T23:41:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        39.3333,
-        107.1667
-       ],
-       [
-        39.2167,
-        107.5833
-       ],
-       [
-        39.0333,
-        107.5
-       ],
-       [
-        39.15,
-        107.0833
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6358/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3911N10719E012\r\nA)ZLHW B)2612092319 C)2612092341 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN392000E1071000-N391300E1073500-N390200E1073000-N390900E1070500,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZLHW"
-    },
-    {
-     "key": "aviation:A6359/26",
-     "id": "A6359/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZLHW）",
-     "country": "CN",
-     "start_utc": "2026-12-09T23:20:00Z",
-     "end_utc": "2026-12-09T23:45:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        38.8333,
-        109.2
-       ],
-       [
-        38.6333,
-        109.85
-       ],
-       [
-        38.3667,
-        109.7167
-       ],
-       [
-        38.55,
-        109.0667
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6359/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3835N10927E019\r\nA)ZLHW B)2612092320 C)2612092345 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN385000E1091200-N383800E1095100-N382200E1094300-N383300E1090400,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZLHW"
-    },
-    {
-     "key": "maritime:ZJ434/2026",
-     "id": "ZJ434/2026",
-     "dataset": "maritime",
-     "kind": "fall",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-09T23:20:00Z",
-     "end_utc": "2026-12-10T00:21:00Z",
-     "period_basis": "text",
-     "polygons": [
-      [
-       [
-        30.578,
-        125.997
-       ],
-       [
-        30.068,
-        126.855
-       ],
-       [
-        29.622,
-        126.503
-       ],
-       [
-        30.129,
-        125.647
-       ],
-       [
-        30.578,
-        125.997
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "ZJ434/26 EAST CHINA SEA ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E AND 30-34.68N 125-59.82E （CGCS2000）FROM 092320UTC TO 100021UTC DEC.ENTERING PROHIBITED. ZHEJIANG MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/81a946b0b5ea1acb.html",
-     "location": "中国沿海"
-    },
-    {
-     "key": "maritime:ZJ434/26",
-     "id": "ZJ434/26",
-     "dataset": "maritime",
-     "kind": "fall",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-09T23:20:00Z",
-     "end_utc": "2026-12-10T00:21:00Z",
-     "period_basis": "text",
-     "polygons": [
-      [
-       [
-        30.578,
-        125.997
-       ],
-       [
-        30.068,
-        126.855
-       ],
-       [
-        29.622,
-        126.503
-       ],
-       [
-        30.129,
-        125.647
-       ],
-       [
-        30.578,
-        125.997
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "ZJ434/26 EAST CHINA SEA ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E AND 30-34.68N 125-59.82E （CGCS2000）FROM 092320UTC TO 100021UTC DEC.ENTERING PROHIBITED. ZHEJIANG MSA CHINA.",
-     "url": "https://www.zj.msa.gov.cn/ZJ/wszw/bmcx/hsskcx/hxjg/202612/t20261208_22618.html",
-     "location": "中国沿海"
-    },
-    {
-     "key": "maritime:浙航警1110/2026",
-     "id": "浙航警1110/2026",
-     "dataset": "maritime",
-     "kind": "fall",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-09T23:20:00Z",
-     "end_utc": "2026-12-10T00:21:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        30.578,
-        125.997
-       ],
-       [
-        30.068,
-        126.855
-       ],
-       [
-        29.622,
-        126.503
-       ],
-       [
-        30.129,
-        125.647
-       ],
-       [
-        30.578,
-        125.997
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "浙航警1110/26，东海，12月10日0720时至0821时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/738806f56c33406a99f8109bfd0a6ffa.html",
-     "location": "东海"
-    },
-    {
-     "key": "maritime:浙航警1110/26",
-     "id": "浙航警1110/26",
-     "dataset": "maritime",
-     "kind": "fall",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-09T23:20:00Z",
-     "end_utc": "2026-12-10T00:21:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        30.578,
-        125.997
-       ],
-       [
-        30.068,
-        126.855
-       ],
-       [
-        29.622,
-        126.503
-       ],
-       [
-        30.129,
-        125.647
-       ],
-       [
-        30.578,
-        125.997
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "浙航警1110/26，东海，12月10日0720时至0821时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
-     "url": "https://www.zj.msa.gov.cn/ZJ/wszw/bmcx/hsskcx/hxjg/202612/t20261208_22617.html",
-     "location": "东海"
-    },
-    {
-     "key": "aviation:P6153/26",
-     "id": "P6153/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-09T23:21:00Z",
-     "end_utc": "2026-12-09T23:48:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        30.5833,
-        125.9833
-       ],
-       [
-        30.0667,
-        126.8667
-       ],
-       [
-        29.6167,
-        126.5167
-       ],
-       [
-        30.1333,
-        125.6333
-       ],
-       [
-        30.5833,
-        125.9833
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6153/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3006N12615E033\r\nA)RJJJ B)2612092321 C)2612092348\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 09 2026.\r\n\r\nAREA:\r\n303500N1255900E - 300400N1265200E - 293700N1263100E - 300800N1253800E\r\n- 303500N1255900E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
-     "key": "aviation:D3775/26",
-     "id": "D3775/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "issuer": "韓国（航空当局 RKRR）",
-     "country": "KR",
-     "start_utc": "2026-12-10T00:00:00Z",
-     "end_utc": "2026-12-15T03:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        30.3167,
-        125.3833
-       ],
-       [
-        30.7667,
-        125.75
-       ],
-       [
-        30.7217,
-        125.8256
-       ],
-       [
-        30.2219,
-        125.5425
-       ],
-       [
-        30.3167,
-        125.3833
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "D3775/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/999/3030N12539E019\r\nA)RKRR B)2612100000 C)2612150300\r\nD)0000-0300\r\nE)TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY AREA\r\nBOUNDED BY THE FOLLOWING \r\n301900N1252300E-304600N1254500E-304318N1254932E-301319N1253233E-30190\r\n0N1252300E \r\n\r\nRMK : \r\nNOTAM VALID TIME IS BASED ON CHINA AEROSPACE FLIGHT ACTIVITY TENT\r\nSCHEDULE PROVIDED BY THE CAAC. A REPLACEMENT NOTAM WILL BE ISSUED\r\nACCORDINGLY ONCE THE EXACT SCHEDULED IS DISSEMINATED.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RKRR"
-    },
-    {
-     "key": "aviation:P6086/26",
-     "id": "P6086/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-10T00:00:00Z",
-     "end_utc": "2026-12-15T03:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        30.25,
-        126.6
-       ],
-       [
-        29.8,
-        126.25
-       ],
-       [
-        30.2167,
-        125.5333
-       ],
-       [
-        30.7167,
-        125.8167
-       ],
-       [
-        30.25,
-        126.6
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
-     "key": "aviation:B6158/26",
-     "id": "B6158/26",
-     "dataset": "aviation",
-     "kind": "fall",
-     "issuer": "フィリピン（航空当局 RPHI）",
-     "country": "PH",
-     "start_utc": "2026-12-10T07:00:00Z",
-     "end_utc": "2026-12-13T10:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        9.2667,
-        118.95
-       ],
-       [
-        9.4667,
-        119.2167
-       ],
-       [
-        8.95,
-        119.6
-       ],
-       [
-        8.75,
-        119.3333
-       ],
-       [
-        9.2667,
-        118.95
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "B6158/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\r\nA) RPHI B) 2612100700 C) 2612131000\r\nD) 0700-1000\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n091600N 1185700E - \r\n092800N 1191300E - \r\n085700N 1193600E - \r\n084500N 1192000E - \r\n091600N 1185700E\r\n(27NM SOUTHEAST OF PUERTO PRINCESA INTL AP).\r\nF) SFC G) UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    },
-    {
-     "key": "aviation:Z0935/26",
-     "id": "Z0935/26",
-     "dataset": "aviation",
-     "kind": "rocket",
-     "issuer": "韓国（航空当局 RKRR）",
-     "country": "KR",
-     "start_utc": "2026-12-10T07:13:00Z",
-     "end_utc": "2026-12-10T15:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [],
-     "text": "Z0935/26 NOTAMN  \r\nQ)RKRR/QWMLW/IV/BO/W/000/999/3535N12700E999\r\nA)RKRR B)2612100713 C)2612101500\r\nE)MISSILE LAUNCHED FROM NORTH KOREA \r\nIN THE INTEREST OF AVIATION SAFETY, WI INCHEON FIR ALL ACFT ARE\r\nSTRONGLY ADVISED TO KEEP LISTENING TO THE FREQUENCY AND FOLLOW THE\r\nINSTRUCTION OF ATC",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RKRR"
-    },
-    {
-     "key": "maritime:琼航警263/2026",
-     "id": "琼航警263/2026",
-     "dataset": "maritime",
-     "kind": "rocket",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-10T07:40:00Z",
-     "end_utc": "2026-12-11T09:40:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [
-      {
-       "kind": "circle",
-       "points": [
-        [
-         19.5975,
-         110.9363
-        ]
-       ],
-       "radius": 10000.800000000001
-      }
-     ],
-     "text": "琼航警263/26，南海，自12月10日至12月11日，每日1540时至1740时，在以19-35.85N 110-56.18E为中心，5.4海里为半径的圆形区域内进行火箭发射，禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/a2ebfbde401f421f8930bd21a45b724e.html",
-     "location": "南海"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-14T05:00Z:文昌",
-   "window_start_utc": "2026-12-14T05:00Z",
-   "window_end_utc": "2026-12-14T11:00Z",
-   "site": {
-    "name": "文昌",
-    "lat": 19.61,
-    "lon": 110.95,
-    "country": "CN",
-    "method": "nearest-only",
-    "distance_km": 1464
-   },
-   "orbit": null,
-   "vehicle": {
-    "basis": "ll2",
-    "name": "長征12号",
-    "rocket_ll2": "Long March 12",
-    "mission": "Long March 12 | SatNet LEO Group TBD?",
-    "orbit": "LEO",
-    "status": "Go",
-    "net_utc": "2026-12-14T07:25:00Z",
-    "pad": "Commercial LC-2"
-   },
-   "notices": [
-    {
-     "key": "maritime:NAVAREA XI 26-0548",
-     "id": "NAVAREA XI 26-0548",
-     "dataset": "maritime",
-     "kind": "fall",
-     "issuer": "日本（海上保安庁）",
-     "country": "JP",
-     "start_utc": "2026-12-14T05:00:00Z",
-     "end_utc": "2026-12-14T11:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        9.28,
-        118.99
-       ],
-       [
-        9.4,
-        119.15
-       ],
-       [
-        9.1,
-        119.37
-       ],
-       [
-        8.99,
-        119.21
-       ]
-      ],
-      [
-       [
-        9.27,
-        118.95
-       ],
-       [
-        9.47,
-        119.21
-       ],
-       [
-        8.95,
-        119.6
-       ],
-       [
-        8.75,
-        119.33
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "NO.26-0548 　　　発表日時：2026年12月10日 21時\n\n\nSULU SEA.\nSPACE DEBRIS.\n140500Z TO 141100Z DEC. AREAS BOUNDED BY\nA. 09-16.8N 118-59.4E\n   09-24.0N 119-09.0E\n   09-06.0N 119-22.2E\n   08-59.4N 119-12.6E.\nB. 09-16.2N 118-57.0E\n   09-28.2N 119-12.6E\n   08-57.0N 119-36.0E\n   08-45.0N 119-19.8E.\nCANCEL THIS MSG 141200Z DEC.",
-     "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260548&LANG=JP",
-     "location": "スールー海、宇宙ゴミ落下"
-    },
-    {
-     "key": "aviation:B6480/26",
-     "id": "B6480/26",
-     "dataset": "aviation",
-     "kind": "fall",
-     "issuer": "フィリピン（航空当局 RPHI）",
-     "country": "PH",
-     "start_utc": "2026-12-14T07:18:00Z",
-     "end_utc": "2026-12-14T07:48:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        9.2667,
-        118.95
-       ],
-       [
-        9.4667,
-        119.2167
-       ],
-       [
-        8.95,
-        119.6
-       ],
-       [
-        8.75,
-        119.3333
-       ],
-       [
-        9.2667,
-        118.95
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "B6480/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\r\nA) RPHI B) 2612140718 C) 2612140748\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n091600N 1185700E - \r\n092800N 1191300E - \r\n085700N 1193600E - \r\n084500N 1192000E - \r\n091600N 1185700E\r\n(27NM SOUTHEAST OF RPVP).\r\nF) SFC G) UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-15T03:11Z:海陽（海上発射）",
-   "window_start_utc": "2026-12-15T03:11Z",
-   "window_end_utc": "2026-12-15T04:28Z",
-   "site": {
-    "name": "海陽（海上発射）",
-    "lat": 35.0,
-    "lon": 122.0,
-    "country": "CN",
-    "method": "stated"
-   },
-   "orbit": null,
-   "vehicle": {
-    "basis": "ll2",
-    "name": "力箭1号",
-    "rocket_ll2": "Kinetica 1",
-    "mission": "Kinetica 1 | Unknown Payload",
-    "orbit": "N/A",
-    "status": "Go",
-    "net_utc": "2026-12-15T03:15:00Z",
-    "pad": "Yellow Sea (launch location 6)"
-   },
-   "notices": [
-    {
-     "key": "aviation:A6471/26",
-     "id": "A6471/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZSHA）",
-     "country": "CN",
-     "start_utc": "2026-12-15T03:11:00Z",
-     "end_utc": "2026-12-15T04:26:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [
-      {
-       "kind": "circle",
-       "points": [
-        [
-         35.15,
-         120.7667
-        ]
-       ],
-       "radius": 20000
-      }
-     ],
-     "text": "A6471/26 NOTAMN\r\nQ)ZSHA/QRDCA/IV/BO/W/000/999/3509N12046E011\r\nA)ZSHA B)2612150311 C)2612150426 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED,THE AREA WITHIN A CIRCLE \r\nCENTERED AT N3509E12046 WITH RADIUS OF 20KM.\r\nVERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZSHA"
-    },
-    {
-     "key": "aviation:A6472/26",
-     "id": "A6472/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "issuer": "中国（航空当局 ZSHA）",
-     "country": "CN",
-     "start_utc": "2026-12-15T03:12:00Z",
-     "end_utc": "2026-12-15T04:28:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        34.4,
-        121.8667
-       ],
-       [
-        34.2167,
-        121.6167
-       ],
-       [
-        34.4333,
-        121.3833
-       ],
-       [
-        34.6167,
-        121.65
-       ],
-       [
-        34.4,
-        121.8667
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6472/26 NOTAMN\r\nQ)ZSHA/QRDCA/IV/BO/W/000/999/3425N12138E012\r\nA)ZSHA B)2612150312 C)2612150428 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN3424E12152-N3413E12137-N3426E12123-N3437E12139, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZSHA"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-16T23:45Z:related",
-   "window_start_utc": "2026-12-16T23:45Z",
-   "window_end_utc": "2026-12-23T03:16Z",
-   "site": null,
-   "orbit": null,
-   "vehicle": null,
-   "notices": [
-    {
-     "key": "aviation:P6201/26",
-     "id": "P6201/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-16T23:45:00Z",
-     "end_utc": "2026-12-23T03:16:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        26.3333,
-        151.7
-       ],
-       [
-        26.9833,
-        153.8333
-       ],
-       [
-        27.95,
-        157.85
-       ],
-       [
-        29.45,
-        165
-       ],
-       [
-        28.4,
-        165
-       ],
-       [
-        28.2,
-        163.75
-       ],
-       [
-        27,
-        157.8167
-       ],
-       [
-        27,
-        155
-       ],
-       [
-        26.3167,
-        155
-       ],
-       [
-        25.55,
-        152.2167
-       ],
-       [
-        26.3333,
-        151.7
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6201/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2804N15815E366\r\nA)RJJJ B)2612162345 C)2612230316\r\nD)2345/0316\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 16-23\r\n2026,2345-0316 DLY.\r\n\r\nAREA:\r\n2620N15142E - 2659N15350E - 2757N15751E - 2927N16500E - 2824N16500E -\r\n2812N16345E - 2700N15749E - 2700N15500E - 2619N15500E - 2533N15213E -\r\n2620N15142E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
-     "key": "aviation:P6145/26",
-     "id": "P6145/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-17T02:00:00Z",
-     "end_utc": "2026-12-22T06:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [],
-     "circles": [],
-     "text": "P6145/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2618N12945E040\r\nA)RJJJ B)2612170200 C)2612220600\r\nD)0200/0600\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 17-22 2026.\r\n\r\nAREA1:\r\n2553N13019E - 2543N13005E - 2627N12925E - 2637N12939E - 2553N13019E\r\n\r\nAREA2:\r\n2609N13005E - 2559N12951E - 2643N12911E - 2653N12925E - 2609N13005E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-20T23:00Z:文昌",
-   "window_start_utc": "2026-12-20T23:00Z",
-   "window_end_utc": "2026-12-24T02:00Z",
-   "site": {
-    "name": "文昌",
-    "lat": 19.61,
-    "lon": 110.95,
-    "country": "CN",
-    "method": "aligned",
-    "azimuth_deg": 140.6,
-    "bearing_spread_deg": 0.1,
-    "inclination_deg": 53.3
-   },
-   "orbit": "低軌道",
-   "vehicle": {
-    "basis": "ll2",
-    "name": "長征8A号",
-    "rocket_ll2": "Long March 8A",
-    "mission": "Long March 8A | SatNet LEO Group TBD?",
-    "orbit": "LEO",
-    "status": "TBC",
-    "net_utc": "2026-12-20T23:00:00Z",
-    "pad": "Commercial LC-1"
-   },
-   "notices": [
-    {
-     "key": "aviation:B6526/26",
-     "id": "B6526/26",
-     "dataset": "aviation",
-     "kind": "fall",
-     "issuer": "フィリピン（航空当局 RPHI）",
-     "country": "PH",
-     "start_utc": "2026-12-20T23:00:00Z",
-     "end_utc": "2026-12-24T02:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        13.2833,
-        115.9167
-       ],
-       [
-        13.6167,
-        116.35
-       ],
-       [
-        12.7667,
-        117.05
-       ],
-       [
-        12.4333,
-        116.6167
-       ],
-       [
-        13.2833,
-        115.9167
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "B6526/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/1302N11629E038\r\nA) RPHI B) 2612202300 C) 2612240200\r\nD) 2300-0200\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n131700N 1155500E - \r\n133700N 1162100E - \r\n124600N 1170300E - \r\n122600N 1163700E - \r\n131700N 1155500E\r\n(206NM NORTHWEST OF RPVP).\r\nF) SFC G) UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    },
-    {
-     "key": "aviation:B6527/26",
-     "id": "B6527/26",
-     "dataset": "aviation",
-     "kind": "fall",
-     "issuer": "フィリピン（航空当局 RPHI）",
-     "country": "PH",
-     "start_utc": "2026-12-20T23:00:00Z",
-     "end_utc": "2026-12-24T02:00:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        8,
-        119.9667
-       ],
-       [
-        8.4333,
-        120.5333
-       ],
-       [
-        7.5833,
-        121.2
-       ],
-       [
-        7.4667,
-        121.1667
-       ],
-       [
-        7.15,
-        120.7333
-       ],
-       [
-        7.1333,
-        120.6167
-       ],
-       [
-        8,
-        119.9667
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "B6527/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0747N12035E041\r\nA) RPHI B) 2612202300 C) 2612240200\r\nD) 2300-0200\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n080000N 1195800E - \r\n082600N 1203200E - \r\n073500N 1211200E - \r\n072800N 1211000E - \r\n070900N 1204400E - \r\n070800N 1203700E -\r\n080000N 1195800E\r\n(62NM NORTHWEST OF RPMZ).\r\nF) SFC G) UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-20T23:45Z:related",
-   "window_start_utc": "2026-12-20T23:45Z",
-   "window_end_utc": "2026-12-27T03:16Z",
-   "site": null,
-   "orbit": null,
-   "vehicle": null,
-   "notices": [
-    {
-     "key": "aviation:P6288/26",
-     "id": "P6288/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-20T23:45:00Z",
-     "end_utc": "2026-12-27T03:16:00Z",
-     "period_basis": "notam-watch",
-     "polygons": [
-      [
-       [
-        23.9333,
-        144.6167
-       ],
-       [
-        26.15,
-        151.2333
-       ],
-       [
-        27.7667,
-        156.6
-       ],
-       [
-        29.45,
-        165
-       ],
-       [
-        28.4,
-        165
-       ],
-       [
-        28.2,
-        163.75
-       ],
-       [
-        27,
-        157.8167
-       ],
-       [
-        27,
-        155
-       ],
-       [
-        26.3333,
-        155
-       ],
-       [
-        23.45,
-        144.8167
-       ],
-       [
-        23.9333,
-        144.6167
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6288/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2630N15445E573\r\nA)RJJJ B)2612202345 C)2612270316\r\nD)2345/0316\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 20-27 2026,\r\n2345-0316 DLY\r\n\r\nAREA:\r\n2356N14437E - 2609N15114E - 2746N15636E - 2927N16500E - 2824N16500E\r\n- 2812N16345E - 2700N15749E - 2700N15500E - 2620N15500E - 2327N14449E\r\n- 2356N14437E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    }
-   ]
-  }
- ],
  "launch_horizon_days": 7,
  "launches": [
   {
@@ -1236,8 +30,11 @@
     "lon": 110.936481,
     "country": "CN",
     "inland": false,
-    "pad": "Commercial LC-2"
+    "pad": "Commercial LC-2",
+    "method": "schedule"
    },
+   "azimuth_deg": 141.3,
+   "inclination_deg": 53.9,
    "estimated_window": {
     "start_utc": "2026-12-14T07:18:00Z",
     "end_utc": "2026-12-14T07:48:00Z"
@@ -1258,6 +55,8 @@
      "slot_end_utc": "2026-12-14T11:00:00Z",
      "role": "main",
      "reserve_slots": 0,
+     "place": "track",
+     "axis_gap_deg": 0.4,
      "polygons": [
       [
        [
@@ -1315,6 +114,8 @@
      "slot_end_utc": "2026-12-14T07:48:00Z",
      "role": "main",
      "reserve_slots": 0,
+     "place": "track",
+     "axis_gap_deg": 0.5,
      "polygons": [
       [
        [
@@ -1332,10 +133,6 @@
        [
         8.75,
         119.3333
-       ],
-       [
-        9.2667,
-        118.95
        ]
       ]
      ],
@@ -1367,146 +164,17 @@
     "lon": 120.766667,
     "country": "CN",
     "inland": false,
-    "pad": "Yellow Sea (launch location 6)"
+    "pad": "Yellow Sea (launch location 6)",
+    "method": "schedule"
    },
+   "azimuth_deg": 136.1,
+   "inclination_deg": 55.5,
    "estimated_window": {
-    "start_utc": "2026-12-15T03:12:00Z",
+    "start_utc": "2026-12-15T03:13:00Z",
     "end_utc": "2026-12-15T04:26:00Z"
    },
    "notice_state": "matched",
    "notices": [
-    {
-     "key": "aviation:D3775/26",
-     "id": "D3775/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "kind_ja": "打上げ関連",
-     "issuer": "韓国（航空当局 RKRR）",
-     "country": "KR",
-     "start_utc": "2026-12-10T00:00:00Z",
-     "end_utc": "2026-12-15T03:00:00Z",
-     "slot_start_utc": "2026-12-10T00:00:00Z",
-     "slot_end_utc": "2026-12-15T03:00:00Z",
-     "role": "long",
-     "reserve_slots": 0,
-     "candidate": true,
-     "polygons": [
-      [
-       [
-        30.3167,
-        125.3833
-       ],
-       [
-        30.7667,
-        125.75
-       ],
-       [
-        30.7217,
-        125.8256
-       ],
-       [
-        30.2219,
-        125.5425
-       ],
-       [
-        30.3167,
-        125.3833
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "D3775/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/999/3030N12539E019\r\nA)RKRR B)2612100000 C)2612150300\r\nD)0000-0300\r\nE)TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY AREA\r\nBOUNDED BY THE FOLLOWING \r\n301900N1252300E-304600N1254500E-304318N1254932E-301319N1253233E-30190\r\n0N1252300E \r\n\r\nRMK : \r\nNOTAM VALID TIME IS BASED ON CHINA AEROSPACE FLIGHT ACTIVITY TENT\r\nSCHEDULE PROVIDED BY THE CAAC. A REPLACEMENT NOTAM WILL BE ISSUED\r\nACCORDINGLY ONCE THE EXACT SCHEDULED IS DISSEMINATED.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RKRR"
-    },
-    {
-     "key": "aviation:P6086/26",
-     "id": "P6086/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "kind_ja": "打上げ関連",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-10T00:00:00Z",
-     "end_utc": "2026-12-15T03:00:00Z",
-     "slot_start_utc": "2026-12-10T00:00:00Z",
-     "slot_end_utc": "2026-12-15T03:00:00Z",
-     "role": "long",
-     "reserve_slots": 0,
-     "candidate": true,
-     "polygons": [
-      [
-       [
-        30.25,
-        126.6
-       ],
-       [
-        29.8,
-        126.25
-       ],
-       [
-        30.2167,
-        125.5333
-       ],
-       [
-        30.7167,
-        125.8167
-       ],
-       [
-        30.25,
-        126.6
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6086/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12603E030\r\nA)RJJJ B)2612100000 C)2612150300\r\nD)0000/0300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 10-15 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3013N12532E - 3043N12549E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
-     "key": "aviation:B6158/26",
-     "id": "B6158/26",
-     "dataset": "aviation",
-     "kind": "fall",
-     "kind_ja": "落下区域",
-     "issuer": "フィリピン（航空当局 RPHI）",
-     "country": "PH",
-     "start_utc": "2026-12-10T07:00:00Z",
-     "end_utc": "2026-12-13T10:00:00Z",
-     "slot_start_utc": "2026-12-10T07:00:00Z",
-     "slot_end_utc": "2026-12-13T10:00:00Z",
-     "role": "long",
-     "reserve_slots": 0,
-     "candidate": true,
-     "polygons": [
-      [
-       [
-        9.2667,
-        118.95
-       ],
-       [
-        9.4667,
-        119.2167
-       ],
-       [
-        8.95,
-        119.6
-       ],
-       [
-        8.75,
-        119.3333
-       ],
-       [
-        9.2667,
-        118.95
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "B6158/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\r\nA) RPHI B) 2612100700 C) 2612131000\r\nD) 0700-1000\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n091600N 1185700E - \r\n092800N 1191300E - \r\n085700N 1193600E - \r\n084500N 1192000E - \r\n091600N 1185700E\r\n(27NM SOUTHEAST OF PUERTO PRINCESA INTL AP).\r\nF) SFC G) UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
-    },
     {
      "key": "aviation:A6471/26",
      "id": "A6471/26",
@@ -1521,6 +189,7 @@
      "slot_end_utc": "2026-12-15T04:26:00Z",
      "role": "main",
      "reserve_slots": 0,
+     "place": "pad",
      "polygons": [],
      "circles": [
       {
@@ -1552,6 +221,7 @@
      "slot_end_utc": "2026-12-15T04:28:00Z",
      "role": "main",
      "reserve_slots": 0,
+     "place": "track",
      "polygons": [
       [
        [
@@ -1569,10 +239,6 @@
        [
         34.6167,
         121.65
-       ],
-       [
-        34.4,
-        121.8667
        ]
       ]
      ],
@@ -1580,6 +246,65 @@
      "text": "A6472/26 NOTAMN\r\nQ)ZSHA/QRDCA/IV/BO/W/000/999/3425N12138E012\r\nA)ZSHA B)2612150312 C)2612150428 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN3424E12152-N3413E12137-N3426E12123-N3437E12139, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZSHA"
+    },
+    {
+     "key": "aviation:P6290/26",
+     "id": "P6290/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-15T03:13:00Z",
+     "end_utc": "2026-12-15T04:48:00Z",
+     "slot_start_utc": "2026-12-15T03:13:00Z",
+     "slot_end_utc": "2026-12-15T04:48:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "place": "track",
+     "axis_gap_deg": 0.1,
+     "polygons": [
+      [
+       [
+        25.9167,
+        130.2833
+       ],
+       [
+        25.75,
+        130.05
+       ],
+       [
+        26.5,
+        129.3667
+       ],
+       [
+        26.6667,
+        129.6167
+       ]
+      ],
+      [
+       [
+        26.1833,
+        130.05
+       ],
+       [
+        26,
+        129.8167
+       ],
+       [
+        26.75,
+        129.15
+       ],
+       [
+        26.9333,
+        129.3833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6290/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2621N12944E040\r\nA)RJJJ B)2612150313 C)2612150448\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 15 2026.\r\n\r\nAREA1:\r\n2555N13017E - 2545N13003E - 2630N12922E - 2640N12937E - 2555N13017E\r\n\r\nAREA2:\r\n2611N13003E - 2600N12949E - 2645N12909E - 2656N12923E - 2611N13003E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     }
    ]
   }
