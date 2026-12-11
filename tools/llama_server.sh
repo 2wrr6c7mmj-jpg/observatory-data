@@ -3,23 +3,40 @@
 # verified parts only, and waits until it answers on http://127.0.0.1:8080.
 #
 #   bash tools/llama_server.sh [extra llama-server arguments, e.g. -np 1]
+#   LLAMA_MODEL=gemma3-12b bash tools/llama_server.sh   (the headline translation: site-clock.yml, translate.yml)
 #
 # - llama.cpp: the official CPU server image (ghcr.io/ggml-org/llama.cpp, tag server-b12464, built
 #   2026-11-17 from commit d3c3e242c16b8cbf51400fad410cd69b22d64f35), pulled by its digest, so docker
 #   checks every byte. It runs in a container that sees only the model directory (read-only): no
 #   checkout, no .git/config, no token.
-# - Model: unsloth/Qwen3-8B-GGUF (Apache-2.0) at a fixed commit, the file checked against its SHA-256
-#   (the LFS oid on Hugging Face) after every download and every cache restore.
+# - Model, chosen by LLAMA_MODEL, each at a fixed commit, the file checked against its SHA-256 (the LFS oid on
+#   Hugging Face) after every download and every cache restore:
+#     qwen3-8b (default)  unsloth/Qwen3-8B-GGUF (Apache-2.0): exercises, transits, briefing
+#     gemma3-12b          unsloth/gemma-3-12b-it-GGUF (Gemma Terms of Use, accepted by the owner 2026-12-11): the
+#                         headline translation. Chosen from 86 real headlines translated by five open models
+#                         (2026-12-11): the most natural headline Japanese with the fewest wrong facts, about as fast
+#                         as Qwen3-8B on the runner. Not kept in the Actions cache (7.3 GB beside Qwen3-8B's 5 GB would
+#                         go past the repository's 10 GB and push the exercises model out every few hours): downloaded
+#                         at the start of each run.
 # To move to newer versions, change the values below in one commit (and the cache key in the
 # workflows, which carries MODEL_REV).
 #
 # The server log goes to $RUNNER_TEMP/server.log (LLAMA_LOG), as before.
 set -euo pipefail
 IMAGE=ghcr.io/ggml-org/llama.cpp@sha256:5b43086e3ba7ea5794d72904654f6cd41224a9b1c6ac0398f4940ee380d30f23
-MODEL_REPO=unsloth/Qwen3-8B-GGUF
-MODEL_REV=a6adef130ffb23ddaf1a62fec9dced968c9bc482
-MODEL_FILE=Qwen3-8B-Q4_K_M.gguf
-MODEL_SHA256=120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4
+case "${LLAMA_MODEL:-qwen3-8b}" in
+  qwen3-8b)
+    MODEL_REPO=unsloth/Qwen3-8B-GGUF
+    MODEL_REV=a6adef130ffb23ddaf1a62fec9dced968c9bc482
+    MODEL_FILE=Qwen3-8B-Q4_K_M.gguf
+    MODEL_SHA256=120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4 ;;
+  gemma3-12b)
+    MODEL_REPO=unsloth/gemma-3-12b-it-GGUF
+    MODEL_REV=d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d
+    MODEL_FILE=gemma-3-12b-it-Q4_K_M.gguf
+    MODEL_SHA256=15b8fd9d8672cd4240c178c217ca781409291f34e353d2e913b29c7602ceb3ff ;;
+  *) echo "::error title=llama::unknown LLAMA_MODEL ${LLAMA_MODEL}"; exit 1 ;;
+esac
 
 cache=${LLAMA_CACHE:-$HOME/.cache/llama}
 dir="$cache/$MODEL_REV"

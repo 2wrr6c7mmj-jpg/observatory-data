@@ -18,7 +18,8 @@ concurrency:
   group: site-clock
   cancel-in-progress: false
 env:
-  MODEL: unsloth/Qwen3-8B-GGUF:Q4_K_M   # the name sent to the server; the file and its version: tools/llama_server.sh
+  MODEL: unsloth/gemma-3-12b-it-GGUF:Q4_K_M   # the name sent to the server; the file and its version: tools/llama_server.sh
+  LLAMA_MODEL: gemma3-12b   # tools/llama_server.sh (not kept in the Actions cache: downloaded at the start of each run)
   LLAMA_CACHE: /home/runner/.cache/llama
 jobs:
   clock:
@@ -37,10 +38,6 @@ jobs:
           python-version: '3.12'
       - name: Tests (translation)
         run: python -m unittest tests.test_translate_headlines
-      - uses: actions/cache@v4
-        with:
-          path: /home/runner/.cache/llama
-          key: llama-model-qwen3-8b-q4km-a6adef13   # MODEL_REV in tools/llama_server.sh
       # llama.cpp (pinned image, by digest) and the model (pinned commit, SHA-256 checked): tools/llama_server.sh
       - name: Start the model server
         run: bash tools/llama_server.sh
