@@ -50,13 +50,66 @@ SYSTEM = (
     '例：Houthis→フーシ派、NATO→NATO、Hegseth→ヘグセス、Pentagon→米国防総省、PLA→人民解放軍、PLAN→中国海軍、'
     'Coast Guard（中国）→海警、Eastern Theater Command→東部戦区、hypersonic→極超音速、Quad→クアッド、Squad（日米豪比）→スクワッド、'
     'Kyiv→キーウ、Kharkiv→ハルキウ、DPRK→北朝鮮。部隊名・階級は日本の軍事報道の定訳（Carrier Strike Group→空母打撃群、Sgt.→軍曹）。\n'
-    '- 中国語の見出しは、日本の字体（国・湾・対・戦・両・会・発）で書き、中国語の言い回しを残さない。'
-    '川普・特朗普→トランプ、普丁→プーチン、輝達→エヌビディア、黃仁勳→黄仁勲、國防部（台湾）→国防部、共軍→中国軍。\n'
-    '- 韓国語の見出しは、ハングルを一字も残さず訳す。人名は漢字が分かれば漢字、分からなければカタカナ。'
+    '- 中国語の見出しは、日本の字体（国・湾・対・戦・両・会・発）で書き、中国語の言い回し（飛弾、航展、峰会、北韓、南韓、日方）を残さない。'
+    '川普・特朗普→トランプ、普丁→プーチン、輝達→エヌビディア、黃仁勳→黄仁勲、國防部（台湾）→国防部、外交部（台湾）→外交部、共軍→中国軍。'
+    '台湾の見出しの「萬」「元」の金額は台湾ドルで、円にしない。\n'
+    '- 韓国語の見出しは、ハングルを一字も残さず訳す。人名は「語の訳」にあればその表記、無ければカタカナ（漢字を推測しない）。'
     '與→与党、野→野党、국힘→国民の力、민주당→共に民主党、주한미군→在韓米軍、탄핵→弾劾。\n'
     '- 見出しの頭の［速報］［国際］［両岸］のような角かっこの見出しラベルは訳して残す。\n'
-    '- 略語（HIMARS、F-35、APEC など）はそのまま。説明や注記は付けず、訳だけを返す。'
+    '- 略語（HIMARS、F-35、APEC など）はそのまま。説明や注記は付けず、訳だけを返す。\n'
+    '- 「語の訳」が添えてあれば、その語はその訳を使う（括弧の中の説明は訳に入れない）。'
 )
+
+# Fixed Japanese forms of names, places and terms (translate/glossary.json). For each batch, the terms its headlines
+# contain go to the model with the headlines, so a small model does not guess a place (Kherson, DPR), a country in
+# Chinese (立陶宛, 帛琉) or a Korean name in the wrong kanji.
+GLOSSARY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glossary.json')
+
+
+def _term_pattern(src, not_after=''):
+    if not_after:
+        return re.compile('(?<![' + re.escape(not_after) + '])' + re.escape(src))
+    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .'’-]*", src):
+        return re.compile(r'(?<![A-Za-z0-9])' + re.escape(src) + r'(?![A-Za-z0-9])', re.I)
+    return re.compile(re.escape(src))
+
+
+def load_glossary(path=GLOSSARY_PATH):
+    """[(pattern, src, ja)], longest source first, from the glossary file ([] when it cannot be read)."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            terms = json.load(f).get('terms', [])
+    except (OSError, ValueError):
+        return []
+    out = []
+    for t in terms:
+        if isinstance(t, dict) and isinstance(t.get('ja'), str):
+            for src in t.get('src', []):
+                if isinstance(src, str) and src.strip():
+                    out.append((_term_pattern(src, t.get('not_after', '')), src, t['ja']))
+    return sorted(out, key=lambda x: -len(x[1]))
+
+
+GLOSSARY = load_glossary()
+
+
+def glossary_hints(titles, glossary=None):
+    """'src→ja' for each glossary term found in the titles, once each. A term inside a longer one that matched at the
+    same place (탄핵 in 탄핵소추) is left out."""
+    glossary = GLOSSARY if glossary is None else glossary
+    out, seen = [], set()
+    for t in titles:
+        text, taken = plain(t), []
+        for pattern, src, ja in glossary:
+            for m in pattern.finditer(text):
+                if any(a <= m.start() and m.end() <= b for a, b in taken):
+                    continue
+                taken.append((m.start(), m.end()))
+                if (src, ja) not in seen:
+                    seen.add((src, ja))
+                    out.append(f'{m.group(0)}→{ja}')
+                break
+    return out
 
 
 def key(title):
@@ -242,12 +295,28 @@ def chinese(original):
     return (len(HAN.findall(original)) > len(LATIN.findall(original))) and not NOT_CHINESE.search(original)
 
 
+# Words a translation may use only when the headline says the same: the model wrote 北朝鮮 for DPR (the Donetsk
+# "republic") and 円 for a Taiwanese 50萬 (New Taiwan dollars).
+SAID_ONLY = (
+    # A lone 北 is North Korea in Korean headlines only (北, 北외무성); in Chinese it is 北約, 台北, 北京.
+    (re.compile(r'北朝鮮'), re.compile(r'north korea|dprk|pyongyang|\bN\.? ?Korea|kim jong|北韓|北朝鮮|朝鮮|북|평양|кндр|северн\w* коре'
+                                    r'|北(?=.*[\uac00-\ud7af])|[\uac00-\ud7af].*北', re.I)),
+    # 円 after a number (50万円, 183億円), not 円卓・円滑・円満.
+    (re.compile(r'[\d０-９万億兆千百十]円|日本円'), re.compile(r'\byen\b|日圓|日元|円|엔|иен', re.I)),
+)
+
+
+def said_ok(original, translated):
+    o = plain(original)
+    return all(said.search(o) for word, said in SAID_ONLY if word.search(translated))
+
+
 def valid(original, translated):
     if not isinstance(translated, str):
         return False
     t = translated.strip()
     return (bool(t) and bool(JAPANESE.search(t)) and len(t) <= max(400, 4 * len(original)) and t != original
-            and t != tidy(original) and not foreign(t) and named_ok(original, t)
+            and t != tidy(original) and not foreign(t) and named_ok(original, t) and said_ok(original, t)
             and not (chinese(original) and not KANA.search(t)))
 
 
@@ -334,9 +403,10 @@ def translate_batch(server, titles):
         'type': 'object', 'properties': {'n': {'type': 'integer', 'minimum': 1, 'maximum': k}, 'ja': {'type': 'string'}},
         'required': ['n', 'ja']}}}, 'required': ['items']}
     numbered = [{'n': i, 'title': t} for i, t in enumerate(titles, 1)]
+    hints = glossary_hints(titles)
     body = {
         'messages': [
-            {'role': 'system', 'content': SYSTEM},
+            {'role': 'system', 'content': SYSTEM + (('\n語の訳（この回の見出しに出る語の定訳）：' + '、'.join(hints)) if hints else '')},
             {'role': 'user', 'content': '次の番号つきの見出しをそれぞれ訳し、{"items": [{"n": 番号, "ja": "訳"}, ...]} の形で返してください。'
                                         'n には訳した見出しの番号をそのまま書き、1 つの番号に 1 つの訳だけを書きます。\n'
                                         + json.dumps(numbered, ensure_ascii=False)},
