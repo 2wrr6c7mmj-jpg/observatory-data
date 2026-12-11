@@ -226,8 +226,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -431,8 +431,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -636,8 +636,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -841,8 +841,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -1158,8 +1158,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -2345,8 +2345,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -2514,8 +2514,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -3171,8 +3171,8 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "f87a8e912c50",
-    "quay_lines": "QGZ-quay-v1.json:9cebebb8d93e",
+    "berth_class": "dfe63993816a",
+    "quay_lines": "QGZ-quay-v2.json:3e6c6605b193",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
    }
@@ -7655,5 +7655,5 @@
    "status": "active"
   }
  ],
- "updated_utc": "2026-12-03T09:33:37Z"
+ "updated_utc": "2026-12-11T00:43:35Z"
 }

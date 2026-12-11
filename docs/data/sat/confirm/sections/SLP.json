@@ -226,7 +226,7 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "d7ff117cec61",
+    "berth_class": "a077a98c3e1c",
     "quay_lines": "SLP-quay-v2.json:34953b6792a9",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
@@ -479,7 +479,7 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "d7ff117cec61",
+    "berth_class": "a077a98c3e1c",
     "quay_lines": "SLP-quay-v2.json:34953b6792a9",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
@@ -1797,7 +1797,7 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "d7ff117cec61",
+    "berth_class": "a077a98c3e1c",
     "quay_lines": "SLP-quay-v2.json:34953b6792a9",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
@@ -2014,7 +2014,7 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "d7ff117cec61",
+    "berth_class": "a077a98c3e1c",
     "quay_lines": "SLP-quay-v2.json:34953b6792a9",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
@@ -2243,7 +2243,7 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "d7ff117cec61",
+    "berth_class": "a077a98c3e1c",
     "quay_lines": "SLP-quay-v2.json:34953b6792a9",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
@@ -2460,7 +2460,7 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "d7ff117cec61",
+    "berth_class": "a077a98c3e1c",
     "quay_lines": "SLP-quay-v2.json:34953b6792a9",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
@@ -2653,7 +2653,7 @@
    "excluded_rule": "confirm-x1",
    "excluded_since": "2026-11-23",
    "excluded_basis": {
-    "berth_class": "d7ff117cec61",
+    "berth_class": "a077a98c3e1c",
     "quay_lines": "SLP-quay-v2.json:34953b6792a9",
     "berths": "berth-1:9b5ce8492c40",
     "naval": "naval-1"
@@ -5024,5 +5024,5 @@
    "queue": "shown"
   }
  ],
- "updated_utc": "2026-11-23T19:34:35Z"
+ "updated_utc": "2026-12-11T00:43:35Z"
 }
