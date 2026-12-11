@@ -1,5 +1,5 @@
 {
- "version": "gfw-match-2",
+ "version": "gfw-match-3",
  "attribution": "Powered by Global Fishing Watch. https://globalfishingwatch.org",
  "passes": [
   {
@@ -24,7 +24,15 @@
    "B_no_ais_fishing": 4,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 3,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 40,
+   "rx_lane_unmatched": 1,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.926,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSN",
@@ -48,7 +56,15 @@
    "B_no_ais_fishing": 1,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 7,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 41,
+   "rx_lane_unmatched": 2,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.926,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSW",
@@ -72,7 +88,15 @@
    "B_no_ais_fishing": 2,
    "B_no_ais_non_fishing": 5,
    "B_no_ais_mid": 4,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 44,
+   "rx_lane_unmatched": 7,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.926,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 5
   },
   {
    "area": "BASHI",
@@ -96,7 +120,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 8,
+   "rx_lane_unmatched": 1,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.947,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TWE_S",
@@ -120,7 +152,15 @@
    "B_no_ais_fishing": 2,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 10,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.947,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 1,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "MYK",
@@ -144,7 +184,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "SAKI_S",
@@ -168,7 +216,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "HKS",
@@ -192,7 +248,15 @@
    "B_no_ais_fishing": 2,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 112,
+   "rx_lane_unmatched": 4,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.966,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 3,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "BASHI",
@@ -216,7 +280,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 2,
+   "rx_lane_unmatched": 1,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.903,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSS",
@@ -240,7 +312,15 @@
    "B_no_ais_fishing": 2,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 26,
+   "rx_lane_unmatched": 2,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.903,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 1
   },
   {
    "area": "OKI",
@@ -264,7 +344,15 @@
    "B_no_ais_fishing": 1,
    "B_no_ais_non_fishing": 2,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 7,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 9,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSW",
@@ -288,7 +376,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 21,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 1.0,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSM",
@@ -312,7 +408,15 @@
    "B_no_ais_fishing": 1,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 26,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.961,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSN",
@@ -336,7 +440,15 @@
    "B_no_ais_fishing": 1,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 3,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 102,
+   "rx_lane_unmatched": 4,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.961,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 1
   },
   {
    "area": "TWN",
@@ -360,7 +472,15 @@
    "B_no_ais_fishing": 1,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 2,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 20,
+   "rx_lane_unmatched": 2,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.961,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 1,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 1
   },
   {
    "area": "SAKI_S",
@@ -384,7 +504,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.875,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "SENKAKU",
@@ -408,7 +536,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.875,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 3,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TWNE",
@@ -432,7 +568,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 3,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.875,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "YNG",
@@ -456,7 +600,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 11,
+   "rx_lane_unmatched": 2,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.875,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSS",
@@ -480,7 +632,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 9,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 34,
+   "rx_lane_unmatched": 1,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.971,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 1,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 1
   },
   {
    "area": "MYK",
@@ -504,7 +664,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "HKS",
@@ -528,7 +696,15 @@
    "B_no_ais_fishing": 1,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 36,
+   "rx_lane_unmatched": 2,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.947,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSM",
@@ -552,7 +728,15 @@
    "B_no_ais_fishing": 2,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 7,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 42,
+   "rx_lane_unmatched": 3,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.91,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 2,
+   "B_no_ais_non_fishing_lane": 1
   },
   {
    "area": "TSN",
@@ -576,7 +760,15 @@
    "B_no_ais_fishing": 19,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 11,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 30,
+   "rx_lane_unmatched": 6,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.91,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 4,
+   "B_no_ais_non_fishing_lane": 1
   },
   {
    "area": "TSW",
@@ -600,7 +792,15 @@
    "B_no_ais_fishing": 5,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 6,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 49,
+   "rx_lane_unmatched": 3,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.91,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 2,
+   "B_no_ais_non_fishing_lane": 1
   },
   {
    "area": "BASHI",
@@ -624,7 +824,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 1,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TWE_S",
@@ -648,7 +856,15 @@
    "B_no_ais_fishing": 2,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 8,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "MYK",
@@ -672,7 +888,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "SAKI_S",
@@ -696,7 +920,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 1,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "HKS",
@@ -720,7 +952,15 @@
    "B_no_ais_fishing": 7,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 113,
+   "rx_lane_unmatched": 3,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.974,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 3,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "BASHI",
@@ -744,7 +984,15 @@
    "B_no_ais_fishing": 1,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 7,
+   "rx_lane_unmatched": 1,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.978,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSS",
@@ -768,7 +1016,15 @@
    "B_no_ais_fishing": 5,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 37,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.978,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "OKI",
@@ -792,7 +1048,15 @@
    "B_no_ais_fishing": 2,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 8,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 4,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSW",
@@ -816,7 +1080,15 @@
    "B_no_ais_fishing": 43,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 3,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 21,
+   "rx_lane_unmatched": 1,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.955,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSM",
@@ -840,7 +1112,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 40,
+   "rx_lane_unmatched": 1,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.952,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 1,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TSN",
@@ -864,7 +1144,15 @@
    "B_no_ais_fishing": 10,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 8,
-   "type_checked_utc": "2026-12-11T12:31:21Z"
+   "type_checked_utc": "2026-12-11T12:31:21Z",
+   "rx_lane_matched": 75,
+   "rx_lane_unmatched": 6,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.952,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 6,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TWN",
@@ -888,7 +1176,15 @@
    "B_no_ais_fishing": 5,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 3,
-   "type_checked_utc": "2026-12-11T12:35:28Z"
+   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "rx_lane_matched": 23,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": 0.952,
+   "rx_ok": true,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "SAKI_S",
@@ -912,7 +1208,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:35:28Z"
+   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "rx_lane_matched": 1,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 2,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "SENKAKU",
@@ -936,7 +1240,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:35:28Z"
+   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 5,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "TWNE",
@@ -960,7 +1272,15 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:35:28Z"
+   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "rx_lane_matched": 4,
+   "rx_lane_unmatched": 0,
+   "lane_grid": "lanes-202512-202611",
+   "rx_rate": null,
+   "rx_ok": null,
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0
   },
   {
    "area": "YNG",
@@ -1157,7 +1477,7 @@
   {
    "area": "MYK",
    "acquired_utc": "2026-11-27T09:44:01Z",
-   "checked_utc": "2026-12-11T12:35:28Z",
+   "checked_utc": "2026-12-11T16:41:23Z",
    "gfw_cells_ais": 0,
    "gfw_cells_no_ais": 0,
    "status": "waiting",
@@ -1478,7 +1798,7 @@
   {
    "area": "MYK",
    "acquired_utc": "2026-12-04T09:36:11Z",
-   "checked_utc": "2026-12-11T12:35:28Z",
+   "checked_utc": "2026-12-11T16:41:23Z",
    "gfw_cells_ais": 6,
    "gfw_cells_no_ais": 4,
    "status": "done",
@@ -1496,13 +1816,21 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 1,
-   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "type_checked_utc": "2026-12-11T16:41:23Z",
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0,
+   "rx_lane_matched": 0,
+   "rx_lane_unmatched": 0,
+   "rx_rate": null,
+   "rx_ok": null,
+   "lane_grid": "lanes-202512-202611",
    "first_done_utc": "2026-12-09T17:22:52Z"
   },
   {
    "area": "HKS",
    "acquired_utc": "2026-12-04T10:24:50Z",
-   "checked_utc": "2026-12-11T12:35:28Z",
+   "checked_utc": "2026-12-11T16:41:23Z",
    "gfw_cells_ais": 95,
    "gfw_cells_no_ais": 4,
    "status": "done",
@@ -1520,13 +1848,21 @@
    "B_no_ais_fishing": 0,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 0,
-   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "type_checked_utc": "2026-12-11T16:41:23Z",
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0,
+   "rx_lane_matched": 37,
+   "rx_lane_unmatched": 0,
+   "rx_rate": 1.0,
+   "rx_ok": true,
+   "lane_grid": "lanes-202512-202611",
    "first_done_utc": "2026-12-09T17:22:52Z"
   },
   {
    "area": "TSM",
    "acquired_utc": "2026-12-06T10:08:55Z",
-   "checked_utc": "2026-12-11T12:35:28Z",
+   "checked_utc": "2026-12-11T16:41:23Z",
    "gfw_cells_ais": 280,
    "gfw_cells_no_ais": 97,
    "status": "done",
@@ -1544,13 +1880,21 @@
    "B_no_ais_fishing": 18,
    "B_no_ais_non_fishing": 1,
    "B_no_ais_mid": 7,
-   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "type_checked_utc": "2026-12-11T16:41:23Z",
+   "A_no_ais_non_fishing_counted": 1,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 1,
+   "rx_lane_matched": 45,
+   "rx_lane_unmatched": 1,
+   "rx_rate": 0.991,
+   "rx_ok": true,
+   "lane_grid": "lanes-202512-202611",
    "first_done_utc": "2026-12-11T12:31:21Z"
   },
   {
    "area": "TSN",
    "acquired_utc": "2026-12-06T10:08:55Z",
-   "checked_utc": "2026-12-11T12:35:28Z",
+   "checked_utc": "2026-12-11T16:41:23Z",
    "gfw_cells_ais": 108,
    "gfw_cells_no_ais": 78,
    "status": "done",
@@ -1568,13 +1912,21 @@
    "B_no_ais_fishing": 34,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 7,
-   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "type_checked_utc": "2026-12-11T16:41:23Z",
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0,
+   "rx_lane_matched": 22,
+   "rx_lane_unmatched": 0,
+   "rx_rate": 0.991,
+   "rx_ok": true,
+   "lane_grid": "lanes-202512-202611",
    "first_done_utc": "2026-12-11T12:31:21Z"
   },
   {
    "area": "TSW",
    "acquired_utc": "2026-12-06T10:08:55Z",
-   "checked_utc": "2026-12-11T12:35:28Z",
+   "checked_utc": "2026-12-11T16:41:23Z",
    "gfw_cells_ais": 351,
    "gfw_cells_no_ais": 54,
    "status": "done",
@@ -1592,7 +1944,15 @@
    "B_no_ais_fishing": 13,
    "B_no_ais_non_fishing": 0,
    "B_no_ais_mid": 2,
-   "type_checked_utc": "2026-12-11T12:35:28Z",
+   "type_checked_utc": "2026-12-11T16:41:23Z",
+   "A_no_ais_non_fishing_counted": 0,
+   "A_no_ais_non_fishing_lane": 0,
+   "B_no_ais_non_fishing_lane": 0,
+   "rx_lane_matched": 47,
+   "rx_lane_unmatched": 0,
+   "rx_rate": 0.991,
+   "rx_ok": true,
+   "lane_grid": "lanes-202512-202611",
    "first_done_utc": "2026-12-11T12:31:21Z"
   }
  ]
