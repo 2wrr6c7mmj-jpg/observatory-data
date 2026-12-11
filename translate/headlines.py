@@ -328,7 +328,14 @@ SAID_ONLY = (
 )
 
 
+# Chinese names of countries and places the model leaves in a Japanese headline (伊朗 for Iran, 2026-12-11). Japanese
+# writes them in katakana; a translation that keeps one is made again.
+CHINESE_NAMES = re.compile(r'伊朗|以色列|烏克蘭|乌克兰|俄羅斯|俄罗斯|立陶宛|帛琉|哥倫比亞|緬甸|敘利亞|叙利亚|菲律賓|菲律宾|澳洲|紐西蘭|越南|泰國|印尼|新加坡|北約|北约|南韓|北韓|飛彈|川普|普丁')
+
+
 def said_ok(original, translated):
+    if CHINESE_NAMES.search(translated):
+        return False
     o = plain(original)
     return all(said.search(o) for word, said in SAID_ONLY if word.search(translated))
 
