@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1796934844567,
+ "createdAt": 1797021206095,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,138 +14,27 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 105.98,
-  "bytes": 848256
+  "seconds": 105.3,
+  "bytes": 842880
  },
  "counts": {
-  "records": 1093,
-  "sources": 79,
-  "clusters": 888,
-  "multiSource": 62
+  "records": 948,
+  "sources": 83,
+  "clusters": 790,
+  "multiSource": 49
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 101.05,
+  "start": 100.37,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 15.82,
-   "category": "military",
-   "label": "軍事 · 中国・豪州",
-   "country": "CN",
-   "countries": [
-    "CN",
-    "AU"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "中国のミサイル発射を豪が警戒",
-   "lines": [
-    {
-     "start": 2.92,
-     "sub": "",
-     "text": "中国は7月、弾頭を積まない大陸間弾道ミサイルを、ほとんど予告なしに太平洋へ発射しました。"
-    },
-    {
-     "start": 9.97,
-     "sub": "",
-     "text": "オーストラリア政府の文書によると、同国は大量破壊兵器の運搬手段の試験を疑っていました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 3,
-    "names": [
-     "香港フリープレス",
-     "ジャパンタイムズ",
-     "ストレーツ・タイムズ アジア"
-    ],
-    "items": [
-     {
-      "source": "hkfp",
-      "title": "Australia fears China tested missile for ‘weapon of mass destruction’: gov’t documents",
-      "url": "https://hongkongfp.com/2026/12/10/australia-fears-china-tested-missile-for-weapon-of-mass-destruction-govt-documents/"
-     },
-     {
-      "source": "japantimes",
-      "title": "Australia fears China tested missile for WMD, government documents show",
-      "url": "https://www.japantimes.co.jp/news/2026/12/10/asia-pacific/politics/australia-china-missile-weapon-destruction/"
-     },
-     {
-      "source": "straitstimes",
-      "title": "Australia fears China tested missile for ‘weapon of mass destruction’: Government documents",
-      "url": "https://www.straitstimes.com/asia/australianz/australia-fears-china-tested-missile-for-weapon-of-mass-destruction-government-documents"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 1,
-    "families": [
-     "hkfp",
-     "japantimes",
-     "straitstimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 16.72,
-   "end": 22.81,
-   "category": "military",
-   "label": "軍事 · アメリカ",
-   "country": "US",
-   "countries": [
-    "US",
-    "CN"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "米陸軍 タイフォン部隊を太平洋へ",
-   "lines": [
-    {
-     "start": 16.72,
-     "sub": "",
-     "text": "アメリカ陸軍は、タイフォンミサイルの大隊を、太平洋を担当する司令部の下に置いたと発表しました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "サウスチャイナ・モーニング・ポスト 中国"
-    ],
-    "items": [
-     {
-      "source": "scmp-china",
-      "title": "US Army reassigns Typhon missile battalion to Pacific command as China takes priority",
-      "url": "https://www.scmp.com/news/china/military/article/3377610/us-army-reassigns-typhon-missile-battalion-pacific-command-china-takes-priority"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "scmp"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 23.71,
-   "end": 34.51,
+   "end": 16.71,
    "category": "military",
    "label": "軍事 · 中国",
    "country": "CN",
@@ -160,44 +49,121 @@
    "anim": {
     "kind": "none"
    },
-   "headline": "珠海航展に人形ロボット兵士",
+   "headline": "中国の航空ショーに新型ミサイル",
    "lines": [
     {
-     "start": 23.71,
+     "start": 2.92,
      "sub": "",
-     "text": "珠海航展で、遠隔操作で動く人形ロボットの兵士が初めて展示されました。"
+     "text": "USNIニュースによると、中国の航空ショーで対艦巡航ミサイルや極超音速ミサイルの新型が展示されました。"
     },
     {
-     "start": 28.71,
+     "start": 10.11,
      "sub": "",
-     "text": "中央社は、専門家が実戦配備には少なくとも5年から10年かかると分析していると伝えました。"
+     "text": "アメリカ太平洋司令部は、中国の軍備拡張がアメリカの国家安全保障と地域の安定への課題だと述べました。"
     }
    ],
    "sources": {
     "count": 2,
-    "countries": 1,
+    "countries": 2,
     "names": [
+     "USNI News",
+     "中国国際テレビ"
+    ],
+    "items": [
+     {
+      "source": "usni",
+      "title": "PLA Showcases New Hypersonic, Ballistic Missiles at Chinese Air Show",
+      "url": "https://news.usni.org/2026/12/11/pla-showcases-new-hypersonic-ballistic-missiles-at-chinese-air-show"
+     },
+     {
+      "source": "cgtn",
+      "title": "PLA’s Bayi aerobatic team dazzles at Airshow China",
+      "url": "https://newsus.cgtn.com/news/2026-12-11/PLA-s-Bayi-aerobatic-team-dazzles-at-Airshow-China-1SMfukOP5ok/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=China"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "cn-state",
+     "usni"
+    ],
+    "notes": [
+     "読みの表に無い英字: USNI"
+    ],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 17.61,
+   "end": 29.89,
+   "category": "diplomacy",
+   "label": "外交 · アメリカ・中国",
+   "country": "US",
+   "countries": [
+    "US",
+    "CN"
+   ],
+   "place": {
+    "name": "マイアミ",
+    "lon": -80.19,
+    "lat": 25.76
+   },
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "習主席がG20出席へ 米中会談の見通し",
+   "lines": [
+    {
+     "start": 17.61,
+     "sub": "",
+     "text": "中国外交部は、習近平国家主席がアメリカのマイアミで開かれるG20に出席すると発表しました。"
+    },
+    {
+     "start": 24.07,
+     "sub": "",
+     "text": "日本放送協会は、トランプ大統領とことし4回目の首脳会談を行う見通しだと伝えました。"
+    }
+   ],
+   "sources": {
+    "count": 4,
+    "countries": 3,
+    "names": [
+     "日本放送協会 国際",
      "中央広播電台",
      "中央通訊社"
     ],
     "items": [
      {
+      "source": "nhk",
+      "title": "中国 習主席がG20出席へ 米中首脳会談の見通し",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261211de90395"
+     },
+     {
       "source": "rti",
-      "title": "[兩岸] 中國人形機器兵珠海航展亮相 專家估實戰部署仍需5至10年",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1056771"
+      "title": "[兩岸] 中國外交部：習近平將出席G20峰會",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1056949"
      },
      {
       "source": "cna-mainland",
-      "title": "中國人形機器兵亮相珠海航展 專家估實戰部署仍需5至10年",
-      "url": "https://www.cna.com.tw/news/acn/202612100279.aspx"
+      "title": "中國外交部：習近平將出席G20峰會",
+      "url": "https://www.cna.com.tw/news/acn/202612110157.aspx"
+     },
+     {
+      "source": "straitstimes",
+      "title": "China says Xi to attend G20, keeps mum on trade truce extension",
+      "url": "https://www.straitstimes.com/asia/east-asia/chinas-xi-will-attend-g20-summit-in-florida-beijing-says"
      }
     ]
    },
    "debug": {
-    "rank": 3,
+    "rank": 2,
     "families": [
      "cna-tw",
-     "rti"
+     "nhk",
+     "rti",
+     "straitstimes"
     ],
     "notes": [],
     "tries": [],
@@ -205,8 +171,8 @@
    }
   },
   {
-   "start": 35.41,
-   "end": 46.05,
+   "start": 30.79,
+   "end": 44.99,
    "category": "military",
    "label": "軍事 · 台湾",
    "country": "TW",
@@ -214,141 +180,150 @@
     "TW"
    ],
    "place": {
-    "name": "花蓮",
-    "lon": 121.62,
-    "lat": 24.02
+    "name": "台北",
+    "lon": 121.56,
+    "lat": 25.03
    },
    "anim": {
     "kind": "none"
    },
-   "headline": "台湾空軍 MQ-9Bを初受領",
+   "headline": "台湾 予備役の教育召集を毎年1回に",
    "lines": [
     {
-     "start": 35.41,
+     "start": 30.79,
      "sub": "",
-     "text": "台湾の空軍は12月8日、花蓮の空軍基地で、無人機シーガーディアン2機の引き渡し式を行いました。"
+     "text": "台湾の国防部は、2027年から予備役の教育召集を、2年に1回から毎年1回に改めると発表しました。"
     },
     {
-     "start": 42.23,
+     "start": 38.9,
      "sub": "",
-     "text": "空軍は訓練や整備を続け、運用の開始を目指します。"
+     "text": "編成を固定して4年続けて毎回14日間訓練し、常備部隊との連携を強めるとしています。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "Naval News"
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "navalnews",
-      "title": "Taiwan Receives First Two MQ-9B SeaGuardian UAVs",
-      "url": "https://www.navalnews.com/naval-news/2026/12/taiwan-receives-first-two-mq-9b-seaguardian-uavs/"
+      "source": "cna",
+      "title": "教召改1年1次連訓4年 國防部：強化戰力銜接",
+      "url": "https://www.cna.com.tw/news/aipl/202612110034.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "cna-tw"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 45.89,
+   "end": 60.63,
+   "category": "military",
+   "label": "軍事 · 北朝鮮",
+   "country": "KP",
+   "countries": [
+    "KP"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "missile"
+   },
+   "headline": "北朝鮮が2日連続でミサイル発射",
+   "lines": [
+    {
+     "start": 45.89,
+     "sub": "",
+     "text": "韓国の聯合ニュースは、北朝鮮が2日連続で日本海に向けて短距離弾道ミサイルを複数発発射したと伝えました。"
+    },
+    {
+     "start": 53.24,
+     "sub": "",
+     "text": "北朝鮮の指導者の妹のキム・ヨジョン氏は、アメリカと韓国は非核化を求めたことで高い代償を払うことになると警告しました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "NK News"
+    ],
+    "items": [
+     {
+      "source": "nknews",
+      "title": "Kim Yo Jong blasts US-ROK nuclear talks, reaffirms North Korea’s nuclear status",
+      "url": "https://www.nknews.org/2026/12/kim-yo-jong-blasts-us-rok-nuclear-talks-reaffirms-north-koreas-nuclear-status/"
      }
     ]
    },
    "debug": {
     "rank": 4,
     "families": [
-     "navalnews"
+     "nknews"
     ],
-    "notes": [
-     "読みの表に無い英字: MQ-"
-    ],
+    "notes": [],
     "tries": [],
     "numberConflicts": []
    }
   },
   {
-   "start": 46.95,
-   "end": 59.97,
+   "start": 61.53,
+   "end": 71.62,
    "category": "military",
    "label": "軍事 · 北朝鮮",
    "country": "KP",
    "countries": [
-    "KP",
-    "JP"
+    "KP"
    ],
-   "place": {
-    "name": "平壌",
-    "lon": 125.75,
-    "lat": 39.02
-   },
+   "place": null,
    "anim": {
-    "kind": "missile"
+    "kind": "none"
    },
-   "headline": "北朝鮮 2日連続で弾道ミサイル",
+   "headline": "IAEA事務局長 北朝鮮の核は100発近く",
    "lines": [
     {
-     "start": 46.95,
+     "start": 61.53,
      "sub": "",
-     "text": "韓国軍は、北朝鮮が10日、平壌周辺から日本海に向けて短距離弾道ミサイルを複数発射したと発表しました。"
+     "text": "IAEAのグロッシ事務局長は、北朝鮮の核兵器の保有数が100発に近づいていると述べました。"
     },
     {
-     "start": 54.68,
+     "start": 67.89,
      "sub": "",
-     "text": "日本の防衛省は少なくとも2発と発表し、北朝鮮は9日にも発射していました。"
+     "text": "また、7回目の核実験はいつでも可能だと指摘しました。"
     }
    ],
    "sources": {
-    "count": 15,
-    "countries": 9,
+    "count": 2,
+    "countries": 1,
     "names": [
-     "ザ・ディプロマット",
-     "ザ・ヒンドゥー 国際",
-     "日本放送協会 国際"
+     "朝鮮日報 政治",
+     "聯合ニュース 北朝鮮"
     ],
     "items": [
      {
-      "source": "thediplomat",
-      "title": "North Korea Fires Ballistic Missiles a Week After Kim’s China Trip",
-      "url": "https://thediplomat.com/2026/12/north-korea-fires-ballistic-missiles-a-week-after-kims-china-trip/"
+      "source": "chosun",
+      "title": "IAEA 총장 “北 핵무기 100기 근접… 언제든 7차 핵실험 가능”",
+      "url": "https://www.chosun.com/politics/diplomacy-defense/2026/12/12/SXEOOGH3QFA4RG2TXVYWVST3WY/"
      },
      {
-      "source": "thehindu",
-      "title": "North Korea fires ballistic missiles into sea for second straight day",
-      "url": "https://www.thehindu.com/news/international/north-korea-fires-ballistic-missiles-into-sea-for-second-straight-day/article71799482.ece"
-     },
-     {
-      "source": "nhk",
-      "title": "北朝鮮 少なくとも2発の弾道ミサイル発射 被害確認なし 防衛省",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261210de89623"
-     },
-     {
-      "source": "newtalk",
-      "title": "北韓連兩日發射短程彈道飛彈 日方指至少兩枚落入日本海",
-      "url": "https://newtalk.tw/news/view/2026-12-10/1076416"
-     },
-     {
-      "source": "asahi",
-      "title": "北朝鮮が日本海に向け飛翔体 弾道ミサイルなら2日連続 韓国軍",
-      "url": "http://www.asahi.com/articles/ASVDB2GF2VDBUHBI014M.html?ref=rss"
-     },
-     {
-      "source": "japantimes",
-      "title": "North Korea fires ballistic missiles for second straight day, Seoul says",
-      "url": "https://www.japantimes.co.jp/news/2026/12/10/asia-pacific/politics/north-korea-missiles-seoul-military/"
+      "source": "yna-nk-ko",
+      "title": "IAEA 사무총장 \"北 핵무기 100기 근접…언제든 7차 핵실험 준비\"",
+      "url": "https://www.yna.co.kr/view/AKR20261211022500504"
      }
     ]
    },
    "debug": {
     "rank": 5,
     "families": [
-     "aj",
-     "asahi",
      "chosun",
-     "japantimes",
-     "jiji",
-     "mainichi",
-     "newtalk",
-     "nhk",
-     "nknews",
-     "ru-state",
-     "scmp",
-     "straitstimes",
-     "thediplomat",
-     "thehindu",
      "yonhap"
     ],
     "notes": [],
@@ -357,53 +332,86 @@
    }
   },
   {
-   "start": 60.87,
-   "end": 71.21,
+   "start": 72.52,
+   "end": 85.13,
    "category": "military",
    "label": "軍事 · 日本",
    "country": "JP",
    "countries": [
-    "JP"
+    "JP",
+    "RU"
    ],
    "place": {
     "name": "上富良野",
-    "lon": 142.46,
-    "lat": 43.46
+    "lon": 142.47,
+    "lat": 43.45
    },
    "anim": {
-    "kind": "none"
+    "kind": "alert"
    },
-   "headline": "陸自 高速滑空弾を北海道に配備",
+   "headline": "日本が北海道に長射程ミサイル配備",
    "lines": [
     {
-     "start": 60.87,
+     "start": 72.52,
      "sub": "",
-     "text": "日本は、北海道の上富良野駐屯地に、長距離のスタンドオフ能力を担う高速滑空弾を配備しました。"
+     "text": "日本の防衛省は、北海道の上富良野駐屯地で反撃能力を持つ長射程ミサイルの運用を始めたと発表しました。"
     },
     {
-     "start": 67.72,
+     "start": 79.71,
      "sub": "",
-     "text": "新たに編成する90人の部隊が運用を支える予定です。"
+     "text": "ロシアは、この配備は「完全に受け入れられない」とし、対抗措置を取ると表明しています。"
     }
    ],
    "sources": {
-    "count": 1,
-    "countries": 1,
+    "count": 6,
+    "countries": 5,
     "names": [
-     "USNI News"
+     "ザ・ヒンドゥー 国際",
+     "サウスチャイナ・モーニング・ポスト アジア",
+     "中央広播電台"
     ],
     "items": [
      {
-      "source": "usni",
-      "title": "Japan Deploys Long-range Hyper Velocity Weapon Near Russian Islands",
-      "url": "https://news.usni.org/2026/12/10/japan-deploys-long-range-hyper-velocity-weapon-near-russian-islands"
+      "source": "thehindu",
+      "title": "Japan deploys long-range missiles near Russia",
+      "url": "https://www.thehindu.com/news/international/japan-deploys-long-range-missiles-near-russia/article71805430.ece"
+     },
+     {
+      "source": "scmp-asia",
+      "title": "Japan puts long-range missiles in Hokkaido as Russia threatens countermeasures",
+      "url": "https://www.scmp.com/week-asia/politics/article/3377749/japan-puts-long-range-missiles-hokkaido-russia-threatens-countermeasures"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 日本北海道部署長程飛彈 恐加劇與莫斯科緊張情勢",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1056944"
+     },
+     {
+      "source": "cna-intl",
+      "title": "日本北海道部署長程飛彈 恐加劇與莫斯科緊張情勢",
+      "url": "https://www.cna.com.tw/news/aopl/202612110155.aspx"
+     },
+     {
+      "source": "guardian-russia",
+      "title": "Japan deploys long-range missiles near Russia amid rising tensions with Moscow",
+      "url": "https://www.theguardian.com/world/2026/dec/11/japan-deploys-long-range-missiles-near-russia-amid-rising-tensions-with-moscow"
+     },
+     {
+      "source": "straitstimes",
+      "title": "Japan deploys third set of long-range missiles, this time near Russia",
+      "url": "https://www.straitstimes.com/asia/east-asia/japan-deploys-third-set-of-long-range-missiles-this-time-near-russia"
      }
     ]
    },
    "debug": {
     "rank": 6,
     "families": [
-     "usni"
+     "cna-tw",
+     "guardian",
+     "rti",
+     "scmp",
+     "straitstimes",
+     "thehindu"
     ],
     "notes": [],
     "tries": [],
@@ -411,159 +419,51 @@
    }
   },
   {
-   "start": 72.11,
-   "end": 86.14,
-   "category": "conflict",
-   "label": "紛争 · ロシア",
+   "start": 86.03,
+   "end": 99.47,
+   "category": "military",
+   "label": "軍事 · ロシア",
    "country": "RU",
    "countries": [
     "RU"
    ],
-   "place": {
-    "name": "サロフ",
-    "lon": 43.32,
-    "lat": 54.93
-   },
+   "place": null,
    "anim": {
-    "kind": "strike"
+    "kind": "launch"
    },
-   "headline": "ロシア核施設の爆発 死者6人",
+   "headline": "ロシアが軍事衛星を打ち上げ",
    "lines": [
     {
-     "start": 72.11,
+     "start": 86.03,
      "sub": "",
-     "text": "ロイター通信は、ロシアのサロフにある連邦核センターで12月3日に起きた爆発で、6人が死亡したと報じました。"
+     "text": "モスクワ・タイムズは、ロシアが北部の宇宙基地から軍事衛星を打ち上げたと伝えました。"
     },
     {
-     "start": 79.53,
+     "start": 91.52,
      "sub": "",
-     "text": "ロシア当局は5人と説明しており、死者には国防省向けの実験的なシステムを手がけた科学者2人がいました。"
+     "text": "西側の情報機関は、ロシアが年内に核兵器搭載の衛星を軌道に投入する準備をしていると見ている、との報道がありました。"
     }
    ],
    "sources": {
-    "count": 3,
-    "countries": 3,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "キーウ・インディペンデント",
-     "ジャパンタイムズ",
      "モスクワ・タイムズ"
     ],
     "items": [
      {
-      "source": "kyivindependent",
-      "title": "Scientists developing experimental military technology killed in Russian nuclear plant blast, Reuters reports",
-      "url": "https://kyivindependent.com/scientists-developing-experimental-military-technology-killed-in-russian-nuclear-plant-blast-reuters-reports/"
-     },
-     {
-      "source": "japantimes",
-      "title": "Russian nuclear plant blast killed scientists behind experimental military project: documents",
-      "url": "https://www.japantimes.co.jp/news/2026/12/10/world/russian-nuclear-blast-scientists-killed/"
-     },
-     {
       "source": "moscowtimes",
-      "title": "Russian Nuclear Plant Blast Killed Scientists Behind Experimental Military Project – Reuters",
-      "url": "https://www.themoscowtimes.com/2026/12/10/russian-nuclear-plant-blast-killed-scientists-behind-experimental-military-a812496"
+      "title": "Russia Launches Military Satellites From Northern Spaceport",
+      "url": "https://www.themoscowtimes.com/2026/12/11/russia-launches-military-satellites-from-northern-spaceport-a812508"
      }
     ]
    },
    "debug": {
     "rank": 7,
     "families": [
-     "japantimes",
-     "kyivindependent",
      "moscowtimes"
     ],
     "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 87.04,
-   "end": 100.15,
-   "category": "diplomacy",
-   "label": "外交 · ロシア",
-   "country": "RU",
-   "countries": [
-    "RU",
-    "US"
-   ],
-   "place": {
-    "name": "モスクワ",
-    "lon": 37.62,
-    "lat": 55.75
-   },
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "FBI長官が予告なしにロシア訪問",
-   "lines": [
-    {
-     "start": 87.04,
-     "sub": "",
-     "text": "アメリカのブランチ司法長官は、FBIのパテル長官が最近ロシアを予告なしに訪れたと確認しました。"
-    },
-    {
-     "start": 93.64,
-     "sub": "",
-     "text": "アクシオスはロシア連邦保安庁の長官との会談を報じ、FBI長官の訪ロは2013年以来です。"
-    }
-   ],
-   "sources": {
-    "count": 7,
-    "countries": 5,
-    "names": [
-     "英国公共放送 国際",
-     "アルジャジーラ",
-     "毎日新聞 英語版"
-    ],
-    "items": [
-     {
-      "source": "bbc",
-      "title": "FBI Director Kash Patel made unannounced Russia visit, US confirms",
-      "url": "https://www.bbc.co.uk/news/articles/c9m2jrd2re1lo"
-     },
-     {
-      "source": "aj",
-      "title": "US confirms FBI’s Patel made unannounced trip to Russia",
-      "url": "https://www.aljazeera.com/news/2026/12/10/us-confirms-fbis-patel-made-unannounced-trip-to-russia?traffic_source=rss"
-     },
-     {
-      "source": "mainichi",
-      "title": "FBI Director Kash Patel made unannounced visit to Russia, US attorney general confirms",
-      "url": "https://mainichi.jp/english/articles/20261210/p2g/00m/0in/016000c"
-     },
-     {
-      "source": "japantimes",
-      "title": "FBI director goes to Russia in latest high-level U.S. visit",
-      "url": "https://www.japantimes.co.jp/news/2026/12/10/world/politics/fbi-director-russia-visit/"
-     },
-     {
-      "source": "guardian-russia",
-      "title": "Kash Patel makes unannounced Moscow trip, first by an FBI director since 2013",
-      "url": "https://www.theguardian.com/us-news/2026/dec/09/fbi-director-kash-patel-visit-moscow"
-     },
-     {
-      "source": "ukrinform",
-      "title": "U.S. confirms FBI Director’s visit to Russia",
-      "url": "https://www.ukrinform.net/rubric-polytics/4193649-us-confirms-fbi-directors-visit-to-russia.html"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 8,
-    "families": [
-     "aj",
-     "bbc",
-     "guardian",
-     "japantimes",
-     "mainichi",
-     "ru-state",
-     "ua-state"
-    ],
-    "notes": [
-     "読みの表に無い英字: FBI"
-    ],
     "tries": [],
     "numberConflicts": []
    }
@@ -575,29 +475,28 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.09,
+   "clusterSec": 0.07,
    "scriptSec": 0.1,
-   "audioSec": 34.3,
-   "totalSec": 35.1
+   "audioSec": 33.9,
+   "totalSec": 35.3
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "チュ'ウゴクワ/_シチガツ'、ダントオオ'/ツマナイ'/タイリ_クカ'ン/ダンドオミサ'イルオ、ホト'ンド/ヨコク'/ナ'シニ/タイヘ'エヨオエ/ハッシャ'/シマ'_シタ",
-   "0.1": "オオ_ストラリアセ'エフノ/ブ'ンショニ/ヨルト'、ド'オコクワ/タイリョオ'/ハカイヘ'エキノ/ウンパンシュ'ダンノ/_シケ'ンオ/ウタガッテ'/イマ'_シタ",
-   "1.0": "アメリカリク'グンワ、タイフォンミサ'イルノ/ダイタイオ'、タイヘ'エヨオオ/タントオ'/スル'/シレエ'ブノ/_シタニ'/オイタ'ト/ハッピョオ'/シマ'_シタ",
-   "2.0": "_シュカイコオ'テンデ、エンカ_クソ'オサデ/ウゴ'ク/ニンギョオロ'ボットノ/ヘ'エシガ/ハジ'メテ/テンジ'/サレマ'_シタ",
-   "2.1": "チュウオオ'シャワ、センモン'カガ/ジッセンハ'イビニワ/_スクナ'_クトモ/ゴ'ネンカラ/ジュウ'ネン/カカ'ルト/ブンセキ'/_シテ'/イルト'/_ツタエマ'_シタ",
-   "3.0": "タイワ'ンノ/クウグンワ'/ジュウニガツ'/ヨオカ'、カレンノ'/クウグン'_キチデ、ムジン'_キ/シイガアディ'アン/ニ'キノ/_ヒキワタシ'_シキオ/オコナイマ'_シタ",
-   "3.1": "クウグンワ'/ク'ンレンヤ/セ'エビオ/ツズケ'、ウンヨオノ'/カイシオ'/メザシマ'_ス",
-   "4.0": "カンコク'グンワ、_キタチョオセ'ンガ/トオカ'、ピョンヤンシュ'ウヘンカラ/ニホ'ンカイニ/ムケテ'/タンキョリダンドオミサ'イルオ/_フクスウハ'ッシャ/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "4.1": "ニッポ'ンノ/ボオエエ'ショオワ/_スクナ'_クトモ/ニ'ハ_ツト/ハッピョオ'/シ'、_キタチョオセ'ンワ/ココノカニモ'/ハッシャ'/_シテ'/イマ'_シタ",
-   "5.0": "ニッポ'ンワ、ホッカ'イドオノ/カミフラノチュウトン'チニ、チョオキョ'リノ/_スタンドオフノ'オリョクオ/ニナ'ウ/コオソ_クカックウ'ダンオ/ハ'イビ/シマ'_シタ",
-   "5.1": "ア'ラタニ/ヘンセエ'/スル'/キュウジュウ'ニンノ/ブ'タイガ/ウンヨオオ'/ササエル'/ヨテエデ'_ス",
-   "6.0": "ロイタアツ'ウシンワ、ロ'シアノ/サロ'フニ/ア'ル/レンポオカ_クセ'ンタアデ/ジュウニガツ'/ミッカニ'/オキ'タ/バ_クハツデ'、ロク'ニンガ/シボオ'/_シタ'ト/ホオジマ'_シタ",
-   "6.1": "ロシアト'オキョクワ/ゴ'ニント/セツメエ'/_シテ'/オ'リ、シ'シャニワ/コクボオショオ'ムケノ/ジッケン'テキナ/シ'_ステムオ/テガケ'タ/カガ_クシャ'/_フタリ'ガ/イマ'_シタ",
-   "7.0": "アメリカノ'/ブ'ラン_チ/シホオチョ'オカンワ、エフビイア'イノ/パテルチョ'オカンガ/サイキン'/ロ'シアオ/ヨコク'/ナ'シニ/オトズ'レタト/カクニン'/シマ'_シタ",
-   "7.1": "ア_クシ'オスワ/ロシアレンポオホア'ンチョオノ/チョオカントノ'/カイダンオ'/ホオジ'、エフビイアイチョ'オカンノ/ホ'オロワ/ニセ'ンジュウ/サン'ネン/イ'ライデ_ス",
+   "0.0": "ユウエスエヌアイニュ'ウスニ/ヨルト'、チュ'ウゴクノ/コオクウ'ショオデ/タイカンジュンコオミサ'イルヤ/キョ'_ク/チョオオンソクミサ'イルノ/シンガタガ'/テンジ'/サレマ'_シタ",
+   "0.1": "アメリカ'/タイヘエヨオシレエ'ブワ、チュ'ウゴクノ/グンビカ'_クチョオガ/アメリカノ'/コ'ッカ/アンゼン'/ホショオト'/チ'イキノ/アンテエエノ'/カダイダト'/ノベマ'_シタ",
+   "1.0": "チュウゴクガイコオ'ブワ、シュウキンペエ'/コッカシュ'セキガ/アメリカノ'/マイアミデ'/ヒラ'カレル/ジイニジュウニ'/シュッセ_キ'/スルト'/ハッピョオ'/シマ'_シタ",
+   "1.1": "ニッポンホオソオキョ'オカイワ、トランプダイト'オリョオト/コトシ'/ヨンカイ'メノ/シュノオカ'イダンオ/オコナウ'/ミトオシダト'/_ツタエマ'_シタ",
+   "2.0": "タイワ'ンノ/コク'ボオブワ、ニセ'ン/ニ'ジュウ/ナナ'ネンカラ/ヨビ'ヤクノ/キョオイ_クショ'オシュウオ、ニ'ネンニ/イッ'カイカラ/マイトシ'/イッ'カイニ/アラタメ'ルト/ハッピョオ'/シマ'_シタ",
+   "2.1": "ヘンセエオ'/コテエ'/_シテ'/ヨ'ネン/ツズケテ'/マイカイ'/ジュウヨッカ'カン/ク'ンレン/シ'、ジョオビブ'タイトノ/レンケエオ'/ツヨメ'ルト/_シテ'/イマ'_ス",
+   "3.0": "カ'ンコクノ/レンゴオニュ'ウスワ、_キタチョオセ'ンガ/_フツカ'/レンゾクデ'/ニホ'ンカイニ/ムケテ'/タンキョリダンドオミサ'イルオ/_フクスウ'ハ_ツ/ハッシャ'/_シタ'ト/_ツタエマ'_シタ",
+   "3.1": "_キタチョオセ'ンノ/シドオシャノ'/イモオト'ノ/キムヨ'ジョンシワ、アメリカト'/カ'ンコクワ/_ヒカ_クカオ'/モトメ'タ/コト'デ/タカ'イ/ダイショオオ'/ハラ'ウ/コト'ニ/ナ'ルト/ケエコ_ク'/シマ'_シタ",
+   "4.0": "アイエエイイエエノ'/グロッシジムキョ'_クチョオワ、_キタチョオセ'ンノ/カ_クヘ'エキノ/ホユウ'スウガ/ヒャッ'パツニ/_チカズ'イテ/イルト'/ノベマ'_シタ",
+   "4.1": "マタ'、ナナカイ'メノ/カクジ'ッケンワ/イ'ツデモ/カノオダト'/_シテ_キ'/シマ'_シタ",
+   "5.0": "ニッポ'ンノ/ボオエエ'ショオワ、ホッカ'イドオノ/カミフラノ'/チュウトンチデ'/ハンゲキノ'オリョクオ/モ'_ツ/チョオシャテエミサ'イルノ/ウンヨオオ'/ハジメタ'ト/ハッピョオ'/シマ'_シタ",
+   "5.1": "ロ'シアワ、コノ'/ハ'イビワ/カンゼンニ'/ウケイレラレ'ナイト/シ'、タイコオ'ソチオ/ト'ルト/ヒョオメエ'/_シテ'/イマ'_ス",
+   "6.0": "モ_スクワ'、タ'イムズワ、ロ'シアガ/ホ'クブノ/ウチュウ'_キチカラ/グンジエ'エセエオ/ウチアゲタ'ト/_ツタエマ'_シタ",
+   "6.1": "ニシガワノ'/ジョオホオキ'カンワ、ロ'シアガ/ネ'ンナイニ/カ_クヘエ_キト'オサイノ/エエセエオ'/キドオニ'/トオニュウ'/スル'/ジュ'ンビオ/_シテ'/イルト'/ミ'テ/イル'、トノ'/ホオドオガ'/アリマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
