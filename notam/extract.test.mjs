@@ -124,3 +124,32 @@ test('reports a missing file with its URL and status', async () => {
   files.delete(manifest.file);
   await assert.rejects(fetchSnapshot(site(files).fetcher, ORIGIN), /snapshot-[a-f0-9]{16}\.json: HTTP 404/);
 });
+
+test('carries the daily periods of a warning, its cancelled mark, and the NOTAMs another NOTAM ends', async () => {
+  const {periodsOf, replacedNotams} = await import('./extract.mjs');
+  const day = (d, h, m = 0) => Date.UTC(2026, 11, d, h, m);
+  const two = {id: '琼航警263/2026', text: '琼航警263/26，南海，自12月10日至12月11日，每日1540时至1740时，在以…为中心的圆形区域内进行火箭发射', start: day(10, 7, 40), end: day(11, 9, 40),
+    validityPeriods: [{start: day(10, 7, 40), end: day(10, 9, 40)}, {start: day(11, 7, 40), end: day(11, 9, 40)}],
+    shapes: [{kind: 'circle', points: [[19.5975, 110.9363]], radius: 10000}]};
+  assert.deepEqual(periodsOf(two), [{start_utc: '2026-12-10T07:40:00Z', end_utc: '2026-12-10T09:40:00Z'}, {start_utc: '2026-12-11T07:40:00Z', end_utc: '2026-12-11T09:40:00Z'}]);
+  assert.equal(periodsOf({validityPeriods: [{start: day(14, 5), end: day(14, 11)}]}), null);   // one period: start and end say it
+  assert.equal(periodsOf({validityPeriods: null}), null);
+  const data = {
+    aviation: {items: [
+      {id: 'P6267/26', location: 'RJJJ', text: 'P6267/26 NOTAMC P6201/26\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2804N15815E366\nE)AN AEROSPACE FLIGHT ACTIVITY NOTAM CNL'},
+      {id: 'P5747/26', location: 'RJJJ', text: 'P5747/26 NOTAMR P3998/26\nQ)RJJJ/QRTCA/IV/BO/W/000/999/2530N12516E164'},
+      {id: 'P1/26', location: 'RJJJ', text: 'P1/26 NOTAMN\nE) SEE P6201/26'},
+      {id: 'X9/26', location: 'RJJJ', text: 'P7/26 NOTAMC P8/26'},   // the id and the text disagree: not read
+    ]},
+    maritime: {items: [two, {id: 'NAVPHIL-2026-240', text: 'SULU SEA. HAZARDOUS OPERATIONS, ROCKET DEBRIS', cancelled: true, shapes: []}]},
+  };
+  assert.deepEqual(replacedNotams(data), {
+    'aviation:P6201/26': {by: 'P6267/26', how: 'cancelled', location: 'RJJJ'},
+    'aviation:P3998/26': {by: 'P5747/26', how: 'replaced', location: 'RJJJ'},
+  });
+  const out = launchNotices(data);
+  const warning = out.find(n => n.id === '琼航警263/2026');
+  assert.equal(warning.periods.length, 2);
+  assert.equal(out.find(n => n.id === 'NAVPHIL-2026-240')?.cancelled, true);
+  assert.equal('cancelled' in warning, false);
+});

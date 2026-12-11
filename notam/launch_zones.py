@@ -19,10 +19,10 @@ What is added to the history kept by launches.py:
 from __future__ import annotations
 
 from analysis.links import external  # only an outside publisher's page reaches the site
+from notam import attribution as A
 import re
 from datetime import datetime, timedelta, timezone
 
-HORIZON_DAYS = 30
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 
 # ---------- kinds ----------
@@ -30,8 +30,14 @@ INTERCEPT = re.compile(r"ANTI-?BALLISTIC|DESTRUCTION OF (AN OBJECT|THE ROCKET)",
 DETOUR = re.compile(r"\bQARCH\b|\bALTN\s+RTE\b|\bALTERNATE\s+ROUTE|\bRTE\s+CLSD\b", re.I)
 GROUND_FIRING = re.compile(r"\bFRNG\b")
 RANGE_NAME = re.compile(r"MANEUVERING AREA|MANEUVER AREA|TRAINING AREA|FIRING RANGE|演習場", re.I)
-FALL = re.compile(r"\bSTAGE\s+FALLING|FALLING AREA|FALL AREA OF[\s\S]{0,60}DEBRIS|SPACE DEBRIS|ROCKET DEBRIS|DEBRIS FALL|火箭残骸|残骸坠落|残骸落|落下物", re.I)
+FALL = re.compile(r"\bSTAGE\s+FALLING|FALLING AREA|FALL AREA OF[\s\S]{0,60}DEBRIS|SPACE DEBRIS|ROCKET DEBRIS|DEBRIS FALL"
+                  r"|WRECKAGE (?:FROM|OF) THE ROCKET|ROCKET WRECKAGE|火箭残骸|残骸坠落|残骸落|落下物", re.I)
 ROCKET = re.compile(r"ROCKET LAUNCH|SPACE LAUNCH|LAUNCH VEHICLE|MISSILE LAUNCH|火箭发射|航天发射|发射火箭|ロケット打上げ|ロケット発射", re.I)
+# "ROCKET FIRING" is a launch in the English of China's maritime authorities (the Chinese of the same warning: 火箭发射);
+# elsewhere it is naval gunnery with rockets, which is not a launch.
+MSA_ROCKET = re.compile(r"ROCKET FIRING[\s\S]*MSA CHINA", re.I)
+# rockets of schools and clubs (B6230/26 "SMALL ROCKET LAUNCH ... EDUCATIONAL ROCKETRY ONLY", to 5,000 ft)
+HOBBY = re.compile(r"EDUCATIONAL ROCKETRY|MODEL ROCKET|AMATEUR ROCKET", re.I)
 RELATED = re.compile(r"AEROSPACE\s+(FLIGHT|FLT)\b|航天|火箭", re.I)
 KINDS = {"rocket": "ロケット打上げ", "fall": "落下区域", "related": "打上げ関連", "intercept": "迎撃の備え", "closure": "飛行制限区域"}
 
@@ -41,13 +47,13 @@ def kind_of(text: str) -> str | None:
         return None
     if GROUND_FIRING.search(text) and RANGE_NAME.search(text):
         return None
-    if DETOUR.search(text):
+    if DETOUR.search(text) or HOBBY.search(text):
         return None
     if INTERCEPT.search(text):
         return "intercept"
     if FALL.search(text):
         return "fall"
-    if ROCKET.search(text):
+    if ROCKET.search(text) or MSA_ROCKET.search(text):
         return "rocket"
     if RELATED.search(text):
         return "related"
@@ -71,7 +77,7 @@ def issuer_of(n: dict) -> tuple[str | None, str]:
         return cc, f"{COUNTRY_JA.get(cc, cc or '')}（航空当局 {fir}）" if fir else (COUNTRY_JA.get(cc, "") or "航空当局")
     if nid.startswith("NAVAREA XI"):
         return "JP", "日本（海上保安庁）"
-    if re.match(rf"[{MSA_PROVINCE}]航警", nid) or "MSA CHINA" in text:
+    if re.match(rf"[{MSA_PROVINCE}]航警", nid) or re.search(r"MSA\s*CHINA", text):
         return "CN", "中国（海事局）"
     if nid.startswith("TW-"):
         return "TW", "台湾（漁業署）"
@@ -82,6 +88,9 @@ def issuer_of(n: dict) -> tuple[str | None, str]:
 MON = {m: i for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
 EN_PERIOD = re.compile(r"(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*(?:([A-Z]{3})\s*)?TO\s*(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*([A-Z]{3})")
 CN_PERIOD = re.compile(r"(?:(\d{1,2})月)?(\d{1,2})日(\d{2})(\d{2})时至(?:(?:(\d{1,2})月)?(\d{1,2})日)?(\d{2})(\d{2})时")
+EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*UTC\s*TO\s*(\d{2})(\d{2})\s*UTC\s*DAILY\s*FROM\s*(\d{1,2})\s*TO\s*(\d{1,2})\s*([A-Z]{3})")
+D_FIELD = re.compile(r"\bD\)\s*(?:DAILY|DLY)?\s*(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DAILY|DLY)?\s*(?=E\))")
+E_DAILY = re.compile(r"\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DLY|DAILY)\b")   # in the text: "NOV 14-20 2026, 0130-0501 DLY"
 CANCEL_SELF = re.compile(r"CANCEL THIS MSG\s+(\d{2})(\d{2})(\d{2})Z\s+([A-Z]{3})")
 BJT = timedelta(hours=8)
 
@@ -101,6 +110,15 @@ def _near_year(month: int, day: int, h: int, m: int, ref: datetime, shift=timede
 
 def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
     out = []
+    for m in EN_DAILY.finditer(text):   # "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC": one slot a day
+        h1, n1, h2, n2, d1, d2, mon = m.groups()
+        if mon in MON and int(d1) <= int(d2) <= 31:
+            for d in range(int(d1), int(d2) + 1):
+                a, b = _near_year(MON[mon], d, int(h1), int(n1), ref), _near_year(MON[mon], d, int(h2), int(n2), ref)
+                if a and b:
+                    out.append((a, b if b > a else b + timedelta(days=1)))
+    if out:
+        return out
     for m in EN_PERIOD.finditer(text):
         d1, h1, n1, mon1, d2, h2, n2, mon2 = m.groups()
         a = _near_year(MON.get(mon1 or mon2, 0) or 1, int(d1), int(h1), int(n1), ref) if (mon1 or mon2) in MON else None
@@ -117,6 +135,29 @@ def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
         if a and b and b > a:
             out.append((a, b))
     return out
+
+
+def daily_slots(text: str, start: datetime | None, end: datetime | None) -> list[tuple[datetime, datetime]]:
+    """The slots of a NOTAM in force at the same hours every day ("B) 2612100700 C) 2612131000 D) 0700-1000": four
+    slots; or the hours in the text, "0130-0501 DLY"). None for a schedule with more than one pair of times, which
+    stays one period."""
+    m = D_FIELD.search(text or "") or E_DAILY.search(text or "")
+    if not m or not start or not end or end - start > timedelta(days=62):
+        return []
+    h1, n1, h2, n2 = map(int, m.groups())
+    if h1 > 24 or h2 > 24 or n1 > 59 or n2 > 59:
+        return []
+    out, day = [], start.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
+    while day <= end:
+        a = day + timedelta(hours=h1, minutes=n1)
+        b = day + timedelta(hours=h2, minutes=n2)
+        if b <= a:
+            b += timedelta(days=1)
+        a, b = max(a, start), min(b, end)
+        if b > a:
+            out.append((a, b))
+        day += timedelta(days=1)
+    return out if len(out) > 1 else []
 
 
 def parse_iso(s: str | None) -> datetime | None:
@@ -139,6 +180,15 @@ def stated_site(text: str) -> list[float] | None:
     return [round(a + b / 60 + c / 3600, 4), round(d + e / 60 + f / 3600, 4)]
 
 
+ACTOR = [(re.compile(r"\bBY CHINA\b|CHINA(?:'S)? (?:AERO)?SPACE|\bCAAC\b", re.I), "CN"),
+         (re.compile(r"NORTH KOREA|\bDPRK\b", re.I), "KP")]
+
+
+def actor_of(text: str) -> str | None:
+    """The launching country when the notice names it ("WILL BE CONDUCTED BY CHINA", "DUE TO CHINA SPACE ACTIVITY")."""
+    return next((cc for pat, cc in ACTOR if pat.search(text or "")), None)
+
+
 def normalise(n: dict) -> dict:
     """A copy of a stored notice with its kind, issuer and, when missing, periods read from the text."""
     text = n.get("text", "")
@@ -147,7 +197,8 @@ def normalise(n: dict) -> dict:
     kind = kind_of(text)
     if kind is None and "cn-closure" in (n.get("evidence") or []):
         kind = "closure"   # China's short surface-to-unlimited closure (notam/extract.mjs cnClosure)
-    out = {**n, "kind": kind, "stated_site": stated_site(text), "country": cc, "issuer": issuer, "period_basis": "notam-watch"}
+    out = {**n, "kind": kind, "stated_site": stated_site(text), "country": cc, "issuer": issuer, "period_basis": "notam-watch",
+           "actor": actor_of(text)}
     alternate = bool(re.search(r"\bALTERNATE\b|备用|予備", text))
     if not n.get("start_utc"):
         ps = text_periods(text, ref)
@@ -158,6 +209,12 @@ def normalise(n: dict) -> dict:
                 out["periods"] = [{"start_utc": fmt(a), "end_utc": fmt(b)} for a, b in ps]
         else:
             out["period_basis"] = "none"
+    if not out.get("periods") and n.get("source") == "aviation":
+        ds = daily_slots(text, parse_iso(out.get("start_utc")), parse_iso(out.get("end_utc")))
+        if ds:
+            out["periods"] = [{"start_utc": fmt(a), "end_utc": fmt(b)} for a, b in ds]
+    out["q_only"] = A.q_only(out)
+    out["areas"] = A.areas_of(out)
     if alternate:
         out["alternate"] = True
         c = CANCEL_SELF.search(text)
@@ -179,6 +236,89 @@ def cancelled_keys(notices: list[dict]) -> set[str]:
             out.add(f"maritime:NAVAREA XI {yy}-{num}")
         if re.search(r"\bSUSPENDED\b|\bCANCELLED\b", text):
             out.add(n["key"])
+    return out
+
+
+# ---------- notices that ended early, and the same warning twice ----------
+NOTAM_REF = re.compile(r"^\s*([A-Z]\d{4}/\d{2})\s+NOTAM([CR])\s+([A-Z]\d{4}/\d{2})\b")
+WITHDRAWN_AFTER = timedelta(hours=12)   # two collections or more (they run every 4 to 8 hours)
+
+
+def withdrawn(history: dict) -> tuple[set[str], dict[str, str]]:
+    """Notices that ended before the end they were published with: cancelled or replaced by another NOTAM ("P6152/26
+    NOTAMC P6086/26"), marked cancelled by NOTAM Watch, or gone from NOTAM Watch (which publishes what is in force and
+    what is coming) for WITHDRAWN_AFTER while their end was still ahead. A launch that slips is notified again, and the
+    old notice is taken down this way.
+    Returns (never in force: left out, {key: the time it was last seen} for one that ended while in force)."""
+    notices = history.get("notices") or {}
+    last = parse_iso(history.get("last_retrieved_utc"))
+
+    def same_office(k: str, location) -> bool:
+        # the same NOTAM number is used by more than one office: the two have to be of the same state (the first two
+        # letters of the location: "RJ" Japan, "ZB"/"ZS"/... China by its first letter)
+        mine = str(notices[k].get("location") or notices[k].get("authority") or "")
+        other = str(location or "")
+        return bool(mine and other) and (mine[:2] == other[:2] or (mine[0] == other[0] == "Z" and "ZK" not in (mine[:2], other[:2])))
+
+    ended = {k for k, v in (history.get("replaced") or {}).items() if k in notices and same_office(k, (v or {}).get("location"))}
+    for n in notices.values():
+        m = NOTAM_REF.match(n.get("text", "")) if n.get("source") == "aviation" else None
+        if m and m.group(1) == n.get("id"):
+            k = "aviation:" + m.group(3)
+            if k in notices and same_office(k, n.get("location") or n.get("authority")):
+                ended.add(k)
+        if n.get("cancelled"):
+            ended.add(n["key"])
+    for k, n in notices.items():
+        seen, end = parse_iso(n.get("last_seen_utc")), parse_iso(n.get("end_utc"))
+        if last and seen and end and last - seen > WITHDRAWN_AFTER and end - seen > WITHDRAWN_AFTER:
+            ended.add(k)
+    drop, cut = set(), {}
+    for k in ended:
+        n = notices.get(k)
+        if not n:
+            continue
+        seen, start, end = parse_iso(n.get("last_seen_utc")), parse_iso(n.get("start_utc")), parse_iso(n.get("end_utc"))
+        if seen is None or start is None or seen < start:
+            drop.add(k)
+        elif end is None or seen < end:
+            cut[k] = n["last_seen_utc"]
+    return drop, cut
+
+
+def cut_short(n: dict, at: str) -> dict:
+    """A notice that ended while in force: its end, and its slots, stop at the time it was last seen."""
+    out = {**n, "end_utc": at, "ended_early": True}
+    if n.get("periods"):
+        ps = [{"start_utc": p["start_utc"], "end_utc": min(p["end_utc"], at)} for p in n["periods"] if p["start_utc"] < at]
+        out["periods"] = ps
+        if not ps:
+            out.pop("periods")
+    return out
+
+
+def dedupe(notices: dict[str, dict]) -> dict[str, dict]:
+    """One entry for a warning published twice: under two numbers of the same office ("浙航警1110/2026" and "浙航警1110/26")
+    or in Chinese and English ("琼航警273/26" and "HN265/26"). The same issuing country, the same place (3 km) and the
+    same period. The Chinese original with a drawn area is kept; the other numbers are listed in "also"."""
+    def rank(n):
+        return (any(a["ring"] or a["radius_km"] for a in n.get("areas") or []), "航警" in n["id"], n.get("period_basis") == "notam-watch", len(n["id"]))
+    out: dict[str, dict] = {}
+    groups: list[list[str]] = []
+    for k, n in notices.items():
+        areas = n.get("areas") or []
+        if n.get("source") != "maritime" or not n.get("country") or not areas or not n.get("start_utc"):
+            out[k] = n
+            continue
+        home = next((g for g in groups if all(
+            notices[x]["country"] == n["country"] and notices[x]["start_utc"] == n["start_utc"] and notices[x].get("end_utc") == n.get("end_utc")
+            and A.distance_km(notices[x]["areas"][0]["centre"], areas[0]["centre"]) <= 3 for x in g)), None)
+        (home.append(k) if home else groups.append([k]))
+    for g in groups:
+        g.sort(key=lambda k: rank(notices[k]), reverse=True)
+        first = notices[g[0]]
+        also = sorted({notices[k]["id"] for k in g[1:]} - {first["id"]})
+        out[g[0]] = {**first, **({"also": also} if also else {})}
     return out
 
 
@@ -207,6 +347,8 @@ SITE_VEHICLES = {
 def orbit_hint(inclination: float | None) -> str | None:
     if inclination is None:
         return None
+    if inclination > 105:
+        return None   # a launch towards the west: not a bearing to orbit
     if inclination >= 95:
         return "太陽同期軌道"
     if inclination >= 80:
@@ -231,104 +373,11 @@ def rocket_ja(name: str | None) -> str | None:
     return name
 
 
-def vehicle_of(ev: dict) -> dict | None:
-    rec = ev.get("recorded_launches") or []
-    if rec:
-        r = rec[0]
-        return {"basis": "ll2", "name": rocket_ja(r.get("rocket")), "rocket_ll2": r.get("rocket"), "mission": r.get("name"), "orbit": r.get("orbit"),
-                "status": r.get("status"), "net_utc": r.get("net_utc"), "pad": r.get("pad")}
-    site = ev.get("site")
-    if not site or site not in SITE_VEHICLES:
-        return None
-    return {"basis": "site", "candidates": [{"name": a, "orbit": b} for a, b in SITE_VEHICLES[site]]}
-
-
 # ---------- zones.json ----------
-def _window(e: dict) -> tuple[datetime, datetime]:
-    f = "%Y-%m-%dT%H:%MZ"
-    return (datetime.strptime(e["window_start_utc"], f).replace(tzinfo=timezone.utc),
-            datetime.strptime(e["window_end_utc"], f).replace(tzinfo=timezone.utc))
-
-
-def _mission(e: dict) -> str | None:
-    rec = e.get("recorded_launches") or []
-    return rec[0].get("name") if rec else None
-
-
-def _kinds(e: dict, notices: dict[str, dict]) -> frozenset:
-    return frozenset(notices[k].get("kind") for k in e["notices"])
-
-
-def merge_attempts(events: list[dict], notices: dict[str, dict]) -> list[dict]:
-    """One launch, one entry. A launch put off day after day is notified again for each attempt (済州沖 11/10, 11/11,
-    11/13, each with reserve days to 11/30); these are the same launch when the site is the same, the windows overlap and
-    the launch schedule does not name two different launches. Notices with no site are one entry when they are of the
-    same kinds over the same window (interception airspace: over overlapping windows)."""
-    out: list[dict] = []
-    for e in sorted(events, key=lambda x: x["window_start_utc"]):
-        a, b = _window(e)
-        for g in out:
-            ga, gb = _window(g)
-            if a > gb or b < ga:
-                continue
-            if e.get("site") and g.get("site"):
-                m1, m2 = _mission(e), _mission(g)
-                same = e["site"] == g["site"] and not (m1 and m2 and m1 != m2)
-            elif not e.get("site") and not g.get("site"):
-                k = _kinds(e, notices)
-                same = k == _kinds(g, notices) and (k == {"intercept"} or (a, b) == (ga, gb))
-            else:
-                same = False
-            if same:
-                g["notices"] = g["notices"] + [k for k in e["notices"] if k not in g["notices"]]
-                g["areas"] = g.get("areas", []) + e.get("areas", [])
-                g["window_start_utc"] = min(g["window_start_utc"], e["window_start_utc"])
-                g["window_end_utc"] = max(g["window_end_utc"], e["window_end_utc"])
-                if not g.get("recorded_launches") and e.get("recorded_launches"):
-                    g["recorded_launches"] = e["recorded_launches"]
-                for k in ("azimuth_deg", "inclination_deg", "bearing_spread_deg", "distance_km"):
-                    if k not in g and k in e:
-                        g[k] = e[k]
-                break
-        else:
-            out.append(dict(e))
-    return out
-
-
-def build(events: list[dict], notices: dict[str, dict], sites: dict, now: datetime, ll2: list[dict] | None = None) -> dict:
-    """Launches in force at `now` or starting within HORIZON_DAYS, each with its notices."""
-    horizon = now + timedelta(days=HORIZON_DAYS)
-    out = []
-    live = [e for e in events if _window(e)[1] >= now and _window(e)[0] <= horizon]
-    for e in merge_attempts(live, notices):
-        ns = []
-        for k in e["notices"]:
-            n = notices[k]
-            polys = [s["points"] for s in n.get("shapes", []) if s.get("kind") == "polygon" and len(s.get("points", [])) >= 3]
-            ns.append({"key": k, "id": n["id"], "dataset": n["source"], "kind": n["kind"], "issuer": n["issuer"],
-                       "country": n["country"], "start_utc": n["start_utc"], "end_utc": n["end_utc"],
-                       "period_basis": n["period_basis"], **({"periods": n["periods"]} if n.get("periods") else {}),
-                       **({"alternate": True} if n.get("alternate") else {}), "polygons": polys,
-                       "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", ""),
-                       "url": external(n.get("url")), "location": n.get("location")})
-        site = None
-        if e.get("method") in ("stated", "touching"):
-            site = {"name": e.get("site") or "告知に記載の座標", "lat": e["site_latlon"][0], "lon": e["site_latlon"][1],
-                    "country": e.get("country"), "method": "stated",
-                    **{k: e[k] for k in ("azimuth_deg", "inclination_deg") if k in e}}
-        elif e.get("site") and e.get("method") in ("aligned", "nearest-only"):
-            lat, lon, cc = sites[e["site"]]
-            site = {"name": e["site"], "lat": lat, "lon": lon, "country": cc, "method": e["method"],
-                    **{k: e[k] for k in ("azimuth_deg", "bearing_spread_deg", "inclination_deg", "distance_km") if k in e}}
-        out.append({
-            "id": f"{e['window_start_utc']}:{(site or {}).get('name') or '+'.join(sorted({str(n['kind']) for n in ns}))}",
-            "window_start_utc": e["window_start_utc"], "window_end_utc": e["window_end_utc"],
-            "site": site, "orbit": orbit_hint(e.get("inclination_deg")), "vehicle": vehicle_of(e), "notices": ns,
-        })
-    out.sort(key=lambda x: x["window_start_utc"])
-    return {"generated_utc": now.strftime(ISO), "horizon_days": HORIZON_DAYS, "kinds": KINDS, "events": out,
-            # launches first (the 区域 screen from 2026-11-23); "events" stays for the screen published before it
-            "launch_horizon_days": LAUNCH_HORIZON_DAYS, "launches": build_launches(ll2 or [], events, notices, sites, now)}
+def build(notices: dict[str, dict], sites: dict, now: datetime, ll2: list[dict] | None = None, att: dict | None = None) -> dict:
+    """zones.json: the launches of the 区域 screen at `now`."""
+    return {"generated_utc": now.strftime(ISO), "kinds": KINDS, "launch_horizon_days": LAUNCH_HORIZON_DAYS,
+            "launches": build_launches(ll2 or [], notices, sites, now, att)}
 
 
 # ---------- launches first (owner, 2026-11-23) ----------
@@ -352,28 +401,7 @@ def _t(s: str | None) -> datetime | None:
     return datetime.fromisoformat(s).astimezone(timezone.utc)
 
 
-def _distance_km(a, b) -> float:
-    import math
-    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
-    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
-    return 2 * 6371.0 * math.asin(math.sqrt(h))
-
-
-def site_of(lat, lon, sites: dict) -> str | None:
-    """The known site within 300 km of a pad."""
-    if lat is None or lon is None:
-        return None
-    best = min(((n, _distance_km((lat, lon), v[:2])) for n, v in sites.items()), key=lambda x: x[1])
-    return best[0] if best[1] <= 300 else None
-
-
-def slots_of(n: dict) -> list[tuple[datetime, datetime]]:
-    ps = [(_t(p["start_utc"]), _t(p["end_utc"])) for p in n.get("periods") or []]
-    ps = [p for p in ps if p[0] and p[1]]
-    if not ps and _t(n.get("start_utc")):
-        a = _t(n["start_utc"])
-        ps = [(a, _t(n.get("end_utc")) or a + timedelta(hours=6))]
-    return sorted(ps)
+slots_of = A.slots_of
 
 
 def slot_for(n: dict, net: datetime | None) -> tuple[tuple[datetime, datetime] | None, int]:
@@ -402,101 +430,59 @@ def estimated_window(slots: list[tuple[datetime, datetime]]) -> tuple[datetime, 
     return (a, b) if a < b else None
 
 
-ALONG_DEG = 8.0
-
-
-def _bearing(a, b) -> float:
-    import math
-    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
-    y = math.sin(lo2 - lo1) * math.cos(la2)
-    x = math.cos(la1) * math.sin(la2) - math.sin(la1) * math.cos(la2) * math.cos(lo2 - lo1)
-    return (math.degrees(math.atan2(y, x)) + 360) % 360
-
-
-def _circular_mean(angles: list[float]) -> float:
-    import math
-    return (math.degrees(math.atan2(sum(math.sin(math.radians(a)) for a in angles), sum(math.cos(math.radians(a)) for a in angles))) + 360) % 360
-
-
-def _event_matches(e: dict, pad, site: str | None, net: datetime | None, sites: dict) -> bool:
-    if e.get("intercept") or net is None:
-        return False
-    a, b = _window(e)
-    if not (a - SLACK <= net <= b + SLACK):
-        return False
-    if e.get("method") in ("stated", "touching"):
-        return _distance_km(pad, tuple(e["site_latlon"])) <= 300
-    if e.get("method") == "aligned":
-        return site is not None and e.get("site") == site
-    if e.get("method") == "nearest-only":
-        return site is not None and e.get("site") == site
-    return bool(e.get("areas")) and _distance_km(pad, tuple(e["areas"][0])) <= 1500
-
-
-def _notice_out(k: str, n: dict, net: datetime | None, candidate: bool) -> dict:
+def _notice_out(k: str, n: dict, net: datetime | None, candidate: bool, fit: dict | None = None) -> dict:
     slot, reserve = slot_for(n, net)
-    polys = [s["points"] for s in n.get("shapes", []) if s.get("kind") == "polygon" and len(s.get("points", [])) >= 3]
+    other_day = bool(fit and fit.get("other_day"))
+    if other_day:   # in force on another day at the launch's time of day: its own slot is shown
+        slot, reserve = fit["slot"], max(0, len(slots_of(n)) - 1)
+    polys = [r for a in n.get("areas") or [] for r in a["parts"]]
     long_ = bool(slot) and slot[1] - slot[0] > LONG_SLOT
+    place = (fit or {}).get("place") or {}
     return {"key": k, "id": n["id"], "dataset": n["source"], "kind": n["kind"], "kind_ja": KINDS.get(n["kind"] or "", ""),
             "issuer": n["issuer"], "country": n["country"], "start_utc": n["start_utc"], "end_utc": n["end_utc"],
             "slot_start_utc": fmt(slot[0]) if slot else None, "slot_end_utc": fmt(slot[1]) if slot else None,
-            "role": "long" if long_ else ("main" if slot else "unknown"), "reserve_slots": reserve,
-            **({"candidate": True} if candidate else {}), "polygons": polys,
+            "role": "other_day" if other_day else ("long" if long_ else ("main" if slot else "unknown")), "reserve_slots": reserve,
+            **({"candidate": True} if candidate else {}), **({"also": n["also"]} if n.get("also") else {}),
+            # how the notice was tied to the launch: on the pad, or downrange (with the angle between the long side of
+            # the area and the direction of flight, when the area has a long side)
+            **({"place": "pad" if place.get("pad") and not place.get("bearings") else "track"} if fit else {}),
+            **({"axis_gap_deg": round(place["axis"], 1)} if place.get("axis") is not None else {}),
+            "polygons": polys,
             "circles": [s for s in n.get("shapes", []) if s.get("kind") == "circle"], "text": n.get("text", ""),
             # the publisher's page of the notice (FAA NOTAM Search for aviation) and, for aviation, the FIR of field A
             "url": external(n.get("url")), "location": n.get("location")}
 
 
-def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict], sites: dict, now: datetime) -> list[dict]:
+def _track(pad, azimuth: float | None) -> dict:
+    return {"azimuth_deg": round(azimuth, 1), "inclination_deg": A.inclination(pad[0], azimuth)} if azimuth is not None else {}
+
+
+def build_launches(ll2: list[dict], notices: dict[str, dict], sites: dict, now: datetime, att: dict | None = None) -> list[dict]:
+    """The launches of the 区域 screen. Which notice belongs to which launch is decided in notam/attribution.py; this
+    decides which launches are listed at `now` and writes them out."""
     horizon = now + timedelta(days=LAUNCH_HORIZON_DAYS)
-    rows = []
-    for r in ll2:
-        net, lat, lon = _t(r.get("net_utc")), r.get("lat"), r.get("lon")
-        if net is None or lat is None or not (-10 <= lat <= 60 and 90 <= lon <= 160):
-            continue
+    att = att or A.attribute(notices, ll2, sites, now, DONE)
+    out = []
+    for row in att["rows"]:
+        r, net, pad = row["r"], row["net"], row["pad"]
         if r.get("status") in DONE or net > horizon or net < now - timedelta(days=2):
             continue
-        rows.append((r, net, (lat, lon), site_of(lat, lon, sites)))
-    live = [e for e in events if not e.get("intercept") and _window(e)[1] >= now and _window(e)[0] <= horizon]
-    hits = {i: [j for j, (_, net, pad, site) in enumerate(rows) if _event_matches(e, pad, site, net, sites)] for i, e in enumerate(live)}
-    # Downrange areas published on their own (a Philippine NOTAM for the debris of a 西昌 launch): an event no launch took
-    # yet joins a launch when one of its notice slots holds the launch time and its areas lie on the launch's line from
-    # the pad (within ALONG_DEG of the bearing of the areas already matched), at most 4,500 km away.
-    for j, (_, net, pad, site) in enumerate(rows):
-        mine = [i for i, js in hits.items() if j in js]
-        if not mine or net is None:
-            continue
-        line = [_bearing(pad, tuple(a)) for i in mine for a in live[i].get("areas", []) if _distance_km(pad, tuple(a)) >= 100]
-        if not line:
-            continue
-        az = _circular_mean(line)
-        for i, e in enumerate(live):
-            if hits[i] or not e.get("areas"):
-                continue
-            if not any(_holds(slot_for(notices[k], net)[0], net) for k in e["notices"] if k in notices):
-                continue
-            if all(_distance_km(pad, tuple(a)) <= 4500 and abs((_bearing(pad, tuple(a)) - az + 180) % 360 - 180) <= ALONG_DEG for a in e["areas"]):
-                hits[i] = [j]
-    out = []
-    for j, (r, net, pad, site) in enumerate(rows):
-        evs = [i for i, js in hits.items() if j in js]
+        site = row["site"]
         ns, short = [], []
-        for i in evs:
-            for k in live[i]["notices"]:
-                if k not in notices:
-                    continue
-                slot = slot_for(notices[k], net)[0]
-                if slot and slot[1] - slot[0] <= LONG_SLOT and _holds(slot, net):
-                    short.append(slot)
-                if (_t(notices[k].get("end_utc")) or now) >= now and not any(x["key"] == k for x in ns):
-                    ns.append(_notice_out(k, notices[k], net, len(hits[i]) > 1))
+        for k, f in sorted(row["notices"].items(), key=lambda kf: (bool(kf[1].get("other_day")), slots_of(notices[kf[0]])[0][0])):
+            n = notices[k]
+            slot = None if f.get("other_day") else slot_for(n, net)[0]
+            if slot and slot[1] - slot[0] <= LONG_SLOT and _holds(slot, net):
+                short.append(slot)
+            if (_t(n.get("end_utc")) or now) >= now:
+                ns.append(_notice_out(k, n, net, bool(f.get("candidate")), f))
         if site in INLAND and not ns:
             continue
         # a launch already past with no notice still in force is over (its result is not in the record yet)
         if net < now and not any((_t(x["end_utc"]) or net) >= now for x in ns):
             continue
         # the window: the short slots that hold the launch time (a notice for another day does not cut it to nothing)
-        held = [(_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]]
+        held = [(_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"] and x["role"] != "other_day"]
         win = estimated_window([p for p in held if _holds(p, net)] or held)
         # the short slots that held the launch time have all closed (expired ones included) and the schedule's time is past:
         # the attempt is over, even while a long notice still covers its reserve days (a slip brings new day notices)
@@ -507,31 +493,57 @@ def build_launches(ll2: list[dict], events: list[dict], notices: dict[str, dict]
             "provider": r.get("provider"), "status": r.get("status"), "net_utc": fmt(net),
             "window_start_utc": r.get("window_start_utc"), "window_end_utc": r.get("window_end_utc"),
             "orbit": r.get("orbit"), "mission_type": r.get("mission_type"), "url": r.get("url"), "slug": r.get("slug"),
-            "site": {"name": site or r.get("location"), "lat": pad[0], "lon": pad[1], "country": sites[site][2] if site else r.get("country"),
-                     "inland": site in INLAND, "pad": r.get("pad")},
+            "site": {"name": site or r.get("location"), "lat": pad[0], "lon": pad[1], "country": row["country"] or r.get("country"),
+                     "inland": site in INLAND, "pad": r.get("pad"), "method": "schedule"},
+            **_track(pad, row["azimuth"]),
             "estimated_window": {"start_utc": fmt(win[0]), "end_utc": fmt(win[1])} if win else None,
             "notice_state": "matched" if ns else "waiting", "notices": ns,
         })
-    # launches seen only in the notices: a known site lines up with the areas (or the notice states the site)
-    for i, e in enumerate(live):
-        if hits[i] or e.get("method") not in ("aligned", "stated", "touching") or not e.get("site"):
+    # launches seen only in the notices: the group's site when it can be told, no site when it cannot
+    for g in att["groups"]:
+        a, b = g["window"]
+        if b < now or a > horizon:
             continue
-        lat, lon, cc = sites[e["site"]]
-        ns = [_notice_out(k, notices[k], None, False) for k in e["notices"] if k in notices]
-        a, b = _window(e)
-        win = estimated_window([(_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]])
+        ns = [_notice_out(k, notices[k], None, False, None) for k in g["notices"] if (_t(notices[k].get("end_utc")) or now) >= now]
+        if not ns:
+            continue
         # every slot of a day or less has closed: the attempt is over, even while a long notice still covers its reserve days
         # or a warning of a day and more (a 36-hour 粤航警 grouped with a 30-minute closure) is still in force
-        short = [p for p in ((_t(x["slot_start_utc"]), _t(x["slot_end_utc"])) for x in ns if x["slot_start_utc"]) if p[1] - p[0] <= DAY_SLOT]
+        short = sorted(p for k in g["notices"] for p in slots_of(notices[k]) if p[1] - p[0] <= DAY_SLOT)
         if short and max(p[1] for p in short) < now:
             continue
+        # the attempt ahead: the first slots still open, and the slots that overlap them (earlier days are past attempts)
+        # (the launching country's own notices and those that give the launch point set the day, when there are any)
+        own = sorted(p for k in g["notices"] for p in slots_of(notices[k]) if p[1] - p[0] <= DAY_SLOT and p[1] >= now
+                     and (A.launch_point(notices[k]) or (g["country"] and notices[k].get("country") == g["country"])))
+        ahead = [p for p in short if p[1] >= now]
+        lead = own[0] if own else (ahead[0] if ahead else None)
+        first = [p for p in ahead if p[0] <= lead[1] and lead[0] <= p[1]] if lead else []
+        win = estimated_window(first)
+        start = (first[0][0] if first else a)
+        if start > horizon:
+            continue
+        for x in ns:   # each notice shows its slot of that attempt; a notice of other days only is marked so
+            mine = [p for p in slots_of(notices[x["key"]]) if first and p[1] - p[0] <= DAY_SLOT and p[0] <= first[-1][1] and first[0][0] <= p[1]]
+            if mine:
+                x.update(slot_start_utc=fmt(mine[0][0]), slot_end_utc=fmt(mine[0][1]), role="main",
+                         reserve_slots=max(0, len(slots_of(notices[x["key"]])) - 1))
+            elif first and x["role"] != "long" and x["slot_start_utc"]:
+                x["role"] = "other_day"
+        pad, name = g["pad"], g["site"]
+        site = None
+        if pad:
+            site = {"name": name or "告知に記載の座標", "lat": pad[0], "lon": pad[1], "country": g["country"],
+                    "inland": name in INLAND, "pad": None, "method": g["method"]}
         out.append({
-            "id": f"notice:{e['window_start_utc']}:{e['site']}", "basis": "notices", "name": None, "rocket": None, "rocket_ja": None,
-            "provider": None, "status": None, "net_utc": None, "window_start_utc": fmt(a), "window_end_utc": fmt(b),
-            "orbit": orbit_hint(e.get("inclination_deg")), "mission_type": None, "url": None, "slug": None,
-            "site": {"name": e["site"], "lat": lat, "lon": lon, "country": cc, "inland": e["site"] in INLAND, "pad": None},
-            **{k: e[k] for k in ("azimuth_deg", "inclination_deg") if k in e},
-            "vehicle_candidates": [{"name": a_, "orbit": b_} for a_, b_ in SITE_VEHICLES.get(e["site"], [])],
+            "id": f"notice:{start.strftime('%Y-%m-%dT%H:%MZ')}:{name or ('stated' if pad else 'unknown:' + ns[0]['id'])}",
+            "basis": "notices", "name": None,
+            "rocket": None, "rocket_ja": None, "provider": None, "status": None, "net_utc": None,
+            "window_start_utc": fmt(start), "window_end_utc": fmt(b),
+            "orbit": orbit_hint(g["inclination"]), "mission_type": None, "url": None, "slug": None,
+            "site": site, **(_track(pad, g["azimuth"]) if pad else {}),
+            **({"site_candidates": g["site_candidates"]} if g["site_candidates"] else {}),
+            "vehicle_candidates": [{"name": a_, "orbit": b_} for a_, b_ in SITE_VEHICLES.get(name or "", [])],
             "estimated_window": {"start_utc": fmt(win[0]), "end_utc": fmt(win[1])} if win else None,
             "notice_state": "matched", "notices": ns,
         })

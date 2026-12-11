@@ -66,6 +66,28 @@ export function sourceUrl(item, source) {
   return source === 'aviation' ? FAA_SEARCH : null;
 }
 
+/** The times a maritime warning is in force when it names several (NOTAM Watch validityPeriods: "每日1540时至1740时" over two
+ * days is two periods); none for a single period, which start_utc / end_utc already give. */
+export function periodsOf(item) {
+  const list = (Array.isArray(item?.validityPeriods) ? item.validityPeriods : [])
+    .filter(p => Number.isFinite(p?.start) && Number.isFinite(p?.end) && p.end > p.start)
+    .map(p => ({start_utc: iso(p.start), end_utc: iso(p.end)}));
+  return list.length > 1 ? list : null;
+}
+
+/** NOTAMs that another NOTAM cancels or replaces ("P6152/26 NOTAMC P6086/26", "P5747/26 NOTAMR P3998/26"), from every
+ * aviation item of the snapshot: {key of the old NOTAM: {by: the one that ends it, how, location: where that one was issued}}. The cancelling NOTAM is often not
+ * about a launch in its own words ("NEW NOTAM TO FLW"), so this is read from all items, not only the launch notices. */
+export function replacedNotams(data) {
+  const out = {};
+  for (const item of data?.aviation?.items ?? []) {
+    const m = /^\s*([A-Z]\d{4}\/\d{2})\s+NOTAM([CR])\s+([A-Z]\d{4}\/\d{2})\b/.exec(String(item?.text ?? ''));
+    // the same number is used by more than one office (A6150/26 of 中国 and of another state): keep where it was issued
+    if (m && m[1] === item.id) out[`aviation:${m[3]}`] = {by: m[1], how: m[2] === 'C' ? 'cancelled' : 'replaced', location: item.location ?? null};
+  }
+  return out;
+}
+
 export function launchNotices(data) {
   const out = [];
   for (const [source, classify] of [['aviation', classifyAviationActivity], ['maritime', classifyMaritimeActivity]]) {
@@ -79,6 +101,8 @@ export function launchNotices(data) {
         authority: item.location ?? item.source ?? item.sourceId ?? null,
         url: sourceUrl(item, source), location: item.location ?? null,
         start_utc: iso(item.start), end_utc: iso(item.end),
+        ...(periodsOf(item) ? {periods: periodsOf(item)} : {}),
+        ...(item.cancelled === true ? {cancelled: true} : {}),
         evidence: evidence.filter(e => e.tag === 'launch').map(e => e.matched),
         shapes: shapes(item.shapes),
         text: String(item.text ?? '').slice(0, 1500),
@@ -93,7 +117,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const {data, file, builtAt, via} = await snapshot(input);
     const notices = launchNotices(data);
-    await writeFile(out, JSON.stringify({snapshot: file, snapshot_built: builtAt, retrieved_utc: iso(Date.now()), notices}) + '\n');
+    await writeFile(out, JSON.stringify({snapshot: file, snapshot_built: builtAt, retrieved_utc: iso(Date.now()), notices,
+      replaced: replacedNotams(data)}) + '\n');
     console.log(`::notice::launch notices: ${notices.length} from ${file} (${via})`);
   } catch (error) {
     // Without this the runner only reports "exit code 1" and the reason stays in the log.

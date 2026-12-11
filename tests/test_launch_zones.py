@@ -18,6 +18,21 @@ class Kinds(unittest.TestCase):
     def test_not_launches(self):
         self.assertIsNone(Z.kind_of("E)FRNG:\nWEAPON: MISSILE\n(HOKKAIDODAI MANEUVERING AREA SHIMAMATSU)"))
         self.assertIsNone(Z.kind_of("E)ALTN RTE ARE ESTABLISHED DUE TO AN AEROSPACE FLIGHT ACTIVITY."))
+        self.assertIsNone(Z.kind_of("E) SMALL ROCKET LAUNCH ACT WILL TAKE PLACE WI: 5NM RADIUS\nRMK: EDUCATIONAL ROCKETRY ONLY."))
+        self.assertIsNone(Z.kind_of("NORTH PACIFIC, NANPO SHOTO.\nROCKET FIRING. 062100Z TO 070800Z DEC"))   # gunnery
+
+    def test_the_english_of_china_s_maritime_warnings(self):
+        self.assertEqual(Z.kind_of("HN265/26 SOUTH CHINA SEA WRECKAGE FROM THE ROCKET WILL FALL IN AREA BOUNDED BY"), "fall")
+        self.assertEqual(Z.kind_of("HN255/26 SOUTH CHINA SEA .ROCKET FIRING IN AREA WITHIN 5.4 SEA MILES RADIUS OF 19-35.85N 110-56.18E "
+                                   "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC. ENTERING PROHIBITED. HAINAN MSA CHINA."), "rocket")
+        n = {"id": "ZJ385/2026", "source": "maritime", "text": "ZJ385/26 EAST CHINA SEA WRECKAGE FROM THE ROCKET ... ZHEJIANG\u3000 MSA\u3000CHINA."}
+        self.assertEqual(Z.issuer_of(n)[0], "CN")
+
+    def test_the_actor_a_notice_names(self):
+        self.assertEqual(Z.actor_of("SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA."), "CN")
+        self.assertEqual(Z.actor_of("TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY"), "CN")
+        self.assertEqual(Z.actor_of("ROCKET EXPECTED TO BE LAUNCHED FROM NORTH KOREA"), "KP")
+        self.assertIsNone(Z.actor_of("DUE TO AN AEROSPACE FLIGHT ACTIVITY"))
 
 
 class Periods(unittest.TestCase):
@@ -42,10 +57,88 @@ class Periods(unittest.TestCase):
                                  "AND 05 TO 30 NOV.\nCANCEL THIS MSG 301000Z NOV."})
         self.assertEqual((n["start_utc"], n["end_utc"], n["alternate"]), ("2026-11-04T05:00:00Z", "2026-11-30T10:00:00Z", True))
 
+    def test_a_slot_a_day(self):
+        utc = lambda *a: datetime(*a, tzinfo=timezone.utc)
+        text = "B6158/26 NOTAMN\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\nA) RPHI B) 2612100700 C) 2612131000\nD) 0700-1000\nE) SPECIAL OPS"
+        ds = Z.daily_slots(text, utc(2026, 12, 10, 7), utc(2026, 12, 13, 10))
+        self.assertEqual([(a.day, a.hour, b.day, b.hour) for a, b in ds], [(10, 7, 10, 10), (11, 7, 11, 10), (12, 7, 12, 10), (13, 7, 13, 10)])
+        # over midnight, and the first and last slots are cut to the period
+        ds = Z.daily_slots("B) 2612162345 C) 2612230316\nD)2345/0316\nE)DUE TO", utc(2026, 12, 16, 23, 45), utc(2026, 12, 23, 3, 16))
+        self.assertEqual((len(ds), ds[0][0].day, ds[0][1].day, ds[-1][1].day, ds[-1][1].hour), (7, 16, 17, 23, 3))
+        # the hours in the text when there is no field D (M0627/26)
+        ds = Z.daily_slots("B) 2611140130 \nC) 2611200501 \nE) ... THRU NOV 14-20 2026, 0130-0501 DLY. AREA:", utc(2026, 11, 14, 1, 30), utc(2026, 11, 20, 5, 1))
+        self.assertEqual((len(ds), ds[0][0].hour, ds[0][1].hour), (7, 1, 5))
+        # more than one pair of times a day stays one period
+        self.assertEqual(Z.daily_slots("D)16 2200/0300 17 0400/1100 2200/0300\nE)FRNG", utc(2026, 12, 16, 22), utc(2026, 12, 18, 11)), [])
+        n = Z.normalise({"key": "aviation:B6158/26", "id": "B6158/26", "source": "aviation", "first_seen_utc": "2026-12-01T00:00:00Z",
+                         "start_utc": "2026-12-10T07:00:00Z", "end_utc": "2026-12-13T10:00:00Z", "shapes": [], "text": text})
+        self.assertEqual(len(n["periods"]), 4)
+        # China's maritime English: "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC"
+        p = Z.text_periods("ROCKET FIRING ... FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC. HAINAN MSA CHINA.", datetime(2026, 12, 6, tzinfo=timezone.utc))
+        self.assertEqual([(a.day, a.hour, a.minute, b.hour, b.minute) for a, b in p], [(10, 7, 40, 9, 40), (11, 7, 40, 9, 40)])
+
     def test_navarea_cancellation(self):
         gone = Z.cancelled_keys([{"key": "maritime:NAVAREA XI 26-0511", "id": "NAVAREA XI 26-0511",
                                   "text": "ROCKET LAUNCHING SUSPENDED.\nCANCEL 0508/26 AND THIS MSG."}])
         self.assertEqual(gone, {"maritime:NAVAREA XI 26-0508", "maritime:NAVAREA XI 26-0511"})
+
+
+class Withdrawn(unittest.TestCase):
+    """A launch that slips is notified again and the old notice is taken down (2026-12-11: the 区域 screen kept D3775/26,
+    P6086/26 and B6158/26, cancelled days before, and put them on a launch they were never issued for)."""
+    def history(self, last="2026-12-11T10:00:00Z"):
+        def n(key, start, end, seen, text="", **more):
+            return {"key": key, "id": key.split(":")[1], "source": key.split(":")[0], "start_utc": start, "end_utc": end,
+                    "first_seen_utc": "2026-12-01T00:00:00Z", "last_seen_utc": seen, "text": text or key, "shapes": [], **more}
+        return {"last_retrieved_utc": last, "notices": {x["key"]: x for x in [
+            n("aviation:P6086/26", "2026-12-10T00:00:00Z", "2026-12-15T03:00:00Z", "2026-12-04T10:50:00Z", location="RJJJ"),
+            n("aviation:P6152/26", "2026-12-04T10:14:00Z", "2026-12-07T10:14:00Z", "2026-12-07T10:33:00Z", "P6152/26 NOTAMC P6086/26\nQ)RJJJ/QXXXX/", location="RJJJ"),
+            n("aviation:D3775/26", "2026-12-10T00:00:00Z", "2026-12-15T03:00:00Z", "2026-12-04T09:03:00Z", location="RKRR"),     # gone, no NOTAMC seen
+            n("aviation:P5747/26", "2026-11-16T02:36:00Z", "2027-02-15T15:00:00Z", last, location="RJJJ"),                       # still published
+            n("aviation:A6094/26", "2026-11-25T00:08:00Z", "2026-11-25T00:48:00Z", "2026-11-25T00:01:00Z", location="ZLHW"),     # ran its course
+            n("aviation:P3998/26", "2026-08-17T07:09:00Z", "2026-11-16T15:00:00Z", "2026-11-16T03:00:00Z", location="RJJJ"),     # replaced while in force
+            n("aviation:A6150/26", "2026-11-27T05:00:00Z", "2026-11-27T05:38:00Z", "2026-11-27T05:20:00Z", location="ZWUQ"),
+            n("maritime:NAVPHIL-240", "2026-11-08T20:17:00Z", "2026-11-08T20:47:00Z", last, cancelled=True),
+            n("maritime:琼航警263/2026", "2026-12-10T07:40:00Z", "2026-12-11T09:40:00Z", last),
+        ]}, "replaced": {"aviation:P3998/26": {"by": "P5747/26", "how": "replaced", "location": "RJJJ"},
+                         "aviation:A6150/26": {"by": "A8699/26", "how": "replaced", "location": "UEEE"}}}   # another state's A6150/26
+
+    def test_cancelled_replaced_and_gone(self):
+        drop, cut = Z.withdrawn(self.history())
+        self.assertEqual(drop, {"aviation:P6086/26", "aviation:D3775/26"})          # never in force
+        self.assertEqual(cut, {"aviation:P3998/26": "2026-11-16T03:00:00Z"})        # ended while in force
+        # a notice missing from one collection is kept (the next one may have it again)
+        drop, _ = Z.withdrawn({**self.history("2026-12-04T15:00:00Z"), "replaced": {}})
+        self.assertNotIn("aviation:D3775/26", drop)
+        self.assertIn("aviation:P6086/26", drop)    # its NOTAMC is stored
+
+    def test_the_stored_notices_as_they_are_used(self):
+        live = L.live_notices(self.history())
+        self.assertNotIn("aviation:P6086/26", live)
+        self.assertNotIn("aviation:D3775/26", live)
+        self.assertEqual(live["aviation:P3998/26"]["end_utc"], "2026-11-16T03:00:00Z")
+        self.assertEqual(live["aviation:A6150/26"]["end_utc"], "2026-11-27T05:38:00Z")
+
+    def test_a_cut_notice_keeps_the_slots_it_had(self):
+        n = {"end_utc": "2026-12-15T03:00:00Z", "periods": [{"start_utc": f"2026-12-{d}T00:00:00Z", "end_utc": f"2026-12-{d}T03:00:00Z"} for d in (10, 11, 12)]}
+        out = Z.cut_short(n, "2026-12-11T01:00:00Z")
+        self.assertEqual(out["periods"], [{"start_utc": "2026-12-10T00:00:00Z", "end_utc": "2026-12-10T03:00:00Z"},
+                                          {"start_utc": "2026-12-11T00:00:00Z", "end_utc": "2026-12-11T01:00:00Z"}])
+
+    def test_one_warning_under_two_numbers_or_in_two_languages_is_one_entry(self):
+        ring = [[30.578, 125.997], [30.068, 126.855], [29.622, 126.503], [30.129, 125.647]]
+        def w(key, text, shapes, start="2026-12-09T23:20:00Z"):
+            return Z.normalise({"key": "maritime:" + key, "id": key, "source": "maritime", "first_seen_utc": "2026-12-05T00:00:00Z",
+                                "start_utc": start, "end_utc": "2026-12-10T00:21:00Z" if start else None, "shapes": shapes, "text": text})
+        poly = [{"kind": "polygon", "points": ring}]
+        points = [{"kind": "point", "points": [p]} for p in ring]
+        zh = "浙航警1110/26，东海，12月10日0720时至0821时在…诸点连线范围内水域，有火箭残骸掉落，禁止驶入。"
+        en = "ZJ434/26 EAST CHINA SEA ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING … FROM 092320UTC TO 100021UTC DEC. ZHEJIANG MSA CHINA."
+        ns = [w("浙航警1110/2026", zh, poly), w("浙航警1110/26", zh, poly), w("ZJ434/2026", en, points, None), w("ZJ434/26", en, points, None),
+              w("NAVAREA XI 26-0550", "SPACE DEBRIS. AREA BOUNDED BY", poly)]   # another office's warning of the same area stays
+        out = Z.dedupe({n["key"]: n for n in ns})
+        self.assertEqual(sorted(out), ["maritime:NAVAREA XI 26-0550", "maritime:浙航警1110/2026"])
+        self.assertEqual(out["maritime:浙航警1110/2026"]["also"], ["ZJ434/2026", "ZJ434/26", "浙航警1110/26"])
 
 
 class Sites(unittest.TestCase):
@@ -53,14 +146,21 @@ class Sites(unittest.TestCase):
         self.assertEqual(Z.stated_site("- LAUNCH SITE : 330842N1262718E"), [33.145, 126.455])
 
     def test_stated_site_names_the_known_site_and_gives_the_azimuth(self):
-        out = L.stated_site_inference([33.145, 126.455], [(30.3, 128.5), (26.5, 132.0)])
-        self.assertEqual((out["method"], out["site"]), ("stated", "済州沖（海上発射）"))
-        self.assertAlmostEqual(out["azimuth_deg"], 145, delta=5)
+        n = Z.normalise({"key": "aviation:Z0834/26", "id": "Z0834/26", "source": "aviation", "first_seen_utc": "2026-11-05T00:00:00Z",
+                         "start_utc": "2026-11-10T06:00:00Z", "end_utc": "2026-11-10T09:00:00Z",
+                         "shapes": [{"kind": "polygon", "points": [[30.6, 128.2], [30.4, 128.9], [26.4, 132.3], [26.6, 131.6]]}],
+                         "text": "Z0834/26 NOTAMN Q)RKRR/QWMLW/IV/BO/W/000/999/ E)SPACE LAUNCH VEHICLE WILL BE LAUNCHED - LAUNCH SITE : 330842N1262718E"})
+        ev, _ = L.events({n["key"]: n}, [], REF)
+        self.assertEqual((ev[0]["method"], ev[0]["site"], ev[0]["site_latlon"]), ("stated", "済州沖（海上発射）", [33.145, 126.455]))
+        self.assertAlmostEqual(ev[0]["azimuth_deg"], 145, delta=5)
 
     def test_ground_firing_is_not_a_launch_event(self):
-        n = {"key": "aviation:P5732/26", "start_utc": "2026-11-30T22:00:00Z", "end_utc": "2026-12-02T08:00:00Z",
-             "shapes": [{"kind": "polygon", "points": [[42.9, 141.5], [42.8, 141.5], [42.8, 141.4]]}], "kind": None}
-        self.assertEqual(L.events([n]), [])
+        n = Z.normalise({"key": "aviation:P5732/26", "id": "P5732/26", "source": "aviation", "first_seen_utc": "2026-11-14T00:00:00Z",
+                         "start_utc": "2026-11-30T22:00:00Z", "end_utc": "2026-12-02T08:00:00Z",
+                         "shapes": [{"kind": "polygon", "points": [[42.9, 141.5], [42.8, 141.5], [42.8, 141.4]]}],
+                         "text": "P5732/26 NOTAMN Q)RJJJ/QWMLW/ E)FRNG EXER\nWEAPON: MISSILE\n(HOKKAIDODAI MANEUVERING AREA SHIMAMATSU)"})
+        self.assertIsNone(n["kind"])
+        self.assertEqual(L.events({n["key"]: n}, [], REF), ([], []))
 
     def test_vehicle_names(self):
         self.assertEqual(Z.rocket_ja("Long March 8A"), "長征8A号")
@@ -69,34 +169,6 @@ class Sites(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class Attempts(unittest.TestCase):
-    N = {k: {"kind": v} for k, v in {"a": "rocket", "b": "rocket", "c": "fall", "i1": "intercept", "i2": "intercept",
-                                       "r1": "related", "r2": "related"}.items()}
-
-    def ev(self, s, e, notices, site=None, mission=None):
-        return {"window_start_utc": s, "window_end_utc": e, "notices": notices, "areas": [], "site": site,
-                "recorded_launches": [{"name": mission}] if mission else []}
-
-    def test_attempts_of_one_launch_are_one_entry(self):
-        out = Z.merge_attempts([self.ev("2026-11-10T00:00Z", "2026-11-30T09:34Z", ["a"], "済州沖（海上発射）", "Mir | Demo"),
-                                self.ev("2026-11-11T05:00Z", "2026-11-30T09:34Z", ["b"], "済州沖（海上発射）"),
-                                self.ev("2026-11-13T05:00Z", "2026-11-30T09:34Z", ["c"], "済州沖（海上発射）")], self.N)
-        self.assertEqual([e["notices"] for e in out], [["a", "b", "c"]])
-        self.assertEqual(out[0]["recorded_launches"][0]["name"], "Mir | Demo")
-
-    def test_two_launches_from_one_site_stay_apart(self):
-        out = Z.merge_attempts([self.ev("2026-11-20T11:00Z", "2026-11-23T14:00Z", ["a"], "文昌", "Long March 8A"),
-                                self.ev("2026-11-22T07:00Z", "2026-11-27T10:00Z", ["c"], "文昌", "Long March 12")], self.N)
-        self.assertEqual(len(out), 2)
-
-    def test_notices_with_no_site(self):
-        out = Z.merge_attempts([self.ev("2026-08-17T07:09Z", "2026-11-16T15:00Z", ["i1"]),
-                                self.ev("2026-09-01T00:00Z", "2026-11-16T15:00Z", ["i2"]),
-                                self.ev("2026-11-14T01:30Z", "2026-11-20T05:01Z", ["r1"]),
-                                self.ev("2026-11-15T01:30Z", "2026-11-20T05:01Z", ["r2"])], self.N)
-        self.assertEqual([e["notices"] for e in out], [["i1", "i2"], ["r1"], ["r2"]])
 
 
 # ---------- launches first (2026-11-23) ----------
@@ -127,8 +199,7 @@ LL2 = [
 
 def launches_of(raw):
     notices = {n["key"]: Z.normalise(n) for n in raw}
-    ev = L.events(list(notices.values()))
-    return Z.build_launches(LL2, ev, notices, L.SITES, NOW)
+    return Z.build_launches(LL2, notices, L.SITES, NOW)
 
 
 class LaunchesFirst(unittest.TestCase):
@@ -147,12 +218,10 @@ class LaunchesFirst(unittest.TestCase):
         b = closure("A6095/26", "2026-11-25T00:08:00Z", "2026-11-25T00:50:00Z", YELLOW_SEA)
         ll2 = [dict(r, url=f"https://ll.thespacedevs.com/2.2.0/launch/{r['ll2_id']}/", slug=f"slug-{r['ll2_id']}") for r in LL2]
         notices = {n["key"]: Z.normalise(n) for n in (a, b)}
-        ev = L.events(list(notices.values()))
-        sz = next(x for x in Z.build_launches(ll2, ev, notices, L.SITES, NOW) if x["id"] == "ll2:sz24")
+        sz = next(x for x in Z.build_launches(ll2, notices, L.SITES, NOW) if x["id"] == "ll2:sz24")
         self.assertEqual((sz["url"], sz["slug"]), ("https://ll.thespacedevs.com/2.2.0/launch/sz24/", "slug-sz24"))
         self.assertEqual([(n["url"], n["location"]) for n in sz["notices"]], [(L.FAA_SEARCH, "ZLHW"), (None, None)])
-        zone = Z.build(ev, notices, L.SITES, NOW, ll2)["events"][0]["notices"]
-        self.assertEqual([(n["url"], n["location"]) for n in zone], [(L.FAA_SEARCH, "ZLHW"), (None, None)])
+        self.assertEqual(Z.build(notices, L.SITES, NOW, ll2)["launches"][0]["notices"][0]["url"], L.FAA_SEARCH)
 
     def test_inland_without_notice_is_left_out_sea_without_notice_waits_done_and_far_are_out(self):
         out = launches_of([])
@@ -184,6 +253,111 @@ class LaunchesFirst(unittest.TestCase):
         self.assertEqual(sz["estimated_window"]["start_utc"], "2026-11-25T00:08:00Z")
 
 
+class Sources(unittest.TestCase):
+    """The 区域 screen of 2026-12-11 (live data): what each launch is given, and what no launch is given."""
+    NOW = datetime(2026, 12, 11, 11, 0, tzinfo=timezone.utc)
+    PAD = (35.15, 120.766667)
+
+    def raw(self):
+        def av(nid, start, end, shapes, text, **more):
+            return {"key": "aviation:" + nid, "id": nid, "source": "aviation", "first_seen_utc": "2026-12-08T00:00:00Z", "last_seen_utc": "2026-12-11T10:25:00Z",
+                    "start_utc": start, "end_utc": end, "shapes": shapes, "text": f"{nid} NOTAMN\n{text}", **more}
+        cn = "Q)ZSHA/QRDCA/IV/BO/W/000/999/3509N12046E011\nA)ZSHA\nE) A TEMPORARY DANGER AREA ESTABLISHED"
+        strips = [[25.8833, 130.3167], [25.7167, 130.0833], [26.45, 129.4167], [26.6167, 129.65], [25.8833, 130.3167],
+                  [26.15, 130.0833], [25.9833, 129.85], [26.7167, 129.1833], [26.8833, 129.4167], [26.15, 130.0833]]
+        sulu = [[9.2667, 118.95], [9.4667, 119.2167], [8.95, 119.6], [8.75, 119.3333]]
+        return [
+            av("A6471/26", "2026-12-15T03:11:00Z", "2026-12-15T04:26:00Z", [{"kind": "circle", "points": [[35.15, 120.7667]], "radius": 20000}], cn, evidence=["cn-closure"]),
+            av("A6472/26", "2026-12-15T03:12:00Z", "2026-12-15T04:28:00Z",
+               [{"kind": "polygon", "points": [[34.4, 121.8667], [34.2167, 121.6167], [34.4333, 121.3833], [34.6167, 121.65]]}], cn, evidence=["cn-closure"]),
+            av("P6145/26", "2026-12-17T02:00:00Z", "2026-12-22T06:00:00Z", [{"kind": "line", "points": strips}],
+               "Q)RJJJ/QXXXX/IV/NBO/E/000/999/2618N12945E040\nA)RJJJ B)2612170200 C)2612220600\nD)0200/0600\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY"),
+            av("B6480/26", "2026-12-14T07:18:00Z", "2026-12-14T07:48:00Z", [{"kind": "polygon", "points": sulu}],
+               "Q) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\nEST FALL AREA OF UNBURNED DEBRIS WI:"),
+            # the notice of the days the 文昌 launch slipped from, cancelled by B6477/26 before it began
+            av("B6158/26", "2026-12-10T07:00:00Z", "2026-12-13T10:00:00Z", [{"kind": "polygon", "points": sulu}],
+               "Q) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\nA) RPHI B) 2612100700 C) 2612131000\nD) 0700-1000\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA.\nEST FALL AREA OF UNBURNED DEBRIS WI:",
+               last_seen_utc="2026-12-07T12:21:00Z", location="RPHI"),
+            av("B6477/26", "2026-12-07T11:11:00Z", "2026-12-10T11:11:00Z", [], "B6477/26 NOTAMC B6158/26\nQ) RPHI/QWMXX/", location="RPHI", last_seen_utc="2026-12-10T12:17:00Z"),
+            # a closure in Xinjiang no site lines up with
+            av("A6500/26", "2026-12-12T02:33:00Z", "2026-12-12T03:59:00Z",
+               [{"kind": "polygon", "points": [[38.3889, 88.8211], [39.0289, 87.6653], [38.5411, 87.2308], [37.9047, 88.3836]]}],
+               "Q)ZWUQ/QRDCA/IV/BO/W/000/999/3828N08801E038\nA)ZWUQ\nE) A TEMPORARY DANGER AREA ESTABLISHED", evidence=["cn-closure"]),
+            {"key": "maritime:NAVAREA XI 26-0548", "id": "NAVAREA XI 26-0548", "source": "maritime", "first_seen_utc": "2026-12-10T12:00:00Z",
+             "last_seen_utc": "2026-12-11T10:25:00Z", "start_utc": "2026-12-14T05:00:00Z", "end_utc": "2026-12-14T11:00:00Z",
+             "shapes": [{"kind": "polygon", "points": [[9.28, 118.99], [9.4, 119.15], [9.1, 119.37], [8.99, 119.21]]}, {"kind": "polygon", "points": sulu}],
+             "text": "NO.26-0548\nSULU SEA.\nSPACE DEBRIS.\n140500Z TO 141100Z DEC. AREAS BOUNDED BY", "url": "https://www1.kaiho.mlit.go.jp/TUHO/x"},
+        ]
+
+    LL2 = [
+        {"ll2_id": "lm12", "name": "Long March 12 | SatNet", "status": "Go", "net_utc": "2026-12-14T07:25:00Z", "rocket": "Long March 12",
+         "lat": 19.59755, "lon": 110.936481, "pad": "Commercial LC-2", "window_start_utc": "2026-12-14T07:18:00Z", "window_end_utc": "2026-12-14T07:48:00Z"},
+        {"ll2_id": "k1", "name": "Kinetica 1 | Unknown Payload", "status": "Go", "net_utc": "2026-12-15T03:15:00Z", "rocket": "Kinetica 1",
+         "lat": 35.15, "lon": 120.766667, "pad": "Yellow Sea (launch location 6)", "window_start_utc": "2026-12-15T03:11:00Z", "window_end_utc": "2026-12-15T04:26:00Z"},
+    ]
+
+    def launches(self, now=None, ll2=None):
+        history = {"last_retrieved_utc": "2026-12-11T10:25:00Z", "notices": {n["key"]: n for n in self.raw()}}
+        return Z.build_launches(self.LL2 if ll2 is None else ll2, L.live_notices(history), L.SITES, now or self.NOW)
+
+    def test_each_area_goes_to_the_launch_it_is_downrange_of(self):
+        out = {x["id"]: x for x in self.launches()}
+        self.assertEqual(sorted(out), ["ll2:k1", "ll2:lm12", "notice:2026-12-12T02:33Z:unknown:A6500/26"])
+        lm12, k1 = out["ll2:lm12"], out["ll2:k1"]
+        # 文昌: the Sulu Sea areas, in the navigational warning and in the NOTAM; the cancelled B6158/26 is on no launch
+        self.assertEqual([(n["id"], n["dataset"], n["place"], n["role"]) for n in lm12["notices"]],
+                         [("NAVAREA XI 26-0548", "maritime", "track", "main"), ("B6480/26", "aviation", "track", "main")])
+        self.assertTrue(all(n["axis_gap_deg"] < 2 for n in lm12["notices"]))
+        self.assertAlmostEqual(lm12["azimuth_deg"], 141.3, delta=1)
+        self.assertEqual(lm12["site"]["name"], "文昌")
+        # the sea launch: the circle on the launch point, the area next to it, and the two strips downrange for other days
+        self.assertEqual([(n["id"], n["place"], n["role"]) for n in k1["notices"]],
+                         [("A6471/26", "pad", "main"), ("A6472/26", "track", "main"), ("P6145/26", "track", "other_day")])
+        self.assertEqual(len(k1["notices"][2]["polygons"]), 2)             # two rings from one line
+        self.assertEqual(len(k1["notices"][0]["circles"]), 1)
+        self.assertEqual((k1["notices"][2]["slot_start_utc"], k1["notices"][2]["reserve_slots"]), ("2026-12-17T02:00:00Z", 5))
+        self.assertAlmostEqual(k1["inclination_deg"], 55, delta=1.5)
+        self.assertEqual(k1["estimated_window"], {"start_utc": "2026-12-15T03:12:00Z", "end_utc": "2026-12-15T04:26:00Z"})
+
+    def test_an_area_with_no_source_is_listed_without_a_site(self):
+        x = next(x for x in self.launches() if x["id"].startswith("notice:"))
+        self.assertIsNone(x["site"])
+        self.assertEqual((x["basis"], x["notices"][0]["kind"], x["estimated_window"]["start_utc"]), ("notices", "closure", "2026-12-12T02:33:00Z"))
+        self.assertEqual([x["id"] for x in self.launches(datetime(2026, 12, 12, 4, 0, tzinfo=timezone.utc)) if x["id"].startswith("notice:")], [])
+
+    def test_once_the_launch_is_past_its_notice_for_another_day_is_a_launch_of_its_own(self):
+        done = [dict(r, status="Success") if r["ll2_id"] == "k1" else r for r in self.LL2]
+        out = self.launches(datetime(2026, 12, 16, 0, 0, tzinfo=timezone.utc), done)
+        self.assertEqual([(x["id"], x["site"]["name"], x["site"]["method"], [n["id"] for n in x["notices"]]) for x in out],
+                         [("notice:2026-12-17T02:00Z:海陽（海上発射）", "海陽（海上発射）", "axis", ["P6145/26"])])
+        self.assertEqual((out[0]["site"]["lat"], out[0]["site"]["lon"]), self.PAD)   # the pad the schedule used, not the listed point
+
+
+class Attempts(unittest.TestCase):
+    """済州沖 2026-11: 11/10, 11/11 and 11/13, a new notice for each day; the orphans of the earlier days stay published."""
+    def test_attempts_of_one_launch_are_one_entry_at_the_day_its_own_notice_gives(self):
+        raw = PastAttempts().raw()[:2]   # the launching country's notices for 11/10 and 11/11
+        raw.append({"key": "maritime:NAVAREA XI 26-0498", "id": "NAVAREA XI 26-0498", "source": "maritime", "first_seen_utc": "2026-11-07T00:00:00Z",
+                    "start_utc": "2026-11-10T06:00:00Z", "end_utc": "2026-11-10T09:00:00Z", "text": "NORTH PACIFIC.\nROCKET LAUNCHING.\n100600Z TO 100900Z NOV.",
+                    "shapes": [{"kind": "polygon", "points": [[24.475, 132.768], [25.042, 133.779], [22.193, 135.664], [21.63, 134.66]]}]})
+        raw[0]["last_seen_utc"], raw[0]["first_seen_utc"] = "2026-11-06T08:00:00Z", "2026-11-05T08:00:00Z"   # replaced by the notice for 11/11
+        history = {"last_retrieved_utc": "2026-11-09T12:00:00Z", "notices": {n["key"]: n for n in raw}}
+        out = Z.build_launches([], L.live_notices(history), L.SITES, datetime(2026, 11, 9, 12, 0, tzinfo=timezone.utc))
+        self.assertEqual([x["id"] for x in out], ["notice:2026-11-11T05:00Z:済州沖（海上発射）"])
+        self.assertEqual([(n["id"], n["role"]) for n in out[0]["notices"]], [("NAVAREA XI 26-0498", "other_day"), ("Z0843/26", "main")])
+        self.assertEqual(out[0]["site"]["method"], "stated")
+
+    def test_two_launches_from_one_site_at_different_hours_stay_apart(self):
+        wen = L.SITES["文昌"][:2]
+        def pad(nid, start, end):
+            return {"key": "maritime:" + nid, "id": nid, "source": "maritime", "first_seen_utc": "2026-11-15T00:00:00Z", "start_utc": start, "end_utc": end,
+                    "shapes": [{"kind": "circle", "points": [list(wen)], "radius": 10000}], "text": nid + "，南海，在以…为中心的圆形区域内进行火箭发射，禁止驶入。"}
+        ns = {n["key"]: Z.normalise(n) for n in (pad("琼航警239/26", "2026-11-20T11:00:00Z", "2026-11-20T13:00:00Z"),
+                                                  pad("琼航警245/26", "2026-11-22T07:00:00Z", "2026-11-22T09:00:00Z"))}
+        out = Z.build_launches([], ns, L.SITES, datetime(2026, 11, 19, tzinfo=timezone.utc))
+        self.assertEqual(len(out), 2)
+
+
 class PastAttempts(unittest.TestCase):
     """済州沖 2026-11: day notices for 11/10, 11/11 and 11/13, each with a long notice whose reserve days run to 11/30."""
     def raw(self):
@@ -200,7 +374,7 @@ class PastAttempts(unittest.TestCase):
 
     def ids(self, now):
         notices = {n["key"]: Z.normalise(n) for n in self.raw()}
-        return [x["id"] for x in Z.build_launches([], L.events(list(notices.values())), notices, L.SITES, now)]
+        return [x["id"] for x in Z.build_launches([], notices, L.SITES, now)]
 
     def test_a_passed_attempt_leaves_the_list(self):
         before = self.ids(datetime(2026, 11, 12, 0, 0, tzinfo=timezone.utc))
@@ -215,12 +389,11 @@ class PastAttempts(unittest.TestCase):
                  "text": "LONG NOTAMN Q)ZXXX/QRTCA/IV/BO/W/000/999/3812N11017E516 E) A TEMPORARY RESTRICTED AREA ESTABLISHED"}
         day = dict(long_, key="aviation:DAY", id="DAY", end_utc="2026-11-27T13:15:00Z", text=long_["text"].replace("LONG", "DAY"))
         notices = {n["key"]: Z.normalise(n) for n in (long_, day)}
-        ev = L.events(list(notices.values()))
-        after = Z.build_launches(LL2, ev, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
+        after = Z.build_launches(LL2, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
         self.assertNotIn("ll2:tai", [x["id"] for x in after])
         # postponed: the schedule moves to a later day, so the launch stays while the long notice holds
         moved = [dict(r, net_utc="2026-11-29T13:00:00Z") if r["ll2_id"] == "tai" else r for r in LL2]
-        later = Z.build_launches(moved, ev, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
+        later = Z.build_launches(moved, notices, L.SITES, datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc))
         self.assertIn("ll2:tai", [x["id"] for x in later])
 
     def test_a_longer_warning_in_the_group_does_not_keep_a_closed_launch(self):
@@ -228,8 +401,7 @@ class PastAttempts(unittest.TestCase):
         raw = [dict(closure("SHORT", "2026-11-25T00:08:00Z", "2026-11-25T00:38:00Z", JIUQUAN_CORRIDOR)),
                dict(closure("WIDE", "2026-11-24T16:00:00Z", "2026-11-26T04:00:00Z", JIUQUAN_CORRIDOR))]
         notices = {n["key"]: Z.normalise(n) for n in raw}
-        ev = L.events(list(notices.values()))
-        ids = lambda now: [x["id"] for x in Z.build_launches([], ev, notices, L.SITES, now) if "酒泉" in x["id"]]
+        ids = lambda now: [x["id"] for x in Z.build_launches([], notices, L.SITES, now) if "酒泉" in x["id"]]
         self.assertTrue(ids(datetime(2026, 11, 25, 0, 0, tzinfo=timezone.utc)))
         self.assertEqual(ids(datetime(2026, 11, 25, 3, 0, tzinfo=timezone.utc)), [])
 
@@ -238,8 +410,7 @@ class PastAttempts(unittest.TestCase):
         raw = [closure("A6229/26", "2026-11-25T00:01:00Z", "2026-11-25T00:47:00Z", JIUQUAN_CORRIDOR),
                closure("A6107/26", "2026-11-25T00:03:00Z", "2026-11-25T00:25:00Z", JIUQUAN_CORRIDOR)]
         notices = {n["key"]: Z.normalise(n) for n in raw}
-        ev = L.events(list(notices.values()))
-        ids = lambda now: [x["id"] for x in Z.build_launches([], ev, notices, L.SITES, now) if "酒泉" in x["id"]]
+        ids = lambda now: [x["id"] for x in Z.build_launches([], notices, L.SITES, now) if "酒泉" in x["id"]]
         self.assertTrue(ids(datetime(2026, 11, 25, 0, 30, tzinfo=timezone.utc)))
         self.assertEqual(ids(datetime(2026, 11, 25, 0, 50, tzinfo=timezone.utc)), [])
 
