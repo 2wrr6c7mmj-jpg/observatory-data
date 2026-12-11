@@ -22,7 +22,7 @@ jobs:
       - name: Probe
         env:
           GFW_API_TOKEN: ${{ secrets.GFW_API_TOKEN }}
-        run: python -m ocean.gfw_lanes_probe
+        run: python -m ocean.gfw_lanes_probe2
       - name: Commit to this probe branch only
         if: always()
         run: |
