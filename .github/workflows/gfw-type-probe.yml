@@ -1,0 +1,23 @@
+name: Ocean GFW type probe
+# 試験だけ：GFW の SAR の検出の漁船判定（neural_vessel_type）で「AIS なし」の候補を分けられるか。commit しない。結果は注釈。
+on:
+  push:
+    branches: ['probe/gfw-type', 'probe/gfw-type-*']
+permissions:
+  contents: read
+concurrency:
+  group: probe-gfw-type-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe
+        env:
+          GFW_API_TOKEN: ${{ secrets.GFW_API_TOKEN }}
+        run: python -m ocean.gfw_type_probe --days 45
