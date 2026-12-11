@@ -82,7 +82,8 @@ LANE_DATASET = "public-global-presence:latest"
 LANE_FILTER = "vessel_type = 'cargo'"
 LANE_BOX = [113.5, 20.4, 129.5, 31.5]   # all monitor areas
 LANE_MONTHS = 12
-LANE_REFRESH_DAY = 2   # from this day of the month the grid ending with the month before is due
+LANE_REFRESH_DAY = 5   # from this day of the month the grid ending with the month before is due (GFW's presence lags about 96 h)
+LANE_MAX_DROP = 0.3    # a new grid with this share fewer lane cells (band 2 and 3) than the one there is is not taken
 LANE_BANDS = (30.0, 100.0, 300.0)   # band 1: 30-100, 2: 100-300, 3: 300 and more (cargo hours a month)
 LANE_MIN_H = 100.0     # a cell at or above this is a lane (band 2 and 3)
 LANE_TYPES = ("non_fishing", "mid")
@@ -368,13 +369,17 @@ def write_lanes(out: Path, version: str, days: str, grid: dict[str, int], now: d
     (out / "lanes.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
+def lane_cells(grid: dict[str, int]) -> int:
+    return sum(1 for b in grid.values() if b >= band(LANE_MIN_H))
+
+
 def in_lane(grid: dict[str, int], lat: float, lon: float) -> bool:
     return grid.get(cell_key(lat, lon), 0) >= band(LANE_MIN_H)
 
 
 def refresh_lanes(out: Path, lane_report, now: datetime, summary: dict) -> tuple[str | None, dict[str, int]]:
-    """The grid of lanes.json, taken again when its version is not the one due. A failed or empty report keeps the
-    grid there is."""
+    """The grid of lanes.json, taken again when its version is not the one due. A failed or empty report, or one with
+    LANE_MAX_DROP or more fewer lane cells than the grid there is, keeps that grid."""
     version, grid = load_lanes(out)
     due_version, days = lane_period(now)
     if version == due_version or lane_report is None:
@@ -388,6 +393,11 @@ def refresh_lanes(out: Path, lane_report, now: datetime, summary: dict) -> tuple
         return version, grid
     if not new:
         summary["errors"].append(f"航路の格子 {due_version}: 空の答え（前の格子を使う）")
+        summary["lane_grid_failed"] = True
+        return version, grid
+    n_old, n_new = lane_cells(grid), lane_cells(new)
+    if grid and n_new < n_old * (1 - LANE_MAX_DROP):
+        summary["errors"].append(f"航路の格子 {due_version}: 帯 2・3 の格子が {n_old} → {n_new} に減った（前の格子 {version} を使う）")
         summary["lane_grid_failed"] = True
         return version, grid
     write_lanes(out, due_version, days, new, now)
@@ -421,8 +431,8 @@ def rx_of(es: list[dict]) -> tuple[float | None, bool | None]:
     m, u = sum(e["rx_lane_matched"] for e in got), sum(e["rx_lane_unmatched"] for e in got)
     if m + u < RX_MIN_N:
         return None, None
-    rate = round(m / (m + u), 3)
-    return rate, rate >= RX_MIN_RATE
+    rate = m / (m + u)
+    return round(rate, 3), rate >= RX_MIN_RATE   # compared before rounding (0.7996 is not ok)
 
 
 # --- the discounts on the marks --------------------------------------------------------------------------------------
@@ -454,6 +464,20 @@ def apply_rx(entry: dict, marks: list) -> None:
         if pad(m)[5] != "lane":
             m[5] = "rx" if entry.get("rx_ok") is False and m[3] == "no_ais" else None
     recount(entry, marks)
+
+
+def keep_discounts(entry: dict, marks: list, old: dict | None, old_marks: list | None) -> None:
+    """A pass matched again whose discounts were not given this time keeps the ones it had, when its marks and types are
+    the same as before (else it waits for them: needs_lane)."""
+    if not (old and old.get("lane_grid") and old_marks is not None and len(old_marks) == len(marks)):
+        return
+    old_marks = [pad(list(m)) for m in old_marks]
+    if [pad(m)[:5] for m in marks] != [m[:5] for m in old_marks]:
+        return
+    for m, o in zip(marks, old_marks):
+        m[5] = o[5]
+    for k in LANE_KEYS:
+        entry[k] = old.get(k)
 
 
 def add_lanes(entry: dict, marks: list, report, area: str, areas: dict[str, dict], days: str, hours: set[str],
@@ -509,20 +533,21 @@ def meta() -> dict:
         },
         "lanes": {
             "file": "lanes.json", "dataset": LANE_DATASET, "filter": LANE_FILTER, "months": LANE_MONTHS, "bands": list(LANE_BANDS),
-            "lane_min_hours_a_month": LANE_MIN_H, "refresh": f"毎月 {LANE_REFRESH_DAY} 日以降、格子の版が前月までの {LANE_MONTHS} か月でなければ取り直す",
+            "lane_min_hours_a_month": LANE_MIN_H, "refresh": (f"毎月 {LANE_REFRESH_DAY} 日以降、格子の版が前月までの {LANE_MONTHS} か月でなければ取り直す。"
+                        f"帯 2・3 の格子が前の格子より {LANE_MAX_DROP:.0%} 以上減った答えは採らず、前の格子を使う"),
             "lookup": "候補・検出の緯度・経度を 0.1 に丸めた格子で引く",
         },
         "rx": {
             "min_n": RX_MIN_N, "min_rate": RX_MIN_RATE,
             "measure": ("撮影ごとに、域の範囲・撮影の時刻の GFW の非漁船（Likely non-fishing）の検出を AIS 一致と不一致に分けて取り、"
-                        "航路の格子（lanes.json の帯 2・3）にある検出を数える（rx_lane_matched・rx_lane_unmatched、その域の分。"
+                        "航路の格子（lanes.json の帯 2・3）にある検出の 0.01° の格子の数を数える（rx_lane_matched・rx_lane_unmatched、その域の分。"
                         "域が重なる所は monitor.json で先に並ぶ域の分）。同じ時刻の撮影の合計から rx_rate を出し、同じ時刻のどの撮影にも同じ値を書く。"
-                        f"合計が {RX_MIN_N} 件未満なら rx_rate・rx_ok は null（判定しない）"),
+                        f"合計が {RX_MIN_N} 格子未満なら rx_rate・rx_ok は null（判定しない）。rx_ok は丸める前の値で {RX_MIN_RATE:.2f} と比べる"),
         },
         "series_keys": {
             "A_no_ais_non_fishing_counted": "A・no_ais・non_fishing で数える候補（discount が null）。割引がまだ無い撮影は null",
             "A_no_ais_non_fishing_lane": "A・no_ais・non_fishing で lane の候補", "B_no_ais_non_fishing_lane": "B・no_ais・non_fishing で lane の候補",
-            "rx_lane_matched": "その域の航路の上の非漁船の検出のうち AIS と一致した格子の数", "rx_lane_unmatched": "同じく一致しなかった格子の数",
+            "rx_lane_matched": "その域の航路の上の非漁船の検出のうち AIS と一致した 0.01° の格子の数", "rx_lane_unmatched": "同じく一致しなかった 0.01° の格子の数",
             "rx_rate": "同じ時刻の撮影の合計の一致率", "rx_ok": f"rx_rate が {RX_MIN_RATE:.2f} 以上なら true、未満なら false、件数不足は null",
             "lane_grid": "割引に使った航路の格子の版（lanes-最初の年月-最後の年月）",
         },
@@ -629,6 +654,8 @@ def run(monitor: Path, out: Path, report, now: datetime, areas: dict[str, dict],
                     summary["out_of_time"] = isinstance(e, OutOfTime)
                     summary["errors"].append(f"{area} {acq} (割引): {e}")
                     lane_failed_keys.add((area, acq))
+            if by_type is not None and not entry.get("lane_grid"):
+                keep_discounts(entry, marks, old, published_marks(out, area, acq) if old and old.get("lane_grid") else None)
         entry["first_done_utc"] = (old or {}).get("first_done_utc") or (entry["checked_utc"] if entry["status"] == "done" else None)
         entries[(area, acq)] = entry
         summary["done" if entry["status"] == "done" else "waiting"] += 1

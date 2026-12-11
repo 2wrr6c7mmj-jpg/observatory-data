@@ -358,8 +358,8 @@ class GfwMatchTest(unittest.TestCase):
 
     def test_lane_period_and_bands(self):
         self.assertEqual(gm.lane_period(datetime(2026, 12, 11, tzinfo=timezone.utc)), ("lanes-202512-202611", "2025-12-01,2026-12-01"))
-        self.assertEqual(gm.lane_period(datetime(2026, 12, 2, tzinfo=timezone.utc))[0], "lanes-202512-202611")
-        self.assertEqual(gm.lane_period(datetime(2026, 12, 1, 23, tzinfo=timezone.utc)), ("lanes-202511-202610", "2025-11-01,2026-11-01"))
+        self.assertEqual(gm.lane_period(datetime(2026, 12, 5, tzinfo=timezone.utc))[0], "lanes-202512-202611")
+        self.assertEqual(gm.lane_period(datetime(2026, 12, 4, 23, tzinfo=timezone.utc)), ("lanes-202511-202610", "2025-11-01,2026-11-01"))
         self.assertEqual(gm.lane_period(datetime(2027, 1, 5, tzinfo=timezone.utc)), ("lanes-202601-202612", "2026-01-01,2027-01-01"))
         self.assertEqual(gm.lane_period(datetime(2027, 1, 1, tzinfo=timezone.utc))[0], "lanes-202512-202611")
         self.assertEqual([gm.band(h) for h in (0, 29.9, 30, 99.9, 100, 299, 300, 5000)], [0, 0, 1, 1, 2, 2, 3, 3])
@@ -555,6 +555,54 @@ class GfwMatchTest(unittest.TestCase):
             s2 = gm.run(mon, out, self.lane_fake([]), T + timedelta(days=6), AREAS, pause=lambda _: None, lane_report=lambda d: {"entries": []})
             self.assertTrue(s2["lane_grid_failed"])                       # an empty answer does not replace it
             self.assertEqual(gm.load_lanes(out)[0], "lanes-202509-202608")
+
+    def test_grid_with_far_fewer_lanes_is_not_taken(self):
+        old = {f"25.{i},120.1": 2 for i in range(10)}
+        for n_new, taken in ((6, False), (7, True), (12, True)):
+            with self.subTest(n_new=n_new), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                gm.write_lanes(out, "lanes-202509-202608", "x", old, T)
+                summary = {"errors": [], "lane_grid_failed": False, "lane_grid": None, "out_of_time": False}
+                new = {(25.0 + i / 10, 121.1): 150 for i in range(n_new)}
+                version, grid = gm.refresh_lanes(out, lambda d: lane_doc(new), datetime(2026, 11, 6, tzinfo=timezone.utc), summary)
+                self.assertEqual(version, "lanes-202511-202610" if taken else "lanes-202509-202608")
+                self.assertEqual(summary["lane_grid_failed"], not taken)
+                self.assertEqual(gm.load_lanes(out)[0], version)
+                if not taken:
+                    self.assertIn("10 → 6", summary["errors"][0])
+        with tempfile.TemporaryDirectory() as tmp:            # no grid before: any answer with cells is taken
+            summary = {"errors": [], "lane_grid_failed": False, "lane_grid": None, "out_of_time": False}
+            version, _ = gm.refresh_lanes(Path(tmp), lambda d: lane_doc({(25.0, 121.1): 150}), datetime(2026, 11, 6, tzinfo=timezone.utc), summary)
+            self.assertEqual(version, "lanes-202511-202610")
+
+    def test_rx_compared_before_rounding(self):
+        e = {"lane_grid": "g", "rx_lane_matched": 1999, "rx_lane_unmatched": 501}      # 0.7996
+        self.assertEqual(gm.rx_of([e]), (0.8, False))
+        self.assertEqual(gm.rx_of([dict(e, rx_lane_matched=2000, rx_lane_unmatched=500)]), (0.8, True))
+        self.assertEqual(gm.rx_of([dict(e, lane_grid=None)]), (None, None))     # not measured with a grid
+
+    def test_recheck_keeps_the_discounts_when_only_they_fail(self):
+        on_lane = [(25.6, round(120.06 + 0.008 * i, 3)) for i in range(10)]
+        for same, want in ((True, ["lane", None, None, "lane", None]), (False, [None] * 5)):
+            with self.subTest(same=same), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                mon = monitor_dir(root, [c + ("TSN", ACQ) for c in self.CANDS])
+                lanes = lambda d: lane_doc(self.GRID)   # noqa: E731
+                gm.run(mon, root / "gfw", self.lane_fake(on_lane), T + timedelta(days=6), AREAS, pause=lambda _: None, lane_report=lanes)
+                before = json.loads((root / "gfw" / "passes.json").read_text(encoding="utf-8"))["passes"][0]
+                fake = self.lane_fake(on_lane, fail_matched_nf="HTTP 500")
+                if not same:
+                    fake.typed["non_fishing"] = [(25.9, 120.3), (25.42, 120.48)]   # c1 is now mid: its type changed
+                s = gm.run(mon, root / "gfw", fake, T + timedelta(days=7), AREAS, pause=lambda _: None, lane_report=lanes)
+                self.assertEqual((s["done"], s["lane_failed"]), (1, 1))
+                e = json.loads((root / "gfw" / "passes.json").read_text(encoding="utf-8"))["passes"][0]
+                c = json.loads((root / "gfw" / "matches" / "2026-10-31.json").read_text(encoding="utf-8"))["passes"][0]["candidates"]
+                self.assertEqual([x[5] for x in c], want)
+                if same:
+                    self.assertEqual({k: e[k] for k in gm.LANE_KEYS}, {k: before[k] for k in gm.LANE_KEYS})
+                    self.assertNotEqual(e["checked_utc"], before["checked_utc"])
+                else:
+                    self.assertEqual((e["lane_grid"], e["A_no_ais_non_fishing_counted"]), (None, None))   # given later (needs_lane)
 
     def test_old_marks_are_read_as_not_discounted(self):
         with tempfile.TemporaryDirectory() as tmp:
