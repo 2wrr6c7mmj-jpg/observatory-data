@@ -23,7 +23,7 @@
 #
 # The download gives up instead of hanging: an attempt ends when it is slower than 1 MB/s for 2 minutes, a
 # dropped or cut attempt is resumed from where it stopped (curl -C -, up to 5 attempts), and all of it stops
-# after DOWNLOAD_SECONDS (15 min; it usually takes about 1). site-clock.yml goes on without the translation
+# after DOWNLOAD_SECONDS (gemma3-12b 15 min, it usually takes about 1; qwen3-8b 40 min). site-clock.yml goes on without the translation
 # when this step fails.
 #
 # The server log goes to $RUNNER_TEMP/server.log (LLAMA_LOG), as before.
@@ -34,12 +34,14 @@ case "${LLAMA_MODEL:-qwen3-8b}" in
     MODEL_REPO=unsloth/Qwen3-8B-GGUF
     MODEL_REV=a6adef130ffb23ddaf1a62fec9dced968c9bc482
     MODEL_FILE=Qwen3-8B-Q4_K_M.gguf
-    MODEL_SHA256=120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4 ;;
+    MODEL_SHA256=120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4
+    DOWNLOAD_DEFAULT=2400 ;;   # cached: downloaded only after a cache miss
   gemma3-12b)
     MODEL_REPO=unsloth/gemma-3-12b-it-GGUF
     MODEL_REV=d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d
     MODEL_FILE=gemma-3-12b-it-Q4_K_M.gguf
-    MODEL_SHA256=15b8fd9d8672cd4240c178c217ca781409291f34e353d2e913b29c7602ceb3ff ;;
+    MODEL_SHA256=15b8fd9d8672cd4240c178c217ca781409291f34e353d2e913b29c7602ceb3ff
+    DOWNLOAD_DEFAULT=900 ;;
   *) echo "::error title=llama::unknown LLAMA_MODEL ${LLAMA_MODEL}"; exit 1 ;;
 esac
 
@@ -54,7 +56,7 @@ verified() { [ -f "$path" ] && echo "$MODEL_SHA256  $path" | sha256sum -c --stat
 if ! verified; then
   [ -f "$path" ] && echo "::warning title=llama::cached model does not match its SHA-256, downloading again"
   rm -f "$path" "$path.part"
-  deadline=$(( $(date +%s) + ${DOWNLOAD_SECONDS:-900} )); got=false
+  deadline=$(( $(date +%s) + ${DOWNLOAD_SECONDS:-$DOWNLOAD_DEFAULT} )); got=false
   for attempt in 1 2 3 4 5; do
     left=$(( deadline - $(date +%s) )); [ "$left" -gt 30 ] || break
     if curl -fsSL --connect-timeout 30 --speed-limit 1048576 --speed-time 120 --max-time "$left" -C - \
@@ -62,7 +64,7 @@ if ! verified; then
       got=true; break
     fi
     echo "::warning title=llama::download attempt $attempt of $MODEL_FILE stopped, $(stat -c %s "$path.part" 2>/dev/null || echo 0) bytes so far"
-    sleep 15
+    [ "$attempt" = 5 ] || sleep 15
   done
   [ "$got" = true ] || { rm -f "$path.part"; echo "::error title=llama::could not download $MODEL_FILE"; exit 1; }
   mv "$path.part" "$path"
