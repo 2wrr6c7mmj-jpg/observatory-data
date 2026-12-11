@@ -544,5 +544,23 @@ class SaidOnly(unittest.TestCase):
         self.assertFalse(valid('北約秘書長訪問法國', '北朝鮮総書記がフランス訪問'))
 
 
+
+class MarksAndScripts(unittest.TestCase):
+    def test_other_scripts_are_not_kept(self):
+        self.assertFalse(valid('Russia, CSTO still Armenia\'s only real security guarantors',
+                               'ロシアとCSTOのみがアルメニアの安全保障の गारंटर'))
+        self.assertFalse(valid('Kremlin says', 'Кремль 発表'))
+
+    def test_yonhap_update_marks_come_from_the_original(self):
+        self.assertEqual(H.update_mark('임웅순 청문보고서…(종합)', 'イム氏の報告書（合同3報）'), 'イム氏の報告書（総合）')
+        self.assertEqual(H.update_mark('北, G20 목전 도발(종합3보)', '北朝鮮、G20直前に挑発（総合3報）'), '北朝鮮、G20直前に挑発（総合第3報）')
+        self.assertEqual(H.update_mark('속보 (2보)', '速報'), '速報（第2報）')
+        self.assertEqual(H.update_mark('China drills (2026)', '中国が演習（2026）'), '中国が演習（2026）')
+
+    def test_korean_labels(self):
+        self.assertEqual(H.labelled('[영상] 미 공군 APKWS 도입', '映像：米空軍がAPKWS導入'), '［映像］米空軍がAPKWS導入')
+        self.assertEqual(H.labelled('[북한단신] 자강도 발전소', '北朝鮮短信：慈江道に発電所'), '［北朝鮮短信］慈江道に発電所')
+
+
 if __name__ == '__main__':
     unittest.main()
