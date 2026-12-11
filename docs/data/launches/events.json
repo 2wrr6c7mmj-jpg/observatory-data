@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T15:26:21Z",
+ "generated_utc": "2026-12-11T17:15:29Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1269,11 +1269,11 @@
    "recorded_launches": [
     {
      "ll2_id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
-     "name": "Long March 4B | Unknown Payload",
-     "status": "Go",
-     "net_utc": "2026-12-11T03:10:00Z",
+     "name": "Long March 4B | Gaofen 7-02",
+     "status": "Success",
+     "net_utc": "2026-12-11T03:11:00Z",
      "rocket": "Long March 4B",
-     "orbit": "N/A",
+     "orbit": "SSO",
      "pad": "Launch Complex 9"
     }
    ]
@@ -1793,20 +1793,20 @@
   },
   {
    "ll2_id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
-   "name": "Long March 4B | Unknown Payload",
-   "status": "Go",
-   "net_utc": "2026-12-11T03:10:00Z",
+   "name": "Long March 4B | Gaofen 7-02",
+   "status": "Success",
+   "net_utc": "2026-12-11T03:11:00Z",
    "rocket": "Long March 4B",
    "provider": "China Aerospace Science and Technology Corporation",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
+   "orbit": "SSO",
+   "mission_type": "Earth Science",
    "pad": "Launch Complex 9",
    "location": "Taiyuan Satellite Launch Center, People's Republic of China",
    "country": "CHN",
    "lat": 38.863128,
    "lon": 111.589567,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
-   "slug": "long-march-4b-unknown-payload",
+   "slug": "long-march-4b-gaofen-7-02",
    "event_index": 45
   },
   {
