@@ -1,0 +1,50 @@
+name: Translate eval (probe)
+on:
+  push:
+    branches: ['probe/translate-eval']
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Machine
+        run: nproc; free -g; df -h / /mnt | tail -2
+      - name: Models
+        run: |
+          set -u
+          mkdir -p evalout
+          IMAGE=ghcr.io/ggml-org/llama.cpp@sha256:5b43086e3ba7ea5794d72904654f6cd41224a9b1c6ac0398f4940ee380d30f23
+          docker pull -q "$IMAGE"
+          sudo mkdir -p /mnt/m && sudo chown "$USER" /mnt/m
+          run_model() {  # name repo file glossary-flags...
+            local name=$1 repo=$2 file=$3; shift 3
+            echo "== $name"; rm -f /mnt/m/*.gguf
+            curl -fsSL --retry 3 -o "/mnt/m/$file" "https://huggingface.co/$repo/resolve/main/$file" || { echo "::warning::download $name failed"; return; }
+            ls -la /mnt/m
+            docker rm -f llama >/dev/null 2>&1 || true
+            docker run -d --name llama -p 127.0.0.1:8080:8080 -v /mnt/m:/models:ro "$IMAGE" \
+              -m "/models/$file" --jinja -c 8192 -t "$(nproc)" --host 0.0.0.0 --port 8080 >/dev/null
+            ok=false
+            for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && { ok=true; break; }; sleep 5; done
+            [ $ok = true ] || { docker logs llama 2>&1 | tail -20; echo "::warning::$name did not start"; return; }
+            for g in "$@"; do timeout 3600 python -m translate.eval_probe "$name" "$g" "evalout/$name-g$g.json" || echo "::warning::$name g$g failed"; done
+            docker logs llama 2>&1 | grep -E "eval time" | tail -2
+          }
+          run_model qwen3-8b unsloth/Qwen3-8B-GGUF Qwen3-8B-Q4_K_M.gguf 0 1
+          run_model qwen3-14b unsloth/Qwen3-14B-GGUF Qwen3-14B-Q4_K_M.gguf 1
+          run_model gemma3-12b unsloth/gemma-3-12b-it-GGUF gemma-3-12b-it-Q4_K_M.gguf 1
+          run_model qwen3-30b-a3b unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF Qwen3-30B-A3B-Instruct-2507-Q3_K_S.gguf 1
+      - name: Push results
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "observatory-data bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evalout; git commit -qm "probe: translate eval results" || exit 0
+          git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/probe/translate-eval-out
