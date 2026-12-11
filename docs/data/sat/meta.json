@@ -6,7 +6,7 @@
   {
    "id": "ZJG",
    "name": "湛江",
-   "mask_version": "ZJG-land-v2",
+   "mask_version": "ZJG-land-v3",
    "bbox": [
     110.425,
     21.195,
@@ -23,11 +23,40 @@
      "column": "sector_a",
      "id": "A",
      "name": "軍港区画",
-     "bbox": [
-      110.43,
-      21.2,
-      110.455,
-      21.265
+     "bbox": null,
+     "polygon": [
+      [
+       110.43,
+       21.2
+      ],
+      [
+       110.455,
+       21.2
+      ],
+      [
+       110.455,
+       21.265
+      ],
+      [
+       110.43,
+       21.265
+      ],
+      [
+       110.43,
+       21.2095
+      ],
+      [
+       110.4255,
+       21.2095
+      ],
+      [
+       110.4255,
+       21.199
+      ],
+      [
+       110.43,
+       21.199
+      ]
      ],
      "role": "naval"
     },
@@ -59,7 +88,7 @@
      157,
      84
     ],
-    "lines_version": "ZJG-quay-v1",
+    "lines_version": "ZJG-quay-v2",
     "class_weights": {
      "site_key": "ZJG",
      "own": true,
@@ -97,7 +126,7 @@
     "est2_calib_n": 81,
     "label_freeze_utc": "2026-10-27",
     "berths": {
-     "berth_lines": 12,
+     "berth_lines": 15,
      "coastline_sections": 0,
      "excluded_ways": [
       "971239820"
@@ -110,16 +139,16 @@
   {
    "id": "SYL",
    "name": "三亜・楡林（楡林海軍基地）",
-   "mask_version": "SYL-land-v2",
+   "mask_version": "SYL-land-v3",
    "bbox": [
     109.525,
-    18.185,
+    18.18,
     109.585,
     18.245
    ],
    "width_px": 635,
-   "height_px": 664,
-   "area_km2": 42.1,
+   "height_px": 719,
+   "area_km2": 45.7,
    "provisional": true,
    "note": "試行（publish＝trial、試行ページのみ）・2026-11-01 から毎日取得（daily＝true、pu_month_cap 40 PU／月）。範囲と陸マスク SYL-land-v2 は港のアーカイブ（PR #29、probe/ports-archive-ops3、2026-10-30）のまま（約 6.3×6.6 km）。陸マスクは 2部の S2 との重ね合わせの確認がまだ。軌道 157 の基準 ro157-bl-1（24 撮影、2026-02-09〜10-26、確度 3。probe/ports-baseline-fill-ops3）。岸壁線は SYL-quay-v2（PR-1c）＝OSM の SYL-quay-v1（probe/quaylines-syl-slp、osm_base 2026-10-30T21:19:47Z）に、OSM に無い新しい櫛形桟橋 F1〜F5 の先の側の手書きの線 5 本（sat/masks/SYL-manual.geojson、S2 2026-10-18 の目測 ±30 m、2部）を足したもの。区画（PR-1c、2部の調査 プロジェクト doc『調査_4港の艦種の重みと区画』 §4.1）：A1 旧港の小桟橋（通常潜水艦）、Y1 修理施設（乾ドック・艤装岸壁。本来は fitout だが est-2 に fitout が無いので naval）、A2 新しい櫛形桟橋 F1〜F5（多角形）、A3 東岸の短い桟橋と南の海軍区画、X1 西岸の杭の岸壁、B 残り。桟橋の型と艦種の重みは 2部の調査による推定（provisional）。est-2 は湛江の較正を流用（calib_source＝ZJG）",
    "sectors": [
@@ -213,6 +242,17 @@
      "role": "naval"
     },
     {
+     "id": "A4",
+     "name": "南の大突堤（空母、三亞綜合保障基地）",
+     "bbox": [
+      109.556,
+      18.18,
+      109.568,
+      18.1893
+     ],
+     "role": "naval"
+    },
+    {
      "id": "B",
      "name": "それ以外（楡林港・三亜の湾内）",
      "bbox": null,
@@ -237,7 +277,7 @@
     "baselines_present": [
      157
     ],
-    "lines_version": "SYL-quay-v2",
+    "lines_version": "SYL-quay-v3",
     "class_weights": {
      "site_key": "SYL",
      "own": true,
@@ -278,7 +318,7 @@
     "est2_calib_n": 0,
     "label_freeze_utc": "2026-11-15",
     "berths": {
-     "berth_lines": 14,
+     "berth_lines": 17,
      "coastline_sections": 2,
      "excluded_ways": [],
      "no_berth_parts": 0,
@@ -362,6 +402,17 @@
       18.186,
       109.694,
       18.1925
+     ],
+     "role": "naval"
+    },
+    {
+     "id": "A4",
+     "name": "龍坡半島の北西の長い岸壁（約 800 m）",
+     "bbox": [
+      109.688,
+      18.2171,
+      109.695,
+      18.2225
      ],
      "role": "naval"
     },
@@ -452,18 +503,18 @@
   {
    "id": "QGZ",
    "name": "青島・古鎮口（楡池海軍基地）",
-   "mask_version": "QGZ-land-v1",
+   "mask_version": "QGZ-land-v3",
    "bbox": [
     119.955,
     35.7,
-    120.01,
+    120.032,
     35.745
    ],
-   "width_px": 498,
+   "width_px": 697,
    "height_px": 499,
-   "area_km2": 24.8,
+   "area_km2": 34.8,
    "provisional": true,
-   "note": "試行（publish＝trial、試行ページのみ）・2026-11-01 から毎日取得（daily＝true、pu_month_cap 2026-11 は 30 PU／月（11 月の初回の 30 日さかのぼりを見込む。12 月に定常の約 18 PU へ戻す予定。元は 16＝1部審査（PR #35）の目安・設計 §5.1）。この上限で止まる）。範囲と陸マスク QGZ-land-v1 は港のアーカイブ（sat/ports.json）のまま（約 5.0×5.0 km）。陸マスクは 2部の S2 との重ね合わせの確認がまだ。岸壁線 QGZ-quay-v1（OSM、osm_base 2026-10-31T07:54:50Z、桟橋 13・海岸線 6）は probe/quaylines-qgz-zdh で取得。基準は軌道 69・171（各 24 撮影、確度 3）。区画（2部 §4.3）：A1 外港の東の桟橋 O1〜O3、A2 内港、B 残り。桟橋の型と艦種の重みは 2部の調査による推定（provisional）。est-2 は湛江の較正を流用（calib_source＝ZJG）。label_freeze_utc は SYL・SLP と同じ（設計 §1.3 の例）",
+   "note": "2026-12-11（岸壁の洗い直しその 2）から範囲 [119.955, 35.7, 120.032, 35.745]・陸マスク QGZ-land-v3・岸壁線 QGZ-quay-v2・区画 A3・pu_month_cap 45（以下の 11 月までの記述は旧版のもの）。試行（publish＝trial、試行ページのみ）・2026-11-01 から毎日取得（daily＝true、pu_month_cap 2026-11 は 30 PU／月（11 月の初回の 30 日さかのぼりを見込む。12 月に定常の約 18 PU へ戻す予定。元は 16＝1部審査（PR #35）の目安・設計 §5.1）。この上限で止まる）。範囲と陸マスク QGZ-land-v1 は港のアーカイブ（sat/ports.json）のまま（約 5.0×5.0 km）。陸マスクは 2部の S2 との重ね合わせの確認がまだ。岸壁線 QGZ-quay-v1（OSM、osm_base 2026-10-31T07:54:50Z、桟橋 13・海岸線 6）は probe/quaylines-qgz-zdh で取得。基準は軌道 69・171（各 24 撮影、確度 3）。区画（2部 §4.3）：A1 外港の東の桟橋 O1〜O3、A2 内港、B 残り。桟橋の型と艦種の重みは 2部の調査による推定（provisional）。est-2 は湛江の較正を流用（calib_source＝ZJG）。label_freeze_utc は SYL・SLP と同じ（設計 §1.3 の例）",
    "sectors": [
     {
      "id": "A1",
@@ -488,6 +539,17 @@
      "role": "naval"
     },
     {
+     "id": "A3",
+     "name": "空母の桟橋の東の新しい桟橋群（使い始めは未確認）",
+     "bbox": [
+      120.0105,
+      35.712,
+      120.032,
+      35.729
+     ],
+     "role": "naval"
+    },
+    {
      "id": "B",
      "name": "それ以外（古鎮湾の外の泊地・南の防波堤）",
      "bbox": null,
@@ -502,7 +564,7 @@
    "mode": "毎日の取得",
    "layout": "per_site",
    "png": false,
-   "pu_month_cap": 30,
+   "pu_month_cap": 45,
    "quay": {
     "ready": true,
     "lacks": [],
@@ -514,7 +576,7 @@
      69,
      171
     ],
-    "lines_version": "QGZ-quay-v1",
+    "lines_version": "QGZ-quay-v2",
     "class_weights": {
      "site_key": "QGZ",
      "own": true,
@@ -550,7 +612,7 @@
     "est2_calib_n": 0,
     "label_freeze_utc": "2026-11-15",
     "berths": {
-     "berth_lines": 13,
+     "berth_lines": 18,
      "coastline_sections": 4,
      "excluded_ways": [],
      "no_berth_parts": 0,
@@ -1106,6 +1168,17 @@
      "role": "naval"
     },
     {
+     "id": "A2",
+     "name": "南の潜水艦の櫛形桟橋（老虎尾）",
+     "bbox": [
+      121.2355,
+      38.7885,
+      121.243,
+      38.7935
+     ],
+     "role": "naval"
+    },
+    {
      "id": "B",
      "name": "それ以外",
      "bbox": null,
@@ -1323,7 +1396,7 @@
      "id": "A1",
      "name": "廈門水警区（OSM way/409154029）",
      "bbox": [
-      118.0738,
+      118.0728,
       24.448,
       118.0806,
       24.4541
@@ -1449,6 +1522,17 @@
       23.3352,
       116.6865,
       23.3439
+     ],
+     "role": "naval"
+    },
+    {
+     "id": "A3",
+     "name": "水警区の T 字桟橋の頭",
+     "bbox": [
+      116.6765,
+      23.344,
+      116.6825,
+      23.347
      ],
      "role": "naval"
     },
@@ -2293,7 +2377,7 @@
       113.071,
       22.27,
       113.079,
-      22.289
+      22.29
      ],
      "role": "naval"
     },
@@ -2373,16 +2457,16 @@
   {
    "id": "HPU",
    "name": "広州・黄埔（護衛艦第 17 支隊）",
-   "mask_version": "HPU-land-v1",
+   "mask_version": "HPU-land-v2",
    "bbox": [
-    113.41,
+    113.402,
     23.08,
     113.432,
     23.099
    ],
-   "width_px": 225,
+   "width_px": 307,
    "height_px": 210,
-   "area_km2": 4.7,
+   "area_km2": 6.5,
    "provisional": true,
    "note": "2026-11-12 追加（試行）。護衛艦第 17 支隊の軍港（配属の表 docs/data/ref/plan-fleet.csv で監視範囲の外にあった部隊）。位置の根拠：OSM の軍の区域（way/469207090）と海軍 4801 工場が長洲島の北岸。溫約瑟の点も北岸。島の南東岸の区域（way/469207101）は名前が「中国海监第八支队」で、岸壁の船も白いので入れていない。範囲は桟橋の周りに絞った仮のもの（provisional）。区画は naval 1 つと残り B。艦種の事前分布は配属の表から（sat/ship_classes.json の status＝roster）、桟橋の型は既定値、est-2 の較正は湛江の流用（calib_source＝ZJG）。岸壁の線は OSM の軍の区域（way/469207123・way/469207090）の外形の川に面した縁から引いた 3 本（sat/masks/HPU-manual.geojson、OSM に岸壁の線が無い）。窓の規則（win-1）と海軍の桟橋・岸壁に限る規則（naval-1、sat/berths.json の naval_since）は初回のさかのぼりの撮影から効かせる。pu_month_cap 6 PU／月は毎日の取得の見込みの約 2 倍（初回の 30 日さかのぼりを含む）",
    "sectors": [
@@ -2394,6 +2478,17 @@
       23.0875,
       113.429,
       23.0925
+     ],
+     "role": "naval"
+    },
+    {
+     "id": "A2",
+     "name": "北西の浮き桟橋（OSM の軍の区域 1312997001・1312997002）",
+     "bbox": [
+      113.4035,
+      23.0885,
+      113.4139,
+      23.0945
      ],
      "role": "naval"
     },
@@ -2422,7 +2517,7 @@
     "baselines_present": [
      11
     ],
-    "lines_version": "HPU-quay-v1",
+    "lines_version": "HPU-quay-v2",
     "class_weights": {
      "site_key": "HPU",
      "own": true,
@@ -2444,7 +2539,7 @@
     "est2_calib_n": 0,
     "label_freeze_utc": "2026-12-15",
     "berths": {
-     "berth_lines": 19,
+     "berth_lines": 29,
      "coastline_sections": 0,
      "excluded_ways": [],
      "no_berth_parts": 0,
@@ -2599,7 +2694,7 @@
      "id": "A1",
      "name": "威海湾の北岸の港（東の桟橋 約 550 m と西の桟橋）",
      "bbox": [
-      122.126,
+      122.124,
       37.5075,
       122.138,
       37.5145
@@ -2691,11 +2786,32 @@
    "note": "監視範囲を変更（旧範囲 v1：概略の中心による 8×8 km の正方形。霞山の市街地・商港と特呈島を含み、麻斜の桟橋群の北半分を外していた）。mask_version が違う行の数は範囲が違うため直接比べない。新しい版は過去 30 日の撮影も新しい範囲で数え直し、旧版の行は残す（同じ撮影に両方の行がある）"
   },
   {
+   "site_id": "ZJG",
+   "from_mask_version": "ZJG-land-v2",
+   "to_mask_version": "ZJG-land-v3",
+   "date_utc": "2026-12-11",
+   "note": "陸マスクを作り直した（範囲は同じ。旧版 v2：南の新しい大桟橋（OSM way/1582265890、約 1 km）が OSM に入る前の版（2026-10-30）で、桟橋の体が水になっていた。v3 は 2026-12-10 の OSM で桟橋を構造物にした（過去 30 日の撮影は v3 で数え直す））。mask_version が違う行の数は陸と水の分け方が違うため直接比べない。新しい版は過去 30 日の撮影も新しい陸マスクで数え直し、旧版の行は残す（同じ撮影に両方の行がある）"
+  },
+  {
+   "site_id": "SYL",
+   "from_mask_version": "SYL-land-v2",
+   "to_mask_version": "SYL-land-v3",
+   "date_utc": "2026-12-11",
+   "note": "監視範囲と陸マスクを変更（旧版 v2：範囲 [109.525, 18.185, 109.585, 18.245]。南の端が空母の大突堤（OSM 894654964、18.1845〜18.1881N）の途中だった。v3 は南へ 18.180N まで広げ、大突堤の全体と南面・頭の沖を入れた。過去の撮影は数え直さない）。mask_version が違う行の数は範囲と陸と水の分け方が違うため直接比べない。新しい版は 2026-12-11 以降の撮影だけに使い、旧版で数えた撮影は取り直さない（CDSE の要求を増やさない）。旧版の行は残す"
+  },
+  {
+   "site_id": "QGZ",
+   "from_mask_version": "QGZ-land-v1",
+   "to_mask_version": "QGZ-land-v3",
+   "date_utc": "2026-12-11",
+   "note": "監視範囲と陸マスクを変更（旧版 v1：範囲 [119.955, 35.7, 120.01, 35.745]（港のアーカイブのまま、約 5.0×5.0 km）。空母の桟橋の東の新しい桟橋 5 本（120.012〜120.026E）が東の端の外だった。v3 は範囲を東へ 120.032E（OSM の海軍の区域の東の端）まで広げ、陸マスクに land_fix Q1 を入れた（Q5 は旧範囲の東の端の袋なので使わない）。新しい桟橋は区分 unknown で数えないので、過去の撮影は数え直さない）。mask_version が違う行の数は範囲と陸と水の分け方が違うため直接比べない。新しい版は 2026-12-11 以降の撮影だけに使い、旧版で数えた撮影は取り直さない（CDSE の要求を増やさない）。旧版の行は残す"
+  },
+  {
    "site_id": "SWS",
    "from_mask_version": "SWS-land-v1",
    "to_mask_version": "SWS-land-v2",
    "date_utc": "2026-11-12",
-   "note": "監視範囲を変更（旧範囲 v1：範囲は同じで、陸と水の分け方を直した（過去 30 日の撮影は新しい版で数え直す）。OSM の海岸線（natural=coastline、長江の岸の 3 本）だけで作ったため、海岸線の無い黄浦江・蘊藻浜の水面が陸になっていた（範囲の 94% が陸、水 6%）。海軍の桟橋（OSM way 697315140 ほか 13 本）の周りに水の画素が無く、岸壁の標本に 1 本も入らず、札は 0 のままだった（2026-11-12、目視の確認セットを作るときに発見）。v2 は OSM の水域の多角形（natural=water・waterway=riverbank）で陸と水を分けた）。mask_version が違う行の数は範囲が違うため直接比べない。新しい版は過去 30 日の撮影も新しい範囲で数え直し、旧版の行は残す（同じ撮影に両方の行がある）"
+   "note": "陸マスクを作り直した（範囲は同じ。旧版 v1：範囲は同じで、陸と水の分け方を直した（過去 30 日の撮影は新しい版で数え直す）。OSM の海岸線（natural=coastline、長江の岸の 3 本）だけで作ったため、海岸線の無い黄浦江・蘊藻浜の水面が陸になっていた（範囲の 94% が陸、水 6%）。海軍の桟橋（OSM way 697315140 ほか 13 本）の周りに水の画素が無く、岸壁の標本に 1 本も入らず、札は 0 のままだった（2026-11-12、目視の確認セットを作るときに発見）。v2 は OSM の水域の多角形（natural=water・waterway=riverbank）で陸と水を分けた）。mask_version が違う行の数は陸と水の分け方が違うため直接比べない。新しい版は過去 30 日の撮影も新しい陸マスクで数え直し、旧版の行は残す（同じ撮影に両方の行がある）"
   },
   {
    "site_id": "MAW",
@@ -2705,10 +2821,17 @@
    "note": "陸マスクを作り直した（範囲は同じ。旧版 v1：OSM の海岸線（natural=coastline）だけで作ったため、海岸線の無い閩江の地点では陸の画素が 0（値 0 が 96.3%、桟橋・橋 3.7%）で、市街地が水面として検出にかかっていた（2部の fixed_eval で発見）。v2 は OSM の水域の多角形（natural=water・waterway=riverbank）で陸と水を分けた）。mask_version が違う行の数は陸と水の分け方が違うため直接比べない。新しい版は 2026-11-06 以降の撮影だけに使い、旧版で数えた撮影は取り直さない（CDSE の要求を増やさない）。旧版の行は残す"
   },
   {
+   "site_id": "HPU",
+   "from_mask_version": "HPU-land-v1",
+   "to_mask_version": "HPU-land-v2",
+   "date_utc": "2026-12-11",
+   "note": "監視範囲を変更（旧範囲 v1：範囲 [113.41, 23.08, 113.432, 23.099]。基地の北西の軍の区域（OSM 1312997001・1312997002）の桟橋が西の端の外だった。v2 は西へ 113.402E まで広げた（過去 30 日の撮影は v2 で数え直す））。mask_version が違う行の数は範囲が違うため直接比べない。新しい版は過去 30 日の撮影も新しい範囲で数え直し、旧版の行は残す（同じ撮影に両方の行がある）"
+  },
+  {
    "site_id": "ZJG",
    "kind": "berth_only",
-   "from_mask_version": "ZJG-land-v2",
-   "to_mask_version": "ZJG-land-v2",
+   "from_mask_version": "ZJG-land-v3",
+   "to_mask_version": "ZJG-land-v3",
    "from_version": "quay-v1・est-2",
    "to_version": "quay-v2・est-2.1（berth-1）",
    "date_utc": "2026-11-01",
@@ -2717,8 +2840,8 @@
   {
    "site_id": "SYL",
    "kind": "berth_only",
-   "from_mask_version": "SYL-land-v2",
-   "to_mask_version": "SYL-land-v2",
+   "from_mask_version": "SYL-land-v3",
+   "to_mask_version": "SYL-land-v3",
    "from_version": "quay-v1・est-2",
    "to_version": "quay-v2・est-2.1（berth-1）",
    "date_utc": "2026-11-01",
@@ -2737,8 +2860,8 @@
   {
    "site_id": "QGZ",
    "kind": "berth_only",
-   "from_mask_version": "QGZ-land-v1",
-   "to_mask_version": "QGZ-land-v1",
+   "from_mask_version": "QGZ-land-v3",
+   "to_mask_version": "QGZ-land-v3",
    "from_version": "quay-v1・est-2",
    "to_version": "quay-v2・est-2.1（berth-1）",
    "date_utc": "2026-11-01",
@@ -2907,8 +3030,8 @@
   {
    "site_id": "HPU",
    "kind": "berth_only",
-   "from_mask_version": "HPU-land-v1",
-   "to_mask_version": "HPU-land-v1",
+   "from_mask_version": "HPU-land-v2",
+   "to_mask_version": "HPU-land-v2",
    "from_version": "quay-v1・est-2",
    "to_version": "quay-v2・est-2.1（berth-1）",
    "date_utc": "2026-11-01",
@@ -2937,8 +3060,8 @@
   {
    "site_id": "ZJG",
    "kind": "size",
-   "from_mask_version": "ZJG-land-v2",
-   "to_mask_version": "ZJG-land-v2",
+   "from_mask_version": "ZJG-land-v3",
+   "to_mask_version": "ZJG-land-v3",
    "from_version": "長さを問わない",
    "to_version": "size-1",
    "date_utc": "2026-11-06",
@@ -2947,8 +3070,8 @@
   {
    "site_id": "ZJG",
    "kind": "fixed",
-   "from_mask_version": "ZJG-land-v2",
-   "to_mask_version": "ZJG-land-v2",
+   "from_mask_version": "ZJG-land-v3",
+   "to_mask_version": "ZJG-land-v3",
    "from_version": "固定物の判定なし",
    "to_version": "fix-2",
    "date_utc": "2026-11-05",
@@ -2957,8 +3080,8 @@
   {
    "site_id": "SYL",
    "kind": "size",
-   "from_mask_version": "SYL-land-v2",
-   "to_mask_version": "SYL-land-v2",
+   "from_mask_version": "SYL-land-v3",
+   "to_mask_version": "SYL-land-v3",
    "from_version": "長さを問わない",
    "to_version": "size-1",
    "date_utc": "2026-11-06",
@@ -2967,8 +3090,8 @@
   {
    "site_id": "SYL",
    "kind": "fixed",
-   "from_mask_version": "SYL-land-v2",
-   "to_mask_version": "SYL-land-v2",
+   "from_mask_version": "SYL-land-v3",
+   "to_mask_version": "SYL-land-v3",
    "from_version": "固定物の判定なし",
    "to_version": "fix-2",
    "date_utc": "2026-11-05",
@@ -2997,8 +3120,8 @@
   {
    "site_id": "QGZ",
    "kind": "size",
-   "from_mask_version": "QGZ-land-v1",
-   "to_mask_version": "QGZ-land-v1",
+   "from_mask_version": "QGZ-land-v3",
+   "to_mask_version": "QGZ-land-v3",
    "from_version": "長さを問わない",
    "to_version": "size-1",
    "date_utc": "2026-11-06",
@@ -3007,8 +3130,8 @@
   {
    "site_id": "QGZ",
    "kind": "fixed",
-   "from_mask_version": "QGZ-land-v1",
-   "to_mask_version": "QGZ-land-v1",
+   "from_mask_version": "QGZ-land-v3",
+   "to_mask_version": "QGZ-land-v3",
    "from_version": "固定物の判定なし",
    "to_version": "fix-2",
    "date_utc": "2026-11-05",
@@ -3337,8 +3460,8 @@
   {
    "site_id": "HPU",
    "kind": "size",
-   "from_mask_version": "HPU-land-v1",
-   "to_mask_version": "HPU-land-v1",
+   "from_mask_version": "HPU-land-v2",
+   "to_mask_version": "HPU-land-v2",
    "from_version": "長さを問わない",
    "to_version": "size-1",
    "date_utc": "2026-11-06",
@@ -3347,8 +3470,8 @@
   {
    "site_id": "HPU",
    "kind": "fixed",
-   "from_mask_version": "HPU-land-v1",
-   "to_mask_version": "HPU-land-v1",
+   "from_mask_version": "HPU-land-v2",
+   "to_mask_version": "HPU-land-v2",
    "from_version": "固定物の判定なし",
    "to_version": "fix-2",
    "date_utc": "2026-11-05",
@@ -3397,8 +3520,8 @@
   {
    "site_id": "ZJG",
    "kind": "naval",
-   "from_mask_version": "ZJG-land-v2",
-   "to_mask_version": "ZJG-land-v2",
+   "from_mask_version": "ZJG-land-v3",
+   "to_mask_version": "ZJG-land-v3",
    "from_version": "全区分の岸壁",
    "to_version": "naval-1",
    "date_utc": "2026-11-05",
@@ -3407,8 +3530,8 @@
   {
    "site_id": "SYL",
    "kind": "naval",
-   "from_mask_version": "SYL-land-v2",
-   "to_mask_version": "SYL-land-v2",
+   "from_mask_version": "SYL-land-v3",
+   "to_mask_version": "SYL-land-v3",
    "from_version": "全区分の岸壁",
    "to_version": "naval-1",
    "date_utc": "2026-11-05",
@@ -3427,8 +3550,8 @@
   {
    "site_id": "QGZ",
    "kind": "naval",
-   "from_mask_version": "QGZ-land-v1",
-   "to_mask_version": "QGZ-land-v1",
+   "from_mask_version": "QGZ-land-v3",
+   "to_mask_version": "QGZ-land-v3",
    "from_version": "全区分の岸壁",
    "to_version": "naval-1",
    "date_utc": "2026-11-01",
@@ -3597,8 +3720,8 @@
   {
    "site_id": "HPU",
    "kind": "naval",
-   "from_mask_version": "HPU-land-v1",
-   "to_mask_version": "HPU-land-v1",
+   "from_mask_version": "HPU-land-v2",
+   "to_mask_version": "HPU-land-v2",
    "from_version": "全区分の岸壁",
    "to_version": "naval-1",
    "date_utc": "2026-10-01",
@@ -3627,8 +3750,8 @@
   {
    "site_id": "ZJG",
    "kind": "windows",
-   "from_mask_version": "ZJG-land-v2",
-   "to_mask_version": "ZJG-land-v2",
+   "from_mask_version": "ZJG-land-v3",
+   "to_mask_version": "ZJG-land-v3",
    "from_version": "窓の制限なし",
    "to_version": "win-1",
    "date_utc": "2026-11-04",
@@ -3637,8 +3760,8 @@
   {
    "site_id": "SYL",
    "kind": "windows",
-   "from_mask_version": "SYL-land-v2",
-   "to_mask_version": "SYL-land-v2",
+   "from_mask_version": "SYL-land-v3",
+   "to_mask_version": "SYL-land-v3",
    "from_version": "窓の制限なし",
    "to_version": "win-1",
    "date_utc": "2026-11-04",
@@ -3657,8 +3780,8 @@
   {
    "site_id": "QGZ",
    "kind": "windows",
-   "from_mask_version": "QGZ-land-v1",
-   "to_mask_version": "QGZ-land-v1",
+   "from_mask_version": "QGZ-land-v3",
+   "to_mask_version": "QGZ-land-v3",
    "from_version": "窓の制限なし",
    "to_version": "win-1",
    "date_utc": "2026-11-04",
@@ -3827,8 +3950,8 @@
   {
    "site_id": "HPU",
    "kind": "windows",
-   "from_mask_version": "HPU-land-v1",
-   "to_mask_version": "HPU-land-v1",
+   "from_mask_version": "HPU-land-v2",
+   "to_mask_version": "HPU-land-v2",
    "from_version": "窓の制限なし",
    "to_version": "win-1",
    "date_utc": "2026-10-01",
@@ -4278,11 +4401,11 @@
     },
     "HPU": {
      "lines": {
-      "naval": 9,
+      "naval": 13,
       "civil": 8,
-      "unknown": 2
+      "unknown": 8
      },
-     "lines_version": "HPU-quay-v1",
+     "lines_version": "HPU-quay-v2",
      "confidence": "中（OSM の軍の区域の外形から引いた線。艦の着く区間は初回の撮影で確かめる）",
      "note": null,
      "since_utc": "2026-10-01"
@@ -4312,8 +4435,8 @@
     "LYG": {
      "lines": {
       "naval": 5,
-      "civil": 1,
-      "unknown": 5
+      "civil": 2,
+      "unknown": 4
      },
      "lines_version": "LYG-quay-v1",
      "confidence": null,
@@ -4368,9 +4491,9 @@
      "lines": {
       "naval": 41,
       "civil": 0,
-      "unknown": 0
+      "unknown": 5
      },
-     "lines_version": "QGZ-quay-v1",
+     "lines_version": "QGZ-quay-v2",
      "confidence": null,
      "note": "berth false の線（2026-11-07、A-1）：海軍の区域にあるが艦の着かない線（鉤形の小桟橋 582517902、内港北西の作業場の岸 15387629 の一部。2026-11-10 追加：15388243 の区間 L:15、219848837 の区間 L:02・L:07、1564921419 の区間 R:00。2026-11-12 追加：219848835 の区間 L:00・L:01＝新しい埋め立ての台地の上）。区分は naval のまま、naval-1 の適用日以降は岸壁として数えず・判定せず・評価票にも入れない（sat/berths.py Berths.no_berth） 同じ way に複数の項があるときは最初に当たった項の class・conf が使われる（順序依存）。berth false の判定は順序に依らない",
      "since_utc": "2026-11-01"
@@ -4388,7 +4511,7 @@
     },
     "SLP": {
      "lines": {
-      "naval": 14,
+      "naval": 15,
       "civil": 0,
       "unknown": 0
      },
@@ -4421,11 +4544,11 @@
     },
     "SYL": {
      "lines": {
-      "naval": 31,
+      "naval": 34,
       "civil": 0,
       "unknown": 10
      },
-     "lines_version": "SYL-quay-v2",
+     "lines_version": "SYL-quay-v3",
      "confidence": "中（旧港・修理施設・西岸は OSM の海軍の区域で確認寄り。F1〜F5 の櫛形桟橋は不明のまま＝見出しに入らない）",
      "note": null,
      "since_utc": "2026-11-05"
@@ -4487,11 +4610,11 @@
     },
     "ZJG": {
      "lines": {
-      "naval": 41,
+      "naval": 42,
       "civil": 1,
-      "unknown": 6
+      "unknown": 8
      },
-     "lines_version": "ZJG-quay-v1",
+     "lines_version": "ZJG-quay-v2",
      "confidence": null,
      "note": null,
      "since_utc": "2026-11-05"
@@ -8307,7 +8430,7 @@
     },
     "sites": {
      "ZJG": {
-      "lines_version": "ZJG-quay-v1",
+      "lines_version": "ZJG-quay-v2",
       "zones": [
        {
         "id": "P1",
@@ -8348,6 +8471,15 @@
          218404502
         ],
         "type": "medium"
+       },
+       {
+        "id": "P6",
+        "name": "南の新しい大桟橋",
+        "ways": [
+         1582265890
+        ],
+        "type": "large",
+        "note": "OSM way/1582265890（約 1 km、連絡橋 2 本、ZJG-quay-v2 で入った線）。S2 の 4 日に西面へ 150〜200 m 級の船体、所有者の Google の目視で強襲揚陸艦級。大型艦向きの型にした（2026-12-11、岸壁の洗い直しその 2 の残り）。確度：確認寄り"
        }
       ],
       "default": {
@@ -8363,7 +8495,7 @@
       }
      },
      "SYL": {
-      "lines_version": "SYL-quay-v2",
+      "lines_version": "SYL-quay-v3",
       "status": "provisional",
       "zones": [
        {
@@ -8409,11 +8541,14 @@
         "name": "東岸の短い桟橋 E1〜E3（約 250 m）",
         "ways": [
          839204443,
-         839204444
+         839204444,
+         1578280623,
+         1578280624,
+         1578280625
         ],
         "type": "medium",
         "conf": "未確認",
-        "note": "原潜用の可能性（NMF の推測）。確かめられたら submarine にする。OSM の線は E3 付近の 839204443・839204444 だけで、E1・E2 の OSM の線は無い（数えられない）"
+        "note": "原潜用の可能性（NMF の推測）。確かめられたら submarine にする。OSM の線は E3 付近の 839204443・839204444 だけで、E1・E2 の OSM の線は無い（数えられない）。2026-12-11（岸壁の洗い直しその 2）：区画 A3 の面の桟橋 3 本（OSM way 1578280623・1578280624・1578280625、SYL-quay-v3 で足した）を足した"
        }
       ],
       "default": {
@@ -8488,7 +8623,7 @@
       "note": "2部の調査（プロジェクト doc『調査_4港の艦種の重みと区画』 §5.2、2026-10-31）。way ごとの桟橋の型。潜水艦トンネルの入口は座標の公開の出典が無く、見えない所として後で blind に書く（設計 §7-2）。型の倍率は変えていない"
      },
      "QGZ": {
-      "lines_version": "QGZ-quay-v1",
+      "lines_version": "QGZ-quay-v2",
       "status": "provisional",
       "zones": [
        {
@@ -9526,36 +9661,36 @@
   "baselines": [
    {
     "site_id": "ZJG",
-    "mask_version": "ZJG-land-v2",
+    "mask_version": "ZJG-land-v3",
     "relative_orbit": 157,
     "version": "ro157-bl-1",
     "scenes": 30,
     "first_utc": "2026-05-10T10:49:40Z",
     "last_utc": "2026-10-26T10:48:45Z",
     "credibility": "3",
-    "file": "sat/baselines/ZJG-land-v2/ro157-bl-1.json"
+    "file": "sat/baselines/ZJG-land-v3/ro157-bl-1.json"
    },
    {
     "site_id": "ZJG",
-    "mask_version": "ZJG-land-v2",
+    "mask_version": "ZJG-land-v3",
     "relative_orbit": 84,
     "version": "ro84-bl-1",
     "scenes": 15,
     "first_utc": "2026-05-05T10:41:39Z",
     "last_utc": "2026-10-15T10:41:00Z",
     "credibility": "4",
-    "file": "sat/baselines/ZJG-land-v2/ro84-bl-1.json"
+    "file": "sat/baselines/ZJG-land-v3/ro84-bl-1.json"
    },
    {
     "site_id": "SYL",
-    "mask_version": "SYL-land-v2",
+    "mask_version": "SYL-land-v3",
     "relative_orbit": 157,
     "version": "ro157-bl-1",
     "scenes": 24,
-    "first_utc": "2026-02-09T10:48:09Z",
-    "last_utc": "2026-10-26T10:48:16Z",
+    "first_utc": "2026-03-17T10:48:09Z",
+    "last_utc": "2026-12-01T10:48:15Z",
     "credibility": "3",
-    "file": "sat/baselines/SYL-land-v2/ro157-bl-1.json"
+    "file": "sat/baselines/SYL-land-v3/ro157-bl-1.json"
    },
    {
     "site_id": "SLP",
@@ -9570,25 +9705,25 @@
    },
    {
     "site_id": "QGZ",
-    "mask_version": "QGZ-land-v1",
+    "mask_version": "QGZ-land-v3",
     "relative_orbit": 69,
     "version": "ro69-bl-1",
-    "scenes": 24,
-    "first_utc": "2025-09-30T10:04:43Z",
-    "last_utc": "2026-10-26T10:03:53Z",
+    "scenes": 25,
+    "first_utc": "2025-10-12T10:04:44Z",
+    "last_utc": "2026-12-01T10:03:51Z",
     "credibility": "3",
-    "file": "sat/baselines/QGZ-land-v1/ro69-bl-1.json"
+    "file": "sat/baselines/QGZ-land-v3/ro69-bl-1.json"
    },
    {
     "site_id": "QGZ",
-    "mask_version": "QGZ-land-v1",
+    "mask_version": "QGZ-land-v3",
     "relative_orbit": 171,
     "version": "ro171-bl-1",
-    "scenes": 24,
-    "first_utc": "2025-08-20T09:56:15Z",
-    "last_utc": "2026-10-21T09:55:42Z",
+    "scenes": 25,
+    "first_utc": "2025-09-25T09:56:16Z",
+    "last_utc": "2026-12-08T09:55:41Z",
     "credibility": "3",
-    "file": "sat/baselines/QGZ-land-v1/ro171-bl-1.json"
+    "file": "sat/baselines/QGZ-land-v3/ro171-bl-1.json"
    },
    {
     "site_id": "ZDH",
@@ -9801,14 +9936,14 @@
    },
    {
     "site_id": "HPU",
-    "mask_version": "HPU-land-v1",
+    "mask_version": "HPU-land-v2",
     "relative_orbit": 11,
     "version": "ro11-bl-1",
     "scenes": 24,
-    "first_utc": "2025-12-31T10:33:59Z",
-    "last_utc": "2026-11-03T10:33:16Z",
+    "first_utc": "2026-02-05T10:33:56Z",
+    "last_utc": "2026-12-09T10:33:15Z",
     "credibility": "3",
-    "file": "sat/baselines/HPU-land-v1/ro11-bl-1.json"
+    "file": "sat/baselines/HPU-land-v2/ro11-bl-1.json"
    },
    {
     "site_id": "HKG",
@@ -9897,39 +10032,39 @@
   "blind_stretches": [
    {
     "site_id": "ZJG",
-    "mask_version": "ZJG-land-v2",
+    "mask_version": "ZJG-land-v3",
     "relative_orbit": 157,
     "baseline_version": "ro157-bl-1",
-    "lines_version": "ZJG-quay-v1",
-    "total_m": 25730,
-    "blind_m": 700,
-    "share": 0.027,
-    "strict_m": 230,
-    "stretches": 36
+    "lines_version": "ZJG-quay-v2",
+    "total_m": 27100,
+    "blind_m": 760,
+    "share": 0.028,
+    "strict_m": 250,
+    "stretches": 44
    },
    {
     "site_id": "ZJG",
-    "mask_version": "ZJG-land-v2",
+    "mask_version": "ZJG-land-v3",
     "relative_orbit": 84,
     "baseline_version": "ro84-bl-1",
-    "lines_version": "ZJG-quay-v1",
-    "total_m": 25730,
-    "blind_m": 1820,
-    "share": 0.071,
-    "strict_m": 590,
-    "stretches": 61
+    "lines_version": "ZJG-quay-v2",
+    "total_m": 27100,
+    "blind_m": 1680,
+    "share": 0.062,
+    "strict_m": 530,
+    "stretches": 65
    },
    {
     "site_id": "SYL",
-    "mask_version": "SYL-land-v2",
+    "mask_version": "SYL-land-v3",
     "relative_orbit": 157,
     "baseline_version": "ro157-bl-1",
-    "lines_version": "SYL-quay-v2",
-    "total_m": 42380,
-    "blind_m": 2880,
-    "share": 0.068,
-    "strict_m": 820,
-    "stretches": 73
+    "lines_version": "SYL-quay-v3",
+    "total_m": 41670,
+    "blind_m": 2370,
+    "share": 0.057,
+    "strict_m": 570,
+    "stretches": 55
    },
    {
     "site_id": "SLP",
@@ -9945,27 +10080,27 @@
    },
    {
     "site_id": "QGZ",
-    "mask_version": "QGZ-land-v1",
+    "mask_version": "QGZ-land-v3",
     "relative_orbit": 69,
     "baseline_version": "ro69-bl-1",
-    "lines_version": "QGZ-quay-v1",
-    "total_m": 22550,
-    "blind_m": 1360,
+    "lines_version": "QGZ-quay-v2",
+    "total_m": 41260,
+    "blind_m": 2490,
     "share": 0.06,
-    "strict_m": 270,
-    "stretches": 42
+    "strict_m": 710,
+    "stretches": 74
    },
    {
     "site_id": "QGZ",
-    "mask_version": "QGZ-land-v1",
+    "mask_version": "QGZ-land-v3",
     "relative_orbit": 171,
     "baseline_version": "ro171-bl-1",
-    "lines_version": "QGZ-quay-v1",
-    "total_m": 22550,
-    "blind_m": 1470,
-    "share": 0.065,
-    "strict_m": 350,
-    "stretches": 42
+    "lines_version": "QGZ-quay-v2",
+    "total_m": 41260,
+    "blind_m": 2330,
+    "share": 0.056,
+    "strict_m": 380,
+    "stretches": 69
    },
    {
     "site_id": "ZDH",
@@ -10197,15 +10332,15 @@
    },
    {
     "site_id": "HPU",
-    "mask_version": "HPU-land-v1",
+    "mask_version": "HPU-land-v2",
     "relative_orbit": 11,
     "baseline_version": "ro11-bl-1",
-    "lines_version": "HPU-quay-v1",
-    "total_m": 1700,
-    "blind_m": 1080,
-    "share": 0.635,
-    "strict_m": 800,
-    "stretches": 28
+    "lines_version": "HPU-quay-v2",
+    "total_m": 2830,
+    "blind_m": 1730,
+    "share": 0.611,
+    "strict_m": 880,
+    "stretches": 47
    },
    {
     "site_id": "HKG",
