@@ -50,7 +50,10 @@ AZIMUTHS = {
 }
 ORBITAL = (80.0, 210.0)           # launch bearings to orbit from East Asian sites (for a guess from one area)
 GROUP_KM = 800.0                  # areas with no site are one group when this close
-OWN_LAUNCH_ONLY = {"CN", "KP", "RU"}   # as notam/launches.py
+# A notice issued by one of these countries (its FIR, or its maritime authority) is for that country's own launch.
+# Japan, the Philippines and Taiwan publish the downrange areas of other countries' launches; South Korea's FIR also
+# gives the drop areas of the North's launches, so it is left out.
+OWN_LAUNCH_ONLY = {"CN", "KP", "RU"}
 LAUNCH_KINDS = {"rocket", "fall", "related", "closure"}
 LL2_COUNTRY = {"CHN": "CN", "PRK": "KP", "KOR": "KR", "JPN": "JP", "RUS": "RU", "TWN": "TW", "PHL": "PH"}
 
@@ -104,7 +107,12 @@ def _centre(pts) -> tuple[float, float]:
 
 
 def _inside(p, ring) -> bool:
-    x, y, inside = p[1], p[0], False
+    """Whether a point is inside a ring. Longitudes are taken from the ring's first corner, so that a ring across the
+    date line (NOTAM Watch gives -180..180: NAVAREA XI 26-0504 runs from 144E to 160W) is not read as the rest of the world."""
+    lon0 = ring[0][1]
+    near = lambda lon: lon0 + ((lon - lon0 + 180) % 360 - 180)
+    ring = [(q[0], near(q[1])) for q in ring]
+    x, y, inside = near(p[1]), p[0], False
     for i in range(len(ring)):
         (y1, x1), (y2, x2) = ring[i], ring[i - 1]
         if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
@@ -290,7 +298,7 @@ def place_fit(areas: list[dict], pad, strict: bool = True, sectors=None) -> dict
     whole area; a NOTAM may give only the part inside its FIR, so there it is just no sign either way."""
     if not areas:
         return None
-    out = {"pad": False, "bearings": [], "axis": None, "far_km": 0.0}
+    out = {"pad": False, "bearings": [], "axis": None}
     for a in areas:
         if on_pad(a, pad):
             out["pad"] = True
@@ -306,7 +314,6 @@ def place_fit(areas: list[dict], pad, strict: bool = True, sectors=None) -> dict
             if g <= AXIS_OK or strict:
                 out["axis"] = g if out["axis"] is None else max(out["axis"], g)
         out["bearings"].append(b)
-        out["far_km"] = max(out["far_km"], d)
     if len(out["bearings"]) > 1 and max(turn(b, mean_bearing(out["bearings"])) for b in out["bearings"]) > ALONG_DEG:
         return None
     return out
@@ -432,7 +439,8 @@ def _assign(live: dict, rows: list[dict], sites: dict, seen: list) -> None:
             break
     taken = {k for row in rows for k in row["notices"]}
     # then the rest: a slot near the launch time (rank 1), or a long notice with no sign of its own (rank 2). To the
-    # launch whose track they lie on; a notice of one day near one launch only in time goes to the nearest.
+    # launch whose track they lie on; a notice of one day that lies on a pad, or points back at it, goes to the nearest
+    # in time. Nearness in time alone ties nothing.
     for k, v in fits.items():
         if k in taken:
             continue
@@ -445,8 +453,11 @@ def _assign(live: dict, rows: list[dict], sites: dict, seen: list) -> None:
                 if any(turn(b, row["azimuth"]) > ALONG_DEG for b in bs):
                     continue
                 on_track = 1
-            else:
-                on_track = 1 if f["place"]["pad"] and row["notices"] else 0
+            else:   # no track to lie on: the place has to speak for itself (on the pad, or its long side points back at it)
+                p = f["place"]
+                if not (p["pad"] and not bs) and not (p["axis"] is not None and p["axis"] <= AXIS_OK):
+                    continue
+                on_track = 0
             if not on_track and (f["rank"] == 2 or _span(slots_of(live[k])) > DAY):
                 continue   # a notice of many days is near some launch by chance: it needs the track
             key = (on_track, f["rank"], -f["gap"].total_seconds())
@@ -535,11 +546,12 @@ def site_name(pad, sites: dict, record: dict | None = None) -> str | None:
 
 
 def launch_point(n: dict) -> tuple[float, float] | None:
-    """The launch point a notice gives: a stated site, the small circle of a launch warning ("在以…为中心，5.4海里为半径的
-    圆形区域内进行火箭发射"), or the small circle of a Chinese closure (a launch at sea: A6142/26, A6471/26)."""
+    """The launch point a notice gives: a stated site, the small circle of a notice that speaks of the launch itself
+    ("在以…为中心，5.4海里为半径的圆形区域内进行火箭发射"; with its debris areas in the same warning, 鲁航警906/26), or the
+    small circle of a Chinese closure (a launch at sea: A6142/26, A6471/26)."""
     if n.get("stated_site"):
         return tuple(n["stated_site"])
-    if n.get("kind") not in ("rocket", "closure"):
+    if n.get("kind") not in ("rocket", "closure") and not n.get("launch_text"):
         return None
     small = [a for a in n["areas"] if a["ring"] is None and (a["radius_km"] or 0) <= PAD_CIRCLE_KM]
     if n.get("kind") == "closure" and not (small and (n.get("shapes") or [{}])[0].get("kind") == "circle"):
@@ -596,6 +608,7 @@ def _groups(left: dict[str, dict], sites: dict, seen: list, pads: list) -> list[
     out: list[dict] = []
     for c in clusters:
         out.extend(_split({k: short[k] for k in c}, sites, seen, pads))
+    alone: list[str] = []
     for k, n in sorted(long_.items(), key=lambda kv: slots_of(kv[1])[0][0]):
         home = None
         for g in out:
@@ -609,7 +622,17 @@ def _groups(left: dict[str, dict], sites: dict, seen: list, pads: list) -> list[
         if home:
             home["notices"].append(k)
         else:
-            out.extend(_split({k: n}, sites, seen, pads))
+            alone.append(k)
+    # the notices of several days no group took: those of the same period are one pool (Korea's and Japan's notices of
+    # the same days for the same launch, D3775/26 and P6086/26)
+    pools: list[list[str]] = []
+    hour = timedelta(hours=1)
+    for k in alone:
+        s = slots_of(long_[k])
+        hit = next((p for p in pools if abs(slots_of(long_[p[0]])[0][0] - s[0][0]) <= hour and abs(slots_of(long_[p[0]])[-1][1] - s[-1][1]) <= hour), None)
+        (hit.append(k) if hit else pools.append([k]))
+    for p in pools:
+        out.extend(_split({k: long_[k] for k in p}, sites, seen, pads))
     out.sort(key=lambda g: g["window"][0])
     # one launch, one group: a launch put off by a day is notified again for the new day (済州沖 11/10, 11/11, 11/13).
     # Groups from the same launch point within OTHER_DAYS of each other, at the same time of day, are its attempts.
@@ -670,8 +693,11 @@ def _split(pool: dict[str, dict], sites: dict, seen: list, pads: list) -> list[d
         out.append(_group(kept, pool, pad, name, country, "stated", az))
         for x in kept:
             pool.pop(x)
-    # (b) a known site an area reaches (a corridor drawn from the pad)
+    # (b) a known site an area reaches (a corridor drawn from the pad). Not the listed point of a site at sea: it stands
+    # for a stretch of water (a corridor from 酒泉 to the Yellow Sea, A6095/26, runs over 海陽's point)
     for name, (lat, lon, cc) in sites.items():
+        if "海上" in name:
+            continue
         seed = [k for k, n in pool.items() if allowed(n, cc) and any(a["ring"] is not None and on_pad(a, (lat, lon)) for a in n["areas"])]
         if seed:
             kept, az, _p = _take(pool, (lat, lon), cc, seed, name)
@@ -712,16 +738,19 @@ def _split(pool: dict[str, dict], sites: dict, seen: list, pads: list) -> list[d
         for x in kept:
             pool.pop(x)
     # (d) one place: the site its long side points back at. Measured from the known sites and from the pads the schedule
-    # has used (a launch at sea is not at the listed point of its sea site). A site is named when it is the only one
-    # within AXIS_ONLY, or clearly the closest (within AXIS_BEST, the next AXIS_CLEAR behind), or the only one the area
-    # was used from before.
+    # has used (a launch at sea is not at the listed point of its sea site). A site is named when the area was used
+    # from it alone before; or when it is the only one within AXIS_ONLY, or clearly the closest (within AXIS_BEST, the
+    # next AXIS_CLEAR behind). A NOTAM may give only the part of an area inside its FIR, whose long side is not the
+    # flight's (A6095/26, cut at 124E, points at 太原 and came from 酒泉): from a NOTAM alone only a pad of the schedule
+    # is named, and the sites it points at are given as candidates.
+    pointed: dict[str, list[str]] = {}   # the sites the long side points back at, when none of them is named
     for k in list(pool):
         n = pool[k]
         if len(n["areas"]) != 1 or n["areas"][0]["axis"] is None:
             continue
         a = n["areas"][0]
         cand: dict = {}
-        for name, lat, lon, cc in [(name, v[0], v[1], v[2]) for name, v in sites.items()] + pads:
+        for name, lat, lon, cc, used in [(name, v[0], v[1], v[2], False) for name, v in sites.items()] + [(*q, True) for q in pads]:
             d = distance_km((lat, lon), a["centre"])
             b = bearing((lat, lon), a["centre"])
             # east to south-south-west: the directions East Asian sites launch to orbit in
@@ -729,7 +758,7 @@ def _split(pool: dict[str, dict], sites: dict, seen: list, pads: list) -> list[d
                     any(lo <= b <= hi for lo, hi in AZIMUTHS.get(name, [ORBITAL])):
                 g = axis_gap(heading_at((lat, lon), a["centre"]), a["axis"])
                 if g <= AXIS_ONLY and (name not in cand or g < cand[name][0]):
-                    cand[name] = (g, (lat, lon), cc)
+                    cand[name] = (g, (lat, lon), cc, used)
         order = sorted(cand, key=lambda name: cand[name][0])
         before = _used_from(seen, a["centre"])
         known = [name for name in order if before.get(name)]
@@ -737,13 +766,13 @@ def _split(pool: dict[str, dict], sites: dict, seen: list, pads: list) -> list[d
         if len(known) == 1:
             pick = known[0]
         elif len(order) == 1 or (len(order) > 1 and cand[order[0]][0] <= AXIS_BEST and cand[order[1]][0] - cand[order[0]][0] >= AXIS_CLEAR):
-            pick = order[0]
+            pick = order[0] if n.get("source") == "maritime" or cand[order[0]][3] else None
         if pick:
-            _g, pad, cc = cand[pick]
+            _g, pad, cc, _used = cand[pick]
             out.append(_group([k], pool, pad, pick, cc, "axis", bearing(pad, a["centre"])))
             pool.pop(k)
         elif order:
-            n["_candidates"] = order
+            pointed[k] = order
     # (e) no site: one group per neighbourhood
     rest: list[list[str]] = []
     for k in pool:
@@ -751,7 +780,7 @@ def _split(pool: dict[str, dict], sites: dict, seen: list, pads: list) -> list[d
         home = next((g for g in rest if any(distance_km(c, a["centre"]) <= GROUP_KM for x in g for a in pool[x]["areas"])), None)
         (home.append(k) if home else rest.append([k]))
     for g in rest:
-        cands = sorted({name for k in g for name in pool[k].get("_candidates", [])})
+        cands = sorted({name for k in g for name in pointed.get(k, [])})
         cc = next(iter(_site_countries([pool[k] for k in g]) or []), None) if len(_site_countries([pool[k] for k in g]) or []) == 1 else None
         out.append(_group(g, pool, None, None, cc, "none", None, cands))
     return out

@@ -159,9 +159,12 @@ class Sources(unittest.TestCase):
         ev, rec = events(own + [prelim], ll2, datetime(2026, 12, 4, tzinfo=timezone.utc))
         self.assertEqual({r["ll2_id"]: r["event_index"] for r in rec}, {"LM4B-J": 0, "LM4B-T": None})
         self.assertIn("aviation:P6086/26", ev[0]["notices"])
-        # alone, with no track to lie on, it is no launch's
-        ev, rec = events([prelim], ll2, datetime(2026, 12, 4, tzinfo=timezone.utc))
+        # alone, with no track to lie on, it is no launch's; Korea's notice of the same days is in the same group
+        kr = notice("D3775/26", dest(*jq, 106, 2640), "2026-12-10T00:00:00Z", "2026-12-15T03:00:00Z", source="aviation",
+                    text="D3775/26 Q)RKRR/QRDCA/ TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY", periods=periods)
+        ev, rec = events([prelim, kr], ll2, datetime(2026, 12, 4, tzinfo=timezone.utc))
         self.assertEqual([r["event_index"] for r in rec], [None, None])
+        self.assertEqual([(e["method"], sorted(e["notices"])) for e in ev], [("none", ["aviation:D3775/26", "aviation:P6086/26"])])
 
     def test_a_notice_for_another_day_of_a_launch_still_ahead(self):
         # P6145/26: areas on the track of the sea launch of 12/15 03:15, in force 12/17-22 at 0200-0600 daily
@@ -175,6 +178,46 @@ class Sources(unittest.TestCase):
         ev, rec = events([n], [dict(ll2[0], status="Success")], datetime(2026, 12, 16, tzinfo=timezone.utc))
         self.assertIsNone(rec[0]["event_index"])
         self.assertEqual((ev[0]["method"], ev[0]["site"]), ("axis", "海陽（海上発射）"))
+
+    def test_nearness_in_time_alone_ties_nothing(self):
+        # a 酒泉 launch at 03:00 and a Philippine area three hours later: downrange of 酒泉 by distance and bearing only
+        jq = L.SITES["酒泉"][:2]
+        late = notice("B1/26", dest(*jq, 150, 3500), "2026-11-01T06:00:00Z", "2026-11-01T06:40:00Z", source="aviation", text="B1/26 EST FALL AREA OF UNBURNED DEBRIS")
+        ev, rec = events([late], [launch("LM2D", "酒泉", "2026-11-01T03:00:00Z")])
+        self.assertIsNone(rec[0]["event_index"])
+        # its long side pointing back at the pad is a sign of its own
+        late = notice("B1/26", strip(jq, 150, 3500), "2026-11-01T06:00:00Z", "2026-11-01T06:40:00Z", source="aviation", text="B1/26 EST FALL AREA OF UNBURNED DEBRIS")
+        self.assertEqual(events([late], [launch("LM2D", "酒泉", "2026-11-01T03:00:00Z")])[1][0]["event_index"], 0)
+
+    def test_a_warning_with_the_launch_point_and_the_debris_areas_in_one(self):
+        # 鲁航警906/26: "…进行海上火箭发射活动。安全管控区域一为以35-23.50N 119-35.92E为中心…残骸落区…": a "fall" notice by its kind
+        n = Z.normalise({"key": "maritime:鲁航警906/26", "id": "鲁航警906/26", "source": "maritime", "first_seen_utc": "2026-10-15T00:00:00Z",
+                         "start_utc": "2026-10-18T22:00:00Z", "end_utc": "2026-10-19T07:00:00Z",
+                         "shapes": [{"kind": "circle", "points": [[35.3917, 119.5987]], "radius": 3000},
+                                    {"kind": "polygon", "points": strip((35.3917, 119.5987), 150, 60, 50, 22)}],
+                         "text": "鲁航警906/26，黄海，“东方航天港”轮在日照水域进行海上火箭发射活动。安全管控区域一为以35-23.50N 119-35.92E为中心，3千米为半径的圆形区域…火箭残骸落区"})
+        self.assertEqual((n["kind"], n["launch_text"]), ("fall", True))
+        self.assertEqual(A.launch_point(n), (35.3917, 119.5987))
+        ev, _ = events([n], [], datetime(2026, 10, 16, tzinfo=timezone.utc))
+        self.assertEqual((ev[0]["method"], ev[0]["site"], ev[0]["site_latlon"]), ("stated", "海陽（海上発射）", [35.3917, 119.5987]))
+        # a debris warning that only mentions a rocket gives no launch point
+        self.assertFalse(notice("x", (30.0, 125.0))["launch_text"])
+
+    def test_a_corridor_over_the_listed_point_of_a_sea_site_does_not_reach_it(self):
+        # A6095/26, the Yellow Sea part of a corridor from 酒泉, runs over 海陽's listed point (35.0N 122.0E)
+        n = notice("A6095/26", [[36.211, 121.187], [35.09, 124.0], [32.918, 124.0], [34.499, 120.216]], "2026-11-25T00:08:00Z", "2026-11-25T00:50:00Z", "closure", "aviation")
+        ev, _ = events([n])
+        # ... and its long side, cut at the FIR boundary, points at 太原: from a NOTAM alone that is a candidate, not the site
+        self.assertEqual((ev[0]["method"], ev[0]["site"], ev[0]["site_candidates"]), ("none", None, ["太原"]))
+
+    def test_a_ring_across_the_date_line_does_not_hold_the_rest_of_the_world(self):
+        # NAVAREA XI 26-0504: a corridor from 144E to 160W (NOTAM Watch gives -180..180); 種子島 was "inside" it
+        ring = [[23.93, 144.62], [29.47, 165.17], [31.17, 178.0], [31.35, -171.45], [30.55, -161.25], [27.0, -161.0], [27.5, 178.0], [25.0, 165.0], [21.0, 145.0]]
+        area = {"centre": (28.0, 172.0), "ring": ring, "parts": [ring], "radius_km": None, "axis": None, "length_km": 5000}
+        self.assertFalse(A.on_pad(area, L.SITES["種子島"][:2]))
+        self.assertFalse(A.on_pad(area, L.SITES["文昌"][:2]))
+        self.assertTrue(A._inside((29.0, 179.5), ring))
+        self.assertTrue(A._inside((29.0, -179.5), ring))
 
     def test_a_launch_at_sea_far_from_the_known_sea_site_is_named_after_its_sea(self):
         self.assertEqual(A.site_name((21.1333, 112.6833), L.SITES, {"pad": "South China Sea (launch location 4)"}), "南シナ海（海上発射）")
@@ -244,11 +287,13 @@ class History(unittest.TestCase):
         self.assertEqual((n["aviation:A1"]["url"], n["aviation:A1"]["location"]), (L.FAA_SEARCH, "ZBPE"))
         self.assertEqual(L.backfill_links({"notices": {}}, None), {"notices": {}})
 
-    def test_the_end_of_a_notam_is_kept_only_for_the_notices_stored_here(self):
+    def test_the_end_of_a_notam_is_kept_only_for_the_notices_stored_here_and_the_collections_are_logged(self):
+        ended = [{"by": "P6267/26", "how": "cancelled", "location": "RJJJ", "at": "2026-12-11T03:52:00Z"}]
         h = L.merge({}, {"retrieved_utc": "2026-12-11T00:00:00Z", "notices": [{"key": "aviation:P6201/26"}],
-                         "replaced": {"aviation:P6201/26": {"by": "P6267/26", "how": "cancelled", "location": "RJJJ"},
-                                      "aviation:V2703/26": {"by": "V3828/26", "how": "replaced", "location": "VVHN"}}})
-        self.assertEqual(list(h["replaced"]), ["aviation:P6201/26"])
+                         "replaced": {"aviation:P6201/26": ended, "aviation:V2703/26": [{"by": "V3828/26", "how": "replaced", "location": "VVHN", "at": None}]}})
+        self.assertEqual(h["replaced"], {"aviation:P6201/26": ended})
+        h = L.merge(h, {"retrieved_utc": "2026-12-11T06:00:00Z", "notices": []})          # an extract without the field (an older run)
+        self.assertEqual((h["replaced"], h["retrievals"]), ({"aviation:P6201/26": ended}, ["2026-12-11T00:00:00Z", "2026-12-11T06:00:00Z"]))
 
     def test_notices_of_a_launching_country_get_only_its_own_sites(self):
         a = {"key": "aviation:A6229/26", "id": "A6229/26", "source": "aviation", "start_utc": "2026-11-27T12:51:00Z", "end_utc": "2026-11-27T13:37:00Z",

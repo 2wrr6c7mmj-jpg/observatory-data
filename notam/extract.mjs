@@ -76,14 +76,16 @@ export function periodsOf(item) {
 }
 
 /** NOTAMs that another NOTAM cancels or replaces ("P6152/26 NOTAMC P6086/26", "P5747/26 NOTAMR P3998/26"), from every
- * aviation item of the snapshot: {key of the old NOTAM: {by: the one that ends it, how, location: where that one was issued}}. The cancelling NOTAM is often not
- * about a launch in its own words ("NEW NOTAM TO FLW"), so this is read from all items, not only the launch notices. */
+ * aviation item of the snapshot: {key of the old NOTAM: [{by: the one that ends it, how, location: where that one was
+ * issued, at: when it took effect (its field B)}]}. A list, because the same number is used by more than one office
+ * (A6150/26 of 中国 and of another state). The cancelling NOTAM is often not about a launch in its own words ("NEW NOTAM
+ * TO FLW"), so this is read from all items, not only the launch notices. */
 export function replacedNotams(data) {
   const out = {};
   for (const item of data?.aviation?.items ?? []) {
     const m = /^\s*([A-Z]\d{4}\/\d{2})\s+NOTAM([CR])\s+([A-Z]\d{4}\/\d{2})\b/.exec(String(item?.text ?? ''));
-    // the same number is used by more than one office (A6150/26 of 中国 and of another state): keep where it was issued
-    if (m && m[1] === item.id) out[`aviation:${m[3]}`] = {by: m[1], how: m[2] === 'C' ? 'cancelled' : 'replaced', location: item.location ?? null};
+    if (!m || m[1] !== item.id) continue;
+    (out[`aviation:${m[3]}`] ??= []).push({by: m[1], how: m[2] === 'C' ? 'cancelled' : 'replaced', location: item.location ?? null, at: iso(item.start)});
   }
   return out;
 }

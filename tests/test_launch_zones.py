@@ -14,6 +14,7 @@ class Kinds(unittest.TestCase):
         self.assertEqual(Z.kind_of("NORTH PACIFIC.\nROCKET LAUNCHING.\n"), "rocket")
         self.assertEqual(Z.kind_of("E)SPACE LAUNCH VEHICLE WILL BE LAUNCHED AS FLW"), "rocket")
         self.assertEqual(Z.kind_of("ANTIBALLISTIC MISSILE … DESTRUCTION OF AN OBJECT"), "intercept")
+        self.assertEqual(Z.kind_of("E)TEMPO DANGER AREA ACT AS FLW DUE TO CHINA SPACE ACTIVITY AREA BOUNDED BY"), "related")
 
     def test_not_launches(self):
         self.assertIsNone(Z.kind_of("E)FRNG:\nWEAPON: MISSILE\n(HOKKAIDODAI MANEUVERING AREA SHIMAMATSU)"))
@@ -81,6 +82,18 @@ class Periods(unittest.TestCase):
         gone = Z.cancelled_keys([{"key": "maritime:NAVAREA XI 26-0511", "id": "NAVAREA XI 26-0511",
                                   "text": "ROCKET LAUNCHING SUSPENDED.\nCANCEL 0508/26 AND THIS MSG."}])
         self.assertEqual(gone, {"maritime:NAVAREA XI 26-0508", "maritime:NAVAREA XI 26-0511"})
+        # a list, and numbers of three figures
+        gone = Z.cancelled_keys([{"key": "maritime:NAVAREA XI 26-0513", "id": "NAVAREA XI 26-0513", "text": "SPACE DEBRIS. CONCLUDED.\nCANCEL 504, 507/26 AND THIS MSG."},
+                                 {"key": "maritime:NAVAREA XI 26-0547", "id": "NAVAREA XI 26-0547", "text": "CANCEL 0541/26, 0542/26, 0543/26,\n0544/26 AND THIS MSG."}])
+        self.assertEqual(gone, {f"maritime:NAVAREA XI 26-{x}" for x in ("0504", "0507", "0541", "0542", "0543", "0544")})
+
+    def test_navarea_daily_and_a_month_with_a_dot(self):
+        p = Z.text_periods("SPACE DEBRIS.\n0130Z TO 0501Z DAILY 14 TO\n20 NOV. AREA BOUNDED BY", REF)
+        self.assertEqual((len(p), p[0][0].day, p[0][0].hour, p[0][1].hour, p[-1][0].day), (7, 14, 1, 5, 20))
+        p = Z.text_periods("SPACE DEBRIS.\n2217Z TO 0144Z COMMENCING DAILY 14 TO 20 NOV.", REF)
+        self.assertEqual((p[0][0].day, p[0][0].hour, p[0][1].day, p[0][1].hour), (14, 22, 15, 1))     # over midnight
+        p = Z.text_periods("GD753/26 SOUTH CHINA SEA ROCKET DEBRIS … FROM 302300 UTC NOV. TO 010430 UTC DEC. GUANGDONG MSA CHINA", datetime(2026, 11, 30, tzinfo=timezone.utc))
+        self.assertEqual([(a.month, a.day, a.hour, b.month, b.day, b.hour) for a, b in p], [(11, 30, 23, 12, 1, 4)])
 
 
 class Withdrawn(unittest.TestCase):
@@ -98,25 +111,46 @@ class Withdrawn(unittest.TestCase):
             n("aviation:A6094/26", "2026-11-25T00:08:00Z", "2026-11-25T00:48:00Z", "2026-11-25T00:01:00Z", location="ZLHW"),     # ran its course
             n("aviation:P3998/26", "2026-08-17T07:09:00Z", "2026-11-16T15:00:00Z", "2026-11-16T03:00:00Z", location="RJJJ"),     # replaced while in force
             n("aviation:A6150/26", "2026-11-27T05:00:00Z", "2026-11-27T05:38:00Z", "2026-11-27T05:20:00Z", location="ZWUQ"),
+            n("aviation:B5920/26", "2026-11-08T20:17:00Z", "2026-11-08T20:47:00Z", "2026-11-08T07:35:00Z", location="RPHI"),     # no collection until 11-09 08:13
+            n("aviation:P6999/26", "2026-12-09T02:00:00Z", "2026-12-12T06:00:00Z", "2026-12-09T23:00:00Z", location="RJJJ"),     # cancelled on its second day
+            n("aviation:P7000/26", "2026-12-10T03:00:00Z", "2026-12-13T03:00:00Z", "2026-12-10T12:17:00Z", "P7000/26 NOTAMC P6999/26\nQ)RJJJ/QXXXX/", location="RJJJ"),
             n("maritime:NAVPHIL-240", "2026-11-08T20:17:00Z", "2026-11-08T20:47:00Z", last, cancelled=True),
             n("maritime:琼航警263/2026", "2026-12-10T07:40:00Z", "2026-12-11T09:40:00Z", last),
-        ]}, "replaced": {"aviation:P3998/26": {"by": "P5747/26", "how": "replaced", "location": "RJJJ"},
-                         "aviation:A6150/26": {"by": "A8699/26", "how": "replaced", "location": "UEEE"}}}   # another state's A6150/26
+            # the English copy of a warning comes without a period: its end is read from its text
+            n("maritime:HN900/2026", None, None, "2026-12-04T09:03:00Z", "HN900/26 SOUTH CHINA SEA ROCKET DEBRIS FALL IN AREA … FROM 140230 UTC TO 140400 UTC DEC. HAINAN MSA CHINA."),
+        ]}, "replaced": {"aviation:P3998/26": [{"by": "P5747/26", "how": "replaced", "location": "RJJJ", "at": "2026-11-16T02:36:00Z"}],
+                         "aviation:A6150/26": [{"by": "A8699/26", "how": "replaced", "location": "UEEE", "at": None}]}}   # another state's A6150/26
 
     def test_cancelled_replaced_and_gone(self):
         drop, cut = Z.withdrawn(self.history())
-        self.assertEqual(drop, {"aviation:P6086/26", "aviation:D3775/26"})          # never in force
-        self.assertEqual(cut, {"aviation:P3998/26": "2026-11-16T03:00:00Z"})        # ended while in force
-        # a notice missing from one collection is kept (the next one may have it again)
-        drop, _ = Z.withdrawn({**self.history("2026-12-04T15:00:00Z"), "replaced": {}})
-        self.assertNotIn("aviation:D3775/26", drop)
-        self.assertIn("aviation:P6086/26", drop)    # its NOTAMC is stored
+        # never in force: a NOTAMC before it began (P6086), gone from the collections before it began (D3775, HN900)
+        self.assertEqual(drop, {"aviation:P6086/26", "aviation:D3775/26", "maritime:HN900/2026"})
+        # ended while in force, at the time of the NOTAM that ended it
+        self.assertEqual(cut, {"aviation:P3998/26": "2026-11-16T02:36:00Z", "aviation:P6999/26": "2026-12-10T03:00:00Z"})
+        # B5920/26 ran its course between two collections a day apart; A6150/26 was "replaced" by another state's number
+        self.assertNotIn("aviation:B5920/26", drop | set(cut))
+        self.assertNotIn("aviation:A6150/26", drop | set(cut))
+
+    def test_one_collection_without_a_notice_does_not_take_it_down(self):
+        def n(key, start, end, first, seen):
+            return {"key": key, "id": key.split(":")[1], "source": "aviation", "start_utc": start, "end_utc": end, "first_seen_utc": first, "last_seen_utc": seen, "text": key, "shapes": []}
+        soon = n("aviation:B1/26", "2026-12-20T23:00:00Z", "2026-12-24T02:00:00Z", "2026-12-08T00:00:00Z", "2026-12-10T12:00:00Z")
+        other = n("aviation:B2/26", "2026-12-21T00:00:00Z", "2026-12-22T00:00:00Z", "2026-12-08T00:00:00Z", "2026-12-10T18:00:00Z")
+        h = {"last_retrieved_utc": "2026-12-10T18:00:00Z", "notices": {x["key"]: x for x in (soon, other)}}
+        self.assertEqual(Z.withdrawn(h), (set(), {}))
+        # the next collection does not have it either (the stored times of the collections keep the one at 18:00)
+        other["last_seen_utc"] = h["last_retrieved_utc"] = "2026-12-11T00:00:00Z"
+        h["retrievals"] = ["2026-12-10T12:00:00Z", "2026-12-10T18:00:00Z", "2026-12-11T00:00:00Z"]
+        self.assertEqual(Z.withdrawn(h), ({"aviation:B1/26"}, {}))
+        # gone while in force: it ended at the first collection that did not have it
+        soon["start_utc"] = "2026-12-10T00:00:00Z"
+        self.assertEqual(Z.withdrawn(h), (set(), {"aviation:B1/26": "2026-12-10T18:00:00Z"}))
 
     def test_the_stored_notices_as_they_are_used(self):
         live = L.live_notices(self.history())
         self.assertNotIn("aviation:P6086/26", live)
         self.assertNotIn("aviation:D3775/26", live)
-        self.assertEqual(live["aviation:P3998/26"]["end_utc"], "2026-11-16T03:00:00Z")
+        self.assertEqual(live["aviation:P3998/26"]["end_utc"], "2026-11-16T02:36:00Z")
         self.assertEqual(live["aviation:A6150/26"]["end_utc"], "2026-11-27T05:38:00Z")
 
     def test_a_cut_notice_keeps_the_slots_it_had(self):

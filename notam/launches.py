@@ -34,12 +34,7 @@ SITES = {  # name: (lat, lon, country)
     "種子島": (30.40, 130.97, "JP"), "内之浦": (31.25, 131.08, "JP"), "羅老": (34.43, 127.53, "KR"),
     "ボストーチヌイ": (51.88, 128.33, "RU"),
 }
-EAST_ASIA = (-10.0, 60.0, 90.0, 160.0)  # lat min, lat max, lon min, lon max
 inclination = A.inclination
-
-
-def in_east_asia(c) -> bool:
-    return EAST_ASIA[0] <= c[0] <= EAST_ASIA[1] and EAST_ASIA[2] <= c[1] <= EAST_ASIA[3]
 
 
 def _places(keys: list[str], notices: dict[str, dict]) -> list[list[float]]:
@@ -115,7 +110,10 @@ def merge(history: dict, extract: dict) -> dict:
         seen[n["key"]] = {**n, "first_seen_utc": prev["first_seen_utc"] if prev else now, "last_seen_utc": now}
     # NOTAMs that another NOTAM cancelled or replaced (notam/extract.mjs replacedNotams), kept for the notices stored here
     ended = history.setdefault("replaced", {})
-    ended.update({k: v for k, v in (extract.get("replaced") or {}).items() if k in seen})
+    ended.update({k: v for k, v in (extract.get("replaced") or {}).items() if k in seen})   # the newest list for a key
+    # when the collections ran (the newest 600: half a year at four a day). A notice gone from two of them before its end
+    # was taken down (notam/launch_zones.py withdrawn); the times the notices were seen do not give every collection.
+    history["retrievals"] = sorted(set(history.get("retrievals") or []) | {now})[-600:]
     history["last_snapshot"] = extract.get("snapshot")
     history["last_retrieved_utc"] = now
     return history

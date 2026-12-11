@@ -136,16 +136,19 @@ test('carries the daily periods of a warning, its cancelled mark, and the NOTAMs
   assert.equal(periodsOf({validityPeriods: null}), null);
   const data = {
     aviation: {items: [
-      {id: 'P6267/26', location: 'RJJJ', text: 'P6267/26 NOTAMC P6201/26\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2804N15815E366\nE)AN AEROSPACE FLIGHT ACTIVITY NOTAM CNL'},
+      {id: 'P6267/26', location: 'RJJJ', start: day(11, 3, 52), text: 'P6267/26 NOTAMC P6201/26\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2804N15815E366\nE)AN AEROSPACE FLIGHT ACTIVITY NOTAM CNL'},
       {id: 'P5747/26', location: 'RJJJ', text: 'P5747/26 NOTAMR P3998/26\nQ)RJJJ/QRTCA/IV/BO/W/000/999/2530N12516E164'},
+      {id: 'A8699/26', location: 'UEEE', text: 'A8699/26 NOTAMR A6150/26'}, {id: 'A6151/26', location: 'ZWUQ', text: 'A6151/26 NOTAMC A6150/26'},
       {id: 'P1/26', location: 'RJJJ', text: 'P1/26 NOTAMN\nE) SEE P6201/26'},
       {id: 'X9/26', location: 'RJJJ', text: 'P7/26 NOTAMC P8/26'},   // the id and the text disagree: not read
     ]},
     maritime: {items: [two, {id: 'NAVPHIL-2026-240', text: 'SULU SEA. HAZARDOUS OPERATIONS, ROCKET DEBRIS', cancelled: true, shapes: []}]},
   };
   assert.deepEqual(replacedNotams(data), {
-    'aviation:P6201/26': {by: 'P6267/26', how: 'cancelled', location: 'RJJJ'},
-    'aviation:P3998/26': {by: 'P5747/26', how: 'replaced', location: 'RJJJ'},
+    'aviation:P6201/26': [{by: 'P6267/26', how: 'cancelled', location: 'RJJJ', at: '2026-12-11T03:52:00Z'}],
+    'aviation:P3998/26': [{by: 'P5747/26', how: 'replaced', location: 'RJJJ', at: null}],
+    // the same number at two offices: both are kept, and the reader takes the one of the notice's own state
+    'aviation:A6150/26': [{by: 'A8699/26', how: 'replaced', location: 'UEEE', at: null}, {by: 'A6151/26', how: 'cancelled', location: 'ZWUQ', at: null}],
   });
   const out = launchNotices(data);
   const warning = out.find(n => n.id === '琼航警263/2026');

@@ -1,20 +1,19 @@
-"""The launch zones of 世界情勢観測's 区域 screen: NOTAMs and navigational warnings
-about rocket / missile launches that are in force or coming, grouped into
-launches, with the inferred launch site and the likely launch vehicle.
+"""The launches of 世界情勢観測's 区域 screen: NOTAMs and navigational warnings about rocket / missile launches that are
+in force or coming, each on the launch it belongs to.
 
-Called from notam/launches.py (docs/data/launches/zones.json). Everything here
-is a pure function of the notice history, Launch Library 2 records and `now`.
+Called from notam/launches.py (docs/data/launches/zones.json). Everything here is a pure function of the notice history,
+Launch Library 2 records and `now`. Which notice belongs to which launch is decided in notam/attribution.py.
 
 What is added to the history kept by launches.py:
-  - the kind of each notice (ロケット打上げ・落下区域・打上げ関連・迎撃の備え),
-    from its own text in English, Chinese or Japanese;
-  - periods read from the text when NOTAM Watch gave none (NAVAREA XI and
-    China MSA English: "130500Z TO 130900Z NOV" / "121400 UTC TO 122100UTC NOV";
-    China MSA Chinese, Beijing time: "11月12日2200时至13日0500时");
-  - NAVAREA XI cancellations ("CANCEL 0508/26", "... SUSPENDED");
-  - the vehicle: the Launch Library 2 launch that falls in the window from the
-    inferred site when there is one, otherwise the vehicles flown from that site
-    whose usual orbits fit the inferred inclination.
+  - the kind of each notice (ロケット打上げ・落下区域・打上げ関連・迎撃の備え・飛行制限区域), from its own text in English,
+    Chinese or Japanese, its issuer, and the launching country when the text names it;
+  - periods read from the text when NOTAM Watch gave none (NAVAREA XI and China MSA English: "130500Z TO 130900Z NOV" /
+    "121400 UTC TO 122100UTC NOV"; China MSA Chinese, Beijing time: "11月12日2200时至13日0500时"), and one slot a day for
+    a notice in force at the same hours every day (field D of a NOTAM, "0130-0501 DLY", "… DAILY 14 TO 20 NOV");
+  - what was taken down before its end: NAVAREA XI cancellations ("CANCEL 0508/26", "... SUSPENDED"), NOTAMs cancelled
+    or replaced by another, notices gone from NOTAM Watch;
+  - one entry for a warning published twice (two numbers, Chinese and English);
+  - the vehicles flown from the site, for a launch seen only in the notices.
 """
 from __future__ import annotations
 
@@ -38,7 +37,7 @@ ROCKET = re.compile(r"ROCKET LAUNCH|SPACE LAUNCH|LAUNCH VEHICLE|MISSILE LAUNCH|�
 MSA_ROCKET = re.compile(r"ROCKET FIRING[\s\S]*MSA CHINA", re.I)
 # rockets of schools and clubs (B6230/26 "SMALL ROCKET LAUNCH ... EDUCATIONAL ROCKETRY ONLY", to 5,000 ft)
 HOBBY = re.compile(r"EDUCATIONAL ROCKETRY|MODEL ROCKET|AMATEUR ROCKET", re.I)
-RELATED = re.compile(r"AEROSPACE\s+(FLIGHT|FLT)\b|航天|火箭", re.I)
+RELATED = re.compile(r"AEROSPACE\s+(FLIGHT|FLT)\b|\bSPACE\s+ACTIVIT|航天|火箭", re.I)
 KINDS = {"rocket": "ロケット打上げ", "fall": "落下区域", "related": "打上げ関連", "intercept": "迎撃の備え", "closure": "飛行制限区域"}
 
 
@@ -86,9 +85,11 @@ def issuer_of(n: dict) -> tuple[str | None, str]:
 
 # ---------- periods from the text ----------
 MON = {m: i for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
-EN_PERIOD = re.compile(r"(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*(?:([A-Z]{3})\s*)?TO\s*(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*([A-Z]{3})")
+EN_PERIOD = re.compile(r"(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*(?:([A-Z]{3})\.?\s*)?TO\s*(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*([A-Z]{3})")
 CN_PERIOD = re.compile(r"(?:(\d{1,2})月)?(\d{1,2})日(\d{2})(\d{2})时至(?:(?:(\d{1,2})月)?(\d{1,2})日)?(\d{2})(\d{2})时")
-EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*UTC\s*TO\s*(\d{2})(\d{2})\s*UTC\s*DAILY\s*FROM\s*(\d{1,2})\s*TO\s*(\d{1,2})\s*([A-Z]{3})")
+# one slot a day: China's maritime English "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC", NAVAREA XI "0130Z TO 0501Z
+# DAILY 14 TO 20 NOV" and "2217Z TO 0144Z COMMENCING DAILY 14 TO 20 NOV"
+EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*(?:UTC|Z)\s*TO\s*(\d{2})(\d{2})\s*(?:UTC|Z)\s*(?:COMMENCING\s+)?DAILY\s*(?:FROM\s*)?(\d{1,2})\s*TO\s*(\d{1,2})\s*([A-Z]{3})")
 D_FIELD = re.compile(r"\bD\)\s*(?:DAILY|DLY)?\s*(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DAILY|DLY)?\s*(?=E\))")
 E_DAILY = re.compile(r"\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DLY|DAILY)\b")   # in the text: "NOV 14-20 2026, 0130-0501 DLY"
 CANCEL_SELF = re.compile(r"CANCEL THIS MSG\s+(\d{2})(\d{2})(\d{2})Z\s+([A-Z]{3})")
@@ -110,7 +111,7 @@ def _near_year(month: int, day: int, h: int, m: int, ref: datetime, shift=timede
 
 def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
     out = []
-    for m in EN_DAILY.finditer(text):   # "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC": one slot a day
+    for m in EN_DAILY.finditer(re.sub(r"\s+", " ", text)):   # one slot a day (the warning may break the line anywhere)
         h1, n1, h2, n2, d1, d2, mon = m.groups()
         if mon in MON and int(d1) <= int(d2) <= 31:
             for d in range(int(d1), int(d2) + 1):
@@ -198,7 +199,10 @@ def normalise(n: dict) -> dict:
     if kind is None and "cn-closure" in (n.get("evidence") or []):
         kind = "closure"   # China's short surface-to-unlimited closure (notam/extract.mjs cnClosure)
     out = {**n, "kind": kind, "stated_site": stated_site(text), "country": cc, "issuer": issuer, "period_basis": "notam-watch",
-           "actor": actor_of(text)}
+           "actor": actor_of(text),
+           # the text speaks of the launch itself, whatever its kind: a warning that gives the launch point and the debris
+           # areas in one (鲁航警906/26 "…进行海上火箭发射活动…残骸落区") is a "fall" notice whose small circle is the launch point
+           "launch_text": bool(kind and (ROCKET.search(text) or MSA_ROCKET.search(text)))}
     alternate = bool(re.search(r"\bALTERNATE\b|备用|予備", text))
     if not n.get("start_utc"):
         ps = text_periods(text, ref)
@@ -225,15 +229,20 @@ def normalise(n: dict) -> dict:
     return out
 
 
+CANCEL_LIST = re.compile(r"CANCEL\s+((?:\d{3,4}(?:/\d{2})?\s*(?:,|AND)\s*)*\d{3,4}/(\d{2}))")
+
+
 def cancelled_keys(notices: list[dict]) -> set[str]:
-    """NAVAREA XI notices cancelled by a later one ("CANCEL 0508/26") or that suspend themselves."""
+    """NAVAREA XI notices cancelled by a later one ("CANCEL 0508/26", "CANCEL 504, 507/26", "CANCEL 0541/26, 0542/26 AND
+    THIS MSG") or that suspend themselves."""
     out = set()
     for n in notices:
         if not n.get("id", "").startswith("NAVAREA XI"):
             continue
         text = n.get("text", "")
-        for num, yy in re.findall(r"CANCEL\s+(\d{4})/(\d{2})", text):
-            out.add(f"maritime:NAVAREA XI {yy}-{num}")
+        for m in CANCEL_LIST.finditer(re.sub(r"\s+", " ", text)):
+            for num in re.findall(r"\d{3,4}(?=\s*(?:/|,|AND))", m.group(1)):
+                out.add(f"maritime:NAVAREA XI {m.group(2)}-{int(num):04d}")
         if re.search(r"\bSUSPENDED\b|\bCANCELLED\b", text):
             out.add(n["key"])
     return out
@@ -241,54 +250,87 @@ def cancelled_keys(notices: list[dict]) -> set[str]:
 
 # ---------- notices that ended early, and the same warning twice ----------
 NOTAM_REF = re.compile(r"^\s*([A-Z]\d{4}/\d{2})\s+NOTAM([CR])\s+([A-Z]\d{4}/\d{2})\b")
-WITHDRAWN_AFTER = timedelta(hours=12)   # two collections or more (they run every 4 to 8 hours)
+MISSED = 2   # a notice is gone when this many collections before its end did not have it
+
+
+def _end_of(n: dict) -> datetime | None:
+    """The end of a stored notice: NOTAM Watch's, else the last period read from its text (the English of a Chinese
+    maritime warning comes without a period)."""
+    if n.get("end_utc"):
+        return parse_iso(n["end_utc"])
+    ps = text_periods(n.get("text", ""), parse_iso(n.get("first_seen_utc")) or datetime.now(timezone.utc))
+    return max(p[1] for p in ps) if ps else None
+
+
+def _start_of(n: dict) -> datetime | None:
+    if n.get("start_utc"):
+        return parse_iso(n["start_utc"])
+    ps = text_periods(n.get("text", ""), parse_iso(n.get("first_seen_utc")) or datetime.now(timezone.utc))
+    return min(p[0] for p in ps) if ps else None
 
 
 def withdrawn(history: dict) -> tuple[set[str], dict[str, str]]:
-    """Notices that ended before the end they were published with: cancelled or replaced by another NOTAM ("P6152/26
-    NOTAMC P6086/26"), marked cancelled by NOTAM Watch, or gone from NOTAM Watch (which publishes what is in force and
-    what is coming) for WITHDRAWN_AFTER while their end was still ahead. A launch that slips is notified again, and the
-    old notice is taken down this way.
-    Returns (never in force: left out, {key: the time it was last seen} for one that ended while in force)."""
+    """Notices that ended before the end they were published with. A launch that slips is notified again, and the old
+    notice is taken down:
+      - cancelled or replaced by another NOTAM of the same state ("P6152/26 NOTAMC P6086/26"), at that NOTAM's time;
+      - marked cancelled by NOTAM Watch;
+      - gone from NOTAM Watch, which publishes what is in force and what is coming: MISSED collections before the
+        notice's end did not have it. The collections are the stored times of the collections ("retrievals", kept from
+        2026-12-11) and, before that, the times the stored notices were first and last seen. A day without a
+        collection takes no notice down.
+    Returns (taken down before it began: left out, {key: the time it ended} for one taken down while in force)."""
     notices = history.get("notices") or {}
-    last = parse_iso(history.get("last_retrieved_utc"))
+    runs = sorted({t for n in notices.values() for t in (n.get("first_seen_utc"), n.get("last_seen_utc")) if t}
+                  | set(history.get("retrievals") or [])
+                  | ({history["last_retrieved_utc"]} if history.get("last_retrieved_utc") else set()))
 
     def same_office(k: str, location) -> bool:
         # the same NOTAM number is used by more than one office: the two have to be of the same state (the first two
-        # letters of the location: "RJ" Japan, "ZB"/"ZS"/... China by its first letter)
+        # letters of the location: "RJ" Japan; China by its first letter, "Z" but not "ZK")
         mine = str(notices[k].get("location") or notices[k].get("authority") or "")
         other = str(location or "")
         return bool(mine and other) and (mine[:2] == other[:2] or (mine[0] == other[0] == "Z" and "ZK" not in (mine[:2], other[:2])))
 
-    ended = {k for k, v in (history.get("replaced") or {}).items() if k in notices and same_office(k, (v or {}).get("location"))}
+    ended: dict[str, str | None] = {}   # key: the time it was taken down (None: not known, the last time it was seen)
+
+    def end(k: str, at: str | None) -> None:
+        if k not in ended or (at and (ended[k] is None or at < ended[k])):
+            ended[k] = at
+
+    for k, refs in (history.get("replaced") or {}).items():
+        for v in refs if isinstance(refs, list) else [refs]:
+            if k in notices and same_office(k, (v or {}).get("location")):
+                end(k, (v or {}).get("at"))
     for n in notices.values():
         m = NOTAM_REF.match(n.get("text", "")) if n.get("source") == "aviation" else None
         if m and m.group(1) == n.get("id"):
             k = "aviation:" + m.group(3)
             if k in notices and same_office(k, n.get("location") or n.get("authority")):
-                ended.add(k)
+                end(k, n.get("start_utc"))
         if n.get("cancelled"):
-            ended.add(n["key"])
+            end(n["key"], None)
     for k, n in notices.items():
-        seen, end = parse_iso(n.get("last_seen_utc")), parse_iso(n.get("end_utc"))
-        if last and seen and end and last - seen > WITHDRAWN_AFTER and end - seen > WITHDRAWN_AFTER:
-            ended.add(k)
-    drop, cut = set(), {}
-    for k in ended:
-        n = notices.get(k)
-        if not n:
+        seen, last = n.get("last_seen_utc"), _end_of(n)
+        if not seen or last is None:
             continue
-        seen, start, end = parse_iso(n.get("last_seen_utc")), parse_iso(n.get("start_utc")), parse_iso(n.get("end_utc"))
-        if seen is None or start is None or seen < start:
+        missed = [t for t in runs if seen < t < fmt(last)]
+        if len(missed) >= MISSED:
+            end(k, missed[0])
+    drop, cut = set(), {}
+    for k, at in ended.items():
+        n = notices[k]
+        at = at or n.get("last_seen_utc")
+        start, last = _start_of(n), _end_of(n)
+        if at is None or start is None or at <= fmt(start):
             drop.add(k)
-        elif end is None or seen < end:
-            cut[k] = n["last_seen_utc"]
+        elif last is None or at < fmt(last):
+            cut[k] = at
     return drop, cut
 
 
 def cut_short(n: dict, at: str) -> dict:
     """A notice that ended while in force: its end, and its slots, stop at the time it was last seen."""
-    out = {**n, "end_utc": at, "ended_early": True}
+    out = {**n, "end_utc": at}
     if n.get("periods"):
         ps = [{"start_utc": p["start_utc"], "end_utc": min(p["end_utc"], at)} for p in n["periods"] if p["start_utc"] < at]
         out["periods"] = ps
