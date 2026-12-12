@@ -28,3 +28,4 @@ run_utc,requests,processing_units,pu_source,scenes,units,probe_version,note
 2026-12-08T06:36:54Z,14,57.694,header,1,6,ocean-monitor-3,monitor 40 m
 2026-12-09T00:42:04Z,54,343.392,header,2,24,ocean-monitor-3,monitor 40 m
 2026-12-10T08:38:04Z,67,258.67,header,3,29,ocean-monitor-3,monitor 40 m
+2026-12-12T10:21:57Z,24,230.733,header,2,9,ocean-monitor-3,monitor 40 m
