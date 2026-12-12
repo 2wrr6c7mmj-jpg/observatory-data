@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12T09:46:37Z",
+ "generated_utc": "2026-12-12T12:51:46Z",
  "today": "2026-12-12",
  "days": 31,
  "counts": {
@@ -23,7 +23,7 @@
    "start": "2026-11-01",
    "end": "2026-12-13",
    "lat": 34.91,
-   "lon": 119.42,
+   "lon": 119.43,
    "region": null,
    "notices": [
     {
@@ -74,56 +74,6 @@
      ],
      "text": "LYG153/26 SOUTH YELLOW SEA MILITARY ACTIVITIES IN AREA A BOUNDED BY THE LINES JOINING 34-55.500N 119-14.900E, 34-55.500N 119-17.100E, 34-52.800N 119-17.100E AND 34-52.800N 119-14.900E AND AREA B BOUNDED BY THE LINES JOINING 34-56.696N 119-26.684E, 34-56.404N 119-32.558E, 34-54.583N 119-32.636E AND 34-53.606N 119-26.936E 2100UTC TO 1030UTC DAILY FROM 1 NOV TO 12 DEC. ENTERING PROHIBITED. LIANYUNGANG MSA CHINA.",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/4b4bf4201dd4e1ae.html",
-     "location": null
-    },
-    {
-     "key": "maritime:云航警177/2026",
-     "id": "云航警177/2026",
-     "issuer": "連雲港海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-11-01T21:00:00Z",
-     "end_utc": "2026-12-12T10:30:00Z",
-     "polygons": [
-      [
-       [
-        34.925,
-        119.2483
-       ],
-       [
-        34.925,
-        119.285
-       ],
-       [
-        34.88,
-        119.285
-       ],
-       [
-        34.88,
-        119.2483
-       ]
-      ],
-      [
-       [
-        34.9449,
-        119.4447
-       ],
-       [
-        34.9401,
-        119.5426
-       ],
-       [
-        34.9097,
-        119.5439
-       ],
-       [
-        34.8934,
-        119.4489
-       ]
-      ]
-     ],
-     "text": "云航警177/26，黄海南部，11月2日至12月12日每日0500时至1830时，在34-55.500N 119-14.900E、34-55.500N 119-17.100E、34-52.800N 119-17.100E和34-52.800N 119-14.900E四点连线范围内以及34-56.696N 119-26.684E、34-56.404N 119-32.558E、34-54.583N 119-32.636E和34-53.606N 119-26.936E四点连线范围内进行军事活动，禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8e756b9ca09b44949dc894d8417ce077.html",
      "location": null
     },
     {
