@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T22:18:25Z",
+ "generated_utc": "2026-12-12T21:04:36Z",
  "version": "eval-presence-6",
  "files": {
   "presence.json": "評価票の本体：全体と港別の指標、撮影×区間の行（rows）",
@@ -336,8 +336,8 @@
    "answers": 188,
    "n_blind_oos": 26,
    "n_clear_oos": 76,
-   "recall_clear_oos": 0.897,
-   "precision_clear_oos": 0.605,
+   "recall_clear_oos": 1.0,
+   "precision_clear_oos": 0.568,
    "n_other": 103,
    "recall_other": 0.745,
    "precision_other": 0.7,
@@ -1976,8 +1976,8 @@
    "answers": 1531,
    "n_blind_oos": 143,
    "n_clear_oos": 550,
-   "recall_clear_oos": 0.45,
-   "precision_clear_oos": 0.538,
+   "recall_clear_oos": 0.455,
+   "precision_clear_oos": 0.528,
    "n_other": 226,
    "recall_other": 0.754,
    "precision_other": 0.684,
