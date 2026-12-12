@@ -384,3 +384,5 @@ ZJG,549890611:R:00,2026-12-07,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.0
 ZJG,971239820:L:00,2026-12-07,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.152608,excluded,,,excluded:off_berth_line,pending,,,0,0,,,0,,0,,,1
 ZJG,971239820:R:00,2026-12-07,2026-12-07T21:06:59Z,pres3o-202611,confirm-v1x,0.11203,excluded,,,excluded:off_berth_line,pending,,,0,0,,,0,,0,,,1
 ZJG,218404502:R:03,2026-12-07,2026-12-12T00:58:03Z,pres3o-202611,confirm-v1x,0.261293,pending,,,uncertain+few_answers+site_off,pending,,,0,0,,,0,,0,,,1
+ZJG,13977070:L:12,2026-12-02,2026-12-12T23:29:45Z,pres3o-202611,confirm-v1x,0.514522,pending,,,sample,pending,,2025-11-22,1,1,2025-11-22,1,0,,0,,,1
+ZJG,218401620:L:01,2026-12-07,2026-12-12T23:29:45Z,pres3o-202611,confirm-v1x,0.272623,pending,,,uncertain+few_answers+site_off,pending,,,0,0,,,0,,0,,,1

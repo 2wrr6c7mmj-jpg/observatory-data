@@ -2,17 +2,6 @@
  "version": "confirm-1",
  "site_id": "ZJG",
  "days": {
-  "2025-11-22": {
-   "image": "2025-11-22.webp",
-   "grid": {
-    "west": 110.425,
-    "south": 21.195,
-    "east": 110.455,
-    "north": 21.265,
-    "width": 311,
-    "height": 774
-   }
-  },
   "2026-10-23": {
    "image": "2026-10-23.webp",
    "grid": {
