@@ -1851,6 +1851,43 @@
    "note": "notam-collector",
    "started_by": []
   },
+  "nc/similar": {
+   "repo": "notam-collector",
+   "file": "similar.yml",
+   "name": "Build the similar-warnings index",
+   "concurrency": "notam-similar",
+   "timeout_min": 30,
+   "state": "planned",
+   "until": "2027-01-10",
+   "starts": [
+    {
+     "schedule": "29 1-23/4 * * *",
+     "role": "main"
+    },
+    {
+     "dispatch": true
+    }
+   ],
+   "reads": [
+    "branch:history-compiled",
+    "branch:history-navwarn",
+    "branch:archive"
+   ],
+   "writes": [
+    "branch:similar"
+   ],
+   "code": [
+    "history/similar*.mjs"
+   ],
+   "gate": [
+    "tests/similar.test.mjs"
+   ],
+   "monitor": {
+    "none": "似た過去の警告の索引。作れない日は前の索引が残り、画面は前の索引で並べる。作った時刻は similar 枝の v1/manifest.json の builtAt"
+   },
+   "note": "NOTAM Watch で警告を開いたときに同じ区域・同じ種類の過去の警告を並べるための索引（README「似た過去の警告の索引」）。画面が見る人のブラウザから raw の similar 枝を読む（ワークフローの辺は無い）。1 日 1 回作る。定期実行は GitHub が落とすので 4 時間おきに置き、前の作成から 20 時間たっていなければ何もせずに終わる。止めるには変数 NOTAM_SIMILAR=off。",
+   "started_by": []
+  },
   "nw/publish-timer": {
    "repo": "notam-auto-update",
    "kind": "cloudflare-cron",
