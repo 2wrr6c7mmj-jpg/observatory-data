@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-12T21:08:50Z",
+ "generated_utc": "2026-12-12T22:43:06Z",
  "state": "warn",
  "summary": {
   "ok": 23,
@@ -79,7 +79,7 @@
    "kind": "daily",
    "workflow": "sat-ships.yml",
    "heartbeat_utc": "2026-12-12T21:04:06Z",
-   "heartbeat_age_h": 0.1,
+   "heartbeat_age_h": 1.7,
    "data_date": "2026-12-11",
    "data_date_tz": "UTC",
    "data_age_days": 1,
@@ -119,7 +119,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-12-12T18:57:20Z",
-   "heartbeat_age_h": 2.2,
+   "heartbeat_age_h": 3.8,
    "data_date": "2026-12-10",
    "data_date_tz": "JST",
    "data_age_days": 3,
@@ -147,25 +147,19 @@
    "name": "PLA Activity Tracker",
    "kind": "daily",
    "workflow": "pla-tracker.yml",
-   "heartbeat_utc": "2026-12-11T23:55:22Z",
-   "heartbeat_age_h": 21.2,
-   "data_date": "2026-12-11",
+   "heartbeat_utc": "2026-12-12T22:42:49Z",
+   "heartbeat_age_h": 0.0,
+   "data_date": "2026-12-12",
    "data_date_tz": "TWT",
-   "data_age_days": 2,
-   "state": "warn",
-   "reasons": [
-    {
-     "level": "warn",
-     "code": "data_old",
-     "text": "最新の日 2026-12-11（台湾 今日−2。元の欠けは年に数日ある）"
-    }
-   ],
+   "data_age_days": 1,
+   "state": "ok",
+   "reasons": [],
    "values": {
     "robots": "https://pla-tracker.skyfaring.net/robots.txt: allowed",
     "access": "robots",
-    "days": 1487,
+    "days": 1488,
     "last_run_result": "ok",
-    "revised_count": 0
+    "revised_count": 1
    }
   },
   {
@@ -198,7 +192,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-12T15:44:54Z",
-   "heartbeat_age_h": 5.4,
+   "heartbeat_age_h": 7.0,
    "data_date": "2026-12-07",
    "data_date_tz": "JST",
    "data_age_days": 6,
@@ -216,7 +210,7 @@
    "kind": "daily",
    "workflow": "collect.yml",
    "heartbeat_utc": "2026-12-12T21:05:43Z",
-   "heartbeat_age_h": 0.1,
+   "heartbeat_age_h": 1.6,
    "data_date": "2026-12-12",
    "data_date_tz": "UTC",
    "data_age_days": 0,
@@ -234,7 +228,7 @@
    "kind": "derived",
    "workflow": "proto.yml",
    "heartbeat_utc": "2026-12-12T21:05:47Z",
-   "heartbeat_age_h": 0.1,
+   "heartbeat_age_h": 1.6,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -267,8 +261,8 @@
    "name": "演習・訓練（ニュースと公式発表）",
    "kind": "derived",
    "workflow": "exercises.yml",
-   "heartbeat_utc": "2026-12-12T18:28:36Z",
-   "heartbeat_age_h": 2.7,
+   "heartbeat_utc": "2026-12-12T21:11:39Z",
+   "heartbeat_age_h": 1.5,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -287,12 +281,18 @@
    "kind": "daily",
    "workflow": "briefing-publish.yml",
    "heartbeat_utc": "2026-12-11T20:33:26Z",
-   "heartbeat_age_h": 24.6,
+   "heartbeat_age_h": 26.2,
    "data_date": "2026-12-12",
    "data_date_tz": "JST",
    "data_age_days": 1,
-   "state": "ok",
-   "reasons": [],
+   "state": "warn",
+   "reasons": [
+    {
+     "level": "warn",
+     "code": "briefing_old",
+     "text": "最新のまとめの作成から 26 h（>26 h：最新の朝のまとめが出ていない）"
+    }
+   ],
    "values": {
     "events": 7,
     "hold": false,
@@ -739,11 +739,11 @@
    "note": "null は不明、0 は原文に明記"
   },
   "taiwan": {
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "date_tz": "TWT",
-   "aircraft_total": 2,
+   "aircraft_total": 0,
    "median_line_cross": 0,
-   "ships_total": 8,
+   "ships_total": 9,
    "source": "PLA Activity Tracker（元：台湾国防部）"
   },
   "launches": {
@@ -776,11 +776,11 @@
    "last_success_started_utc": "2026-12-12T15:12:22Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 49023897233,
-    "started_utc": "2026-12-12T20:42:49Z",
-    "status": "in_progress",
+    "id": 49035855409,
+    "started_utc": "2026-12-12T22:42:21Z",
+    "status": "pending",
     "conclusion": null,
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/49023897233"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/49035855409"
    },
    "consecutive_failures": 0
   },
@@ -914,15 +914,15 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-11T23:53:33Z",
+   "last_success_started_utc": "2026-12-12T22:41:21Z",
    "last_success_event": "schedule",
    "last_scheduled": {
-    "id": 48901554685,
-    "started_utc": "2026-12-11T23:53:33Z",
+    "id": 49035759774,
+    "started_utc": "2026-12-12T22:41:21Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/48901554685",
-    "delay_h": 17.3
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/49035759774",
+    "delay_h": 16.1
    },
    "consecutive_failures": 0
   },
@@ -961,13 +961,13 @@
    "sources": [],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-12T07:50:32Z",
-   "last_success_event": "schedule",
+   "last_success_started_utc": "2026-12-12T21:08:36Z",
+   "last_success_event": "workflow_dispatch",
    "last_scheduled": {
     "id": 49026499914,
     "started_utc": "2026-12-12T21:08:36Z",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/49026499914"
    },
    "consecutive_failures": 0
@@ -1010,14 +1010,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-12T18:58:09Z",
+   "last_success_started_utc": "2026-12-12T21:12:21Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 49013194985,
-    "started_utc": "2026-12-12T18:58:09Z",
-    "status": "completed",
-    "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/49013194985"
+    "id": 49035910855,
+    "started_utc": "2026-12-12T22:42:56Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/49035910855"
    },
    "consecutive_failures": 0
   },
