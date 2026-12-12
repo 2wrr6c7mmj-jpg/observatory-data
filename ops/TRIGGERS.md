@@ -152,7 +152,7 @@ flowchart LR
 | nc/check | `check.yml`<br>Check<br>**予定**（〜2027-01-02） | pull_request<br>push（branches `main`） | — | — | 10 分 | — | — | — | npm test |
 | nc/history-navwarn | `history-navwarn.yml`<br>Read past China MSA warnings into the history-navwarn branch | dispatch [main]<br>schedule `47 2-23/3 * * *` [fallback] | nc/history-navwarn（GITHUB_TOKEN） | nc/history-navwarn（dispatch・GITHUB_TOKEN） | navwarn-history<br>345 分 | https://www.msa.gov.cn/ | branch:history-navwarn | なし：一度きりの取り込み（中国海事局の過去の航行警告）。公開に響かない。人の手が要るときは定期実行が失敗して持ち主に届き、理由は history-navwarn 枝の v1/state.json に残る | tests/history-cn-msa.test.mjs |
 | nc/aip-ru | `aip-ru.yml`<br>Re-read the Russian AIP for NOTAM Watch | schedule `23 4 * * *`<br>dispatch | — | — | aip-ru<br>30 分 | https://www.caica.ru/ | branch:aip-ru | なし：AIRAC（28 日）ごとの取り直し。失敗は前の版を残す | — |
-| nc/similar | `similar.yml`<br>Build the similar-warnings index<br>**予定**（〜2027-01-10） | schedule `29 1-23/4 * * *` [main]<br>dispatch | — | — | notam-similar<br>30 分 | branch:history-compiled<br>branch:history-navwarn<br>branch:archive | branch:similar | なし：似た過去の警告の索引。作れない日は前の索引が残り、画面は前の索引で並べる。作った時刻は similar 枝の v1/manifest.json の builtAt | tests/similar.test.mjs |
+| nc/similar | `similar.yml`<br>Build the similar-warnings index | schedule `29 1-23/4 * * *` [main]<br>dispatch | — | — | notam-similar<br>30 分 | branch:history-compiled<br>branch:history-navwarn<br>branch:archive | branch:similar | なし：似た過去の警告の索引。作れない日は前の索引が残り、画面は前の索引で並べる。作った時刻は similar 枝の v1/manifest.json の builtAt | tests/similar.test.mjs |
 
 ## notam-auto-update
 
