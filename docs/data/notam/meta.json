@@ -2,16 +2,16 @@
  "dataset": "notam",
  "version": "military-1",
  "title": "東アジアの軍事演習・射撃・発射・危険区域の NOTAM と航行警報（NOTAM Watch 経由）",
- "retrieved_utc": "2026-12-13T06:16:41Z",
- "evaluated_at_utc": "2026-12-13T06:16:40Z",
+ "retrieved_utc": "2026-12-13T08:03:32Z",
+ "evaluated_at_utc": "2026-12-13T08:03:30Z",
  "source_snapshot": {
   "site": "https://notam-watch.pages.dev/",
-  "file": "snapshot-090ecca4cb3e36f4.json",
-  "sha256": "090ecca4cb3e36f4ce475009f67f0de3b51a89b01f8cbf9466b24ae165cf7563",
-  "built_utc": "2026-12-13T05:14:27.723Z",
+  "file": "snapshot-13e7a48a5bb82a98.json",
+  "sha256": "13e7a48a5bb82a98742a8b37491982b3a7f0c01257178018067902e2301a7a4a",
+  "built_utc": "2026-12-13T07:15:17.830Z",
   "counts": {
    "aviation": 3290,
-   "maritime": 7268
+   "maritime": 7270
   },
   "via": "gzip, 1 file(s)"
  },
@@ -25,22 +25,22 @@
   "history.json": "分類済みの告知の履歴（過去分も含む、3年、中心と範囲と原文の先頭）"
  },
  "counts": {
-  "total": 1109,
+  "total": 1096,
   "by_category": {
    "launch": 30,
-   "firing": 422,
+   "firing": 418,
    "exercise": 161,
-   "military": 100,
+   "military": 98,
    "gnss": 1,
-   "danger_area": 395
+   "danger_area": 388
   },
   "by_dataset": {
-   "aviation": 695,
-   "maritime": 414
+   "aviation": 684,
+   "maritime": 412
   },
   "by_status": {
-   "active": 401,
-   "upcoming": 320,
+   "active": 389,
+   "upcoming": 319,
    "unknown": 388
   },
   "with_launch_ref": 22
