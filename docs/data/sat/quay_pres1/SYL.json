@@ -263,6 +263,48 @@
      "change_flag": 0
     }
    ]
+  },
+  {
+   "acquired_utc": "2026-12-13T10:48:14Z",
+   "relative_orbit": 157,
+   "present_pres1": 1,
+   "present_current": 0,
+   "change_flags": 1,
+   "sections": [
+    {
+     "section_id": "1366235102:R:04",
+     "p_current": 0.0,
+     "res_rate": 0.769,
+     "res_n": 11,
+     "prev_y": 1,
+     "prev_date": "2026-10-18",
+     "prev_age_days": 56,
+     "p_pres1": 0.867,
+     "change_flag": 1
+    },
+    {
+     "section_id": "1565266188:L:01",
+     "p_current": 0.0,
+     "res_rate": 0.154,
+     "res_n": 11,
+     "prev_y": 0,
+     "prev_date": "2026-10-18",
+     "prev_age_days": 56,
+     "p_pres1": 0.062,
+     "change_flag": 0
+    },
+    {
+     "section_id": "1565266188:L:04",
+     "p_current": 0.0,
+     "res_rate": 0.5,
+     "res_n": 10,
+     "prev_y": 0,
+     "prev_date": "2026-10-18",
+     "prev_age_days": 56,
+     "p_pres1": 0.449,
+     "change_flag": 0
+    }
+   ]
   }
  ]
 }

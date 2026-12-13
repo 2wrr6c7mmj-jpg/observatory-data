@@ -394,3 +394,25 @@ STU,2026-12-11T10:16:48Z,40,STU-land-v1,A3,水警区の T 字桟橋の頭,naval,
 STU,2026-12-11T10:16:48Z,40,STU-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
 XMN,2026-12-11T10:16:48Z,40,XMN-land-v1,A1,廈門水警区（OSM way/409154029）,naval,1,3,est-1,2,1,3,est-2.1,0,0,1,ZJG,quay-v2
 XMN,2026-12-11T10:16:48Z,40,XMN-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+LYG,2026-12-13T10:03:26Z,69,LYG-land-v1,A1,西連島の南岸の桟橋 2 本,naval,3,4,est-1,3,2,4,est-2.1,1,0,2,ZJG,quay-v2
+LYG,2026-12-13T10:03:26Z,69,LYG-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+QGZ,2026-12-13T10:03:51Z,69,QGZ-land-v3,A1,外港の東の桟橋 O1〜O3（NMF の桟橋 5〜7 と推定。O3＝空母の桟橋 5）,naval,8,12,est-1,8,7,10,est-2.1,4,3,6,ZJG,quay-v2
+QGZ,2026-12-13T10:03:51Z,69,QGZ-land-v3,A2,内港（防波堤 C の内側の岸壁・斜めの桟橋 4 本）,naval,23,38,est-1,26,23,31,est-2.1,12,10,15,ZJG,quay-v2
+QGZ,2026-12-13T10:03:51Z,69,QGZ-land-v3,A3,空母の桟橋の東の新しい桟橋群（使い始めは未確認）,naval,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+QGZ,2026-12-13T10:03:51Z,69,QGZ-land-v3,B,それ以外（古鎮湾の外の泊地・南の防波堤）,other,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+SLP,2026-12-13T10:48:14Z,157,SLP-land-v2,A1,潜水艦の桟橋 6 本（094・093）,naval,1,1,est-1,1,1,1,est-2.1,0,0,0,ZJG,quay-v2
+SLP,2026-12-13T10:48:14Z,157,SLP-land-v2,A2,大型艦・空母の桟橋（約 960 m×2 本）,naval,12,22,est-1,12,10,13,est-2.1,8,6,10,ZJG,quay-v2
+SLP,2026-12-13T10:48:14Z,157,SLP-land-v2,A3,南の小桟橋（消磁施設の可能性）,naval,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+SLP,2026-12-13T10:48:14Z,157,SLP-land-v2,A4,龍坡半島の北西の長い岸壁（約 800 m）,naval,5,5,est-1,5,4,6,est-2.1,1,0,2,ZJG,quay-v2
+SLP,2026-12-13T10:48:14Z,157,SLP-land-v2,B,それ以外（亜龍湾）,other,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+SYL,2026-12-13T10:48:14Z,157,SYL-land-v3,A1,旧港の小桟橋（通常潜水艦・小型艦、第 32 潜水艦支隊）,naval,1,1,est-1,1,1,1,est-2.1,0,0,0,ZJG,quay-v2
+SYL,2026-12-13T10:48:14Z,157,SYL-land-v3,A2,新しい櫛形桟橋 F1〜F5（約 600〜650 m×5 本、用途未確定）,naval,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+SYL,2026-12-13T10:48:14Z,157,SYL-land-v3,A3,東岸の短い桟橋 E1〜E3（約 250 m×3 本）と南の海軍区画,naval,1,2,est-1,2,1,2,est-2.1,1,0,2,ZJG,quay-v2
+SYL,2026-12-13T10:48:14Z,157,SYL-land-v3,A4,南の大突堤（空母、三亞綜合保障基地）,naval,5,15,est-1,13,9,16,est-2.1,7,5,10,ZJG,quay-v2
+SYL,2026-12-13T10:48:14Z,157,SYL-land-v3,B,それ以外（楡林港・三亜の湾内）,other,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+SYL,2026-12-13T10:48:14Z,157,SYL-land-v3,X1,西岸の杭の岸壁（約 500 m、用途不明）,naval,4,10,est-1,7,4,9,est-2.1,3,1,4,ZJG,quay-v2
+SYL,2026-12-13T10:48:14Z,157,SYL-land-v3,Y1,修理施設（乾ドック 2 基・艤装岸壁 約 950 m）,naval,5,8,est-1,7,5,8,est-2.1,2,0,3,ZJG,quay-v2
+BHI,2026-12-13T10:48:43Z,157,BHI-land-v1,A1,地角の北端の T 字の桟橋,naval,3,4,est-1,3,3,3,est-2.1,2,1,3,ZJG,quay-v2
+BHI,2026-12-13T10:48:43Z,157,BHI-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.1,0,0,0,ZJG,quay-v2
+ZJG,2026-12-13T10:48:43Z,157,ZJG-land-v3,A,軍港区画,naval,21,49,est-1,25,22,29,est-2.1,17,14,21,self,quay-v2
+ZJG,2026-12-13T10:48:43Z,157,ZJG-land-v3,B,水道,other,0,0,est-1,0,0,0,est-2.1,0,0,0,self,quay-v2
