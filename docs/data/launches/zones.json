@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T11:09:47Z",
+ "generated_utc": "2026-12-13T12:58:44Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -99,6 +99,41 @@
      "text": "NO.26-0548 　　　発表日時：2026年12月10日 21時\n\n\nSULU SEA.\nSPACE DEBRIS.\n140500Z TO 141100Z DEC. AREAS BOUNDED BY\nA. 09-16.8N 118-59.4E\n   09-24.0N 119-09.0E\n   09-06.0N 119-22.2E\n   08-59.4N 119-12.6E.\nB. 09-16.2N 118-57.0E\n   09-28.2N 119-12.6E\n   08-57.0N 119-36.0E\n   08-45.0N 119-19.8E.\nCANCEL THIS MSG 141200Z DEC.",
      "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260548&LANG=JP",
      "location": "スールー海、宇宙ゴミ落下"
+    },
+    {
+     "key": "maritime:琼航警276/2026",
+     "id": "琼航警276/2026",
+     "dataset": "maritime",
+     "kind": "rocket",
+     "kind_ja": "ロケット打上げ",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-14T06:20:00Z",
+     "end_utc": "2026-12-15T08:20:00Z",
+     "slot_start_utc": "2026-12-14T06:20:00Z",
+     "slot_end_utc": "2026-12-14T08:20:00Z",
+     "role": "main",
+     "reserve_slots": 1,
+     "also": [
+      "HN268/2026"
+     ],
+     "place": "pad",
+     "polygons": [],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         19.5975,
+         110.9363
+        ]
+       ],
+       "radius": 10000.800000000001
+      }
+     ],
+     "text": "琼航警276/26，南海，自12月14日至12月15日，每日1420时至1620时，在以19-35.85N 110-56.18E 为中心，5.4海里为半径的圆形区域内进行火箭发射，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c34d43e867074222bac381660c14af93.html",
+     "location": "南海"
     },
     {
      "key": "aviation:B6480/26",

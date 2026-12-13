@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T11:09:47Z",
+ "generated_utc": "2026-12-13T12:58:44Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1209,6 +1209,7 @@
    "notices": [
     "maritime:琼航警263/2026",
     "maritime:NAVAREA XI 26-0548",
+    "maritime:琼航警276/2026",
     "aviation:B6480/26"
    ],
    "method": "schedule",
