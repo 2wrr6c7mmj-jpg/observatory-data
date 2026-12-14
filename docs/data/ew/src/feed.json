@@ -2,7 +2,7 @@
  "covered": [
   [
    "2026-11-24T02:35Z",
-   "2026-12-13T22:10Z"
+   "2026-12-14T10:02Z"
   ]
  ],
  "items": {
@@ -24,6 +24,18 @@
     "source": "newtalk",
     "title": "外交部推國情影片 林佳龍：持續與友邦分享經驗與技術",
     "url": "https://newtalk.tw/news/view/2026-12-09/1076049"
+   },
+   {
+    "date": "2026-12-14",
+    "source": "cna",
+    "title": "台美國家韌性峰會 蔡英文籲海巡海軍合作強化海纜保護",
+    "url": "https://www.cna.com.tw/news/aipl/202612140100.aspx"
+   },
+   {
+    "date": "2026-12-14",
+    "source": "focustaiwan",
+    "title": "Ex-president urges Taiwan, Japan, US to jointly protect undersea cables",
+    "url": "https://focustaiwan.tw/politics/202612140006"
    }
   ],
   "conscription": [],
@@ -36,7 +48,7 @@
    }
   ]
  },
- "retrieved_utc": "2026-12-13T22:10:30Z",
+ "retrieved_utc": "2026-12-14T10:02:11Z",
  "source": "東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語",
  "url": "https://observatory-watch.pages.dev/api/feeds"
 }

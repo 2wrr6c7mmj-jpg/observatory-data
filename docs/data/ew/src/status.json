@@ -1,43 +1,43 @@
 {
  "sources": {
   "feed": {
-   "at": "2026-12-13T22:10:30Z",
-   "cables": 3,
+   "at": "2026-12-14T10:02:11Z",
+   "cables": 5,
    "conscription": 0,
    "mobilization": 1,
    "status": "ok"
   },
   "ferries": {
-   "at": "2026-12-13T09:44:22Z",
-   "bohai": 1214,
-   "fujian": 1214,
+   "at": "2026-12-14T10:02:46Z",
+   "bohai": 1215,
+   "fujian": 1215,
    "status": "ok"
   },
   "gold": {
-   "at": "2026-12-13T09:43:26Z",
+   "at": "2026-12-14T10:01:52Z",
    "months": 57,
    "skipped": "fetched within 3 days",
    "status": "ok"
   },
   "ioda": {
-   "at": "2026-12-13T09:44:17Z",
+   "at": "2026-12-14T10:02:41Z",
    "reason": "https://api.ioda.inetintel.cc.gatech.edu/robots.txt: could not be read (The read operation timed out)",
    "status": "blocked"
   },
   "jwc": {
-   "at": "2026-12-13T09:43:29Z",
+   "at": "2026-12-14T10:01:55Z",
    "circulars": 1,
    "status": "ok"
   },
   "oil": {
-   "at": "2026-12-13T09:43:26Z",
+   "at": "2026-12-14T10:01:52Z",
    "months": 56,
    "skipped": "fetched within 3 days",
    "status": "ok"
   },
   "rmrb": {
-   "at": "2026-12-13T09:43:46Z",
-   "days": 1218,
+   "at": "2026-12-14T10:02:10Z",
+   "days": 1219,
    "new": 2,
    "status": "ok"
   }
