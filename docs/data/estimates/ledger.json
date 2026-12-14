@@ -19,11 +19,63 @@
   },
   "2026-12-09-ru339-no-early-return": {
    "registered_utc": "2026-12-09T00:17:46Z",
-   "item_sha": "ef55acbdcc9c4a51"
+   "item_sha": "ef55acbdcc9c4a51",
+   "result": {
+    "status": "miss",
+    "reason": "期間内に条件に合う通過",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-14",
+      "strait": "yonaguni_taiwan",
+      "strait_jp": "与那国－台湾",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "339",
+      "units": "ステレグシチー級フリゲート(339)",
+      "release_id": "2026/p20261214_03",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261214_03.pdf"
+     },
+     {
+      "kind": "passage",
+      "date": "2026-12-14",
+      "strait": "yonaguni_iriomote",
+      "strait_jp": "与那国－西表",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "339",
+      "units": "ステレグシチー級フリゲート(339)",
+      "release_id": "2026/p20261214_03",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261214_03.pdf"
+     }
+    ],
+    "due": "2027-01-20",
+    "settled_utc": "2026-12-14T07:02:03Z"
+   }
   },
   "2026-12-09-ru339-return": {
    "registered_utc": "2026-12-09T00:17:46Z",
-   "item_sha": "9c8280101f0f3f8a"
+   "item_sha": "9c8280101f0f3f8a",
+   "result": {
+    "status": "miss",
+    "reason": "期間より前に条件に合う通過（外れ・時期）",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-14",
+      "strait": "yonaguni_taiwan",
+      "strait_jp": "与那国－台湾",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "339",
+      "units": "ステレグシチー級フリゲート(339)",
+      "release_id": "2026/p20261214_03",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261214_03.pdf"
+     }
+    ],
+    "due": "2027-03-10",
+    "settled_utc": "2026-12-14T07:02:03Z"
+   }
   },
   "2026-12-09-ru535-return": {
    "registered_utc": "2026-12-09T00:17:46Z",
