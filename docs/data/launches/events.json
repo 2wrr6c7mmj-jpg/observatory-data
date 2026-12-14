@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T14:34:49Z",
+ "generated_utc": "2026-12-14T16:21:53Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1287,19 +1287,17 @@
     35.15,
     120.766667
    ],
-   "azimuth_deg": 135.7,
-   "inclination_deg": 55.2,
+   "azimuth_deg": 136.1,
+   "inclination_deg": 55.5,
    "other_day": [
-    "aviation:A6504/26",
-    "aviation:A6505/26",
-    "aviation:P6363/26"
+    "maritime:云航警216/2026"
    ],
    "recorded_launches": [
     {
      "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
      "name": "Kinetica 1 | Unknown Payload",
      "status": "Go",
-     "net_utc": "2026-12-15T03:15:00Z",
+     "net_utc": "2026-12-16T03:15:00Z",
      "rocket": "Kinetica 1",
      "orbit": "N/A",
      "pad": "Yellow Sea (launch location 6)"
@@ -1336,8 +1334,8 @@
    "recorded_launches": [
     {
      "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
-     "name": "Long March 12 | SatNet LEO Group TBD?",
-     "status": "Go",
+     "name": "Long March 12 | SatNet LEO Group 31",
+     "status": "Success",
      "net_utc": "2026-12-14T07:25:00Z",
      "rocket": "Long March 12",
      "orbit": "LEO",
@@ -1357,9 +1355,26 @@
    "notices": [
     "aviation:A6507/26"
    ],
-   "method": "none",
-   "site": null,
-   "country": "CN"
+   "method": "schedule",
+   "site": "太原",
+   "country": "CN",
+   "site_latlon": [
+    38.8583,
+    111.5802
+   ],
+   "azimuth_deg": 255.1,
+   "inclination_deg": 138.8,
+   "recorded_launches": [
+    {
+     "ll2_id": "71b49ac5-941f-4804-9943-e9346877914a",
+     "name": "Long March 6A | Unknown Payload",
+     "status": "Go",
+     "net_utc": "2026-12-18T17:10:00Z",
+     "rocket": "Long March 6A",
+     "orbit": "N/A",
+     "pad": "Launch Complex 9A"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-20T23:00Z",
@@ -1851,8 +1866,8 @@
   },
   {
    "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
-   "name": "Long March 12 | SatNet LEO Group TBD?",
-   "status": "Go",
+   "name": "Long March 12 | SatNet LEO Group 31",
+   "status": "Success",
    "net_utc": "2026-12-14T07:25:00Z",
    "rocket": "Long March 12",
    "provider": "China Aerospace Science and Technology Corporation",
@@ -1864,14 +1879,14 @@
    "lat": 19.59755,
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
-   "slug": "long-march-12-satnet-leo-group-tbd",
+   "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
   {
    "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
    "name": "Kinetica 1 | Unknown Payload",
    "status": "Go",
-   "net_utc": "2026-12-15T03:15:00Z",
+   "net_utc": "2026-12-16T03:15:00Z",
    "rocket": "Kinetica 1",
    "provider": "CAS Space",
    "orbit": "N/A",
@@ -1884,6 +1899,24 @@
    "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
    "slug": "kinetica-1-unknown-payload",
    "event_index": 46
+  },
+  {
+   "ll2_id": "71b49ac5-941f-4804-9943-e9346877914a",
+   "name": "Long March 6A | Unknown Payload",
+   "status": "Go",
+   "net_utc": "2026-12-18T17:10:00Z",
+   "rocket": "Long March 6A",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "pad": "Launch Complex 9A",
+   "location": "Taiyuan Satellite Launch Center, People's Republic of China",
+   "country": "CHN",
+   "lat": 38.8583,
+   "lon": 111.5802,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
+   "slug": "long-march-6a-unknown-payload",
+   "event_index": 48
   },
   {
    "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
