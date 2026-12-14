@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-14T07:02:03Z",
- "today_jst": "2026-12-14",
+ "generated_utc": "2026-12-14T23:10:41Z",
+ "today_jst": "2026-12-15",
  "items": 7,
  "by_status": {
   "open": 5,
@@ -13,6 +13,6 @@
  "data": {
   "passages_last_date": "2026-12-14",
   "jso_last_release": "2026-12-14",
-  "sat_last_scene": "2026-12-13T10:48:43Z"
+  "sat_last_scene": "2026-12-14T10:40:58Z"
  }
 }
