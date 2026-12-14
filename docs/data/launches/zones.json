@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T10:47:46Z",
+ "generated_utc": "2026-12-14T12:45:34Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,134 +9,6 @@
  },
  "launch_horizon_days": 7,
  "launches": [
-  {
-   "id": "ll2:5ce59e3a-c343-430f-ae4e-e608ba536754",
-   "basis": "ll2",
-   "name": "Long March 12 | SatNet LEO Group TBD?",
-   "rocket": "Long March 12",
-   "rocket_ja": "長征12号",
-   "provider": "China Aerospace Science and Technology Corporation",
-   "status": "Go",
-   "net_utc": "2026-12-14T07:25:00Z",
-   "window_start_utc": "2026-12-14T07:18:00Z",
-   "window_end_utc": "2026-12-14T07:48:00Z",
-   "orbit": "LEO",
-   "mission_type": "Communications",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
-   "slug": "long-march-12-satnet-leo-group-tbd",
-   "site": {
-    "name": "文昌",
-    "lat": 19.59755,
-    "lon": 110.936481,
-    "country": "CN",
-    "inland": false,
-    "pad": "Commercial LC-2",
-    "method": "schedule"
-   },
-   "azimuth_deg": 141.3,
-   "inclination_deg": 53.9,
-   "estimated_window": {
-    "start_utc": "2026-12-14T06:20:00Z",
-    "end_utc": "2026-12-14T08:20:00Z"
-   },
-   "notice_state": "matched",
-   "notices": [
-    {
-     "key": "maritime:NAVAREA XI 26-0548",
-     "id": "NAVAREA XI 26-0548",
-     "dataset": "maritime",
-     "kind": "fall",
-     "kind_ja": "落下区域",
-     "issuer": "日本（海上保安庁）",
-     "country": "JP",
-     "start_utc": "2026-12-14T05:00:00Z",
-     "end_utc": "2026-12-14T11:00:00Z",
-     "slot_start_utc": "2026-12-14T05:00:00Z",
-     "slot_end_utc": "2026-12-14T11:00:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "place": "track",
-     "axis_gap_deg": 0.4,
-     "polygons": [
-      [
-       [
-        9.28,
-        118.99
-       ],
-       [
-        9.4,
-        119.15
-       ],
-       [
-        9.1,
-        119.37
-       ],
-       [
-        8.99,
-        119.21
-       ]
-      ],
-      [
-       [
-        9.27,
-        118.95
-       ],
-       [
-        9.47,
-        119.21
-       ],
-       [
-        8.95,
-        119.6
-       ],
-       [
-        8.75,
-        119.33
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "NO.26-0548 　　　発表日時：2026年12月10日 21時\n\n\nSULU SEA.\nSPACE DEBRIS.\n140500Z TO 141100Z DEC. AREAS BOUNDED BY\nA. 09-16.8N 118-59.4E\n   09-24.0N 119-09.0E\n   09-06.0N 119-22.2E\n   08-59.4N 119-12.6E.\nB. 09-16.2N 118-57.0E\n   09-28.2N 119-12.6E\n   08-57.0N 119-36.0E\n   08-45.0N 119-19.8E.\nCANCEL THIS MSG 141200Z DEC.",
-     "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260548&LANG=JP",
-     "location": "スールー海、宇宙ゴミ落下"
-    },
-    {
-     "key": "maritime:琼航警276/2026",
-     "id": "琼航警276/2026",
-     "dataset": "maritime",
-     "kind": "rocket",
-     "kind_ja": "ロケット打上げ",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-14T06:20:00Z",
-     "end_utc": "2026-12-15T08:20:00Z",
-     "slot_start_utc": "2026-12-14T06:20:00Z",
-     "slot_end_utc": "2026-12-14T08:20:00Z",
-     "role": "main",
-     "reserve_slots": 1,
-     "also": [
-      "HN268/2026"
-     ],
-     "place": "pad",
-     "polygons": [],
-     "circles": [
-      {
-       "kind": "circle",
-       "points": [
-        [
-         19.5975,
-         110.9363
-        ]
-       ],
-       "radius": 10000.800000000001
-      }
-     ],
-     "text": "琼航警276/26，南海，自12月14日至12月15日，每日1420时至1620时，在以19-35.85N 110-56.18E 为中心，5.4海里为半径的圆形区域内进行火箭发射，禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c34d43e867074222bac381660c14af93.html",
-     "location": "南海"
-    }
-   ]
-  },
   {
    "id": "ll2:987c220c-0e1f-41ed-95b4-5980efa8e907",
    "basis": "ll2",
@@ -161,11 +33,11 @@
     "pad": "Yellow Sea (launch location 6)",
     "method": "schedule"
    },
-   "azimuth_deg": 136.1,
-   "inclination_deg": 55.5,
+   "azimuth_deg": 135.7,
+   "inclination_deg": 55.2,
    "estimated_window": {
-    "start_utc": "2026-12-15T03:13:00Z",
-    "end_utc": "2026-12-15T04:48:00Z"
+    "start_utc": "2026-12-15T03:00:00Z",
+    "end_utc": "2026-12-15T06:00:00Z"
    },
    "notice_state": "matched",
    "notices": [
@@ -263,65 +135,6 @@
      "location": "黄海"
     },
     {
-     "key": "aviation:P6290/26",
-     "id": "P6290/26",
-     "dataset": "aviation",
-     "kind": "related",
-     "kind_ja": "打上げ関連",
-     "issuer": "日本（航空当局 RJJJ）",
-     "country": "JP",
-     "start_utc": "2026-12-15T03:13:00Z",
-     "end_utc": "2026-12-15T04:48:00Z",
-     "slot_start_utc": "2026-12-15T03:13:00Z",
-     "slot_end_utc": "2026-12-15T04:48:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "place": "track",
-     "axis_gap_deg": 0.1,
-     "polygons": [
-      [
-       [
-        25.9167,
-        130.2833
-       ],
-       [
-        25.75,
-        130.05
-       ],
-       [
-        26.5,
-        129.3667
-       ],
-       [
-        26.6667,
-        129.6167
-       ]
-      ],
-      [
-       [
-        26.1833,
-        130.05
-       ],
-       [
-        26,
-        129.8167
-       ],
-       [
-        26.75,
-        129.15
-       ],
-       [
-        26.9333,
-        129.3833
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "P6290/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2621N12944E040\r\nA)RJJJ B)2612150313 C)2612150448\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 15 2026.\r\n\r\nAREA1:\r\n2555N13017E - 2545N13003E - 2630N12922E - 2640N12937E - 2555N13017E\r\n\r\nAREA2:\r\n2611N13003E - 2600N12949E - 2645N12909E - 2656N12923E - 2611N13003E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RJJJ"
-    },
-    {
      "key": "aviation:A6504/26",
      "id": "A6504/26",
      "dataset": "aviation",
@@ -392,6 +205,65 @@
      "text": "A6505/26 NOTAMN\r\nQ)ZSHA/QRDCA/IV/BO/W/000/999/3425N12138E012\r\nA)ZSHA B)2612160312 C)2612160428 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN3424E12152-N3413E12137-N3426E12123-N3437E12139, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZSHA"
+    },
+    {
+     "key": "aviation:P6363/26",
+     "id": "P6363/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-16T03:13:00Z",
+     "end_utc": "2026-12-16T04:48:00Z",
+     "slot_start_utc": "2026-12-16T03:13:00Z",
+     "slot_end_utc": "2026-12-16T04:48:00Z",
+     "role": "other_day",
+     "reserve_slots": 0,
+     "place": "track",
+     "axis_gap_deg": 0.1,
+     "polygons": [
+      [
+       [
+        25.9167,
+        130.2833
+       ],
+       [
+        25.75,
+        130.05
+       ],
+       [
+        26.5,
+        129.3667
+       ],
+       [
+        26.6667,
+        129.6167
+       ]
+      ],
+      [
+       [
+        26.1833,
+        130.05
+       ],
+       [
+        26,
+        129.8167
+       ],
+       [
+        26.75,
+        129.15
+       ],
+       [
+        26.9333,
+        129.3833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6363/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2621N12944E040\r\nA)RJJJ B)2612160313 C)2612160448\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 16 2026.\r\n\r\nAREA1:\r\n2555N13017E - 2545N13003E - 2630N12922E - 2640N12937E - 2555N13017E\r\n\r\nAREA2:\r\n2611N13003E - 2600N12949E - 2645N12909E - 2656N12923E - 2611N13003E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     }
    ]
   },

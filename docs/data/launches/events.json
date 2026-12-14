@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T10:47:46Z",
+ "generated_utc": "2026-12-14T12:45:34Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1276,9 +1276,9 @@
    "notices": [
     "maritime:鲁航警1089/2026",
     "maritime:云航警216/2026",
-    "aviation:P6290/26",
     "aviation:A6504/26",
-    "aviation:A6505/26"
+    "aviation:A6505/26",
+    "aviation:P6363/26"
    ],
    "method": "schedule",
    "site": "海陽（海上発射）",
@@ -1287,11 +1287,12 @@
     35.15,
     120.766667
    ],
-   "azimuth_deg": 136.1,
-   "inclination_deg": 55.5,
+   "azimuth_deg": 135.7,
+   "inclination_deg": 55.2,
    "other_day": [
     "aviation:A6504/26",
-    "aviation:A6505/26"
+    "aviation:A6505/26",
+    "aviation:P6363/26"
    ],
    "recorded_launches": [
     {
