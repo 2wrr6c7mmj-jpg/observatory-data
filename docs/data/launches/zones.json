@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T05:10:57Z",
+ "generated_utc": "2026-12-14T06:59:49Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -202,14 +202,107 @@
     "pad": "Yellow Sea (launch location 6)",
     "method": "schedule"
    },
-   "azimuth_deg": 136.1,
-   "inclination_deg": 55.5,
+   "azimuth_deg": 136.0,
+   "inclination_deg": 55.4,
    "estimated_window": {
     "start_utc": "2026-12-15T03:13:00Z",
     "end_utc": "2026-12-15T04:26:00Z"
    },
    "notice_state": "matched",
    "notices": [
+    {
+     "key": "maritime:鲁航警1089/2026",
+     "id": "鲁航警1089/2026",
+     "dataset": "maritime",
+     "kind": "rocket",
+     "kind_ja": "ロケット打上げ",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-14T04:00:00Z",
+     "end_utc": "2026-12-16T07:00:00Z",
+     "slot_start_utc": "2026-12-14T04:00:00Z",
+     "slot_end_utc": "2026-12-16T07:00:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "also": [
+      "SD995/2026"
+     ],
+     "place": "pad",
+     "polygons": [
+      [
+       [
+        35.1502,
+        120.7722
+       ],
+       [
+        35.1095,
+        120.8702
+       ],
+       [
+        35.0702,
+        120.8222
+       ]
+      ]
+     ],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         35.1502,
+         120.7722
+        ]
+       ],
+       "radius": 3000
+      }
+     ],
+     "text": "鲁航警1089/26，黄海，自12月14日1200时至16日1500时，“东方航天港”轮在日照水域进行海上火箭发射活动。安全管控区域一为以35-09.01N 120-46.33E为中心、半径3公里的圆形区域，安全管控区域二为35-09.01N 120-46.33E、35-06.57N 120-52.21E和35-04.21N 120-49.33E三点连线围成的区域。其他船舶禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c51feddb103941c4b311aa2aa09111c4.html",
+     "location": "黄海"
+    },
+    {
+     "key": "maritime:云航警216/2026",
+     "id": "云航警216/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-15T03:00:00Z",
+     "end_utc": "2026-12-15T06:00:00Z",
+     "slot_start_utc": "2026-12-15T03:00:00Z",
+     "slot_end_utc": "2026-12-15T06:00:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "also": [
+      "LYG191/2026"
+     ],
+     "place": "track",
+     "polygons": [
+      [
+       [
+        34.4213,
+        121.3987
+       ],
+       [
+        34.6077,
+        121.6355
+       ],
+       [
+        34.4122,
+        121.8612
+       ],
+       [
+        34.2263,
+        121.6243
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "云航警216/26，黄海南部，自2026年12月15日1100时至1400时，在34-25.28N 121-23.92E、34-36.46N 121-38.13E、34-24.73N 121-51.67E和34-13.58N 121-37.46E诸点连线范围内有火箭残骸掉落，希宽让。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8a5d40fc54b44bbb874322678b943df6.html",
+     "location": "黄海"
+    },
     {
      "key": "aviation:A6471/26",
      "id": "A6471/26",

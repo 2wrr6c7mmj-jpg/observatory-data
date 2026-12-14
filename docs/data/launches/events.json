@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T05:10:57Z",
+ "generated_utc": "2026-12-14T06:59:49Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1280,16 +1280,16 @@
    ]
   },
   {
-   "window_start_utc": "2026-12-15T03:11Z",
-   "window_end_utc": "2026-12-15T04:48Z",
+   "window_start_utc": "2026-12-14T04:00Z",
+   "window_end_utc": "2026-12-16T07:00Z",
    "areas": [
     [
-     35.15,
-     120.767
+     35.11,
+     120.822
     ],
     [
      34.417,
-     121.629
+     121.63
     ],
     [
      26.338,
@@ -1297,6 +1297,8 @@
     ]
    ],
    "notices": [
+    "maritime:鲁航警1089/2026",
+    "maritime:云航警216/2026",
     "aviation:A6471/26",
     "aviation:A6472/26",
     "aviation:P6290/26"
@@ -1308,8 +1310,8 @@
     35.15,
     120.766667
    ],
-   "azimuth_deg": 136.1,
-   "inclination_deg": 55.5,
+   "azimuth_deg": 136.0,
+   "inclination_deg": 55.4,
    "recorded_launches": [
     {
      "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
