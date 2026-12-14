@@ -1,0 +1,101 @@
+{
+ "version": "raw-1",
+ "site_id": "XCD",
+ "acquired_utc": "2026-12-14T10:40:58Z",
+ "platform": "sentinel-1d",
+ "orbit_direction": "ascending",
+ "relative_orbit": 84,
+ "catalog_ids": [
+  "S1D_IW_GRDH_1SDV_20261214T104058_20261214T104123_005900_00B62A_82D0_COG.SAFE"
+ ],
+ "retrieved_utc": "2026-12-14T23:05:24Z",
+ "processing_units": 0.3316497802734375,
+ "chip": "2026-12-14T10-40-58Z.png",
+ "encoding": {
+  "format": "PNG 16-bit RGBA",
+  "bands": [
+   "VV",
+   "VH",
+   "localIncidenceAngle",
+   "dataMask"
+  ],
+  "db": "value / 800 - 50 (0 = no data)",
+  "lia_deg": "value / 100",
+  "with_lia": true
+ },
+ "bbox": [
+  112.54,
+  21.59,
+  112.56,
+  21.609
+ ],
+ "width": 207,
+ "height": 210,
+ "pixel_m": [
+  10.017969717483613,
+  10.004790742840635
+ ],
+ "mask": "../masks/XCD-land-v1.png",
+ "mask_version": "XCD-land-v1",
+ "coverage": 0.972,
+ "detector_version": "cfar-v1",
+ "detector_params": {
+  "pfa": 1e-05,
+  "guard_m": 70.0,
+  "background_m": 150.0,
+  "min_background_fraction": 0.25,
+  "min_pixels": 3,
+  "vh_min_ratio": 2.0,
+  "quay_band_m": 50.0
+ },
+ "detector_info": {
+  "valid_fraction": 0.6713,
+  "water_fraction": 0.4307,
+  "threshold_sigma": 4.265,
+  "guard_px": 7,
+  "outer_px": 22,
+  "hit_pixels": 74,
+  "clusters": 39,
+  "dropped_small": 33,
+  "dropped_vh": 4
+ },
+ "candidates": [
+  {
+   "row": 106.66666666666667,
+   "col": 113.33333333333333,
+   "rmin": 106,
+   "rmax": 107,
+   "cmin": 113,
+   "cmax": 114,
+   "pixels": 3,
+   "length_m": 24,
+   "width_m": 17,
+   "length_class": "lt50",
+   "zone": "quay",
+   "peak_vv_db": -3.4,
+   "contrast_vv_db": 14.5,
+   "vh_ratio_db": 14.3,
+   "lon": 112.55099838969404,
+   "lat": 21.59930396825397
+  },
+  {
+   "row": 179.6,
+   "col": 118.8,
+   "rmin": 179,
+   "rmax": 180,
+   "cmin": 118,
+   "cmax": 120,
+   "pixels": 5,
+   "length_m": 32,
+   "width_m": 23,
+   "length_class": "lt50",
+   "zone": "quay",
+   "peak_vv_db": -10.3,
+   "contrast_vv_db": 8.6,
+   "vh_ratio_db": 5.3,
+   "lon": 112.55152657004831,
+   "lat": 21.59270523809524
+  }
+ ],
+ "attribution": "Contains modified Copernicus Sentinel data 2026; land mask (c) OpenStreetMap contributors, ODbL 1.0"
+}
