@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T06:59:49Z",
+ "generated_utc": "2026-12-14T09:01:26Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1195,45 +1195,22 @@
   },
   {
    "window_start_utc": "2026-12-10T07:40Z",
-   "window_end_utc": "2026-12-14T11:00Z",
+   "window_end_utc": "2026-12-11T09:40Z",
    "areas": [
     [
      19.598,
      110.936
-    ],
-    [
-     9.151,
-     119.226
     ]
    ],
    "notices": [
-    "maritime:琼航警263/2026",
-    "maritime:NAVAREA XI 26-0548",
-    "maritime:琼航警276/2026",
-    "aviation:B6480/26"
+    "maritime:琼航警263/2026"
    ],
-   "method": "schedule",
+   "method": "stated",
    "site": "文昌",
    "country": "CN",
    "site_latlon": [
-    19.59755,
-    110.936481
-   ],
-   "azimuth_deg": 141.3,
-   "inclination_deg": 53.9,
-   "other_day": [
-    "maritime:琼航警263/2026"
-   ],
-   "recorded_launches": [
-    {
-     "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
-     "name": "Long March 12 | SatNet LEO Group TBD?",
-     "status": "Go",
-     "net_utc": "2026-12-14T07:25:00Z",
-     "rocket": "Long March 12",
-     "orbit": "LEO",
-     "pad": "Commercial LC-2"
-    }
+    19.5975,
+    110.9363
    ]
   },
   {
@@ -1299,9 +1276,9 @@
    "notices": [
     "maritime:鲁航警1089/2026",
     "maritime:云航警216/2026",
-    "aviation:A6471/26",
-    "aviation:A6472/26",
-    "aviation:P6290/26"
+    "aviation:P6290/26",
+    "aviation:A6504/26",
+    "aviation:A6505/26"
    ],
    "method": "schedule",
    "site": "海陽（海上発射）",
@@ -1310,8 +1287,12 @@
     35.15,
     120.766667
    ],
-   "azimuth_deg": 136.0,
-   "inclination_deg": 55.4,
+   "azimuth_deg": 136.1,
+   "inclination_deg": 55.5,
+   "other_day": [
+    "aviation:A6504/26",
+    "aviation:A6505/26"
+   ],
    "recorded_launches": [
     {
      "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
@@ -1323,6 +1304,61 @@
      "pad": "Yellow Sea (launch location 6)"
     }
    ]
+  },
+  {
+   "window_start_utc": "2026-12-14T05:00Z",
+   "window_end_utc": "2026-12-14T11:00Z",
+   "areas": [
+    [
+     9.151,
+     119.226
+    ],
+    [
+     19.598,
+     110.936
+    ]
+   ],
+   "notices": [
+    "maritime:NAVAREA XI 26-0548",
+    "maritime:琼航警276/2026",
+    "aviation:B6480/26"
+   ],
+   "method": "schedule",
+   "site": "文昌",
+   "country": "CN",
+   "site_latlon": [
+    19.59755,
+    110.936481
+   ],
+   "azimuth_deg": 141.3,
+   "inclination_deg": 53.9,
+   "recorded_launches": [
+    {
+     "ll2_id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
+     "name": "Long March 12 | SatNet LEO Group TBD?",
+     "status": "Go",
+     "net_utc": "2026-12-14T07:25:00Z",
+     "rocket": "Long March 12",
+     "orbit": "LEO",
+     "pad": "Commercial LC-2"
+    }
+   ]
+  },
+  {
+   "window_start_utc": "2026-12-18T17:04Z",
+   "window_end_utc": "2026-12-18T17:25Z",
+   "areas": [
+    [
+     37.992,
+     107.742
+    ]
+   ],
+   "notices": [
+    "aviation:A6507/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
   },
   {
    "window_start_utc": "2026-12-20T23:00Z",
@@ -1828,7 +1864,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 44
+   "event_index": 47
   },
   {
    "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
@@ -1864,7 +1900,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 47
+   "event_index": 49
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
