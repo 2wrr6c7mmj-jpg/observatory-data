@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T16:21:51Z",
+ "generated_utc": "2026-12-14T16:24:13Z",
  "snapshot": "snapshot-d7b852890d844ba3.json",
  "items": [
   {
@@ -88277,8 +88277,8 @@
    "launch": {
     "notice_key": "aviation:A6507/26",
     "event_index": 48,
-    "site": null,
-    "method": "none",
+    "site": "太原",
+    "method": "schedule",
     "window_start_utc": "2026-12-18T17:04Z",
     "window_end_utc": "2026-12-18T17:25Z"
    }
