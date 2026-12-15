@@ -53,8 +53,21 @@ from pathlib import Path
 import numpy as np
 
 from . import atomic
+from .quay_est import cap_pieces
 
-EST2_VERSION = "est-2.1"   # est-2 on the berth lines only (berth-1, sat/berths.py; 2026-11-01)
+
+_ZONE_MODEL = None
+
+
+def zone_limits(site_id: str, way_id, sector) -> dict:
+    """``quay_est.Model.zone_limits`` (one Model for the run)."""
+    global _ZONE_MODEL
+    if _ZONE_MODEL is None:
+        from .quay_est import Model
+        _ZONE_MODEL = Model()
+    return _ZONE_MODEL.zone_limits(site_id, way_id, sector)
+
+EST2_VERSION = "est-2.2"   # est-2.1 (berth lines only, berth-1, 2026-11-01) + the zone limits ship_min_m / raft_max (2026-12-15)
 CALIB_FILE = Path(__file__).with_name("quay_est2_calib.json")   # #7 (sat/quay_est2_calib.py); absent: placeholders
 
 C_VALUES = (1, 2, 3)
@@ -137,6 +150,8 @@ CLUE_NAMES = {
     "hard": "人の目でも判断しにくい区間（注記だけ）",
     "place": "区画と岸壁の種類",
     "length": "占有の長さ",
+    "zone_ship_min": "大型艦だけが着く岸壁：1 隻の最短の長さで隻数の上限（sat/quay_zones.json の ship_min_m）",
+    "zone_raft_max": "大型艦だけが着く岸壁：横に並ぶ隻数の上限（sat/quay_zones.json の raft_max）",
 }
 CSV_FIELDS = [
     "site_id", "acquired_utc", "relative_orbit", "mask_version", "est2_version", "in_sample", "pair_id",
@@ -633,6 +648,19 @@ def estimate_scene(row: dict, segs: list[dict], site: Site, partner: tuple[dict,
                     clues.append("smear")
                     break
         k = max(1, int(f.get("min") or 1))
+        # a zone where only big ships berth (sat/quay_zones.json ship_min_m, raft_max; 2026-12-15): the bright
+        # parts of one big ship must not split it into several, nor its beam read as ships abreast
+        lim = zone_limits(site.site_id, f.get("osm_way"), f.get("sector"))
+        if lim.get("ship_min_m"):
+            k0 = k
+            k = min(k, cap_pieces(float(f.get("length_m") or 0), lim["ship_min_m"], LENGTH_TRIM_M, GAP_M))
+            if k < k0:
+                clues.append("zone_ship_min")
+        if lim.get("raft_max"):
+            r = int(lim["raft_max"])
+            if r < len(C_VALUES) and float(pc[r:].sum()) > 0:
+                pc = np.concatenate([pc[:r] / pc[:r].sum(), np.zeros(len(C_VALUES) - r)])
+                clues.append("zone_raft_max")
         length = max(20.0, (float(f.get("length_m") or 0) - LENGTH_TRIM_M - (k - 1) * GAP_M) / k)
         ln_lr, kap, t2, ccls, dt = site.colour(it["secs"], row["acquired_utc"])
         if t2 is not None:
@@ -1030,6 +1058,10 @@ def settings() -> dict:
             "formula": "logit P＝logit π(区画, 長さ)＋0.5·κ·ln LR_S2（欠けた手がかりは 0）",
             "pi": {PLACE_NAMES[k]: dict(zip(("60 m 未満", "60〜100 m", "100 m 以上"), v)) for k, v in PI.items()},
             "length": f"1 隻の長さ＝(区間長−{LENGTH_TRIM_M:g} m−(k−1)×{GAP_M:g} m)／k（k＝quay-v1 の片の数）、N(・, {LEN_SD_M:g} m) で 3 階級に分ける",
+            "zone_limits": ("大型艦だけが着く岸壁（sat/quay_zones.json の zone に ship_min_m・raft_max を書いた所。2026-12-15：湛江の新しい大桟橋 P6、"
+                            "楡林の区画 A4 の空母の大突堤 CV）では、k を (区間長−20 m＋25 m)／(ship_min_m＋25 m) の切り捨て（最小 1）までにし、"
+                            "横並び c を raft_max までに切る（1 隻の大型艦の明るい所の谷で片が分かれる・幅を横並びと読むのを防ぐ）。"
+                            "上限は区間ごとに効く。raft_max 1 の所では横抱きの 2 隻目を数えない。est-1（試行）は k の上限だけで、横並びの上限は入れていない"),
             "s2_lr": S2_LR,
             "s2_lr_owner": S2_LR_OWNER or None,
             "s2_lr_placeholder": PH_S2_LR,

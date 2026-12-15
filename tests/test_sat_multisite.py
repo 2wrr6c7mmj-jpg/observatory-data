@@ -59,7 +59,7 @@ class ZhanjiangUnchangedTest(unittest.TestCase):
         for x in new["excluded"]:
             self.assertGreater(x["quay_excluded"]["segments"], 0)
             self.assertEqual(set(x["quay_band_excluded"]), {"off_berth", "coastline"})
-        self.assertEqual(new["est2_version"], ["est-2.1"])
+        self.assertEqual(new["est2_version"], ["est-2.2"])
         # win-1 starts at Zhanjiang's windows.since_utc (after the scenario's scenes): not active here
         self.assertEqual(new["window_excluded"], [None, None])
         self.assertEqual(new["anchorage_rows"], [])
