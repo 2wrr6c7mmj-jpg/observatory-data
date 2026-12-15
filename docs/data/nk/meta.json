@@ -1,0 +1,62 @@
+{
+ "dataset": "nk",
+ "title": "北朝鮮の弾道ミサイル・衛星打上げの発射記録",
+ "source": {
+  "name": "防衛省・内閣官房『北朝鮮のミサイル等関連情報』",
+  "urls": [
+   "https://www.mod.go.jp/j/surround/northKorea/index.html"
+  ],
+  "position": "日本政府（当事国の一方）の公式発表。自衛隊などの探知・追尾に基づく"
+ },
+ "scope": {
+  "in": "北朝鮮の弾道ミサイル（kind=ballistic）と衛星打上げ（kind=slv）",
+  "out": "巡航ミサイル"
+ },
+ "records": {
+  "launch": "発 1 つ＝1 行。同じ回の発は seq で並べる",
+  "event": "回 1 件＝同じ日・同じ発表の束。発数が数字でない発表（「複数発」）では shots は null で、min_shots と shots_text を持ち、launches は数えられた発だけ"
+ },
+ "basis": {
+  "published": "発表の本文に書かれた値",
+  "figure": "発表の図から読み取った値",
+  "computed": "ほかの値から計算した値",
+  "provisional": "仮の値"
+ },
+ "id_basis": {
+  "official": "日本・韓国の当局の発表による同定",
+  "dprk": "北朝鮮側の発表による同定",
+  "hq": "こちらの推定による同定"
+ },
+ "null_and_zero": "null は不明。0 は原文に 0 と明記されているときだけ書く。値（v、lat・lon）が null でないときは、その出どころ（basis）を必ず書く",
+ "launch_fields": {
+  "id": "発の番号。event と seq を「-」でつないだもの（例：2026-12-10-a-1）",
+  "event": "この発が属する回の id",
+  "seq": "回の中の順番（1 から）",
+  "date": "発射日（日本時間、YYYY-MM-DD）",
+  "time_jst": "発射時刻（日本時間）。v は HH:MM、basis は出どころ",
+  "time_text": "時刻の原文の言い回し（例：16時4分頃）",
+  "kind": "ballistic＝弾道ミサイル、slv＝衛星打上げ",
+  "kind_certain": "原文が種別を言い切っていれば true、「可能性があるもの」などの書き方なら false",
+  "kind_text": "種別の原文の言い回し",
+  "missile": "弾種。key＝弾種の名前の鍵、id_basis＝同定の出どころ。key があれば id_basis を必ず書く",
+  "site": "発射地点。key＝地点の鍵、lat・lon＝緯度・経度（度、北緯・東経が正）、basis＝位置の出どころ、text＝原文の言い回し",
+  "bearing_deg": "発射の方位（度、真北から時計回り、0 以上 360 未満）。v と basis",
+  "direction_text": "方向の原文の言い回し（例：東方向）",
+  "apogee_km": "最高高度（km）。v・basis と、qual＝数値に付いた原文の言い回し（例：約…程度）",
+  "range_km": "飛翔距離（km）。v・basis・qual",
+  "impact": "落下地点。lat・lon・basis、area_text＝原文の海域の言い回し、eez＝日本の排他的経済水域の 内・外・不明（書かれていなければ null）",
+  "irregular": "変則的な軌道についての記載。記載が無ければ null",
+  "outcome": "発射の結果についての記載（失敗など）。記載が無ければ null",
+  "sources": "出典の並び（1 件以上）。org＝発表した機関、url＝発表の URL、edition＝初報・続報などの版"
+ },
+ "event_fields": {
+  "id": "回の番号。日付と、同じ日の中の順の英小文字（例：2026-12-10-a）",
+  "date": "発射日（日本時間、YYYY-MM-DD）",
+  "shots": "発表された発数。数字で書かれていなければ null",
+  "min_shots": "少なくとも何発か",
+  "shots_text": "発数の原文の言い回し（例：少なくとも2発、複数発）",
+  "launches": "この回の発の id の並び。数は shots を超えない",
+  "editions": "この回の発表の並び（1 件以上）。url、edition＝版、published_jst＝発表の日時（日本時間、不明なら null）"
+ },
+ "checks": "形は nk.schema の validate_launch・validate_event が確かめる"
+}
