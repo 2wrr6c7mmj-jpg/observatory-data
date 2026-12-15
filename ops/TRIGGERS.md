@@ -126,6 +126,7 @@ flowchart LR
 | od/berth-osm-probe | `berth-osm-probe.yml`<br>PLAN berth class OSM probe | push（branches `probe/berth-osm-*`） | — | — | probe-berth-osm<br>60 分 | — | probe-raw/berth-osm/ | — | — |
 | od/briefing-probe | `briefing-probe.yml`<br>Briefing probe | push（branches `probe/briefing-*`） | — | — | probe-briefing-main<br>90 分 | https://observatory-watch.pages.dev/api/feeds | — | — | unittest discover |
 | od/notam-military-probe | `notam-military-probe.yml`<br>NOTAM military probe | push（branches `probe/notam-*`） | — | — | probe-notam<br>15 分 | https://notam-watch.pages.dev/data/manifest.json | probe-raw/notam/ | — | notam/*.test.mjs |
+| od/nk-probe | `nk-probe.yml`<br>NK releases probe | push（branches `probe/nk-*`） | — | — | probe-nk<br>15 分 | https://www.mod.go.jp/ | nk/probe_out/ | — | — |
 | od/ocean-cfar-probe | `ocean-cfar-probe.yml`<br>Ocean CFAR v1/v2 probe | push（branches `probe/ocean-cfar`・`probe/ocean-cfar*`） | — | — | probe-ocean-cfar<br>340 分 | — | docs/data/ocean/<br>probe-raw/ocean/ | — | tests.test_ocean_cfar_probe<br>tests.test_ocean_modes<br>tests.test_sat |
 | od/ocean-probe | `ocean-probe.yml`<br>Ocean coverage probe | push（branches `probe/ocean-coverage`・`probe/ocean-coverage-*`） | — | — | probe-ocean-coverage-main<br>20 分 | — | — | — | tests.test_ocean_coverage |
 | od/osm-mask-probe | `osm-mask-probe.yml`<br>PLAN land mask OSM probe | push（branches `probe/osm-mask-*`） | — | — | probe-osm-mask<br>30 分 | — | sat/masks/<br>probe-raw/osm-mask/ | — | — |
