@@ -223,6 +223,18 @@ class V2Score(unittest.TestCase):
         self.assertEqual(row["coas"][1]["word"], "可能性は非常に低い")
         self.assertEqual(row["coas"][0]["result"]["evidence"][0]["strait"], "tsushima")
 
+    def test_a_transit_coa_with_no_release_by_the_due_date_is_a_miss(self):
+        # a course of action says a release will come: none by the period's end + the grace days is a miss (the first
+        # shape waits, see Transit.test_absence_alone_never_misses), and the opposite no_transit course is a hit
+        scored, _, _ = self.score(data=v2data(last="2027-01-12"), today="2027-01-12")
+        got = {c["key"]: c["result"] and c["result"]["status"] for c in scored[0]["coas"]}
+        self.assertEqual(got, {"a": "miss", "b": None, "c": "hit"})
+        self.assertIn("公表なし", scored[0]["coas"][0]["result"]["reason"])
+
+    def test_a_transit_coa_waits_until_the_releases_reach_the_due_date(self):
+        scored, _, _ = self.score(data=v2data(last="2027-01-05"), today="2027-01-12")
+        self.assertEqual(scored[0]["coas"][0]["result"]["status"], "open")
+
     def test_a_coa_without_a_check_has_no_result(self):
         scored, ledger, _ = self.score(data=v2data(), today="2026-12-20")
         self.assertEqual([c["result"] and c["result"]["status"] for c in scored[0]["coas"]], ["open", None, "open"])
@@ -300,11 +312,14 @@ class V2Summary(unittest.TestCase):
         self.assertEqual((bands["可能性は非常に低い"]["n"], bands["可能性は非常に低い"]["happened"]), (1, 0))
         self.assertEqual(bands["五分五分"]["rate"], None)
 
-    def test_an_unlikely_coa_that_happened_scores_high(self):
-        # no passage by the due date: c (no_transit, p 0.11) hits; a (transit) stays open, absence alone never misses
+    def test_a_likely_coa_that_did_not_happen_scores_high(self):
+        # no release by the due date: a (transit, p 0.89) misses and c (no_transit, p 0.11) hits
         s = judge.summary(self.rows(data=v2data()))["v2"]
-        self.assertEqual(s["brier"], {"n": 1, "mean": 0.7921})
+        self.assertEqual(s["brier"], {"n": 2, "mean": 0.7921})
+        self.assertEqual(s["by_role"]["likely"], {"n": 1, "mean": 0.7921})
         self.assertEqual(s["by_role"]["other"], {"n": 1, "mean": 0.7921})
+        bands = {b["word"]: b for b in s["bands"]}
+        self.assertEqual((bands["可能性が非常に高い"]["n"], bands["可能性が非常に高い"]["happened"]), (1, 0))
 
     def test_superseded_void_and_open_are_left_out(self):
         s = judge.summary(self.rows(data=v2data(), today="2026-12-20"))["v2"]

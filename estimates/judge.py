@@ -15,6 +15,8 @@ Check types (item["check"]):
               hit: a passage in [from, to] matches; miss: none by to + GRACE_DAYS, or a match came before from
               (外れ（時期）). Only releases published on or after the day the estimate was written count, and the
               absence of a passage is scored only once the newest stored release reaches to + GRACE_DAYS.
+              A course of action of the second shape (estimates/v2.py) is scored by the releases alone: no matching
+              release by to + GRACE_DAYS is a miss.
   no_transit  same fields; hit: no match in [from, to] by to + GRACE_DAYS; miss: a match in [from, to].
   sat_count   {type, sites, op: >=|<=|change>=|change<=, value, baseline_days?, from, to}
               per port the median warship count (est-2) of every scene in [from, to], scored once each port has a
@@ -356,6 +358,13 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
         return res("hit", "期間内に条件に合う通過", [passage_evidence(p) for p in inside[:3]], due.isoformat())
     if late:
         return res("miss", "期限の後に条件に合う通過（期限まで外にいた）", [passage_evidence(late[0])], due.isoformat())
+    if item.get("by_release"):
+        # a course of action of the second shape says that a release will come: it is scored by the releases alone,
+        # the mirror of no_transit, so that a likely course that did not happen counts in the Brier score
+        last = data.get("jso_last_release")
+        if today > due and last and last >= due.isoformat():
+            return res("miss", f"期限＋公表の猶予 {GRACE_DAYS} 日までに条件に合う公表なし（最新の公表 {last}）", [], due.isoformat())
+        return res("open", f"判定待ち（期限＋猶予 {due}、統幕の最新の公表 {last or 'なし'}）", [], due.isoformat())
     matched = {p["sighting_id"] for p in rows}
     goal = home_rank(nation, c["toward"])
     classes = data.get("classes") or class_navies(data["passages"])

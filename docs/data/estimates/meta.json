@@ -103,7 +103,7 @@
   "形の誤り（必須の欄の欠け、未知の欄・海峡キー・港キー、from＞to、from が created より前、toward の欠け、日付の無い所在の報告など）のある見積もりは判定から外し、status.json の invalid と実行の警告に出す（ほかの見積もりの判定は続ける）。判定や経過の作成の途中で失敗した見積もりも飛ばして status.json の failed に出す",
   "CI（test.yml の python -m estimates.judge check --base origin/main）：形の誤り、main にある見積もりの変更・削除（置き換えは supersedes だけ）、ledger.json が main のものと違うこと（登録・判定を足すのは main の毎日の実行だけ）、created がそのファイルを足した commit の時刻より後・未来の見積もりを落とす。基準の commit が無ければ誤り（フォルダが無いときだけ警告）。from が今日の 2 日後より前の見積もりには警告を出す（登録がマージの後になるため）",
   "判定に使う所在の報告（kind:return・sighting）は、判定する見積もりの期限より前に登録された見積もりに書かれたものだけ。使った報告は result.reports_used に残す（ledger に固定される）",
-  "第 2 版（schema 2）：判定条件のある行動ごとに、第 1 版と同じ規則（transit・no_transit・sat_count）で判定する。起点は見積もりの registered。行動ごとに hit・miss・void が付いたら ledger.json の <id>#<key> に固定する。見積もりの result は最も可能性の高い行動の判定",
+  "第 2 版（schema 2）：判定条件のある行動ごとに、第 1 版と同じ規則（transit・no_transit・sat_count）で判定する。ただし transit は公表だけで判定する：期間内に条件に合う通過が公表されれば hit、期間の前・期限の後の通過は miss、to＋10 日を過ぎ統幕の最新の公表日がそこまで届いても公表がなければ miss（no_transit の裏返し。第 1 版の「別の経路」「帰路の公表なし」「所在不明」の扱いは使わない）。起点は見積もりの registered。行動ごとに hit・miss・void が付いたら ledger.json の <id>#<key> に固定する。見積もりの result は最も可能性の高い行動の判定",
   "第 2 版の点数：行動ごとに (p − o)²（o は hit 1・miss 0）。平均が 0 に近いほど良い。open・void・superseded・判定条件の無い行動は入れない。確率の言葉は bands の表から機械が付ける（p が帯の境界の値なら上の帯）",
   "第 2 版の形の誤り：必須の欄の欠け、likely・dangerous が 1 個ずつでない、likely の p が最大でない、p が 0.01〜0.99 の小数でない、basis に rating が無い、indicators が 2〜4 個でない、data_cutoff が created より後。created が 2026-12-17 以降の第 1 版の見積もりも誤り"
  ],

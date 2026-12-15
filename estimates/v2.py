@@ -124,7 +124,7 @@ def coa_items(item: dict) -> list[tuple[str, dict]]:
     """(key, an item of the first shape for the checks of judge.py) for every course of action with a check. Its id,
     <id>#<key>, is its key in the ledger."""
     return [(c["key"], {"id": f"{item['id']}#{c['key']}", "created": item["created"], "trigger": item.get("trigger") or [],
-                        "nation": item["nation"], "hulls": item["hulls"], "check": c["check"]})
+                        "nation": item["nation"], "hulls": item["hulls"], "check": c["check"], "by_release": True})
             for c in item["coas"] if isinstance(c.get("check"), dict)]
 
 
