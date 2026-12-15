@@ -1690,5 +1690,365 @@
   "content_type": "text/html",
   "final_url": "https://www.mod.go.jp/j/press/news/2026/04/19c.html",
   "fetched_utc": "2026-12-15T21:55Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/04/19a.html": {
+  "file": "j_press_news_2026_04_19a.html",
+  "status": 200,
+  "bytes": 4902,
+  "sha256": "717f9d01ac8b879bd9329c4e9a21921aff67776aabbbbfda3d5282c0aa00a030",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/04/19a.html",
+  "fetched_utc": "2026-12-15T21:55Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/04/08d.html": {
+  "file": "j_press_news_2026_04_08d.html",
+  "status": 200,
+  "bytes": 4913,
+  "sha256": "f03fe2554d701102fc97e5302a4d09689693a97f2d3412981e7c5c9aa54ff046",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/04/08d.html",
+  "fetched_utc": "2026-12-15T21:55Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/04/08c.html": {
+  "file": "j_press_news_2026_04_08c.html",
+  "status": 200,
+  "bytes": 4899,
+  "sha256": "c214eff5a24dd019d4ae5006600a7b2814392e63fadd9dc6a124ba60b1a9a16c",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/04/08c.html",
+  "fetched_utc": "2026-12-15T21:55Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/03/14b.html": {
+  "file": "j_press_news_2026_03_14b.html",
+  "status": 200,
+  "bytes": 4916,
+  "sha256": "544bb49ec83f0aaba44370db819e08f7d01a6b5793933ab6773c65508f7e98a9",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/03/14b.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/03/14a.html": {
+  "file": "j_press_news_2026_03_14a.html",
+  "status": 200,
+  "bytes": 4902,
+  "sha256": "33273c88ad5378dc01ad2e31d0bb4adb2ae22d4ffc2995cddd4926dcb7a3388c",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/03/14a.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/01/27b.html": {
+  "file": "j_press_news_2026_01_27b.html",
+  "status": 200,
+  "bytes": 4916,
+  "sha256": "cde8dde8ddac433c8150207debca807bc08b41d6e2b7e495ed010993977e29f9",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/01/27b.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/01/27a.html": {
+  "file": "j_press_news_2026_01_27a.html",
+  "status": 200,
+  "bytes": 4902,
+  "sha256": "4e4251cfce5ccc7ba502d649be3fea2074629e5a1a46d8ebbf331f6060901319",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/01/27a.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/01/04b.html": {
+  "file": "j_press_news_2026_01_04b.html",
+  "status": 200,
+  "bytes": 4913,
+  "sha256": "6fbc7023b5c37d7c7972f2cfed7d5c80fd489489797a29580ab40d5861eaa35a",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/01/04b.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2026/01/04a.html": {
+  "file": "j_press_news_2026_01_04a.html",
+  "status": 200,
+  "bytes": 4899,
+  "sha256": "92ec0576b2b207ce3ad84d1ff902eac5f1dfa0c1ace91ce94301fac24bae288b",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2026/01/04a.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/25a.html": {
+  "file": "j_press_news_2023_07_25a.html",
+  "status": 200,
+  "bytes": 7481,
+  "sha256": "ccf6b96ed7d8e5f691e5f68e069f451008445c4deadcd074ea84710a303fe869",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/25a.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/24b.html": {
+  "file": "j_press_news_2023_07_24b.html",
+  "status": 200,
+  "bytes": 4797,
+  "sha256": "fb79f1b08d70117415e563aec3803fe8ebf4292f31a4d7e9da50c83d3d975a9d",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/24b.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/19b.html": {
+  "file": "j_press_news_2023_07_19b.html",
+  "status": 200,
+  "bytes": 7591,
+  "sha256": "f2089a9ba88347d7eb26f8421297b2111f5e23916cc606513cb52731cada2d7f",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/19b.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/19a.html": {
+  "file": "j_press_news_2023_07_19a.html",
+  "status": 200,
+  "bytes": 4796,
+  "sha256": "35a99ef597d4589c22b4d613a399fe320121a8dc712399fafb961154bb2d1e59",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/19a.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/12e.html": {
+  "file": "j_press_news_2023_07_12e.html",
+  "status": 200,
+  "bytes": 6407,
+  "sha256": "289952b753cfa5496a51c3d7bdaf41066075187e692a7ffab483d0a92e2ac469",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/12e.html",
+  "fetched_utc": "2026-12-15T21:56Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/12c.html": {
+  "file": "j_press_news_2023_07_12c.html",
+  "status": 200,
+  "bytes": 7576,
+  "sha256": "301c44fc5f87f6db7ae9e7ad99862bbd1689387c894710afe509d647ec79ebb2",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/12c.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/12b.html": {
+  "file": "j_press_news_2023_07_12b.html",
+  "status": 200,
+  "bytes": 5535,
+  "sha256": "47c19aba2908bddb24b06ea595d985daa42678122e37bc85465dafd5cb750c13",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/12b.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/07/12a.html": {
+  "file": "j_press_news_2023_07_12a.html",
+  "status": 200,
+  "bytes": 4795,
+  "sha256": "5a0cd252f99bde6389a171ff7f25da9ab0c1a6e0d1cd047772c9b8dfde9fb00a",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/07/12a.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/06/15g.html": {
+  "file": "j_press_news_2023_06_15g.html",
+  "status": 200,
+  "bytes": 8142,
+  "sha256": "a5eb4ddd5e2562fac17af3d1a8a5669c941c215d1b01f974de941a802b59d0c6",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/06/15g.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/06/15f.html": {
+  "file": "j_press_news_2023_06_15f.html",
+  "status": 200,
+  "bytes": 4794,
+  "sha256": "c784fd1f288c5d516305d9d350cada7cb706d9c59947309991dfc374b6cf742c",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/06/15f.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/05/31c.html": {
+  "file": "j_press_news_2023_05_31c.html",
+  "status": 200,
+  "bytes": 7922,
+  "sha256": "256ca19a9f55a092ce7fa992008b9f5b66e02f624336267468c44b0ebe558272",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/05/31c.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/05/31b.html": {
+  "file": "j_press_news_2023_05_31b.html",
+  "status": 200,
+  "bytes": 4797,
+  "sha256": "c5b1ce2b0c3476700edda8deb581323022366d138d7f599d06f9b1ad76bd586d",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/05/31b.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/04/13d.html": {
+  "file": "j_press_news_2023_04_13d.html",
+  "status": 200,
+  "bytes": 7846,
+  "sha256": "ea3685557ec2d496c46cdb79230c9a7ab8a4e0f90477a036045f67065b3a6824",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/04/13d.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/04/13c.html": {
+  "file": "j_press_news_2023_04_13c.html",
+  "status": 200,
+  "bytes": 4997,
+  "sha256": "7534da4088670358ded886c0033fbe1bcff41ccb4f35943bfa85c8c1f4da0599",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/04/13c.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/04/13b.html": {
+  "file": "j_press_news_2023_04_13b.html",
+  "status": 200,
+  "bytes": 4797,
+  "sha256": "859b90247137c036931930932d1745963c0d29322c95abfce0418db9001ee63b",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/04/13b.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/27b.html": {
+  "file": "j_press_news_2023_03_27b.html",
+  "status": 200,
+  "bytes": 7768,
+  "sha256": "d1df1ba6341068f73803b20035018b6ad93c2321477b56587d7f130c0c400c3a",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/27b.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/27a.html": {
+  "file": "j_press_news_2023_03_27a.html",
+  "status": 200,
+  "bytes": 4796,
+  "sha256": "5d4199748ef05cd39dcd014f4ca114e4c8c4ac61d4975738d8609abb9cdd7bf1",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/27a.html",
+  "fetched_utc": "2026-12-15T21:57Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/19b.html": {
+  "file": "j_press_news_2023_03_19b.html",
+  "status": 200,
+  "bytes": 7626,
+  "sha256": "53a99f6669bc026ee014472b622c9f0994b77eb12e31203aa3217474fb7d493f",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/19b.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/19a.html": {
+  "file": "j_press_news_2023_03_19a.html",
+  "status": 200,
+  "bytes": 4796,
+  "sha256": "d96ac8c9969865ff36824b82c242880d43e99d433ec02684acb1a8b7a9b84439",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/19a.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/16h.html": {
+  "file": "j_press_news_2023_03_16h.html",
+  "status": 200,
+  "bytes": 5808,
+  "sha256": "ab83efa834e7ef7bf5903f0d5c866acd278e203dc516923bf7e5648fdb23e7a3",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/16h.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/16d.html": {
+  "file": "j_press_news_2023_03_16d.html",
+  "status": 200,
+  "bytes": 7625,
+  "sha256": "b63a3db1900a66aaaaa86c84cfebb84973ff11a93dfe3ab2f3442209f1d46845",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/16d.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/16c.html": {
+  "file": "j_press_news_2023_03_16c.html",
+  "status": 200,
+  "bytes": 5759,
+  "sha256": "0704fcdddc47402b8822e0cd7ccb8b2c505cbba85a4b7b1ff953a33ba5a6b1de",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/16c.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/03/16b.html": {
+  "file": "j_press_news_2023_03_16b.html",
+  "status": 200,
+  "bytes": 4699,
+  "sha256": "edf9136514ab60c6de6fd69c8d06f5929a00373cfc55bef2d8ec648c151cef56",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/03/16b.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/02/20b.html": {
+  "file": "j_press_news_2023_02_20b.html",
+  "status": 200,
+  "bytes": 8169,
+  "sha256": "99f38347b8cac9d86290eaa9a05b0fc3132802f5b6d63de9d7d2de23999ecf1b",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/02/20b.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/02/20a.html": {
+  "file": "j_press_news_2023_02_20a.html",
+  "status": 200,
+  "bytes": 5111,
+  "sha256": "7fe0b2ff4c4e2f707a78b24a200f512ce06d0e5b2375b12a9adf6668d7e5950b",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/02/20a.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/02/18d.html": {
+  "file": "j_press_news_2023_02_18d.html",
+  "status": 200,
+  "bytes": 6238,
+  "sha256": "ef862b662b7733e0722ce56035077dd4fd6bc898b871f884690b64a3225f9533",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/02/18d.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/02/18c.html": {
+  "file": "j_press_news_2023_02_18c.html",
+  "status": 200,
+  "bytes": 8231,
+  "sha256": "63462e0d00858684b59081efe7037da2741607611b56b53c76c642432db96913",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/02/18c.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/02/18b.html": {
+  "file": "j_press_news_2023_02_18b.html",
+  "status": 200,
+  "bytes": 5779,
+  "sha256": "ce579033aead026f770ae232b0b57febd5e3288cdee61fafa80a6aa39b62a75b",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/02/18b.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/02/18a.html": {
+  "file": "j_press_news_2023_02_18a.html",
+  "status": 200,
+  "bytes": 5111,
+  "sha256": "d861d48da01290d01f703c6f012b92fad9b99e0758ceb66be411b432952e4d94",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/02/18a.html",
+  "fetched_utc": "2026-12-15T21:58Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/01/01b.html": {
+  "file": "j_press_news_2023_01_01b.html",
+  "status": 200,
+  "bytes": 7283,
+  "sha256": "e47c1062d4a9e7a291c93961cce10d7afe7f98059705d24d45f1cb946f45d39f",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/01/01b.html",
+  "fetched_utc": "2026-12-15T21:59Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023/01/01a.html": {
+  "file": "j_press_news_2023_01_01a.html",
+  "status": 200,
+  "bytes": 5108,
+  "sha256": "86ab0c43bb3c00cd5ff5fc3606409248d3771f2be3075cac3ad34cc8d586158c",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023/01/01a.html",
+  "fetched_utc": "2026-12-15T21:59Z"
  }
 }
