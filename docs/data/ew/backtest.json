@@ -1,6 +1,6 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-12-15T02:37:18Z",
+ "generated_utc": "2026-12-15T18:58:24Z",
  "note": "各時点で、その日までに公表・報道されていたものだけを使って採点した（統幕は公表日、演習の報道は初報の日で絞る）。名前つきの演習の一覧（analysis/exercises.json）は答えなので、ここと誤報の目安では採点に使わない。台湾周辺の数と海保は後から取得した版で、公表の時点は再現していない",
  "rows": [
   {
@@ -273,7 +273,7 @@
       "pla-navy": 1,
       "pla-ships": null,
       "senkaku": 0,
-      "jso-transits": 0,
+      "jso-transits": 1,
       "exercises": null,
       "gold": 0,
       "oil-imports": 0,
