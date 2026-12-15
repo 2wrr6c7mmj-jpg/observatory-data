@@ -1,0 +1,7 @@
+{
+ "note": "判定済みの結果（docs/data/estimates/ledger.json）は作り直さない。根拠の通過が後で誤りと分かったときだけ、所有者の了承を得てここに書き、毎日の実行がその根拠を同じ公表・同じ日の公開中の通過に 1 回だけ差し替える（judge.apply_ledger_fixes）。判定（status）は変えない。",
+ "fixes": [
+  {"id": "2026-12-09-ru339-return", "release_id": "2026/p20261214_03", "date": "2026-12-14", "from_strait": "yonaguni_taiwan", "to_strait": "yonaguni_iriomote", "reason": "「与那国島の南約70kmの海域において…北東進」の位置の報告を与那国－台湾の通過と数えていた（observatory-data #261）。本文の通過は与那国島と西表島の間", "approved": "所有者 2026-12-15"},
+  {"id": "2026-12-09-ru339-no-early-return", "release_id": "2026/p20261214_03", "date": "2026-12-14", "from_strait": "yonaguni_taiwan", "to_strait": "yonaguni_iriomote", "reason": "「与那国島の南約70kmの海域において…北東進」の位置の報告を与那国－台湾の通過と数えていた（observatory-data #261）。本文の通過は与那国島と西表島の間", "approved": "所有者 2026-12-15"}
+ ]
+}
