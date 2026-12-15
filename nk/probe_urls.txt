@@ -1,0 +1,15 @@
+# 防衛省「北朝鮮のミサイル等関連情報」の写しを取る URL（probe の枝だけに置く）
+https://www.mod.go.jp/j/press/news/2026/12/10d.html
+https://www.mod.go.jp/j/press/news/2026/12/09e.html
+https://www.mod.go.jp/j/press/news/2026/10/12e.html
+https://www.mod.go.jp/j/press/news/2026/10/29d.html
+https://www.mod.go.jp/j/press/news/2026/04/19b.html
+https://www.mod.go.jp/j/press/news/2026/04/08b.html
+https://www.mod.go.jp/j/press/news/2026/03/14c.html
+https://www.mod.go.jp/j/press/news/2026/01/27c.html
+https://www.mod.go.jp/j/press/news/2026/01/04c.html
+https://www.mod.go.jp/j/press/news/2025/11/07g.html
+https://www.mod.go.jp/j/press/news/2024/04/02b.html
+# 2026-09-20 の発表の URL を拾うための一覧
+https://www.mod.go.jp/j/surround/northKorea/index.html
+https://www.mod.go.jp/j/press/news/index.html
