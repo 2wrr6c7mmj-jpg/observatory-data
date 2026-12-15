@@ -7,12 +7,16 @@
     validate_event(ev)   -> list[str]
 
 どちらも誤りの文の一覧を返す。空なら合格。渡された dict は書き換えない。
+欄は LAUNCH_FIELDS・EVENT_FIELDS・NESTED_FIELDS にあるものがすべて必須で、
+それ以外の欄は誤りにする（綴りの間違いを拾う）。欄を足すときはこの表を直す。
 標準ライブラリだけで動く。
 """
 from __future__ import annotations
 
 import datetime
+import math
 import re
+from urllib.parse import urlsplit
 
 # 値の出どころ
 BASIS = ("published", "figure", "computed", "provisional")
@@ -21,6 +25,7 @@ ID_BASIS = ("official", "dprk", "hq")
 
 KINDS = ("ballistic", "slv")
 EEZ = ("内", "外", "不明", None)
+OUTCOMES = ("success", "failure", None)
 
 LAUNCH_FIELDS = (
     "id", "event", "seq", "date", "time_jst", "time_text",
@@ -31,14 +36,28 @@ LAUNCH_FIELDS = (
 EVENT_FIELDS = (
     "id", "date", "shots", "min_shots", "shots_text", "launches", "editions",
 )
+# 入れ子の欄。sources・editions は並びの 1 件ごとの欄
+NESTED_FIELDS = {
+    "time_jst": ("v", "basis"),
+    "missile": ("key", "id_basis"),
+    "site": ("key", "lat", "lon", "basis", "text"),
+    "bearing_deg": ("v", "basis"),
+    "apogee_km": ("v", "basis", "qual"),
+    "range_km": ("v", "basis", "qual"),
+    "impact": ("lat", "lon", "basis", "area_text", "eez"),
+    "sources": ("org", "url", "edition"),
+    "editions": ("url", "edition", "published_jst"),
+}
 
-_TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
-_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_EVENT_ID = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z]+$")
+_TIME = re.compile(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]")
+_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_EVENT_ID = re.compile(r"([0-9]{4}-[0-9]{2}-[0-9]{2})-[a-z]+")
+_DATETIME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}")
 
 
 def _is_num(x) -> bool:
-    return isinstance(x, (int, float)) and not isinstance(x, bool)
+    return (isinstance(x, (int, float)) and not isinstance(x, bool)
+            and math.isfinite(x))
 
 
 def _is_int(x) -> bool:
@@ -49,24 +68,52 @@ def _is_text(x) -> bool:
     return isinstance(x, str) and x.strip() != ""
 
 
-def _is_date(x) -> bool:
-    if not isinstance(x, str) or not _DATE.match(x):
+def _to_date(x):
+    """YYYY-MM-DD の実在する日なら date、そうでなければ None。"""
+    if not isinstance(x, str) or not _DATE.fullmatch(x):
+        return None
+    try:
+        return datetime.date.fromisoformat(x)
+    except ValueError:
+        return None
+
+
+def _event_date(x):
+    """回の id（YYYY-MM-DD-a）の日付。形が違うか実在しない日なら None。"""
+    if not isinstance(x, str):
+        return None
+    m = _EVENT_ID.fullmatch(x)
+    return _to_date(m.group(1)) if m else None
+
+
+def _is_datetime(x) -> bool:
+    if not isinstance(x, str) or not _DATETIME.fullmatch(x):
         return False
     try:
-        datetime.date.fromisoformat(x)
+        datetime.datetime.strptime(x, "%Y-%m-%dT%H:%M")
     except ValueError:
         return False
     return True
 
 
 def _is_url(x) -> bool:
-    return isinstance(x, str) and x.startswith(("https://", "http://"))
+    if not isinstance(x, str) or x != x.strip():
+        return False
+    try:
+        parts = urlsplit(x)
+    except ValueError:
+        return False
+    return parts.scheme in ("http", "https") and parts.netloc != ""
 
 
-def _missing(obj: dict, fields, errs: list) -> None:
+def _keys(obj: dict, fields, errs: list, where: str = "") -> None:
+    """欄の欠けと、表に無い欄を見る。"""
     for key in fields:
         if key not in obj:
-            errs.append(f"{key}：欄が無い")
+            errs.append(f"{where}{key}：欄が無い")
+    for key in obj:
+        if key not in fields:
+            errs.append(f"{where}{key}：表に無い欄")
 
 
 def _opt_text(obj: dict, key: str, errs: list, where: str = "") -> None:
@@ -74,26 +121,26 @@ def _opt_text(obj: dict, key: str, errs: list, where: str = "") -> None:
         errs.append(f"{where}{key}：文字列か null")
 
 
-def _basis(name: str, basis, has_value: bool, errs: list) -> None:
-    """出どころの語と、値があるのに出どころが無い場合を見る。"""
-    if basis is not None and basis not in BASIS:
+def _basis(name: str, basis, has_value: bool, errs: list, what: str = "値") -> None:
+    """出どころの語、値があるのに出どころが無い、値が無いのに出どころがある、を見る。"""
+    if basis is not None and not (isinstance(basis, str) and basis in BASIS):
         errs.append(f"{name}.basis：{'・'.join(BASIS)} のどれかか null（{basis!r}）")
     elif has_value and basis is None:
-        errs.append(f"{name}：値があるのに basis が無い")
+        errs.append(f"{name}：{what}があるのに basis が無い")
+    elif not has_value and basis is not None:
+        errs.append(f"{name}：{what}が null なのに basis がある")
 
 
 def _valued(row: dict, key: str, errs: list, check) -> None:
-    """{"v": 値, "basis": 出どころ, "qual": 原文の言い回し} の形の欄。"""
+    """{"v": 値, "basis": 出どころ} の形の欄。高度・距離は qual（原文の言い回し）も持つ。"""
     if key not in row:
         return
     cell = row[key]
     if not isinstance(cell, dict):
-        errs.append(f"{key}：v と basis を持つ形で書く")
+        errs.append(f"{key}：{'・'.join(NESTED_FIELDS[key])} を持つ形で書く")
         return
-    if "v" not in cell:
-        errs.append(f"{key}.v：欄が無い")
-        return
-    v = cell["v"]
+    _keys(cell, NESTED_FIELDS[key], errs, f"{key}.")
+    v = cell.get("v")
     if v is not None:
         msg = check(v)
         if msg:
@@ -103,14 +150,14 @@ def _valued(row: dict, key: str, errs: list, check) -> None:
 
 
 def _check_time(v):
-    if not isinstance(v, str) or not _TIME.match(v):
-        return "HH:MM の形（日本時間）"
+    if not isinstance(v, str) or not _TIME.fullmatch(v):
+        return "HH:MM の形（日本時間、半角）"
     return None
 
 
 def _check_km(v):
     if not _is_num(v):
-        return "数"
+        return "有限の数"
     if v < 0:
         return "0 以上"
     return None
@@ -118,7 +165,7 @@ def _check_km(v):
 
 def _check_bearing(v):
     if not _is_num(v):
-        return "数"
+        return "有限の数"
     if not 0 <= v < 360:
         return "0 以上 360 未満"
     return None
@@ -130,35 +177,46 @@ def _position(row: dict, key: str, errs: list) -> None:
         return
     cell = row[key]
     if not isinstance(cell, dict):
-        errs.append(f"{key}：lat・lon・basis を持つ形で書く")
+        errs.append(f"{key}：{'・'.join(NESTED_FIELDS[key])} を持つ形で書く")
         return
+    _keys(cell, NESTED_FIELDS[key], errs, f"{key}.")
     lat, lon = cell.get("lat"), cell.get("lon")
-    for name in ("lat", "lon"):
-        if name not in cell:
-            errs.append(f"{key}.{name}：欄が無い")
     if (lat is None) != (lon is None):
         errs.append(f"{key}：lat と lon は両方書くか、両方 null")
     if lat is not None and not (_is_num(lat) and -90 <= lat <= 90):
         errs.append(f"{key}.lat：-90〜90 の数（{lat!r}）")
     if lon is not None and not (_is_num(lon) and -180 <= lon <= 180):
         errs.append(f"{key}.lon：-180〜180 の数（{lon!r}）")
-    _basis(key, cell.get("basis"), lat is not None or lon is not None, errs)
+    has_pos = lat is not None or lon is not None
+    basis = cell.get("basis")
+    if key == "site" and not has_pos and cell.get("key") is not None:
+        # 地点の鍵だけがある site は、basis があっても無くてもよい
+        if basis is not None and not (isinstance(basis, str) and basis in BASIS):
+            errs.append(f"{key}.basis：{'・'.join(BASIS)} のどれかか null（{basis!r}）")
+        return
+    _basis(key, basis, has_pos, errs, what="緯度経度")
 
 
-def _sources(items, name: str, errs: list, need_org: bool) -> None:
+def _sources(items, name: str, errs: list) -> None:
+    """出典の並び（sources・editions）。"""
     if not isinstance(items, list) or not items:
         errs.append(f"{name}：1 件以上の出典を書く")
         return
     for i, src in enumerate(items):
+        where = f"{name}[{i}]."
         if not isinstance(src, dict):
-            errs.append(f"{name}[{i}]：url を持つ形で書く")
+            errs.append(f"{name}[{i}]：{'・'.join(NESTED_FIELDS[name])} を持つ形で書く")
             continue
-        if not _is_url(src.get("url")):
-            errs.append(f"{name}[{i}].url：http(s) の URL（{src.get('url')!r}）")
-        if need_org and not _is_text(src.get("org")):
-            errs.append(f"{name}[{i}].org：発表した機関の名前")
-        _opt_text(src, "edition", errs, f"{name}[{i}].")
-        _opt_text(src, "published_jst", errs, f"{name}[{i}].")
+        _keys(src, NESTED_FIELDS[name], errs, where)
+        if "url" in src and not _is_url(src["url"]):
+            errs.append(f"{where}url：http か https の URL（{src['url']!r}）")
+        if "org" in src and not _is_text(src["org"]):
+            errs.append(f"{where}org：発表した機関の名前")
+        _opt_text(src, "edition", errs, where)
+        if ("published_jst" in src and src["published_jst"] is not None
+                and not _is_datetime(src["published_jst"])):
+            errs.append(f"{where}published_jst：YYYY-MM-DDTHH:MM の実在する日時"
+                        f"（日本時間）か null（{src['published_jst']!r}）")
 
 
 def validate_launch(row: dict) -> list[str]:
@@ -166,17 +224,22 @@ def validate_launch(row: dict) -> list[str]:
     if not isinstance(row, dict):
         return ["行は dict で書く"]
     errs: list[str] = []
-    _missing(row, LAUNCH_FIELDS, errs)
+    _keys(row, LAUNCH_FIELDS, errs)
 
     event, seq = row.get("event"), row.get("seq")
-    if "event" in row and not (isinstance(event, str) and _EVENT_ID.match(event)):
-        errs.append(f"event：YYYY-MM-DD-a の形（{event!r}）")
+    event_day = _event_date(event)
+    if "event" in row and event_day is None:
+        errs.append(f"event：YYYY-MM-DD-a の形で、日付は実在する日（{event!r}）")
     if "seq" in row and not (_is_int(seq) and seq >= 1):
         errs.append(f"seq：1 以上の整数（{seq!r}）")
     if "id" in row and row["id"] != f"{event}-{seq}":
         errs.append(f"id：event と seq をつないだ形（{row['id']!r}）")
-    if "date" in row and not _is_date(row["date"]):
-        errs.append(f"date：YYYY-MM-DD の実在する日（{row['date']!r}）")
+    if "date" in row:
+        day = _to_date(row["date"])
+        if day is None:
+            errs.append(f"date：YYYY-MM-DD の実在する日（{row['date']!r}）")
+        elif event_day is not None and (day - event_day).days not in (0, 1):
+            errs.append(f"date：event の日付と同じ日かその翌日（{row['date']!r}）")
 
     _valued(row, "time_jst", errs, _check_time)
     _valued(row, "bearing_deg", errs, _check_bearing)
@@ -185,7 +248,7 @@ def validate_launch(row: dict) -> list[str]:
     for key in ("time_text", "kind_text", "direction_text"):
         _opt_text(row, key, errs)
 
-    if "kind" in row and row["kind"] not in KINDS:
+    if "kind" in row and not (isinstance(row["kind"], str) and row["kind"] in KINDS):
         errs.append(f"kind：{'・'.join(KINDS)} のどちらか（{row['kind']!r}）")
     if "kind_certain" in row and not isinstance(row["kind_certain"], bool):
         errs.append(f"kind_certain：true か false（{row['kind_certain']!r}）")
@@ -195,14 +258,17 @@ def validate_launch(row: dict) -> list[str]:
         if not isinstance(m, dict):
             errs.append("missile：key と id_basis を持つ形で書く")
         else:
+            _keys(m, NESTED_FIELDS["missile"], errs, "missile.")
             key, idb = m.get("key"), m.get("id_basis")
             if key is not None and not _is_text(key):
                 errs.append(f"missile.key：文字列か null（{key!r}）")
-            if idb is not None and idb not in ID_BASIS:
+            if idb is not None and not (isinstance(idb, str) and idb in ID_BASIS):
                 errs.append(
                     f"missile.id_basis：{'・'.join(ID_BASIS)} のどれかか null（{idb!r}）")
             elif key is not None and idb is None:
                 errs.append("missile：key があるのに id_basis が無い")
+            elif key is None and idb is not None:
+                errs.append("missile：key が null なのに id_basis がある")
 
     _position(row, "site", errs)
     if isinstance(row.get("site"), dict):
@@ -212,14 +278,21 @@ def validate_launch(row: dict) -> list[str]:
     if isinstance(row.get("impact"), dict):
         imp = row["impact"]
         _opt_text(imp, "area_text", errs, "impact.")
-        if "eez" not in imp:
-            errs.append("impact.eez：欄が無い")
-        elif not any(imp["eez"] is e or (isinstance(imp["eez"], str) and imp["eez"] == e)
-                     for e in EEZ):
-            errs.append(f"impact.eez：内・外・不明 のどれかか null（{imp['eez']!r}）")
+        if "eez" in imp:
+            eez = imp["eez"]
+            if not (eez is None or (isinstance(eez, str) and eez in EEZ)):
+                errs.append(f"impact.eez：内・外・不明 のどれかか null（{eez!r}）")
+
+    if "irregular" in row and not (row["irregular"] is None
+                                   or isinstance(row["irregular"], bool)):
+        errs.append(f"irregular：true・false・null のどれか（{row['irregular']!r}）")
+    if "outcome" in row:
+        out = row["outcome"]
+        if not (out is None or (isinstance(out, str) and out in OUTCOMES)):
+            errs.append(f"outcome：success・failure・null のどれか（{out!r}）")
 
     if "sources" in row:
-        _sources(row["sources"], "sources", errs, need_org=True)
+        _sources(row["sources"], "sources", errs)
     return errs
 
 
@@ -228,13 +301,18 @@ def validate_event(ev: dict) -> list[str]:
     if not isinstance(ev, dict):
         return ["回は dict で書く"]
     errs: list[str] = []
-    _missing(ev, EVENT_FIELDS, errs)
+    _keys(ev, EVENT_FIELDS, errs)
 
     eid = ev.get("id")
-    if "id" in ev and not (isinstance(eid, str) and _EVENT_ID.match(eid)):
-        errs.append(f"id：YYYY-MM-DD-a の形（{eid!r}）")
-    if "date" in ev and not _is_date(ev["date"]):
-        errs.append(f"date：YYYY-MM-DD の実在する日（{ev['date']!r}）")
+    id_day = _event_date(eid)
+    if "id" in ev and id_day is None:
+        errs.append(f"id：YYYY-MM-DD-a の形で、日付は実在する日（{eid!r}）")
+    if "date" in ev:
+        day = _to_date(ev["date"])
+        if day is None:
+            errs.append(f"date：YYYY-MM-DD の実在する日（{ev['date']!r}）")
+        elif id_day is not None and day != id_day:
+            errs.append(f"date：id の日付と同じ日（{ev['date']!r}）")
 
     shots, min_shots = ev.get("shots"), ev.get("min_shots")
     shots_ok = _is_int(shots) and shots >= 1
@@ -261,12 +339,19 @@ def validate_event(ev: dict) -> list[str]:
             if len(set(ids)) != len(ids):
                 errs.append("launches：同じ id が 2 度ある")
             if isinstance(eid, str):
+                pat = re.compile(re.escape(eid) + r"-([1-9][0-9]*)")
                 for x in ids:
-                    if not re.fullmatch(re.escape(eid) + r"-[1-9]\d*", x):
+                    m = pat.fullmatch(x)
+                    if not m:
                         errs.append(f"launches：この回の発の id ではない（{x!r}）")
+                    elif shots_ok and int(m.group(1)) > shots:
+                        errs.append(f"launches：連番が shots（{shots}）を超えている（{x!r}）")
             if shots_ok and len(ids) > shots:
                 errs.append(f"launches：{len(ids)} 件あり、shots（{shots}）を超えている")
+            if min_ok and min_shots < len(ids):
+                errs.append(
+                    f"min_shots：launches の件数（{len(ids)}）より小さい（{min_shots}）")
 
     if "editions" in ev:
-        _sources(ev["editions"], "editions", errs, need_org=False)
+        _sources(ev["editions"], "editions", errs)
     return errs

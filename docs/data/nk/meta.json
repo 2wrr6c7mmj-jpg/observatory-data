@@ -6,7 +6,10 @@
   "urls": [
    "https://www.mod.go.jp/j/surround/northKorea/index.html"
   ],
-  "position": "日本政府（当事国の一方）の公式発表。自衛隊などの探知・追尾に基づく"
+  "position": "日本政府（当事国の一方）の公式発表。自衛隊などの探知・追尾に基づく",
+  "reliability": "A",
+  "credibility": "2",
+  "rating_note": "暫定評価（アドミラルティ・コード）。発表には基準があり、すべての発射が発表されるわけではない。件数は発表件数であって実際の発射数ではない。"
  },
  "scope": {
   "in": "北朝鮮の弾道ミサイル（kind=ballistic）と衛星打上げ（kind=slv）",
@@ -27,36 +30,86 @@
   "dprk": "北朝鮮側の発表による同定",
   "hq": "こちらの推定による同定"
  },
- "null_and_zero": "null は不明。0 は原文に 0 と明記されているときだけ書く。値（v、lat・lon）が null でないときは、その出どころ（basis）を必ず書く",
+ "null_and_zero": "null は不明。0 は原文に 0 と明記されているときだけ書く。値（v、lat・lon）が null でないときは、その出どころ（basis）を必ず書く。値が null のときは basis も null にする（site だけは、key があれば basis を書ける）。missile.key が null のときは id_basis も null にする",
  "launch_fields": {
   "id": "発の番号。event と seq を「-」でつないだもの（例：2026-12-10-a-1）",
   "event": "この発が属する回の id",
   "seq": "回の中の順番（1 から）",
   "date": "発射日（日本時間、YYYY-MM-DD）",
-  "time_jst": "発射時刻（日本時間）。v は HH:MM、basis は出どころ",
+  "time_jst": "発射時刻（日本時間）",
   "time_text": "時刻の原文の言い回し（例：16時4分頃）",
   "kind": "ballistic＝弾道ミサイル、slv＝衛星打上げ",
   "kind_certain": "原文が種別を言い切っていれば true、「可能性があるもの」などの書き方なら false",
   "kind_text": "種別の原文の言い回し",
-  "missile": "弾種。key＝弾種の名前の鍵、id_basis＝同定の出どころ。key があれば id_basis を必ず書く",
-  "site": "発射地点。key＝地点の鍵、lat・lon＝緯度・経度（度、北緯・東経が正）、basis＝位置の出どころ、text＝原文の言い回し",
-  "bearing_deg": "発射の方位（度、真北から時計回り、0 以上 360 未満）。v と basis",
+  "missile": "弾種",
+  "site": "発射地点",
+  "bearing_deg": "発射の方位（度、真北から時計回り、0 以上 360 未満）",
   "direction_text": "方向の原文の言い回し（例：東方向）",
-  "apogee_km": "最高高度（km）。v・basis と、qual＝数値に付いた原文の言い回し（例：約…程度）",
-  "range_km": "飛翔距離（km）。v・basis・qual",
-  "impact": "落下地点。lat・lon・basis、area_text＝原文の海域の言い回し、eez＝日本の排他的経済水域の 内・外・不明（書かれていなければ null）",
-  "irregular": "変則的な軌道についての記載。記載が無ければ null",
-  "outcome": "発射の結果についての記載（失敗など）。記載が無ければ null",
-  "sources": "出典の並び（1 件以上）。org＝発表した機関、url＝発表の URL、edition＝初報・続報などの版"
+  "apogee_km": "最高高度（km、0 以上）",
+  "range_km": "飛翔距離（km、0 以上）",
+  "impact": "落下地点",
+  "irregular": "変則軌道。発表が変則軌道（の可能性）に触れていれば true、触れずに通常の軌道と分かる記載があれば false、記載が無ければ null",
+  "outcome": "発射の結果。発表や当局の評価に成功・失敗の記載があれば success・failure、無ければ null",
+  "sources": "出典の並び（1 件以上）"
  },
  "event_fields": {
   "id": "回の番号。日付と、同じ日の中の順の英小文字（例：2026-12-10-a）",
-  "date": "発射日（日本時間、YYYY-MM-DD）",
+  "date": "1 発目の発射日（日本時間、YYYY-MM-DD）。id の日付部分と同じ日",
   "shots": "発表された発数。数字で書かれていなければ null",
-  "min_shots": "少なくとも何発か",
+  "min_shots": "少なくとも何発か。launches の件数より小さくしない",
   "shots_text": "発数の原文の言い回し（例：少なくとも2発、複数発）",
-  "launches": "この回の発の id の並び。数は shots を超えない",
-  "editions": "この回の発表の並び（1 件以上）。url、edition＝版、published_jst＝発表の日時（日本時間、不明なら null）"
+  "launches": "この回の発の id の並び。shots が数のとき、件数と連番は shots を超えない",
+  "editions": "この回の発表の並び（1 件以上）"
  },
- "checks": "形は nk.schema の validate_launch・validate_event が確かめる"
+ "nested_fields": {
+  "time_jst": {
+   "v": "HH:MM（半角）。不明なら null",
+   "basis": "値の出どころ（basis の 4 語）。値が null なら null"
+  },
+  "missile": {
+   "key": "弾種の名前の鍵。不明なら null",
+   "id_basis": "同定の出どころ（id_basis の 3 語）。key があれば必ず書き、key が null なら null"
+  },
+  "site": {
+   "key": "地点の鍵。不明なら null",
+   "lat": "緯度（度、北緯が正）",
+   "lon": "経度（度、東経が正）。lat と lon は両方書くか両方 null",
+   "basis": "位置の出どころ（basis の 4 語）。緯度経度があれば必ず書く。key も緯度経度も null なら null",
+   "text": "原文の言い回し（例：北朝鮮西岸付近）"
+  },
+  "bearing_deg": {
+   "v": "値。不明なら null",
+   "basis": "値の出どころ（basis の 4 語）。値が null なら null"
+  },
+  "apogee_km": {
+   "v": "値。不明なら null",
+   "basis": "値の出どころ（basis の 4 語）。値が null なら null",
+   "qual": "数値に付いた原文の言い回し（例：約…程度、約…を超えて）。無ければ null"
+  },
+  "range_km": {
+   "v": "値。不明なら null",
+   "basis": "値の出どころ（basis の 4 語）。値が null なら null",
+   "qual": "数値に付いた原文の言い回し（例：約…程度、約…を超えて）。無ければ null"
+  },
+  "impact": {
+   "lat": "緯度（度、北緯が正）",
+   "lon": "経度（度、東経が正）。lat と lon は両方書くか両方 null",
+   "basis": "位置の出どころ（basis の 4 語）。緯度経度があれば必ず書き、無ければ null",
+   "area_text": "原文の海域の言い回し（例：日本海）",
+   "eez": "日本の排他的経済水域の 内・外・不明。書かれていなければ null"
+  },
+  "sources": {
+   "org": "発表した機関",
+   "url": "発表の URL（http か https）",
+   "edition": "初報・続報などの版。無ければ null"
+  },
+  "editions": {
+   "url": "発表の URL（http か https）",
+   "edition": "初報・続報などの版。無ければ null",
+   "published_jst": "発表の日時（日本時間、YYYY-MM-DDTHH:MM）。不明なら null"
+  }
+ },
+ "checks": "形は nk.schema の validate_launch・validate_event が確かめる",
+ "dates": "日付と時刻はすべて日本時間。回の date は 1 発目の日付で、回の id の日付部分と同じ日にする。発の date は、event の日付部分と同じ日か、その翌日（回が日付をまたぐとき）。id と event の日付部分は実在する日",
+ "fields_rule": "launch_fields・event_fields・nested_fields にある欄はすべて必須で、値が無ければ null を書く。ここに無い欄は誤りになる。欄を足すときは nk.schema の表とこの meta.json を直す"
 }
