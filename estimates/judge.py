@@ -579,6 +579,46 @@ def load_data() -> dict:
     return {"passages": read_passages(), "sat": read_sat(sites), "jso_last_release": last, **history.load_sources()}
 
 
+LEDGER_FIXES = ROOT / "estimates" / "ledger_fixes.json"
+
+
+def load_ledger_fixes(path: Path = LEDGER_FIXES) -> list[dict]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["fixes"]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def apply_ledger_fixes(ledger: dict, fixes: list[dict], passages: list[dict]) -> dict:
+    """Replace, in a settled result's evidence, a passage later found wrong by the published passage of the same release
+    and day (a hand fix the owner approved, estimates/ledger_fixes.json). Only the evidence changes: status, reason,
+    registration and item_sha stay. Nothing happens when the replacement is not in the data; applied again, no change."""
+    for f in fixes:
+        r = (ledger.get(f["id"]) or {}).get("result")
+        if not r:
+            continue
+        to = next((p for p in passages if p.get("release_id") == f["release_id"] and p.get("date") == f["date"]
+                   and p.get("strait") == f["to_strait"]), None)
+        hit = [e for e in r.get("evidence", []) if e.get("kind") == "passage" and e.get("release_id") == f["release_id"]
+               and e.get("date") == f["date"] and e.get("strait") == f["from_strait"]]
+        if not to or not hit:
+            continue
+        out, seen = [], set()
+        for e in r["evidence"]:
+            if e in hit:
+                e = dict(e, **{k: to.get(k) for k in ("strait", "strait_jp", "waters_from", "waters_to")})
+            key = (e.get("kind"), e.get("release_id"), e.get("date"), e.get("strait"))
+            if e.get("kind") == "passage" and key in seen:
+                continue
+            seen.add(key)
+            out.append(e)
+        r["evidence"] = out
+        r.setdefault("corrections", []).append({"from_strait": f["from_strait"], "to_strait": f["to_strait"],
+                                                "release_id": f["release_id"], "date": f["date"],
+                                                "reason": f["reason"], "approved": f["approved"]})
+    return ledger
+
+
 def run(today: dt.date | None = None, out: Path = OUT, now: str | None = None) -> int:
     """now: the registration time for estimates first seen in this run (default: the clock)."""
     today = today or dt.datetime.now(JST).date()
@@ -596,6 +636,7 @@ def run(today: dt.date | None = None, out: Path = OUT, now: str | None = None) -
             return 1
     else:
         ledger = {}
+    ledger = apply_ledger_fixes(ledger, load_ledger_fixes(), data["passages"])
     scored, ledger, failed = score_all(items, data, today, ledger, now)
     for f in failed:
         print(f"::warning title=estimates::{f['id']} ({f['step']}) failed: {f['error']}")

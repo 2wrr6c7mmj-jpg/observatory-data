@@ -642,3 +642,54 @@ class Run(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LedgerFixes(unittest.TestCase):
+    """A settled result is never recomputed; a passage later found wrong in its evidence is replaced once by a hand fix
+    the owner approved (estimates/ledger_fixes.json, 2026-12-15: 339's 12/14 与那国－台湾 was a position report)."""
+
+    def setUp(self):
+        ev = lambda strait, jp: {"kind": "passage", "date": "2026-12-14", "strait": strait, "strait_jp": jp,
+                                 "waters_from": "太平洋", "waters_to": "東シナ海", "hulls": "339",
+                                 "release_id": "2026/p20261214_03"}
+        self.ledger = {
+            "a": {"registered_utc": "2026-12-09T00:17:46Z", "item_sha": "x",
+                  "result": {"status": "miss", "evidence": [ev("yonaguni_taiwan", "与那国－台湾")]}},
+            "b": {"registered_utc": "2026-12-09T00:17:46Z", "item_sha": "y",
+                  "result": {"status": "miss", "evidence": [ev("yonaguni_taiwan", "与那国－台湾"),
+                                                            ev("yonaguni_iriomote", "与那国－西表")]}},
+            "c": {"registered_utc": "2026-12-09T00:17:46Z", "item_sha": "z", "result": {"status": "hit", "evidence": []}}}
+        self.passages = [{"release_id": "2026/p20261214_03", "date": "2026-12-14", "strait": "yonaguni_iriomote",
+                          "strait_jp": "与那国－西表", "waters_from": "太平洋", "waters_to": "東シナ海"}]
+        fix = lambda i: {"id": i, "release_id": "2026/p20261214_03", "date": "2026-12-14", "from_strait": "yonaguni_taiwan",
+                         "to_strait": "yonaguni_iriomote", "reason": "位置の報告を通過と数えていた", "approved": "所有者 2026-12-15"}
+        self.fixes = [fix("a"), fix("b")]
+
+    def test_the_wrong_passage_is_replaced_and_nothing_else_changes(self):
+        led = judge.apply_ledger_fixes(json.loads(json.dumps(self.ledger)), self.fixes, self.passages)
+        self.assertEqual([e["strait"] for e in led["a"]["result"]["evidence"]], ["yonaguni_iriomote"])
+        self.assertEqual(led["a"]["result"]["evidence"][0]["strait_jp"], "与那国－西表")
+        self.assertEqual([e["strait"] for e in led["b"]["result"]["evidence"]], ["yonaguni_iriomote"])  # no twin row
+        for k in ("a", "b"):
+            self.assertEqual(led[k]["result"]["status"], "miss")
+            self.assertEqual(led[k]["registered_utc"], self.ledger[k]["registered_utc"])
+            self.assertEqual(led[k]["item_sha"], self.ledger[k]["item_sha"])
+            self.assertEqual(led[k]["result"]["corrections"][0]["approved"], "所有者 2026-12-15")
+        self.assertEqual(led["c"], self.ledger["c"])
+
+    def test_applied_once(self):
+        once = judge.apply_ledger_fixes(json.loads(json.dumps(self.ledger)), self.fixes, self.passages)
+        twice = judge.apply_ledger_fixes(json.loads(json.dumps(once)), self.fixes, self.passages)
+        self.assertEqual(once, twice)
+
+    def test_no_replacement_in_the_data_leaves_the_result(self):
+        led = judge.apply_ledger_fixes(json.loads(json.dumps(self.ledger)), self.fixes, [])
+        self.assertEqual(led, self.ledger)
+
+    def test_the_repository_fixes_name_settled_results(self):
+        fixes = judge.load_ledger_fixes()
+        ledger = json.loads((judge.OUT / "ledger.json").read_text(encoding="utf-8"))["entries"]
+        self.assertTrue(fixes)
+        for f in fixes:
+            self.assertIn(f["id"], ledger)
+            self.assertTrue(f["reason"] and f["approved"])
