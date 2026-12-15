@@ -38,8 +38,9 @@ from collectors import polite
 
 # jso/update.py（同じ mod.go.jp を読む収集器）と同じ名乗り
 UA = "observatory-data/1 (+https://github.com/2wrr6c7mmj-jpg/observatory-data)"
-# 防衛省の古い発表は国立国会図書館のインターネット資料収集保存事業（WARP）に移っている
-ALLOWED_HOSTS = ("www.mod.go.jp", "warp.da.ndl.go.jp")
+# 防衛省の古い発表は国立国会図書館の保存（WARP）に移っているが、取りに行かない（所有者の決定、2026-12-16）。
+# その年は CNS の記録から出典を明記して補う。
+ALLOWED_HOSTS = ("www.mod.go.jp",)
 SLEEP_SECONDS = 5
 MAX_URLS = 40
 
