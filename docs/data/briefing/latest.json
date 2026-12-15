@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1797194208623,
+ "createdAt": 1797367051008,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,69 +14,73 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 108.84,
-  "bytes": 871104
+  "seconds": 111.68,
+  "bytes": 893952
  },
  "counts": {
-  "records": 419,
-  "sources": 51,
-  "clusters": 334,
-  "multiSource": 34
+  "records": 956,
+  "sources": 82,
+  "clusters": 815,
+  "multiSource": 51
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 103.91,
+  "start": 106.75,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 17.59,
-   "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
+   "end": 16.14,
+   "category": "conflict",
+   "label": "紛争 · 尖閣諸島周辺",
+   "country": "JP",
    "countries": [
-    "TW",
+    "JP",
     "CN"
    ],
-   "place": null,
-   "anim": {
-    "kind": "none"
+   "place": {
+    "name": "尖閣諸島",
+    "lon": 123.47,
+    "lat": 25.75
    },
-   "headline": "台湾で衛星測位の基準局設置を募る",
+   "anim": {
+    "kind": "ship"
+   },
+   "headline": "尖閣周辺で中国海警船 52日連続",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "台湾の安全当局は、海外の業者が衛星測位の基準局を民家の屋根に設置するよう募っていると明らかにしました。"
+     "text": "第11管区海上保安本部によると、尖閣諸島の接続水域で、機関砲を積んだ中国海警局の船2隻が確認されました。"
     },
     {
-     "start": 10.22,
+     "start": 11.41,
      "sub": "",
-     "text": "この設備は中国の軍需産業と北斗衛星に関係があり、ミサイルや無人機の攻撃の精度を高めるおそれがあるとしています。"
+     "text": "確認は52日連続で、巡視船が領海に近づかないよう警告しました。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "中央通訊社"
+     "新頭殼"
     ],
     "items": [
      {
-      "source": "cna",
-      "title": "境外業者誘架導航基準站 安全單位：恐助中共精準打擊",
-      "url": "https://www.cna.com.tw/news/aipl/202612130151.aspx"
+      "source": "newtalk",
+      "title": "中國海警船連續52日現蹤釣魚台 2艘搭載機關砲船艇遭日方警告",
+      "url": "https://newtalk.tw/news/view/2026-12-15/1077067"
      }
     ]
    },
    "debug": {
     "rank": 1,
     "families": [
-     "cna-tw"
+     "newtalk"
     ],
     "notes": [],
     "tries": [],
@@ -84,85 +88,221 @@
    }
   },
   {
-   "start": 18.49,
-   "end": 31.7,
+   "start": 17.04,
+   "end": 26.99,
    "category": "military",
-   "label": "軍事 · 中国",
-   "country": "CN",
+   "label": "軍事 · エチオピア",
+   "country": "ET",
    "countries": [
-    "CN",
-    "JP"
+    "ET",
+    "CN"
    ],
-   "place": {
-    "name": "南京",
-    "lon": 118.8,
-    "lat": 32.06
-   },
+   "place": null,
    "anim": {
     "kind": "none"
    },
-   "headline": "南京事件の式典 中国副首相が発言",
+   "headline": "エチオピアで中国製ドローン確認",
    "lines": [
     {
-     "start": 18.49,
+     "start": 17.04,
      "sub": "",
-     "text": "中国の劉国中副首相は南京事件の追悼式典で、「軍国主義の再燃は決して許さない」と述べました。"
+     "text": "エチオピア空軍の基地で、中国製ドローン「ウィング・ロン3」が衛星画像で確認されました。"
     },
     {
-     "start": 25.2,
+     "start": 22.37,
      "sub": "",
-     "text": "中国海警は、南シナ海のスカボロー礁の海域でも海上の追悼を行ったと、中央社が伝えました。"
+     "text": "ディフェンス・ニュースは、中国以外で確認された初の運用国になったとしています。"
     }
    ],
    "sources": {
-    "count": 6,
-    "countries": 4,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "中央通訊社",
-     "ジャパンタイムズ",
-     "サウスチャイナ・モーニング・ポスト 軍事"
+     "ディフェンス・ニュース"
     ],
     "items": [
      {
-      "source": "cna-mainland",
-      "title": "南海民主礁海域 中國海警公祭南京大屠殺罹難者",
-      "url": "https://www.cna.com.tw/news/acn/202612130153.aspx"
-     },
-     {
-      "source": "japantimes",
-      "title": "China will not allow Japanese militarism revival, vice premier says",
-      "url": "https://www.japantimes.co.jp/news/2026/12/13/japan/politics/china-vice-premier-japan-militarism/"
-     },
-     {
-      "source": "scmp-military",
-      "title": "China warns of ‘lingering poison’ of Japanese militarism on Nanking massacre anniversary",
-      "url": "https://www.scmp.com/news/china/diplomacy/article/3377890/china-warns-lingering-poison-japanese-militarism-nanking-massacre-anniversary"
-     },
-     {
-      "source": "jiji",
-      "title": "「日本の軍国主義復活認めず」 南京事件８９年で追悼式典―中国",
-      "url": "https://www.jiji.com/jc/article?k=2026121300300&g=int&m=rss"
-     },
-     {
-      "source": "nhk",
-      "title": "南京事件追悼式典で中国副首相「軍国主義再燃決して許さない」",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261213de90815"
-     },
-     {
-      "source": "ecns",
-      "title": "China holds national memorial for Nanjing Massacre victims, calling for remembrance of history",
-      "url": "http://www.ecns.cn/cns-wire/2026-12-13/detail-ihfnvnhe3786243.shtml"
+      "source": "defensenews",
+      "title": "Chinese-made Wing Loong III combat drones spotted at Ethiopian air base",
+      "url": "https://www.defensenews.com/global/asia-pacific/2026/12/15/chinese-made-wing-loong-iii-combat-drones-spotted-at-ethiopian-air-base/"
      }
     ]
    },
    "debug": {
     "rank": 2,
     "families": [
-     "cn-state",
-     "cna-tw",
+     "sightline"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 27.89,
+   "end": 40.46,
+   "category": "military",
+   "label": "軍事 · 台湾・韓国",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "KR"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "潜水艦の魚雷発射管 台湾へ違法輸出か",
+   "lines": [
+    {
+     "start": 27.89,
+     "sub": "",
+     "text": "韓国経済新聞によると、潜水艦用の魚雷発射管が台湾へ違法に輸出された疑いで、韓国警察が捜査しています。"
+    },
+    {
+     "start": 36.24,
+     "sub": "",
+     "text": "台湾の卓榮泰行政院長は、機密を理由にコメントを控えました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "公共電視"
+    ],
+    "items": [
+     {
+      "source": "pts",
+      "title": "韓媒指警調查潛艦魚雷發射管 涉非法出口至台灣",
+      "url": "https://news.pts.org.tw/article/840190"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "pts"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 41.36,
+   "end": 53.37,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "台湾 予備役の教育召集を年1回に",
+   "lines": [
+    {
+     "start": 41.36,
+     "sub": "",
+     "text": "台湾の国防部は、2027年から予備役の教育召集を1年に1回、14日間にすると説明しました。"
+    },
+    {
+     "start": 49.06,
+     "sub": "",
+     "text": "負担軽減のため、戦闘加給の上乗せを検討していると述べました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "中央広播電台"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[政治] 降低14天教召造成影響 國防部研擬加發戰鬥加給",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1057555"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 54.27,
+   "end": 69.24,
+   "category": "military",
+   "label": "軍事 · 北朝鮮",
+   "country": "KP",
+   "countries": [
+    "KP",
+    "JP"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "北朝鮮 核戦力の拡充計画を修正へ",
+   "lines": [
+    {
+     "start": 54.27,
+     "sub": "",
+     "text": "朝鮮中央通信によると、労働党の高官が、アメリカ・韓国・日本の脅威に対応し、核戦力の拡充計画を修正すると表明しました。"
+    },
+    {
+     "start": 65.04,
+     "sub": "",
+     "text": "この高官は、日本が自国の領土を「重要な標的」にしたと警告しました。"
+    }
+   ],
+   "sources": {
+    "count": 4,
+    "countries": 3,
+    "names": [
+     "ジャパンタイムズ",
+     "毎日新聞 英語版",
+     "サウスチャイナ・モーニング・ポスト アジア"
+    ],
+    "items": [
+     {
+      "source": "japantimes",
+      "title": "North Korea to revise nuclear buildup plans, citing Japan as key target",
+      "url": "https://www.japantimes.co.jp/news/2026/12/15/asia-pacific/north-korea-japan-target-nuclear/"
+     },
+     {
+      "source": "mainichi",
+      "title": "North Korea suggests 'revised' nuke policy after Japan missile deployment",
+      "url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0in/010000c"
+     },
+     {
+      "source": "scmp-asia",
+      "title": "North Korea blames US, South Korea, Japan for nuclear posture reset",
+      "url": "https://www.scmp.com/news/asia/east-asia/article/3378075/north-korea-blames-us-south-korea-japan-nuclear-posture-reset"
+     },
+     {
+      "source": "f24",
+      "title": "North Korea to revise nuclear posture over threats from South Korea and Japan",
+      "url": "https://www.france24.com/en/asia-pacific/20261215-north-korea-to-revise-nuclear-posture-over-threats-from-south-korea-and-japan"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "france24",
      "japantimes",
-     "jiji",
-     "nhk",
+     "mainichi",
      "scmp"
     ],
     "notes": [],
@@ -171,234 +311,57 @@
    }
   },
   {
-   "start": 32.6,
-   "end": 43.84,
-   "category": "diplomacy",
-   "label": "外交 · アメリカ",
-   "country": "US",
-   "countries": [
-    "US",
-    "CN",
-    "RU"
-   ],
-   "place": {
-    "name": "マイアミ",
-    "lon": -80.19,
-    "lat": 25.76
-   },
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "G20 習主席が出発 プーチン氏はオンライン",
-   "lines": [
-    {
-     "start": 32.6,
-     "sub": "",
-     "text": "中国の習近平国家主席は、G20の首脳会合に出席するため、アメリカのマイアミへ向かいました。"
-    },
-    {
-     "start": 39.36,
-     "sub": "",
-     "text": "ロシア大統領府は、プーチン大統領がオンラインで参加すると発表しました。"
-    }
-   ],
-   "sources": {
-    "count": 3,
-    "countries": 3,
-    "names": [
-     "キーウ・インディペンデント",
-     "香港フリープレス",
-     "タス通信"
-    ],
-    "items": [
-     {
-      "source": "kyivindependent",
-      "title": "Putin to join G20 summit virtually as Ukraine remains excluded",
-      "url": "https://kyivindependent.com/putin-to-join-g20-summit-virtually-as-ukraine-remains-excluded/"
-     },
-     {
-      "source": "hkfp",
-      "title": "Trump’s G20 to feature Putin on Zoom, dinner with Xi",
-      "url": "https://hongkongfp.com/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi/"
-     },
-     {
-      "source": "tass",
-      "title": "Putin to join G20 summit remotely — Kremlin",
-      "url": "https://tass.com/politics/2234211"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "hkfp",
-     "kyivindependent",
-     "ru-state"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 44.74,
-   "end": 53.64,
+   "start": 70.14,
+   "end": 80.69,
    "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
+   "label": "軍事 · ベラルーシ・北朝鮮",
+   "country": "BY",
    "countries": [
-    "TW",
-    "US"
+    "BY",
+    "KP"
    ],
    "place": null,
    "anim": {
     "kind": "none"
    },
-   "headline": "台湾にF-16V 6機が年内に到着へ",
+   "headline": "ベラルーシが北朝鮮の軍事技術に関心",
    "lines": [
     {
-     "start": 44.74,
+     "start": 70.14,
      "sub": "",
-     "text": "軍関係者は、アメリカから購入したF‐16Vブロック70戦闘機6機が、初の複座型を含め年内に台湾へ届くと中央社に述べました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "中央通訊社"
-    ],
-    "items": [
-     {
-      "source": "focustaiwan",
-      "title": "6 more F-16V Block 70 jets expected in Taiwan by year-end",
-      "url": "https://focustaiwan.tw/politics/202612130005"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 4,
-    "families": [
-     "cna-tw"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 54.54,
-   "end": 68.85,
-   "category": "military",
-   "label": "軍事 · 日本",
-   "country": "JP",
-   "countries": [
-    "JP",
-    "KP"
-   ],
-   "place": {
-    "name": "北海道",
-    "lon": 143.0,
-    "lat": 43.4
-   },
-   "anim": {
-    "kind": "alert"
-   },
-   "headline": "北朝鮮 北海道の長射程ミサイルに反発",
-   "lines": [
-    {
-     "start": 54.54,
-     "sub": "",
-     "text": "北朝鮮の労働党高官は、日本が北海道に配備した長射程ミサイルの配備先を、戦略兵器の標的にすると述べました。"
+     "text": "ベラルーシのルカシェンコ大統領は、北朝鮮の軍事経験と防衛技術を取り入れたいと述べました。"
     },
     {
-     "start": 62.37,
+     "start": 76.04,
      "sub": "",
-     "text": "この措置は、年内に開かれる重要な会議で正式に採択されると、朝鮮中央通信が伝えました。"
+     "text": "両国は、ウクライナ戦争でロシアを支援したあと、関係を深めています。"
     }
    ],
    "sources": {
-    "count": 3,
-    "countries": 3,
+    "count": 2,
+    "countries": 2,
     "names": [
-     "毎日新聞 英語版",
-     "新頭殼",
+     "聯合ニュース 北朝鮮",
      "ストレーツ・タイムズ アジア"
     ],
     "items": [
      {
-      "source": "mainichi",
-      "title": "N. Korea denounces Japan's recent deployment of long-range missiles",
-      "url": "https://mainichi.jp/english/articles/20261213/p2g/00m/0in/011000c"
-     },
-     {
-      "source": "newtalk",
-      "title": "日本北海道部署長程飛彈 北韓嗆聲：戰略武器打擊目標",
-      "url": "https://newtalk.tw/news/view/2026-12-13/1076724"
+      "source": "yna-nk-ko",
+      "title": "벨라루스 대통령 \"北 군사 경험 관심…방위기술 공유 희망\"",
+      "url": "https://www.yna.co.kr/view/AKR20261216001100108"
      },
      {
       "source": "straitstimes",
-      "title": "North Korea warns Japan’s missile deployments will become targets for its strategic weapons",
-      "url": "https://www.straitstimes.com/asia/east-asia/north-korea-warns-japans-missile-deployments-will-become-targets-for-its-strategic-weapons"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 5,
-    "families": [
-     "mainichi",
-     "newtalk",
-     "straitstimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 69.75,
-   "end": 80.2,
-   "category": "military",
-   "label": "軍事 · ロシア",
-   "country": "RU",
-   "countries": [
-    "RU"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "ロシア 核ミサイル「サルマト」を実戦配備",
-   "lines": [
-    {
-     "start": 69.75,
-     "sub": "",
-     "text": "タス通信によると、プーチン大統領は、核ミサイルの「サルマト」を実戦配備したと述べました。"
-    },
-    {
-     "start": 75.67,
-     "sub": "",
-     "text": "プーチン大統領は5月に、年末までに配備する計画だと述べていました。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "モスクワ・タイムズ"
-    ],
-    "items": [
-     {
-      "source": "moscowtimes",
-      "title": "Putin Says Russia Has Put Sarmat Nuclear Missile Into Operational Service - TASS",
-      "url": "https://www.themoscowtimes.com/2026/12/13/putin-says-russia-has-put-sarmat-nuclear-missile-into-operational-service-tass-a812514"
+      "title": "Belarus interested in North Korean military technology, Lukashenko says",
+      "url": "https://www.straitstimes.com/asia/belarus-interested-in-north-korean-military-technology-lukashenko-says"
      }
     ]
    },
    "debug": {
     "rank": 6,
     "families": [
-     "moscowtimes"
+     "straitstimes",
+     "yonhap"
     ],
     "notes": [],
     "tries": [],
@@ -406,73 +369,57 @@
    }
   },
   {
-   "start": 81.1,
-   "end": 94.47,
-   "category": "military",
-   "label": "軍事 · イラン",
-   "country": "IR",
+   "start": 81.59,
+   "end": 93.91,
+   "category": "conflict",
+   "label": "紛争 · 英国・ロシア",
+   "country": "GB",
    "countries": [
-    "IR"
+    "GB",
+    "RU"
    ],
-   "place": {
-    "name": "ホルムズ海峡",
-    "lon": 56.4,
-    "lat": 26.6
-   },
+   "place": null,
    "anim": {
-    "kind": "strike"
+    "kind": "none"
    },
-   "headline": "ホルムズ海峡でタンカー5隻が機雷に接触",
+   "headline": "英国 ロシアのサイバー攻撃で制裁",
    "lines": [
     {
-     "start": 81.1,
+     "start": 81.59,
      "sub": "",
-     "text": "イランの革命防衛隊の海軍は、ホルムズ海峡でタンカー5隻が機雷に触れて炎上したと発表しました。"
+     "text": "イギリス政府は、ロシア連邦保安庁の第16センターが6月にエネルギー部門へサイバー攻撃をほぼ確実に行ったと発表しました。"
     },
     {
-     "start": 87.37,
+     "start": 89.44,
      "sub": "",
-     "text": "革命防衛隊は、米軍機が一部の船を護衛するなかで起きたと説明しましたが、ロイター通信は確認できていません。"
+     "text": "ロシア国家によるものとして初めて確認され、14日に制裁を科しました。"
     }
    ],
    "sources": {
-    "count": 4,
-    "countries": 4,
+    "count": 2,
+    "countries": 2,
     "names": [
-     "ミドル・イースト・アイ",
-     "ザ・ヒンドゥー 国際",
-     "gCaptain"
+     "UK ディフェンス・ジャーナル",
+     "ウクルインフォルム"
     ],
     "items": [
      {
-      "source": "mee",
-      "title": "US Centcom refutes IRGC claims that five tankers hit naval mines in Hormuz today",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-centcom-refutes-irgc-claims-five-tankers-hit-naval-mines-hormuz-today"
+      "source": "ukdj",
+      "title": "Russia’s first attributed cyber attack on UK hit energy sector",
+      "url": "https://ukdefencejournal.org.uk/russias-first-attributed-cyber-attack-on-uk-hit-energy-sector/"
      },
      {
-      "source": "thehindu",
-      "title": "Iran says five tankers hit naval mines in Strait of Hormuz",
-      "url": "https://www.thehindu.com/news/international/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz/article71811522.ece"
-     },
-     {
-      "source": "gcaptain",
-      "title": "Iran Says Five Tankers Hit Naval Mines In Strait Of Hormuz",
-      "url": "https://gcaptain.com/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz/"
-     },
-     {
-      "source": "sputnik",
-      "title": "Three Oil Tankers Hit Mines in Strait of Hormuz - Iranian Military",
-      "url": "https://sputnikglobe.com/20261213/three-oil-tankers-hit-mines-in-strait-of-hormuz-iranian-military-1125234988.html"
+      "source": "ukrinform",
+      "title": "Britain sanctions FSB cyber unit over attacks on energy sector",
+      "url": "https://www.ukrinform.net/rubric-polytics/4194936-britain-sanctions-fsb-cyber-unit-over-attacks-on-energy-sector.html"
      }
     ]
    },
    "debug": {
     "rank": 7,
     "families": [
-     "gcaptain",
-     "mee",
-     "ru-state",
-     "thehindu"
+     "ua-state",
+     "ukdj"
     ],
     "notes": [],
     "tries": [],
@@ -480,56 +427,85 @@
    }
   },
   {
-   "start": 95.37,
-   "end": 103.01,
-   "category": "military",
-   "label": "軍事 · 日本",
-   "country": "JP",
+   "start": 94.81,
+   "end": 105.85,
+   "category": "diplomacy",
+   "label": "外交 · ベラルーシ",
+   "country": "BY",
    "countries": [
-    "JP",
-    "US"
+    "BY",
+    "UA",
+    "RU"
    ],
-   "place": {
-    "name": "横須賀",
-    "lon": 139.67,
-    "lat": 35.28
-   },
+   "place": null,
    "anim": {
-    "kind": "ship"
+    "kind": "none"
    },
-   "headline": "米空母が中東任務を終え横須賀に帰還",
+   "headline": "ロシアとウクライナが捕虜交換",
    "lines": [
     {
-     "start": 95.37,
+     "start": 94.81,
      "sub": "",
-     "text": "中央社によると、アメリカ海軍の原子力空母「ジョージ・ワシントン」が12日、中東の任務を終えて横須賀基地に戻りました。"
+     "text": "ロシアとウクライナは、ベラルーシで500人ずつの捕虜を交換したと、それぞれ発表しました。"
+    },
+    {
+     "start": 100.54,
+     "sub": "",
+     "text": "アメリカとアラブ首長国連邦が仲介した、開戦以来最大の交換の第1段階です。"
     }
    ],
    "sources": {
-    "count": 2,
-    "countries": 1,
+    "count": 8,
+    "countries": 7,
     "names": [
-     "中央広播電台",
-     "中央通訊社"
+     "英国公共放送 国際",
+     "メドゥーザ 英語版",
+     "アルジャジーラ"
     ],
     "items": [
      {
-      "source": "rti",
-      "title": "[國際] 美軍航艦華盛頓號結束中東任務 返抵日本母港",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1057206"
+      "source": "bbc",
+      "title": "Russia and Ukraine begin largest prisoner exchange of the war",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo"
      },
      {
-      "source": "cna-intl",
-      "title": "美軍航艦華盛頓號結束中東任務 返抵日本母港",
-      "url": "https://www.cna.com.tw/news/aopl/202612130083.aspx"
+      "source": "meduza",
+      "title": "Russia and Ukraine each free 500 POWs in first stage of what could become war’s largest prisoner swap",
+      "url": "https://meduza.io/en/feature/2026/12/15/russia-and-ukraine-each-free-500-pows-in-first-stage-of-what-could-become-war-s-largest-prisoner-swap"
+     },
+     {
+      "source": "aj",
+      "title": "Russia and Ukraine conduct largest prisoner swap of war",
+      "url": "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war?traffic_source=rss"
+     },
+     {
+      "source": "kyivindependent",
+      "title": "'Largest exchange of this war': 500 Ukrainian POWs returned from Russian captivity as multiple-stage swap starts",
+      "url": "https://kyivindependent.com/ukraine-returns-500-pows-on-1st-day-of-largest-exchange-of-this-war-with-russia/"
+     },
+     {
+      "source": "f24",
+      "title": "Russia, Ukraine exchange 500 prisoners of war each in first leg of major swap",
+      "url": "https://www.france24.com/en/europe/20261215-russia-and-ukraine-begin-largest-prisoner-swap-of-war-russian-state-media-says"
+     },
+     {
+      "source": "moscowtimes",
+      "title": "Russia and Ukraine Begin Major Prisoner Exchange",
+      "url": "https://www.themoscowtimes.com/2026/12/15/russia-and-ukraine-begin-major-prisoner-exchange-a812524"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "cna-tw",
-     "rti"
+     "aj",
+     "bbc",
+     "france24",
+     "kyivindependent",
+     "meduza",
+     "moscowtimes",
+     "ru-state",
+     "ua-state"
     ],
     "notes": [],
     "tries": [],
@@ -543,28 +519,30 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.03,
+   "clusterSec": 0.08,
    "scriptSec": 0.1,
-   "audioSec": 35.5,
-   "totalSec": 36.1
+   "audioSec": 36.6,
+   "totalSec": 38.3
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "タイワ'ンノ/アンゼン'/ト'オキョクワ、カ'イガイノ/ギョ'オシャガ/エエセエソ'クイノ/キジュ'ンキョクオ/ミ'ンカノ/ヤ'ネニ/セッ_チ'/スル'/ヨ'オ/ツノ'ッテ/イルト'/アキ'ラカニ/シマ'_シタ",
-   "0.1": "コノ'/セ'ツビワ/チュ'ウゴクノ/グンジュサ'ンギョオト/ホ_クトエ'エセエニ/カンケエガ'/ア'リ、ミサ'イルヤ/ムジン'キノ/コオゲキノ'/セ'エドオ/タカメ'ル/オソレガ'/ア'ルト/_シテ'/イマ'_ス",
-   "1.0": "チュ'ウゴクノ/リュウコ_クチュウ'/_フクシュ'ショオワ/ナンキンジ'ケンノ/ツイトオシ'_キテンデ、グンコク'シュギノ/サイネンワ'/ケッ_シテ'/ユルサ'ナイト/ノベマ'_シタ",
-   "1.1": "チュ'ウゴ_クカイケイワ、ミナミシナ'カイノ/_スカボロオ'ショオノ/カイイキデモ'/カイジョオノ'/ツイトオオ'/オコナッタ'ト、チュウオオ'シャガ/_ツタエマ'_シタ",
-   "2.0": "チュ'ウゴクノ/シュウキンペエコッカシュ'セキワ、ジイニジュウノ'/シュノオカ'イゴオニ/シュッセ_キ'/スル'/タメ'、アメリカノ'/マイアミエ'/ムカイマ'_シタ",
-   "2.1": "ロシアダイトオリョオ'フワ、プ'ウチン/ダイト'オリョオガ/オンラ'インデ/サンカ'/スルト'/ハッピョオ'/シマ'_シタ",
-   "3.0": "グンカンケエシャワ'、アメリカカラ'/コオニュウ_シタ'/エフジュウロクブイ'/ブロ'ック/ナナジュウセントオ'キ/ロッ'キガ、ハツ'ノ/_フクザガタオ'/_フクメ'/ネ'ンナイニ/タイワ'ンエ/トド'_クト/チュウオオ'シャニ/ノベマ'_シタ",
-   "4.0": "_キタチョオセ'ンノ/ロオドオトオコ'オカンワ、ニッポ'ンガ/ホッカ'イドオニ/ハ'イビ_シタ/チョオシャテエミサ'イルノ/ハイビサキオ'、センリャ_クヘ'エキノ/ヒョオテキニ'/スルト'/ノベマ'_シタ",
-   "4.1": "コノ'/ソ'チワ、ネ'ンナイニ/ヒラ'カレル/ジュウヨオナ'/カ'イギデ/セエ_シキニ'/サイタ_ク'/サレルト'、チョオセンチュウオオツ'ウシンガ/_ツタエマ'_シタ",
-   "5.0": "タ_スツ'ウシンニ/ヨルト'、プ'ウチン/ダイト'オリョオワ、カクミサ'イルノ/サル'マトオ/ジッセンハ'イビ_シタト/ノベマ'_シタ",
-   "5.1": "プ'ウチン/ダイト'オリョオワ/ゴ'ガツニ、ネンマツマ'デニ/ハ'イビ/スル'/ケエカクダト'/ノベ'テ/イマ'_シタ",
-   "6.0": "イ'ランノ/カクメエボオエエタイノ'/カ'イグンワ、ホルムズカ'イキョオデ/タ'ンカア/ゴ'セキガ/キライニ'/フレテ'/エンジョオ_シタト'/ハッピョオ'/シマ'_シタ",
-   "6.1": "カクメエボオエエタイワ'、ベエグン'キガ/イチ'ブノ/フ'ネオ/ゴエエ'/スル'/ナ'カデ/オキ'タト/セツメエ'/シマ'_シタガ、ロイタアツ'ウシンワ/カクニン'/デキ'テ/イマセ'ン",
-   "7.0": "チュウオオ'シャニ/ヨルト'、アメリカカ'イグンノ/ゲンシリョ_クク'ウボ/ジョ'オジ/ワシ'ントンガ/ジュウニニチ'、チュウトオノ'/ニ'ンムオ/オエテ'/ヨコ_スカ'_キチニ/モドリマ'_シタ",
+   "0.0": "ダ'イジュウ/イ_チカン_クカイジョオホアンホ'ンブニ/ヨルト'、センカク'ショトオノ/セツゾ_クス'イイキデ、_キカンホオオ'/ツンダ'/チュウゴ_クカイケイキョクノ'/フ'ネ/ニ'セキガ/カクニン'/サレマ'_シタ",
+   "0.1": "カクニンワ'/ゴジュウ'/ニ'ニチ/レンゾクデ'、ジュンシ'センガ/リョオカイニ'/_チカズカ'ナイ/ヨオケ'エコ_ク/シマ'_シタ",
+   "1.0": "エチオ'ピア/ク'ウグンノ/キ'チデ、チュウゴ_クセエ'/ドロオン'/ウィングロン'サンガ/エエセエガ'ゾオデ/カクニン'/サレマ'_シタ",
+   "1.1": "ディフェンス'/ニュ'ウスワ、チュウゴクイ'ガイデ/カクニン'/サレタ'/ハツ'ノ/ウンヨオ'コクニ/ナ'ッタト/_シテ'/イマ'_ス",
+   "2.0": "カンコ_クケエザイシ'ンブンニ/ヨルト'、センスイカン'ヨオノ/ギョライハッシャカンガ'/タイワ'ンエ/イホオニ'/ユ_シュツ'/サレタ'/ウタガイデ'、カンコ_クケ'エサツガ/ソ'オサ/_シテ'/イマ'_ス",
+   "2.1": "タイワ'ンノ/タクエイタイ'/ギョオセエイ'ンチョオワ、キミツオ'/リユウニ'/コメントオ'/_ヒカエマ'_シタ",
+   "3.0": "タイワ'ンノ/コク'ボオブワ、ニセ'ン/ニ'ジュウ/ナナ'ネンカラ/ヨビ'ヤクノ/キョオイ_クショ'オシュウオ/イチ'ネンニ/イッ'カイ、ジュウヨッカ'カンニ/スルト'/セツメエ'/シマ'_シタ",
+   "3.1": "_フタンケ'エゲンノ/タメ'、セントオカ'キュウノ/ウワノセオ'/ケントオ'/_シテ'/イルト'/ノベマ'_シタ",
+   "4.0": "チョオセンチュウオオツ'ウシンニ/ヨルト'、ロオドオトオノ'/コオカンガ'、アメリカ'、カ'ンコク、ニッポ'ンノ/キョ'オイニ/タイオオ'/シ'、カ_クセ'ンリョクノ/カクジュウケ'エカクオ/シュウセエ'/スルト'/ヒョオメエ'/シマ'_シタ",
+   "4.1": "コノ'/コオカンワ'、ニッポ'ンガ/ジコクノ'/リョ'オドオ/ジュウヨオナ'/ヒョオテキニ'/_シタ'ト/ケエコ_ク'/シマ'_シタ",
+   "5.0": "ベラル'ウシノ/ルカシェ'ンコ/ダイト'オリョオワ、_キタチョオセ'ンノ/グンジケ'エケント/ボオエエギ'ジュツオ/トリイレタ'イト/ノベマ'_シタ",
+   "5.1": "リョ'オコクワ、ウクラ'イナ/セ'ンソオデ/ロ'シアオ/シエン'/_シタ'/ア'ト、カンケエオ'/_フカメ'テ/イマ'_ス",
+   "6.0": "イギリス'/セ'エフワ、ロ'シア/レンポオホア'ンチョオノ/ダ'イジュウ/ロ_クセ'ンタアガ/ロクガツ'ニ/エネルギイブ'モンエ/サイバアコ'オゲキオ/ホ'ボ/カクジツニ'/イッタ'ト/ハッピョオ'/シマ'_シタ",
+   "6.1": "ロ'シア/コ'ッカニ/ヨル'/モノ'ト/_シテ'/ハジ'メテ/カクニン'/サレ'、ジュ'ウヨッカニ/セエサイオ'/カシマ'_シタ",
+   "7.0": "ロ'シアト/ウクラ'イナワ、ベラル'ウシデ/ゴヒャクニンズ'ツノ/ホ'リョオ/コオカン'/_シタ'ト、ソレ'ゾレ/ハッピョオ'/シマ'_シタ",
+   "7.1": "アメリカト'/アラブ_シュチョオ'コク/レンポオガ'/チュウカイ'/_シタ'、カイセン'/イ'ライ/サイダイノ'/コオカンノ'/ダイイチダ'ンカイデ_ス",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
