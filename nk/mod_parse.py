@@ -160,7 +160,7 @@ _TIME = re.compile(r"(午前|午後)?(\d{1,2})時(?:(\d{1,2})分)?(頃|ごろ)?"
 _BAND = re.compile(r"(?:午前|午後)?\d{1,2}時台(?:から(?:午前|午後)?\d{1,2}時台にかけて)?")
 _KM = r"(?:km|キロメートル|キロ)"
 _APOGEE = re.compile(r"最高高度(約)?(\d[\d,]*)" + _KM + r"(程度|以上|を超え|超)?")
-_RANGE = re.compile(r"(約)?(\d[\d,]*)" + _KM + r"(を超えて|程度|以上|超)?(?:の距離を)?、?飛[翔行]")
+_RANGE = re.compile(r"(約)?(\d[\d,]*)" + _KM + r"(を超えて|程度|以上|超)?(?:の距離を|を変則軌道で|を)?、?飛[翔行]")
 _COUNT = re.compile(r"(少なくとも)?(\d+)発(?!射|目)|(複数発|数発(?!射)|複数(?=の))")
 _SITE = re.compile(r"(北朝鮮[^、。はが\d時]{1,24}?|平壌[^、。はが\d時]{0,12}?)から")
 _DIRECTION = re.compile(r"((?:[北南東西]{1,3}(?:及び|、|・|と))*[北南東西]{1,3}方向)(?:に向けて|へ)")
@@ -259,34 +259,26 @@ def _is_item(s: str) -> bool:
                 and (_time(body)[0] or _APOGEE.search(body) or _RANGE.search(body)))
 
 
-def parse_release(html: str, url: str) -> dict:
-    lines, page = _lines(html)
-    date = _date(lines, url)
-    title = (page.h1 or "").strip() or None
-    if title is None:
-        og = (page.meta.get("og:title") or "").strip("【】 ")
-        title = re.sub(r"^お知らせ[:：]", "", og) or TITLE
-
+def _one_paragraph(lines: list[str], start: int, date: str | None) -> dict:
+    """1 つの発射の段（とその後の箇条）を読む。"""
     # 発射を述べる段（最初に「発射」が出る行）と、それに続く発ごとの箇条
-    start = next((i for i, ln in enumerate(lines) if "発射" in ln), None)
     lead, items, marks = "", [], []
-    if start is not None:
-        segs = _split_inline(half(lines[start]))
-        lead = segs[0]
-        rest = segs[1:]
-        for ln in lines[start + 1:]:
-            ln = half(ln)
-            if _is_item(ln):
-                rest.extend(_split_inline(ln))
-            else:
-                break
-        for seg in rest:
-            if _is_item(seg):
-                mk = _ITEM_MARK.match(seg)
-                marks.append(mk.group(0).strip() if mk else "")
-                items.append(_ITEM_MARK.sub("", seg))
-            elif not items:
-                lead += seg
+    segs = _split_inline(half(lines[start]))
+    lead = segs[0]
+    rest = segs[1:]
+    for ln in lines[start + 1:]:
+        ln = half(ln)
+        if _is_item(ln):
+            rest.extend(_split_inline(ln))
+        else:
+            break
+    for seg in rest:
+        if _is_item(seg):
+            mk = _ITEM_MARK.match(seg)
+            marks.append(mk.group(0).strip() if mk else "")
+            items.append(_ITEM_MARK.sub("", seg))
+        elif not items:
+            lead += seg
 
     # 回の側
     shots = min_n = None
@@ -365,15 +357,69 @@ def parse_release(html: str, url: str) -> dict:
         launches = [row(i + 1, it, marks[i]) for i, it in enumerate(items)]
     elif lead and (_time(lead)[0] or _APOGEE.search(lead) or _RANGE.search(lead)):
         launches = [row(1, lead)]
+    min_n = max(min_n or 1, len(launches))
+    return {"shots": shots, "min_shots": min_n, "shots_text": shots_text, "time_text": event_time_text,
+            "launches": launches, "counted": bool(m)}
 
-    if start is not None:
-        min_n = max(min_n or 1, len(launches))
+
+_STOP = re.compile(r"^(防衛省から|政府より|総理には|これを受け|これまでの|防衛省・自衛隊としては)")
+_OTHER_POSSIBLE = re.compile(r"以上の[^。]*?(\d+)発以外に[^。]*?発射した可能性")
+
+
+def _launch_paragraphs(lines: list[str]) -> list[int]:
+    """発射を述べる段の行の番号。最初に「発射」が出る行と、その後の「また、北朝鮮は…発射」の行。"""
+    out = []
+    for i, ln in enumerate(lines):
+        h = half(ln)
+        if _STOP.match(h) and out:
+            break
+        if "発射" not in h:
+            continue
+        if not out or re.match(r"^(また、?|さらに、?)?北朝鮮は", h):
+            out.append(i)
+    return out
+
+
+def parse_release(html: str, url: str) -> dict:
+    lines, page = _lines(html)
+    date = _date(lines, url)
+    title = (page.h1 or "").strip() or None
+    if title is None:
+        og = (page.meta.get("og:title") or "").strip("【】 ")
+        title = re.sub(r"^お知らせ[:：]", "", og) or TITLE
+
+    starts = _launch_paragraphs(lines)
+    parts = [_one_paragraph(lines, st, date) for st in starts]
+    launches, n_all, min_all, texts, band_text = [], 0, 0, [], None
+    numeric = bool(parts)
+    for part in parts:
+        for r in part["launches"]:
+            r["seq"] = len(launches) + 1
+            launches.append(r)
+        if part["shots"] is None:
+            numeric = False
+        n_all += part["shots"] or 0
+        min_all += part["min_shots"] or 0
+        if part["shots_text"]:
+            texts.append(part["shots_text"])
+        band_text = band_text or part["time_text"]
+    shots = n_all if numeric and n_all else None
+    min_n = max(min_all, len(launches), 1) if starts else None
+    if shots is not None:
+        min_n = shots
+    body = half("\n".join(lines))
+    other = _OTHER_POSSIBLE.search(body)
+    if other:
+        shots = None
+        min_n = max(min_n or 0, int(other.group(1)))
+        texts.append(other.group(0))
+    m_any = any(p["counted"] for p in parts)
 
     figure = urljoin(url, page.imgs[0]) if page.imgs else None
-    has_detail = bool(launches) or bool(m) or len(lines) > 12
+    has_detail = bool(launches) or m_any or len(lines) > 12
     return {
         "date": date, "title": title, "edition": _edition(page, lines, has_detail),
-        "shots": shots, "min_shots": min_n, "shots_text": shots_text,
-        "time_text": event_time_text,
+        "shots": shots, "min_shots": min_n, "shots_text": "・".join(texts) or None,
+        "time_text": band_text,
         "launches": launches, "figure_url": figure, "text": "\n".join(lines),
     }

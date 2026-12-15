@@ -167,7 +167,8 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
     """
     seen: set[str] = set()
     by_day: dict[str, list[dict]] = {}
-    for r in sorted(parsed, key=lambda r: (r.get("published_jst") or "", edition_order(r["url"]))):
+    # 版の順はページの名前の順（日付の道とその日の英字。発表の時刻の載らない版も同じ順に並ぶ）
+    for r in sorted(parsed, key=lambda r: edition_order(r["url"])):
         day = r.get("event_date") or r.get("date")
         if r["url"] in seen or not day:
             continue
@@ -206,15 +207,27 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
                 r["date"] = day
             rows.append({k: r[k] for k in _ROW_ORDER})
 
-        detail = [ed for ed in eds if ed["launches"] or ed["shots"] is not None]
+        # 同じ日の別々の発射は、初報（か N発目）から始まる別の系列の版になる。発数は系列ごとの発数の和
+        series: list[list[dict]] = []
+        for ed in eds:
+            starts_new = ed["edition"] in ("初報",) or ed["edition"].endswith("発目")
+            if not series or (starts_new and any(x["launches"] or x["shots"] is not None for x in series[-1])):
+                series.append([])
+            series[-1].append(ed)
         n = len(rows)
-        if detail and all(ed["shots"] is not None for ed in detail) and n:
-            shots = n
-        else:
-            shots = None
-        min_shots = max([n, 1] + [ed["min_shots"] or 0 for ed in eds])
-        if shots is not None:
-            min_shots = shots
+        numeric, total, total_min = True, 0, 0
+        for se in series:
+            stated = [x["shots"] for x in se if x["shots"] is not None]
+            mins = [x["min_shots"] or 0 for x in se]
+            counted = len({r["time_jst"]["v"] or f"_{i}" for x in se for i, r in enumerate(x["launches"])})
+            if stated:
+                # 系列の中では後の版の発数を採る（続報で発数が直ることがある）
+                total += stated[-1]
+            else:
+                numeric = False
+            total_min += max(mins + [counted, 0])
+        shots = max(total, n) if numeric and total else None
+        min_shots = shots if shots is not None else max(total_min, n, 1)
         texts = []
         for ed in eds:
             if ed["shots_text"] and ed["shots_text"] not in texts:

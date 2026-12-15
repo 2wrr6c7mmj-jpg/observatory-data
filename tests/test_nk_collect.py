@@ -219,5 +219,32 @@ class TestYearLists(unittest.TestCase):
         self.assertEqual({r["date"] for r in ev["rows"]}, {"2026-12-07"})
 
 
+class TestSeveralLaunchesInOneDay(unittest.TestCase):
+    def test_two_paragraphs_in_one_release(self):
+        r, = parsed(f("2022-05-25", "c"))
+        self.assertEqual([(x["time_jst"]["v"], x["apogee_km"]["v"], x["range_km"]["v"]) for x in r["launches"]],
+                         [("05:59", 550, 300), ("06:42", 50, 750)])
+        self.assertIsNone(r["launches"][0]["irregular"])
+        self.assertTrue(r["launches"][1]["irregular"])
+        self.assertIsNone(r["shots"])
+        self.assertEqual(r["min_shots"], 2)
+        self.assertIn("以外に", r["shots_text"])
+
+    def test_morning_and_afternoon_series_add_up(self):
+        ev, = C.merge_editions(parsed(*[f("2022-11-02", x) for x in "bcde"]))
+        self.assertEqual(ev["shots"], 3)
+        self.assertEqual(len(ev["editions"]), 4)
+
+    def test_edition_without_published_time_keeps_page_order(self):
+        names = [f("2026-09-20", x) for x in "bcefi"]
+        ps = parsed(*names)
+        for p in ps:
+            p["event_date"] = "2026-09-20"
+            p["published_jst"] = None if p["url"].endswith("20i.html") else "2026-09-20T15:00"
+        ev, = C.merge_editions(ps)
+        self.assertEqual(ev["shots"], 2)
+        self.assertEqual(ev["editions"][-1]["edition"], "2発目")
+
+
 if __name__ == "__main__":
     unittest.main()
