@@ -129,6 +129,14 @@ def length_bin(length_m: float) -> int:
     return len(LENGTH_BINS_M) - 2
 
 
+
+def cap_pieces(length_m: float, ship_min_m: float, trim_m: float = 20.0, gap_m: float = 25.0) -> int:
+    """Most ships of at least ``ship_min_m`` that fit along an occupied stretch of ``length_m``
+    (the length less ``trim_m``, ``gap_m`` between ships; at least 1). A big ship has several bright
+    parts (bridge, masts, island) with dips between them, and the valleys of the profile split it
+    into pieces (sat/quay.py ``pieces``); where only big ships berth, the pieces are capped by this."""
+    return max(1, int((float(length_m) - trim_m + gap_m) // (float(ship_min_m) + gap_m)))
+
 class Model:
     """Class table + zone multipliers; class weights per zone; cached simulation tables."""
 
@@ -169,6 +177,18 @@ class Model:
             if way_id in z["ways"]:
                 return z["id"], z["type"]
         return s["default"]["id"], s["default"]["type"]
+
+    def zone_limits(self, site_id: str, way_id, sector) -> dict:
+        """The limits a zone sets on how a stretch is split (sat/quay_zones.json, 2026-12-15):
+        ``ship_min_m`` (the shortest ship that berths there: a stretch holds at most
+        ``cap_pieces(length, ship_min_m)`` ships along it) and ``raft_max`` (most ships abreast)."""
+        s = self.zcfg["sites"].get(site_id)
+        if s is None:
+            return {}
+        z = (s.get("sector_override") or {}).get(sector)
+        if not z:
+            z = next((x for x in s["zones"] if way_id in x["ways"]), None) or s.get("default") or {}
+        return {k: z[k] for k in ("ship_min_m", "raft_max") if z.get(k) is not None}
 
     def _warn(self, msg: str) -> None:
         if msg not in self.warnings:
@@ -420,6 +440,9 @@ def estimate(segments: list[dict], site_id: str, model: Model | None = None, pri
         if small:
             w = model.small_boost(w)
         k = int(sg.get("min", 1))
+        lim = model.zone_limits(site_id, sg.get("way_id"), sg.get("sector"))
+        if lim.get("ship_min_m"):
+            k = min(k, cap_pieces(sg.get("length_m") or 0, lim["ship_min_m"]))
         sg["k"] = k
         lead = sg.get("cluster_lead", True) is not False
         seg_info.append((sg, w, k, lead))
