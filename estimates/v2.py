@@ -118,3 +118,52 @@ def validate(item: dict, straits: set[str], sites: set[str], name: str | None = 
                     err.append(f"indicators: coa {x['coa']!r} is not a key of coas")
                 err += [f"indicators: unknown field {f}" for f in x if f not in INDICATOR_FIELDS]
     return err
+
+
+def coa_items(item: dict) -> list[tuple[str, dict]]:
+    """(key, an item of the first shape for the checks of judge.py) for every course of action with a check. Its id,
+    <id>#<key>, is its key in the ledger."""
+    return [(c["key"], {"id": f"{item['id']}#{c['key']}", "created": item["created"], "trigger": item.get("trigger") or [],
+                        "nation": item["nation"], "hulls": item["hulls"], "check": c["check"]})
+            for c in item["coas"] if isinstance(c.get("check"), dict)]
+
+
+def likely(item: dict) -> dict:
+    return next(c for c in item["coas"] if c["role"] == "likely")
+
+
+def legacy(item: dict) -> dict:
+    """The fields of the first shape a reader of estimates.json expects, from the likely course of action."""
+    c = likely(item)
+    return {"estimate": f"{c['label'].rstrip('。')}。{c['reasoning']}", "check": c["check"],
+            "activity_summary": item["situation"]}
+
+
+def _mean(xs: list[float]) -> dict:
+    return {"n": len(xs), "mean": round(sum(xs) / len(xs), 4) if xs else None}
+
+
+def brier(scored: list[dict]) -> dict:
+    """Scores of the schema 2 items: per judged course of action (hit or miss) (p - o)^2, o = 1 for hit, 0 for miss.
+    Open, void and superseded ones and those without a check are left out."""
+    from estimates import judge
+    rows = [r for r in scored if is_v2(r)]
+    state = [r["result"]["status"] for r in rows]
+    done = [(r, c, 1 if c["result"]["status"] == "hit" else 0) for r in rows for c in r["coas"]
+            if c.get("result") and c["result"]["status"] in SCORED]
+    sq = lambda xs: [round((c["p"] - o) ** 2, 6) for _, c, o in xs]
+    bands = []
+    for lo, hi, w in BANDS:
+        inb = [(r, c, o) for r, c, o in done if word(c["p"])["word"] == w]
+        n, k = len(inb), sum(o for _, _, o in inb)
+        bands.append({"word": w, "lo": lo, "hi": hi, "n": n, "happened": k, "rate": round(k / n, 3) if n else None})
+    return {"items": {"open": state.count("open"), "settled": sum(1 for s in state if s in judge.SETTLED),
+                      "superseded": state.count("superseded")},
+            "coas": sum(len(r["coas"]) for r in rows),
+            "brier": _mean(sq(done)),
+            "by_role": {k: _mean(sq([x for x in done if x[1]["role"] == k])) for k in ROLES},
+            "by_nation": {k: _mean(sq([x for x in done if x[0]["nation"] == k])) for k in judge.NATIONS},
+            "bands": bands,
+            "rule": "行動ごとの点数は (p − o)²（o は的中 1・外れ 0）。mean は判定の付いた行動の平均で、0 に近いほど良い。"
+                    "判定待ち・判定不能・置き換え・判定条件の無い行動は入れない。bands は確率の言葉の帯ごとに、"
+                    "判定の付いた行動の数 n と実際に起きた数 happened"}

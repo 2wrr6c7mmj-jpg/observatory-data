@@ -197,6 +197,140 @@ class V2Validate(unittest.TestCase):
         self.assertEqual(v2.word(0.89), {"word": "可能性が非常に高い", "lo": 0.8, "hi": 0.95})
 
 
+V2NOW = "2026-12-16T01:00:00Z"   # registered on 12-16 JST: the checks start on 12-18
+
+
+def v2data(*rows, last="2027-01-15"):
+    return {"passages": list(rows), "sat": {}, "round_trips": [], "sightings": [], "jso_last_release": last}
+
+
+def north(date="2026-12-20"):
+    return passage(5, date, "tsushima", "東シナ海", "日本海", "339")
+
+
+class V2Score(unittest.TestCase):
+    def score(self, items=None, data=None, today="2027-01-15", ledger=None, now=V2NOW):
+        return judge.score_all(items or [v2item()], data or v2data(north()), D(today), ledger, now)
+
+    def test_each_coa_is_judged_on_its_own(self):
+        scored, ledger, failed = self.score()
+        self.assertEqual(failed, [])
+        row = scored[0]
+        got = {c["key"]: c["result"] and c["result"]["status"] for c in row["coas"]}
+        self.assertEqual(got, {"a": "hit", "b": None, "c": "miss"})
+        self.assertEqual(row["result"]["status"], "hit")                    # the item's result is the likely one's
+        self.assertEqual((row["coas"][0]["word"], row["coas"][0]["band"]), ("可能性が非常に高い", [0.8, 0.95]))
+        self.assertEqual(row["coas"][1]["word"], "可能性は非常に低い")
+        self.assertEqual(row["coas"][0]["result"]["evidence"][0]["strait"], "tsushima")
+
+    def test_a_coa_without_a_check_has_no_result(self):
+        scored, ledger, _ = self.score(data=v2data(), today="2026-12-20")
+        self.assertEqual([c["result"] and c["result"]["status"] for c in scored[0]["coas"]], ["open", None, "open"])
+        self.assertEqual(sorted(ledger), ["2026-12-16-ru339-v2", "2026-12-16-ru339-v2#a", "2026-12-16-ru339-v2#c"])
+        self.assertNotIn("result", ledger["2026-12-16-ru339-v2"])
+
+    def test_settled_coas_stay_in_the_ledger(self):
+        _, ledger, _ = self.score()
+        a = ledger["2026-12-16-ru339-v2#a"]
+        self.assertEqual((a["registered_utc"], a["result"]["status"]), (V2NOW, "hit"))
+        self.assertEqual(ledger["2026-12-16-ru339-v2#c"]["result"]["status"], "miss")
+        again, ledger2, _ = self.score(data=v2data(), today="2027-01-16", ledger=ledger)   # the release was withdrawn
+        self.assertEqual([c["result"] and c["result"]["status"] for c in again[0]["coas"]], ["hit", None, "miss"])
+        self.assertEqual(ledger2["2026-12-16-ru339-v2#a"]["result"]["settled_utc"], a["result"]["settled_utc"])
+        self.assertEqual(judge.ledger_errors(json.dumps({"entries": ledger}), json.dumps({"entries": ledger2})), [])
+
+    def test_a_changed_item_keeps_its_results_and_is_flagged(self):
+        _, ledger, _ = self.score()
+        changed = v2item(coas=coas({"p": 0.99}))
+        again, _, _ = self.score(items=[changed], ledger=ledger)
+        r = again[0]["coas"][0]["result"]
+        self.assertEqual((r["status"], r.get("item_changed")), ("hit", True))
+
+    def test_legacy_fields_for_the_old_screen(self):
+        row = self.score()[0][0]
+        self.assertTrue(row["estimate"].startswith("年内に対馬海峡を北上し日本海へ戻る。南西諸島を北上して"))
+        self.assertEqual(row["check"], v2item()["coas"][0]["check"])
+        self.assertEqual(row["activity_summary"], v2item()["situation"])
+        for k in ("registered_utc", "last_info_date", "long_deployment", "auto", "title", "confidence", "situation"):
+            self.assertIn(k, row)
+        self.assertEqual(v2.legacy(v2item(coas=coas({"label": "戻る。"})))["estimate"][:4], "戻る。南")
+
+    def test_superseded_v2(self):
+        b = v2item(id="2026-12-20-ru339-v2b", created="2026-12-20T09:00:00+09:00", data_cutoff="2026-12-19",
+                   supersedes="2026-12-16-ru339-v2",
+                   coas=coas({"check": dict(v2item()["coas"][0]["check"], **{"from": "2026-12-22"})}, {},
+                             {"check": dict(v2item()["coas"][2]["check"], **{"from": "2026-12-22"})}))
+        self.assertEqual(judge.validate(b, STRAITS, SITES), [])
+        scored, _, failed = self.score(items=[v2item(), b])
+        self.assertEqual(failed, [])
+        old = next(r for r in scored if r["id"] == "2026-12-16-ru339-v2")
+        self.assertEqual((old["result"]["status"], old["result"]["judged"], old["result"]["superseded_by"]),
+                         ("superseded", "hit", "2026-12-20-ru339-v2b"))
+        self.assertEqual([c["result"] and (c["result"]["status"], c["result"]["judged"]) for c in old["coas"]],
+                         [("superseded", "hit"), None, ("superseded", "miss")])
+
+    def test_a_v2_item_replaces_an_old_one(self):
+        new = v2item(supersedes="2026-12-09-ru339-return")
+        scored, _, _ = self.score(items=[item(), new])
+        self.assertEqual(next(r for r in scored if r["id"] == "2026-12-09-ru339-return")["result"]["status"], "superseded")
+
+    def test_one_failing_coa_does_not_stop_the_others(self):
+        bad = v2item(id="2026-12-16-bad")
+        bad["coas"][0]["check"] = dict(bad["coas"][0]["check"], hulls=None)
+        scored, _, failed = self.score(items=[v2item(), bad])
+        self.assertEqual([r["id"] for r in scored], ["2026-12-16-ru339-v2"])
+        self.assertEqual([f["id"] for f in failed], ["2026-12-16-bad"])
+
+
+class V2Summary(unittest.TestCase):
+    def rows(self, **kw):
+        return V2Score().score(**kw)[0]
+
+    def test_brier_and_bands(self):
+        s = judge.summary(self.rows())["v2"]
+        self.assertEqual(s["items"], {"open": 0, "settled": 1, "superseded": 0})
+        self.assertEqual((s["coas"], s["brier"]), (3, {"n": 2, "mean": 0.0121}))
+        self.assertEqual(s["by_role"]["likely"], {"n": 1, "mean": 0.0121})
+        self.assertEqual(s["by_role"]["dangerous"], {"n": 0, "mean": None})
+        self.assertEqual(s["by_nation"]["RU"]["n"], 2)
+        bands = {b["word"]: b for b in s["bands"]}
+        self.assertEqual(len(bands), 7)
+        self.assertEqual({k: bands["可能性が非常に高い"][k] for k in ("lo", "hi", "n", "happened", "rate")},
+                         {"lo": 0.8, "hi": 0.95, "n": 1, "happened": 1, "rate": 1.0})
+        self.assertEqual((bands["可能性は非常に低い"]["n"], bands["可能性は非常に低い"]["happened"]), (1, 0))
+        self.assertEqual(bands["五分五分"]["rate"], None)
+
+    def test_an_unlikely_coa_that_happened_scores_high(self):
+        # no passage by the due date: c (no_transit, p 0.11) hits; a (transit) stays open, absence alone never misses
+        s = judge.summary(self.rows(data=v2data()))["v2"]
+        self.assertEqual(s["brier"], {"n": 1, "mean": 0.7921})
+        self.assertEqual(s["by_role"]["other"], {"n": 1, "mean": 0.7921})
+
+    def test_superseded_void_and_open_are_left_out(self):
+        s = judge.summary(self.rows(data=v2data(), today="2026-12-20"))["v2"]
+        self.assertEqual((s["items"]["open"], s["brier"]), (1, {"n": 0, "mean": None}))
+        b = v2item(id="2026-12-20-ru339-v2b", created="2026-12-20T09:00:00+09:00", supersedes="2026-12-16-ru339-v2")
+        s = judge.summary(self.rows(items=[v2item(), b], data=v2data(north("2026-12-19"))))["v2"]
+        # the first is superseded; the second was registered with it (12-16) and scores on its own
+        self.assertEqual(s["items"]["superseded"], 1)
+        self.assertEqual(s["brier"]["n"], 2)
+
+    def test_old_keys_count_only_old_items(self):
+        s = judge.summary(self.rows(items=[item(), v2item()]))
+        self.assertEqual(sum(s["all"][k] for k in judge.STATUSES), 1)
+        self.assertEqual(s["v2"]["items"]["settled"], 1)
+
+    def test_without_v2_items_the_old_output_is_the_same(self):
+        data = v2data(north(), passage(2, "2027-01-05", "miyako", "太平洋", "東シナ海", "339"))
+        alone, l1, _ = judge.score_all([item()], dict(data), D("2027-03-20"), now=NOW)
+        both, l2, _ = judge.score_all([item(), v2item()], dict(data), D("2027-03-20"), now=NOW)
+        self.assertEqual(alone[0], next(r for r in both if r["id"] == alone[0]["id"]))
+        self.assertEqual(l1["2026-12-09-ru339-return"], l2["2026-12-09-ru339-return"])
+        a, b = judge.summary(alone), judge.summary(both)
+        self.assertEqual({k: a[k] for k in a if k != "v2"}, {k: b[k] for k in b if k != "v2"})
+        self.assertEqual(a["v2"]["brier"], {"n": 0, "mean": None})
+
+
 class LoadItems(unittest.TestCase):
     def test_a_broken_item_is_skipped_and_the_rest_are_kept(self):
         with tempfile.TemporaryDirectory() as d:
@@ -721,6 +855,39 @@ class Run(unittest.TestCase):
         self.assertTrue(ru["registered_utc"])
         self.assertIn("last_info_date", ru)
         self.assertIn("long_deployment", ru)
+
+    def test_run_with_a_v2_item(self):
+        with tempfile.TemporaryDirectory() as d:
+            items = Path(d) / "items"
+            items.mkdir()
+            for p in list(FIX.glob("*.json")) + [V2FIX]:
+                shutil.copy(p, items)
+            data = History().data()
+            data["sat"] = {"ZJG": [scene("2026-12-01T10:48:44Z", 20), scene("2026-12-11T10:48:44Z", 16)]}
+            data["jso_last_release"] = "2026-12-16"
+            old = (judge.ITEMS, judge.load_data)
+            judge.ITEMS, judge.load_data = items, lambda: data
+            try:
+                with redirect_stdout(io.StringIO()):
+                    rc = judge.run(D("2026-12-16"), out=Path(d) / "out", now=V2NOW)
+            finally:
+                judge.ITEMS, judge.load_data = old
+            out = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in (Path(d) / "out").glob("*.json")}
+        self.assertEqual(rc, 0)
+        self.assertEqual(out["status.json"]["v2_items"], 1)
+        self.assertEqual(out["status.json"]["failed"], [])
+        row = next(i for i in out["estimates.json"]["items"] if i.get("schema") == 2)
+        self.assertEqual([c["result"] and c["result"]["status"] for c in row["coas"]], ["open", None, "open"])
+        self.assertEqual(out["summary.json"]["v2"]["items"]["open"], 1)
+        self.assertIn("2026-12-16-ru339-v2#a", out["ledger.json"]["entries"])
+        self.assertIn("2026-12-16-ru339-v2", next(g for g in out["tracks.json"]["groups"] if "339" in g["hulls"])["estimates"])
+
+    def test_meta_describes_the_second_shape(self):
+        meta = json.loads((judge.OUT / "meta.json").read_text(encoding="utf-8"))
+        for k in v2.REQUIRED + v2.OPTIONAL:
+            self.assertIn(k, meta["item_fields_v2"])
+        self.assertEqual([b["word"] for b in meta["bands"]], [w for _, _, w in v2.BANDS])
+        self.assertIn("v2", meta["files"]["summary.json"])
 
     def test_meta_describes_every_file_and_status(self):
         meta = json.loads((judge.OUT / "meta.json").read_text(encoding="utf-8"))
