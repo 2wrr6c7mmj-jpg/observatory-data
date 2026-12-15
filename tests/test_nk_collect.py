@@ -213,6 +213,10 @@ class TestYearLists(unittest.TestCase):
         ev, = C.merge_editions([early])
         self.assertEqual(ev["id"], "2026-12-09-a")
         self.assertEqual(ev["editions"][0]["published_jst"], "2026-12-10T00:30")
+        late, = parsed(f("2026-12-10", "d"))
+        late["event_date"] = "2026-12-07"
+        ev, = C.merge_editions([late])
+        self.assertEqual({r["date"] for r in ev["rows"]}, {"2026-12-07"})
 
 
 if __name__ == "__main__":

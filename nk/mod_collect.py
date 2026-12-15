@@ -154,6 +154,11 @@ def edition_order(url: str) -> tuple:
     return (m.group(1), m.group(2), m.group(3), m.group(4).rjust(4, " "), url)
 
 
+def _next_day(day: str) -> str:
+    import datetime
+    return (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+
+
 def merge_editions(parsed: list[dict]) -> list[dict]:
     """parse_release の結果（各要素に "url" を足したもの）を、回ごとにまとめる。
 
@@ -173,6 +178,7 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
     for day in sorted(by_day):
         eds = by_day[day]
         eid = f"{day}-a"
+        listed_day = any(ed.get("event_date") for ed in eds)
         timed: dict[str, tuple[dict, list[dict]]] = {}
         untimed: list[tuple[dict, dict]] = []
         for ed in eds:
@@ -195,6 +201,9 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
         for i, (row, srcs) in enumerate(ordered, start=1):
             r = json.loads(json.dumps(row))
             r.update({"id": f"{eid}-{i}", "event": eid, "seq": i, "sources": srcs})
+            # 一覧の見出しが発射の日を与えるときは、発表の日ではなくそれを発の日にする
+            if listed_day and r["date"] not in (day, _next_day(day)):
+                r["date"] = day
             rows.append({k: r[k] for k in _ROW_ORDER})
 
         detail = [ed for ed in eds if ed["launches"] or ed["shots"] is not None]
