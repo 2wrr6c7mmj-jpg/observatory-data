@@ -1,0 +1,130 @@
+{
+ "schema": 2,
+ "id": "2026-12-16-cn16",
+ "created": "2026-12-16T01:20:00+09:00",
+ "data_cutoff": "2026-12-14",
+ "trigger": [
+  "2026/p20261014_01"
+ ],
+ "nation": "CN",
+ "hulls": [
+  "16",
+  "103",
+  "104",
+  "123"
+ ],
+ "title": "空母遼寧の群　1/15 までの行動",
+ "situation": "10/14 に 055 型 2 隻（103・104）・052D 型 1 隻（123）と宮古海峡から太平洋へ出て、翌日に南シナ海へ向かった。フィリピン海で 1 か月あまり行動した後、11/24〜25 に南シナ海で確認された。出てから 63 日、統幕の公表はない。遼寧を支える補給艦（901・890）の通過の公表は 11/16 が最後で、901 は 11/12 に太平洋へ出たまま戻りの公表がない。",
+ "coas": [
+  {
+   "key": "a",
+   "role": "likely",
+   "label": "1/15 まで、遼寧と随伴の 3 隻のどれも南西諸島を北上して東シナ海へ入る公表が出ない",
+   "p": 0.65,
+   "reasoning": "11/24〜25 に南シナ海で確認された。南シナ海から青島へは台湾海峡の北上が最短で、この経路は統幕の公表に出ない。2024 年 9 月に与那国島・西表島間から太平洋へ出た展開は、戻りの南西諸島の北上が公表されなかった。南シナ海とフィリピン海を回った 2026 年 5〜6 月の展開は、6/20 に宮古海峡を北上して戻った。前例は 1 対 1 で、いま南シナ海にいることから公表なしの側へ寄せた。随伴の 3 隻も数えるので少し下げた。",
+   "check": {
+    "type": "no_transit",
+    "hulls": [
+     "16",
+     "103",
+     "104",
+     "123"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "東シナ海",
+    "from": "2026-12-17",
+    "to": "2027-01-15"
+   }
+  },
+  {
+   "key": "b",
+   "role": "dangerous",
+   "label": "1/15 までに、フィリピン海へ再び出て台湾の東で行動し、宮古海峡か与那国島の周りを北上する公表が出る",
+   "p": 0.25,
+   "reasoning": "南シナ海とフィリピン海を回った 2026 年 5〜6 月の展開は、6/20 に宮古海峡を北上して戻った。同じ経路をとれば台湾の東を通り、台湾周辺の演習と重なれば東側をふさぐ位置に空母群が入る。"
+  }
+ ],
+ "basis": [
+  {
+   "text": "遼寧・103・104・123 の宮古海峡の南東進（10/14）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261014_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "USNI News：10/15 に南シナ海へ向かった（統幕の発表）",
+   "url": "https://news.usni.org/2026/10/14/chinese-carrier-strike-group-drills-in-the-philippine-sea",
+   "rating": "B2"
+  },
+  {
+   "text": "Defence Blog：商用衛星が 11/24〜25 に南シナ海で遼寧を検出",
+   "url": "https://defence-blog.com/chinas-liaoning-aircraft-carrier-returns-to-south-china-sea/",
+   "rating": "C3",
+   "kind": "sighting",
+   "date": "2026-11-25",
+   "place": "南シナ海"
+  },
+  {
+   "text": "Manila Times：ミンドロ海峡・スールー海・セレベス海を通ってフィリピン海へ出た後、南シナ海へ戻った",
+   "url": "https://www.manilatimes.net/2026/11/30/news/national/chinese-carrier-returns-to-south-china-sea/2479648",
+   "rating": "B3"
+  },
+  {
+   "text": "2026 年 6 月の戻り：6/20 に宮古海峡を北西進",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260622_03.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "USNI News：2026 年 5〜6 月の展開は南シナ海とフィリピン海で 40 日、6/22 に青島へ帰港",
+   "url": "https://news.usni.org/2026/06/22/chinas-liaoning-carrier-strike-group-concludes-40-day-deployment-to-south-china-philippine-seas",
+   "rating": "B2"
+  },
+  {
+   "text": "2024 年 9 月の展開：9/17〜18 に与那国島・西表島間から太平洋へ（戻りの北上の公表なし）",
+   "url": "https://www.mod.go.jp/js/pdf/2024/p20240918_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "SCMP：補給艦が往来して遼寧の長い展開を支えた",
+   "url": "https://www.scmp.com/news/china/military/article/3374918/how-chinas-carrier-nannies-are-powering-liaonings-long-pacific-push",
+   "rating": "B3"
+  }
+ ],
+ "indicators": [
+  {
+   "observe": "中国海軍の青島への帰港の発表、または台湾国防部の発表に台湾海峡を北上する遼寧",
+   "means": "本線が確定",
+   "coa": "a"
+  },
+  {
+   "observe": "補給艦（901・890）が宮古海峡・大隅海峡を再び往来する公表",
+   "means": "空母群が太平洋側にいる。危険側が強まる",
+   "coa": "b"
+  },
+  {
+   "observe": "台湾周辺の演習の告知（航行警報・NOTAM）と、台湾の東での空母の確認",
+   "means": "危険側の行動",
+   "coa": "b"
+  },
+  {
+   "observe": "1/15 まで公表なし",
+   "means": "本線どおり。所在は次の出港の公表で確かめる"
+  }
+ ],
+ "confidence": "低",
+ "capability": "随伴の 055 型 2 隻と 052D 型 1 隻で垂直発射装置 288 セル。艦載機は J-15。",
+ "supersedes": "2026-12-09-cn16-unreported"
+}
