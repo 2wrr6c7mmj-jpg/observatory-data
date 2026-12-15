@@ -80,6 +80,14 @@
   "2026-12-09-ru535-return": {
    "registered_utc": "2026-12-09T00:17:46Z",
    "item_sha": "914cb0d8c6ae4130"
+  },
+  "2026-12-15-ru339-no-pacific": {
+   "registered_utc": "2026-12-15T05:02:51Z",
+   "item_sha": "6eef772cd60a7134"
+  },
+  "2026-12-15-ru339-tsushima-north": {
+   "registered_utc": "2026-12-15T05:02:51Z",
+   "item_sha": "f074ca53275d65c4"
   }
  }
 }
