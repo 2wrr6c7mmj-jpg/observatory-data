@@ -124,7 +124,7 @@
  "coverage": {
   "mod": "防衛省・内閣官房の発表を読んだ回：2020〜2026 年（防衛省の北朝鮮のページの年別の一覧と、報道発表の年別の一覧に載る発表）。2019 年以前の発表は国立国会図書館の保存（WARP）にしか無く、取りに行かない（所有者の決定、2026-12-16）",
   "cns": "それ以外の回は CNS North Korea Missile Test Database の記録から作る（1984 年〜）。日付が月までしか無い記録（1984〜1992 年の 8 件）は回にしない",
-  "fill": "防衛省の発表がある回でも、発表に無い欄（発射地点の座標・方位・弾種・成否）は同じ発射の CNS の値で補い、出どころを cns にする。発の組み方は、同じ日（なければ前後 1 日）の回の中で時刻が 30 分以内の近い順",
+  "fill": "防衛省の発表がある回でも、発表に無い欄（発射地点の座標・方位・弾種・最高高度・飛距離・成否）は同じ発射の CNS の値で補い、出どころを cns にする。発の組み方は、同じ日（なければ前後 1 日）の回の中で時刻が 30 分以内の近い順",
   "cns_source": "CNS North Korea Missile Test Database（James Martin Center for Nonproliferation Studies が Nuclear Threat Initiative のために作成）。日本時間の時刻・方位・日本語の名前は nk-missile-tests（Apache License 2.0）の整理による"
  }
 }

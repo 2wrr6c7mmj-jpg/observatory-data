@@ -141,7 +141,7 @@ def match_rows(rows: list[dict], cns: list[dict]) -> list[tuple[dict, dict | Non
 
 
 def fill_from_cns(row: dict, c: dict, sites: dict) -> None:
-    """防衛省の発に無い欄だけを CNS で補う（出どころ cns）。"""
+    """防衛省の発に無い欄（弾種・発射地点・方位・最高高度・飛距離・成否）だけを CNS で補う（出どころ cns）。"""
     if c.get("missile") and row["missile"]["key"] is None:
         row["missile"] = {"key": c["missile"], "id_basis": "cns"}
     site = sites.get(c.get("facility") or "")
@@ -149,6 +149,9 @@ def fill_from_cns(row: dict, c: dict, sites: dict) -> None:
         row["site"].update({"key": site["key"], "lat": site["lat"], "lon": site["lon"], "basis": "cns"})
     if c.get("bearing_deg") is not None and row["bearing_deg"]["v"] is None:
         row["bearing_deg"] = {"v": c["bearing_deg"] % 360, "basis": "cns"}
+    for f in ("apogee_km", "range_km"):
+        if row[f]["v"] is None and c.get(f) is not None:
+            row[f] = {"v": c[f], "basis": "cns", "qual": None}
     if row["outcome"] is None and c.get("outcome"):
         row["outcome"] = c["outcome"]
 
