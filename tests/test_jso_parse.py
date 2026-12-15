@@ -104,6 +104,7 @@ class TwoPassages(unittest.TestCase):
         # passages told in earlier releases ("なお、…確認している", 2013/p20130725) stays one sighting
         self.assertEqual([(s["strait"], s["heading_jp"]) for s in r["sightings"]],
                          [("tsushima", "南西進"), ("tsushima", "南西進"), ("tsushima", "北上")])
+        self.assertEqual([s["strait_inferred"] for s in r["sightings"]], [1, 0, 0])  # the position is no stated passage
 
 
     def test_the_same_waters_after_a_position_are_no_strait(self):
@@ -163,7 +164,8 @@ class Fixes(unittest.TestCase):
 
     def test_split(self):
         self.write([{"release_id": "r", "seq": [2], "reason": "x", "split": [
-            {"observed_date": "2025-12-28", "observed_date_end": "2025-12-30", "strait": "miyako", "heading_jp": "北西進",
+            {"sighting_id": 1000001, "observed_date": "2025-12-28", "observed_date_end": "2025-12-30", "strait": "miyako",
+             "heading_jp": "北西進",
              "heading_deg": 315, "strait_dir": "NW", "waters_from": "太平洋", "waters_to": "東シナ海"},
             {"observed_date": "2025-12-30", "strait": "tsushima", "heading_jp": "北東進", "heading_deg": 45,
              "strait_dir": "NE", "waters_from": "東シナ海", "waters_to": "日本海"}]}])
@@ -176,6 +178,7 @@ class Fixes(unittest.TestCase):
             (3, "2025-12-30", None, "tsushima", "東シナ海", "日本海", "old", "対馬", "s"),
             (4, "2025-12-31", None, None, None, None, None, None, "s")])
         self.assertEqual(rows[2][0], 2)  # the last passage keeps the row (and its link to the earlier release)
+        self.assertEqual(rows[1][0], 1000001)  # the new row has the id fixes.json gives it, whatever the database holds
         units = self.con.execute("SELECT s.seq, u.hull_no FROM sighting_units u JOIN sightings s USING(sighting_id) "
                                  "ORDER BY s.seq").fetchall()
         self.assertEqual(units, [(1, "535"), (2, "535"), (3, "535"), (4, "535")])
@@ -184,9 +187,18 @@ class Fixes(unittest.TestCase):
         self.write([{"release_id": "r", "seq": [2], "reason": "x", "split": [{"strait": "miyako"}]}])
         with self.assertRaises(ValueError):  # one part is no split
             update.apply_fixes(self.con, self.fixes)
-        self.write([{"release_id": "r", "seq": [2], "reason": "x", "split": [{"strait": "miyako"}, {"colour": "x"}]}])
+        self.write([{"release_id": "r", "seq": [2], "reason": "x", "split": [{"sighting_id": 1000001, "strait": "miyako"},
+                                                                              {"colour": "x"}]}])
         with self.assertRaises(ValueError):  # not a column
             update.apply_fixes(self.con, self.fixes)
+        for sid in (None, 5, 1):  # no id, an id below SPLIT_ID_MIN, an id in use
+            part = {"strait": "miyako"} if sid is None else {"sighting_id": sid, "strait": "miyako"}
+            if sid == 1:
+                self.con.execute("UPDATE sightings SET sighting_id=1000001 WHERE seq=1")
+                part["sighting_id"] = 1000001
+            self.write([{"release_id": "r", "seq": [2], "reason": "x", "split": [part, {"strait": "tsushima"}]}])
+            with self.assertRaises(ValueError):
+                update.apply_fixes(self.con, self.fixes)
 
 
 class Repository(unittest.TestCase):
@@ -197,6 +209,8 @@ class Repository(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.con = sqlite3.connect(update.working_db(Path(cls.tmp.name) / "jso.sqlite"))
+        from jso import build
+        cls.passages, _, cls.pairs = build.compute(cls.con.cursor())
 
     @classmethod
     def tearDownClass(cls):
@@ -209,8 +223,7 @@ class Repository(unittest.TestCase):
 
     def test_the_waters_of_each_passage(self):
         sides = {s["strait_key"]: {s["side_a"].split("(")[0], s["side_b"].split("(")[0]} for s in jp.STRAITS}
-        # tsugaru approaches that turned back before the strait (no passage; see the PR of 2026-12-16)
-        known = {"2022/p20221003_03", "2022/p20221031_04", "2026/p20260330_02"}
+        known = set()
         bad = []
         for k, seq, st, wf, wt in self.con.execute(
                 "SELECT s.release_id, s.seq, s.strait, s.waters_from, s.waters_to FROM sightings s JOIN releases r "
@@ -219,6 +232,37 @@ class Repository(unittest.TestCase):
             if k not in known and (any(w.split("(")[0] not in sides[st] for w in ws) or (len(ws) == 2 and ws[0] == ws[1])):
                 bad.append((k, seq, st, wf, wt))
         self.assertEqual(bad, [])
+
+    def test_turning_back_before_the_strait_is_no_passage(self):
+        # "津軽海峡へ向け北東進し、龍飛岬の西約20kmの海域において反転後、南西進して日本海へ" (審査 #265)
+        for k in ("2022/p20221003_03", "2022/p20221031_04", "2026/p20260330_02"):
+            self.assertEqual(self.rows(k), [], k)
+            self.assertEqual([p for p in self.passages if p["release_id"] == k], [], k)
+
+    def test_the_passages_of_a_sentence_in_the_order_written(self):
+        from jso import build
+        rows = lambda k: [(p["strait"], p["dir"]) for p in sorted(self.passages, key=build.by_order) if p["release_id"] == k]
+        self.assertEqual(rows("2021/p20210405_01"), [("miyako", "S"), ("miyako", "N")])  # 南下, 同日 北上
+        self.assertEqual(rows("2019/p20190416_01"), [("miyako", "SE"), ("miyako", "NW")])
+        self.assertEqual(rows("2022/p20220322_01"), [("tsushima", "S"), ("tsushima", "N")])
+        self.assertEqual(rows("2020/p20200619_01")[:2], [("miyako", "N"), ("tsushima", "NE")])  # then 548 on 6/19
+        self.assertEqual([p["order"] for p in self.passages], list(range(len(self.passages))))  # written in that order
+
+    def test_a_same_day_return_through_the_strait(self):
+        pairs = [(p["method"], p["days_away"]) for p in self.pairs
+                 if p["out_release"] == p["in_release"] == "2021/p20210405_01"]
+        self.assertEqual(pairs, [("hull-match", 0)])
+
+    def test_no_deployment_from_a_passage_and_its_return_read_backwards(self):
+        # with the 北上 before the 南下 of the same day, 530 seemed out from 2019-04-15 to 2021-11-19 (審査 #265)
+        import datetime as dt
+        from estimates import history
+        done, _ = history.deployments({"530"}, "CN", {"passages": self.passages}, dt.date(2026, 12, 16))
+        d = next(x for x in done if x["out_date"] == "2019-04-15")
+        self.assertEqual((d["ret"]["method"], d["ret"].get("date")), ("published", "2019-04-15"))
+        done, _ = history.deployments({"549"}, "CN", {"passages": self.passages}, dt.date(2026, 12, 16))
+        d = next(x for x in done if x["out_date"] == "2021-04-04")
+        self.assertEqual(d["ret"].get("date"), "2021-04-04")
 
     def test_the_rows_of_the_review(self):
         self.assertEqual(self.rows("2026/p20260105_02"), [("2025-12-28", "2025-12-30", "miyako", "太平洋", "東シナ海"),

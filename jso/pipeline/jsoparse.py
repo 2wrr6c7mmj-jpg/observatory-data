@@ -538,7 +538,9 @@ def parse_release(release_id, pub_date, text, domain_hint=None, nation_hint=None
             # prefer the heading attached to the strait phrase ("…の間の海域を南東進")
             st_info = None
             for st in ([STRAIT_BY_KEY[hint]] if hint else []) + STRAITS:
-                sm = st["_rx"].search(sent)
+                # a position ("下対馬の西南西約65kmの海域を北東進") names the place, not the way: the strait is then
+                # inferred from the position below (infer_strait), as for the other first position reports
+                sm = next((x for x in st["_rx"].finditer(sent) if not _POSITION_AFTER.match(sent[x.end():])), None)
                 if not sm and hint and st is STRAIT_BY_KEY[hint]:
                     sm = re.search(r"同海域を", sent)  # the strait of the clause before (split_passages)
                 if sm:
@@ -546,7 +548,7 @@ def parse_release(release_id, pub_date, text, domain_hint=None, nation_hint=None
                     hm2 = HEADING_RX.search(after)
                     if hm2:
                         heading_jp = hm2.group(1); heading_deg = HEADING_DEG[heading_jp]
-                    st_info = parse_strait(sent, heading_deg, only=st if hint else None)
+                    st_info = parse_strait(sent, heading_deg, only=st)
                     # if several dates precede the strait phrase, take the one nearest before it
                     pre = sent[:sm.start()]
                     dm = list(re.finditer(r"(?:(?:令和|平成)(?:\d{1,2}|元)年)?(?:\d{1,2}月)?\d{1,2}日" + WEEKDAY + r"(?:から(?:同月|\d{1,2}月)?\d{1,2}日" + WEEKDAY + r")?(?:にかけて|に|、)?", pre))

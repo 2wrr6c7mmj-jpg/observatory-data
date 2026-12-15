@@ -319,6 +319,7 @@ def apply(con: sqlite3.Connection, records: list[dict]) -> list[str]:
 
 
 SPLIT_KEEP = ("release_id", "unit_count", "sentence")  # what the new rows of a split take from the row they come from
+SPLIT_ID_MIN = 1_000_000  # ids of the rows a split adds (fixes.json), far above the ids of the parsed releases
 
 
 def apply_fixes(con: sqlite3.Connection, path: Path | None = None) -> int:
@@ -330,7 +331,10 @@ def apply_fixes(con: sqlite3.Connection, path: Path | None = None) -> int:
     split   the named sighting (one seq) told two or more strait passages in one sentence (審査 2026-12): it becomes
             len(split) sightings, one per passage in the order written. Each part gives the columns it sets. The last
             part stays the row itself (its id, its position report and its "同一である" link, which belong to the
-            last passage of the sentence); the others are new rows with the units, unit count and sentence of the row.
+            last passage of the sentence); the others are new rows with the units, unit count and sentence of the row,
+            under the fixed sighting_id each of them gives (SPLIT_ID_MIN or more), so that a row keeps its id when
+            updates.jsonl grows (transits/build.py links passages by id). The order of the rows is their seq, not
+            their id (jso.build.text_order).
             The sightings after it move down (seq + parts - 1). Units and set fixes are applied first, then splits."""
     path = path or FIXES
     if not path.exists():
@@ -366,9 +370,16 @@ def apply_fixes(con: sqlite3.Connection, path: Path | None = None) -> int:
             k, parts = f["release_id"], f["split"]
             if len(f["seq"]) != 1 or len(parts) < 2:
                 raise ValueError(f"fixes.json: split of {k} {f['seq']}: one seq and two or more parts")
-            bad = sorted({c for p in parts for c in p if c not in cols or c in ("sighting_id", "release_id", "seq")})
+            bad = sorted({c for p in parts for c in p if c not in cols or c in ("release_id", "seq")}
+                         | {c for c in parts[-1] if c == "sighting_id"})
             if bad:
                 raise ValueError(f"fixes.json: split of {k} {f['seq']}: not columns to set: {bad}")
+            ids = [p.get("sighting_id") for p in parts[:-1]]
+            if not all(isinstance(i, int) and i >= SPLIT_ID_MIN for i in ids) or len(set(ids)) < len(ids) or \
+                    con.execute(f"SELECT count(*) FROM sightings WHERE sighting_id IN ({','.join('?' * len(ids))})",
+                                ids).fetchone()[0]:
+                raise ValueError(f"fixes.json: split of {k} {f['seq']}: each new part needs its own sighting_id >= "
+                                 f"{SPLIT_ID_MIN}")
             seq = f["seq"][0]
             sid = sighting(k, seq)
             con.execute("UPDATE sightings SET seq = seq + ? WHERE release_id=? AND seq>?", (len(parts) - 1, k, seq))
@@ -376,7 +387,7 @@ def apply_fixes(con: sqlite3.Connection, path: Path | None = None) -> int:
             units = con.execute("SELECT nation,kind,class_jp,class_key,hull_no,name,count FROM sighting_units "
                                 "WHERE sighting_id=? ORDER BY id", (sid,)).fetchall()
             for i, p in enumerate(parts[:-1]):
-                row = {c: (keep[c] if c in SPLIT_KEEP else None) for c in cols if c != "sighting_id"}
+                row = {c: (keep[c] if c in SPLIT_KEEP else None) for c in cols}
                 row.update(p, seq=seq + i, strait_inferred=p.get("strait_inferred", 0))
                 new = _insert(con, "sightings", row).lastrowid
                 for u in units:

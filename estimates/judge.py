@@ -74,6 +74,12 @@ SETTLED = ("hit", "miss", "void")
 D = dt.date.fromisoformat
 
 
+def _by_order(p: dict) -> tuple:
+    """Day, then the order the releases tell the passages in (jso.build.by_order)."""
+    from jso import build
+    return build.by_order(p)
+
+
 def sea(name: str | None) -> str:
     return (name or "").split("(")[0].strip()
 
@@ -315,7 +321,7 @@ def transit_matches(c: dict, nation: str, passages: list[dict], classes=None) ->
         if c.get("toward") and sea(p.get("waters_to")) != c["toward"]:
             continue
         out.append(p)
-    return sorted(out, key=lambda p: (p["date"], p["sighting_id"]))
+    return sorted(out, key=_by_order)
 
 
 def passage_evidence(p: dict) -> dict:
