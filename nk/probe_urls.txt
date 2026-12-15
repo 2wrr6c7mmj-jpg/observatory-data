@@ -13,3 +13,16 @@ https://www.mod.go.jp/j/press/news/2024/04/02b.html
 # 2026-09-20 の発表の URL を拾うための一覧
 https://www.mod.go.jp/j/surround/northKorea/index.html
 https://www.mod.go.jp/j/press/news/index.html
+# 2026-09-20（同じ日に 2 度の発射。速報・落下推定・続報・続報（2発目））
+https://www.mod.go.jp/j/press/news/2026/09/20b.html
+https://www.mod.go.jp/j/press/news/2026/09/20c.html
+https://www.mod.go.jp/j/press/news/2026/09/20e.html
+https://www.mod.go.jp/j/press/news/2026/09/20f.html
+https://www.mod.go.jp/j/press/news/2026/09/20i.html
+# 2026-12-10 の速報と落下推定（版の束ねの試験用）
+https://www.mod.go.jp/j/press/news/2026/12/10b.html
+https://www.mod.go.jp/j/press/news/2026/12/10c.html
+# 過去の年の一覧（形の確かめ）
+https://www.mod.go.jp/j/surround/northKorea/2025.html
+https://www.mod.go.jp/j/surround/northKorea/2024.html
+https://www.mod.go.jp/j/surround/northKorea/2019.html
