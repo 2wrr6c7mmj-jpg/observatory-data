@@ -12,6 +12,12 @@
 - 取ったままのバイト列を置く。中身は直さない。
 - robots.txt で拒まれた・確かめられなかった・ボット対策のページが返った時は、
   そこで止めて残りも取らない（回り込まない）。終了コードは 1。
+- ボット対策のページの判定は collectors.polite.is_challenge。ただし mod.go.jp は、ふつうの本文
+  （HTTP 200、cf-mitigated 無し）にも Cloudflare の計測スクリプト
+  （/cdn-cgi/challenge-platform/scripts/jsd/main.js）を差し込んで返し、polite の目印
+  「/cdn-cgi/challenge-platform/」に当たる（2026-12-15 の probe で確かめた）。当たった目印が
+  この差し込みだけの時に限り、本文として受け取る（jsd_only）。ほかの目印・403/429/503・
+  cf-mitigated が 1 つでもあれば、polite と同じく止まる。
 標準ライブラリだけで動く。
 """
 from __future__ import annotations
@@ -54,6 +60,35 @@ def file_name(url: str) -> str:
     return name
 
 
+JSD_MARK = "/cdn-cgi/challenge-platform/"
+JSD_PATH = "/cdn-cgi/challenge-platform/scripts/jsd/"
+
+
+def jsd_only(resp: polite.Response) -> bool:
+    """polite が挑戦ページと見た応答が、実は本文に計測スクリプトが差し込まれただけか。
+
+    HTTP 200・cf-mitigated 無しで、polite の目印のうち当たったのが
+    「/cdn-cgi/challenge-platform/」だけ、しかもその出現がすべて scripts/jsd/ への参照の時だけ True。
+    """
+    if resp.status != 200 or resp.headers.get("cf-mitigated"):
+        return False
+    low = resp.body[:30000].decode("utf-8", errors="replace").lower()
+    hits = [m for m in polite.CHALLENGE_MARKERS if m in low]
+    if hits != [JSD_MARK]:
+        return False
+    return low.count(JSD_MARK) == low.count(JSD_PATH)
+
+
+def fetch(url: str, getter=None) -> polite.Response:
+    """robots.txt を確かめてから 1 回読む。ボット対策のページなら polite.Challenge。"""
+    getter = getter or polite.raw_get
+    polite.require_allowed(url, UA, getter)
+    resp = getter(url, UA, 30, None, 20_000_000)
+    if polite.is_challenge(resp) and not jsd_only(resp):
+        polite.check_challenge(resp)
+    return resp
+
+
 def _note(kind: str, title: str, msg: str) -> None:
     print(f"::{kind} title={title}::{msg}", flush=True)
 
@@ -79,7 +114,7 @@ def run(urls: list[str], out: Path, getter=None, sleep=time.sleep,
             sleep(SLEEP_SECONDS)
         fetched += 1
         try:
-            resp = polite.get(url, UA, getter=getter)
+            resp = fetch(url, getter)
         except polite.SourceBlocked as e:
             _note("error", "nk-probe blocked", f"{url}: {e}（ここで止める）")
             code = 1
