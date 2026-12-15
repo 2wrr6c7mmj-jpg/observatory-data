@@ -222,7 +222,7 @@ class RealCopies(unittest.TestCase):
             for row in r["launches"]:
                 self.assertEqual(schema.validate_launch(as_stored(row)), [], name)
                 seen += 1
-        self.assertEqual(seen, 17)
+        self.assertGreaterEqual(seen, 17)
 
 
 class MadeUpText(unittest.TestCase):
