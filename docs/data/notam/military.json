@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T17:21:51Z",
+ "generated_utc": "2026-12-15T19:08:55Z",
  "snapshot": "snapshot-cd3281799dd67406.json",
  "items": [
   {
@@ -40013,8 +40013,8 @@
     "start_utc": "2026-12-15T18:00:00Z",
     "end_utc": "2026-12-16T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
-    "basis": "period",
+    "status": "active",
+    "basis": "activity-period",
     "periods": [
      {
       "start_utc": "2026-12-15T18:00:00Z",
@@ -40126,7 +40126,7 @@
     "start_utc": "2026-12-15T18:00:00Z",
     "end_utc": "2026-12-16T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "periods": [
      {
@@ -80416,7 +80416,7 @@
     "start_utc": "2026-12-15T19:00:00Z",
     "end_utc": "2026-12-19T04:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DAILY 1900-0400"
    },
