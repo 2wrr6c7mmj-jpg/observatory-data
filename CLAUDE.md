@@ -34,6 +34,18 @@
 - 艦種の重み（`ship_classes.json`）を見直すときは、版名（例：est-1b-YYYYMM）を付けて別の PR にする。
 - 生データ（npz）は main に入れない。Esri の画像は目で見るだけで、保存・公開しない。
 
+## 見積もり（`estimates/`）
+- 艦の群ごとに 1 件、`estimates/items/<id>.json` を第 2 版（`schema: 2`）で書く。欄と判定の規則は `docs/data/estimates/meta.json`。形は `python -m estimates.judge check --base origin/main` が確かめる。
+- 中身は 3 段：最も可能性の高い行動（`likely`）、最も危険な行動（`dangerous`）、見るもの（`indicators`）。
+- 書く前に統幕の最新の公表まで読む（`data_cutoff`）。すでに決着した行動は書かず、次の行動を書く。
+- 先に基準率を数える（`docs/data/jso/passages.json`・`round_trips.csv`、`docs/data/estimates/tracks.json` の `base_rates`）。確率 `p` は基準率から始め、動かしたら「何で・どちらへ」を `reasoning` に書く。本線は基準率の多い側に置く。
+- 危険側にも `p` を付ける。例数を数えてから書く。その艦・その海域の具体の行動で書く。
+- 行動は、統幕の公表か衛星の数で確かめられる形で書く（「戻る」ではなく「○○海峡を北上する公表が出る」）。同じ出来事の表と裏を両方書くときは、判定条件は片方だけに付ける。
+- 判定条件の始まり（`from`）は書いた日の翌日にし、その日のうちに main に入れる。登録が `from` 以降にずれると、その行動は判定不能になる。
+- 根拠ごとに情報源の評価（`rating`、A〜F と 1〜6）を付ける。統幕の公表は A2。`confidence` は根拠の強さ（例数・出典の質）だけを表し、起きやすさは `p` で表す。
+- 文は短く言い切る。意図は書かず、行動と能力を書く。
+- 同じ群の判定待ちの件は `supersedes`（id か id の配列）で置き換える。main にある件と台帳（`ledger.json`）は書き換えない。
+
 ## 報道のまとめ（`briefing/`）
 - 手順・選び方・調声は `briefing/EDITOR.md` に従う。
 - 毎朝 06:00（日本時間）に公開する。重みは 中国 → 台湾 → 北朝鮮 → ロシア（ウクライナ情勢を除く）→ その他。

@@ -1,0 +1,143 @@
+{
+ "schema": 2,
+ "id": "2026-12-16-ru535",
+ "created": "2026-12-16T01:20:00+09:00",
+ "data_cutoff": "2026-12-14",
+ "trigger": [
+  "2026/p20261028_02",
+  "2026/p20261102_02"
+ ],
+ "nation": "RU",
+ "hulls": [
+  "535"
+ ],
+ "title": "ロシア情報収集艦 535　2/15 までの行動",
+ "situation": "10/27〜28 に対馬海峡を南下し、久米島の北西〜西の接続水域で遊弋した後、10/31 に沖縄本島と宮古島の間から太平洋へ出た。南下から 50 日、太平洋へ出てから 46 日、公表がない。",
+ "coas": [
+  {
+   "key": "a",
+   "role": "likely",
+   "label": "2/15 までに南西諸島を北上して東シナ海へ入る公表が出る",
+   "p": 0.85,
+   "reasoning": "対馬海峡を南下して太平洋へ出た同艦の長い展開 5 例は、南下から南西諸島の北上まで 88〜110 日（2022 年 102 日、2022〜23 年 110 日、2024 年 101 日、2024〜25 年 90 日、2025 年 88 日）。今回に当てると 1/23〜2/14。16〜19 日で戻った短い 2 例の型は、50 日たった今回には当たらない。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "535"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "東シナ海",
+    "from": "2026-12-17",
+    "to": "2027-02-15"
+   }
+  },
+  {
+   "key": "b",
+   "role": "dangerous",
+   "label": "戻りの際に南西諸島の接続水域で遊弋する公表が出る",
+   "p": 0.3,
+   "reasoning": "2025 年以降の同艦の南西諸島の通過 8 回のうち、遊弋が公表されたのは 2 回（2025/2/9 大隅海峡、2026/10/31 久米島周辺）、接続水域の航行は 4 回。遊弋は自衛隊と米軍の基地・訓練海域に近い所での電波情報の収集に当たる。"
+  },
+  {
+   "key": "c",
+   "role": "other",
+   "label": "1/31 までに南西諸島を北上して東シナ海へ入る公表が出る",
+   "p": 0.4,
+   "reasoning": "長い展開 5 例のうち、1/31 に当たる 96 日までに北上したのは 2 例（88 日・90 日）。残る 3 例は 101〜110 日で、今回に当てると 2/5〜2/14。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "535"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "東シナ海",
+    "from": "2026-12-17",
+    "to": "2027-01-31"
+   }
+  }
+ ],
+ "basis": [
+  {
+   "text": "535 の対馬海峡の南西進（10/27〜28）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261028_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "535 の久米島周辺での遊弋と宮古島間の南進（10/30〜31）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261102_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "2025 年の展開：10/3 に対馬海峡を南下、12/30 に宮古海峡を北上（88 日）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260105_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "2024〜25 年の展開：11/11 に南下、2/9 に大隅海峡を西進（90 日、遊弋・接続水域）",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20250210_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "2024 年の展開：3/27 に南下、7/6 に宮古海峡を北上（101 日）",
+   "url": "https://www.mod.go.jp/js/pdf/2024/p20240708_05.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "2022〜23 年の展開：12/3 に南下、3/23 に宮古海峡を北上（110 日）",
+   "url": "https://www.mod.go.jp/js/pdf/2023/p20230323_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "2022 年の展開：3/29 に南下、7/9 に宮古海峡を北上（102 日）",
+   "url": "https://www.mod.go.jp/js/pdf/2022/p20220709_01.pdf",
+   "rating": "A2"
+  }
+ ],
+ "indicators": [
+  {
+   "observe": "宮古海峡・大隅海峡・与那国島の周りを北上する公表",
+   "means": "戻りが確定。続いて 1〜3 日で対馬海峡を北上する",
+   "coa": "a"
+  },
+  {
+   "observe": "北上の公表に「遊弋」「接続水域」の記載",
+   "means": "危険側の行動",
+   "coa": "b"
+  },
+  {
+   "observe": "2/15 まで公表なし",
+   "means": "過去 5 例の最長（110 日）を超える。津軽海峡・宗谷海峡からの帰投か遠方展開として作り直す"
+  }
+ ],
+ "confidence": "中",
+ "capability": "ヴィシニャ級情報収集艦。武装は自衛用で、通信・レーダーの電波を集める。",
+ "supersedes": "2026-12-09-ru535-return"
+}
