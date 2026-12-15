@@ -318,23 +318,85 @@ def apply(con: sqlite3.Connection, records: list[dict]) -> list[str]:
     return [r["release"]["release_id"] for r in parsed]
 
 
+SPLIT_KEEP = ("release_id", "unit_count", "sentence")  # what the new rows of a split take from the row they come from
+SPLIT_ID_MIN = 1_000_000  # ids of the rows a split adds (fixes.json), far above the ids of the parsed releases
+
+
 def apply_fixes(con: sqlite3.Connection, path: Path | None = None) -> int:
-    """Hand corrections of the base database (jso/source/fixes.json): the units of the named sightings are replaced.
-    transit_pairs and vessels are rebuilt. Returns the number of sightings changed."""
+    """Hand corrections of the base database (jso/source/fixes.json). transit_pairs and vessels are rebuilt.
+    Returns the number of sightings changed.
+
+    units   the units of the named sightings are replaced.
+    set     columns of the named sightings set to the values given (a misread day, e.g. "同月8日").
+    split   the named sighting (one seq) told two or more strait passages in one sentence (審査 2026-12): it becomes
+            len(split) sightings, one per passage in the order written. Each part gives the columns it sets. The last
+            part stays the row itself (its id, its position report and its "同一である" link, which belong to the
+            last passage of the sentence); the others are new rows with the units, unit count and sentence of the row,
+            under the fixed sighting_id each of them gives (SPLIT_ID_MIN or more), so that a row keeps its id when
+            updates.jsonl grows (transits/build.py links passages by id). The order of the rows is their seq, not
+            their id (jso.build.text_order).
+            The sightings after it move down (seq + parts - 1). Units and set fixes are applied first, then splits."""
     path = path or FIXES
     if not path.exists():
         return 0
+    fixes = json.loads(path.read_text(encoding="utf-8")).get("fixes", [])
+    cols = [r[1] for r in con.execute("PRAGMA table_info(sightings)")]
     n = 0
+
+    def sighting(k, seq):
+        row = con.execute("SELECT sighting_id FROM sightings WHERE release_id=? AND seq=?", (k, seq)).fetchone()
+        if not row:
+            raise ValueError(f"fixes.json: {k} has no sighting {seq}")
+        return row[0]
     with con:
-        for f in json.loads(path.read_text(encoding="utf-8")).get("fixes", []):
+        for f in fixes:
+            if "units" not in f and "set" not in f:
+                continue
+            bad = sorted(c for c in f.get("set", {}) if c not in cols or c in ("sighting_id", "release_id", "seq"))
+            if bad:
+                raise ValueError(f"fixes.json: set of {f['release_id']} {f['seq']}: not columns to set: {bad}")
             for seq in f["seq"]:
-                row = con.execute("SELECT sighting_id FROM sightings WHERE release_id=? AND seq=?", (f["release_id"], seq)).fetchone()
-                if not row:
-                    raise ValueError(f"fixes.json: {f['release_id']} has no sighting {seq}")
-                con.execute("DELETE FROM sighting_units WHERE sighting_id=?", row)
-                for u in f["units"]:
-                    _insert(con, "sighting_units", dict(u, sighting_id=row[0]))
+                sid = sighting(f["release_id"], seq)
+                if "units" in f:
+                    con.execute("DELETE FROM sighting_units WHERE sighting_id=?", (sid,))
+                    for u in f["units"]:
+                        _insert(con, "sighting_units", dict(u, sighting_id=sid))
+                if f.get("set"):
+                    con.execute(f"UPDATE sightings SET {','.join(c + '=?' for c in f['set'])} WHERE sighting_id=?",
+                                [*f["set"].values(), sid])
                 n += 1
+        splits = [f for f in fixes if "split" in f]
+        for f in sorted(splits, key=lambda f: (f["release_id"], -f["seq"][0])):
+            k, parts = f["release_id"], f["split"]
+            if len(f["seq"]) != 1 or len(parts) < 2:
+                raise ValueError(f"fixes.json: split of {k} {f['seq']}: one seq and two or more parts")
+            bad = sorted({c for p in parts for c in p if c not in cols or c in ("release_id", "seq")}
+                         | {c for c in parts[-1] if c == "sighting_id"})
+            if bad:
+                raise ValueError(f"fixes.json: split of {k} {f['seq']}: not columns to set: {bad}")
+            ids = [p.get("sighting_id") for p in parts[:-1]]
+            if not all(isinstance(i, int) and i >= SPLIT_ID_MIN for i in ids) or len(set(ids)) < len(ids) or \
+                    con.execute(f"SELECT count(*) FROM sightings WHERE sighting_id IN ({','.join('?' * len(ids))})",
+                                ids).fetchone()[0]:
+                raise ValueError(f"fixes.json: split of {k} {f['seq']}: each new part needs its own sighting_id >= "
+                                 f"{SPLIT_ID_MIN}")
+            seq = f["seq"][0]
+            sid = sighting(k, seq)
+            con.execute("UPDATE sightings SET seq = seq + ? WHERE release_id=? AND seq>?", (len(parts) - 1, k, seq))
+            keep = dict(zip(cols, con.execute(f"SELECT {','.join(cols)} FROM sightings WHERE sighting_id=?", (sid,)).fetchone()))
+            units = con.execute("SELECT nation,kind,class_jp,class_key,hull_no,name,count FROM sighting_units "
+                                "WHERE sighting_id=? ORDER BY id", (sid,)).fetchall()
+            for i, p in enumerate(parts[:-1]):
+                row = {c: (keep[c] if c in SPLIT_KEEP else None) for c in cols}
+                row.update(p, seq=seq + i, strait_inferred=p.get("strait_inferred", 0))
+                new = _insert(con, "sightings", row).lastrowid
+                for u in units:
+                    _insert(con, "sighting_units", dict(zip(("nation", "kind", "class_jp", "class_key", "hull_no", "name",
+                                                             "count"), u), sighting_id=new))
+            last = dict(parts[-1], seq=seq + len(parts) - 1)
+            con.execute(f"UPDATE sightings SET {','.join(c + '=?' for c in last)} WHERE sighting_id=?",
+                        [*last.values(), sid])
+            n += 1
         if n:
             for stmt in post_load_statements():
                 con.execute(stmt)

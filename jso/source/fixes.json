@@ -1,15 +1,1701 @@
 {
- "note": "手作業の基のデータベース（jso.sqlite）の読み違いの訂正。jso.update.working_db が updates.jsonl を足した後に当てる（jso.sqlite そのものは書き換えない）。units は、その事象の艦の並びをそっくり置き換える。理由と、確かめた本文の箇所を reason に書く。",
+ "note": "手作業の基のデータベース（jso.sqlite）の読み違いの訂正。jso.update.working_db が updates.jsonl を足した後に当てる（jso.sqlite そのものは書き換えない）。units はその事象の艦の並びをそっくり置き換え、set は書いた欄だけを直す。split は 1 つの文に書かれた 2 つ以上の通過を、書かれた順の行に分ける（最後の部分が元の行のまま残り、前の部分が新しい行になる。jso.update.apply_fixes）。理由と、確かめた本文の箇所を reason に書く。前提：jso.sqlite の (release_id, seq) が今のままであること。jso.sqlite を新しい読み取りで作り直すと、split と set が二重に当たる（作り直したら、ここの該当する訂正を外す）。split で足す行の sighting_id は各部分に固定で書く（1000001 から）。updates.jsonl が増えても同じ行が同じ id を持つ",
  "fixes": [
   {
    "release_id": "2026/p20260810_03",
-   "seq": [3, 4],
+   "seq": [
+    3,
+    4
+   ],
    "units": [
-    {"nation": "RU", "kind": "ship", "class_jp": "タランタルⅢ級ミサイル護衛哨戒艇", "class_key": "タランタル3", "hull_no": "921", "name": null, "count": 1},
-    {"nation": "RU", "kind": "ship", "class_jp": "タランタルⅢ級ミサイル護衛哨戒艇", "class_key": "タランタル3", "hull_no": "924", "name": null, "count": 1},
-    {"nation": "RU", "kind": "ship", "class_jp": "アムガ級ミサイル補給艦", "class_key": "アムガ", "hull_no": null, "name": null, "count": 1}
+    {
+     "nation": "RU",
+     "kind": "ship",
+     "class_jp": "タランタルⅢ級ミサイル護衛哨戒艇",
+     "class_key": "タランタル3",
+     "hull_no": "921",
+     "name": null,
+     "count": 1
+    },
+    {
+     "nation": "RU",
+     "kind": "ship",
+     "class_jp": "タランタルⅢ級ミサイル護衛哨戒艇",
+     "class_key": "タランタル3",
+     "hull_no": "924",
+     "name": null,
+     "count": 1
+    },
+    {
+     "nation": "RU",
+     "kind": "ship",
+     "class_jp": "アムガ級ミサイル補給艦",
+     "class_key": "アムガ",
+     "hull_no": null,
+     "name": null,
+     "count": 1
+    }
    ],
    "reason": "本文の 2 段落目「タランタルⅢ級ミサイル護衛哨戒艇２隻（艦番号「９２１」「９２４」）及びアムガ級ミサイル補給艦の計３隻」。基のデータベースは 1 段落目の 916・946 と、艦級の無い「ミサイル補給艦」になっていた（1部 審査、2026-12）"
+  },
+  {
+   "release_id": "2018/p20180130_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000001,
+     "observed_date": "2018-01-29",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2018-01-29",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、29日（月）に当該艦艇は対馬海峡を北上、一時的に日本海に進出したが、同日中に対馬海峡を南下し、東シナ海に向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2018/p20180228_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000002,
+     "observed_date": "2018-02-26",
+     "observed_date_end": "2018-02-28",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2018-02-28",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、28日（水）に対馬海峡を南下し、東シナ海に向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2018/p20180830_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000003,
+     "observed_date": "2018-08-28",
+     "observed_date_end": "2018-08-29",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2018-08-29",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、29日（水）に対馬海峡を南下し、東シナ海に向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2018/p20181030_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000004,
+     "observed_date": "2018-10-28",
+     "observed_date_end": "2018-10-29",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2018-10-29",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、29日（月）に対馬海峡を南下し、東シナ海に向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2018/p20181127_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000005,
+     "observed_date": "2018-11-25",
+     "observed_date_end": "2018-11-26",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2018-11-26",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、26日（月）に対馬海峡を南下し、東シナ海に向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2018/p20181228_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000006,
+     "observed_date": "2018-12-26",
+     "observed_date_end": "2018-12-27",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2018-12-27",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、27日（木）に対馬海峡を南下し、東シナ海に向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2019/p20190416_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000007,
+     "observed_date": "2019-04-15",
+     "heading_jp": "南東進",
+     "heading_deg": 135,
+     "strait": "miyako",
+     "strait_dir": "SE",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2019-04-15",
+     "observed_date_end": null,
+     "heading_jp": "北西進",
+     "heading_deg": 315,
+     "strait": "miyako",
+     "strait_dir": "NW",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は沖縄本島と宮古島の間の海域を南東進し、一時的に太平洋に進出したが、同日に沖縄本島と宮古島の間の海域を北西進し、東シナ海に向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2019/p20190530_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000008,
+     "observed_date": "2019-05-26",
+     "observed_date_end": "2019-05-30",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2019-05-30",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は沖縄本島と宮古島の間の海域を南下し、一時的に太平洋に進出したが、5月30日（木）に沖縄本島と宮古島の間の海域を北上し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2019/p20190611_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000009,
+     "observed_date": "2019-06-03",
+     "observed_date_end": "2019-06-08",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2019-06-08",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が沖縄本島と宮古島の間の海域を南下し、北大東島及び南大東島周辺海域を航行した後、沖縄本島と宮古島の間の海域を往復航行、6月8日（土）に同海域を北上し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2019/p20190724_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000010,
+     "observed_date": "2019-07-22",
+     "observed_date_end": "2019-07-23",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2019-07-23",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇が対馬海峡を北上し、一時的に日本海へ進出したが、23日（火）に対馬海峡を南下し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2019/p20191202_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000011,
+     "observed_date": "2019-11-28",
+     "observed_date_end": "2019-11-29",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2019-11-29",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、29日（金）に対馬海峡を南下し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2019/p20191228_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000012,
+     "observed_date": "2019-12-26",
+     "observed_date_end": "2019-12-27",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2019-12-27",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、27日（金）に対馬海峡を南下し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20200326_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000013,
+     "observed_date": "2020-03-24",
+     "observed_date_end": "2020-03-25",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2020-03-25",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、25日（水）に対馬海峡を南下し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20200619_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000014,
+     "observed_date": "2020-06-17",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2020-06-17",
+     "observed_date_end": null,
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が沖縄本島と宮古島の間の海域を北上した後、対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」は 2 つの通過（miyako 太平洋→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20200623_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000015,
+     "observed_date": "2020-06-21",
+     "observed_date_end": "2020-06-23",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2020-06-23",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、23日（火）に対馬海峡を南下し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20200629_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000016,
+     "observed_date": "2020-06-26",
+     "observed_date_end": "2020-06-28",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2020-06-28",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は沖縄本島と宮古島の間の海域を南下し、一時的に太平洋に進出したが、28日（日）に沖縄本島と宮古島の間の海域を北上し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20200720_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000017,
+     "observed_date": "2020-07-13",
+     "observed_date_end": "2020-07-18",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2020-07-18",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は沖縄本島と宮古島の間の海域を南下し、一時的に太平洋に進出したが、18日（土）に沖縄本島と宮古島の間の海域を北上し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20200928_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000018,
+     "observed_date": "2020-09-23",
+     "observed_date_end": "2020-09-26",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2020-09-26",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は沖縄本島と宮古島の間の海域を南下し、一時的に太平洋に進出したが、26日（土）に沖縄本島と宮古島の間の海域を北上し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20201224_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000019,
+     "observed_date": "2020-12-21",
+     "observed_date_end": "2020-12-23",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海"
+    },
+    {
+     "observed_date": "2020-12-23",
+     "observed_date_end": null,
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は対馬海峡を北上し、一時的に日本海に進出したが、23日（水）に対馬海峡を南下し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 東シナ海→日本海、tsushima 日本海→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2020/p20201228_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000020,
+     "observed_date": "2020-12-25",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2020-12-25",
+     "observed_date_end": null,
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が沖縄本島と宮古島の間の海域を北上した後、対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」は 2 つの通過（miyako 太平洋→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2021/p20210405_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000021,
+     "observed_date": "2021-04-04",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2021-04-04",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は沖縄本島と宮古島の間の海域を南下し、一時的に太平洋に進出したが、同日、沖縄本島と宮古島の間の海域を北上し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2021/p20210501_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000022,
+     "observed_date": "2021-04-30",
+     "observed_date_end": "2021-05-01",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2021-05-01",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "yonaguni_taiwan",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇は沖縄本島と宮古島の間の海域を南下し、一時的に太平洋に進出したが、5月1日（土）、台湾と与那国島の間の海域を北上し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、yonaguni_taiwan 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2021/p20210706_06",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000023,
+     "observed_date": "2021-07-04",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2021-07-04",
+     "observed_date_end": null,
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が沖縄本島と宮古島の間の海域を北上した後、対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」は 2 つの通過（miyako 太平洋→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2021/p20211130_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000024,
+     "observed_date": "2021-11-23",
+     "observed_date_end": "2021-11-27",
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2021-11-27",
+     "observed_date_end": null,
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が沖縄本島と宮古島との間の海域を北上した後、11月27日（土）に対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」は 2 つの通過（miyako 太平洋→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2022/p20220322_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000025,
+     "observed_date": "2022-03-20",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "tsushima",
+     "strait_dir": "S",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": "反転"
+    },
+    {
+     "observed_date": "2022-03-20",
+     "observed_date_end": null,
+     "heading_jp": "北上",
+     "heading_deg": 0,
+     "strait": "tsushima",
+     "strait_dir": "N",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇が対馬海峡を南下し、対馬の南西約70kmの海域において反転し、対馬海峡を北上して日本海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 日本海→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2022/p20220930_02",
+   "seq": [
+    3
+   ],
+   "set": {
+    "observed_date": "2022-09-28",
+    "observed_date_end": "2022-09-29"
+   },
+   "reason": "本文「なお、これらの艦艇は、9月4日（日）に宗谷海峡を東進した後、同月27日（火）に御蔵島（東京都）と八丈島（東京都）との間の接続水域を南西進し、さらに、同月28日（水）から29日（木）にかけて大隅海峡を西進し、中国と共同航行を行ったものと同一である。」の「同月N日」を読めず、日が前の文の日になっていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2023/p20230508_02",
+   "seq": [
+    2
+   ],
+   "set": {
+    "observed_date": "2023-05-06"
+   },
+   "reason": "本文「また、同月6日（土）午前0時頃、海上自衛隊は、礼文島の北西約40kmの海域において、同海域を北東進するレンハイ級ミサイル駆逐艦（艦番号「102」）及びジャンカイⅡ級フリゲート（艦番号「542」）の計2隻を確認した。」の「同月N日」を読めず、日が前の文の日になっていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2023/p20230508_02",
+   "seq": [
+    3
+   ],
+   "set": {
+    "observed_date": "2023-05-06"
+   },
+   "reason": "本文「その後、これらの艦艇が宗谷海峡を東進したことを確認した。」の「同月N日」を読めず、日が前の文の日になっていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2023/p20230509_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000026,
+     "observed_date": "2023-05-03",
+     "observed_date_end": "2023-05-08",
+     "heading_jp": "南下",
+     "heading_deg": 180,
+     "strait": "yonaguni_taiwan",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2023-05-08",
+     "observed_date_end": null,
+     "heading_jp": "西進",
+     "heading_deg": 270,
+     "strait": "osumi",
+     "strait_dir": "W",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が魚釣島の西約80kmの海域及び与那国島（沖縄県）と台湾との間の海域を南下した後、同月8日（月）に大隅海峡を西進し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（yonaguni_taiwan 東シナ海→太平洋、osumi 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2023/p20230515_03",
+   "seq": [
+    2
+   ],
+   "set": {
+    "observed_date": "2023-05-12",
+    "observed_date_end": "2023-05-13"
+   },
+   "reason": "本文「その後、同月12日（金）から13日（土）にかけて、当該艦艇が須美寿島と鳥島（東京都）との間の海域を西進したことを確認した。」の「同月N日」を読めず、日が前の文の日になっていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20240115_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000027,
+     "observed_date": "2024-01-13",
+     "heading_jp": "南東進",
+     "heading_deg": 135,
+     "strait": "miyako",
+     "strait_dir": "SE",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2024-01-13",
+     "observed_date_end": null,
+     "heading_jp": "北西進",
+     "heading_deg": 315,
+     "strait": "miyako",
+     "strait_dir": "NW",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、13日（土）に当該艦艇が沖縄本島と宮古島との間の海域を南東進し、太平洋へ進出した後、同日、沖縄本島と宮古島との間の海域を北西進し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20240123_03",
+   "seq": [
+    3
+   ],
+   "split": [
+    {
+     "sighting_id": 1000028,
+     "observed_date": "2024-01-22",
+     "heading_jp": "南西進",
+     "heading_deg": 225,
+     "strait": "tsushima",
+     "strait_dir": "SW",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海",
+     "activity": "反転"
+    },
+    {
+     "observed_date": "2024-01-22",
+     "observed_date_end": null,
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「また、スラバ級ミサイル巡洋艦1隻（艦番号「011」）及びドゥブナ級補給艦1隻の計2隻が、対馬海峡を南西進した後、対馬の南東約30kmの海域において反転し、対馬海峡を北東進して日本海へ向けて航行したことを確認した。」は 2 つの通過（tsushima 日本海→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20240401_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000029,
+     "observed_date": "2024-03-30",
+     "observed_date_end": "2024-04-01",
+     "heading_jp": "南東進",
+     "heading_deg": 135,
+     "strait": "miyako",
+     "strait_dir": "SE",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2024-04-01",
+     "observed_date_end": null,
+     "heading_jp": "西進",
+     "heading_deg": 270,
+     "strait": "miyako",
+     "strait_dir": "W",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇が沖縄本島と宮古島（沖縄県）との間の海域を南東進し太平洋に進出した後、4月1日（月）に同海域を西進し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20240701_03",
+   "seq": [
+    2
+   ],
+   "set": {
+    "observed_date_end": "2024-06-29"
+   },
+   "reason": "本文「その後、6月28日（金）から同月29日（土）にかけて、これらの艦艇が対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」の「同月N日」を読めず、日が前の文の日になっていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20240722_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000030,
+     "observed_date": "2024-07-19",
+     "observed_date_end": "2024-07-20",
+     "heading_jp": "北進",
+     "heading_deg": 0,
+     "strait": "yonaguni_taiwan",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2024-07-21",
+     "observed_date_end": null,
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、19日（金）から20日（土）にかけて、これらの艦艇が与那国島と台湾との間の海域を北進し、魚釣島（沖縄県）の西約70kmの海域を北東進した後、21日（日）に対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」は 2 つの通過（yonaguni_taiwan 太平洋→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20240808_01",
+   "seq": [
+    3
+   ],
+   "set": {
+    "observed_date": "2024-08-07"
+   },
+   "reason": "本文「さらに、その後、同月7日（水）に、これらの艦艇が奄美大島（鹿児島県）と横当島（鹿児島県）との間の海域を南西進し、東シナ海へ向けて航行したことを確認した。」の「同月N日」を読めず、日が前の文の日になっていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20241007_03",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000031,
+     "observed_date": "2024-10-05",
+     "observed_date_end": "2024-10-07",
+     "heading_jp": "南西進",
+     "heading_deg": 225,
+     "strait": "tsushima",
+     "strait_dir": "SW",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2024-10-07",
+     "observed_date_end": null,
+     "heading_jp": "南西進",
+     "heading_deg": 225,
+     "strait": "yonaguni_iriomote",
+     "strait_dir": "SW",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が対馬海峡を南西進した後、7日（月）に与那国島（沖縄県）と西表島（沖縄県）との間の海域を南西進し、太平洋へ向けて航行したことを確認した。」は 2 つの通過（tsushima 日本海→東シナ海、yonaguni_iriomote 東シナ海→太平洋）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20241015_05",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000032,
+     "observed_date": "2024-10-09",
+     "heading_jp": "南進",
+     "heading_deg": 180,
+     "strait": "yonaguni_taiwan",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2024-10-15",
+     "observed_date_end": null,
+     "heading_jp": "北進",
+     "heading_deg": 0,
+     "strait": "miyako",
+     "strait_dir": "N",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、これらの艦艇が9日（水）に魚釣島の西約80kmの海域を南進し、与那国島（沖縄県）と台湾との間の海域を南進した後、15日（火）に沖縄本島と宮古島（沖縄県）との間の海域を北進し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（yonaguni_taiwan 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2024/p20241202_04",
+   "seq": [
+    2
+   ],
+   "set": {
+    "observed_date_end": "2024-11-30"
+   },
+   "reason": "本文「その後、同月29日（金）から同月30日（土）にかけて、当該艦艇が対馬海峡を南西進し、東シナ海へ向けて航行したことを確認した。」の「同月N日」を読めず、日が前の文の日になっていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2025/p20250617_01",
+   "seq": [
+    1
+   ],
+   "units": [
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "16",
+     "name": "遼寧",
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "17",
+     "name": "山東",
+     "count": 1
+    }
+   ],
+   "reason": "本文「海上自衛隊は、令和7年6月8日（日）以降、6月16日（月）までに中国海軍クズネツォフ級空母「遼寧」（艦番号「16」）及び「山東」（艦番号「17」）を含む複数の中国海軍艦艇が、太平洋上の海域において航行していることを確認した。」。艦級を書かずに名前と艦番号だけで書かれた艦が並びから落ちていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2025/p20250617_01",
+   "seq": [
+    2
+   ],
+   "units": [
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "16",
+     "name": "遼寧",
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "17",
+     "name": "山東",
+     "count": 1
+    }
+   ],
+   "reason": "本文「また、両空母からの艦載戦闘機等の発着艦を確認した。」。艦級を書かずに名前と艦番号だけで書かれた艦が並びから落ちていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2025/p20250620_01",
+   "seq": [
+    1
+   ],
+   "units": [
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "16",
+     "name": "遼寧",
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "17",
+     "name": "山東",
+     "count": 1
+    }
+   ],
+   "reason": "本文「海上自衛隊は、令和7年6月17日（火）以降、引き続き、中国海軍クズネツォフ級空母「遼寧」（艦番号「16」）及び「山東」（艦番号「17」）を含む複数の中国海軍艦艇が、太平洋上の海域において航行していることを確認した。」。艦級を書かずに名前と艦番号だけで書かれた艦が並びから落ちていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2025/p20250620_01",
+   "seq": [
+    2
+   ],
+   "units": [
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "16",
+     "name": "遼寧",
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "17",
+     "name": "山東",
+     "count": 1
+    }
+   ],
+   "reason": "本文「また、両空母からの艦載戦闘機等の発着艦を確認した。」。艦級を書かずに名前と艦番号だけで書かれた艦が並びから落ちていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2025/p20251006_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000033,
+     "observed_date": "2025-10-03",
+     "observed_date_end": "2025-10-04",
+     "heading_jp": "南西進",
+     "heading_deg": 225,
+     "strait": "tsushima",
+     "strait_dir": "SW",
+     "waters_from": "日本海",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2025-10-06",
+     "observed_date_end": null,
+     "heading_jp": "南進",
+     "heading_deg": 180,
+     "strait": "miyako",
+     "strait_dir": "S",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、3日（金）から4日（土）にかけて、当該艦艇が対馬海峡を南西進した後、6日（月）に沖縄本島と宮古島との間の海域を南進し、太平洋へ向けて航行したことを確認した。」は 2 つの通過（tsushima 日本海→東シナ海、miyako 東シナ海→太平洋）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2025/p20251212_08",
+   "seq": [
+    5
+   ],
+   "units": [
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "クズネツォフ級空母",
+     "class_key": "クズネツォフ",
+     "hull_no": "16",
+     "name": "遼寧",
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "レンハイ級ミサイル駆逐艦",
+     "class_key": "レンハイ",
+     "hull_no": "101",
+     "name": null,
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "ルーヤンⅢ級ミサイル駆逐艦",
+     "class_key": "ルーヤン3",
+     "hull_no": "117",
+     "name": null,
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "ルーヤンⅢ級ミサイル駆逐艦",
+     "class_key": "ルーヤン3",
+     "hull_no": "124",
+     "name": null,
+     "count": 1
+    },
+    {
+     "nation": "CN",
+     "kind": "ship",
+     "class_jp": "フユ級高速戦闘支援艦",
+     "class_key": "フユ",
+     "hull_no": "901",
+     "name": null,
+     "count": 1
+    }
+   ],
+   "reason": "本文「その後、12日（金）に、「遼寧」（艦番号「16」）、レンハイ級ミサイル駆逐艦（艦番号「101」）、ルーヤンⅢ級ミサイル駆逐艦2隻（艦番号「117」及び「124」）、及びフユ級高速戦闘支援艦（艦番号「901」）の計5隻が、沖縄本島と宮古島との間の海域を北西進し、東シナ海へ向けて航行したことを確認した。」。艦級を書かずに名前と艦番号だけで書かれた艦が並びから落ちていた（3部 2026-12）"
+  },
+  {
+   "release_id": "2026/p20260105_02",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000034,
+     "observed_date": "2025-12-28",
+     "observed_date_end": "2025-12-30",
+     "heading_jp": "北西進",
+     "heading_deg": 315,
+     "strait": "miyako",
+     "strait_dir": "NW",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": "接続水域"
+    },
+    {
+     "observed_date": "2025-12-30",
+     "observed_date_end": null,
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇が沖縄本島と宮古島との間の海域を北西進し、久米島の接続水域内を航行した後、12月30日（火）に対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」は 2 つの通過（miyako 太平洋→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2026/p20260105_03",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000035,
+     "observed_date": "2025-12-27",
+     "observed_date_end": "2025-12-30",
+     "heading_jp": "南東進",
+     "heading_deg": 135,
+     "strait": "miyako",
+     "strait_dir": "SE",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2025-12-30",
+     "observed_date_end": null,
+     "heading_jp": "北西進",
+     "heading_deg": 315,
+     "strait": "miyako",
+     "strait_dir": "NW",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇が沖縄本島と宮古島との間の海域を南東進し、太平洋へ向けて航行した後、12月30日（火）に沖縄本島と宮古島との間の海域を北西進し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2026/p20260105_04",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000036,
+     "observed_date": "2025-12-28",
+     "observed_date_end": "2025-12-30",
+     "heading_jp": "南東進",
+     "heading_deg": 135,
+     "strait": "miyako",
+     "strait_dir": "SE",
+     "waters_from": "東シナ海",
+     "waters_to": "太平洋"
+    },
+    {
+     "observed_date": "2025-12-30",
+     "observed_date_end": null,
+     "heading_jp": "北西進",
+     "heading_deg": 315,
+     "strait": "miyako",
+     "strait_dir": "NW",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、当該艦艇が沖縄本島と宮古島との間の海域を南東進し、太平洋へ向けて航行した後、12月30日（火）に沖縄本島と宮古島との間の海域を北西進し、東シナ海へ向けて航行したことを確認した。」は 2 つの通過（miyako 東シナ海→太平洋、miyako 太平洋→東シナ海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2026/p20260928_01",
+   "seq": [
+    2
+   ],
+   "split": [
+    {
+     "sighting_id": 1000037,
+     "observed_date": "2026-09-26",
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "yonaguni_iriomote",
+     "strait_dir": "NE",
+     "waters_from": "太平洋",
+     "waters_to": "東シナ海"
+    },
+    {
+     "observed_date": "2026-09-27",
+     "observed_date_end": "2026-09-28",
+     "heading_jp": "北東進",
+     "heading_deg": 45,
+     "strait": "tsushima",
+     "strait_dir": "NE",
+     "waters_from": "東シナ海",
+     "waters_to": "日本海",
+     "activity": null
+    }
+   ],
+   "reason": "本文「その後、26日（土）に、当該艦艇が与那国島と西表島（沖縄県）の間の海域を北東進した後、27日（日）から28日（月）にかけて、対馬海峡を北東進し、日本海へ向けて航行したことを確認した。」は 2 つの通過（yonaguni_iriomote 太平洋→東シナ海、tsushima 東シナ海→日本海）。基のデータベースは 1 行にまとめ、行先が後の通過のものになっていた。日の無い先の通過は、前に確認した日から後の通過の日まで（observed_date〜observed_date_end）（3部 2026-12）"
+  },
+  {
+   "release_id": "2022/p20221003_03",
+   "seq": [
+    2
+   ],
+   "set": {
+    "strait": null,
+    "strait_dir": null,
+    "waters_from": null
+   },
+   "reason": "本文「…津軽海峡へ向け北東進し、龍飛岬の西約20kmの海域において反転後、南西進して日本海へ…」。津軽海峡の手前で反転して日本海へ戻っており、海峡を通っていない。海峡の通過の行（日本海→日本海）から外し、位置の確認として残す（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2022/p20221031_04",
+   "seq": [
+    2
+   ],
+   "set": {
+    "strait": null,
+    "strait_dir": null,
+    "waters_from": null
+   },
+   "reason": "本文「…津軽海峡へ向け南東進し、龍飛崎の西約80kmの海域において反転後、北西進して日本海へ…」。津軽海峡の手前で反転して日本海へ戻っており、海峡を通っていない。海峡の通過の行（日本海→日本海）から外し、位置の確認として残す（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2026/p20260330_02",
+   "seq": [
+    2
+   ],
+   "set": {
+    "strait": null,
+    "strait_dir": null,
+    "waters_from": null
+   },
+   "reason": "本文「…津軽海峡周辺の接続水域内を東進した後、龍飛崎の南西約50kmの海域において反転し、同海域を西進して日本海へ…」。津軽海峡の手前で反転して日本海へ戻っており、海峡を通っていない。海峡の通過の行（日本海→日本海）から外し、位置の確認として残す（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2009/p20090703_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「下対馬の東南約26km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2010/p20101108_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2010/p20101122_01",
+   "seq": [
+    3
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2011/p20110510_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約45km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2011/p20110727_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「下対馬の西約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2011/p20110809_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2011/p20110901_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2011/p20111003_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約70km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2011/p20111213_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2016/p20160826_02",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2017/p20170110_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東約70km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2018/p20180130_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「下対馬の西南西約65km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2018/p20180228_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「下対馬の西南西約70km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2018/p20180625_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「屋）が下対馬の西約70km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2018/p20181030_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「屋）が下対馬の西北西約35km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2018/p20181127_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「下対馬の西約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2018/p20181228_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「下対馬の西約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2019/p20190225_02",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「上対馬の東北東約110km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2021/p20210326_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「保）が上対馬の東北東約50km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2021/p20210501_03",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「対馬の東約35km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2021/p20211119_03",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「対馬の東約40km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2021/p20211122_02",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「対馬の東北東約40km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2022/p20220322_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「対馬の東北東約40km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2022/p20220330_01",
+   "seq": [
+    1
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「対馬の東北東約60km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
+  },
+  {
+   "release_id": "2023/p20230607_01",
+   "seq": [
+    3
+   ],
+   "set": {
+    "strait_inferred": 1
+   },
+   "reason": "本文「対馬の東約60km」は位置で、海峡を通ったことを書いていない（「対馬の東」「対馬の西」の型に当たっていた）。海峡は位置からの推定とする（3部 2026-12、1部 審査 #265）"
   }
  ]
 }

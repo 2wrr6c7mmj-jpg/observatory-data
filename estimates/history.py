@@ -43,6 +43,12 @@ TRANSITS = ROOT / "docs" / "data" / "transits" / "events.json"
 
 
 # ------------------------------------------------------------------ sources
+def _by_order(p: dict) -> tuple:
+    """Day, then the order the releases tell the passages in (jso.build.by_order)."""
+    from jso import build
+    return build.by_order(p)
+
+
 def load_sources() -> dict:
     return {"round_trips": read_csv(JSO / "round_trips.csv"), "context": read_csv(JSO / "context.csv"),
             "exercises": read_exercises(), "news": read_transits(), "sightings": read_sightings()}
@@ -227,7 +233,7 @@ def deployments(hulls: set[str], nation: str, data: dict, today: dt.date) -> tup
     out, far-deployment (a report of the ships outside Japan's waters) or unlocated (no report for longer than
     unlocated_limit()); unlocated is no return, and a later report changes it.
     """
-    mine = sorted((p for p in data["passages"] if has_hulls(p, hulls, nation, data)), key=lambda p: (p["date"], p["sighting_id"]))
+    mine = sorted((p for p in data["passages"] if has_hulls(p, hulls, nation, data)), key=_by_order)
     done, cur = [], None
 
     def start(p):
@@ -323,7 +329,7 @@ def long_deployment(info_date: str | None, leg: dict | None, today: dt.date) -> 
 
 def reference(hulls: set[str], nation: str, data: dict) -> dict | None:
     """The latest outbound passage of these ships (else their latest passage): what the base rates compare with."""
-    mine = sorted((p for p in data["passages"] if has_hulls(p, hulls, nation, data)), key=lambda p: (p["date"], p["sighting_id"]))
+    mine = sorted((p for p in data["passages"] if has_hulls(p, hulls, nation, data)), key=_by_order)
     out = [p for p in mine if leg(p) == 1]
     return (out or mine or [None])[-1]
 
