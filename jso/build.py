@@ -146,7 +146,7 @@ def group_rows(rows: list[dict]) -> tuple[list[dict], dict[int, int]]:
             if k in rows_by_key:
                 alias[sid] = rows_by_key[k]["sighting_id"]
     for r in out:
-        r.pop("sentence", None)
+        r.pop("sentence", None)  # seq stays for dedupe() (order inside a release); compute() drops it
     return out, alias
 
 
@@ -207,19 +207,19 @@ def load_passages(c: sqlite3.Cursor) -> tuple[list[dict], dict[int, int]]:
              (select count(*) from sighting_units u where u.sighting_id = s.sighting_id and u.kind = 'sub'),
              (select count(*) from sighting_units u join vessel_classes v on v.class_key = u.class_key where u.sighting_id = s.sighting_id
                 and v.type_cat in ('DDG','DD','CG','CGN','FFG','FF','FFL','PGG')),
-             s.same_as_release, s.sentence
+             s.same_as_release, s.sentence, s.seq
         from sightings s join releases r using (release_id)
        where r.domain = 'ship' and s.strait is not null and s.observed_date is not null
        order by s.observed_date, s.sighting_id""").fetchall()
     found = []
     for (sid, rid, nat, pub, d, de, st, sd, wf, wt, inf, act, n, title, url, units, hulls, cv, aor, agi, sub, comb, same,
-         sentence) in rows:
+         sentence, seq) in rows:
         p = dict(sighting_id=sid, release_id=rid, nation=nat, pub_date=pub, date=d, date_end=de or None,
                  strait=st, strait_jp=NAMES.get(st, st), dir=sd or None, waters_from=wf or None, waters_to=wt or None,
                  inferred=int(inf or 0), activity=act or None, n_units=n, units=units or None,
                  hulls=" ".join(sorted(set((hulls or "").split()))) or None,
                  has_cv=cv, has_aor=aor, has_agi=agi, has_sub=sub, n_combat=comb, linked_release=same or None,
-                 title=title, url=url, sentence=sentence)
+                 title=title, url=url, sentence=sentence, seq=seq)
         found.append(p)
     return group_rows(found)
 
@@ -249,7 +249,8 @@ def dedupe(passages: list[dict]) -> tuple[list[dict], dict[int, int], dict[str, 
     A1  An inferred strait is usually the first sighting, not the passage: drop it
         when the same release states a passage within +-DUP_DAYS days.
     A2  A later release repeating an earlier passage: same hulls, strait and
-        direction (same_way) within +-DUP_DAYS days -> keep the earliest release's row.
+        direction (same_way) within +-DUP_DAYS days -> keep the earliest release's row; not when the ships
+        went through the other way in between (back_between).
         A joint CN-RU release repeating a CN or RU release counts (same_navy).
     Returns the kept rows, {dropped sighting -> kept sighting} for A2 (the same
     passage, so round trips stated on the repeat still apply) and counts.
@@ -263,10 +264,21 @@ def dedupe(passages: list[dict]) -> tuple[list[dict], dict[int, int], dict[str, 
     a1 = len(passages) - len(kept)
     kept.sort(key=lambda p: (p["pub_date"] or "", p["release_id"], p["date"]))
     out, alias = [], {}
+
+    def back_between(q: dict, p: dict) -> bool:
+        """The ships went through the strait the other way after q and before p's day: p is a new passage, not a repeat
+        (2024-01: 011 南西進 and back 北東進 on 1/22 (2024/p20240123_03), 南西進 again on 1/24 (2024/p20240125_02))."""
+        if p["date"] <= q["date"]:
+            return False
+        after_q = lambda r: r["date"] > q["date"] or (r["release_id"] == q["release_id"] and r["date"] == q["date"]
+                                                      and r.get("seq", 0) > q.get("seq", 0))
+        return any(r["strait"] == p["strait"] and not same_way(r, p) and r["date"] < p["date"] and after_q(r) and r["hulls"]
+                   and same_navy(r["nation"], p["nation"]) and hulls_match(r["hulls"], p["hulls"]) for r in kept)
     for p in kept:
         twin = next((q for q in out if p["hulls"] and q["release_id"] != p["release_id"] and same_navy(q["nation"], p["nation"])
                      and q["strait"] == p["strait"] and same_way(q, p)
-                     and abs((D(q["date"]) - D(p["date"])).days) <= DUP_DAYS and hulls_match(q["hulls"], p["hulls"])), None)
+                     and abs((D(q["date"]) - D(p["date"])).days) <= DUP_DAYS and hulls_match(q["hulls"], p["hulls"])
+                     and not back_between(q, p)), None)
         if twin:
             alias[p["sighting_id"]] = twin["sighting_id"]
         else:
@@ -472,6 +484,8 @@ def compute(c: sqlite3.Cursor) -> tuple[list[dict], dict, list[dict]]:
               c.execute("select date_start, date_end, actor, category, name, region from context_events")]
     raw, merged = load_passages(c)
     passages, alias, removed = dedupe(raw)
+    for p in raw:
+        p.pop("seq", None)
     for s_, t in merged.items():  # merged paragraphs point at the row kept for theirs
         alias[s_] = alias.get(t, t)
     stated_all = stated_pairs(c)

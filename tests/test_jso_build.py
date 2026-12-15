@@ -234,6 +234,15 @@ class Dedupe(unittest.TestCase):
         self.assertEqual(sorted(r["sighting_id"] for r in kept), [4, 6])
         self.assertEqual(alias, {5: 4})
 
+    def test_a_passage_after_going_back_through_the_strait_is_no_repeat(self):
+        # 2024-01: 011 南西進 then back 北東進 on 1/22 (one release, two passages), 南西進 again on 1/24 (another release)
+        rows = [dict(row(1, "r1", "2024-01-22", "tsushima", hulls="011", to="東シナ海", dir="SW", pub="2024-01-23"), seq=2),
+                dict(row(2, "r1", "2024-01-22", "tsushima", hulls="011", to="日本海", dir="NE", pub="2024-01-23"), seq=3),
+                dict(row(3, "r2", "2024-01-24", "tsushima", hulls="011", to="東シナ海", dir="SW", pub="2024-01-25"), seq=2)]
+        kept, alias, n = build.dedupe(rows)
+        self.assertEqual(sorted(r["sighting_id"] for r in kept), [1, 2, 3])
+        self.assertEqual(alias, {})
+
     def test_repeat_beyond_two_days_or_through_another_strait_is_kept(self):
         rows = [row(4, "r8", "2025-03-01", "miyako", pub="2025-03-02"), row(5, "r9", "2025-03-04", "miyako", pub="2025-03-20"),
                 row(6, "r9", "2025-03-01", "osumi", pub="2025-03-20")]

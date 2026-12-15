@@ -1,37 +1,37 @@
 {
- "built_utc": "2026-12-15T13:15:59Z",
+ "built_utc": "2026-12-15T18:03:51Z",
  "releases": 1602,
  "first_release": "2007-07-04",
  "last_release": "2026-12-14",
- "passages": 1046,
+ "passages": 1073,
  "by_nation": {
-  "CN": 558,
-  "RU": 469,
+  "CN": 574,
+  "RU": 480,
   "CNRU": 19
  },
- "inferred_strait": 77,
- "inferred_strait_before_dedupe": 131,
+ "inferred_strait": 71,
+ "inferred_strait_before_dedupe": 120,
  "removed_duplicates": {
-  "inferred_near_stated": 52,
+  "inferred_near_stated": 46,
   "repeated_in_later_release": 27
  },
  "round_trips": {
   "stated": 268,
-  "hull-match": 130
+  "hull-match": 155
  },
  "stated_links_to_aircraft_dropped": 3,
  "round_trips_by_direction": {
-  "進出→帰投": 348,
-  "継続": 31,
-  "帰投→再進出": 9,
+  "進出→帰投": 373,
+  "継続": 27,
+  "帰投→再進出": 13,
   "帰投途中": 8,
   "不明": 2
  },
  "round_trips_return_without_strait": 36,
  "stay_days": {
   "stated": 172,
-  "hull-match": 130
+  "hull-match": 155
  },
  "context_window_days": 14,
- "with_mnd_counts": 487
+ "with_mnd_counts": 495
 }

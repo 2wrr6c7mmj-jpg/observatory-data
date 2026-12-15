@@ -121,7 +121,7 @@ def jdate(era, y, m, d):
 
 DATE_FULL_RX = re.compile(r"(令和|平成|昭和)(\d{1,2}|元)年(\d{1,2})月(\d{1,2})日")
 DATE_MD_RX = re.compile(r"(?<![\d年])(\d{1,2})月(\d{1,2})日")
-DATE_D_RX = re.compile(r"(?<![\d月])(\d{1,2})日")
+DATE_D_RX = re.compile(r"(?:(?<![\d月])|(?<=同月))(\d{1,2})日")  # "同月8日" is the 8th of the month in use
 
 class DateCtx:
     def __init__(self, pub_date: dt.date):
@@ -211,9 +211,10 @@ def parse_position(s):
 def heading_to_dir8(deg):
     return DIR8[int(((deg + 22.5) % 360) // 45)]
 
-def parse_strait(s, heading_deg):
-    for st in STRAITS:
-        if st["_rx"].search(s):
+def parse_strait(s, heading_deg, only=None):
+    """Strait, way and waters of the first strait named in s (or of the strait only, when given)."""
+    for st in ([only] if only else STRAITS):
+        if only or st["_rx"].search(s):
             out = {"strait": st["strait_key"], "strait_dir": None, "waters_from": None, "waters_to": None}
             if heading_deg is not None:
                 out["strait_dir"] = heading_to_dir8(heading_deg)
@@ -280,8 +281,40 @@ def class_key(class_jp: str) -> str:
     k = k.replace("Ⅰ", "1").replace("Ⅱ", "2").replace("Ⅲ", "3").replace("Ⅳ", "4").replace("Ⅴ", "5")
     return k
 
-def parse_units(s, nation_default):
-    units = []
+NAMED_RX = re.compile(r"「([^」]{1,12})」（艦番号「?(\d{2,4})」?）")
+
+
+def named_units(s, known, nation_default, taken):
+    """Ships written with name and hull number only ("「遼寧」（艦番号「16」）", 2025/p20251212_08). The class is the one
+    the release gave the same hull number (or name) earlier; a name right after "及び"/"、" and a classed ship shares
+    its class ("クズネツォフ級空母「遼寧」（艦番号「16」）及び「山東」（艦番号「17」）"); else 艦級不明.
+    taken: [(start, end, unit)] of the classed matches of s. Returns [(start, unit)]."""
+    out = []
+    for m in NAMED_RX.finditer(s):
+        if any(a <= m.start() < b for a, b, _ in taken):
+            continue
+        name, hull = m.group(1), m.group(2)
+        ref = next((u for u in reversed(known) if u.get("hull_no") == hull), None) or \
+            next((u for u in reversed(known) if u.get("name") == name and u.get("class_jp")), None)
+        if ref is None:
+            prev = [(b, u) for a, b, u in taken if b <= m.start()]
+            if prev and s[prev[-1][0]:m.start()] in ("及び", "、", "，"):
+                ref = prev[-1][1]
+        if ref is not None:
+            u = {"nation": ref["nation"], "kind": ref["kind"], "class_jp": ref["class_jp"], "class_key": ref["class_key"]}
+        else:
+            pre = s[max(0, m.start() - 12):m.start()]
+            u = {"nation": "RU" if "ロシア" in pre else "CN" if "中国" in pre else nation_default, "kind": "ship",
+                 "class_jp": "艦級不明", "class_key": "艦級不明"}
+        u.update(hull_no=hull, name=name, count=1)
+        out.append((m.start(), u))
+        taken.append((m.start(), m.end(), u))
+    return out
+
+
+def parse_units(s, nation_default, known=None):
+    """Ships of the sentence in the order written. known: the ships of the release so far (named_units)."""
+    units, taken, placed = [], [], []
     for m in CLASS_RX.finditer(s):
         cj, name, c1, hull, more, c2 = m.groups()
         if cj in ("艦艇",):
@@ -301,7 +334,77 @@ def parse_units(s, nation_default):
         else:
             units.append({"nation": nation, "kind": kind, "class_jp": cj, "class_key": class_key(cj),
                           "hull_no": hull, "name": name, "count": cnt})
+        placed += [(m.start(), u) for u in units[len(placed):]]
+        taken.append((m.start(), m.end(), units[-1]))
+    named = named_units(s, list(known or []) + units, nation_default, taken)
+    if named:
+        units = [u for _, u in sorted(placed + named, key=lambda x: x[0])]
     return units
+
+
+# a strait passage of a sentence: the strait (or "同海域", the strait of the clause before) and a heading in the same
+# clause (before the next "、"); a position ("対馬の東北東約40km") is no passage
+_HEAD_IN_CLAUSE = re.compile(r"^[^、。]*?" + HEADING_RX.pattern)
+_POSITION_AFTER = re.compile(r"^[東西南北]{0,2}約?[\d.]+km")
+
+
+def passage_hits(sent):
+    """[(start, end of heading, strait_key)] of the strait passages told in the sentence, in order."""
+    hits = []
+    for st in STRAITS:
+        for m in st["_rx"].finditer(sent):
+            if _POSITION_AFTER.match(sent[m.end():]):
+                continue
+            h = _HEAD_IN_CLAUSE.match(sent[m.end():])
+            if h:
+                hits.append((m.start(), m.end() + h.end(), st["strait_key"]))
+    hits.sort()
+    out = []
+    for h in hits:  # overlapping patterns of one place
+        if not out or h[0] >= out[-1][1]:
+            out.append(h)
+    for m in re.finditer(r"同海域を", sent):
+        # "同海域" is a strait only when the waters named last before it are the strait's ("沖縄本島と宮古島との間の海域を
+        # 南東進し太平洋に進出した後、4月1日（月）に同海域を西進", 2024/p20240401_02), not a position ("龍飛崎の南西約50km
+        # の海域において反転し、同海域を西進", 2026/p20260330_02)
+        last = sent.rfind("海域", 0, m.start())
+        h = _HEAD_IN_CLAUSE.match(sent[m.end():])
+        if last < 0 or not h or any(a <= m.start() < b for a, b, _ in out):
+            continue
+        named = [(st["strait_key"], x.end()) for st in STRAITS for x in st["_rx"].finditer(sent, 0, last)]
+        key = next((k for k, e in named if re.fullmatch(r"(?:（[^）]{2,6}）)?(?:と|との)?の?", sent[e:last])), None)
+        if key:
+            out.append((m.start(), m.end() + h.end(), key))
+    return sorted(out)
+
+
+def split_passages(sent):
+    """[(clause, strait_key or None)]: a sentence that tells two strait passages ("沖縄本島と宮古島との間の海域を北西進し、
+    …、12月30日（火）に対馬海峡を北東進し、日本海へ向けて…", 2026/p20260105_02; "対馬海峡を北上し、一時的に日本海に進出
+    したが、28日（水）に対馬海峡を南下し、…", 2018-2021) is cut at a "、" after each passage, before the next day or passage. The strait
+    key is given for a clause that names it only as "同海域". A recap of passages told in earlier releases ("なお、…",
+    "…と同一である") stays whole."""
+    hits = passage_hits(sent)
+    if len(hits) < 2 or sent.startswith("なお") or "同一" in sent:
+        return [(sent, None)]
+    out, start = [], 0
+    for (a, end, key), nxt in zip(hits, hits[1:] + [None]):
+        if nxt is None:
+            out.append((sent[start:], key))
+            break
+        cut = sent.find("、", end)
+        if cut < 0 or cut >= nxt[0]:
+            continue  # no clause boundary between the two: kept together
+        # the phrases after the passage up to the next day or passage are still its own ("…南東進し、太平洋へ向けて
+        # 航行した後、12月30日（火）に…", "…北上し、一時的に日本海に進出したが、28日（水）に…")
+        while True:
+            nc = sent.find("、", cut + 1)
+            if nc < 0 or nc >= nxt[0] or re.search(r"\d{1,2}日", sent[cut + 1:nc]):
+                break
+            cut = nc
+        out.append((sent[start:cut + 1], key))
+        start = cut + 1
+    return out if len(out) > 1 else [(sent, None)]
 
 def parse_aircraft(s, nation_default):
     units = []
@@ -380,14 +483,23 @@ def parse_release(release_id, pub_date, text, domain_hint=None, nation_hint=None
     same_as_text = None
     seq = 0
     default_nation = "RU" if nation == "RU" else "CN"
+    # ships the release names with their class (photo captions, then each sentence): the class of a ship written
+    # with name and hull number only (named_units)
+    known_units = []
+    for c, n_, h in HULL_CAPTION_RX.findall(body):
+        known_units.append({"nation": default_nation, "kind": "sub" if "潜水艦" in c and "救難" not in c else "ship",
+                            "class_jp": c, "class_key": class_key(c), "hull_no": h, "name": n_ or None})
 
+    recap = False  # the sentence before introduced a list of passages told in earlier releases ("以下のとおり…同一である")
     for sent in split_sentences(main):
+        recap, listed = False, recap
         if "警戒監視" in sent or "情報収集を行" in sent or "所要の" in sent:
             jp_units.extend(parse_jp_units(sent))
             continue
         m_same = SAME_RX.search(sent)
         if m_same:
             same_as_text = m_same.group(1)
+            recap = "以下のとおり" in sent
             # attach to last sighting; also keep as its own record for later resolution
             if sightings:
                 sightings[-1]["same_as_text"] = same_as_text
@@ -399,91 +511,103 @@ def parse_release(release_id, pub_date, text, domain_hint=None, nation_hint=None
                 jp_units.append(ju)
         if re.search(r"^(※|（訂正)", sent):
             continue
-        # units
-        if domain == "air":
-            units = parse_aircraft(sent, default_nation)
-        else:
-            units = parse_units(sent, default_nation)
-        if units:
-            current_units = units
-            inherit = False
-        else:
-            units = [dict(u) for u in current_units]
-            inherit = True
-        # per-sentence partial subset (e.g. "ジャンカイⅡ級フリゲート（艦番号「546」）は…反転")
-        # dates
-        d1, pos = dctx.resolve(sent)
-        d2 = None
-        if d1 and re.search(r"(?:から|~)", sent[pos:pos + 12]):
-            d2, _ = dctx.resolve(sent, pos)
-        hm = HEADING_RX.search(sent)
-        heading_jp = hm.group(1) if hm else ("遊弋" if "遊弋" in sent else None)
-        heading_deg = HEADING_DEG.get(heading_jp) if heading_jp else None
-        # prefer the heading attached to the strait phrase ("…の間の海域を南東進")
-        st_info = None
-        for st in STRAITS:
-            sm = st["_rx"].search(sent)
-            if sm:
-                after = sent[sm.end():sm.end() + 20]
-                hm2 = HEADING_RX.search(after)
-                if hm2:
-                    heading_jp = hm2.group(1); heading_deg = HEADING_DEG[heading_jp]
-                st_info = parse_strait(sent, heading_deg)
-                # if several dates precede the strait phrase, take the one nearest before it
-                pre = sent[:sm.start()]
-                dm = list(re.finditer(r"(?:(?:令和|平成)(?:\d{1,2}|元)年)?(?:\d{1,2}月)?\d{1,2}日" + WEEKDAY + r"(?:から(?:\d{1,2}月)?\d{1,2}日" + WEEKDAY + r")?(?:にかけて|に|、)?", pre))
-                if len(dm) > 1:
-                    last = dm[-1]
-                    d1x, posx = dctx.resolve(pre, last.start())
-                    if d1x:
-                        d1 = d1x; d2 = None
-                        if re.search(r"から", pre[posx:posx + 6]):
-                            d2, _ = dctx.resolve(pre, posx)
-                break
-        posinfo = parse_position(sent) or {}
-        wf, wt = parse_waters(sent)
-        strait_inferred = 0
-        if st_info is None:
-            key = infer_strait(posinfo.get("ref_point"), posinfo.get("distance_km"), heading_deg, wf, wt)
-            if key:
-                st = STRAIT_BY_KEY[key]
-                st_info = {"strait": key, "strait_dir": heading_to_dir8(heading_deg) if heading_deg is not None else None, "waters_from": wf, "waters_to": wt}
-                if not (wf and wt) and heading_deg is not None:
-                    diff = math.cos(math.radians(heading_deg - st["b_bearing"]))
-                    st_info["waters_from"], st_info["waters_to"] = (st["side_a"], st["side_b"]) if diff > 0 else (st["side_b"], st["side_a"])
-                strait_inferred = 1
-        if st_info is not None:
-            if wf: st_info["waters_from"] = wf
-            if wt: st_info["waters_to"] = wt
-        acts = [n for n, rx in ACTIVITY_RX if rx.search(sent)]
-        cm = COUNT_RX.search(sent)
-        tm = TOTAL_RX.search(sent)
-        seq += 1
-        date_inherited = False
-        if not d1 and sightings and sightings[-1]["observed_date"]:
-            d1 = dt.date.fromisoformat(sightings[-1]["observed_date_end"] or sightings[-1]["observed_date"])
-            date_inherited = True
-        sightings.append({
-            "seq": seq,
-            "date_inherited": date_inherited,
-            "observed_date": d1.isoformat() if d1 else None,
-            "observed_date_end": d2.isoformat() if d2 else None,
-            "observed_time": parse_time(sent),
-            **{k: posinfo.get(k) for k in ("ref_point", "bearing_jp", "distance_km", "lat", "lon")},
-            "heading_jp": heading_jp, "heading_deg": heading_deg,
-            "strait": st_info["strait"] if st_info else None,
-            "strait_dir": st_info["strait_dir"] if st_info else None,
-            "strait_inferred": strait_inferred,
-            "waters_from": st_info["waters_from"] if st_info else wf,
-            "waters_to": st_info["waters_to"] if st_info else wt,
-            "activity": "/".join(acts) or None,
-            "activity_count": int(cm.group(1)) if cm else None,
-            "same_as_text": None,
-            "unit_count": int(tm.group(1)) if tm else sum(u["count"] for u in units) or None,
-            "sentence": sent,
-            "units": units,
-            "units_inherited": inherit,
-        })
+        full = sent
+        first = len(sightings)
+        for sent, hint in ([(full, None)] if listed else split_passages(full)):
+            # units
+            if domain == "air":
+                units = parse_aircraft(sent, default_nation)
+            else:
+                units = parse_units(sent, default_nation, known_units)
+                known_units.extend(units)
+            if units:
+                current_units = units
+                inherit = False
+            else:
+                units = [dict(u) for u in current_units]
+                inherit = True
+            # per-sentence partial subset (e.g. "ジャンカイⅡ級フリゲート（艦番号「546」）は…反転")
+            # dates
+            d1, pos = dctx.resolve(sent)
+            d2 = None
+            if d1 and re.search(r"(?:から|~)", sent[pos:pos + 12]):
+                d2, _ = dctx.resolve(sent, pos)
+            hm = HEADING_RX.search(sent)
+            heading_jp = hm.group(1) if hm else ("遊弋" if "遊弋" in sent else None)
+            heading_deg = HEADING_DEG.get(heading_jp) if heading_jp else None
+            # prefer the heading attached to the strait phrase ("…の間の海域を南東進")
+            st_info = None
+            for st in ([STRAIT_BY_KEY[hint]] if hint else []) + STRAITS:
+                sm = st["_rx"].search(sent)
+                if not sm and hint and st is STRAIT_BY_KEY[hint]:
+                    sm = re.search(r"同海域を", sent)  # the strait of the clause before (split_passages)
+                if sm:
+                    after = sent[sm.end():sm.end() + 20]
+                    hm2 = HEADING_RX.search(after)
+                    if hm2:
+                        heading_jp = hm2.group(1); heading_deg = HEADING_DEG[heading_jp]
+                    st_info = parse_strait(sent, heading_deg, only=st if hint else None)
+                    # if several dates precede the strait phrase, take the one nearest before it
+                    pre = sent[:sm.start()]
+                    dm = list(re.finditer(r"(?:(?:令和|平成)(?:\d{1,2}|元)年)?(?:\d{1,2}月)?\d{1,2}日" + WEEKDAY + r"(?:から(?:同月|\d{1,2}月)?\d{1,2}日" + WEEKDAY + r")?(?:にかけて|に|、)?", pre))
+                    if len(dm) > 1:
+                        last = dm[-1]
+                        d1x, posx = dctx.resolve(pre, last.start())
+                        if d1x:
+                            d1 = d1x; d2 = None
+                            if re.search(r"から", pre[posx:posx + 6]):
+                                d2, _ = dctx.resolve(pre, posx)
+                    break
+            posinfo = parse_position(sent) or {}
+            wf, wt = parse_waters(sent)
+            strait_inferred = 0
+            if st_info is None:
+                key = infer_strait(posinfo.get("ref_point"), posinfo.get("distance_km"), heading_deg, wf, wt)
+                if key:
+                    st = STRAIT_BY_KEY[key]
+                    st_info = {"strait": key, "strait_dir": heading_to_dir8(heading_deg) if heading_deg is not None else None, "waters_from": wf, "waters_to": wt}
+                    if not (wf and wt) and heading_deg is not None:
+                        diff = math.cos(math.radians(heading_deg - st["b_bearing"]))
+                        st_info["waters_from"], st_info["waters_to"] = (st["side_a"], st["side_b"]) if diff > 0 else (st["side_b"], st["side_a"])
+                    strait_inferred = 1
+            if st_info is not None:
+                if wf: st_info["waters_from"] = wf
+                if wt: st_info["waters_to"] = wt
+            acts = [n for n, rx in ACTIVITY_RX if rx.search(sent)]
+            cm = COUNT_RX.search(sent)
+            tm = TOTAL_RX.search(sent)
+            seq += 1
+            date_inherited = False
+            if not d1 and sightings and sightings[-1]["observed_date"]:
+                d1 = dt.date.fromisoformat(sightings[-1]["observed_date_end"] or sightings[-1]["observed_date"])
+                date_inherited = True
+            sightings.append({
+                "seq": seq,
+                "date_inherited": date_inherited,
+                "observed_date": d1.isoformat() if d1 else None,
+                "observed_date_end": d2.isoformat() if d2 else None,
+                "observed_time": parse_time(sent),
+                **{k: posinfo.get(k) for k in ("ref_point", "bearing_jp", "distance_km", "lat", "lon")},
+                "heading_jp": heading_jp, "heading_deg": heading_deg,
+                "strait": st_info["strait"] if st_info else None,
+                "strait_dir": st_info["strait_dir"] if st_info else None,
+                "strait_inferred": strait_inferred,
+                "waters_from": st_info["waters_from"] if st_info else wf,
+                "waters_to": st_info["waters_to"] if st_info else wt,
+                "activity": "/".join(acts) or None,
+                "activity_count": int(cm.group(1)) if cm else None,
+                "same_as_text": None,
+                "unit_count": int(tm.group(1)) if tm else sum(u["count"] for u in units) or None,
+                "sentence": sent,
+                "units": units,
+                "units_inherited": inherit,
+            })
+        # a passage without its own day, told before one with a day in the same sentence: between the day the ships
+        # were last seen and that day (2026/p20260105_02: 宮古 after 12/28, before the 対馬 passage of 12/30)
+        for a, b in zip(sightings[first:], sightings[first + 1:]):
+            if a["date_inherited"] and not a["observed_date_end"] and not b["date_inherited"] and b["observed_date"] \
+                    and a["observed_date"] and b["observed_date"] > a["observed_date"]:
+                a["observed_date_end"] = b["observed_date"]
 
     # table-style releases ("以下のとおり"): no units in sentences -> take them from captions/table
     if sightings and not any(sg["units"] for sg in sightings):
