@@ -1,6 +1,6 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-12-15T14:08:01Z",
+ "generated_utc": "2026-12-15T14:23:41Z",
  "as_of": "2026-12-15",
  "verdict": "normal",
  "layers": [
@@ -26,8 +26,8 @@
    "id": "deployment",
    "name": "展開層",
    "lead": "数日前",
-   "mean": 0.25,
-   "max": 1,
+   "mean": 0.5,
+   "max": 2,
    "collected": 4,
    "total": 5
   },
@@ -43,7 +43,9 @@
  ],
  "hot_logistics": [],
  "hot_ops": [],
- "trial_hot": [],
+ "trial_hot": [
+  "cables"
+ ],
  "ceiling": null,
  "ceiling_note": null,
  "indicators": [
@@ -1368,14 +1370,24 @@
    "kind": "event",
    "status": "collected",
    "value": null,
-   "score": 1,
+   "score": 2,
    "reason": "IODA の取得が 7 日の窓を覆っていない（または地域のコードが未確認）",
-   "note": " 報道：外交部推國情影片 林佳龍：持續與友邦分享經驗與技術",
+   "note": " 報道：外交部推國情影片 林佳龍：持續與友邦分享經驗與技術；台美國家韌性峰會 蔡英文籲海巡海軍合作強化海纜保護；Ex-president urges Taiwan, Japan, US to jointly protect undersea cables",
    "judged": false,
    "links": [
     {
      "label": "IODA",
      "url": "https://ioda.inetintel.cc.gatech.edu/"
+    },
+    {
+     "label": "Ex-president urges Taiwan, Japan, US to jointly protect undersea cables",
+     "url": "https://focustaiwan.tw/politics/202612140006",
+     "at": "2026-12-14"
+    },
+    {
+     "label": "台美國家韌性峰會 蔡英文籲海巡海軍合作強化海纜保護",
+     "url": "https://www.cna.com.tw/news/aipl/202612140100.aspx",
+     "at": "2026-12-14"
     },
     {
      "label": "外交部推國情影片 林佳龍：持續與友邦分享經驗與技術",
