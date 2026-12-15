@@ -1,0 +1,343 @@
+"""北朝鮮の発射記録の公開データを作り直す。
+
+    python -m nk.build
+
+読むもの：
+- nk/source/releases.jsonl：防衛省・内閣官房「北朝鮮のミサイル等関連情報」の発表（取ったままの本文、
+  一覧の発射の日・発表時刻）
+- nk/source/cns.json：CNS North Korea Missile Test Database の記録（nk.cns_import が写したもの）
+- nk/sites.json：発射地点の表
+
+書くもの（docs/data/nk/）：
+- launches.json：発 1 つに 1 行（nk.schema.validate_launch の形）
+- events.json：回 1 件に 1 行（nk.schema.validate_event の形）
+- crosscheck.json：防衛省の発表と CNS の記録の突き合わせ（回ごと）
+- stats.json：癖の集計（母数つき）
+- status.json：件数と範囲
+
+決まり（所有者の決定、2026-12-16）：
+- 防衛省の発表がある回は、その値を採る。発表に無い欄（発射地点の座標・方位・弾種）だけを、同じ発射の
+  CNS の値で補い、出どころを cns にする。
+- 防衛省の発表が手元に無い回（2019 年以前など）は CNS の記録から作り、出典を CNS と明記する。
+- 防衛省と CNS の値が食い違えば、どちらが正しいかは決めず、両方を crosscheck.json に並べる。
+"""
+from __future__ import annotations
+
+import collections
+import datetime
+import json
+import math
+import statistics
+from pathlib import Path
+
+from nk.mod_collect import merge_editions
+from nk.mod_parse import parse_release
+from nk.schema import validate_event, validate_launch
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "nk" / "source"
+OUT = ROOT / "docs" / "data" / "nk"
+R_EARTH = 6371.0
+CNS_ORG = "CNS North Korea Missile Test Database"
+CNS_URL = "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/"
+LANDING_JA = {"sea-of-japan": "日本海", "yellow-sea": "黄海", "pacific-ocean": "太平洋", "north-korea": "北朝鮮の領内"}
+MATCH_MINUTES = 30
+WEEKDAYS = "月火水木金土日"
+
+
+# ------------------------------------------------------------------ 計算
+def impact_point(site: list[float], bearing: float, range_km: float) -> list[float]:
+    """発射地点 [経度, 緯度] から方位・距離だけ大圏を進んだ点 [経度, 緯度]。"""
+    lon, lat = (math.radians(v) for v in site)
+    t, g = math.radians(bearing), range_km / R_EARTH
+    lat2 = math.asin(math.sin(lat) * math.cos(g) + math.cos(lat) * math.sin(g) * math.cos(t))
+    lon2 = lon + math.atan2(math.sin(t) * math.sin(g) * math.cos(lat), math.cos(g) - math.sin(lat) * math.sin(lat2))
+    return [round(math.degrees(lon2), 4), round(math.degrees(lat2), 4)]
+
+
+def _minutes(t: str | None) -> int | None:
+    if not t:
+        return None
+    h, m = t.split(":")
+    return int(h) * 60 + int(m)
+
+
+def _shift(day: str, n: int) -> str:
+    return (datetime.date.fromisoformat(day) + datetime.timedelta(days=n)).isoformat()
+
+
+# ------------------------------------------------------------------ 読む
+def load_releases(path: Path = SRC / "releases.jsonl") -> list[dict]:
+    parsed = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if rec.get("format") == "pdf":
+            html = "<html><body>" + "".join(f"<p>{ln}</p>" for ln in rec.get("text", "").splitlines()) + "</body></html>"
+        else:
+            html = rec.get("html", "")
+        r = parse_release(html, rec["url"])
+        r["url"] = rec["url"]
+        if rec.get("event_date"):
+            r["event_date"] = rec["event_date"]
+        r["published_jst"] = rec.get("published_jst")
+        parsed.append(r)
+    return parsed
+
+
+def load_cns(path: Path = SRC / "cns.json") -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["rows"]
+
+
+def load_sites(path: Path = ROOT / "nk" / "sites.json") -> dict:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return {s["key"]: s for s in doc["sites"]}
+
+
+# ------------------------------------------------------------------ 突き合わせ
+def pair_days(mod_days: list[str], cns_days: list[str]) -> dict[str, str]:
+    """防衛省の回の日 → CNS の日。同じ日を先に、残りは前後 1 日で 1 対 1 に組む。"""
+    pairs, used = {}, set()
+    cset = set(cns_days)
+    for d in mod_days:
+        if d in cset:
+            pairs[d] = d
+            used.add(d)
+    for d in mod_days:
+        if d in pairs:
+            continue
+        for c in (_shift(d, -1), _shift(d, 1)):
+            if c in cset and c not in used:
+                pairs[d] = c
+                used.add(c)
+                break
+    return pairs
+
+
+def match_rows(rows: list[dict], cns: list[dict]) -> list[tuple[dict, dict | None]]:
+    """同じ回の防衛省の発と CNS の発を組む。時刻が 30 分以内なら近い順に、時刻の無い発は残りを順に。"""
+    left = list(cns)
+    out = []
+    timed = [r for r in rows if r["time_jst"]["v"]]
+    for r in timed:
+        t = _minutes(r["time_jst"]["v"])
+        best, bd = None, MATCH_MINUTES + 1
+        for c in left:
+            ct = _minutes(c["time_jst"])
+            if ct is not None and abs(ct - t) < bd:
+                best, bd = c, abs(ct - t)
+        if best is not None:
+            left.remove(best)
+        out.append((r, best))
+    for r in rows:
+        if not r["time_jst"]["v"]:
+            c = next((c for c in left if c["time_jst"] is None), left[0] if left else None)
+            if c is not None:
+                left.remove(c)
+            out.append((r, c))
+    out.sort(key=lambda p: p[0]["seq"])
+    return out
+
+
+def fill_from_cns(row: dict, c: dict, sites: dict) -> None:
+    """防衛省の発に無い欄だけを CNS で補う（出どころ cns）。"""
+    if c.get("missile") and row["missile"]["key"] is None:
+        row["missile"] = {"key": c["missile"], "id_basis": "cns"}
+    site = sites.get(c.get("facility") or "")
+    if site and row["site"]["lat"] is None:
+        row["site"].update({"key": site["key"], "lat": site["lat"], "lon": site["lon"], "basis": "cns"})
+    if c.get("bearing_deg") is not None and row["bearing_deg"]["v"] is None:
+        row["bearing_deg"] = {"v": c["bearing_deg"] % 360, "basis": "cns"}
+    if row["outcome"] is None and c.get("outcome"):
+        row["outcome"] = c["outcome"]
+
+
+def add_impact(row: dict) -> None:
+    s, b, rng = row["site"], row["bearing_deg"]["v"], row["range_km"]["v"]
+    if row["impact"]["lat"] is None and s["lat"] is not None and b is not None and rng:
+        lon, lat = impact_point([s["lon"], s["lat"]], b, rng)
+        row["impact"].update({"lat": lat, "lon": lon, "basis": "computed"})
+
+
+def cns_row(c: dict, eid: str, seq: int, sites: dict) -> dict:
+    site = sites.get(c.get("facility") or "")
+    row = {
+        "id": f"{eid}-{seq}", "event": eid, "seq": seq, "date": c["date"],
+        "time_jst": {"v": c["time_jst"], "basis": "cns" if c["time_jst"] else None},
+        "time_text": None,
+        "kind": "slv" if c.get("missile_type") == "SLV" else "ballistic",
+        "kind_certain": True, "kind_text": c.get("missile_name"),
+        "missile": {"key": c.get("missile"), "id_basis": "cns" if c.get("missile") else None},
+        "site": {"key": site["key"] if site else None, "lat": site["lat"] if site else None,
+                 "lon": site["lon"] if site else None, "basis": "cns" if site else None,
+                 "text": site["name_ja"] if site else None},
+        "bearing_deg": {"v": c["bearing_deg"] % 360 if c.get("bearing_deg") is not None else None,
+                        "basis": "cns" if c.get("bearing_deg") is not None else None},
+        "direction_text": None,
+        "apogee_km": {"v": c.get("apogee_km"), "basis": "cns" if c.get("apogee_km") is not None else None, "qual": None},
+        "range_km": {"v": c.get("range_km"), "basis": "cns" if c.get("range_km") is not None else None, "qual": None},
+        "impact": {"lat": None, "lon": None, "basis": None,
+                   "area_text": LANDING_JA.get(c.get("landing") or ""), "eez": None},
+        "irregular": True if c.get("maneuver") else None,
+        "outcome": c.get("outcome"),
+        "sources": [{"org": CNS_ORG, "url": CNS_URL, "edition": None}],
+    }
+    add_impact(row)
+    return row
+
+
+# ------------------------------------------------------------------ 作る
+def build(parsed: list[dict], cns: list[dict], sites: dict) -> dict:
+    mod_events = merge_editions(parsed)
+    cns_by_day = collections.defaultdict(list)
+    month_only = []
+    for c in cns:
+        if len(c["date"]) != 10:
+            # 1980〜90 年代の一部は日付が月までしか無い。回にできないので、件数と月だけを status に出す
+            month_only.append(c["date"])
+            continue
+        cns_by_day[c["date"]].append(c)
+    mod_days = [e["date"] for e in mod_events]
+    pairs = pair_days(mod_days, sorted(cns_by_day))
+    first_mod_day = min(mod_days) if mod_days else "9999"
+
+    events, launches, cross = [], [], []
+    for e in mod_events:
+        rows = e.pop("rows")
+        cday = pairs.get(e["date"])
+        cs = cns_by_day.get(cday, []) if cday else []
+        for r, c in match_rows(rows, cs):
+            if c:
+                fill_from_cns(r, c, sites)
+            add_impact(r)
+        e["source"] = "mod"
+        events.append(e)
+        launches.extend(rows)
+        cross.append(_compare(e, rows, cday, cs))
+
+    paired_cns_days = set(pairs.values())
+    for day in sorted(cns_by_day):
+        if day in paired_cns_days:
+            continue
+        cs = sorted(cns_by_day[day], key=lambda c: (c["time_jst"] or "", c["series"]))
+        eid = f"{day}-a"
+        rows = [cns_row(c, eid, i, sites) for i, c in enumerate(cs, start=1)]
+        events.append({"id": eid, "date": day, "shots": len(rows), "min_shots": len(rows), "shots_text": None,
+                       "launches": [r["id"] for r in rows],
+                       "editions": [{"url": CNS_URL, "edition": None, "published_jst": None}], "source": "cns"})
+        launches.extend(rows)
+        if day >= first_mod_day:
+            cross.append({"date": day, "status": "CNS のみ", "mod": None,
+                          "cns": {"date": day, "shots": len(cs)}, "diffs": []})
+
+    events.sort(key=lambda e: e["id"])
+    launches.sort(key=lambda r: (r["event"], r["seq"]))
+    cross.sort(key=lambda x: x["date"])
+    return {"events": events, "launches": launches, "crosscheck": cross, "month_only": month_only}
+
+
+def _compare(e: dict, rows: list[dict], cday: str | None, cs: list[dict]) -> dict:
+    out = {"date": e["date"], "mod": {"event": e["id"], "shots": e["shots"], "min_shots": e["min_shots"],
+                                       "editions": [x["url"] for x in e["editions"]]},
+           "cns": {"date": cday, "shots": len(cs)} if cday else None, "diffs": []}
+    if not cday:
+        out["status"] = "防衛省のみ"
+        return out
+    if e["shots"] is not None and e["shots"] != len(cs):
+        out["diffs"].append({"field": "shots", "mod": e["shots"], "cns": len(cs)})
+    elif e["shots"] is None and len(cs) < e["min_shots"]:
+        out["diffs"].append({"field": "shots", "mod": f">={e['min_shots']}", "cns": len(cs)})
+    for r, c in match_rows([json.loads(json.dumps(r)) for r in rows], cs):
+        if not c:
+            continue
+        for field, mv, cv, tol in (
+                ("time_jst", _minutes(r["time_jst"]["v"]), _minutes(c["time_jst"]), 0),
+                ("apogee_km", r["apogee_km"]["v"], c.get("apogee_km"), None),
+                ("range_km", r["range_km"]["v"], c.get("range_km"), None)):
+            if mv is None or cv is None:
+                continue
+            lim = tol if tol is not None else max(10, 0.1 * mv)
+            if abs(mv - cv) > lim:
+                show = (r["time_jst"]["v"], c["time_jst"]) if field == "time_jst" else (mv, cv)
+                out["diffs"].append({"field": field, "seq": r["seq"], "mod": show[0], "cns": show[1]})
+    kinds = {d["field"] for d in out["diffs"]}
+    if cday != e["date"]:
+        out["status"] = "日付の差"
+    elif "shots" in kinds:
+        out["status"] = "発数の差"
+    elif kinds:
+        out["status"] = "値の差"
+    else:
+        out["status"] = "一致"
+    return out
+
+
+# ------------------------------------------------------------------ 集計
+def stats(events: list[dict], launches: list[dict]) -> dict:
+    by_year = collections.defaultdict(lambda: {"events": 0, "shots": 0, "mod": 0, "cns": 0})
+    for e in events:
+        y = by_year[e["date"][:4]]
+        y["events"] += 1
+        y["shots"] += e["shots"] if e["shots"] is not None else e["min_shots"]
+        y[e["source"]] += 1
+    hours = [0] * 24
+    for r in launches:
+        if r["time_jst"]["v"]:
+            hours[int(r["time_jst"]["v"][:2])] += 1
+    weekdays = [0] * 7
+    for e in events:
+        weekdays[datetime.date.fromisoformat(e["date"]).weekday()] += 1
+    per_event = collections.Counter(e["shots"] if e["shots"] is not None else f">={e['min_shots']}" for e in events)
+    days = sorted({e["date"] for e in events})
+    gaps = [(datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days for a, b in zip(days, days[1:])]
+    sites = collections.Counter(r["site"]["key"] for r in launches if r["site"]["key"])
+    return {
+        "by_year": dict(sorted(by_year.items())),
+        "hour_jst": {"counts": hours, "n": sum(hours), "missing": len(launches) - sum(hours)},
+        "weekday": {"labels": list(WEEKDAYS), "counts": weekdays, "n": len(events)},
+        "shots_per_event": {"counts": {str(k): v for k, v in sorted(per_event.items(), key=lambda kv: str(kv[0]))},
+                            "n": len(events)},
+        "days_between_events": {"median": statistics.median(gaps) if gaps else None,
+                                "quartiles": statistics.quantiles(gaps, n=4) if len(gaps) >= 4 else None,
+                                "n": len(gaps)},
+        "sites": {"counts": dict(sites.most_common()), "n": sum(sites.values()),
+                  "missing": len(launches) - sum(sites.values())},
+    }
+
+
+def main() -> int:
+    data = build(load_releases(), load_cns(), load_sites())
+    errs = []
+    for e in data["events"]:
+        errs += [f"{e['id']}: {x}" for x in validate_event({k: v for k, v in e.items() if k != "source"})]
+    for r in data["launches"]:
+        errs += [f"{r['id']}: {x}" for x in validate_launch(r)]
+    if errs:
+        for x in errs[:20]:
+            print(f"::error title=nk.build::{x}")
+        return 1
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    def write(name, obj):
+        (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    write("events.json", data["events"])
+    write("launches.json", data["launches"])
+    write("crosscheck.json", data["crosscheck"])
+    write("stats.json", stats(data["events"], data["launches"]))
+    st = collections.Counter(x["status"] for x in data["crosscheck"])
+    write("status.json", {
+        "events": len(data["events"]), "launches": len(data["launches"]),
+        "first": data["events"][0]["date"] if data["events"] else None,
+        "last": data["events"][-1]["date"] if data["events"] else None,
+        "events_by_source": dict(collections.Counter(e["source"] for e in data["events"])),
+        "crosscheck": dict(st),
+        "cns_month_only": {"count": len(data["month_only"]), "months": sorted(set(data["month_only"]))},
+    })
+    print(f"回 {len(data['events'])}・発 {len(data['launches'])}・突き合わせ {dict(st)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
