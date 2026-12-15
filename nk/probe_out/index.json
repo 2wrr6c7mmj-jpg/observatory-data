@@ -1,0 +1,74 @@
+{
+ "https://www.mod.go.jp/j/surround/northKorea/index.html": {
+  "file": "j_surround_northKorea_index.html",
+  "status": 200,
+  "bytes": 18586,
+  "sha256": "bae9871a7e8ab0d4e97de610e80dbeba175babc8b1c4b396b42392ecb68b4bff",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/index.html",
+  "fetched_utc": "2026-12-15T21:26Z"
+ },
+ "https://www.mod.go.jp/j/surround/northKorea/2019.html": {
+  "file": "j_surround_northKorea_2019.html",
+  "status": 200,
+  "bytes": 11385,
+  "sha256": "7fbc1d4f9a1ccb3b4686984983a27d63ee8bae582676ade58526e206d1663c91",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/2019.html",
+  "fetched_utc": "2026-12-15T21:26Z"
+ },
+ "https://www.mod.go.jp/j/surround/northKorea/2020.html": {
+  "file": "j_surround_northKorea_2020.html",
+  "status": 200,
+  "bytes": 5655,
+  "sha256": "0db9c9ed99e8e614f1d6e5e9599dc702df99f72a99a405b5ca787af67cca090c",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/2020.html",
+  "fetched_utc": "2026-12-15T21:26Z"
+ },
+ "https://www.mod.go.jp/j/surround/northKorea/2021.html": {
+  "file": "j_surround_northKorea_2021.html",
+  "status": 200,
+  "bytes": 6282,
+  "sha256": "d8a98ed7efd5e35c00b77caa2fa8a0ce65f875ab8d8684e146d1a8a360cc2a65",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/2021.html",
+  "fetched_utc": "2026-12-15T21:26Z"
+ },
+ "https://www.mod.go.jp/j/surround/northKorea/2022.html": {
+  "file": "j_surround_northKorea_2022.html",
+  "status": 200,
+  "bytes": 21535,
+  "sha256": "e872f6f81eb4916d2e900f649cab636b9c50bb0a780f8a6eb49529343e3cb08e",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/2022.html",
+  "fetched_utc": "2026-12-15T21:26Z"
+ },
+ "https://www.mod.go.jp/j/surround/northKorea/2023.html": {
+  "file": "j_surround_northKorea_2023.html",
+  "status": 200,
+  "bytes": 6858,
+  "sha256": "87a11f9e4f25f7486aa19eaac036efce4d7ffa407edd9e7d475269b0cf82fcd5",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/2023.html",
+  "fetched_utc": "2026-12-15T21:26Z"
+ },
+ "https://www.mod.go.jp/j/surround/northKorea/2024.html": {
+  "file": "j_surround_northKorea_2024.html",
+  "status": 200,
+  "bytes": 8746,
+  "sha256": "18b01ba1ca3a63eb630f86ac63722b8cd66e38e4aa7225948dfce332791582eb",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/2024.html",
+  "fetched_utc": "2026-12-15T21:27Z"
+ },
+ "https://www.mod.go.jp/j/surround/northKorea/2025.html": {
+  "file": "j_surround_northKorea_2025.html",
+  "status": 200,
+  "bytes": 5915,
+  "sha256": "748d1855fa0d836273f91a1cd93287610a4f17776daa166369af308549db3bf7",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/surround/northKorea/2025.html",
+  "fetched_utc": "2026-12-15T21:27Z"
+ }
+}
