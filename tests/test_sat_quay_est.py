@@ -34,14 +34,15 @@ class TableTest(unittest.TestCase):
         # the new big pier of ZJG-quay-v2 (2026-12-11): large ships, not the shore type
         self.assertEqual(m.zone_of("ZJG", 1582265890, "A"), ("P6", "large"))
         # 2026-12-15: zones where only big ships berth cap how a long stretch is split
-        self.assertEqual(m.zone_limits("ZJG", 1582265890, "A"), {"ship_min_m": 150})
+        self.assertEqual(m.zone_limits("ZJG", 1582265890, "A"), {"ship_min_m": 130})
         self.assertEqual(m.zone_limits("ZJG", 218404502, "A"), {})
         self.assertEqual(m.zone_of("SYL", 14129398, "A4"), ("CV", "large"))
         self.assertEqual(m.zone_limits("SYL", 14129398, "A4"), {"ship_min_m": 150, "raft_max": 1})
         self.assertEqual(m.zone_limits("HPU", 947993213, "A2"), {})
         from sat.quay_est import cap_pieces
-        # 680 m of Zhanjiang's new pier: at most 3 ships of 150 m (25 m apart, 20 m trimmed); never below 1
-        self.assertEqual([cap_pieces(x, 150) for x in (680, 370, 280, 170, 40)], [3, 2, 1, 1, 1])
+        # 680 m of Zhanjiang's new pier: at most 4 ships of 130 m (25 m apart, 20 m trimmed); never below 1
+        self.assertEqual([cap_pieces(x, 130) for x in (680, 370, 280, 170, 40)], [4, 2, 1, 1, 1])
+        self.assertEqual([cap_pieces(x, 150) for x in (360, 280, 170)], [2, 1, 1])
         self.assertEqual(m.zone_of("ZJG", 13977070, "A"), ("SH", "shore"))
         self.assertEqual(m.zone_of("ZJG", 218405149, "B"), ("SH", "shore"))
         # the large-ship pier puts more weight on long ships than the shore

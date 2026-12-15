@@ -1058,6 +1058,10 @@ def settings() -> dict:
             "formula": "logit P＝logit π(区画, 長さ)＋0.5·κ·ln LR_S2（欠けた手がかりは 0）",
             "pi": {PLACE_NAMES[k]: dict(zip(("60 m 未満", "60〜100 m", "100 m 以上"), v)) for k, v in PI.items()},
             "length": f"1 隻の長さ＝(区間長−{LENGTH_TRIM_M:g} m−(k−1)×{GAP_M:g} m)／k（k＝quay-v1 の片の数）、N(・, {LEN_SD_M:g} m) で 3 階級に分ける",
+            "zone_limits": ("大型艦だけが着く岸壁（sat/quay_zones.json の zone に ship_min_m・raft_max を書いた所。2026-12-15：湛江の新しい大桟橋 P6、"
+                            "楡林の区画 A4 の空母の大突堤 CV）では、k を (区間長−20 m＋25 m)／(ship_min_m＋25 m) の切り捨て（最小 1）までにし、"
+                            "横並び c を raft_max までに切る（1 隻の大型艦の明るい所の谷で片が分かれる・幅を横並びと読むのを防ぐ）。"
+                            "上限は区間ごとに効く。raft_max 1 の所では横抱きの 2 隻目を数えない。est-1（試行）は k の上限だけで、横並びの上限は入れていない"),
             "s2_lr": S2_LR,
             "s2_lr_owner": S2_LR_OWNER or None,
             "s2_lr_placeholder": PH_S2_LR,
