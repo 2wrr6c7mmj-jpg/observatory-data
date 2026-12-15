@@ -98,11 +98,33 @@ def _date(v) -> dt.date | None:
 
 
 def validate(item, straits: set[str], sites: set[str], name: str | None = None) -> list[str]:
-    """Problems of one item (empty when it is valid). name is the file stem, which must equal the id."""
+    """Problems of one item (empty when it is valid). name is the file stem, which must equal the id. An item with a
+    schema field is the second shape (estimates/v2.py); the first shape is refused from v2.V2_FROM on."""
+    from estimates import v2
     if not isinstance(item, dict):
         return ["not a JSON object"]
+    if "schema" in item:
+        return v2.validate(item, straits, sites, name)
     err = [f"missing {k}" for k in REQUIRED if k not in item or item[k] in (None, "", [])]
     err += [f"unknown field {k}" for k in item if k not in REQUIRED + OPTIONAL]
+    err += common_errors(item, name, ("title", "estimate", "activity_summary"))
+    cd = created_day(item)
+    if cd and cd.isoformat() >= v2.V2_FROM:
+        err.append(f"written on or after {v2.V2_FROM}: use schema 2 (estimates/v2.py)")
+    if isinstance(item.get("check"), dict):
+        err += [f"check: {e}" for e in validate_check(item["check"], straits, sites)]
+        f = _date(item["check"].get("from"))
+        if f and cd and f < cd:
+            err.append(f"check: from {f} is before the created date {cd} (an estimate looks forward)")
+    elif "check" in item:
+        err.append("check: an object")
+    return err
+
+
+def common_errors(item: dict, name: str | None, text_keys: tuple[str, ...]) -> list[str]:
+    """The checks both shapes share: id, created, trigger, nation, hulls, the text fields, basis, news, confidence and
+    supersedes."""
+    err = []
     i = item.get("id")
     if isinstance(i, str) and not ID_RX.match(i):
         err.append(f"id {i!r}: YYYY-MM-DD-<lowercase words>")
@@ -124,7 +146,7 @@ def validate(item, straits: set[str], sites: set[str], name: str | None = None) 
         v = item.get(k)
         if v is not None and (not isinstance(v, list) or not all(isinstance(x, str) and x for x in v)):
             err.append(f"{k}: a list of hull numbers as strings")
-    for k in ("title", "estimate", "activity_summary"):
+    for k in text_keys:
         if k in item and not isinstance(item[k], str):
             err.append(f"{k}: text")
     b = item.get("basis")
@@ -151,13 +173,6 @@ def validate(item, straits: set[str], sites: set[str], name: str | None = None) 
     s = item.get("supersedes")
     if s is not None and not (isinstance(s, str) and ID_RX.match(s) and s != i):
         err.append("supersedes: the id of an earlier estimate")
-    if isinstance(item.get("check"), dict):
-        err += [f"check: {e}" for e in validate_check(item["check"], straits, sites)]
-        f, cd = _date(item["check"].get("from")), created_day(item)
-        if f and cd and f < cd:
-            err.append(f"check: from {f} is before the created date {cd} (an estimate looks forward)")
-    elif "check" in item:
-        err.append("check: an object")
     return err
 
 

@@ -7,7 +7,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from estimates import history, judge
+from estimates import history, judge, v2
 
 D = dt.date.fromisoformat
 NOW = "2026-12-09T00:00:00Z"  # registration time for score_all; never the clock (the tests must not age)
@@ -105,6 +105,96 @@ class Validate(unittest.TestCase):
         e = self.errs(item(basis=[{"text": "x", "url": "mod.go.jp"}], confidence="大"))
         self.assertTrue(any(x.startswith("basis") for x in e))
         self.assertTrue(any(x.startswith("confidence") for x in e))
+
+
+V2FIX = Path(__file__).parent / "fixtures" / "estimates" / "v2" / "2026-12-16-ru339-v2.json"
+
+
+def v2item(**kw):
+    """The schema 2 fixture (three courses of action: a likely with a transit check, b dangerous without a check,
+    c other with a no_transit check), with fields replaced by kw."""
+    base = json.loads(V2FIX.read_text(encoding="utf-8"))
+    base.update(kw)
+    return base
+
+
+def coas(*changes):
+    """The fixture's coas with one dict of changes per course of action (None: leave it out)."""
+    out = []
+    for c, ch in zip(v2item()["coas"], changes + ({},) * 3):
+        if ch is not None:
+            out.append({k: v for k, v in dict(c, **ch).items() if v is not ...})
+    return out
+
+
+class V2Validate(unittest.TestCase):
+    def errs(self, it, name=None):
+        return judge.validate(it, STRAITS, SITES, name)
+
+    def test_the_fixture_is_valid(self):
+        self.assertEqual(self.errs(v2item(), "2026-12-16-ru339-v2"), [])
+        self.assertEqual(judge.validate(v2item(), judge.strait_keys(), set(judge.site_keys()), V2FIX.stem), [])
+        self.assertTrue(v2.is_v2(v2item()))
+        self.assertFalse(v2.is_v2(item()))
+
+    def test_missing_and_unknown_fields(self):
+        it = v2item(estimate="e")
+        del it["situation"], it["indicators"]
+        e = " ".join(self.errs(it))
+        for word in ("missing situation", "missing indicators", "unknown field estimate"):
+            self.assertIn(word, e)
+        self.assertTrue(self.errs(v2item(schema=3)))
+        self.assertIn("unknown field x", " ".join(self.errs(v2item(coas=coas({"x": 1})))))
+        self.assertIn("is not the file name", " ".join(self.errs(v2item(), "other-name")))
+
+    def test_roles(self):
+        self.assertTrue(self.errs(v2item(coas=coas({}, {"role": "likely", "check": chk()}))))     # two likely, no dangerous
+        self.assertTrue(self.errs(v2item(coas=coas({}, {"role": "other"}))))                      # no dangerous
+        self.assertTrue(self.errs(v2item(coas=coas({"p": 0.05}))))                                # likely is not the largest
+        self.assertTrue(self.errs(v2item(coas=coas({"check": ...}))))                             # likely needs a check
+        self.assertTrue(self.errs(v2item(coas=coas({}, None, None))))                             # one course of action
+        self.assertTrue(self.errs(v2item(coas=coas({}, {"key": "a"}))))                           # the same key twice
+        self.assertEqual(self.errs(v2item(coas=coas({}, {"p": 0.89}))), [])                       # a tie is allowed
+
+    def test_p_must_be_a_float_in_range(self):
+        for bad in (1, 0, True, "0.6", 0.995, 0.001, None):
+            self.assertTrue(self.errs(v2item(coas=coas({}, {"p": bad}))), bad)
+        self.assertEqual(self.errs(v2item(coas=coas({"p": 0.99}, {"p": 0.01}))), [])
+
+    def test_basis_needs_a_rating(self):
+        b = v2item()["basis"]
+        self.assertTrue(self.errs(v2item(basis=[{k: v for k, v in b[0].items() if k != "rating"}])))
+        for bad in ("G2", "A7", "a2", "A", 2):
+            self.assertTrue(self.errs(v2item(basis=[dict(b[0], rating=bad)])), bad)
+
+    def test_indicators(self):
+        ind = v2item()["indicators"]
+        self.assertTrue(self.errs(v2item(indicators=ind[:1])))
+        self.assertTrue(self.errs(v2item(indicators=[dict(ind[0], coa="z"), ind[1]])))
+        self.assertTrue(self.errs(v2item(indicators=[{"observe": "o"}, ind[1]])))
+        self.assertEqual(self.errs(v2item(indicators=ind[:2])), [])
+
+    def test_data_cutoff_not_after_created(self):
+        self.assertTrue(self.errs(v2item(data_cutoff="2026-12-17")))
+        self.assertTrue(self.errs(v2item(data_cutoff="12/15")))
+        self.assertEqual(self.errs(v2item(data_cutoff="2026-12-16")), [])
+
+    def test_each_check_is_validated_and_looks_forward(self):
+        self.assertIn("unknown strait", " ".join(self.errs(v2item(coas=coas({"check": chk(straits=["nowhere"])})))))
+        early = dict(v2item()["coas"][2]["check"], **{"from": "2026-12-15"})
+        self.assertIn("before the created date", " ".join(self.errs(v2item(coas=coas({}, {}, {"check": early})))))
+
+    def test_old_shape_is_refused_from_the_cutover(self):
+        self.assertEqual(v2.V2_FROM, "2026-12-17")
+        late = item(id="2026-12-17-x", created="2026-12-17T00:10:00+09:00", check=chk(**{"from": "2026-12-20"}))
+        self.assertIn("use schema 2", " ".join(self.errs(late)))
+        self.assertEqual(self.errs(item(id="2026-12-16-x", created="2026-12-16T23:50:00+09:00")), [])
+
+    def test_word_bands(self):
+        for p, w in ((0.01, "ほぼあり得ない"), (0.05, "可能性は非常に低い"), (0.449, "可能性は低い"), (0.45, "五分五分"),
+                     (0.55, "可能性が高い"), (0.8, "可能性が非常に高い"), (0.95, "ほぼ確実"), (0.99, "ほぼ確実")):
+            self.assertEqual(v2.word(p)["word"], w, p)
+        self.assertEqual(v2.word(0.89), {"word": "可能性が非常に高い", "lo": 0.8, "hi": 0.95})
 
 
 class LoadItems(unittest.TestCase):
