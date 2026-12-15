@@ -1,0 +1,32 @@
+{
+ "j_press_news_index.html": {
+  "bytes": 248542,
+  "fetched_utc": "2026-12-15T20:58Z",
+  "sha256": "989455338f1c296840b4fc851ea32828aecd47178a6d2e3476aaf44ac0361d35",
+  "url": "https://www.mod.go.jp/j/press/news/index.html"
+ },
+ "j_surround_northKorea_2019.html": {
+  "bytes": 11385,
+  "fetched_utc": "2026-12-15T21:02Z",
+  "sha256": "f9971620255f6d33ee5b1fd4bc1db20e0f0d1f8351e216f7f200d7902152a2ae",
+  "url": "https://www.mod.go.jp/j/surround/northKorea/2019.html"
+ },
+ "j_surround_northKorea_2024.html": {
+  "bytes": 8746,
+  "fetched_utc": "2026-12-15T21:02Z",
+  "sha256": "8db53b8d4ba5014752992479a2f7d368ea91f7a5825833db8501667c0ec146f7",
+  "url": "https://www.mod.go.jp/j/surround/northKorea/2024.html"
+ },
+ "j_surround_northKorea_2025.html": {
+  "bytes": 5915,
+  "fetched_utc": "2026-12-15T21:02Z",
+  "sha256": "e8fd035b428d540417416ae20359609a6bbd64c2b5260def7b24e3dab7db1a16",
+  "url": "https://www.mod.go.jp/j/surround/northKorea/2025.html"
+ },
+ "j_surround_northKorea_index.html": {
+  "bytes": 18586,
+  "fetched_utc": "2026-12-15T20:58Z",
+  "sha256": "d00392932d0698f3478cd867586e583393fea37a638de4305098cc7ee92e8ae1",
+  "url": "https://www.mod.go.jp/j/surround/northKorea/index.html"
+ }
+}
