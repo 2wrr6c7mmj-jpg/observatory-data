@@ -51,7 +51,7 @@ LIST = """
 
 COLS = ("seq,observed_date,observed_date_end,observed_time,ref_point,bearing_jp,distance_km,lat,lon,heading_jp,"
         "heading_deg,strait,strait_dir,waters_from,waters_to,activity,activity_count,same_as_release,same_as_text,"
-        "unit_count,sentence")
+        "unit_count,sentence,strait_inferred")
 UNITS = ("SELECT u.nation,kind,class_jp,class_key,hull_no,name,count FROM sighting_units u "
          "JOIN sightings s USING(sighting_id) WHERE release_id=? ORDER BY seq,u.id")
 
@@ -142,6 +142,40 @@ class Apply(unittest.TestCase):
         self.assertEqual(target.execute("SELECT count(*) FROM sightings WHERE release_id=? AND sentence IS NOT NULL",
                                         (k,)).fetchone(), (0,))
         target.close()
+
+
+class InferredStrait(unittest.TestCase):
+    """A strait guessed from the first position report ("与那国島の南約70kmの海域において…北東進") keeps its
+    inferred mark when the release comes from updates.jsonl, so the stated passage of the same release replaces it
+    (jso/build.py dedupe A1, merge_rows) instead of standing as a passage the ships never made."""
+
+    @classmethod
+    def setUpClass(cls):
+        from jso import build
+        cls.tmp = tempfile.TemporaryDirectory()
+        con = sqlite3.connect(update.working_db(Path(cls.tmp.name) / "jso.sqlite"))
+        cls.flags = dict(((r, s), f) for r, s, f in con.execute(
+            "SELECT release_id, seq, strait_inferred FROM sightings WHERE release_id IN "
+            "('2026/p20261214_03', '2026/p20261126_01', '2026/p20261102_02')"))
+        raw, _ = build.load_passages(con.cursor())
+        cls.passages, _, _ = build.dedupe(raw)
+        con.close()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def of(self, release_id):
+        return [(p["date"], p["strait"], p["dir"]) for p in self.passages if p["release_id"] == release_id]
+
+    def test_the_position_report_is_marked_inferred(self):
+        self.assertEqual(self.flags[("2026/p20261214_03", 1)], 1)  # 与那国島の南約70km … 北東進
+        self.assertEqual(self.flags[("2026/p20261214_03", 2)], 0)  # 与那国島と西表島の間の海域を北東進
+
+    def test_one_passage_through_the_stated_strait(self):
+        self.assertEqual(self.of("2026/p20261214_03"), [("2026-12-14", "yonaguni_iriomote", "NE")])  # 339
+        self.assertEqual(self.of("2026/p20261126_01"), [("2026-11-26", "amami_yokoate", "SW")])  # 796, not 喜界 11/25
+        self.assertEqual(self.of("2026/p20261102_02"), [("2026-10-31", "miyako", "S")])  # 535, not 10/30
 
 
 if __name__ == "__main__":
