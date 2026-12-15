@@ -8,11 +8,11 @@
  },
  "coverage": "estimates/items にある見積もりすべて。毎日の実行が初めて読んだ時刻を登録し（registered_utc）、判定はその日から始める。判定が付いた（hit・miss・void）結果は ledger.json に固定して以後は変えない",
  "files": {
-  "estimates.json": "items＝見積もりの全件。各件は estimates/items の欄すべてと、registered_utc（毎日の実行が初めて読んだ時刻。画面の作成日はこれを使う）、last_info_date（その艦番号が載った最新の統幕の公表日。無ければ registered の日）、long_deployment（その艦の今の展開（auto.open_leg）があり、所在不明・遠方展開中か、最新の公表から 30 日以上たっていれば true。帰投済みは false）、result（判定）、auto（艦の経過など、実行のたびに自動で作る）",
-  "summary.json": "的中率：all・by_nation・by_type・by_confidence ごとに open・hit・miss・void・superseded の件数、judged（hit＋miss）、hit_rate（hit÷judged、judged が 0 なら null）",
+  "estimates.json": "items＝見積もりの全件。各件は estimates/items の欄すべてと、registered_utc（毎日の実行が初めて読んだ時刻。画面の作成日はこれを使う）、last_info_date（その艦番号が載った最新の統幕の公表日。無ければ registered の日）、long_deployment（その艦の今の展開（auto.open_leg）があり、所在不明・遠方展開中か、最新の公表から 30 日以上たっていれば true。帰投済みは false）、result（判定）、auto（艦の経過など、実行のたびに自動で作る）。第 2 版（schema 2）の見積もりは item_fields_v2 の欄をそのまま持ち、coas の各行動に result（行動ごとの判定。判定条件の無い行動は null）・word（確率の言葉）・band（その帯の下限と上限）が付く。第 1 版を読む側のために、estimate（最も可能性の高い行動の label と reasoning）・check と result（その行動のもの）・activity_summary（situation）も付く",
+  "summary.json": "的中率：all・by_nation・by_type・by_confidence ごとに open・hit・miss・void・superseded の件数、judged（hit＋miss）、hit_rate（hit÷judged、judged が 0 なら null）。all・by_nation・by_type・by_confidence は第 1 版の見積もりだけを数える。第 2 版は v2 に出す：items（open・settled・superseded の件数。最も可能性の高い行動の判定で数える）、coas（行動の数）、brier（判定の付いた行動の数 n と点数の平均 mean）、by_role・by_nation（同じ形）、bands（確率の言葉の帯ごとに、判定の付いた行動の数 n・実際に起きた数 happened・割合 rate）",
   "tracks.json": "groups＝直近 60 日に通過のあった艦の群（last_info_date の新しい順）。id＝国-艦番号、hulls、units、last_passage、last_info_date、long_deployment、estimates＝紐付く見積もりの id、history・open_leg・base_rates・context・news・season は estimates.json の auto と同じ形",
-  "status.json": "実行の時刻、件数、判定の内訳、settled（ledger の件数）、飛ばした見積もり（invalid：ファイルと誤り）、途中で失敗した見積もり（failed：id・段・誤り）、使ったデータの最新の日付（統幕の最新の公表・衛星の最新の撮影）",
-  "ledger.json": "entries＝見積もりの id ごとに registered_utc（毎日の実行が初めて読んだ時刻）・item_sha（その時の見積もりの内容の要約）・result（判定が付いた hit・miss・void の結果と根拠、settled_utc）。以後の実行はこれを使い、CI は main の項目の削除・書き換えを拒む。読めないときは実行が何も書かずに止まる"
+  "status.json": "実行の時刻、件数、判定の内訳、settled（ledger の件数）、飛ばした見積もり（invalid：ファイルと誤り）、途中で失敗した見積もり（failed：id・段・誤り）、使ったデータの最新の日付（統幕の最新の公表・衛星の最新の撮影）。v2_items＝第 2 版の見積もりの件数",
+  "ledger.json": "entries＝見積もりの id ごとに registered_utc（毎日の実行が初めて読んだ時刻）・item_sha（その時の見積もりの内容の要約）・result（判定が付いた hit・miss・void の結果と根拠、settled_utc）。以後の実行はこれを使い、CI は main の項目の削除・書き換えを拒む。読めないときは実行が何も書かずに止まる。第 2 版の見積もりは、判定条件のある行動ごとに <id>#<行動の key> の項目を持ち、行動ごとに固定する"
  },
  "item_fields": {
   "id": "YYYY-MM-DD-<英小文字・数字・ハイフン>。ファイル名と同じ",
@@ -25,10 +25,65 @@
   "basis": "根拠の配列：{text, url}。url は元の公表元。艦の所在の報告は kind を付ける：kind:\"return\"（帰港の公式発表・報道）・kind:\"sighting\"（日本の外での確認：寄港・他国の国防省の発表・報道。place 必須。ロシア太平洋艦隊の遠洋航海の発表なども）と date（YYYY-MM-DD）、任意で hulls（省略で見積もりの hulls）",
   "confidence": "高・中・低",
   "check": "機械判定の条件（checks）。期間の始まり from は created の日付以降",
-  "supersedes": "任意。置き換える前の見積もりの id",
+  "supersedes": "任意。置き換える前の見積もりの id、または id の配列（同じ艦の群の見積もりを 1 件に束ねるとき）",
   "activity_summary": "任意。そのときまでの行動のまとめ（数文）。画面は auto.history と並べて出す",
   "news": "任意。書くときに読んだ報道の配列：{title, source, date, url}。basis と同じく kind:\"return\"・\"sighting\"（place）を付けられる"
  },
+ "item_fields_v2": {
+  "schema": "2（この欄があれば第 2 版）。created が 2026-12-17（JST）以降の見積もりは第 2 版で書く",
+  "id": "第 1 版と同じ",
+  "created": "第 1 版と同じ",
+  "data_cutoff": "読んだ最新の公表の日（YYYY-MM-DD）。created の日以前",
+  "trigger": "第 1 版と同じ",
+  "nation": "第 1 版と同じ",
+  "hulls": "第 1 版と同じ",
+  "title": "対象と期限（例：ロシア艦 339　12/31 までの行動）。結論は書かない",
+  "situation": "現況（数文）",
+  "coas": "可能行動 2〜4 個：{key（英小文字 1 字）, role, label（行動を 1 文で）, p（その行動が期間内に起きる確率、0.01〜0.99）, reasoning（基準率と、そこから動かした理由）, check?（機械判定の条件。checks と同じ形）}。role は likely（最も可能性の高い行動。1 個だけ、p が最大、check 必須）・dangerous（最も危険な行動。1 個だけ）・other",
+  "basis": "根拠の配列：{text, url, rating}。rating は情報源の信頼性 A〜F と情報の確度 1〜6（例 A2）。kind・date・place は第 1 版と同じ",
+  "indicators": "見るもの 2〜4 個：{observe（公表や撮影で確かめられること）, means（それが出たら何を意味するか）, coa?（強まる行動の key）}",
+  "confidence": "高・中・低。根拠の強さ（例数・出典の質）を表す。行動の起きやすさは p で表す",
+  "capability": "任意。この編成でできること（1〜2 文）",
+  "supersedes": "第 1 版と同じ（第 1 版の見積もりも置き換えられる）",
+  "news": "第 1 版と同じ"
+ },
+ "bands": [
+  {
+   "lo": 0.01,
+   "hi": 0.05,
+   "word": "ほぼあり得ない"
+  },
+  {
+   "lo": 0.05,
+   "hi": 0.2,
+   "word": "可能性は非常に低い"
+  },
+  {
+   "lo": 0.2,
+   "hi": 0.45,
+   "word": "可能性は低い"
+  },
+  {
+   "lo": 0.45,
+   "hi": 0.55,
+   "word": "五分五分"
+  },
+  {
+   "lo": 0.55,
+   "hi": 0.8,
+   "word": "可能性が高い"
+  },
+  {
+   "lo": 0.8,
+   "hi": 0.95,
+   "word": "可能性が非常に高い"
+  },
+  {
+   "lo": 0.95,
+   "hi": 0.99,
+   "word": "ほぼ確実"
+  }
+ ],
  "checks": {
   "transit": "{type, hulls, match: any|all, straits?（海峡キー、省略で全海峡）, toward（必須。向かう先の海域：東シナ海・太平洋・日本海・オホーツク海。passages の waters_to の括弧を除いた名と照合）, from, to}。any＝艦番号のどれかが載った通過、all＝全部が 1 行の通過に載ったもの。国は見積もりの nation（中露共同の資料はどちらとも合う）。見積もりのもとになった資料（trigger）の通過と、見積もりが main に入った日（registered）より前に公表された資料の通過は数えない。中露共同の資料の行では、艦番号の艦種がその国の艦種として他の資料に出ているものだけを数える（中露の艦番号は重なる。例 548）",
   "no_transit": "transit と同じ欄",
@@ -47,7 +102,10 @@
   "的中率は hit÷(hit＋miss)。void・open・superseded は分母に入れない",
   "形の誤り（必須の欄の欠け、未知の欄・海峡キー・港キー、from＞to、from が created より前、toward の欠け、日付の無い所在の報告など）のある見積もりは判定から外し、status.json の invalid と実行の警告に出す（ほかの見積もりの判定は続ける）。判定や経過の作成の途中で失敗した見積もりも飛ばして status.json の failed に出す",
   "CI（test.yml の python -m estimates.judge check --base origin/main）：形の誤り、main にある見積もりの変更・削除（置き換えは supersedes だけ）、ledger.json が main のものと違うこと（登録・判定を足すのは main の毎日の実行だけ）、created がそのファイルを足した commit の時刻より後・未来の見積もりを落とす。基準の commit が無ければ誤り（フォルダが無いときだけ警告）。from が今日の 2 日後より前の見積もりには警告を出す（登録がマージの後になるため）",
-  "判定に使う所在の報告（kind:return・sighting）は、判定する見積もりの期限より前に登録された見積もりに書かれたものだけ。使った報告は result.reports_used に残す（ledger に固定される）"
+  "判定に使う所在の報告（kind:return・sighting）は、判定する見積もりの期限より前に登録された見積もりに書かれたものだけ。使った報告は result.reports_used に残す（ledger に固定される）",
+  "第 2 版（schema 2）：判定条件のある行動ごとに、第 1 版と同じ規則（transit・no_transit・sat_count）で判定する。ただし transit は公表だけで判定する：期間内に条件に合う通過が公表されれば hit、期限の後の通過は miss、期間の前（登録の後・from の前）の通過は transit・no_transit とも void（期間の外。点数に入れない）、to＋10 日を過ぎ統幕の最新の公表日がそこまで届いても公表がなければ miss（no_transit の裏返し。第 1 版の「別の経路」「帰路の公表なし」「所在不明」の扱いは使わない）。起点は見積もりの registered。行動ごとに hit・miss・void が付いたら ledger.json の <id>#<key> に固定する。見積もりの result は最も可能性の高い行動の判定",
+  "第 2 版の点数：行動ごとに (p − o)²（o は hit 1・miss 0）。平均が 0 に近いほど良い。open・void・superseded・判定条件の無い行動は入れない。確率の言葉は bands の表から機械が付ける（p が帯の境界の値なら上の帯）",
+  "第 2 版の形の誤り：必須の欄の欠け、likely・dangerous が 1 個ずつでない、likely の p が最大でない、p が 0.01〜0.99 の小数でない、basis に rating が無い、indicators が 2〜4 個でない、data_cutoff が created より後。created が 2026-12-17 以降の第 1 版の見積もりも誤り"
  ],
  "statuses": {
   "open": "判定待ち",

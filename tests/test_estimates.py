@@ -7,7 +7,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from estimates import history, judge
+from estimates import history, judge, v2
 
 D = dt.date.fromisoformat
 NOW = "2026-12-09T00:00:00Z"  # registration time for score_all; never the clock (the tests must not age)
@@ -105,6 +105,265 @@ class Validate(unittest.TestCase):
         e = self.errs(item(basis=[{"text": "x", "url": "mod.go.jp"}], confidence="大"))
         self.assertTrue(any(x.startswith("basis") for x in e))
         self.assertTrue(any(x.startswith("confidence") for x in e))
+
+
+V2FIX = Path(__file__).parent / "fixtures" / "estimates" / "v2" / "2026-12-16-ru339-v2.json"
+
+
+def v2item(**kw):
+    """The schema 2 fixture (three courses of action: a likely with a transit check, b dangerous without a check,
+    c other with a no_transit check), with fields replaced by kw."""
+    base = json.loads(V2FIX.read_text(encoding="utf-8"))
+    base.update(kw)
+    return base
+
+
+def coas(*changes):
+    """The fixture's coas with one dict of changes per course of action (None: leave it out)."""
+    out = []
+    for c, ch in zip(v2item()["coas"], changes + ({},) * 3):
+        if ch is not None:
+            out.append({k: v for k, v in dict(c, **ch).items() if v is not ...})
+    return out
+
+
+class V2Validate(unittest.TestCase):
+    def errs(self, it, name=None):
+        return judge.validate(it, STRAITS, SITES, name)
+
+    def test_the_fixture_is_valid(self):
+        self.assertEqual(self.errs(v2item(), "2026-12-16-ru339-v2"), [])
+        self.assertEqual(judge.validate(v2item(), judge.strait_keys(), set(judge.site_keys()), V2FIX.stem), [])
+        self.assertTrue(v2.is_v2(v2item()))
+        self.assertFalse(v2.is_v2(item()))
+
+    def test_missing_and_unknown_fields(self):
+        it = v2item(estimate="e")
+        del it["situation"], it["indicators"]
+        e = " ".join(self.errs(it))
+        for word in ("missing situation", "missing indicators", "unknown field estimate"):
+            self.assertIn(word, e)
+        self.assertTrue(self.errs(v2item(schema=3)))
+        self.assertIn("unknown field x", " ".join(self.errs(v2item(coas=coas({"x": 1})))))
+        self.assertIn("is not the file name", " ".join(self.errs(v2item(), "other-name")))
+
+    def test_roles(self):
+        self.assertTrue(self.errs(v2item(coas=coas({}, {"role": "likely", "check": chk()}))))     # two likely, no dangerous
+        self.assertTrue(self.errs(v2item(coas=coas({}, {"role": "other"}))))                      # no dangerous
+        self.assertTrue(self.errs(v2item(coas=coas({"p": 0.05}))))                                # likely is not the largest
+        self.assertTrue(self.errs(v2item(coas=coas({"check": ...}))))                             # likely needs a check
+        self.assertTrue(self.errs(v2item(coas=coas({}, None, None))))                             # one course of action
+        self.assertTrue(self.errs(v2item(coas=coas({}, {"key": "a"}))))                           # the same key twice
+        self.assertEqual(self.errs(v2item(coas=coas({}, {"p": 0.89}))), [])                       # a tie is allowed
+
+    def test_p_must_be_a_float_in_range(self):
+        for bad in (1, 0, True, "0.6", 0.995, 0.001, None):
+            self.assertTrue(self.errs(v2item(coas=coas({}, {"p": bad}))), bad)
+        self.assertEqual(self.errs(v2item(coas=coas({"p": 0.99}, {"p": 0.01}))), [])
+
+    def test_basis_needs_a_rating(self):
+        b = v2item()["basis"]
+        self.assertTrue(self.errs(v2item(basis=[{k: v for k, v in b[0].items() if k != "rating"}])))
+        for bad in ("G2", "A7", "a2", "A", 2):
+            self.assertTrue(self.errs(v2item(basis=[dict(b[0], rating=bad)])), bad)
+
+    def test_indicators(self):
+        ind = v2item()["indicators"]
+        self.assertTrue(self.errs(v2item(indicators=ind[:1])))
+        self.assertTrue(self.errs(v2item(indicators=[dict(ind[0], coa="z"), ind[1]])))
+        self.assertTrue(self.errs(v2item(indicators=[{"observe": "o"}, ind[1]])))
+        self.assertEqual(self.errs(v2item(indicators=ind[:2])), [])
+
+    def test_data_cutoff_not_after_created(self):
+        self.assertTrue(self.errs(v2item(data_cutoff="2026-12-17")))
+        self.assertTrue(self.errs(v2item(data_cutoff="12/15")))
+        self.assertEqual(self.errs(v2item(data_cutoff="2026-12-16")), [])
+
+    def test_each_check_is_validated_and_looks_forward(self):
+        self.assertIn("unknown strait", " ".join(self.errs(v2item(coas=coas({"check": chk(straits=["nowhere"])})))))
+        early = dict(v2item()["coas"][2]["check"], **{"from": "2026-12-15"})
+        self.assertIn("before the created date", " ".join(self.errs(v2item(coas=coas({}, {}, {"check": early})))))
+
+    def test_old_shape_is_refused_from_the_cutover(self):
+        self.assertEqual(v2.V2_FROM, "2026-12-17")
+        late = item(id="2026-12-17-x", created="2026-12-17T00:10:00+09:00", check=chk(**{"from": "2026-12-20"}))
+        self.assertIn("use schema 2", " ".join(self.errs(late)))
+        self.assertEqual(self.errs(item(id="2026-12-16-x", created="2026-12-16T23:50:00+09:00")), [])
+
+    def test_word_bands(self):
+        for p, w in ((0.01, "ほぼあり得ない"), (0.05, "可能性は非常に低い"), (0.449, "可能性は低い"), (0.45, "五分五分"),
+                     (0.55, "可能性が高い"), (0.8, "可能性が非常に高い"), (0.95, "ほぼ確実"), (0.99, "ほぼ確実")):
+            self.assertEqual(v2.word(p)["word"], w, p)
+        self.assertEqual(v2.word(0.89), {"word": "可能性が非常に高い", "lo": 0.8, "hi": 0.95})
+
+
+V2NOW = "2026-12-16T01:00:00Z"   # registered on 12-16 JST: the checks start on 12-18
+
+
+def v2data(*rows, last="2027-01-15"):
+    return {"passages": list(rows), "sat": {}, "round_trips": [], "sightings": [], "jso_last_release": last}
+
+
+def north(date="2026-12-20"):
+    return passage(5, date, "tsushima", "東シナ海", "日本海", "339")
+
+
+class V2Score(unittest.TestCase):
+    def score(self, items=None, data=None, today="2027-01-15", ledger=None, now=V2NOW):
+        return judge.score_all(items or [v2item()], data or v2data(north()), D(today), ledger, now)
+
+    def test_each_coa_is_judged_on_its_own(self):
+        scored, ledger, failed = self.score()
+        self.assertEqual(failed, [])
+        row = scored[0]
+        got = {c["key"]: c["result"] and c["result"]["status"] for c in row["coas"]}
+        self.assertEqual(got, {"a": "hit", "b": None, "c": "miss"})
+        self.assertEqual(row["result"]["status"], "hit")                    # the item's result is the likely one's
+        self.assertEqual((row["coas"][0]["word"], row["coas"][0]["band"]), ("可能性が非常に高い", [0.8, 0.95]))
+        self.assertEqual(row["coas"][1]["word"], "可能性は非常に低い")
+        self.assertEqual(row["coas"][0]["result"]["evidence"][0]["strait"], "tsushima")
+
+    def test_a_transit_coa_with_no_release_by_the_due_date_is_a_miss(self):
+        # a course of action says a release will come: none by the period's end + the grace days is a miss (the first
+        # shape waits, see Transit.test_absence_alone_never_misses), and the opposite no_transit course is a hit
+        scored, _, _ = self.score(data=v2data(last="2027-01-12"), today="2027-01-12")
+        got = {c["key"]: c["result"] and c["result"]["status"] for c in scored[0]["coas"]}
+        self.assertEqual(got, {"a": "miss", "b": None, "c": "hit"})
+        self.assertIn("公表なし", scored[0]["coas"][0]["result"]["reason"])
+
+    def test_a_transit_coa_waits_until_the_releases_reach_the_due_date(self):
+        scored, _, _ = self.score(data=v2data(last="2027-01-05"), today="2027-01-12")
+        self.assertEqual(scored[0]["coas"][0]["result"]["status"], "open")
+
+    def test_a_coa_without_a_check_has_no_result(self):
+        scored, ledger, _ = self.score(data=v2data(), today="2026-12-20")
+        self.assertEqual([c["result"] and c["result"]["status"] for c in scored[0]["coas"]], ["open", None, "open"])
+        self.assertEqual(sorted(ledger), ["2026-12-16-ru339-v2", "2026-12-16-ru339-v2#a", "2026-12-16-ru339-v2#c"])
+        self.assertNotIn("result", ledger["2026-12-16-ru339-v2"])
+
+    def test_settled_coas_stay_in_the_ledger(self):
+        _, ledger, _ = self.score()
+        a = ledger["2026-12-16-ru339-v2#a"]
+        self.assertEqual((a["registered_utc"], a["result"]["status"]), (V2NOW, "hit"))
+        self.assertEqual(ledger["2026-12-16-ru339-v2#c"]["result"]["status"], "miss")
+        again, ledger2, _ = self.score(data=v2data(), today="2027-01-16", ledger=ledger)   # the release was withdrawn
+        self.assertEqual([c["result"] and c["result"]["status"] for c in again[0]["coas"]], ["hit", None, "miss"])
+        self.assertEqual(ledger2["2026-12-16-ru339-v2#a"]["result"]["settled_utc"], a["result"]["settled_utc"])
+        self.assertEqual(judge.ledger_errors(json.dumps({"entries": ledger}), json.dumps({"entries": ledger2})), [])
+
+    def test_a_changed_item_keeps_its_results_and_is_flagged(self):
+        _, ledger, _ = self.score()
+        changed = v2item(coas=coas({"p": 0.99}))
+        again, _, _ = self.score(items=[changed], ledger=ledger)
+        r = again[0]["coas"][0]["result"]
+        self.assertEqual((r["status"], r.get("item_changed")), ("hit", True))
+
+    def test_legacy_fields_for_the_old_screen(self):
+        row = self.score()[0][0]
+        self.assertTrue(row["estimate"].startswith("年内に対馬海峡を北上し日本海へ戻る。南西諸島を北上して"))
+        self.assertEqual(row["check"], v2item()["coas"][0]["check"])
+        self.assertEqual(row["activity_summary"], v2item()["situation"])
+        for k in ("registered_utc", "last_info_date", "long_deployment", "auto", "title", "confidence", "situation"):
+            self.assertIn(k, row)
+        self.assertEqual(v2.legacy(v2item(coas=coas({"label": "戻る。"})))["estimate"][:4], "戻る。南")
+
+    def test_superseded_v2(self):
+        b = v2item(id="2026-12-20-ru339-v2b", created="2026-12-20T09:00:00+09:00", data_cutoff="2026-12-19",
+                   supersedes="2026-12-16-ru339-v2",
+                   coas=coas({"check": dict(v2item()["coas"][0]["check"], **{"from": "2026-12-22"})}, {},
+                             {"check": dict(v2item()["coas"][2]["check"], **{"from": "2026-12-22"})}))
+        self.assertEqual(judge.validate(b, STRAITS, SITES), [])
+        scored, _, failed = self.score(items=[v2item(), b])
+        self.assertEqual(failed, [])
+        old = next(r for r in scored if r["id"] == "2026-12-16-ru339-v2")
+        self.assertEqual((old["result"]["status"], old["result"]["judged"], old["result"]["superseded_by"]),
+                         ("superseded", "hit", "2026-12-20-ru339-v2b"))
+        self.assertEqual([c["result"] and (c["result"]["status"], c["result"]["judged"]) for c in old["coas"]],
+                         [("superseded", "hit"), None, ("superseded", "miss")])
+
+    def test_one_item_replaces_several(self):
+        # the estimates of one group are joined into one: supersedes takes a list of ids
+        a, b = item(), item(id="2026-12-09-ru339-other")
+        new = v2item(supersedes=[a["id"], b["id"]])
+        self.assertEqual(judge.validate(new, STRAITS, SITES), [])
+        scored, _, failed = self.score(items=[a, b, new])
+        self.assertEqual(failed, [])
+        got = {r["id"]: (r["result"]["status"], r["result"].get("superseded_by")) for r in scored if r["id"] != new["id"]}
+        self.assertEqual(got, {a["id"]: ("superseded", new["id"]), b["id"]: ("superseded", new["id"])})
+        for bad in ([], [a["id"], a["id"]], [new["id"]], ["x"], [a["id"], 3]):
+            self.assertTrue(any("supersedes" in e for e in judge.validate(v2item(supersedes=bad), STRAITS, SITES)), bad)
+
+    def test_a_passage_before_the_period_is_left_out_of_the_score(self):
+        # registered 12-16, the period starts 12-18: a passage on 12-17 happened before the period, so neither the
+        # transit course nor its opposite is scored (the first shape calls it a miss on timing)
+        scored, _, _ = self.score(data=v2data(north("2026-12-17")))
+        got = {c["key"]: c["result"] and c["result"]["status"] for c in scored[0]["coas"]}
+        self.assertEqual(got, {"a": "void", "b": None, "c": "void"})
+        self.assertEqual(judge.summary(scored)["v2"]["brier"], {"n": 0, "mean": None})
+
+    def test_a_v2_item_replaces_an_old_one(self):
+        new = v2item(supersedes="2026-12-09-ru339-return")
+        scored, _, _ = self.score(items=[item(), new])
+        self.assertEqual(next(r for r in scored if r["id"] == "2026-12-09-ru339-return")["result"]["status"], "superseded")
+
+    def test_one_failing_coa_does_not_stop_the_others(self):
+        bad = v2item(id="2026-12-16-bad")
+        bad["coas"][0]["check"] = dict(bad["coas"][0]["check"], hulls=None)
+        scored, _, failed = self.score(items=[v2item(), bad])
+        self.assertEqual([r["id"] for r in scored], ["2026-12-16-ru339-v2"])
+        self.assertEqual([f["id"] for f in failed], ["2026-12-16-bad"])
+
+
+class V2Summary(unittest.TestCase):
+    def rows(self, **kw):
+        return V2Score().score(**kw)[0]
+
+    def test_brier_and_bands(self):
+        s = judge.summary(self.rows())["v2"]
+        self.assertEqual(s["items"], {"open": 0, "settled": 1, "superseded": 0})
+        self.assertEqual((s["coas"], s["brier"]), (3, {"n": 2, "mean": 0.0121}))
+        self.assertEqual(s["by_role"]["likely"], {"n": 1, "mean": 0.0121})
+        self.assertEqual(s["by_role"]["dangerous"], {"n": 0, "mean": None})
+        self.assertEqual(s["by_nation"]["RU"]["n"], 2)
+        bands = {b["word"]: b for b in s["bands"]}
+        self.assertEqual(len(bands), 7)
+        self.assertEqual({k: bands["可能性が非常に高い"][k] for k in ("lo", "hi", "n", "happened", "rate")},
+                         {"lo": 0.8, "hi": 0.95, "n": 1, "happened": 1, "rate": 1.0})
+        self.assertEqual((bands["可能性は非常に低い"]["n"], bands["可能性は非常に低い"]["happened"]), (1, 0))
+        self.assertEqual(bands["五分五分"]["rate"], None)
+
+    def test_a_likely_coa_that_did_not_happen_scores_high(self):
+        # no release by the due date: a (transit, p 0.89) misses and c (no_transit, p 0.11) hits
+        s = judge.summary(self.rows(data=v2data()))["v2"]
+        self.assertEqual(s["brier"], {"n": 2, "mean": 0.7921})
+        self.assertEqual(s["by_role"]["likely"], {"n": 1, "mean": 0.7921})
+        self.assertEqual(s["by_role"]["other"], {"n": 1, "mean": 0.7921})
+        bands = {b["word"]: b for b in s["bands"]}
+        self.assertEqual((bands["可能性が非常に高い"]["n"], bands["可能性が非常に高い"]["happened"]), (1, 0))
+
+    def test_superseded_void_and_open_are_left_out(self):
+        s = judge.summary(self.rows(data=v2data(), today="2026-12-20"))["v2"]
+        self.assertEqual((s["items"]["open"], s["brier"]), (1, {"n": 0, "mean": None}))
+        b = v2item(id="2026-12-20-ru339-v2b", created="2026-12-20T09:00:00+09:00", supersedes="2026-12-16-ru339-v2")
+        s = judge.summary(self.rows(items=[v2item(), b], data=v2data(north("2026-12-19"))))["v2"]
+        # the first is superseded; the second was registered with it (12-16) and scores on its own
+        self.assertEqual(s["items"]["superseded"], 1)
+        self.assertEqual(s["brier"]["n"], 2)
+
+    def test_old_keys_count_only_old_items(self):
+        s = judge.summary(self.rows(items=[item(), v2item()]))
+        self.assertEqual(sum(s["all"][k] for k in judge.STATUSES), 1)
+        self.assertEqual(s["v2"]["items"]["settled"], 1)
+
+    def test_without_v2_items_the_old_output_is_the_same(self):
+        data = v2data(north(), passage(2, "2027-01-05", "miyako", "太平洋", "東シナ海", "339"))
+        alone, l1, _ = judge.score_all([item()], dict(data), D("2027-03-20"), now=NOW)
+        both, l2, _ = judge.score_all([item(), v2item()], dict(data), D("2027-03-20"), now=NOW)
+        self.assertEqual(alone[0], next(r for r in both if r["id"] == alone[0]["id"]))
+        self.assertEqual(l1["2026-12-09-ru339-return"], l2["2026-12-09-ru339-return"])
+        a, b = judge.summary(alone), judge.summary(both)
+        self.assertEqual({k: a[k] for k in a if k != "v2"}, {k: b[k] for k in b if k != "v2"})
+        self.assertEqual(a["v2"]["brier"], {"n": 0, "mean": None})
 
 
 class LoadItems(unittest.TestCase):
@@ -631,6 +890,39 @@ class Run(unittest.TestCase):
         self.assertTrue(ru["registered_utc"])
         self.assertIn("last_info_date", ru)
         self.assertIn("long_deployment", ru)
+
+    def test_run_with_a_v2_item(self):
+        with tempfile.TemporaryDirectory() as d:
+            items = Path(d) / "items"
+            items.mkdir()
+            for p in list(FIX.glob("*.json")) + [V2FIX]:
+                shutil.copy(p, items)
+            data = History().data()
+            data["sat"] = {"ZJG": [scene("2026-12-01T10:48:44Z", 20), scene("2026-12-11T10:48:44Z", 16)]}
+            data["jso_last_release"] = "2026-12-16"
+            old = (judge.ITEMS, judge.load_data)
+            judge.ITEMS, judge.load_data = items, lambda: data
+            try:
+                with redirect_stdout(io.StringIO()):
+                    rc = judge.run(D("2026-12-16"), out=Path(d) / "out", now=V2NOW)
+            finally:
+                judge.ITEMS, judge.load_data = old
+            out = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in (Path(d) / "out").glob("*.json")}
+        self.assertEqual(rc, 0)
+        self.assertEqual(out["status.json"]["v2_items"], 1)
+        self.assertEqual(out["status.json"]["failed"], [])
+        row = next(i for i in out["estimates.json"]["items"] if i.get("schema") == 2)
+        self.assertEqual([c["result"] and c["result"]["status"] for c in row["coas"]], ["open", None, "open"])
+        self.assertEqual(out["summary.json"]["v2"]["items"]["open"], 1)
+        self.assertIn("2026-12-16-ru339-v2#a", out["ledger.json"]["entries"])
+        self.assertIn("2026-12-16-ru339-v2", next(g for g in out["tracks.json"]["groups"] if "339" in g["hulls"])["estimates"])
+
+    def test_meta_describes_the_second_shape(self):
+        meta = json.loads((judge.OUT / "meta.json").read_text(encoding="utf-8"))
+        for k in v2.REQUIRED + v2.OPTIONAL:
+            self.assertIn(k, meta["item_fields_v2"])
+        self.assertEqual([b["word"] for b in meta["bands"]], [w for _, _, w in v2.BANDS])
+        self.assertIn("v2", meta["files"]["summary.json"])
 
     def test_meta_describes_every_file_and_status(self):
         meta = json.loads((judge.OUT / "meta.json").read_text(encoding="utf-8"))

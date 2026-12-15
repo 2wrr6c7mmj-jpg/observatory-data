@@ -15,6 +15,8 @@ Check types (item["check"]):
               hit: a passage in [from, to] matches; miss: none by to + GRACE_DAYS, or a match came before from
               (外れ（時期）). Only releases published on or after the day the estimate was written count, and the
               absence of a passage is scored only once the newest stored release reaches to + GRACE_DAYS.
+              A course of action of the second shape (estimates/v2.py) is scored by the releases alone: no matching
+              release by to + GRACE_DAYS is a miss.
   no_transit  same fields; hit: no match in [from, to] by to + GRACE_DAYS; miss: a match in [from, to].
   sat_count   {type, sites, op: >=|<=|change>=|change<=, value, baseline_days?, from, to}
               per port the median warship count (est-2) of every scene in [from, to], scored once each port has a
@@ -23,6 +25,11 @@ Check types (item["check"]):
               baseline's own spread (p10..p90).
 
 A result that is hit, miss or void is kept in ledger.json and not recomputed (審査 #237-7).
+
+The second shape (an item with schema: 2, estimates/v2.py) holds 2 to 4 courses of action, each with a probability p and,
+where one can be written, a check of the types above. Each is judged on its own and kept in the ledger as <id>#<key>;
+summary.json gives their scores under v2 ((p - o)^2, o = 1 for hit and 0 for miss) and the keys of the first shape count
+the first shape's items only. The first shape is refused for estimates written on or after v2.V2_FROM.
 
   python -m estimates.judge run [--today YYYY-MM-DD]   rebuild docs/data/estimates (invalid items skipped with a warning)
   python -m estimates.judge check [--base REF]         validate estimates/items (exit 1 on an error; CI): with --base,
@@ -98,11 +105,33 @@ def _date(v) -> dt.date | None:
 
 
 def validate(item, straits: set[str], sites: set[str], name: str | None = None) -> list[str]:
-    """Problems of one item (empty when it is valid). name is the file stem, which must equal the id."""
+    """Problems of one item (empty when it is valid). name is the file stem, which must equal the id. An item with a
+    schema field is the second shape (estimates/v2.py); the first shape is refused from v2.V2_FROM on."""
+    from estimates import v2
     if not isinstance(item, dict):
         return ["not a JSON object"]
+    if "schema" in item:
+        return v2.validate(item, straits, sites, name)
     err = [f"missing {k}" for k in REQUIRED if k not in item or item[k] in (None, "", [])]
     err += [f"unknown field {k}" for k in item if k not in REQUIRED + OPTIONAL]
+    err += common_errors(item, name, ("title", "estimate", "activity_summary"))
+    cd = created_day(item)
+    if cd and cd.isoformat() >= v2.V2_FROM:
+        err.append(f"written on or after {v2.V2_FROM}: use schema 2 (estimates/v2.py)")
+    if isinstance(item.get("check"), dict):
+        err += [f"check: {e}" for e in validate_check(item["check"], straits, sites)]
+        f = _date(item["check"].get("from"))
+        if f and cd and f < cd:
+            err.append(f"check: from {f} is before the created date {cd} (an estimate looks forward)")
+    elif "check" in item:
+        err.append("check: an object")
+    return err
+
+
+def common_errors(item: dict, name: str | None, text_keys: tuple[str, ...]) -> list[str]:
+    """The checks both shapes share: id, created, trigger, nation, hulls, the text fields, basis, news, confidence and
+    supersedes."""
+    err = []
     i = item.get("id")
     if isinstance(i, str) and not ID_RX.match(i):
         err.append(f"id {i!r}: YYYY-MM-DD-<lowercase words>")
@@ -124,7 +153,7 @@ def validate(item, straits: set[str], sites: set[str], name: str | None = None) 
         v = item.get(k)
         if v is not None and (not isinstance(v, list) or not all(isinstance(x, str) and x for x in v)):
             err.append(f"{k}: a list of hull numbers as strings")
-    for k in ("title", "estimate", "activity_summary"):
+    for k in text_keys:
         if k in item and not isinstance(item[k], str):
             err.append(f"{k}: text")
     b = item.get("basis")
@@ -149,15 +178,10 @@ def validate(item, straits: set[str], sites: set[str], name: str | None = None) 
     if "confidence" in item and item["confidence"] not in CONFIDENCE:
         err.append(f"confidence: one of {CONFIDENCE}")
     s = item.get("supersedes")
-    if s is not None and not (isinstance(s, str) and ID_RX.match(s) and s != i):
-        err.append("supersedes: the id of an earlier estimate")
-    if isinstance(item.get("check"), dict):
-        err += [f"check: {e}" for e in validate_check(item["check"], straits, sites)]
-        f, cd = _date(item["check"].get("from")), created_day(item)
-        if f and cd and f < cd:
-            err.append(f"check: from {f} is before the created date {cd} (an estimate looks forward)")
-    elif "check" in item:
-        err.append("check: an object")
+    ids = s if isinstance(s, list) else [s]
+    if s is not None and not (ids and all(isinstance(x, str) and ID_RX.match(x) and x != i for x in ids)
+                              and len(set(ids)) == len(ids)):
+        err.append("supersedes: the id of an earlier estimate, or a list of them (each once)")
     return err
 
 
@@ -322,6 +346,10 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
     early = [p for p in rows if D(p["date"]) < f]
     inside = [p for p in rows if f <= D(p["date"]) <= t]
     late = [p for p in rows if D(p["date"]) > t]
+    if item.get("by_release") and early:
+        # second shape: a passage after the estimate but before its period happened outside what the course of action
+        # says, so neither it nor its opposite is scored (the period starts a day or more after the registration)
+        return res("void", "期間の前に条件に合う通過（期間の外。点数に入れない）", [passage_evidence(early[0])], due.isoformat())
     if c["type"] == "no_transit":
         last = data.get("jso_last_release")
         if inside:
@@ -336,6 +364,13 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
         return res("hit", "期間内に条件に合う通過", [passage_evidence(p) for p in inside[:3]], due.isoformat())
     if late:
         return res("miss", "期限の後に条件に合う通過（期限まで外にいた）", [passage_evidence(late[0])], due.isoformat())
+    if item.get("by_release"):
+        # a course of action of the second shape says that a release will come: it is scored by the releases alone,
+        # the mirror of no_transit, so that a likely course that did not happen counts in the Brier score
+        last = data.get("jso_last_release")
+        if today > due and last and last >= due.isoformat():
+            return res("miss", f"期限＋公表の猶予 {GRACE_DAYS} 日までに条件に合う公表なし（最新の公表 {last}）", [], due.isoformat())
+        return res("open", f"判定待ち（期限＋猶予 {due}、統幕の最新の公表 {last or 'なし'}）", [], due.isoformat())
     matched = {p["sighting_id"] for p in rows}
     goal = home_rank(nation, c["toward"])
     classes = data.get("classes") or class_navies(data["passages"])
@@ -478,13 +513,21 @@ def load_items(folder: Path | None = None, straits: set[str] | None = None, site
     good = [i for i in good if ids[i["id"]] == 1]
     known = {i["id"] for i in good}
     for i in list(good):
-        if i.get("supersedes") and i["supersedes"] not in known:
-            bad.append({"file": f"{i['id']}.json", "errors": [f"supersedes {i['supersedes']!r}: no such estimate"]})
+        gone = [x for x in superseded_ids(i) if x not in known]
+        if gone:
+            bad.append({"file": f"{i['id']}.json", "errors": [f"supersedes {x!r}: no such estimate" for x in gone]})
             good.remove(i)
     return good, bad
 
 
 REPORT_KINDS = ("return", "sighting")
+
+
+def superseded_ids(item: dict) -> list[str]:
+    """The estimates an item replaces: supersedes is one id or a list of ids (one item for a group of ships can take
+    the place of several)."""
+    s = item.get("supersedes")
+    return [] if not s else list(s) if isinstance(s, list) else [s]
 
 
 def item_evidence(items: list[dict]) -> list[dict]:
@@ -509,64 +552,93 @@ def score_all(items: list[dict], data: dict, today: dt.date, ledger: dict | None
     ledger[id] = {registered_utc, item_sha, result?}. registered_utc is when a run first saw the estimate (on main); the
     scores start there, not at the created time a writer can set (審査 #237 再). A result that is hit, miss or void is
     kept in result and used as it is (審査 #237-7). An item that fails is left out and reported (審査 #237-9)."""
-    from estimates import history
+    from estimates import history, v2
     ledger = {k: dict(v) for k, v in (ledger or {}).items()}
     now = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data.setdefault("classes", class_navies(data.get("passages") or []))
     all_ev = item_evidence(items)
     data["evidence"] = all_ev   # the history shows every report
     for i in items:
-        ledger.setdefault(i["id"], {"registered_utc": now, "item_sha": item_hash(i)})
+        entry = ledger.setdefault(i["id"], {"registered_utc": now, "item_sha": item_hash(i)})
+        if v2.is_v2(i):   # every course of action with a check has its own entry, registered with its item
+            for c in i.get("coas") or []:
+                if isinstance(c, dict) and isinstance(c.get("check"), dict):
+                    ledger.setdefault(f"{i['id']}#{c.get('key')}", {"registered_utc": entry["registered_utc"],
+                                                                    "item_sha": entry.get("item_sha")})
     reg_day = {k: dt.datetime.fromisoformat(v["registered_utc"].replace("Z", "+00:00")).astimezone(JST).date()
                for k, v in ledger.items() if v.get("registered_utc")}
-    by = {i["supersedes"]: i["id"] for i in items if i.get("supersedes")}
+    by = {old: i["id"] for i in items for old in superseded_ids(i)}
+
+    def settle(unit: dict, sha: str, reg: dt.date) -> dict:
+        """The result of one check (an item of the first shape, or one course of action): the ledger's when it is
+        fixed, else judged now and fixed when it is hit, miss or void."""
+        entry = ledger[unit["id"]]
+        if entry.get("result"):
+            r = dict(entry["result"])
+            if entry.get("item_sha") != sha:
+                r["item_changed"] = True
+            return r
+        # reports only from estimates registered before this one's due date (審査 #237 再々-4)
+        due = D(unit["check"]["to"]) + dt.timedelta(days=GRACE_DAYS)
+        ev = [e for e in all_ev if reg_day.get(e["item"], today) < due]
+        r = judge(unit, dict(data, evidence=ev), today, reg)
+        mine = [e for e in ev if navy_ok(unit["nation"], e["nation"]) and set(e["hulls"]) & set(unit["hulls"])]
+        if mine:
+            r["reports_used"] = [{k: e.get(k) for k in ("item", "kind", "date", "place", "url")} for e in mine]
+        if r["status"] in SETTLED:
+            r["settled_utc"] = now
+            entry["result"] = r
+        return r
+
+    def replaced(r: dict, i: dict) -> dict:
+        return dict(r, status="superseded", superseded_by=by[i["id"]], judged=r["status"]) if i["id"] in by else r
+
     out, failed = [], []
     for i in sorted(items, key=lambda i: (i["created"], i["id"]), reverse=True):
         try:
             entry = ledger[i["id"]]
             reg = reg_day[i["id"]]
-            if entry.get("result"):
-                r = dict(entry["result"])
-                if entry.get("item_sha") != item_hash(i):
-                    r["item_changed"] = True
+            if v2.is_v2(i):
+                sha = item_hash(i)
+                got = {k: replaced(settle(u, sha, reg), i) for k, u in v2.coa_items(i)}
+                view = dict(i, **v2.legacy(i))
+                view["coas"] = [dict(c, result=got.get(c["key"]), word=v2.word(c["p"])["word"],
+                                     band=[v2.word(c["p"])["lo"], v2.word(c["p"])["hi"]]) for c in i["coas"]]
+                r = got[v2.likely(i)["key"]]
             else:
-                # reports only from estimates registered before this one's due date (審査 #237 再々-4)
-                due = D(i["check"]["to"]) + dt.timedelta(days=GRACE_DAYS)
-                ev = [e for e in all_ev if reg_day.get(e["item"], today) < due]
-                r = judge(i, dict(data, evidence=ev), today, reg)
-                mine = [e for e in ev if navy_ok(i["nation"], e["nation"]) and set(e["hulls"]) & set(i["hulls"])]
-                if mine:
-                    r["reports_used"] = [{k: e.get(k) for k in ("item", "kind", "date", "place", "url")} for e in mine]
-                if r["status"] in SETTLED:
-                    r["settled_utc"] = now
-                    entry["result"] = r
-            if i["id"] in by:
-                r = dict(r, status="superseded", superseded_by=by[i["id"]], judged=r["status"])
+                view = i
+                r = replaced(settle(i, item_hash(i), reg), i)
         except Exception as e:  # noqa: BLE001 - one estimate never stops the rest
             failed.append({"id": i["id"], "step": "judge", "error": f"{type(e).__name__}: {str(e)[:300]}"})
             continue
         try:
-            auto = history.for_item(i, data, today)
+            auto = history.for_item(view, data, today)
         except Exception as e:  # noqa: BLE001
             failed.append({"id": i["id"], "step": "history", "error": f"{type(e).__name__}: {str(e)[:300]}"})
             auto = None
         info = (auto or {}).get("last_info_date") or entry["registered_utc"][:10]
-        out.append(dict(i, registered_utc=entry["registered_utc"], last_info_date=info,
+        out.append(dict(view, registered_utc=entry["registered_utc"], last_info_date=info,
                         long_deployment=history.long_deployment(info, (auto or {}).get("open_leg"), today),
                         result=r, auto=auto))
     return out, ledger, failed
 
 
 def summary(scored: list[dict]) -> dict:
+    """The hit rate of the first shape's items (the keys are as they were) and, under v2, the scores of the second
+    shape's (estimates/v2.py: brier)."""
+    from estimates import v2
+
     def rate(rows):
         n = collections.Counter(r["result"]["status"] for r in rows)
         done = n["hit"] + n["miss"]
         return {**{s: n[s] for s in STATUSES}, "judged": done, "hit_rate": round(n["hit"] / done, 3) if done else None}
-    return {"all": rate(scored),
-            "by_nation": {k: rate([r for r in scored if r["nation"] == k]) for k in NATIONS},
-            "by_type": {k: rate([r for r in scored if r["check"]["type"] == k]) for k in ("transit", "no_transit", "sat_count")},
-            "by_confidence": {k: rate([r for r in scored if r["confidence"] == k]) for k in CONFIDENCE},
-            "rule": "hit_rate = hit / (hit + miss)。void（判定不能）・open（判定待ち）・superseded（置き換え）は分母に入れない"}
+    first = [r for r in scored if not v2.is_v2(r)]
+    return {"all": rate(first),
+            "by_nation": {k: rate([r for r in first if r["nation"] == k]) for k in NATIONS},
+            "by_type": {k: rate([r for r in first if r["check"]["type"] == k]) for k in ("transit", "no_transit", "sat_count")},
+            "by_confidence": {k: rate([r for r in first if r["confidence"] == k]) for k in CONFIDENCE},
+            "rule": "hit_rate = hit / (hit + miss)。void（判定不能）・open（判定待ち）・superseded（置き換え）は分母に入れない",
+            "v2": v2.brier(scored)}
 
 
 def load_data() -> dict:
@@ -652,9 +724,12 @@ def run(today: dt.date | None = None, out: Path = OUT, now: str | None = None) -
     write(out / "summary.json", {"generated_utc": now, "today_jst": today.isoformat(), **summary(scored)})
     write(out / "tracks.json", {"generated_utc": now, "today_jst": today.isoformat(), **tracks})
     write(lp, {"note": "見積もりごとに、registered_utc（毎日の実行が初めて読んだ時刻。判定はこの日から）、item_sha（その時の"
-                       "見積もりの内容の要約）、result（判定が付いた hit・miss・void の結果と根拠。以後の実行はこれを使い、作り直さない）",
+                       "見積もりの内容の要約）、result（判定が付いた hit・miss・void の結果と根拠。以後の実行はこれを使い、作り直さない）。"
+                       "第 2 版（schema 2）の見積もりは、判定条件のある行動ごとに <id>#<行動の key> の項目を持つ",
                "entries": ledger}, indent=1)
+    from estimates import v2
     status = {"generated_utc": now, "today_jst": today.isoformat(), "items": len(items),
+              "v2_items": sum(1 for i in items if v2.is_v2(i)),
               "by_status": dict(collections.Counter(r["result"]["status"] for r in scored)),
               "invalid": bad, "failed": failed, "tracks": len(tracks["groups"]),
               "settled": sum(1 for v in ledger.values() if v.get("result")),
@@ -801,8 +876,10 @@ def check(base: str | None, commit: str | None = None) -> list[str]:
         else:
             committed = (_git("log", "--diff-filter=A", "--format=%cI", "-1", "--", f"{rel}/{name}") or "").strip() or None
         err += [f"{name}: {e}" for e in created_errors(i, committed)]
-        for w in soon_warnings(i, dt.datetime.now(JST).date()):
-            print(f"::warning title=estimates::{w}")
+        from estimates import v2
+        for u in ([u for _, u in v2.coa_items(i)] if v2.is_v2(i) else [i]):
+            for w in soon_warnings(u, dt.datetime.now(JST).date()):
+                print(f"::warning title=estimates::{w}")
     return err
 
 
