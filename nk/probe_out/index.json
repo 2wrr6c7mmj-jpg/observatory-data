@@ -70,5 +70,185 @@
   "content_type": "text/html",
   "final_url": "https://www.mod.go.jp/j/surround/northKorea/2025.html",
   "fetched_utc": "2026-12-15T21:27Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2016.html": {
+  "file": "j_press_news_2016.html",
+  "status": 200,
+  "bytes": 223828,
+  "sha256": "845929c296648dd4e8a0aca74d5f7054255266acb0a1af9ad5c9a7c89bd98175",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2016.html",
+  "fetched_utc": "2026-12-15T21:36Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2018.html": {
+  "file": "j_press_news_2018.html",
+  "status": 200,
+  "bytes": 292956,
+  "sha256": "a2ee6c49c4609d9760b738cf93d24318c1286cd4fea5f824fa229b4b4b9aca94",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2018.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2019.html": {
+  "file": "j_press_news_2019.html",
+  "status": 200,
+  "bytes": 251025,
+  "sha256": "f1424a2b5e47182992b29ce805b58ff673f435ef8c112bbe0fc2207215f0eb48",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2019.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2020.html": {
+  "file": "j_press_news_2020.html",
+  "status": 200,
+  "bytes": 103688,
+  "sha256": "7a61736075ef76efa1276bd394193094b66c592e43b87c4e89f16daa56512c95",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2020.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2021.html": {
+  "file": "j_press_news_2021.html",
+  "status": 200,
+  "bytes": 190752,
+  "sha256": "6742cd97d2e61d251d60b8436a914b28545a5f37cbd1d29e0f0dc016a556b020",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2021.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2022.html": {
+  "file": "j_press_news_2022.html",
+  "status": 200,
+  "bytes": 318285,
+  "sha256": "713bab7dbdb31cf3f89dc545e2d1e59d222776e783259a8649b2b4060ac34add",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2022.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2023.html": {
+  "file": "j_press_news_2023.html",
+  "status": 200,
+  "bytes": 267799,
+  "sha256": "a2151e48702ab6661c728063b433675b4dc27c30daa4d1950a97219beeadb279",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2023.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2024.html": {
+  "file": "j_press_news_2024.html",
+  "status": 200,
+  "bytes": 264209,
+  "sha256": "a0dcafdfe51b344f0f0f9d9b7e2239a26a1a78db78c84efb49e6f24401c7e467",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2024.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://www.mod.go.jp/j/press/news/2025.html": {
+  "file": "j_press_news_2025.html",
+  "status": 200,
+  "bytes": 238537,
+  "sha256": "c49bb41391ae44f874908b2af96eb98503767b808a41fe5c0c3e63e26ad3bd24",
+  "content_type": "text/html",
+  "final_url": "https://www.mod.go.jp/j/press/news/2025.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11503343/www.mod.go.jp/j/press/news/2017/index.html": {
+  "file": "info_ndljp_pid_11503343_www.mod.go.jp_j_press_news_2017_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "01de452f2a160208535039ff6e17d580f3c8715168ada8bde0c30709c465fa68",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20200613000000/www.mod.go.jp/j/press/news/2017/index.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11623291/www.mod.go.jp/j/press/news/2015/index.html": {
+  "file": "info_ndljp_pid_11623291_www.mod.go.jp_j_press_news_2015_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "04b9eebdaede2011666cb694fb485dfaad27a4714c77bbd187bfc0a8e2a54d14",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20210117000000/www.mod.go.jp/j/press/news/2015/index.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2014/index.html": {
+  "file": "info_ndljp_pid_11347003_www.mod.go.jp_j_press_news_2014_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "00c482fae4aea909a918ab8081d3f59ce2a23466a988bd1c4756c7625012e7a7",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20190913000000/www.mod.go.jp/j/press/news/2014/index.html",
+  "fetched_utc": "2026-12-15T21:37Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2013/index.html": {
+  "file": "info_ndljp_pid_11347003_www.mod.go.jp_j_press_news_2013_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "a713269945754315d288e3c72e1b7f73c5ee457ed973bde1b98b4c13e17ed578",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20190913000000/www.mod.go.jp/j/press/news/2013/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2012/index.html": {
+  "file": "info_ndljp_pid_11347003_www.mod.go.jp_j_press_news_2012_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "b60883b846c97b11927268832e05f998a4cbd7e81a80ee336b87683d7a817b14",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20190913000000/www.mod.go.jp/j/press/news/2012/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2011/index.html": {
+  "file": "info_ndljp_pid_11347003_www.mod.go.jp_j_press_news_2011_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "95a4726641e427c7efdf17910ed40a0f64c23e733713b4585780753577f25a4b",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20190913000000/www.mod.go.jp/j/press/news/2011/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2010/index.html": {
+  "file": "info_ndljp_pid_11347003_www.mod.go.jp_j_press_news_2010_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "4415a49209ac44e052087e5c3713d2f68c589db35b3b6d805b5d4b368d936d8d",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20190913000000/www.mod.go.jp/j/press/news/2010/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2009/index.html": {
+  "file": "info_ndljp_pid_11347003_www.mod.go.jp_j_press_news_2009_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "ca498fd78ade81c722f41e7ad621af50247958102241a264d9962193655399be",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20190913000000/www.mod.go.jp/j/press/news/2009/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2008/index.html": {
+  "file": "info_ndljp_pid_11347003_www.mod.go.jp_j_press_news_2008_index.html",
+  "status": 200,
+  "bytes": 38773,
+  "sha256": "f1fddb19364bcf95a1a255adcc07091727065585d7bd03b326d7de67cde615fb",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "https://warp.ndl.go.jp/web/20190913000000/www.mod.go.jp/j/press/news/2008/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2007/index.html": {
+  "file": null,
+  "status": 403,
+  "bytes": 430,
+  "sha256": "9828a4b980e0b9aad933f2fa4bbb4938dcb22ff3f2bf13120a33468348812b9e",
+  "content_type": "text/html",
+  "final_url": "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2007/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
+ },
+ "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2006/index.html": {
+  "file": null,
+  "status": 403,
+  "bytes": 430,
+  "sha256": "9828a4b980e0b9aad933f2fa4bbb4938dcb22ff3f2bf13120a33468348812b9e",
+  "content_type": "text/html",
+  "final_url": "https://warp.da.ndl.go.jp/info:ndljp/pid/11347003/www.mod.go.jp/j/press/news/2006/index.html",
+  "fetched_utc": "2026-12-15T21:38Z"
  }
 }

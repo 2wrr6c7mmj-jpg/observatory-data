@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>国立国会図書館インターネット資料収集保存事業（WARP）</title>
+    
+    
+  
+    <meta name="description">
+    <!-- <meta
+            name="viewport"
+            content="width=1200, viewport-fit=cover"/> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <style>.privacy-confirmation[data-astro-cid-tvxfqhdt]{z-index:999;background-color:#fff;border-radius:.5rem;grid-template-rows:auto auto 1fr;gap:1rem;width:33.75rem;max-height:calc(100dvh - 1rem);padding:1.5rem 0 0;display:grid;position:fixed;bottom:.5rem;left:.5rem;overflow-y:auto;box-shadow:0 1px 8px #0000003d}.privacy-confirmation[data-astro-cid-tvxfqhdt]>[data-astro-cid-tvxfqhdt]{padding:0 1.5rem}.privacy-confirmation[data-astro-cid-tvxfqhdt] .details[data-astro-cid-tvxfqhdt]{margin-bottom:-1rem}.privacy-confirmation[data-astro-cid-tvxfqhdt] .privacy-confirmation-msg[data-astro-cid-tvxfqhdt]{margin-bottom:0}.privacy-confirmation[data-astro-cid-tvxfqhdt] .privacy-confirmation-buttons[data-astro-cid-tvxfqhdt]{padding:1rem 1.5rem}@media (width>=769px){.privacy-confirmation[data-astro-cid-tvxfqhdt] .privacy-confirmation-buttons[data-astro-cid-tvxfqhdt] .pc-buttons[data-astro-cid-tvxfqhdt]{grid-template-columns:auto 1fr auto auto;gap:2rem}}@media (width<=768px){.privacy-confirmation[data-astro-cid-tvxfqhdt] .privacy-confirmation-buttons[data-astro-cid-tvxfqhdt] .pc-buttons[data-astro-cid-tvxfqhdt]{grid-template-rows:auto auto auto;gap:1rem;padding:1rem}.privacy-confirmation[data-astro-cid-tvxfqhdt]{width:100dvw;height:fit-content;max-height:calc(100dvh - 8rem);padding:1rem 0 0;bottom:0;left:0;right:0;border-radius:0!important}.privacy-confirmation[data-astro-cid-tvxfqhdt]>[data-astro-cid-tvxfqhdt]{padding:0 1rem}}.base-list[data-astro-cid-tvxfqhdt]{flex-direction:column;align-items:flex-start;display:flex}.base-layout-column[data-astro-cid-tvxfqhdt]{flex-direction:column;display:flex}
+.announcer-only[data-astro-cid-7bnfvdnj]{clip:rect(0, 0, 0, 0)!important;white-space:nowrap!important;border:none!important;width:.01em!important;height:.01em!important;padding:0!important;position:absolute!important;overflow:hidden!important}body{--warp-header-height:max(99px, 5vh)}.warp-header[data-astro-cid-7bnfvdnj]{min-height:var(--warp-header-height)}.warp-calendar[data-astro-cid-7bnfvdnj]{height:fit-content}.warp-frame[data-astro-cid-7bnfvdnj]{width:100%;height:100svh}.warp-frame[data-astro-cid-7bnfvdnj].with-header{height:calc(100svh - var(--warp-header-height))}
+.base-select[data-astro-cid-taqoitmq]{appearance:none;background-image:url(/assets/img/selectarrow-down.svg);background-position:right 8px center;background-repeat:no-repeat;background-size:16px}
+</style>
+<link rel="stylesheet" href="/assets/base.CkTnSknp.css">
+<style>.loading-overlay[data-astro-cid-zmg7dlik]{color:#fff;z-index:9999;background-color:#000000a6;border-radius:5px;padding:20px;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)}.htmx-request[data-astro-cid-zmg7dlik] .htmx-indicator[data-astro-cid-zmg7dlik],.htmx-request[data-astro-cid-zmg7dlik].htmx-indicator{display:block}.block-overlay[data-astro-cid-zmg7dlik]{z-index:100;pointer-events:auto;background:#ffffff80;width:100%;height:100%;display:none;position:absolute;top:0;left:0}
+body{--warp-header-height:max(99px, 5vh)}.warp-header[data-astro-cid-vlfg76yt]{min-height:var(--warp-header-height)}.warp-calendar[data-astro-cid-vlfg76yt]{height:fit-content}.warp-frame[data-astro-cid-vlfg76yt]{width:100%;height:100svh}.warp-frame[data-astro-cid-vlfg76yt].with-header{height:calc(100svh - var(--warp-header-height))}.print-text-decoration-none[data-astro-cid-vlfg76yt]{--tw-text-opacity:1;color:rgb(0 115 181/var(--tw-text-opacity));text-decoration:none}
+</style></head>
+  
+  
+  
+  <div x-cloak x-data="{cookieDetailsShow: false }" x-show="$store.cookieStatus.shown === true" class="fixed bottom-0 z-900" data-astro-cid-tvxfqhdt>
+  <div class="privacy-confirmation border-nav-primary text-text-heading border-4" data-astro-cid-tvxfqhdt>
+    <div class="flex items-center" data-astro-cid-tvxfqhdt>
+      <img class="flex h-[54px] flex-none" src="/assets/img/logo-square.svg" alt="国立国会図書館インターネット資料収集保存事業 (WARP)" data-astro-cid-tvxfqhdt>
+      <h4 class="warp-h4" data-astro-cid-tvxfqhdt>国立国会図書館インターネット資料収集保存事業（WARP）でのクッキーの使用</h4>
+    </div>
+    <p class="warp-text-body-s privacy-confirmation-msg" data-astro-cid-tvxfqhdt>
+      <span data-astro-cid-tvxfqhdt>当ウェブサイト（https://warp.ndl.go.jp/）は、図書館サービスとしてウェブサイトを機能させるために必要なクッキー（Cookie）を使用しています。また、当ウェブサイトの利用状況を計測し、改善に役立てるためのアクセス解析クッキーを設定することもありますが、このクッキーは、利用者が同意した場合にのみ設定されます。同意はいつでも取り消すことができます。</span>
+    </p>
+    <div class="base-layout-column details gap-3" x-show="cookieDetailsShow" data-astro-cid-tvxfqhdt>
+      <section class="base-layout-column gap-3" data-astro-cid-tvxfqhdt>
+        <h4 class="warp-h4" data-astro-cid-tvxfqhdt>ウェブサイトの正常な動作に「必要最小限」のクッキー（常に有効）</h4>
+
+        <ul class="base-list warp-text-body-s" data-astro-cid-tvxfqhdt>
+          <li class="flex" data-astro-cid-tvxfqhdt>
+            <svg aria-hidden="true" role="img" height="26" width="16" overflow="visible" data-astro-cid-tvxfqhdt>
+              <use href="/assets/icon/interface.svg#listmarker" data-astro-cid-tvxfqhdt></use>
+            </svg>
+            <span data-astro-cid-tvxfqhdt>当ウェブサイトは、セキュリティ、ネットワーク管理、アクセシビリティなどの基本的な機能を正常に機能させるために必須なクッキーをあらかじめ設定しています。</span>
+          </li>
+          <li class="flex" data-astro-cid-tvxfqhdt>
+            <svg aria-hidden="true" role="img" height="26" width="16" overflow="visible" data-astro-cid-tvxfqhdt>
+              <use href="/assets/icon/interface.svg#listmarker" data-astro-cid-tvxfqhdt></use>
+            </svg>
+            <span data-astro-cid-tvxfqhdt>ブラウザのクッキー設定を変更することで、必要最小限のクッキーを無効にできますが、ウェブサイトの機能に影響を与える場合があります。</span>
+          </li>
+        </ul>
+      </section>
+      <section class="base-layout-column gap-3" data-astro-cid-tvxfqhdt>
+        <h4 class="warp-h4" data-astro-cid-tvxfqhdt>「全て同意」を選択した場合に設定されるクッキー（利用パターン解析）</h4>
+
+        <ul class="base-list warp-text-body-s" data-astro-cid-tvxfqhdt>
+          <li class="flex" data-astro-cid-tvxfqhdt>
+            <svg aria-hidden="true" role="img" height="26" width="16" overflow="visible" data-astro-cid-tvxfqhdt>
+              <use href="/assets/icon/interface.svg#listmarker" data-astro-cid-tvxfqhdt></use>
+            </svg>
+            <span data-astro-cid-tvxfqhdt>当ウェブサイトのアクセス統計機能を使用して、アクセスログの解析によりウェブサイト利用者の利用パターンを解析し、サービスの評価・改善に役立てます。</span>
+          </li>
+        </ul>
+      </section>
+      <div class="base-layout-column gap-3" data-astro-cid-tvxfqhdt>
+        <p class="warp-text-body-s" data-astro-cid-tvxfqhdt>
+          <span data-astro-cid-tvxfqhdt>クッキーとは、利用者がウェブサイトにアクセスしたときに、ご利用の端末（スマートフォンやタブレット、PC等）に保存される小さなテキストファイルです。より詳しく知りたい方は、</span>
+          <a href="/info/privacypolicy" data-astro-cid-tvxfqhdt>プライバシーポリシー</a>
+          <span data-astro-cid-tvxfqhdt>をご確認ください。</span>
+        </p>
+      </div>
+    </div>
+    <div class="privacy-confirmation-buttons" data-astro-cid-tvxfqhdt>
+      <p class="warp-text-body-s" data-astro-cid-tvxfqhdt>クッキーの使用について：</p>
+      <div class="pc-buttons grid" data-astro-cid-tvxfqhdt>
+        <button class="rounded-sm flex items-center justify-center font-medium disabled:pointer-events-none disabled:cursor-default px-[11px] py-[5px] font-medium text-sm gap-[2px] bg-transparent text-primary border-transparent px-[6px] py-1 hover:bg-[#f0f8ff] hover:border-transparent pl-[7px] pl-[3px] pr-[7px] pr-[3px] h-8" x-show="!cookieDetailsShow" x-on:click="cookieDetailsShow = !cookieDetailsShow" data-astro-cid-tvxfqhdt="true">
+  
+  
+          <span data-astro-cid-tvxfqhdt>詳細を見る</span>
+        
+  
+</button>
+        <button class="rounded-sm flex items-center justify-center font-medium disabled:pointer-events-none disabled:cursor-default px-[11px] py-[5px] font-medium text-sm gap-[2px] bg-transparent text-primary border-transparent px-[6px] py-1 hover:bg-[#f0f8ff] hover:border-transparent pl-[7px] pl-[3px] pr-[7px] pr-[3px] h-8" x-show="cookieDetailsShow" x-on:click="cookieDetailsShow = !cookieDetailsShow" data-astro-cid-tvxfqhdt="true">
+  
+  
+          <span data-astro-cid-tvxfqhdt>詳細を閉じる</span>
+        
+  
+</button>
+        <div class="max-[768px]:hidden min-[769px]:w-8" data-astro-cid-tvxfqhdt></div>
+        <button class="rounded-sm flex items-center justify-center font-medium disabled:pointer-events-none disabled:cursor-default px-[11px] py-[5px] font-medium text-sm gap-[2px] bg-primary text-text-oncolor border-primary hover:bg-primary-hover disabled:bg-disable hover:border-primary-hover pl-[7px] pr-[7px] min-h-8 w-full min-[769px]:w-32 focus-visible:min-[769px]:hover:h-6" @click="$store.cookieStatus.core()" data-astro-cid-tvxfqhdt="true">
+  
+  
+          <span data-astro-cid-tvxfqhdt>必要最小限</span>
+        
+  
+</button>
+        <button class="rounded-sm flex items-center justify-center font-medium disabled:pointer-events-none disabled:cursor-default px-[11px] py-[5px] font-medium text-sm gap-[2px] bg-primary text-text-oncolor border-primary hover:bg-primary-hover disabled:bg-disable hover:border-primary-hover pl-[7px] pr-[7px] min-h-8 w-full min-[769px]:w-32 focus-visible:min-[769px]:hover:h-6" id="cookieAcceptButton" @click="$store.cookieStatus.all()" data-astro-cid-tvxfqhdt="true">
+  
+  
+          <span data-astro-cid-tvxfqhdt>全て同意</span>
+        
+  
+</button>
+      </div>
+    </div>
+  </div>
+</div>
+  <div id="announcer" aria-live="assertive" class="announcer-only" data-astro-cid-7bnfvdnj>国立国会図書館インターネット資料収集保存事業（WARP）</div>
+  <noscript class="border-nav-primary bg-nav-accent text-text-oncolor flex w-full items-center gap-6 border-b px-3 py-[5px]">
+    <p class="noscript_attention wrap" data-astro-cid-7bnfvdnj>本ウェブサイトでは、JavaScriptを使用しております。JavaScriptを有効にしてご利用下さい。</p>
+  </noscript>
+  <div x-data="{open: true, calendar: false}" data-astro-cid-7bnfvdnj>
+    <input type="hidden" id="contents-banner-waybackUrl" name="waybackUrl" hx-get="/web/update-banner" hx-trigger="change" hx-target="#contents-banner" hx-swap="outerHTML" x-on:submit.prevent data-astro-cid-7bnfvdnj>
+
+    <nav x-show="open" class="warp-header bg-nav-primary relative flex flex-col border-b border-white drop-shadow-sm max-lg:h-full" data-astro-cid-7bnfvdnj>
+      <div id="contents-banner" data-astro-cid-vlfg76yt>
+  <div class="relative flex px-3 py-[8px] max-xl:flex-col md:gap-3 xl:items-center" hx-get="/web/partials/create-banner?instanceId=42979582&amp;targetUrl=www.mod.go.jp/j/press/news/2008/index.html&amp;timepoint=20190903144047&amp;internetFlg=true&amp;inlibraryFlg=false&amp;waybackUrl=/20190913/20190903054047/www.mod.go.jp/j/press/news/2008/index.html" hx-trigger="load" x-clock hx-swap="innerHTML" aria-live="polite" data-astro-cid-vlfg76yt>
+    <div class="flex max-md:flex-col md:gap-3" data-astro-cid-vlfg76yt>
+      <div class="flex items-center max-sm:h-[54px] sm:w-[54px]" data-astro-cid-vlfg76yt>
+        <a href="/" id="header-logo" data-astro-cid-vlfg76yt="true">
+  
+          <img class="h-[54px] max-sm:hidden" src="/assets/img/logo-square.svg" alt="国立国会図書館インターネット資料収集保存事業 (WARP)" data-astro-cid-vlfg76yt>
+          <img class="h-[40px] sm:hidden" src="/assets/img/logo-content-phone.svg" alt="国立国会図書館インターネット資料収集保存事業 (WARP)" data-astro-cid-vlfg76yt>
+        
+</a>
+      </div>
+      
+      <div class="flex items-center gap-3 md:justify-center" data-astro-cid-vlfg76yt>
+        <div class="text-text-oncolor mt-[-4px] flex flex-col gap-1" data-astro-cid-vlfg76yt>
+          <div class="flex items-center gap-1" data-astro-cid-vlfg76yt>
+            <div data-astro-cid-vlfg76yt>
+              <span id="oldest-date" class="text-nav-disabled" aria-label="最も古い保存日に移動" data-astro-cid-vlfg76yt>
+                <svg class="inline-block" width="24" height="24" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#arrow-circle-double-left"></use>
+</svg>
+              </span>
+            </div>
+            <div data-astro-cid-vlfg76yt>
+              <span id="pre-date" class="text-nav-disabled" aria-label="前の保存日に移動" data-astro-cid-vlfg76yt>
+                <svg class="inline-block" width="24" height="24" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#arrow-circle-left"></use>
+</svg>
+              </span>
+            </div>
+            <span id="snapshot-date" class="break-keep" data-astro-cid-vlfg76yt>2019年09月03日時点</span>
+            <div data-astro-cid-vlfg76yt>
+              <span id="post-date" class="text-nav-disabled" aria-label="次の保存日に移動" data-astro-cid-vlfg76yt>
+                <svg class="inline-block rotate-180" width="24" height="24" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#arrow-circle-left"></use>
+</svg>
+              </span>
+            </div>
+            <div data-astro-cid-vlfg76yt>
+              <span id="latest-date" class="text-nav-disabled" aria-label="最も新しい保存日に移動" data-astro-cid-vlfg76yt>
+                <svg class="inline-block rotate-180" width="24" height="24" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#arrow-circle-double-left"></use>
+</svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center" data-astro-cid-vlfg76yt>
+          <button id="calendar-button-open" type="button" class="warp-text-body-s border-nav-primary h-[54px] rounded-sm border px-1 disabled:pointer-events-none disabled:cursor-default" data-open="保存日をカレンダー形式で表示" :aria-label="$el.dataset.open" disabled data-astro-cid-vlfg76yt>
+            <span class="flex h-8 items-center justify-center" data-astro-cid-vlfg76yt>
+              <svg class="inline-block text-nav-disabled h-6 w-6" width="24px" height="24px" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#calendar"></use>
+</svg>
+            </span>
+            <span class="warp-text-body-s text-nav-disabled max-md:text-xs max-sm:hidden" data-astro-cid-vlfg76yt>カレンダーで移動</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-3 max-sm:flex-col sm:items-center sm:gap-3" data-astro-cid-vlfg76yt>
+      
+      <div class="flex max-sm:hidden" data-astro-cid-vlfg76yt>
+        <button id="link-source" type="button" class="warp-text-body-s border-nav-primary text-nav-disabled flex cursor-pointer flex-col items-center justify-center rounded-sm px-1 hover:no-underline disabled:pointer-events-none disabled:cursor-default max-sm:flex max-sm:flex-row sm:h-[54px]" disabled data-astro-cid-vlfg76yt>
+          <span class="flex h-8 items-center justify-center" data-astro-cid-vlfg76yt>
+            <svg class="inline-block text-nav-disabled h-6 w-6" width="24px" height="24px" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#link-source"></use>
+</svg>
+          </span>
+          <span class="warp-text-body-s text-nav-disabled max-md:text-xs" data-astro-cid-vlfg76yt>リンク元へ移動</span>
+        </button>
+      </div>
+      <p class="warp-text-caption text-nav-disabled items-center break-keep sm:hidden" data-astro-cid-vlfg76yt>リンク元へ移動</p>
+      <div class="flex justify-center" data-astro-cid-vlfg76yt>
+        <div class="relative max-sm:w-full" data-astro-cid-vlfg76yt>
+          
+          <input type="text" class="border-text-border w-full rounded-sm border bg-gray-600 px-2 py-[6px] max-sm:w-full sm:max-xl:w-[450px] xl:w-[275px]" placeholder="この保存したサイト内を検索" disabled data-astro-cid-vlfg76yt>
+          <button class="text-text-sub absolute top-1 right-2 disabled:pointer-events-none disabled:cursor-default" id="content_search_button" type="button" aria-label="検索" disabled data-astro-cid-vlfg76yt="true">
+  <svg class="inline-block" width="24" height="24" aria-hidden="true" role="img">
+  
+  <use href="/assets/icon/interface.svg#search"></use>
+</svg>
+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute top-2 right-3 ml-auto flex h-[54px] items-center justify-end gap-3 sm:pr-2" data-astro-cid-vlfg76yt>
+    <!-- URLコピーボタン -->
+    <div x-data="{ copied: false }" class="relative inline-block max-sm:hidden" data-astro-cid-vlfg76yt>
+      <button class="rounded-sm flex items-center justify-center font-medium disabled:pointer-events-none disabled:cursor-default text-text-oncolor hover:bg-[#6f4eaf] visited:text-text-oncolor warp-text-body-s flex cursor-pointer flex-col items-center justify-center rounded-[4px] font-light hover:no-underline ml-auto px-1" id="copy-url" @click="navigator.clipboard.writeText(window.location.href); copied = true ;setTimeout(() => copied = false, 1000);" data-astro-cid-vlfg76yt="true">
+  
+  
+        <span class="flex h-8 items-center justify-center" data-astro-cid-vlfg76yt>
+          <svg class="inline-block h-6 w-6" width="24px" height="24px" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#copy"></use>
+</svg>
+        </span>
+        <span class="max-md:text-xs max-sm:hidden" data-astro-cid-vlfg76yt>URLをコピー</span>
+      
+  
+</button>
+      <template x-if="copied" data-astro-cid-vlfg76yt>
+        <div x-transition.opacity.duration.300ms class="text-text-sub absolute rounded-sm bg-white px-2 py-1 text-sm font-medium shadow-sm" style="white-space: nowrap;" data-astro-cid-vlfg76yt>
+          <p data-astro-cid-vlfg76yt>コピーしました</p>
+        </div>
+      </template>
+    </div>
+    <div class="flex flex-col items-center gap-1 break-keep" data-astro-cid-vlfg76yt>
+      
+      
+      <span class="max-sm:h-4 sm:h-5" data-astro-cid-vlfg76yt>
+      </span>
+      
+      
+      <p class="text-text-oncolor flex items-center justify-center font-normal max-sm:text-xs sm:text-sm" data-astro-cid-vlfg76yt>館内印刷可能</p>
+      
+    </div>
+    <a id="header-help" href="/info/help#section5" class="warp-link-onocolor warp-text-caption flex flex-col items-center" data-astro-cid-vlfg76yt>
+      <svg class="inline-block" width="24" height="24" aria-hidden="true" role="img" data-astro-cid-vlfg76yt="true">
+  
+  <use href="/assets/icon/interface.svg#questionmark-circle"></use>
+</svg>
+      <span class="break-keep max-sm:hidden" data-astro-cid-vlfg76yt>ヘルプ</span>
+    </a>
+  </div>
+</div>
+      
+      <div class="border-nav-primary bg-nav-accent text-text-oncolor flex h-full w-full grow gap-1 border-b px-3 py-[5px] max-lg:flex-col" data-astro-cid-7bnfvdnj>
+        <p class="warp-text-label-mini" style="line-height:14px;" data-astro-cid-7bnfvdnj>ご覧いただいているのは国立国会図書館が保存した過去のページです。最新のものとは異なる場合がありますのでご注意ください。</p>
+        <a id="help-copyright" class="warp-text-label-mini text-text-oncolor! underline" style="line-height:14px;" href="/info/help#section5-4" data-astro-cid-7bnfvdnj>このページの著作権について</a>
+      </div>
+
+      
+      
+
+      <button x-on:click="open = false" class="border-nav-accent bg-nav-primary absolute right-3 bottom-0 flex h-[20px] w-[114px] items-center justify-center rounded-t-lg border" aria-label="WARPのバナーを閉じる" data-astro-cid-7bnfvdnj>
+        <svg class="inline-block" width="18px" height="13px" aria-hidden="true" role="img" data-astro-cid-7bnfvdnj="true">
+  
+  <use href="/assets/icon/interface.svg#close-up"></use>
+</svg>
+      </button>
+    </nav>
+    <div x-show="calendar &amp;&amp; open" x-cloak class="warp-calendar bg-bg-main absolute w-full drop-shadow-sm" data-astro-cid-7bnfvdnj>
+      <div id="show_calendar" data-astro-cid-7bnfvdnj>
+        <!-- 初期表示では空、クリック時にここへカレンダーが挿入される -->
+        <div x-data="{ month:9, year:2019, tmpCalendar:[{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;1&quot;,&quot;dateOffset&quot;:2,&quot;noOfDays&quot;:31,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;2&quot;,&quot;dateOffset&quot;:5,&quot;noOfDays&quot;:28,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;3&quot;,&quot;dateOffset&quot;:5,&quot;noOfDays&quot;:31,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;4&quot;,&quot;dateOffset&quot;:1,&quot;noOfDays&quot;:30,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;5&quot;,&quot;dateOffset&quot;:3,&quot;noOfDays&quot;:31,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;6&quot;,&quot;dateOffset&quot;:6,&quot;noOfDays&quot;:30,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;7&quot;,&quot;dateOffset&quot;:1,&quot;noOfDays&quot;:31,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;8&quot;,&quot;dateOffset&quot;:4,&quot;noOfDays&quot;:31,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;9&quot;,&quot;dateOffset&quot;:0,&quot;noOfDays&quot;:30,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;10&quot;,&quot;dateOffset&quot;:2,&quot;noOfDays&quot;:31,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;11&quot;,&quot;dateOffset&quot;:5,&quot;noOfDays&quot;:30,&quot;event&quot;:{}},{&quot;days&quot;:[&quot;日&quot;,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;,&quot;木&quot;,&quot;金&quot;,&quot;土&quot;],&quot;year&quot;:2019,&quot;month&quot;:&quot;12&quot;,&quot;dateOffset&quot;:0,&quot;noOfDays&quot;:31,&quot;event&quot;:{}}], currentYear:2026,fix : true }" data-astro-cid-zmg7dlik>
+  <div id="partials_calendar" data-astro-cid-zmg7dlik>
+    <div id="loading" class="htmx-indicator block-overlay" data-astro-cid-zmg7dlik>
+      <span class="loading-overlay" data-astro-cid-zmg7dlik>読み込み中</span>
+    </div>
+    <div class="flex flex-col pt-6 sm:pb-8" data-astro-cid-zmg7dlik>
+      <div class="flex flex-col items-center justify-center sm:gap-[9px]" data-astro-cid-zmg7dlik>
+        <form id="calendar-year-change" hx-get="/web/partials/calendar" hx-target="#partials_calendar" hx-swap="outerHTML" hx-trigger="submit" x-on:submit.prevent hx-indicator="#loading" data-astro-cid-zmg7dlik>
+          <input type="hidden" name="timepoint" value="20190903144047" data-astro-cid-zmg7dlik>
+          <input type="hidden" name="waybackUrl" value="/20190913/20190903054047/www.mod.go.jp/j/press/news/2008/index.html" data-astro-cid-zmg7dlik>
+          <input type="hidden" name="oldest" :value="$store.calendarDate.oldest.substring(0, 4)" data-astro-cid-zmg7dlik>
+          <input type="hidden" name="latest" :value="$store.calendarDate.latest.substring(0, 4)" data-astro-cid-zmg7dlik>
+          <div class="mx-auto flex items-center justify-center gap-2 max-sm:flex-col" data-astro-cid-zmg7dlik>
+            <label data-astro-cid-zmg7dlik>
+              <select class="base-select border-separator text-text-main outline-primary rounded-[20px] border bg-white py-1 pr-[25px] pl-[11px] w-24" disabled data-astro-cid-zmg7dlik="true" data-astro-cid-taqoitmq>
+  
+                <option data-astro-cid-zmg7dlik>2019</option>
+              
+</select>
+            </label>
+            
+            <div class="mr-4 flex items-center gap-2 max-sm:ml-auto sm:absolute sm:right-0" data-astro-cid-zmg7dlik>
+              <span class="warp-text-label-mini" data-astro-cid-zmg7dlik>凡例</span>
+              <div class="border-gray relative flex size-[18px] items-center justify-center rounded-[5px] border-[3px] text-[9px]" data-astro-cid-zmg7dlik>
+                <svg class="inline-block absolute -top-2 -right-1 z-20" width="14" height="14" aria-hidden="true" role="img" data-astro-cid-zmg7dlik="true">
+  
+  <use href="/assets/icon/interface.svg#status-refusal-calendar"></use>
+</svg>
+              </div>
+              <span class="warp-text-label-mini" data-astro-cid-zmg7dlik>館内限定</span>
+            </div>
+          </div>
+        </form>
+
+        <div data-astro-cid-zmg7dlik>
+          <div id="tmp_calendar" class="flex items-center gap-4 px-6 py-4" data-astro-cid-zmg7dlik>
+            <!-- 前月ボタン -->
+            <button class="text-primary sm:hidden" @click="month = (month === 1 ? 12 : month - 1)" data-astro-cid-zmg7dlik="true">
+  <svg class="inline-block" width="24" height="24" aria-hidden="true" role="img">
+  
+  <use href="/assets/icon/interface.svg#arrow-circle-left"></use>
+</svg>
+</button>
+            <div class="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" data-astro-cid-zmg7dlik>
+              <template x-for="(calendar, index) in tmpCalendar" :key="index" data-astro-cid-zmg7dlik>
+                <div :class="{'block sm:block': month === index + 1,'hidden sm:block': month !== index + 1}" data-astro-cid-zmg7dlik>
+                  <div class="className bg-bg-main rounded-md p-2 drop-shadow-sm" data-astro-cid-zmg7dlik>
+                    <div class="flex flex-col gap-[5px]">
+  <div class="flex items-center justify-center">
+    <p class="text-text-sub text-[10px] font-bold">
+      <span x-text="calendar.month"></span>
+      <span>月</span>
+    </p>
+  </div>
+  <div class="border-separator text-text-sub grid grid-cols-7 gap-[5px] border-b text-[9px]">
+    <template x-for="(day, index) in calendar.days" :key="index">
+      <div class="flex size-[18px] items-center justify-center" x-text="day">
+      </div>
+    </template>
+  </div>
+
+  <div class="grid grid-cols-7 gap-[5px]">
+    <template x-for="i in calendar.dateOffset">
+      <div class=""></div>
+    </template>
+    <template x-for="date in calendar.noOfDays" :key="date">
+      <div class="relative flex size-[20px] items-center justify-center rounded-[5px] text-[9px]" :class="{'border-[3px] border-gray':calendar.event[date] &amp;&amp; !calendar.event[date].internet &amp;&amp; !calendar.event[date].warn, 'border-[3px] text-primary border-primary bg-primary-whitish':calendar.event[date] &amp;&amp; calendar.event[date].internet &amp;&amp; !calendar.event[date].warn, 'border-[3px] border-secondary text-secondary bg-secondary-whitish':calendar.event[date] &amp;&amp; calendar.event[date].warn}">
+        <template x-if="calendar.event[date]">
+          <div>
+            <a class="flex h-full w-full items-center justify-center hover:no-underline" :id="'date-link-' + month + '-' + date" :href="calendar.event[date].link" x-text="date" data-year="2019" data-tyear="年" data-tmonth="月" data-tdate="日" data-ariatext="に保存したページ" :aria-label="$el.dataset.year + $el.dataset.tyear + month + $el.dataset.tmonth + date + $el.dataset.tdate + $el.dataset.ariatext + ($el.dataset.internet || '')">
+            </a>
+          </div>
+          
+        </template>
+        <template x-if="!calendar.event[date]">
+          <div class="flex items-center justify-center" x-text="date"></div>
+        </template>
+        <template x-if="calendar.event[date] &amp;&amp; !calendar.event[date].internet">
+          <svg class="inline-block absolute -top-2 -right-1 z-20" width="14" height="14" aria-hidden="true" role="img">
+  
+  <use href="/assets/icon/interface.svg#status-refusal-calendar"></use>
+</svg>
+        </template>
+      </div>
+    </template>
+  </div>
+</div>
+                  </div>
+                </div>
+              </template>
+            </div>
+            <!-- 次月ボタン -->
+            <button class="text-primary sm:hidden" @click="month = (month === 12 ? 1 : month + 1)" data-astro-cid-zmg7dlik="true">
+  <svg class="inline-block rotate-180" width="24" height="24" aria-hidden="true" role="img">
+  
+  <use href="/assets/icon/interface.svg#arrow-circle-left"></use>
+</svg>
+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module">function e(e,t){let n={ja:[`日`,`月`,`火`,`水`,`木`,`金`,`土`],en:[`Sun`,`Mon`,`Tue`,`Wed`,`Thu`,`Fri`,`Sat`]},r=n[t]||n.ja,i=[];for(let t=1;t<=12;t++){let n=new Date(e,t-1,1);i.push({days:r,year:e,month:t.toString(),dateOffset:n.getDay(),noOfDays:new Date(e,t,0).getDate(),event:{}})}return console.info(i),i}window.calendarComponent=function(t,n){let r=window.location.pathname.startsWith(`/web/en`)?`en`:`ja`;return{tmpCalendar:Array.isArray(n)&&n.length>0?n:e(t,r)}};</script>
+      </div>
+    </div>
+    <button x-cloak x-on:click="open = true" x-show="!open" class="bg-nav-primary absolute top-0 right-3 flex h-[20px] w-[114px] items-center justify-center rounded-b-lg border-r border-b border-l border-white drop-shadow-md" aria-label="WARPのバナーを表示" data-astro-cid-7bnfvdnj>
+      <svg class="inline-block rotate-180" width="18px" height="13px" aria-hidden="true" role="img" data-astro-cid-7bnfvdnj="true">
+  
+  <use href="/assets/icon/interface.svg#close-up"></use>
+</svg>
+    </button>
+    <iframe aria-live="polite" title="国立国会図書館インターネット資料収集保存事業（WARP）" id="pywb-frame" class="warp-frame" :class="{'with-header':open}" src="/20190913/20190903054047/www.mod.go.jp/j/press/news/2008/index.html" seamless="seamless" allow="autoplay; fullscreen" name="___wb_replay_top_frame" data-astro-cid-7bnfvdnj>
+    </iframe>
+  </div>
+
+  <script type="module" src="/assets/BaseModule.astro_astro_type_script_index_0_lang.CWPPCky4.js"></script>
+</html>
+<script>
+  const iframe = document.querySelector('#pywb-frame')
+  let firstDispFlag = true
+
+  // iframeの画面遷移時にURLを書き変える
+  iframe.onload = function (e) {
+    let nowIframe = document.querySelector('#pywb-frame')
+    let reg = new RegExp('^' + window.location.origin + '/[0-9]+/', 'g')
+    let pathPrefix = '/web/'
+
+    const announcerTitle = document.getElementById('announcer')
+
+    // 日英対応
+    if (window.location.pathname.startsWith('/en/')) {
+      pathPrefix = '/en/web/'
+    }
+
+    let redirectURL = ''
+    // iframe内からWARP独自のリダイレクトIDが取得できた場合はリダイレクトする
+    let redirectURLElements = nowIframe.contentWindow.document.querySelectorAll(
+      'input[name=warpWaybackErrorRedirectURL]'
+    )
+
+    redirectURLElements.forEach((redirectURLElement) => {
+      // iframeタグのsrcに入る値のテキストパターン
+      let checkRedirectURLRegExp = new RegExp(
+        '^' +
+          nowIframe.contentWindow.location.origin +
+          '/[0-9]{8}/[0-9]{14}[a-z_]*/',
+        'g'
+      )
+      // iframe内で表示しようとしているコンテンツ（iframeタグを展開した際表示される#documentのURL）からオリジナルURL部分のみを取得し、
+      // checkRedirectURLに格納
+      let checkRedirectURL = nowIframe.contentWindow.location.href.replace(
+        checkRedirectURLRegExp,
+        ''
+      )
+
+      // コンテンツ表示画面（アドレスバー）のテキストパターン
+      let checkRedirectURLSourceRegExp = new RegExp(
+        '^(.*/web/[0-9]{14}[a-z_]*/|/[0-9]{8}/[0-9]{14}[a-z_]*/)',
+        'g'
+      )
+      // バックエンド側で用意されるリダイレクト用のURL（redirectURL）からオリジナルURL部分のみを取得し、
+      // checkRedirectURLSourceに格納
+      let checkRedirectURLSource = redirectURLElement.value
+        .replace('/wayback/error?targetUrl=', '')
+        .replace(checkRedirectURLSourceRegExp, '')
+
+      // アンカーリンク（#）はバックエンド側に送信されないため削除
+      const stripAnchor = (url) => {
+        try {
+          const index = url.lastIndexOf('#')
+          return index !== -1 ? url.substring(0, index) : url
+        } catch {
+          return url
+        }
+      }
+
+      // エラー画面のリダイレクトURL（バックエンド側）と、iframeのURL（フロント側）のオリジナルURLが一致した場合、エラー画面に遷移する
+      // iframe内の個々の表示項目(tplファイルなど)がアーカイブされてないが、コンテンツを表示するための対応
+      let isSameUrl = checkRedirectURLSource === stripAnchor(checkRedirectURL)
+      if (isSameUrl) {
+        redirectURL = redirectURLElement.value
+        return
+      }
+    })
+
+    if (redirectURL !== '') {
+      window.location.replace(redirectURL)
+      return
+    }
+
+    document.title = nowIframe.contentWindow.document.title
+
+    if (document.title === '') {
+      document.title = nowIframe.contentWindow.location.pathname
+        .split('/')
+        .pop()
+    }
+    // アクセシビリティ（音声）のためのタイトル情報取得
+    if (announcerTitle) {
+      announcerTitle.textContent = document.title
+      nowIframe.title = document.title
+    }
+
+    // URL内の日付部分を取得
+    let utcDateString = nowIframe.contentWindow.location.href
+      .replace(reg, '')
+      .slice(0, 14)
+
+    // アドレスバーの書き換えURL作成
+    let delReg = new RegExp(
+      '^' +
+        window.location.origin +
+        '(/[0-9]{14}/|/[0-9]{8}/[0-9]{14}[a-z_]*/)',
+      'g'
+    )
+    let contentsUrl = nowIframe.contentWindow.location.href.replace(delReg, '')
+
+    let addBarUrl =
+      window.location.origin +
+      pathPrefix +
+      convertUtcYmdHmsToJstYmdHms(utcDateString) +
+      '/' +
+      contentsUrl
+
+    window.history.replaceState({}, '', addBarUrl)
+
+    // 初期表示の場合はバナーをそのまま表示する
+    if (!firstDispFlag) {
+      let bannerWaybackUrlRegExp = new RegExp(
+        '^' + nowIframe.contentWindow.location.origin,
+        'g'
+      )
+
+      //URLからインスタンスグループ部分を取得
+      let instanceGroup = nowIframe.contentWindow.location.href
+        .replace(bannerWaybackUrlRegExp, '')
+        .slice(0, 10)
+
+      // URLの日付部分をUTCからJSTに変換したURLを生成
+      let bannerWaybackUrl =
+        instanceGroup +
+        convertUtcYmdHmsToJstYmdHms(utcDateString) +
+        '/' +
+        contentsUrl
+
+      // HTMX(非同期)でbanner更新をするためにコンテンツのパスを設定しchangeイベントを発火
+      let inputElement = document.getElementById('contents-banner-waybackUrl')
+      inputElement.setAttribute('value', bannerWaybackUrl)
+      const event = new Event('change', { bubbles: true })
+      inputElement.dispatchEvent(event)
+    }
+
+    firstDispFlag = false
+  }
+
+  iframe.contentWindow.addEventListener('hashchange', function () {
+    console.log('hash-change', iframe.contentWindow)
+    window.history.replaceState(
+      {},
+      '',
+      '#' + iframe.contentWindow.location.hash
+    )
+    window.location.hash = iframe.contentWindow.location.hash
+  })
+
+  function convertUtcYmdHmsToJstYmdHms(utcStr) {
+    // UTCの "YYYYMMDDHHMMSS" 形式から Date を作成
+    const year = parseInt(utcStr.slice(0, 4), 10)
+    const month = parseInt(utcStr.slice(4, 6), 10) - 1 // 月は0始まり
+    const day = parseInt(utcStr.slice(6, 8), 10)
+    const hour = parseInt(utcStr.slice(8, 10), 10)
+    const minute = parseInt(utcStr.slice(10, 12), 10)
+    const second = parseInt(utcStr.slice(12, 14), 10)
+
+    // UTCとしてのDateを作成
+    const utcDate = new Date(Date.UTC(year, month, day, hour, minute, second))
+
+    // JST（+9時間）に変換
+    const jstDate = new Date(
+      utcDate.toLocaleString('en-US', { timeZone: 'Asia/Tokyo' })
+    )
+
+    // パディング関数
+    const pad = (n) => n.toString().padStart(2, '0')
+
+    const y = jstDate.getFullYear()
+    const m = pad(jstDate.getMonth() + 1)
+    const d = pad(jstDate.getDate())
+    const h = pad(jstDate.getHours())
+    const min = pad(jstDate.getMinutes())
+    const s = pad(jstDate.getSeconds())
+
+    return `${y}${m}${d}${h}${min}${s}`
+  }
+</script>
