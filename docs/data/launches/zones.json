@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T05:24:18Z",
+ "generated_utc": "2026-12-15T07:18:31Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -221,49 +221,6 @@
      "text": "P6363/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2621N12944E040\r\nA)RJJJ B)2612160313 C)2612160448\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 16 2026.\r\n\r\nAREA1:\r\n2555N13017E - 2545N13003E - 2630N12922E - 2640N12937E - 2555N13017E\r\n\r\nAREA2:\r\n2611N13003E - 2600N12949E - 2645N12909E - 2656N12923E - 2611N13003E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
-    },
-    {
-     "key": "maritime:云航警216/2026",
-     "id": "云航警216/2026",
-     "dataset": "maritime",
-     "kind": "fall",
-     "kind_ja": "落下区域",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-15T03:00:00Z",
-     "end_utc": "2026-12-15T06:00:00Z",
-     "slot_start_utc": "2026-12-15T03:00:00Z",
-     "slot_end_utc": "2026-12-15T06:00:00Z",
-     "role": "other_day",
-     "reserve_slots": 0,
-     "also": [
-      "LYG191/2026"
-     ],
-     "place": "track",
-     "polygons": [
-      [
-       [
-        34.4213,
-        121.3987
-       ],
-       [
-        34.6077,
-        121.6355
-       ],
-       [
-        34.4122,
-        121.8612
-       ],
-       [
-        34.2263,
-        121.6243
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "云航警216/26，黄海南部，自2026年12月15日1100时至1400时，在34-25.28N 121-23.92E、34-36.46N 121-38.13E、34-24.73N 121-51.67E和34-13.58N 121-37.46E诸点连线范围内有火箭残骸掉落，希宽让。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8a5d40fc54b44bbb874322678b943df6.html",
-     "location": "黄海"
     }
    ]
   },
