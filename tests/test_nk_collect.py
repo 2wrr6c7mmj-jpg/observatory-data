@@ -165,5 +165,55 @@ class TestJsdOnly(unittest.TestCase):
             probe_fetch.fetch(BASE + "2026/12/10d.html", getter)
 
 
+LISTS = FIX.parent / "lists"
+
+
+def year_list(name):
+    y = name.rsplit("_", 1)[1]
+    return C.list_releases((LISTS / name).read_text(encoding="utf-8"),
+                           "https://www.mod.go.jp/j/surround/northKorea/" + y)
+
+
+class TestYearLists(unittest.TestCase):
+    def test_2023_event_day_comes_from_heading(self):
+        rs = year_list("j_surround_northKorea_2023.html")
+        by = {r["url"].rsplit("/", 1)[1]: r for r in rs}
+        self.assertEqual(by["18a.html"]["event_date"], "2023-12-17")
+        self.assertEqual(by["18a.html"]["published_jst"], "2023-12-18T00:15")
+        self.assertEqual(by["18c.html"]["label"], "ミサイル飛翔中の落下予測情報")
+        self.assertFalse(any("/kisha/" in r["url"] for r in rs))
+
+    def test_2019_is_archive_and_2021_has_pdf(self):
+        rs = year_list("j_surround_northKorea_2019.html")
+        self.assertTrue(rs and all(r["archive"] for r in rs))
+        self.assertTrue(all(r["url"].startswith("https://warp.da.ndl.go.jp/") for r in rs))
+        rs = year_list("j_surround_northKorea_2021.html")
+        self.assertIn("pdf", {r["format"] for r in rs})
+
+    def test_2022_bare_notice_is_kept_and_meeting_is_not(self):
+        rs = year_list("j_surround_northKorea_2022.html")
+        self.assertIn("お知らせ", {r["label"] for r in rs})
+        self.assertFalse(any("電話会談" in r["label"] for r in rs))
+
+    def test_2026_index_uses_tab_sections_and_skips_commented_sample(self):
+        rs = year_list("j_surround_northKorea_index.html")
+        days = {r["event_date"] for r in rs}
+        self.assertIn("2026-12-10", days)
+        self.assertTrue(all(d.startswith("2026-") for d in days))
+        self.assertFalse(any("/2026/11/16" in r["url"] for r in rs))
+
+    def test_published_not_before_event_day(self):
+        for f in LISTS.glob("*.html"):
+            for r in year_list(f.name):
+                self.assertGreaterEqual(r["published_jst"][:10], r["event_date"], r["url"])
+
+    def test_event_date_from_list_groups_editions(self):
+        early, = parsed(f("2026-12-10", "d"))
+        early["event_date"], early["published_jst"] = "2026-12-09", "2026-12-10T00:30"
+        ev, = C.merge_editions([early])
+        self.assertEqual(ev["id"], "2026-12-09-a")
+        self.assertEqual(ev["editions"][0]["published_jst"], "2026-12-10T00:30")
+
+
 if __name__ == "__main__":
     unittest.main()
