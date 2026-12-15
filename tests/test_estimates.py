@@ -640,9 +640,6 @@ class Run(unittest.TestCase):
             self.assertIn(s, meta["statuses"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class LedgerFixes(unittest.TestCase):
     """A settled result is never recomputed; a passage later found wrong in its evidence is replaced once by a hand fix
@@ -693,3 +690,15 @@ class LedgerFixes(unittest.TestCase):
         for f in fixes:
             self.assertIn(f["id"], ledger)
             self.assertTrue(f["reason"] and f["approved"])
+
+    def test_a_fix_row_is_checked_and_rows_on_main_stay(self):
+        fix = self.fixes[0]
+        self.assertEqual(judge.ledger_fix_errors(None, [fix], self.ledger), [])
+        self.assertTrue(judge.ledger_fix_errors(json.dumps({"fixes": [fix]}), [], self.ledger))  # removed
+        self.assertTrue(judge.ledger_fix_errors(None, [dict(fix, approved="")], self.ledger))
+        self.assertTrue(judge.ledger_fix_errors(None, [dict(fix, from_strait="miyako")], self.ledger))
+        self.assertTrue(judge.ledger_fix_errors(None, [dict(fix, id="c")], self.ledger))
+        self.assertEqual(judge.ledger_fix_errors(json.dumps({"fixes": [fix]}), [fix], {}), [])  # applied before: no check
+
+if __name__ == "__main__":
+    unittest.main()

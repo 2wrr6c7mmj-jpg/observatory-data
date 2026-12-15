@@ -607,7 +607,7 @@ def apply_ledger_fixes(ledger: dict, fixes: list[dict], passages: list[dict]) ->
         for e in r["evidence"]:
             if e in hit:
                 e = dict(e, **{k: to.get(k) for k in ("strait", "strait_jp", "waters_from", "waters_to")})
-            key = (e.get("kind"), e.get("release_id"), e.get("date"), e.get("strait"))
+            key = (e.get("kind"), e.get("release_id"), e.get("date"), e.get("strait"), e.get("hulls"))
             if e.get("kind") == "passage" and key in seen:
                 continue
             seen.add(key)
@@ -738,6 +738,31 @@ def _git(*args) -> str | None:
         return None
 
 
+def ledger_fix_errors(base_text: str | None, now_fixes: list[dict], ledger: dict) -> list[str]:
+    """Rows of ledger_fixes.json on main are not removed or changed; a new row names a settled result whose evidence has
+    the passage it replaces, with a reason and the owner's approval. A new row is also shown as a warning, so the
+    approval is read by a person before the merge (審査 #262)."""
+    try:
+        base = json.loads(base_text)["fixes"] if base_text else []
+    except (ValueError, KeyError, TypeError):
+        return ["ledger_fixes.json on the base: not readable"]
+    err = [f"ledger_fixes.json: the row for {b.get('id')} on main was removed or changed" for b in base if b not in now_fixes]
+    for f in now_fixes:
+        if f in base:
+            continue
+        r = (ledger.get(f.get("id")) or {}).get("result")
+        if not r:
+            err.append(f"ledger_fixes.json: {f.get('id')} has no settled result")
+        elif not (f.get("reason") and f.get("approved")):
+            err.append(f"ledger_fixes.json: {f.get('id')} needs reason and approved")
+        elif not any(e.get("release_id") == f.get("release_id") and e.get("date") == f.get("date")
+                     and e.get("strait") == f.get("from_strait") for e in r.get("evidence", [])):
+            err.append(f"ledger_fixes.json: {f.get('id')} has no {f.get('from_strait')} passage of {f.get('release_id')} in its evidence")
+        else:
+            print(f"::warning title=estimates::ledger_fixes.json adds a fix for {f.get('id')} ({f.get('approved')}): check the owner's approval before merging")
+    return err
+
+
 def check(base: str | None, commit: str | None = None) -> list[str]:
     items, bad = load_items()
     err = [f"{b['file']}: {'; '.join(b['errors'])}" for b in bad]
@@ -756,6 +781,11 @@ def check(base: str | None, commit: str | None = None) -> list[str]:
         except OSError:
             now_ledger = '{"entries": {}}'
         err += ledger_errors(base_ledger, now_ledger)
+        frel = LEDGER_FIXES.relative_to(ROOT).as_posix()
+        try:
+            err += ledger_fix_errors(_git("show", f"{base}:{frel}"), load_ledger_fixes(), json.loads(now_ledger).get("entries", {}))
+        except ValueError:
+            err.append("ledger.json: not readable")
         for name in (listing or "").split():
             if name.endswith(".json"):
                 on_base[name] = _git("show", f"{base}:{rel}/{name}") or ""
