@@ -178,8 +178,10 @@ def common_errors(item: dict, name: str | None, text_keys: tuple[str, ...]) -> l
     if "confidence" in item and item["confidence"] not in CONFIDENCE:
         err.append(f"confidence: one of {CONFIDENCE}")
     s = item.get("supersedes")
-    if s is not None and not (isinstance(s, str) and ID_RX.match(s) and s != i):
-        err.append("supersedes: the id of an earlier estimate")
+    ids = s if isinstance(s, list) else [s]
+    if s is not None and not (ids and all(isinstance(x, str) and ID_RX.match(x) and x != i for x in ids)
+                              and len(set(ids)) == len(ids)):
+        err.append("supersedes: the id of an earlier estimate, or a list of them (each once)")
     return err
 
 
@@ -344,6 +346,10 @@ def judge_transit(item: dict, data: dict, today: dt.date, registered: dt.date | 
     early = [p for p in rows if D(p["date"]) < f]
     inside = [p for p in rows if f <= D(p["date"]) <= t]
     late = [p for p in rows if D(p["date"]) > t]
+    if item.get("by_release") and early:
+        # second shape: a passage after the estimate but before its period happened outside what the course of action
+        # says, so neither it nor its opposite is scored (the period starts a day or more after the registration)
+        return res("void", "期間の前に条件に合う通過（期間の外。点数に入れない）", [passage_evidence(early[0])], due.isoformat())
     if c["type"] == "no_transit":
         last = data.get("jso_last_release")
         if inside:
@@ -507,13 +513,21 @@ def load_items(folder: Path | None = None, straits: set[str] | None = None, site
     good = [i for i in good if ids[i["id"]] == 1]
     known = {i["id"] for i in good}
     for i in list(good):
-        if i.get("supersedes") and i["supersedes"] not in known:
-            bad.append({"file": f"{i['id']}.json", "errors": [f"supersedes {i['supersedes']!r}: no such estimate"]})
+        gone = [x for x in superseded_ids(i) if x not in known]
+        if gone:
+            bad.append({"file": f"{i['id']}.json", "errors": [f"supersedes {x!r}: no such estimate" for x in gone]})
             good.remove(i)
     return good, bad
 
 
 REPORT_KINDS = ("return", "sighting")
+
+
+def superseded_ids(item: dict) -> list[str]:
+    """The estimates an item replaces: supersedes is one id or a list of ids (one item for a group of ships can take
+    the place of several)."""
+    s = item.get("supersedes")
+    return [] if not s else list(s) if isinstance(s, list) else [s]
 
 
 def item_evidence(items: list[dict]) -> list[dict]:
@@ -553,7 +567,7 @@ def score_all(items: list[dict], data: dict, today: dt.date, ledger: dict | None
                                                                     "item_sha": entry.get("item_sha")})
     reg_day = {k: dt.datetime.fromisoformat(v["registered_utc"].replace("Z", "+00:00")).astimezone(JST).date()
                for k, v in ledger.items() if v.get("registered_utc")}
-    by = {i["supersedes"]: i["id"] for i in items if i.get("supersedes")}
+    by = {old: i["id"] for i in items for old in superseded_ids(i)}
 
     def settle(unit: dict, sha: str, reg: dt.date) -> dict:
         """The result of one check (an item of the first shape, or one course of action): the ledger's when it is

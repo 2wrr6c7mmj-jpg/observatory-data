@@ -281,6 +281,26 @@ class V2Score(unittest.TestCase):
         self.assertEqual([c["result"] and (c["result"]["status"], c["result"]["judged"]) for c in old["coas"]],
                          [("superseded", "hit"), None, ("superseded", "miss")])
 
+    def test_one_item_replaces_several(self):
+        # the estimates of one group are joined into one: supersedes takes a list of ids
+        a, b = item(), item(id="2026-12-09-ru339-other")
+        new = v2item(supersedes=[a["id"], b["id"]])
+        self.assertEqual(judge.validate(new, STRAITS, SITES), [])
+        scored, _, failed = self.score(items=[a, b, new])
+        self.assertEqual(failed, [])
+        got = {r["id"]: (r["result"]["status"], r["result"].get("superseded_by")) for r in scored if r["id"] != new["id"]}
+        self.assertEqual(got, {a["id"]: ("superseded", new["id"]), b["id"]: ("superseded", new["id"])})
+        for bad in ([], [a["id"], a["id"]], [new["id"]], ["x"], [a["id"], 3]):
+            self.assertTrue(any("supersedes" in e for e in judge.validate(v2item(supersedes=bad), STRAITS, SITES)), bad)
+
+    def test_a_passage_before_the_period_is_left_out_of_the_score(self):
+        # registered 12-16, the period starts 12-18: a passage on 12-17 happened before the period, so neither the
+        # transit course nor its opposite is scored (the first shape calls it a miss on timing)
+        scored, _, _ = self.score(data=v2data(north("2026-12-17")))
+        got = {c["key"]: c["result"] and c["result"]["status"] for c in scored[0]["coas"]}
+        self.assertEqual(got, {"a": "void", "b": None, "c": "void"})
+        self.assertEqual(judge.summary(scored)["v2"]["brier"], {"n": 0, "mean": None})
+
     def test_a_v2_item_replaces_an_old_one(self):
         new = v2item(supersedes="2026-12-09-ru339-return")
         scored, _, _ = self.score(items=[item(), new])
