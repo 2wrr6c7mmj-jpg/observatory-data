@@ -24,9 +24,6 @@ jobs:
           python-version: '3.12'
       - name: Fetch the pages listed in nk/probe_urls.txt (once each)
         run: python -m nk.probe_fetch --urls nk/probe_urls.txt --out nk/probe_out
-      - name: Diagnose (probe branch only)
-        if: always()
-        run: python -m nk.probe_diag https://www.mod.go.jp/j/press/news/2026/12/10d.html
       - name: Commit to this probe branch only
         if: always()
         run: |
