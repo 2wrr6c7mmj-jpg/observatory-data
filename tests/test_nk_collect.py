@@ -1,0 +1,223 @@
+"""nk.mod_collect（発表を集めて回ごとにまとめる）と、nk.probe_fetch の計測スクリプトの扱いの試験。"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from collectors import polite
+from nk import mod_collect as C
+from nk import probe_fetch
+from nk.mod_parse import parse_release
+from nk.schema import validate_event, validate_launch
+
+FIX = Path(__file__).resolve().parent / "fixtures" / "nk" / "releases"
+BASE = "https://www.mod.go.jp/j/press/news/"
+
+
+def parsed(*names):
+    index = json.loads((FIX / "index.json").read_text(encoding="utf-8"))
+    by_file = {v["file"] if "file" in v else k: k for k, v in index.items()}
+    out = []
+    for name in names:
+        url = next(v["url"] for k, v in index.items() if k == name)
+        r = parse_release((FIX / name).read_text(encoding="utf-8", errors="replace"), url)
+        r["url"] = url
+        out.append(r)
+    return out
+
+
+def f(day, letter):
+    return f"j_press_news_{day[:4]}_{day[5:7]}_{day[8:]}{letter}.html"
+
+
+class TestListUrls(unittest.TestCase):
+    HTML = """<ul>
+      <li><a href="/j/press/news/2026/12/10d.html">北朝鮮のミサイル等関連情報</a></li>
+      <li><a href="2026/12/10b.html">【速報】北朝鮮のミサイル等関連情報</a></li>
+      <li><a href="/j/press/news/2026/12/10d.html">北朝鮮のミサイル等関連情報</a></li>
+      <li><a href="/j/press/news/2026/12/11a.html">防衛大臣臨時記者会見</a></li>
+      <li><a href="/j/press/news/2026/12/img/10d.jpg">北朝鮮のミサイル等関連情報</a></li>
+      <li><a href="https://www.mod.go.jp/j/press/news/2026/09/20i.html">北朝鮮のミサイル等関連情報（２発目）</a></li>
+    </ul>"""
+
+    def test_only_releases_in_order_without_duplicates(self):
+        self.assertEqual(C.list_release_urls(self.HTML, BASE), [
+            BASE + "2026/12/10d.html", BASE + "2026/12/10b.html", BASE + "2026/09/20i.html"])
+
+    def test_empty(self):
+        self.assertEqual(C.list_release_urls("<p>なし</p>", BASE), [])
+
+
+class TestMerge(unittest.TestCase):
+    def check_valid(self, events):
+        for ev in events:
+            rows = ev.pop("rows")
+            self.assertEqual(validate_event(ev), [], ev["id"])
+            for r in rows:
+                self.assertEqual(validate_launch(r), [], r["id"])
+            ev["rows"] = rows
+
+    def test_dec10_initial_impact_and_detail(self):
+        ev, = C.merge_editions(parsed(f("2026-12-10", "b"), f("2026-12-10", "c"), f("2026-12-10", "d")))
+        self.assertEqual(ev["id"], "2026-12-10-a")
+        self.assertEqual(ev["shots"], 2)
+        self.assertEqual([e["edition"] for e in ev["editions"]], ["初報", "落下推定", "続報"])
+        self.assertEqual([(r["time_jst"]["v"], r["apogee_km"]["v"], r["range_km"]["v"]) for r in ev["rows"]],
+                         [("16:04", 70, 560), ("16:16", 70, 590)])
+        self.assertEqual(ev["launches"], ["2026-12-10-a-1", "2026-12-10-a-2"])
+        self.check_valid([ev])
+
+    def test_sep20_second_launch_joins_same_event(self):
+        names = [f("2026-09-20", x) for x in "bcefi"]
+        ev, = C.merge_editions(parsed(*names))
+        self.assertEqual([r["time_jst"]["v"] for r in ev["rows"]], ["15:00", "17:54"])
+        self.assertEqual([r["seq"] for r in ev["rows"]], [1, 2])
+        self.assertEqual(ev["rows"][1]["sources"][0]["edition"], "2発目")
+        self.assertEqual(ev["shots"], 2)
+        self.check_valid([ev])
+
+    def test_order_of_input_does_not_matter(self):
+        names = [f("2026-09-20", x) for x in "bcefi"]
+        a = C.merge_editions(parsed(*names))
+        b = C.merge_editions(parsed(*reversed(names)))
+        self.assertEqual(a, b)
+
+    def test_same_url_twice(self):
+        p = parsed(f("2026-12-10", "d"))
+        self.assertEqual(C.merge_editions(p + p), C.merge_editions(p))
+
+    def test_later_edition_wins_and_lists_both_sources(self):
+        early, = parsed(f("2026-12-10", "d"))
+        late = json.loads(json.dumps(early))
+        late["url"] = BASE + "2026/12/10e.html"
+        late["launches"][0]["apogee_km"] = {"v": 75, "basis": "published", "qual": "約…程度"}
+        ev, = C.merge_editions([late, early])
+        self.assertEqual(ev["rows"][0]["apogee_km"]["v"], 75)
+        self.assertEqual([s["url"] for s in ev["rows"][0]["sources"]],
+                         [BASE + "2026/12/10d.html", BASE + "2026/12/10e.html"])
+
+    def test_initial_only_has_no_rows(self):
+        ev, = C.merge_editions(parsed(f("2026-12-10", "b")))
+        self.assertEqual(ev["rows"], [])
+        self.assertIsNone(ev["shots"])
+        self.assertEqual(ev["min_shots"], 1)
+        self.check_valid([ev])
+
+    def test_plural_without_number(self):
+        ev, = C.merge_editions(parsed(f("2026-04-19", "b")))
+        self.assertIsNone(ev["shots"])
+        self.assertGreaterEqual(ev["min_shots"], 2)
+        self.check_valid([ev])
+        ev, = C.merge_editions(parsed(f("2026-03-14", "c")))
+        self.assertIsNone(ev["shots"])
+        self.assertEqual(ev["min_shots"], 2)
+        self.assertEqual(len(ev["rows"]), 1)
+        self.check_valid([ev])
+
+    def test_all_fixtures_valid_and_one_event_per_day(self):
+        names = sorted(p.name for p in FIX.glob("*.html"))
+        events = C.merge_editions(parsed(*names))
+        self.assertEqual(len(events), len({e["date"] for e in events}))
+        self.check_valid(events)
+
+
+class TestAppend(unittest.TestCase):
+    def test_append_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "releases.jsonl"
+            self.assertTrue(C.append_release(p, BASE + "x.html", "本文".encode(), "2026-12-16T00:00Z"))
+            self.assertFalse(C.append_release(p, BASE + "x.html", "本文".encode(), "2026-12-16T01:00Z"))
+            self.assertTrue(C.append_release(p, BASE + "x.html", "本文２".encode(), "2026-12-16T02:00Z"))
+            self.assertEqual(len(p.read_text(encoding="utf-8").splitlines()), 2)
+
+
+def resp(body, status=200, headers=None):
+    h = {"content-type": "text/html"}
+    h.update(headers or {})
+    return polite.Response(url=BASE, status=status, headers=h, body=body.encode())
+
+
+class TestJsdOnly(unittest.TestCase):
+    JSD = '<script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script>'
+
+    def test_body_with_measurement_script_is_accepted(self):
+        r = resp("<html><body>本文" + self.JSD + "</body></html>")
+        self.assertTrue(polite.is_challenge(r))
+        self.assertTrue(probe_fetch.jsd_only(r))
+
+    def test_real_challenge_is_not_accepted(self):
+        cases = [
+            resp("<html><title>Just a moment...</title>" + self.JSD),
+            resp("<html>" + self.JSD + '<script src="/cdn-cgi/challenge-platform/h/b/orchestrate/x"></script>'),
+            resp("<html>" + self.JSD, headers={"cf-mitigated": "challenge"}),
+            resp("<html>" + self.JSD, status=403),
+            resp("<html>cf_chl_opt" + self.JSD),
+        ]
+        for r in cases:
+            self.assertFalse(probe_fetch.jsd_only(r))
+
+    def test_fetch_stops_on_real_challenge(self):
+        def getter(url, ua, timeout, headers, limit):
+            if url.endswith("robots.txt"):
+                return polite.Response(url=url, status=404, headers={}, body=b"")
+            return resp("<html><title>Just a moment...</title></html>")
+        with self.assertRaises(polite.Challenge):
+            probe_fetch.fetch(BASE + "2026/12/10d.html", getter)
+
+
+LISTS = FIX.parent / "lists"
+
+
+def year_list(name):
+    y = name.rsplit("_", 1)[1]
+    return C.list_releases((LISTS / name).read_text(encoding="utf-8"),
+                           "https://www.mod.go.jp/j/surround/northKorea/" + y)
+
+
+class TestYearLists(unittest.TestCase):
+    def test_2023_event_day_comes_from_heading(self):
+        rs = year_list("j_surround_northKorea_2023.html")
+        by = {r["url"].rsplit("/", 1)[1]: r for r in rs}
+        self.assertEqual(by["18a.html"]["event_date"], "2023-12-17")
+        self.assertEqual(by["18a.html"]["published_jst"], "2023-12-18T00:15")
+        self.assertEqual(by["18c.html"]["label"], "ミサイル飛翔中の落下予測情報")
+        self.assertFalse(any("/kisha/" in r["url"] for r in rs))
+
+    def test_2019_is_archive_and_2021_has_pdf(self):
+        rs = year_list("j_surround_northKorea_2019.html")
+        self.assertTrue(rs and all(r["archive"] for r in rs))
+        self.assertTrue(all(r["url"].startswith("https://warp.da.ndl.go.jp/") for r in rs))
+        rs = year_list("j_surround_northKorea_2021.html")
+        self.assertIn("pdf", {r["format"] for r in rs})
+
+    def test_2022_bare_notice_is_kept_and_meeting_is_not(self):
+        rs = year_list("j_surround_northKorea_2022.html")
+        self.assertIn("お知らせ", {r["label"] for r in rs})
+        self.assertFalse(any("電話会談" in r["label"] for r in rs))
+
+    def test_2026_index_uses_tab_sections_and_skips_commented_sample(self):
+        rs = year_list("j_surround_northKorea_index.html")
+        days = {r["event_date"] for r in rs}
+        self.assertIn("2026-12-10", days)
+        self.assertTrue(all(d.startswith("2026-") for d in days))
+        self.assertFalse(any("/2026/11/16" in r["url"] for r in rs))
+
+    def test_published_not_before_event_day(self):
+        for f in LISTS.glob("*.html"):
+            for r in year_list(f.name):
+                self.assertGreaterEqual(r["published_jst"][:10], r["event_date"], r["url"])
+
+    def test_event_date_from_list_groups_editions(self):
+        early, = parsed(f("2026-12-10", "d"))
+        early["event_date"], early["published_jst"] = "2026-12-09", "2026-12-10T00:30"
+        ev, = C.merge_editions([early])
+        self.assertEqual(ev["id"], "2026-12-09-a")
+        self.assertEqual(ev["editions"][0]["published_jst"], "2026-12-10T00:30")
+        late, = parsed(f("2026-12-10", "d"))
+        late["event_date"] = "2026-12-07"
+        ev, = C.merge_editions([late])
+        self.assertEqual({r["date"] for r in ev["rows"]}, {"2026-12-07"})
+
+
+if __name__ == "__main__":
+    unittest.main()

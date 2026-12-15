@@ -1,0 +1,252 @@
+"""防衛省・内閣官房の発表「北朝鮮のミサイル等関連情報」を集め、回ごとにまとめる。
+
+    list_releases(index_html, base) -> [発表の辞書]（年別の一覧の見出しの日付・版・発表時刻）
+    list_release_urls(index_html, base) -> [url]
+    merge_editions(parsed) -> [回の辞書]（各回の "rows" に発の行）
+    append_release(path, url, body, fetched_utc) -> bool
+
+- 回は日本時間の 1 日に 1 つ（id は YYYY-MM-DD-a）。同じ日の別の時間帯の発射（初報・続報・N発目が
+  別々に出る）も同じ回の別の発になる。
+- 版の順は、同じ日のページの名前の末尾の英字（b < c < d …）。同じ発（同じ分の時刻）を後の版が
+  書いていれば、後の版の値を採る。時刻の無い発は、詳細のある最後の版の分だけを採る。
+- 発の番号（seq）は時刻の順に付け直す。出典（sources）は、その発を書いた版をすべて並べる。
+- 発数：どの詳細の版も発数を数で書いていれば、数えた発の数。1 つでも数で無ければ null とし、
+  min_shots は数えた発の数と各版の min_shots の大きい方。
+標準ライブラリだけで動く。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+from nk.mod_parse import TITLE
+
+ORG = "防衛省・内閣官房"
+_PAGE = re.compile(r"/j/press/news/(\d{4})/(\d{2})/(\d{2})([a-z]+)\.html$")
+
+
+class _Links(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href = dict(attrs).get("href")
+            self._text = []
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href is not None:
+            self.links.append((self._href, "".join(self._text).strip()))
+            self._href = None
+
+
+_FW = str.maketrans("０１２３４５６７８９", "0123456789")
+_NOTICE = re.compile(r"^お知らせ(?:（([^）]+)）)?\s*[｜|]\s*(令和|平成)(元|\d+)年(\d+)月(\d+)日（.）\s*(\d{1,2}):(\d{2})")
+_ERA = {"令和": 2018, "平成": 1988}
+
+
+def _era_year(era: str, n: str) -> int:
+    return _ERA[era] + (1 if n == "元" else int(n))
+
+
+class _YearPage(HTMLParser):
+    """年別の一覧（/j/surround/northKorea/<年>.html と index.html）。h1・h2 で年、h2 で月、h3 で日。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.year = self.month = self.day = None
+        self.rows: list[dict] = []
+        self._tag = None
+        self._text: list[str] = []
+        self._href = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("h1", "h2", "h3"):
+            self._tag, self._text = tag, []
+        elif tag == "section":
+            # 2026 年の一覧（index.html）は、日ごとのタブの区切りの class に y<年>_<月><日> を持つ
+            t = re.search(r"\by(\d{4})_(\d{2})(\d{2})\b", dict(attrs).get("class") or "")
+            if t:
+                self.year, self.month, self.day = int(t.group(1)), int(t.group(2)), int(t.group(3))
+        elif tag == "a":
+            self._href, self._text = dict(attrs).get("href"), []
+
+    def handle_data(self, data):
+        if self._tag or self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        text = "".join(self._text).strip().translate(_FW)
+        if tag == self._tag:
+            self._tag = None
+            y = re.search(r"(令和|平成)(元|\d+)", text)
+            if tag in ("h1", "h2") and y and "年" in text:
+                self.year, self.month, self.day = _era_year(*y.groups()), None, None
+            m = re.fullmatch(r"(\d{1,2})月", text)
+            if tag in ("h2", "h3") and m:
+                self.month, self.day = int(m.group(1)), None
+            d = re.fullmatch(r"(\d{1,2})日", text)
+            if tag == "h3" and d:
+                self.day = int(d.group(1))
+        elif tag == "a" and self._href is not None:
+            n = _NOTICE.search(text)
+            if n and self.year and self.month and self.day:
+                self.rows.append({"href": self._href, "label": n.group(1) or "お知らせ",
+                                  "event_date": f"{self.year:04d}-{self.month:02d}-{self.day:02d}",
+                                  "published_jst": f"{_era_year(n.group(2), n.group(3)):04d}-{int(n.group(4)):02d}-"
+                                                   f"{int(n.group(5)):02d}T{int(n.group(6)):02d}:{n.group(7)}"})
+            self._href = None
+
+
+def list_releases(index_html: str, base: str) -> list[dict]:
+    """年別の一覧から発表を拾う。返す要素：{"url", "label"（速報・続報など、原文）, "event_date"（発射の日、
+    見出しの日付）, "published_jst"（発表の日時 YYYY-MM-DDTHH:MM）, "format"（html・pdf）, "archive"（国会図書館の
+    保存先なら True）}。記者会見などお知らせでないリンクは拾わない。出た順に、URL の重複なく返す。"""
+    p = _YearPage()
+    p.feed(index_html)
+    out, seen = [], set()
+    for r in p.rows:
+        url = urljoin(base, r.pop("href"))
+        if url in seen:
+            continue
+        seen.add(url)
+        path = urlsplit(url).path
+        r.update({"url": url, "format": "pdf" if path.lower().endswith(".pdf") else "html",
+                  "archive": urlsplit(url).netloc == "warp.da.ndl.go.jp"})
+        out.append(r)
+    return out
+
+
+def list_release_urls(index_html: str, base: str) -> list[str]:
+    """一覧のページから発表の URL を、出た順に重複なく返す。年別の一覧の形（見出しの日付と「お知らせ（…）｜日時」）
+    で拾えればそれを、拾えなければ題に「北朝鮮のミサイル等関連情報」を含むリンクを返す。"""
+    found = [r["url"] for r in list_releases(index_html, base)]
+    if found:
+        return found
+    p = _Links()
+    p.feed(index_html)
+    out: list[str] = []
+    for href, text in p.links:
+        if not href or TITLE not in text:
+            continue
+        url = urljoin(base, href)
+        if _PAGE.search(urlsplit(url).path) and url not in out:
+            out.append(url)
+    return out
+
+
+def edition_order(url: str) -> tuple:
+    """同じ日のページの順（名前の末尾の英字）。読めなければ最後に回す。"""
+    m = _PAGE.search(urlsplit(url).path)
+    if not m:
+        return ("9999", "99", "99", "zzzz", url)
+    return (m.group(1), m.group(2), m.group(3), m.group(4).rjust(4, " "), url)
+
+
+def _next_day(day: str) -> str:
+    import datetime
+    return (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+
+
+def merge_editions(parsed: list[dict]) -> list[dict]:
+    """parse_release の結果（各要素に "url" を足したもの）を、回ごとにまとめる。
+
+    返す回の辞書は nk.schema.validate_event の欄に "rows"（発の行の一覧、validate_launch の欄）を足したもの。
+    同じ URL が 2 度あれば 1 度だけ使う。
+    """
+    seen: set[str] = set()
+    by_day: dict[str, list[dict]] = {}
+    for r in sorted(parsed, key=lambda r: (r.get("published_jst") or "", edition_order(r["url"]))):
+        day = r.get("event_date") or r.get("date")
+        if r["url"] in seen or not day:
+            continue
+        seen.add(r["url"])
+        by_day.setdefault(day, []).append(r)
+
+    events = []
+    for day in sorted(by_day):
+        eds = by_day[day]
+        eid = f"{day}-a"
+        listed_day = any(ed.get("event_date") for ed in eds)
+        timed: dict[str, tuple[dict, list[dict]]] = {}
+        untimed: list[tuple[dict, dict]] = []
+        for ed in eds:
+            if not ed["launches"]:
+                continue
+            untimed_here = []
+            for row in ed["launches"]:
+                t = row["time_jst"]["v"]
+                src = {"org": ORG, "url": ed["url"], "edition": ed["edition"]}
+                if t:
+                    prev = timed.get(t)
+                    timed[t] = (row, (prev[1] if prev else []) + [src])
+                else:
+                    untimed_here.append((row, src))
+            if untimed_here:
+                untimed = untimed_here
+        ordered = [timed[t] for t in sorted(timed)] + [(row, [src]) for row, src in untimed]
+
+        rows = []
+        for i, (row, srcs) in enumerate(ordered, start=1):
+            r = json.loads(json.dumps(row))
+            r.update({"id": f"{eid}-{i}", "event": eid, "seq": i, "sources": srcs})
+            # 一覧の見出しが発射の日を与えるときは、発表の日ではなくそれを発の日にする
+            if listed_day and r["date"] not in (day, _next_day(day)):
+                r["date"] = day
+            rows.append({k: r[k] for k in _ROW_ORDER})
+
+        detail = [ed for ed in eds if ed["launches"] or ed["shots"] is not None]
+        n = len(rows)
+        if detail and all(ed["shots"] is not None for ed in detail) and n:
+            shots = n
+        else:
+            shots = None
+        min_shots = max([n, 1] + [ed["min_shots"] or 0 for ed in eds])
+        if shots is not None:
+            min_shots = shots
+        texts = []
+        for ed in eds:
+            if ed["shots_text"] and ed["shots_text"] not in texts:
+                texts.append(ed["shots_text"])
+        events.append({
+            "id": eid, "date": day, "shots": shots, "min_shots": min_shots,
+            "shots_text": "・".join(texts) or None,
+            "launches": [r["id"] for r in rows],
+            "editions": [{"url": ed["url"], "edition": ed["edition"], "published_jst": ed.get("published_jst")}
+                         for ed in eds],
+            "rows": rows,
+        })
+    return events
+
+
+_ROW_ORDER = ("id", "event", "seq", "date", "time_jst", "time_text", "kind", "kind_certain", "kind_text",
+              "missile", "site", "bearing_deg", "direction_text", "apogee_km", "range_km", "impact",
+              "irregular", "outcome", "sources")
+
+
+def append_release(path: Path, url: str, body: bytes, fetched_utc: str) -> bool:
+    """取った発表の本文を releases.jsonl に 1 行足す。同じ URL・同じ中身がもうあれば足さない。"""
+    sha = hashlib.sha256(body).hexdigest()
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            if rec["url"] == url and rec["sha256"] == sha:
+                return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rec = {"url": url, "fetched_utc": fetched_utc, "sha256": sha, "html": body.decode("utf-8", errors="replace")}
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return True

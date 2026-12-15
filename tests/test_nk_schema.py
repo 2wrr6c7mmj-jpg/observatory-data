@@ -464,6 +464,9 @@ class TestEvent(unittest.TestCase):
         ev = event()
         ev.update(shots=None, min_shots=2, shots_text=None)
         self.bad(ev, "shots_text")
+        ev = copy.deepcopy(ev)
+        ev.update(shots=None, min_shots=1, shots_text=None, launches=[])
+        self.assertEqual(schema.validate_event(ev), [])
 
     def test_shots_type(self):
         for v in ("2", 0, 2.5, True):

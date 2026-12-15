@@ -1248,6 +1248,32 @@
    ],
    "started_by": []
   },
+  "od/nk-probe": {
+   "repo": "observatory-data",
+   "file": "nk-probe.yml",
+   "name": "NK releases probe",
+   "concurrency": "probe-nk",
+   "timeout_min": 15,
+   "starts": [
+    {
+     "push": {
+      "branches": [
+       "probe/nk-*"
+      ]
+     }
+    }
+   ],
+   "reads": [
+    "https://www.mod.go.jp/"
+   ],
+   "writes": [
+    "nk/probe_out/"
+   ],
+   "code": [
+    "nk/probe_fetch.py"
+   ],
+   "started_by": []
+  },
   "od/ocean-cfar-probe": {
    "repo": "observatory-data",
    "file": "ocean-cfar-probe.yml",
