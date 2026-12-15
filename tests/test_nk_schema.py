@@ -44,8 +44,8 @@ def event():
 class TestConstants(unittest.TestCase):
     def test_words(self):
         self.assertEqual(set(schema.BASIS),
-                         {"published", "figure", "computed", "provisional"})
-        self.assertEqual(set(schema.ID_BASIS), {"official", "dprk", "hq"})
+                         {"published", "figure", "computed", "provisional", "cns"})
+        self.assertEqual(set(schema.ID_BASIS), {"official", "dprk", "hq", "cns"})
 
 
 class TestLaunch(unittest.TestCase):

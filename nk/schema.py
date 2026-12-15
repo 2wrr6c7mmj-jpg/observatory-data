@@ -19,9 +19,9 @@ import re
 from urllib.parse import urlsplit
 
 # 値の出どころ
-BASIS = ("published", "figure", "computed", "provisional")
+BASIS = ("published", "figure", "computed", "provisional", "cns")
 # 弾種の同定の出どころ
-ID_BASIS = ("official", "dprk", "hq")
+ID_BASIS = ("official", "dprk", "hq", "cns")
 
 KINDS = ("ballistic", "slv")
 EEZ = ("内", "外", "不明", None)
