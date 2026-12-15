@@ -1,0 +1,1150 @@
+{
+ "about": "北朝鮮の弾道ミサイル・衛星打上げの発射地点の表。本文や報道の地名をこの表の地点に照らすのに使う。",
+ "coord_source": {
+  "text": "座標と地点の区分：CNS North Korea Missile Test Database（James Martin Center for Nonproliferation Studies が Nuclear Threat Initiative のために作成）。日本語の地名・英語の名前・座標の整理は nk-missile-tests（草薙昭彦、Apache License 2.0）の facility の表による。",
+  "urls": [
+   "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+   "https://github.com/nagix/nk-missile-tests"
+  ]
+ },
+ "aliases_source": "aliases_ko・aliases_ja は照らし合わせ用の別名で、このリポジトリで書いたもの。",
+ "cns_counts": "cns_events（日×地点の回）・cns_shots（発）・cns_first・cns_last は、上の表の 1984-04-09〜2026-12-10 の記録から数えた参考値。このリポジトリの記録の数ではない。",
+ "parent": "parent は、名前で照らすと区別できない近くの点をまとめる先。null は独立の地点。",
+ "frequent_rule": "frequent は cns_events が 4 以上、または 2022 年以降に 2 回以上の地点。",
+ "sites": [
+  {
+   "key": "pyongyang",
+   "name_ja": "平壌国際空港",
+   "reading_ja": "ピョンヤン",
+   "name_en": "Pyongyang International Airport",
+   "parent": null,
+   "aliases_ko": [
+    "순안국제비행장",
+    "순안비행장",
+    "평양국제비행장"
+   ],
+   "aliases_ja": [
+    "順安空港",
+    "順安飛行場"
+   ],
+   "lat": 39.2002,
+   "lon": 125.6733,
+   "cns_events": 20,
+   "cns_shots": 56,
+   "cns_first": "2017-08-28",
+   "cns_last": "2026-04-07",
+   "frequent": true
+  },
+  {
+   "key": "wonsan",
+   "name_ja": "元山葛麻国際空港",
+   "reading_ja": "ウォンサンカルマ",
+   "name_en": "Wonsan Kalma International Airport",
+   "parent": null,
+   "aliases_ko": [
+    "원산 갈마",
+    "갈마"
+   ],
+   "aliases_ja": [
+    "葛麻"
+   ],
+   "lat": 39.1677,
+   "lon": 127.4817,
+   "cns_events": 19,
+   "cns_shots": 41,
+   "cns_first": "2014-03-03",
+   "cns_last": "2026-10-29",
+   "frequent": true
+  },
+  {
+   "key": "hodo",
+   "name_ja": "虎島半島",
+   "reading_ja": "ホド",
+   "name_en": "Hodo Peninsula",
+   "parent": null,
+   "aliases_ko": [
+    "호도반도"
+   ],
+   "aliases_ja": [],
+   "lat": 39.4017,
+   "lon": 127.5369,
+   "cns_events": 13,
+   "cns_shots": 26,
+   "cns_first": "2013-05-18",
+   "cns_last": "2020-03-28",
+   "frequent": true
+  },
+  {
+   "key": "sinpo",
+   "name_ja": "新浦造船所",
+   "reading_ja": "シンポ",
+   "name_en": "Sinpo Shipyard",
+   "parent": null,
+   "aliases_ko": [
+    "신포"
+   ],
+   "aliases_ja": [],
+   "lat": 40.0368,
+   "lon": 128.1839,
+   "cns_events": 11,
+   "cns_shots": 15,
+   "cns_first": "2015-05-08",
+   "cns_last": "2026-04-18",
+   "frequent": true
+  },
+  {
+   "key": "sohae",
+   "name_ja": "西海衛星発射場",
+   "reading_ja": "ソへ",
+   "name_en": "Sohae Satellite Launching Station",
+   "parent": null,
+   "aliases_ko": [
+    "서해위성발사장",
+    "동창리"
+   ],
+   "aliases_ja": [
+    "東倉里",
+    "トンチャンリ"
+   ],
+   "lat": 39.6596,
+   "lon": 124.7057,
+   "cns_events": 11,
+   "cns_shots": 18,
+   "cns_first": "2012-04-13",
+   "cns_last": "2024-05-27",
+   "frequent": true
+  },
+  {
+   "key": "tonghae",
+   "name_ja": "東海衛星発射場",
+   "reading_ja": "トンヘ",
+   "name_en": "Tonghae Satellite Launching Ground",
+   "parent": null,
+   "aliases_ko": [
+    "동해위성발사장",
+    "무수단리"
+   ],
+   "aliases_ja": [
+    "舞水端里",
+    "ムスダンリ"
+   ],
+   "lat": 40.85,
+   "lon": 129.6667,
+   "cns_events": 11,
+   "cns_shots": 17,
+   "cns_first": "1984-04-09",
+   "cns_last": "2009-04-05",
+   "frequent": true
+  },
+  {
+   "key": "sunan",
+   "name_ja": "順安",
+   "reading_ja": "スナン",
+   "name_en": "Sunan",
+   "parent": null,
+   "aliases_ko": [
+    "순안"
+   ],
+   "aliases_ja": [],
+   "lat": 39.203,
+   "lon": 125.7093,
+   "cns_events": 9,
+   "cns_shots": 14,
+   "cns_first": "2022-09-28",
+   "cns_last": "2023-12-17",
+   "frequent": true
+  },
+  {
+   "key": "samsok-test",
+   "name_ja": "三石ミサイル実験場",
+   "reading_ja": "サムソク",
+   "name_en": "Samsok missile test site",
+   "parent": null,
+   "aliases_ko": [
+    "삼석"
+   ],
+   "aliases_ja": [],
+   "lat": 39.112,
+   "lon": 125.998,
+   "cns_events": 7,
+   "cns_shots": 10,
+   "cns_first": "2023-04-12",
+   "cns_last": "2024-10-30",
+   "frequent": true
+  },
+  {
+   "key": "hwangju",
+   "name_ja": "黄州",
+   "reading_ja": "ファンジュ",
+   "name_en": "Hwangju",
+   "parent": null,
+   "aliases_ko": [
+    "황주"
+   ],
+   "aliases_ja": [],
+   "lat": 38.6868,
+   "lon": 125.702,
+   "cns_events": 6,
+   "cns_shots": 14,
+   "cns_first": "2014-07-09",
+   "cns_last": "2025-03-10",
+   "frequent": true
+  },
+  {
+   "key": "mupyong-ni",
+   "name_ja": "舞坪里軍需工場",
+   "reading_ja": "ムピョンニ",
+   "name_en": "Mupyong-ni Arms Plant",
+   "parent": null,
+   "aliases_ko": [
+    "무평리"
+   ],
+   "aliases_ja": [],
+   "lat": 40.6112,
+   "lon": 126.4257,
+   "cns_events": 6,
+   "cns_shots": 6,
+   "cns_first": "2017-07-28",
+   "cns_last": "2022-10-03",
+   "frequent": true
+  },
+  {
+   "key": "chunghwa",
+   "name_ja": "中和",
+   "reading_ja": "チュンファ",
+   "name_en": "Chunghwa",
+   "parent": null,
+   "aliases_ko": [
+    "중화"
+   ],
+   "aliases_ja": [],
+   "lat": 38.875,
+   "lon": 125.926,
+   "cns_events": 5,
+   "cns_shots": 12,
+   "cns_first": "2022-12-30",
+   "cns_last": "2026-12-10",
+   "frequent": true
+  },
+  {
+   "key": "east-pyongyang",
+   "name_ja": "平壌東部",
+   "reading_ja": "ピョンヤン",
+   "name_en": "East Pyongyang",
+   "parent": null,
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.1914,
+   "lon": 125.9569,
+   "cns_events": 4,
+   "cns_shots": 15,
+   "cns_first": "2025-01-06",
+   "cns_last": "2026-12-09",
+   "frequent": true
+  },
+  {
+   "key": "hungnam",
+   "name_ja": "興南",
+   "reading_ja": "フンナム",
+   "name_en": "Hungnam",
+   "parent": null,
+   "aliases_ko": [
+    "흥남"
+   ],
+   "aliases_ja": [],
+   "lat": 39.8116,
+   "lon": 127.6637,
+   "cns_events": 4,
+   "cns_shots": 9,
+   "cns_first": "2019-08-09",
+   "cns_last": "2022-06-05",
+   "frequent": true
+  },
+  {
+   "key": "kaechon",
+   "name_ja": "价川空軍基地",
+   "reading_ja": "ケチョン",
+   "name_en": "Kaechon Airbase",
+   "parent": null,
+   "aliases_ko": [
+    "개천"
+   ],
+   "aliases_ja": [],
+   "lat": 39.7523,
+   "lon": 125.8999,
+   "cns_events": 4,
+   "cns_shots": 8,
+   "cns_first": "2019-09-09",
+   "cns_last": "2024-09-17",
+   "frequent": true
+  },
+  {
+   "key": "kittaeryong",
+   "name_ja": "旗対嶺ミサイル基地",
+   "reading_ja": "キッテリョン",
+   "name_en": "Kittaeryong Missile Base",
+   "parent": null,
+   "aliases_ko": [
+    "깃대령"
+   ],
+   "aliases_ja": [],
+   "lat": 38.9908,
+   "lon": 127.6236,
+   "cns_events": 4,
+   "cns_shots": 20,
+   "cns_first": "2006-07-05",
+   "cns_last": "2017-08-25",
+   "frequent": true
+  },
+  {
+   "key": "sunchon",
+   "name_ja": "順川空軍基地",
+   "reading_ja": "スンチョン",
+   "name_en": "Sunchon Airbase",
+   "parent": null,
+   "aliases_ko": [
+    "순천"
+   ],
+   "aliases_ja": [],
+   "lat": 39.4126,
+   "lon": 125.8903,
+   "cns_events": 4,
+   "cns_shots": 8,
+   "cns_first": "2014-03-26",
+   "cns_last": "2022-09-29",
+   "frequent": true
+  },
+  {
+   "key": "chongju",
+   "name_ja": "定州",
+   "reading_ja": "チョンジュ",
+   "name_en": "Chongju",
+   "parent": null,
+   "aliases_ko": [
+    "정주"
+   ],
+   "aliases_ja": [],
+   "lat": 39.697,
+   "lon": 125.206,
+   "cns_events": 2,
+   "cns_shots": 2,
+   "cns_first": "2026-05-26",
+   "cns_last": "2026-10-31",
+   "frequent": true
+  },
+  {
+   "key": "jangyon",
+   "name_ja": "長淵",
+   "reading_ja": "チャンヨン",
+   "name_en": "Jangyon",
+   "parent": null,
+   "aliases_ko": [
+    "장연"
+   ],
+   "aliases_ja": [],
+   "lat": 38.275,
+   "lon": 125.071,
+   "cns_events": 2,
+   "cns_shots": 4,
+   "cns_first": "2023-03-13",
+   "cns_last": "2024-06-30",
+   "frequent": true
+  },
+  {
+   "key": "panghyon-ab",
+   "name_ja": "方峴空軍基地",
+   "reading_ja": "パンギョン",
+   "name_en": "Panghyon Airbase",
+   "parent": "panghyon",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.9275,
+   "lon": 125.2079,
+   "cns_events": 2,
+   "cns_shots": 2,
+   "cns_first": "2016-10-14",
+   "cns_last": "2016-10-19",
+   "frequent": false
+  },
+  {
+   "key": "sondok-ab",
+   "name_ja": "宣徳空軍基地",
+   "reading_ja": "ソンドク",
+   "name_en": "Sondok Airbase",
+   "parent": "sondok",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.7437,
+   "lon": 127.4732,
+   "cns_events": 2,
+   "cns_shots": 3,
+   "cns_first": "2019-08-23",
+   "cns_last": "2021-03-24",
+   "frequent": false
+  },
+  {
+   "key": "south-wonsan",
+   "name_ja": "元山南部",
+   "reading_ja": "ウォンサン",
+   "name_en": "South Wonsan",
+   "parent": "wonsan",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.1486,
+   "lon": 127.6111,
+   "cns_events": 2,
+   "cns_shots": 3,
+   "cns_first": "2025-05-07",
+   "cns_last": "2025-05-08",
+   "frequent": true
+  },
+  {
+   "key": "sukchon",
+   "name_ja": "粛川",
+   "reading_ja": "スクチョン",
+   "name_en": "Sukchon",
+   "parent": null,
+   "aliases_ko": [
+    "숙천"
+   ],
+   "aliases_ja": [],
+   "lat": 39.42,
+   "lon": 125.63,
+   "cns_events": 2,
+   "cns_shots": 3,
+   "cns_first": "2022-11-09",
+   "cns_last": "2023-02-19",
+   "frequent": true
+  },
+  {
+   "key": "tongchon",
+   "name_ja": "通川",
+   "reading_ja": "トンチョン",
+   "name_en": "Tongchon",
+   "parent": null,
+   "aliases_ko": [
+    "통천"
+   ],
+   "aliases_ja": [],
+   "lat": 38.9538,
+   "lon": 127.8919,
+   "cns_events": 2,
+   "cns_shots": 4,
+   "cns_first": "2019-08-15",
+   "cns_last": "2022-10-28",
+   "frequent": true
+  },
+  {
+   "key": "uiju",
+   "name_ja": "義州",
+   "reading_ja": "ウィジュ",
+   "name_en": "Uiju",
+   "parent": null,
+   "aliases_ko": [
+    "의주"
+   ],
+   "aliases_ja": [],
+   "lat": 40.0258,
+   "lon": 124.5779,
+   "cns_events": 2,
+   "cns_shots": 6,
+   "cns_first": "2022-01-14",
+   "cns_last": "2022-11-01",
+   "frequent": true
+  },
+  {
+   "key": "yonpo",
+   "name_ja": "連浦空港",
+   "reading_ja": "ヨンポ",
+   "name_en": "Yonpo Airport",
+   "parent": null,
+   "aliases_ko": [
+    "연포"
+   ],
+   "aliases_ja": [],
+   "lat": 39.7894,
+   "lon": 127.5399,
+   "cns_events": 2,
+   "cns_shots": 3,
+   "cns_first": "2019-11-28",
+   "cns_last": "2021-03-24",
+   "frequent": false
+  },
+  {
+   "key": "baegun",
+   "name_ja": "白雲",
+   "reading_ja": "ベグン",
+   "name_en": "Baegun",
+   "parent": null,
+   "aliases_ko": [
+    "백운"
+   ],
+   "aliases_ja": [],
+   "lat": 40.0297,
+   "lon": 125.2273,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2019-05-09",
+   "cns_last": "2019-05-09",
+   "frequent": false
+  },
+  {
+   "key": "chihari",
+   "name_ja": "支下里ミサイル基地",
+   "reading_ja": "チハリ",
+   "name_en": "Chihari Missile Base",
+   "parent": null,
+   "aliases_ko": [
+    "지하리"
+   ],
+   "aliases_ja": [],
+   "lat": 38.6233,
+   "lon": 126.6847,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "1991-07",
+   "cns_last": "1991-07",
+   "frequent": false
+  },
+  {
+   "key": "kaesong",
+   "name_ja": "開城",
+   "reading_ja": "ケソン",
+   "name_en": "Kaesong",
+   "parent": null,
+   "aliases_ko": [
+    "개성"
+   ],
+   "aliases_ja": [],
+   "lat": 37.9382,
+   "lon": 126.5878,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2014-07-13",
+   "cns_last": "2014-07-13",
+   "frequent": false
+  },
+  {
+   "key": "kanggye",
+   "name_ja": "江界",
+   "reading_ja": "カンゲ",
+   "name_en": "Kanggye",
+   "parent": null,
+   "aliases_ko": [
+    "강계"
+   ],
+   "aliases_ja": [],
+   "lat": 40.968,
+   "lon": 126.599,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2025-01-14",
+   "cns_last": "2025-01-14",
+   "frequent": false
+  },
+  {
+   "key": "koksan",
+   "name_ja": "谷山",
+   "reading_ja": "コクサン",
+   "name_en": "Koksan",
+   "parent": null,
+   "aliases_ko": [
+    "곡산"
+   ],
+   "aliases_ja": [],
+   "lat": 38.78,
+   "lon": 126.67,
+   "cns_events": 1,
+   "cns_shots": 3,
+   "cns_first": "2022-11-03",
+   "cns_last": "2022-11-03",
+   "frequent": false
+  },
+  {
+   "key": "kusong",
+   "name_ja": "亀城実験場",
+   "reading_ja": "クソン",
+   "name_en": "Kusong Testing Ground",
+   "parent": null,
+   "aliases_ko": [
+    "구성"
+   ],
+   "aliases_ja": [],
+   "lat": 40.0132,
+   "lon": 125.223,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2017-02-11",
+   "cns_last": "2017-02-11",
+   "frequent": false
+  },
+  {
+   "key": "kwail",
+   "name_ja": "クァイル空軍基地",
+   "reading_ja": null,
+   "name_en": "Kwail Airbase",
+   "parent": null,
+   "aliases_ko": [
+    "과일"
+   ],
+   "aliases_ja": [],
+   "lat": 38.4215,
+   "lon": 125.0244,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2019-08-05",
+   "cns_last": "2019-08-05",
+   "frequent": false
+  },
+  {
+   "key": "lake-yonpung",
+   "name_ja": "ヨンプン湖",
+   "reading_ja": null,
+   "name_en": "Lake Yonpung",
+   "parent": null,
+   "aliases_ko": [
+    "연풍호"
+   ],
+   "aliases_ja": [],
+   "lat": 39.6183,
+   "lon": 125.8036,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2017-05-21",
+   "cns_last": "2017-05-21",
+   "frequent": false
+  },
+  {
+   "key": "masikryong",
+   "name_ja": "馬息嶺",
+   "reading_ja": "マシンニョン",
+   "name_en": "Masikryong",
+   "parent": null,
+   "aliases_ko": [
+    "마식령"
+   ],
+   "aliases_ja": [],
+   "lat": 39.066,
+   "lon": 127.2503,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2014-06-29",
+   "cns_last": "2014-06-29",
+   "frequent": false
+  },
+  {
+   "key": "monggumpo",
+   "name_ja": "夢金浦",
+   "reading_ja": "モングンポ",
+   "name_en": "Monggumpo",
+   "parent": null,
+   "aliases_ko": [
+    "몽금포"
+   ],
+   "aliases_ja": [],
+   "lat": 38.202,
+   "lon": 124.851,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2014-07-26",
+   "cns_last": "2014-07-26",
+   "frequent": false
+  },
+  {
+   "key": "munchon",
+   "name_ja": "文川",
+   "reading_ja": "ムンチョン",
+   "name_en": "Munchon",
+   "parent": null,
+   "aliases_ko": [
+    "문천"
+   ],
+   "aliases_ja": [],
+   "lat": 39.2815,
+   "lon": 127.377,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2022-10-08",
+   "cns_last": "2022-10-08",
+   "frequent": false
+  },
+  {
+   "key": "nampo",
+   "name_ja": "南浦",
+   "reading_ja": "ナンポ",
+   "name_en": "Nampo",
+   "parent": null,
+   "aliases_ko": [
+    "남포"
+   ],
+   "aliases_ja": [],
+   "lat": 38.7523,
+   "lon": 125.3247,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2015-03-01",
+   "cns_last": "2015-03-01",
+   "frequent": false
+  },
+  {
+   "key": "north-kusong",
+   "name_ja": "亀城北部実験場",
+   "reading_ja": "クソン",
+   "name_en": "North Kusong Testing Ground",
+   "parent": "kusong",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 40.0659,
+   "lon": 125.2099,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2017-05-14",
+   "cns_last": "2017-05-14",
+   "frequent": false
+  },
+  {
+   "key": "panghyon",
+   "name_ja": "方峴",
+   "reading_ja": "パンギョン",
+   "name_en": "Panghyon",
+   "parent": null,
+   "aliases_ko": [
+    "방현"
+   ],
+   "aliases_ja": [],
+   "lat": 39.8722,
+   "lon": 125.2692,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2017-07-04",
+   "cns_last": "2017-07-04",
+   "frequent": false
+  },
+  {
+   "key": "pukchang",
+   "name_ja": "北倉飛行場",
+   "reading_ja": "プクチャン",
+   "name_en": "Pukchang Airfield",
+   "parent": null,
+   "aliases_ko": [
+    "북창"
+   ],
+   "aliases_ja": [],
+   "lat": 39.5044,
+   "lon": 125.9643,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2017-04-28",
+   "cns_last": "2017-04-28",
+   "frequent": false
+  },
+  {
+   "key": "pyongsong",
+   "name_ja": "平城野原",
+   "reading_ja": "ピョンソン",
+   "name_en": "Pyongsong Field",
+   "parent": null,
+   "aliases_ko": [
+    "평성"
+   ],
+   "aliases_ja": [],
+   "lat": 39.282,
+   "lon": 125.869,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2017-11-28",
+   "cns_last": "2017-11-28",
+   "frequent": false
+  },
+  {
+   "key": "ragwon",
+   "name_ja": "楽園郡",
+   "reading_ja": "ラグォン",
+   "name_en": "Ragwon County",
+   "parent": null,
+   "aliases_ko": [
+    "락원",
+    "낙원"
+   ],
+   "aliases_ja": [],
+   "lat": 39.9,
+   "lon": 127.875,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2026-06-24",
+   "cns_last": "2026-06-24",
+   "frequent": false
+  },
+  {
+   "key": "ryokpo",
+   "name_ja": "力浦",
+   "reading_ja": "リョクポ",
+   "name_en": "Ryokpo",
+   "parent": null,
+   "aliases_ko": [
+    "력포",
+    "역포"
+   ],
+   "aliases_ja": [],
+   "lat": 38.873,
+   "lon": 125.932,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2026-01-03",
+   "cns_last": "2026-01-03",
+   "frequent": false
+  },
+  {
+   "key": "samsok",
+   "name_ja": "三石",
+   "reading_ja": "サムソク",
+   "name_en": "Samsok",
+   "parent": "samsok-test",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.1268,
+   "lon": 125.9579,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2022-10-05",
+   "cns_last": "2022-10-05",
+   "frequent": false
+  },
+  {
+   "key": "samsok-test-2",
+   "name_ja": "三石ミサイル実験場2",
+   "reading_ja": "サムソク",
+   "name_en": "Samsok missile test site #2",
+   "parent": "samsok-test",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.1266,
+   "lon": 125.9645,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2023-12-17",
+   "cns_last": "2023-12-17",
+   "frequent": false
+  },
+  {
+   "key": "samsok-test-3",
+   "name_ja": "三石ミサイル実験場3",
+   "reading_ja": "サムソク",
+   "name_en": "Samsok missile test site #3",
+   "parent": "samsok-test",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.105,
+   "lon": 126.006,
+   "cns_events": 1,
+   "cns_shots": 6,
+   "cns_first": "2024-03-17",
+   "cns_last": "2024-03-17",
+   "frequent": false
+  },
+  {
+   "key": "sangum-ri",
+   "name_ja": "桑陰里",
+   "reading_ja": "サンウムリ",
+   "name_en": "Sangum-ri",
+   "parent": null,
+   "aliases_ko": [
+    "상음리"
+   ],
+   "aliases_ja": [],
+   "lat": 39.141,
+   "lon": 127.616,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2020-03-02",
+   "cns_last": "2020-03-02",
+   "frequent": false
+  },
+  {
+   "key": "sariwon",
+   "name_ja": "沙里院",
+   "reading_ja": "サリウォン",
+   "name_en": "Sariwon",
+   "parent": null,
+   "aliases_ko": [
+    "사리원"
+   ],
+   "aliases_ja": [],
+   "lat": 38.5072,
+   "lon": 125.7588,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2024-11-04",
+   "cns_last": "2024-11-04",
+   "frequent": false
+  },
+  {
+   "key": "sonchon",
+   "name_ja": "宣川",
+   "reading_ja": "ソンチョン",
+   "name_en": "Sonchon",
+   "parent": null,
+   "aliases_ko": [
+    "선천"
+   ],
+   "aliases_ja": [],
+   "lat": 39.79,
+   "lon": 124.91,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2020-03-20",
+   "cns_last": "2020-03-20",
+   "frequent": false
+  },
+  {
+   "key": "sondok",
+   "name_ja": "宣徳",
+   "reading_ja": "ソンドク",
+   "name_en": "Sondok",
+   "parent": null,
+   "aliases_ko": [
+    "선덕"
+   ],
+   "aliases_ja": [],
+   "lat": 39.743,
+   "lon": 127.499,
+   "cns_events": 1,
+   "cns_shots": 3,
+   "cns_first": "2020-03-08",
+   "cns_last": "2020-03-08",
+   "frequent": false
+  },
+  {
+   "key": "taechon",
+   "name_ja": "泰川ダム湖",
+   "reading_ja": "テチョン",
+   "name_en": "Taechon Reservoir",
+   "parent": null,
+   "aliases_ko": [
+    "태천"
+   ],
+   "aliases_ja": [],
+   "lat": 39.9857,
+   "lon": 125.5186,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2022-09-24",
+   "cns_last": "2022-09-24",
+   "frequent": false
+  },
+  {
+   "key": "taegwan",
+   "name_ja": "大館郡",
+   "reading_ja": "テグァン",
+   "name_en": "Taegwan County",
+   "parent": null,
+   "aliases_ko": [
+    "대관"
+   ],
+   "aliases_ja": [],
+   "lat": 40.209,
+   "lon": 125.204,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2025-11-07",
+   "cns_last": "2025-11-07",
+   "frequent": false
+  },
+  {
+   "key": "taesong",
+   "name_ja": "苔城湖",
+   "reading_ja": "テソン",
+   "name_en": "Lake Taesong",
+   "parent": null,
+   "aliases_ko": [
+    "태성호"
+   ],
+   "aliases_ja": [],
+   "lat": 38.907,
+   "lon": 125.44,
+   "cns_events": 1,
+   "cns_shots": 6,
+   "cns_first": "2023-03-09",
+   "cns_last": "2023-03-09",
+   "frequent": false
+  },
+  {
+   "key": "west-sunan",
+   "name_ja": "順安西部",
+   "reading_ja": "スナン",
+   "name_en": "West Sunan",
+   "parent": "sunan",
+   "aliases_ko": [],
+   "aliases_ja": [],
+   "lat": 39.3942,
+   "lon": 125.6773,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2022-09-30",
+   "cns_last": "2022-09-30",
+   "frequent": false
+  },
+  {
+   "key": "yangdok",
+   "name_ja": "陽徳",
+   "reading_ja": "ヤンドク",
+   "name_en": "Yangdok",
+   "parent": null,
+   "aliases_ko": [
+    "양덕"
+   ],
+   "aliases_ja": [],
+   "lat": 39.2757,
+   "lon": 126.8049,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2021-09-15",
+   "cns_last": "2021-09-15",
+   "frequent": false
+  },
+  {
+   "key": "yonghung",
+   "name_ja": "永興",
+   "reading_ja": "ヨンフン",
+   "name_en": "Yonghung",
+   "parent": null,
+   "aliases_ko": [
+    "영흥"
+   ],
+   "aliases_ja": [],
+   "lat": 39.538,
+   "lon": 127.241,
+   "cns_events": 1,
+   "cns_shots": 2,
+   "cns_first": "2019-08-01",
+   "cns_last": "2019-08-01",
+   "frequent": false
+  },
+  {
+   "key": "yonghung-bay",
+   "name_ja": "永興湾",
+   "reading_ja": "ヨンフン",
+   "name_en": "Yonghung Bay",
+   "parent": null,
+   "aliases_ko": [
+    "영흥만"
+   ],
+   "aliases_ja": [],
+   "lat": 39.26,
+   "lon": 127.58,
+   "cns_events": 1,
+   "cns_shots": 1,
+   "cns_first": "2019-10-01",
+   "cns_last": "2019-10-01",
+   "frequent": false
+  }
+ ],
+ "bases": [
+  {
+   "key": "sinpung-dong",
+   "name_ja": "シンプンドン",
+   "name_ko": "신풍동",
+   "name_en": "Sinpung-dong",
+   "lat": 40.31625,
+   "lon": 125.27651,
+   "province": "平安北道",
+   "units": "旅団規模。火星15 か 18 の ICBM 6〜9 基、または未確認の ICBM",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea-sinpung-dong-missile-operating-base/"
+  },
+  {
+   "key": "yongnim",
+   "name_ja": "ヨンニム",
+   "name_ko": "용림",
+   "name_en": "Yongnim",
+   "lat": 40.48332,
+   "lon": 126.50181,
+   "province": "慈江道",
+   "units": "連隊か旅団規模。IRBM か ICBM",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea-the-yongnim-missile-operating-base/"
+  },
+  {
+   "key": "hoejung-ni",
+   "name_ja": "フェジュンリ",
+   "name_ko": "회중리",
+   "name_en": "Hoejung-ni",
+   "lat": 41.36988,
+   "lon": 126.91363,
+   "province": "慈江道",
+   "units": "連隊規模。ICBM",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea-hoejung-ni-missile-operating-base/"
+  },
+  {
+   "key": "kal-gol",
+   "name_ja": "カルゴル",
+   "name_ko": "갈골",
+   "name_en": "Kal-gol",
+   "lat": 38.67425,
+   "lon": 126.7277,
+   "province": null,
+   "units": "強化旅団規模。火星6（スカッド C）か火星9（スカッド ER）",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea-the-kal-gol-missile-operating-base/"
+  },
+  {
+   "key": "kumchon-ni",
+   "name_ja": "クムチョンリ",
+   "name_ko": "금천리",
+   "name_en": "Kumchon-ni",
+   "lat": 38.96428,
+   "lon": 127.59514,
+   "province": null,
+   "units": "大隊か連隊規模。火星9（スカッド ER）",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea/"
+  },
+  {
+   "key": "yusang-ni",
+   "name_ja": "ユサンリ",
+   "name_ko": "유상리",
+   "name_en": "Yusang-ni",
+   "lat": 39.44989,
+   "lon": 126.25968,
+   "province": null,
+   "units": "旅団規模以上。ICBM の可能性",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea-the-yusang-ni-missile-operating-base/"
+  },
+  {
+   "key": "sangnam-ni",
+   "name_ja": "サンナムリ",
+   "name_ko": "상남리",
+   "name_en": "Sangnam-ni",
+   "lat": 40.83898,
+   "lon": 128.54165,
+   "province": null,
+   "units": "大隊か連隊規模。火星10（ムスダン）",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea-sangnam-ni-missile-operating-base/"
+  },
+  {
+   "key": "sino-ri",
+   "name_ja": "シノリ",
+   "name_ko": "신오리",
+   "name_en": "Sino-ri",
+   "lat": 39.64493,
+   "lon": 125.35529,
+   "province": null,
+   "units": "連隊規模。ノドン",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea/"
+  },
+  {
+   "key": "sakkanmol",
+   "name_ja": "サッカンモル",
+   "name_ko": "삭간몰",
+   "name_en": "Sakkanmol",
+   "lat": 38.5847,
+   "lon": 126.10795,
+   "province": "黄海北道",
+   "units": "SRBM。MRBM も収容できる",
+   "url": "https://beyondparallel.csis.org/undeclared-north-korea-sakkanmol-missile-operating-base/"
+  }
+ ],
+ "bases_source": {
+  "text": "ミサイル運用基地：CSIS Beyond Parallel「Undeclared North Korea」（北朝鮮が申告していない弾道ミサイル運用基地の連載）。座標と配備の記述は各記事による。発射地点ではなく、部隊が普段いる基地。",
+  "urls": [
+   "https://beyondparallel.csis.org/undeclared-north-korea/"
+  ],
+  "not_listed": "連載が挙げる約 15〜20 か所のうち、座標が公表されている 9 か所だけを載せた。ヨンジョリ（영저리）などは座標が無いので載せていない。"
+ }
+}
