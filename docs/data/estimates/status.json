@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-16T10:09:13Z",
+ "generated_utc": "2026-12-16T10:59:44Z",
  "today_jst": "2026-12-16",
- "items": 13,
- "v2_items": 4,
+ "items": 14,
+ "v2_items": 5,
  "by_status": {
   "open": 6,
   "miss": 3,
-  "superseded": 4
+  "superseded": 5
  },
  "invalid": [],
  "failed": [],
