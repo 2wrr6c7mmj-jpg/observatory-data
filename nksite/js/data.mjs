@@ -92,8 +92,11 @@ export function bearingMedian(degs) {
   return ((mean + median(off)) % 360 + 360) % 360;
 }
 
+// 時間帯の幅（傾向の時刻と札の地点の癖で共通）
+export const PEAK_WIDTH = 3;
+
 // 24 時間の数から、連続 width 時間で最も多い時間帯（日をまたいでよい）
-export function peakHours(counts, width = 3) {
+export function peakHours(counts, width = PEAK_WIDTH) {
   const total = counts.reduce((s, x) => s + x, 0);
   let best = { start: 0, n: -1 };
   for (let h = 0; h < 24; h++) {
@@ -115,8 +118,10 @@ export function siteHabit(L, lat, lon, r = 30) {
   const near = L.filter((l) => l.site?.lat != null && km(lat, lon, l.site.lat, l.site.lon) <= r);
   const events = new Set(near.map((l) => l.event));
   const hc = hourCounts(near);
-  const peak = peakHours(hc, 3);
-  const ranges = near.map((l) => v(l.range_km)).filter((x) => x != null);
+  const peak = peakHours(hc, PEAK_WIDTH);
+  // 推定の飛距離は幅・中央値に入れず、数だけ返す
+  const ranges = near.filter((l) => v(l.range_km) != null && !isProv(l.range_km)).map((l) => v(l.range_km));
+  const rangeProvN = near.filter((l) => v(l.range_km) != null && isProv(l.range_km)).length;
   const mc = {};
   for (const l of near) if (l.missile?.key) mc[l.missile.key] = (mc[l.missile.key] || 0) + 1;
   const topMissile = Object.entries(mc).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0] || null;
@@ -130,8 +135,30 @@ export function siteHabit(L, lat, lon, r = 30) {
     rangeMin: ranges.length ? Math.min(...ranges) : null,
     rangeMax: ranges.length ? Math.max(...ranges) : null,
     rangeMedian: median(ranges),
+    rangeN: ranges.length,
+    rangeProvN,
     topMissile: topMissile ? { key: topMissile[0], n: topMissile[1] } : null,
   };
+}
+
+// 札の外へのリンク：防衛省の版があればそれ、CNS だけなら CNS のデータベース。どちらも無ければ null
+export function pressLink(sources) {
+  const ss = sources || [];
+  const mod = ss.find((s) => s.org?.startsWith('防衛省') && s.url);
+  if (mod) return { url: mod.url, label: '防衛省の発表' };
+  const cns = ss.find((s) => s.org?.startsWith('CNS') && s.url);
+  if (cns) return { url: cns.url, label: 'CNS のデータベース' };
+  return null;
+}
+
+// 落下の欄の文（HTML ではない部品の並び）。推定の落下点で海域の記載が無ければ、そう書く
+export function fallText(impact) {
+  const imp = impact || {};
+  const eez = imp.eez === '外' ? 'EEZ 外' : imp.eez === '内' ? 'EEZ 内' : null;
+  const parts = [imp.area_text, eez].filter(Boolean);
+  if (parts.length) return { text: parts.join(' ／ '), prov: imp.basis === 'provisional', none: false };
+  if (imp.basis === 'provisional' && imp.lat != null) return { text: '推定の落下点（海域の記載なし）', prov: false, none: false };
+  return { text: '記載なし', prov: false, none: true };
 }
 
 // 数値か {min, max} の諸元の値を、下と上に分ける

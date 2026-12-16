@@ -47,6 +47,12 @@ export function shotsBreakdown(counts) {
 
 export const argmax = (xs) => xs.reduce((b, x, i) => (x > xs[b] ? i : b), 0);
 
+// 曜日などの数で、最多の添字をすべて（同数を含む）
+export function argmaxAll(xs) {
+  const m = Math.max(...xs);
+  return xs.map((x, i) => (x === m ? i : -1)).filter((i) => i >= 0);
+}
+
 export function topN(counts, n) {
   return Object.entries(counts).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([key, c]) => ({ key, n: c }));
 }

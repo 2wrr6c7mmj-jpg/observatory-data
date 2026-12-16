@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { intervalStats, nextWindow, quantile, addDays, daysBetween, todayJst, shotsBreakdown, topN, checkCounts } from '../../nksite/js/stats.mjs';
+import { intervalStats, nextWindow, quantile, addDays, daysBetween, todayJst, shotsBreakdown, topN, checkCounts, argmaxAll } from '../../nksite/js/stats.mjs';
 
 test('日付の足し引き（月・年をまたぐ）', () => {
   assert.equal(addDays('2026-12-10', 32), '2027-01-11');
@@ -29,6 +29,19 @@ test('次の発射の窓と今日の位置', () => {
   assert.deepEqual([w.from, w.mid, w.to, w.elapsed, w.state], ['2026-12-15', '2026-12-24', '2027-01-11', 6, 'in']);
   assert.equal(nextWindow('2026-12-10', [5, 14, 32], '2026-12-12').state, 'before');
   assert.equal(nextWindow('2026-12-10', [5, 14, 32], '2027-01-20').state, 'after');
+});
+
+test('次の発射の窓：経過が中央値と窓の終わりの間なら窓の中', () => {
+  // 経過 20 日（q2=14 < 20 < q3=32）。境を q2 に置くと 'after' になって落ちる
+  assert.equal(nextWindow('2026-12-10', [5, 14, 32], '2026-12-30').state, 'in');
+  // 窓の終わりの当日も窓の中
+  assert.equal(nextWindow('2026-12-10', [5, 14, 32], '2027-01-11').state, 'in');
+  assert.equal(nextWindow('2026-12-10', [5, 14, 32], '2027-01-12').state, 'after');
+});
+
+test('最多の添字は同数をすべて返す', () => {
+  assert.deepEqual(argmaxAll([10, 33, 33, 5]), [1, 2]);
+  assert.deepEqual(argmaxAll([1, 4, 2]), [1]);
 });
 
 test('1 回の発数の内訳', () => {

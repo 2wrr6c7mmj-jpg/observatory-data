@@ -1,4 +1,4 @@
 /*
-  Content-Security-Policy: default-src 'self'; connect-src 'self' https://2wrr6c7mmj-jpg.github.io; img-src 'self' https://2wrr6c7mmj-jpg.github.io data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://2wrr6c7mmj-jpg.github.io; img-src 'self' https://2wrr6c7mmj-jpg.github.io data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

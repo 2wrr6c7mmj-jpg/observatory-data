@@ -3,9 +3,9 @@ import { MissileMap } from './map.mjs';
 import { dirName } from './geo.mjs';
 import {
   v, basisOf, BASIS_LABEL, launchGeom, filterLaunches, shotsByYear, recentEvents, siteHabit, yearOf,
-  outcomeOf, OUTCOME_LABEL, EMPTY_FILTER, fmtRange, lo, hi,
+  outcomeOf, OUTCOME_LABEL, EMPTY_FILTER, fmtRange, lo, hi, pressLink, fallText, drawable, peakHours, PEAK_WIDTH,
 } from './data.mjs';
-import { intervalStats, nextWindow, todayJst, shotsBreakdown, argmax, topN, checkCounts, CHECK_ORDER } from './stats.mjs';
+import { intervalStats, nextWindow, todayJst, shotsBreakdown, argmaxAll, topN, checkCounts, CHECK_ORDER } from './stats.mjs';
 import { hourDial, weekRings, windowRuler, checkBand, profile, rangePos, esc, CHECK_COLORS } from './charts.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
@@ -143,9 +143,16 @@ function setupMapButtons() {
 function renderMap() {
   if (S.view !== 'map') return;
   const F = filterLaunches(S.L, S.f);
+  // 選んだ発が絞り込みから外れたら、選択を解いて絞り込みの中の最新の発へ移す
+  if (S.sel && !F.includes(S.sel)) {
+    S.sel = F[F.length - 1] || null;
+    const h = S.sel ? '#launch=' + S.sel.id : '#map';
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
   const sel = S.sel;
   map.setData(F, sel, S.f);
-  $('f-count').textContent = `${F.length} / ${S.L.length} 発`;
+  const hidden = F.filter((l) => !drawable(l, S.f)).length;
+  $('f-count').textContent = `${F.length} / ${S.L.length} 発${hidden ? `（推定の弧 ${hidden} 発を隠す）` : ''}`;
   // 一覧
   const ev = recentEvents(F);
   $('recent').innerHTML = ev.length ? ev.map((e) => {
@@ -182,8 +189,8 @@ function renderCard(l) {
   const shots = ev ? (ev.shots != null ? `${ev.shots} 発` : (ev.shots_text || (ev.min_shots != null ? `${ev.min_shots} 発以上` : '—'))) : '—';
   const brg = v(l.bearing_deg);
   const orbit = l.irregular === true ? '変則軌道' : l.irregular === false ? '通常の軌道' : '<span class="muted">記載なし</span>';
-  const imp = l.impact || {};
-  const fall = [imp.area_text, imp.eez === '外' ? 'EEZ 外' : imp.eez === '内' ? 'EEZ 内' : null].filter(Boolean).join(' ／ ') || '<span class="muted">記載なし</span>';
+  const ft = fallText(l.impact);
+  const fall = ft.none ? `<span class="muted">${esc(ft.text)}</span>` : `${esc(ft.text)}${ft.prov ? '<span class="tag prov">推定</span>' : ''}`;
   const src = (l.sources || []).map((s) => {
     const rate = s.org.startsWith('防衛省') ? 'A2 ' : '';
     return `<div>${rate}<a href="${esc(s.url)}" rel="noopener">${esc(s.org)}</a>${s.edition ? ' ' + esc(s.edition) : ''}</div>`;
@@ -202,14 +209,16 @@ function renderCard(l) {
     const pkl = h.peak ? `${pad(h.peak.start)}〜${pad(h.peak.end)} 時台` : '時刻の記載なし';
     const bm = h.bearingMedian != null ? `${pad(Math.round(h.bearingMedian)).padStart(3, '0')}°` : '—';
     const parts = [];
-    if (h.rangeMin != null) parts.push(`距離は ${nf(h.rangeMin)}〜${nf(h.rangeMax)} km、中央値 ${nf(h.rangeMedian)} km。`);
+    const provNote = h.rangeProvN ? `（推定の ${h.rangeProvN} 発を除く）` : '';
+    if (h.rangeMin != null) parts.push(`距離は ${nf(h.rangeMin)}〜${nf(h.rangeMax)} km、中央値 ${nf(h.rangeMedian)} km${provNote}。`);
+    else if (h.rangeProvN) parts.push(`距離は推定の ${h.rangeProvN} 発だけで、幅は出さない。`);
     if (h.topMissile) parts.push(`弾種は${esc(shortName(h.topMissile.key))}が最多（${h.topMissile.n} 発）。`);
     habit = `<div class="box"><div class="bh">この地点（半径 30 km）の癖</div><div class="habit">
       <div><b>${h.events}</b><span>回（${h.firstYear}〜）</span></div>
       <div><b>${pk}</b><span>${pkl}</span></div>
       <div><b>${bm}</b><span>方位の中央値</span></div></div>${parts.length ? `<p>${parts.join('')}</p>` : ''}</div>`;
   }
-  const modUrl = (l.sources || []).find((s) => s.org.startsWith('防衛省'))?.url || ev?.editions?.[0]?.url;
+  const link = pressLink(l.sources);
   el.innerHTML = `
     <div class="top-row"><span class="tid">TARGET ${esc(l.id.toUpperCase())}</span>
       <span class="nav"><button type="button" id="c-prev" aria-label="同じ回の前の発" ${idx <= 0 ? 'disabled' : ''}>‹</button>${idx + 1} / ${sibs.length} 発<button type="button" id="c-next" aria-label="同じ回の次の発" ${idx >= sibs.length - 1 ? 'disabled' : ''}>›</button></span></div>
@@ -225,13 +234,13 @@ function renderCard(l) {
       <dt>最高高度</dt><dd>${kmVal(l.apogee_km)}</dd>
       <dt>飛翔距離</dt><dd>${kmVal(l.range_km)}</dd>
       <dt>軌道</dt><dd>${orbit}</dd>
-      <dt>落下</dt><dd>${fall}${imp.basis === 'provisional' ? '<span class="tag prov">推定</span>' : ''}</dd>
+      <dt>落下</dt><dd>${fall}</dd>
       <dt>成否</dt><dd>${OUTCOME_LABEL[outcomeOf(l)]}</dd>
       <dt>出典と確度</dt><dd class="src">${src || '—'}</dd>
     </dl>
     ${prof ? `<div class="box profile"><div class="bh">高度×距離の断面${others.length ? `（薄い線は同じ弾種の ${others.length} 発）` : ''}</div>${prof}</div>` : ''}
     ${habit}
-    <div class="links">${mk ? `<a class="pri" href="#specs=${esc(mk)}">弾種の諸元</a>` : ''}${modUrl ? `<a href="${esc(modUrl)}" rel="noopener">防衛省の発表</a>` : ''}</div>`;
+    <div class="links">${mk ? `<a class="pri" href="#specs=${esc(mk)}">弾種の諸元</a>` : ''}${link ? `<a href="${esc(link.url)}" rel="noopener">${esc(link.label)}</a>` : ''}</div>`;
   const go = (d) => select(S.byId[sibs[idx + d]]);
   if ($('c-prev')) $('c-prev').onclick = () => go(-1);
   if ($('c-next')) $('c-next').onclick = () => go(1);
@@ -272,10 +281,9 @@ function renderTrends() {
   const w = nextWindow(last.date, q, todayJst());
   const stateText = { before: `窓の前（窓の始まりまで ${w.q1 - w.elapsed} 日）`, in: '窓の中', after: `窓を過ぎた（窓の終わりから ${w.elapsed - w.q3} 日）` }[w.state];
   const hc = st.hour_jst.counts, hn = st.hour_jst.n;
-  let best = { s: 0, n: -1 };
-  for (let h = 0; h < 24; h++) { let n = 0; for (let k = 0; k < 4; k++) n += hc[(h + k) % 24]; if (n > best.n) best = { s: h, n }; }
-  const hotEnd = (best.s + 3) % 24;
-  const wk = st.weekday, wmax = argmax(wk.counts);
+  // 時間帯の幅は札の地点の癖（peakHours の既定）とそろえる
+  const pk = peakHours(hc, PEAK_WIDTH), best = { s: pk.start, n: pk.n }, hotEnd = pk.end, HOT_W = PEAK_WIDTH;
+  const wk = st.weekday, wtop = argmaxAll(wk.counts);
   const sb = shotsBreakdown(st.shots_per_event.counts);
   const cc = checkCounts(S.C);
   const sites = topN(st.sites.counts, 6);
@@ -293,7 +301,7 @@ function renderTrends() {
     </section>
     <div class="t-row">
       <section class="sec"><div class="sh">WEEKDAY // 曜日（日本時間、${wk.n} 回）</div>${weekRings(wk.labels, wk.counts)}
-        <p class="note">${esc(wk.labels[wmax])}曜が最多（${wk.counts[wmax]} 回）。</p></section>
+        <p class="note">${esc(wtop.map((i) => wk.labels[i] + '曜').join('・'))}が最多（${wtop.length > 1 ? 'ともに ' : ''}${wk.counts[wtop[0]]} 回）。</p></section>
       <section class="sec"><div class="sh">SHOTS // 1 回の発数</div>
         <div class="big"><span class="glow-c" style="font-size:40px">${Math.round(sb.shareOneTwo * 100)}%</span><span>が 1〜2 発</span></div>
         <p class="note">1 発 ${sb.one} 回 ／ 2 発 ${sb.two} 回 ／ 3 発以上 ${sb.more} 回 ／ 発数が数字で無い発表 ${sb.open} 回（${sb.n} 回中）</p></section>
@@ -306,7 +314,7 @@ function renderTrends() {
   </div>
   <div class="t-side">
     <section class="sec"><div class="sh">HOUR // 発射の時刻（日本時間）</div>
-      ${hourDial(hc, { start: best.s, width: 4 }, `${Math.round(best.n / hn * 100)}%`, `${pad(best.s)}–${pad(hotEnd)} 時台`)}
+      ${hourDial(hc, { start: best.s, width: HOT_W }, `${Math.round(best.n / hn * 100)}%`, `${pad(best.s)}–${pad(hotEnd)} 時台`)}
       <p class="note">時刻の分かる ${hn} 発のうち ${best.n} 発が ${pad(best.s)}〜${pad(hotEnd)} 時台。</p></section>
     <section class="sec pk"><div class="sh">LAUNCH SITES // 発射地の上位（${st.sites.n} 発）</div>
       <div class="sites">${sites.map((s) => `<div><div class="r"><span>${esc(S.sites[s.key]?.name || s.key)}</span><span>${s.n} 発</span></div><div class="bar" style="width:${Math.round(s.n / smax * 100)}%"></div></div>`).join('')}</div></section>

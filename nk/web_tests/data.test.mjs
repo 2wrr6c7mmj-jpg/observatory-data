@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   launchGeom, usesEstimate, filterLaunches, drawable, shotsByYear, recentEvents, siteHabit, peakHours, bearingMedian,
-  median, lo, hi, fmtRange, outcomeOf, EMPTY_FILTER,
+  median, lo, hi, fmtRange, outcomeOf, EMPTY_FILTER, pressLink, fallText,
 } from '../../nksite/js/data.mjs';
 
 const P = (v, basis = 'published', qual = null) => ({ v, basis, qual });
@@ -90,6 +90,37 @@ test('地点の癖：半径 30 km の発だけを数える', () => {
   assert.equal(h.peak.n, 2); assert.equal(h.peak.start <= 6 && h.peak.end >= 6, true);
   assert.equal(h.bearingMedian, 90);
   assert.deepEqual(h.topMissile, { key: 'kn-25', n: 2 });
+});
+
+test('地点の癖：推定の飛距離は幅・中央値に入れず、数だけ返す', () => {
+  const xs = [
+    L({ id: 'a-1', event: 'a', range_km: P(300) }),
+    L({ id: 'b-1', event: 'b', range_km: P(500) }),
+    L({ id: 'c-1', event: 'c', range_km: P(3200, 'provisional', '弾種の実績の中央値') }),
+    L({ id: 'd-1', event: 'd', range_km: P(null, null) }),
+  ];
+  const h = siteHabit(xs, 38.875, 125.926, 30);
+  assert.deepEqual([h.rangeMin, h.rangeMax, h.rangeMedian, h.rangeN, h.rangeProvN], [300, 500, 400, 2, 1]);
+  const only = siteHabit([L({ range_km: P(200, 'provisional') })], 38.875, 125.926, 30);
+  assert.deepEqual([only.rangeMin, only.rangeMax, only.rangeMedian, only.rangeProvN], [null, null, null, 1]);
+});
+
+test('札のリンク：防衛省の版があるときだけ「防衛省の発表」、CNS だけなら CNS のデータベース', () => {
+  const mod = { org: '防衛省・内閣官房', url: 'https://www.mod.go.jp/j/press/news/x.html', edition: '第1報' };
+  const cns = { org: 'CNS North Korea Missile Test Database', url: 'https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/', edition: null };
+  assert.deepEqual(pressLink([cns, mod]), { url: mod.url, label: '防衛省の発表' });
+  const c = pressLink([cns]);
+  assert.equal(c.label, 'CNS のデータベース'); assert.equal(c.url, cns.url);
+  assert.notEqual(c.label, '防衛省の発表');
+  assert.equal(pressLink([]), null); assert.equal(pressLink(undefined), null);
+});
+
+test('落下の欄：推定の落下点で海域の記載が無ければ「記載なし［推定］」にしない', () => {
+  const f = fallText({ lat: 40.8, lon: 132.0, basis: 'provisional', area_text: null, eez: null });
+  assert.equal(f.text, '推定の落下点（海域の記載なし）'); assert.equal(f.none, false); assert.equal(f.prov, false);
+  assert.deepEqual(fallText({ basis: 'provisional', area_text: '日本海', eez: '外', lat: 1, lon: 1 }), { text: '日本海 ／ EEZ 外', prov: true, none: false });
+  assert.deepEqual(fallText({ basis: null, area_text: null, eez: null }), { text: '記載なし', prov: false, none: true });
+  assert.equal(fallText(undefined).none, true);
 });
 
 test('諸元の値（数値か {min, max}）', () => {
