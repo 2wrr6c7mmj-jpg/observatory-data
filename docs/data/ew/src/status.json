@@ -1,11 +1,11 @@
 {
  "sources": {
   "feed": {
-   "at": "2026-12-16T09:53:21Z",
+   "at": "2026-12-16T21:22:41Z",
    "cables": 0,
    "cables_other": 6,
    "conscription": 0,
-   "mobilization": 1,
+   "mobilization": 2,
    "status": "ok"
   },
   "ferries": {
