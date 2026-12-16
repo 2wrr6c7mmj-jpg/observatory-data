@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T18:26:02Z",
+ "generated_utc": "2026-12-16T20:25:30Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1356,6 +1356,22 @@
    "country": "CN"
   },
   {
+   "window_start_utc": "2026-12-17T12:40Z",
+   "window_end_utc": "2026-12-17T15:10Z",
+   "areas": [
+    [
+     39.793,
+     90.502
+    ]
+   ],
+   "notices": [
+    "aviation:A6564/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-12-18T17:04Z",
    "window_end_utc": "2026-12-18T17:25Z",
    "areas": [
@@ -1944,7 +1960,7 @@
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
    "slug": "long-march-6a-unknown-payload",
-   "event_index": 49
+   "event_index": 50
   },
   {
    "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
@@ -1962,7 +1978,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 50
+   "event_index": 51
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
