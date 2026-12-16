@@ -1,0 +1,147 @@
+{
+ "schema": 2,
+ "id": "2026-12-16-ru339-home",
+ "created": "2026-12-16T19:43:00+09:00",
+ "data_cutoff": "2026-12-16",
+ "trigger": [
+  "2026/p20261216_01"
+ ],
+ "nation": "RU",
+ "hulls": [
+  "339"
+ ],
+ "title": "ロシア艦 339　1/31 までの行動",
+ "situation": "12/2 に対馬海峡を単艦で南下し、12/4 に尖閣諸島の接続水域で艦載ヘリを発艦させた後、与那国島と西表島の間から太平洋へ出た。12/14 に同じ所を北東進して東シナ海へ戻り、12/16 に対馬海峡を北東進して日本海へ入った。対馬海峡の南下から 14 日の展開で、補給艦は伴っていない。",
+ "coas": [
+  {
+   "key": "a",
+   "role": "likely",
+   "label": "1/31 まで、339 が対馬海峡を南下して東シナ海へ出る公表が出ない",
+   "p": 0.9,
+   "reasoning": "2016 年以降、ロシアの戦闘艦が対馬海峡を北上して日本海へ戻った 48 例で、同じ艦が 45 日以内に再び対馬海峡を南下したのは 4 例（8%）。12〜1 月に戻った 15 例では 1 例（2024 年 1 月の 011、2 日後）。339 の過去の戻り 7 例で、次の通過までの日数は 26〜244 日、45 日以内は 2 例で、どちらも 7〜10 月の戻り。冬の戻りの側に寄せて、基準率どおり 0.9 とした。",
+   "check": {
+    "type": "no_transit",
+    "hulls": [
+     "339"
+    ],
+    "match": "any",
+    "straits": [
+     "tsushima"
+    ],
+    "toward": "東シナ海",
+    "from": "2026-12-18",
+    "to": "2027-01-31"
+   }
+  },
+  {
+   "key": "b",
+   "role": "dangerous",
+   "label": "1/31 までに 339 が対馬海峡を再び南下し、東シナ海で尖閣諸島の接続水域に入る",
+   "p": 0.1,
+   "reasoning": "a の裏で、判定条件は a に付けた。45 日以内の再南下 4 例（2021 年 26 日、2023 年 44 日、2024 年 2 日、2026 年 16 日）のうち 3 例は 2 隻以上の編成だった。今回の 12/4 の接続水域の航行とヘリの発艦は、単艦での新しい型にあたり、同じ艦で繰り返す前例はない。"
+  },
+  {
+   "key": "c",
+   "role": "other",
+   "label": "1/31 までに 339 が津軽海峡か南西諸島を抜けて太平洋へ出る公表が出る",
+   "p": 0.05,
+   "reasoning": "同じ 48 例で、45 日以内の最初の通過が太平洋向きだったのは 2 例（2019 年 454、2025 年 12 月の 337。どちらも津軽海峡）。補給艦を伴わない単艦で、戻ったばかりなので基準率より少し下げた。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "339"
+    ],
+    "match": "any",
+    "straits": [
+     "tsugaru",
+     "yonaguni_taiwan",
+     "yonaguni_iriomote",
+     "ishigaki_iriomote",
+     "miyako_ishigaki",
+     "miyako",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "osumi"
+    ],
+    "toward": "太平洋",
+    "from": "2026-12-18",
+    "to": "2027-01-31"
+   }
+  }
+ ],
+ "basis": [
+  {
+   "text": "339 の対馬海峡の北東進（12/16）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261216_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "339 の与那国島・西表島間の北東進（12/14）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261214_03.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "339 の尖閣諸島の接続水域での航行と艦載ヘリの発艦（12/4）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261208_04e.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "339 の対馬海峡の南西進（12/2）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261202_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "冬の再南下の例：011 が 2024/1/22 に対馬海峡を北上し、1/24 に再び南下",
+   "url": "https://www.mod.go.jp/js/pdf/2024/p20240125_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "冬の太平洋向きの例：337 が 2025/12/21 に対馬海峡を北上し、2026/2/1 に津軽海峡を東進",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260202_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "339 の 2024 年の展開：12/10 に対馬海峡を北上し、次の南下は 55 日後",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20250203_01.pdf",
+   "rating": "A2"
+  }
+ ],
+ "indicators": [
+  {
+   "observe": "対馬海峡を南西進する 339 の公表",
+   "means": "東シナ海での行動の繰り返し。尖閣諸島周辺の接続水域の公表が続くかを見る",
+   "coa": "b"
+  },
+  {
+   "observe": "津軽海峡・宗谷海峡を通る 339 の公表",
+   "means": "日本海の外での訓練。津軽海峡の東進なら太平洋での行動",
+   "coa": "c"
+  },
+  {
+   "observe": "1/31 まで 339 の公表なし",
+   "means": "ウラジオストクでの整備と日本海での訓練に戻った",
+   "coa": "a"
+  }
+ ],
+ "confidence": "中",
+ "capability": "ステレグシチー級フリゲート。対潜ヘリ 1 機を積み、対艦ミサイルと対潜兵器を持つ。",
+ "news": [
+  {
+   "title": "Japan scrambles jets after Russian navy helicopter flies near Senkaku Islands",
+   "source": "The Defense Post",
+   "date": "2026-12-05",
+   "url": "https://thedefensepost.com/2026/12/05/japan-scrambles-jets-after-russian-navy-helicopter-flies-near-senkaku-islands/"
+  },
+  {
+   "title": "USNI News Western Pacific Pulse: Dec. 11, 2026",
+   "source": "USNI News",
+   "date": "2026-12-11",
+   "url": "https://news.usni.org/2026/12/11/usni-news-western-pacific-pulse-dec-11-2026"
+  }
+ ],
+ "supersedes": "2026-12-15-ru339-no-pacific"
+}
