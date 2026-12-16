@@ -86,3 +86,4 @@ http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS
 http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDIuanBn
 http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDMuanBn
 # 再試行（労働新聞の名前解決の失敗、2026-12-16）
+# 続き
