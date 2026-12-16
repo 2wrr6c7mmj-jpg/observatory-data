@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T06:48:26Z",
+ "generated_utc": "2026-12-16T09:32:57Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1437,6 +1437,22 @@
    ],
    "notices": [
     "aviation:P6288/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": null
+  },
+  {
+   "window_start_utc": "2026-12-26T10:00Z",
+   "window_end_utc": "2026-12-31T13:00Z",
+   "areas": [
+    [
+     30.259,
+     126.059
+    ]
+   ],
+   "notices": [
+    "aviation:P6392/26"
    ],
    "method": "none",
    "site": null,

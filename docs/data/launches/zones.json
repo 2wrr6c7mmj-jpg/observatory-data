@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T06:48:26Z",
+ "generated_utc": "2026-12-16T09:32:57Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,90 +9,6 @@
  },
  "launch_horizon_days": 7,
  "launches": [
-  {
-   "id": "ll2:987c220c-0e1f-41ed-95b4-5980efa8e907",
-   "basis": "ll2",
-   "name": "Kinetica 1 | Unknown Payload",
-   "rocket": "Kinetica 1",
-   "rocket_ja": "力箭1号",
-   "provider": "CAS Space",
-   "status": "Go",
-   "net_utc": "2026-12-16T03:15:00Z",
-   "window_start_utc": "2026-12-16T03:11:00Z",
-   "window_end_utc": "2026-12-16T04:26:00Z",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
-   "slug": "kinetica-1-unknown-payload",
-   "site": {
-    "name": "海陽（海上発射）",
-    "lat": 35.15,
-    "lon": 120.766667,
-    "country": "CN",
-    "inland": false,
-    "pad": "Yellow Sea (launch location 6)",
-    "method": "schedule"
-   },
-   "azimuth_deg": 136.1,
-   "inclination_deg": 55.5,
-   "estimated_window": {
-    "start_utc": "2026-12-14T04:00:00Z",
-    "end_utc": "2026-12-16T07:00:00Z"
-   },
-   "notice_state": "matched",
-   "notices": [
-    {
-     "key": "maritime:鲁航警1089/2026",
-     "id": "鲁航警1089/2026",
-     "dataset": "maritime",
-     "kind": "rocket",
-     "kind_ja": "ロケット打上げ",
-     "issuer": "中国（海事局）",
-     "country": "CN",
-     "start_utc": "2026-12-14T04:00:00Z",
-     "end_utc": "2026-12-16T07:00:00Z",
-     "slot_start_utc": "2026-12-14T04:00:00Z",
-     "slot_end_utc": "2026-12-16T07:00:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "also": [
-      "SD995/2026"
-     ],
-     "place": "pad",
-     "polygons": [
-      [
-       [
-        35.1502,
-        120.7722
-       ],
-       [
-        35.1095,
-        120.8702
-       ],
-       [
-        35.0702,
-        120.8222
-       ]
-      ]
-     ],
-     "circles": [
-      {
-       "kind": "circle",
-       "points": [
-        [
-         35.1502,
-         120.7722
-        ]
-       ],
-       "radius": 3000
-      }
-     ],
-     "text": "鲁航警1089/26，黄海，自12月14日1200时至16日1500时，“东方航天港”轮在日照水域进行海上火箭发射活动。安全管控区域一为以35-09.01N 120-46.33E为中心、半径3公里的圆形区域，安全管控区域二为35-09.01N 120-46.33E、35-06.57N 120-52.21E和35-04.21N 120-49.33E三点连线围成的区域。其他船舶禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c51feddb103941c4b311aa2aa09111c4.html",
-     "location": "黄海"
-    }
-   ]
-  },
   {
    "id": "ll2:71b49ac5-941f-4804-9943-e9346877914a",
    "basis": "ll2",
