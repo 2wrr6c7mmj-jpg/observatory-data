@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html>
+<head>
+	<title>KCNA | DPRK Missile Administration Conducts Ground Jet Test of Carbon Fiber Solid-fuel Engine</title>
+	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="keywords" content="조선중앙통신, KCNA, Photo, DPRK Missile Administration Conducts Ground Jet Test of Carbon Fiber Solid-fuel Engine">
+    <meta name="description" content="조선중앙통신, KCNA, Photo, DPRK Missile Administration Conducts Ground Jet Test of Carbon Fiber Solid-fuel Engine">
+    <meta name="robots" content="ALL">
+    <meta name="author" content="KCNA">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    
+	<link href="/images/favicon.png"									rel="shortcut icon"	type="image/x-icon" >
+    <link href="/plugins/bootstrap/css/bootstrap.min.css" 			rel="stylesheet" 	type="text/css">
+    <link href="/plugins/font-awesome/css/font-awesome.min.css" 		rel="stylesheet" 	type="text/css">
+    <link href="/plugins/owl-carousel/owl.carousel.min.css"			rel="stylesheet" 	type="text/css">
+    
+
+
+
+
+
+<link href="/css/gallery_detail.min.css" rel="stylesheet" 	type="text/css" >
+    <link href="/css/custom.min.css" 								rel="stylesheet" 	type="text/css" >
+</head>
+
+<body lang="en-us">
+    
+
+
+
+
+
+<header>
+	<div class="logo">
+		<a class="logo" href="/en">
+			<img src="/images/logo.png" alt="KCNA">
+		</a>
+		
+	</div>
+</header>
+    
+
+
+
+
+
+<main class="activity">
+	<div class="gallery">
+		<div class="slider">
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/3d3755d837f6dc968fa55dbecad26d2281dadbd91ee30f90171182da279b1fe3"  alt="DPRK Missile Administration Conducts Ground Jet Test of Carbon Fiber Solid-fuel Engine">
+					</div>
+				</div>
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/3d3755d837f6dc968fa55dbecad26d227fcb763b9158a39b95bce752c27e818f"  alt="DPRK Missile Administration Conducts Ground Jet Test of Carbon Fiber Solid-fuel Engine">
+					</div>
+				</div>
+			
+		</div>
+	</div>
+	
+	<a class="close_button" href="javascript:window.close();">
+		<i class="fa fa-power-off"></i>
+	</a>
+</main>
+    
+
+
+
+
+
+<footer>
+	<div class="copy-right col-md-12 col-sm-12" lang="ko">
+			조선중앙통신  Copyright © 2000-2026 by www.kcna.kp
+	</div>
+</footer>
+    <form action="/en/search" id="search_form" method="POST">
+		<input type="hidden" id="page_num_all" 		name="page_num_all" 	value="1">
+		<input type="hidden" id="cnt_per_page_all" 	name="cnt_per_page_all"	value="15">
+		<input type="hidden" id="keyword_all"		name="keyword_all">
+		<input type="hidden" name="_csrf" 			value="ejf97BuL5ENQcjQavvCtYlB9YGxoklOUfWqXOmAS5kyV2mKt6tA">
+	</form>
+    <script type="text/javascript" src="/plugins/jquery/jquery.min.js"></script>
+	<script type="text/javascript" src="/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="/plugins/owl-carousel/owl.carousel.min.js"></script>
+	<script type="text/javascript" src="/plugins/back-to-top.min.js"></script>
+	<script type="text/javascript" src="/js/custom.min.js"></script>
+	
+
+
+
+
+
+<script type="text/javascript" src="/js/gallery_detail.min.js"></script>
+</body>
+</html>

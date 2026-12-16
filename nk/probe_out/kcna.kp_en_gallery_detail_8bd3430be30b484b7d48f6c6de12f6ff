@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html>
+<head>
+	<title>KCNA | Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons</title>
+	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="keywords" content="조선중앙통신, KCNA, Photo, Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+    <meta name="description" content="조선중앙통신, KCNA, Photo, Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+    <meta name="robots" content="ALL">
+    <meta name="author" content="KCNA">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    
+	<link href="/images/favicon.png"									rel="shortcut icon"	type="image/x-icon" >
+    <link href="/plugins/bootstrap/css/bootstrap.min.css" 			rel="stylesheet" 	type="text/css">
+    <link href="/plugins/font-awesome/css/font-awesome.min.css" 		rel="stylesheet" 	type="text/css">
+    <link href="/plugins/owl-carousel/owl.carousel.min.css"			rel="stylesheet" 	type="text/css">
+    
+
+
+
+
+
+<link href="/css/gallery_detail.min.css" rel="stylesheet" 	type="text/css" >
+    <link href="/css/custom.min.css" 								rel="stylesheet" 	type="text/css" >
+</head>
+
+<body lang="en-us">
+    
+
+
+
+
+
+<header>
+	<div class="logo">
+		<a class="logo" href="/en">
+			<img src="/images/logo.png" alt="KCNA">
+		</a>
+		
+	</div>
+</header>
+    
+
+
+
+
+
+<main class="activity">
+	<div class="gallery">
+		<div class="slider">
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/c8ce8b5320831f04d1fa89423e000064df37e7667c40f6d37db130b1a7490a35"  alt="Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+					</div>
+				</div>
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/c8ce8b5320831f04d1fa89423e0000641b57b66695adf43a744f48be7b2c9cf7"  alt="Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+					</div>
+				</div>
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/c8ce8b5320831f04d1fa89423e000064962144ed6ff833ffe7cfe875729b131d"  alt="Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+					</div>
+				</div>
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/c8ce8b5320831f04d1fa89423e000064edb446ca7a2986c6d09c0b5a0e59213c"  alt="Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+					</div>
+				</div>
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/c8ce8b5320831f04d1fa89423e000064c12adbc2e6ff4d833ce26445d5513e2a"  alt="Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+					</div>
+				</div>
+			
+				<div class="item">
+					<div class="thumbnail-img">
+						<img class="img-responsive" src="/photo/c8ce8b5320831f04d1fa89423e000064f9dac1a44f225bad5a0f4189d4c3f693"  alt="Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons">
+					</div>
+				</div>
+			
+		</div>
+	</div>
+	
+	<a class="close_button" href="javascript:window.close();">
+		<i class="fa fa-power-off"></i>
+	</a>
+</main>
+    
+
+
+
+
+
+<footer>
+	<div class="copy-right col-md-12 col-sm-12" lang="ko">
+			조선중앙통신  Copyright © 2000-2026 by www.kcna.kp
+	</div>
+</footer>
+    <form action="/en/search" id="search_form" method="POST">
+		<input type="hidden" id="page_num_all" 		name="page_num_all" 	value="1">
+		<input type="hidden" id="cnt_per_page_all" 	name="cnt_per_page_all"	value="15">
+		<input type="hidden" id="keyword_all"		name="keyword_all">
+		<input type="hidden" name="_csrf" 			value="QLvxyLMK4ixKLEQe8CRhnd9ewZ280395WQ2LDvKw1HZ6FTr2ZnA">
+	</form>
+    <script type="text/javascript" src="/plugins/jquery/jquery.min.js"></script>
+	<script type="text/javascript" src="/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="/plugins/owl-carousel/owl.carousel.min.js"></script>
+	<script type="text/javascript" src="/plugins/back-to-top.min.js"></script>
+	<script type="text/javascript" src="/js/custom.min.js"></script>
+	
+
+
+
+
+
+<script type="text/javascript" src="/js/gallery_detail.min.js"></script>
+</body>
+</html>

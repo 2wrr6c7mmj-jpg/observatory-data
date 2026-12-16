@@ -142,5 +142,104 @@
   "content_type": "text/html;charset=UTF-8",
   "final_url": "http://kcna.kp/en/article/detail/9a1147f85ed12f40c0fb4f275f21c417",
   "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/gallery/detail/7324cbbaaf871b1b1e4e12bb2715db3c": {
+  "file": "kcna.kp_en_gallery_detail_7324cbbaaf871b1b1e4e12bb2715db3c",
+  "status": 200,
+  "bytes": 6248,
+  "sha256": "acd08f372fd34a946cb0ea1ed30dd754c075281a1c097c2c626354832777ca07",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/7324cbbaaf871b1b1e4e12bb2715db3c",
+  "fetched_utc": "2026-12-16T09:37Z"
+ },
+ "http://kcna.kp/en/gallery/detail/b9da3af64ec9312174a47bfa4d826993": {
+  "file": "kcna.kp_en_gallery_detail_b9da3af64ec9312174a47bfa4d826993",
+  "status": 200,
+  "bytes": 3897,
+  "sha256": "1cc7eab919a5c376a1085e334bbbe305c9f8437d06327bbf2ded0317716e11f6",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/b9da3af64ec9312174a47bfa4d826993",
+  "fetched_utc": "2026-12-16T09:37Z"
+ },
+ "http://kcna.kp/en/gallery/detail/7bd79afd1f94c934d8f316bcdf8be0ef": {
+  "file": "kcna.kp_en_gallery_detail_7bd79afd1f94c934d8f316bcdf8be0ef",
+  "status": 200,
+  "bytes": 3280,
+  "sha256": "0e5659248de172d37cdf4d73f743de7647924b937f4afc8c17d6f5030a8f4504",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/7bd79afd1f94c934d8f316bcdf8be0ef",
+  "fetched_utc": "2026-12-16T09:38Z"
+ },
+ "http://kcna.kp/en/gallery/detail/ed0ce138267e71eb6a4396a8f2e08199": {
+  "file": "kcna.kp_en_gallery_detail_ed0ce138267e71eb6a4396a8f2e08199",
+  "status": 200,
+  "bytes": 3254,
+  "sha256": "ec0bb99aa5f2bb03e86227656c70d2252f3176a4acad63ec8ac7f5f2075212d2",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/ed0ce138267e71eb6a4396a8f2e08199",
+  "fetched_utc": "2026-12-16T09:38Z"
+ },
+ "http://kcna.kp/en/gallery/detail/39dcac33bf91d84045e307be4e546587": {
+  "file": "kcna.kp_en_gallery_detail_39dcac33bf91d84045e307be4e546587",
+  "status": 200,
+  "bytes": 6360,
+  "sha256": "7cb47af9ddd318577f83020f9ebffa3638ec80c2bc14f4907b54250fdcd040ec",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/39dcac33bf91d84045e307be4e546587",
+  "fetched_utc": "2026-12-16T09:38Z"
+ },
+ "http://kcna.kp/en/gallery/detail/8bd3430be30b484b7d48f6c6de12f6ff": {
+  "file": "kcna.kp_en_gallery_detail_8bd3430be30b484b7d48f6c6de12f6ff",
+  "status": 200,
+  "bytes": 4518,
+  "sha256": "5676e2b84e15264eead6f9e021cf243a87da0d27416d84bb2a4c000eaa510bf0",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/8bd3430be30b484b7d48f6c6de12f6ff",
+  "fetched_utc": "2026-12-16T09:38Z"
+ },
+ "http://kcna.kp/en/gallery/detail/b2c7113346a46e3829b6af97d9df3c8c": {
+  "file": "kcna.kp_en_gallery_detail_b2c7113346a46e3829b6af97d9df3c8c",
+  "status": 200,
+  "bytes": 3424,
+  "sha256": "982c672253c92a4d6c5072f157ebcda5478ea6f400d1c19369bcc315b6230171",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/b2c7113346a46e3829b6af97d9df3c8c",
+  "fetched_utc": "2026-12-16T09:38Z"
+ },
+ "http://kcna.kp/en/gallery/detail/80e75d487c337f6485d4f25397130bb6": {
+  "file": "kcna.kp_en_gallery_detail_80e75d487c337f6485d4f25397130bb6",
+  "status": 200,
+  "bytes": 24648,
+  "sha256": "b480c95fae5d99373ba6dd837b34c4519b509dc0608ee2e8d4b410094a942b95",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/gallery/detail/80e75d487c337f6485d4f25397130bb6",
+  "fetched_utc": "2026-12-16T09:38Z"
+ },
+ "http://rodong.rep.kp/en/index.php?OUAyMDI0LTExLTAxLTAwMUAxQEBAMUA5MkAx": {
+  "file": "rodong.rep.kp_en_index.php_OUAyMDI0LTExLTAxLTAwMUAxQEBAMUA5MkAx",
+  "status": 200,
+  "bytes": 18022,
+  "sha256": "25929325ca7e637953a98e86376350f7a0644b6de5bab70f18c8f5ff25cc9c97",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://rodong.rep.kp/en/index.php?OUAyMDI0LTExLTAxLTAwMUAxQEBAMUA5MkAx",
+  "fetched_utc": "2026-12-16T09:39Z"
+ },
+ "http://www.rodong.rep.kp/en/index.php?OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ==": {
+  "file": "www.rodong.rep.kp_en_index.php_OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ__",
+  "status": 200,
+  "bytes": 16240,
+  "sha256": "ee62ba16363b466ec8bd024c7047965ee8aeaaee48230912be8396c12caacde8",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://www.rodong.rep.kp/en/index.php?OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ==",
+  "fetched_utc": "2026-12-16T09:39Z"
+ },
+ "http://www.rodong.rep.kp/en/index.php?OUAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OUAx": {
+  "file": "www.rodong.rep.kp_en_index.php_OUAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OUAx",
+  "status": 200,
+  "bytes": 12491,
+  "sha256": "a59c2684e0ee692b4606b20b2da5d01d9cd2359dac43d1494c481b36adc186f9",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://www.rodong.rep.kp/en/index.php?OUAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OUAx",
+  "fetched_utc": "2026-12-16T09:39Z"
  }
 }

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<META name="keywords" content="Rodong Sinmun,Rodong,Korea,North Korea,N.Korea,Democratic People's Republic of Korea,DPRK,PRK,Revolutionary Activities,Kim Jong Il,Kim Jong Un">
+	<META name="description" content="organ of the Central Committee of the Workers' Party of Korea,C.C.,WPK organ,WPK,C.C.,WPK newspaper">
+	<title>Rodong Sinmun</title>
+	<meta charset="utf-8">
+  	<meta name="robots" content="ALL">
+	<meta name="google" content="notranslate">
+  	<meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="360">
+	<link rel="stylesheet" href="css/HP43m.css?v=1.1.0" type="text/css"/>
+	<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css"/>
+	<link rel="stylesheet" href="css/jquery.ad-gallery.css" type="text/css">
+	<link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+	<link rel="stylesheet"  href="css/grid-listview.css" type="text/css">
+	<link rel="stylesheet"  href="css/jquery.mobile-1.3.2.min.css"> 
+	<script type="text/javascript" src="js/jquery-1.11.3.min.js"></script>
+	<script type="text/javascript" src="js/jquery.mobile-1.3.2.min.js"></script> 
+	<script type="text/javascript" src="js/function.js"></script>
+	<script type="text/javascript" src="js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="js/jquery.ad-gallery.js"></script>
+</head>
+<body id="myPage" data-spy="scroll" data-target=".navbar">
+<div data-role="page" id="phonePage">
+<div data-role="header" data-theme="d" data-position="fixed" class="container" style="padding-right:0px !important;padding-left:0px !important;" id="HeaderDIV2">	
+	<div id="mGoMark" data-direction="reverse"><a href="#" data-rel="back" data-iconpos="notext" data-shadow="false" class="ui-link-inherit"><i class="fa fa-arrow-circle-left"></i></a></div>
+	<div id="mViewHeaderMark" align="left"><a href="index.php?QEBAQEAx"><img src="images/rodong_view_mark.png" border=0 alt=""></a></div>
+	<div id="mNewsInfo">
+	<div id="article-homepage"></div>
+	<div id="article-date"></div></div>
+</div>
+<center>
+<script language="javascript">
+	$("#mHeaderMark img, #mFooterMark img, #mViewHeaderMark img").on("click", function(){
+		window.location="index.php?QEBAQEAx";
+	});
+	function checkChars(strValue) {
+		if (!strValue || strValue.match(/[\\\/\^\*\'\"\(\)\[\]\|\$\-<>;,&%+=?]/))
+			return false;
+		else
+			return true;
+	};
+	function onClickSearch() {
+		if (!checkChars($("#strSchKey").val()))	{
+			$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();return false;
+		} else {
+			$("#strSchKey").css("background-color", "#fff");
+		}
+		onSearch("");
+	};
+	function onClickSearch1() {
+		if (!checkChars($("#strSchKey1").val()))	{
+			$("#strSchKey1").css("background-color", "#ffe0e0");$("#strSchKey1").focus();return false;
+		} else {
+			$("#strSchKey1").css("background-color", "#fff");
+		}
+		onSearch1("");
+	};
+	function onSearch() {
+		jQuery.ajax({type:"POST", dataType:"html",
+			url:"index.php?NUBAQEBAMQ==",
+			data:"strSchKey=" + $("#strSchKey").val(),
+			complete:function(jqXHR, status, responseText) {
+				if (jqXHR.responseText.length > 0) {
+					window.location = "index.php?" + jqXHR.responseText;
+				} else {
+					$("#strSchKey").val("");$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();
+				}
+			}
+		});
+	};
+	function onSearch1() {
+		jQuery.ajax({type:"POST", dataType:"html",
+			url:"index.php?NUBAQEBAMQ==",
+			data:"strSchKey=" + $("#strSchKey1").val(),
+			complete:function(jqXHR, status, responseText) {
+				if (jqXHR.responseText.length > 0) {
+					window.location = "index.php?" + jqXHR.responseText;
+				} else {
+					$("#strSchKey1").val("");$("#strSchKey1").css("background-color", "#ffe0e0");$("#strSchKey1").focus();
+				}
+			}
+		});
+	};
+	function onSelCalendar(){
+		window.location="index.php?MTFAQEBAQDE=";
+	};
+	function his(v_strNewsID){
+		$.ajax({ 
+		   type: "GET", 
+		   url: "index.php?N0A=", 
+		   data: "NewsID="+v_strNewsID, 
+		   complete:function(jqXHR, status, responseText) {
+		     
+		   } 
+		});
+	};
+	$(window).on("orientationchange",function(event){
+		window.location.reload();
+	});
+	$(document).bind("mobileinit", function(){
+ 		$.mobile.orientationChangeEnabled = false;
+	});	
+</script><div data-role="content" class="container ui-content" style="padding: 5px;" align="center" id="news_view">
+<div id="gallery" class="ad-gallery">
+      <div class="ad-image-wrapper">
+      </div>
+      <div class="ad-desc" align="center"></div>
+      <div class="ad-controls" align="center">
+      </div>
+      <div class="ad-nav" style="display:none;">
+        <div class="ad-thumbs" style="display:none;">
+          <ul class="ad-thumb-list" style="display:none;">
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDEuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDEuanBn" class="image0" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDIuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDIuanBn" class="image1" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDMuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDMuanBn" class="image2" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDQuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDQuanBn" class="image3" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDUuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDUuanBn" class="image4" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDYuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDYuanBn" class="image5" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDcuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDcuanBn" class="image6" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDguanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDguanBn" class="image7" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDkuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDkuanBn" class="image8" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTAuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTAuanBn" class="image9" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTEuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTEuanBn" class="image10" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTIuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTIuanBn" class="image11" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTMuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTMuanBn" class="image12" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTQuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTQuanBn" class="image13" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTUuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTUuanBn" class="image14" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTYuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTYuanBn" class="image15" height="40px" title="" alt="">
+              </a>
+            </li>
+           <li>
+              <a rel="external" href="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTcuanBn">
+                <img src="index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMTcuanBn" class="image16" height="40px" title="" alt="">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+<br><br><div class="goList" style="padding-bottom:15px;"><a rel="external" href="index.php?MUBAMUA3QEAx">Go List <i class="fa fa-hand-o-right"></i></a></div></div>
+<style type="text/css">
+	.ui-bar-c{border: none !important;}
+</style>
+<script type="text/javascript">
+	var iThemeID = 1;
+	$(function() {
+	    var galleries = $('.ad-gallery').adGallery();
+	    if(galleries){
+	    	galleries[0].settings.effect = 'fade';
+		}
+		    	$("#article-homepage").html('Apr. 3, 2024 Wednesday ');
+		$("#article-date").html('<a rel="external" href="index.php?OEAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTc=="><button type="button" id="btnGallery" class="btn btn-primary" title="News"><i class="fa fa-file-text-o" title="News"></i></button></a>');   	
+    });
+		var iType = 3;
+	var strPreParam = 'OEBAMUBAQDFAMjE2';
+	var strNextParam = ''; 
+	$(".TextP, .NewsDetail, .TitleP, .SubTitleP, p").on( "swipeleft", function() {
+		if(strNextParam)
+			window.location = "index.php?" + strNextParam;
+	});
+	$(".TextP, .NewsDetail, .TitleP, .SubTitleP, p").on( "swiperight", function() {
+		if(strPreParam)
+			window.location = "index.php?" + strPreParam;
+	}); 
+    function jsImgResize(){
+		var objImg = $(".ad-image img");
+		var ratio = objImg.width() / objImg.height();
+	    var imgH = Math.floor(objImg.height());
+	    var imgW = Math.floor(objImg.width());
+	    var conW = 0, conH = 0;
+	    conW = $("#news_view").width()-10;	    
+	    if(conW > 0){
+			conH = Math.floor(conW / ratio);
+			imgW = conW;
+	  	    imgH = conH;
+			if(imgH > conH) {
+		        var ratio = imgW / imgH;
+		        imgH = conH;
+		        imgW = Math.floor(conH * ratio);
+		    };
+		    if(imgW > conW) {
+		  	    var ratio = imgH / imgW;
+		  	    imgW = conW;
+		  	    imgH = Math.floor(conW * ratio);
+		  	};
+		  	if(imgH > imgW){
+		  		var ratio = imgH / imgW;
+		  		imgH = imgH - 180;
+		  		imgW = Math.floor(imgH / ratio);
+		  	}	  	
+		    objImg.css({width:imgW,height:imgH}); 
+			$(".ad-image-wrapper").width(imgW);
+			$(".ad-image").width(imgW);
+			$(".ad-controls").width(imgW);
+			$(".ad-nav").width(imgW);
+			$(".ad-thumbs").width(imgW);
+		}
+	}; 
+	if(window.outerWidth > window.outerHeight){
+    	jsImgResize();
+    };
+</script>	
+</center>
+<div data-role="footer" data-position="fixed" data-theme="d" class="ArticleFooterCopy" align="center" style="color: white;" id="HooterDIV2"><div style="float:left; width:60%; line-height:1.2;">Copyright @ 2026 by The Rodong Sinmun. <br>All rights reserved.</div><div id="mDomainMark"><img src="images/page_bottom_mark.png" border=0 alt=""></div>
+</div>
+<script type="text/javascript">
+	var EventUtil = {
+		addHandler: function(element, type, handler){
+			if (element.addEventListener){
+				element.addEventListener(type, handler, false);
+			} else if (element.attachEvent){
+				element.attachEvent("on" + type, handler);
+			} else {
+				element["on" + type] = handler;
+			}
+		},
+		
+		getEvent: function(event){
+			return event ? event : window.event;
+		},
+		
+		getTarget: function(event){
+			return event.target || event.srcElement;
+		},
+		
+		preventDefault: function(event){
+			if (event.preventDefault){
+				event.preventDefault();
+			} else {
+				event.returnValue = false;
+			}
+		},
+		
+		removeHandler: function(element, type, handler){
+			if (element.removeEventListener){
+				element.removeEventListener(type, handler, false);
+			} else if (element.detachEvent){
+				element.detachEvent("on" + type, handler);
+			} else {
+				element["on" + type] = null;
+			}
+		},
+		stopPropagation: function(event){
+			if (event.stopPropagation){
+				event.stopPropagation();
+			} else {
+				event.cancelBubble = true;
+			}
+		}
+	};
+    
+    	var initialize = function() {
+			$("#home-content, #m_revo_listview, #m_NewsList, #m_dayList, #media-content").css({"padding-top":$(".navbar").height()-$("#HeaderDIV1").height()+3});
+    		var objImg = $(".ui-desc").find("img");	
+			for (var i = 0; i < objImg.length; i++) {
+				var computedStyle = document.defaultView.getComputedStyle(objImg[i], null);
+				var oPhoH = computedStyle.height;
+				var oPhoHNum = oPhoH.replace("px", "") * 1;
+				var oPhoW = computedStyle.width;
+				var oPhoWNum = oPhoW.replace("px", "") * 1;
+				var objSpecPhotoCon = $(objImg[i]).parent().get(0);
+				if(objSpecPhotoCon.className != 'ui-desc'){
+					objSpecPhotoCon = $(objSpecPhotoCon).parent().get(0);
+				}
+				computedStyle = document.defaultView.getComputedStyle(objSpecPhotoCon, null);
+				var conH = computedStyle.height;
+				var conHNum = conH.replace("px", "") * 1;
+				var conW = computedStyle.width;
+				var conWNum = conW.replace("px", "") * 1;	
+				if(oPhoHNum > conHNum) {
+					var ratio = oPhoWNum / oPhoHNum;
+					oPhoHNum = conHNum;
+					oPhoWNum = Math.floor(conHNum * ratio);
+				};
+				if(oPhoWNum > conWNum) {
+					var ratio = oPhoHNum / oPhoWNum;
+					oPhoWNum = conWNum;
+					oPhoHNum = Math.floor(conWNum * ratio);
+				};	   
+				topY = Math.floor(( conHNum - oPhoHNum ) / 2 );
+				leftX = Math.floor(( conWNum - oPhoWNum ) / 2 );	
+				$(objImg[i]).css({ width:Math.round(oPhoWNum), height:Math.round(oPhoHNum)-2, top: topY});
+			}
+		};
+	
+    EventUtil.addHandler(window, "load", initialize);
+    EventUtil.addHandler(window, "resize", initialize);
+    EventUtil.addHandler(window, "orientationchange", initialize);
+</script>
+</body>
+</html>
