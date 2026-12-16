@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T13:31:30Z",
+ "generated_utc": "2026-12-16T15:28:21Z",
  "snapshot": "snapshot-b17b2d7edb6c32ce.json",
  "items": [
   {
@@ -1476,79 +1476,6 @@
    },
    "launch": {
     "notice_key": "aviation:P6287/26",
-    "event_index": null
-   }
-  },
-  {
-   "key": "aviation:Z0948/26",
-   "id": "Z0948/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QWMLW",
-   "category": "launch",
-   "categories": [
-    "launch",
-    "firing"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "launch",
-     "rule": "missile",
-     "matched": "MISSILE"
-    },
-    {
-     "by": "q-code",
-     "category": "firing",
-     "rule": "Q-WM",
-     "matched": "QWMLW"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-16T07:53:00Z",
-    "end_utc": "2026-12-16T15:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "point",
-      "points": [
-       [
-        35.5833,
-        127
-       ]
-      ],
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "Z0948/26 NOTAMN  \r\nQ)RKRR/QWMLW/IV/BO/W/000/999/3535N12700E999\r\nA)RKRR B)2612160753 C)2612161500\r\nE)MISSILE LAUNCHED FROM NORTH KOREA \r\nIN THE INTEREST OF AVIATION SAFETY, WI INCHEON FIR ALL ACFT ARE\r\nSTRONGLY ADVISED TO KEEP LISTENING TO THE FREQUENCY AND FOLLOW THE\r\nINSTRUCTION OF ATC"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Z0948/26",
-    "snapshot": "snapshot-b17b2d7edb6c32ce.json"
-   },
-   "launch": {
-    "notice_key": "aviation:Z0948/26",
     "event_index": null
    }
   },
@@ -51076,84 +51003,6 @@
    "launch": null
   },
   {
-   "key": "aviation:P6265/26",
-   "id": "P6265/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "U.S. MIL ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-14T21:00:00Z",
-    "end_utc": "2026-12-16T15:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "2100/1500"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        25.7397,
-        130.5003
-       ],
-       [
-        25.4375,
-        131.6978
-       ],
-       [
-        24.3875,
-        130.7978
-       ],
-       [
-        24.9872,
-        129.9164
-       ],
-       [
-        25.7397,
-        130.5003
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6265/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/055/200/2513N13048E052\r\nA)RJJJ B)2612142100 C)2612161500\r\nD)2100/1500\r\nE)MULTIPLE U.S. MIL ACT WILL BE CONDUCTED WI FUKUOKA FIR AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n254423N1303001E - 252615N1314152E - 242315N1304752E - 245914N1295459E\r\n- 254423N1303001E \r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nRMK: MISSION NAME : SHOOTER 2\r\nF)FL055 G)FL200"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6265/26",
-    "snapshot": "snapshot-b17b2d7edb6c32ce.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:U4738/26",
    "id": "U4738/26",
    "dataset": "aviation",
@@ -80658,7 +80507,7 @@
     "start_utc": "2026-12-16T15:00:00Z",
     "end_utc": "2026-12-18T14:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
