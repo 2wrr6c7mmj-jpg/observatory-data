@@ -23,7 +23,7 @@
   "published": "発表の本文に書かれた値",
   "figure": "発表の図から読み取った値",
   "computed": "ほかの値から計算した値",
-  "provisional": "仮の値",
+  "provisional": "推定の値。方法と母数は qual に書く：飛距離＝同じ弾種の実績の中央値（推定でない値が 3 発以上ある弾種だけ）か、通常の軌道なら最高高度×（飛距離÷最高高度の中央値）。最高高度＝飛距離÷同じ比（変則軌道は 50 km まで）。方位＝本文の方向の語。推定から計算した落下点も provisional。失敗した発と衛星打上げは推定しない。物差しの値は status.json の estimates.rules",
   "cns": "CNS North Korea Missile Test Database の値（防衛省の発表に無い値を、出典を明記して補ったもの）"
  },
  "id_basis": {

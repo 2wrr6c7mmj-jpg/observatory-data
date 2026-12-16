@@ -122,5 +122,60 @@ class TestPublished(unittest.TestCase):
             self.assertIn(e["source"], ("mod", "cns"))
 
 
+def row(missile="kn-25", rng=None, apo=None, irregular=None, outcome=None, kind="ballistic", direction=None, bearing=None):
+    return {"missile": {"key": missile, "id_basis": "cns"}, "kind": kind, "outcome": outcome, "irregular": irregular,
+            "direction_text": direction, "site": {"lat": 39.0, "lon": 125.0},
+            "bearing_deg": {"v": bearing, "basis": "cns" if bearing is not None else None},
+            "range_km": {"v": rng, "basis": "published" if rng else None, "qual": None},
+            "apogee_km": {"v": apo, "basis": "published" if apo else None, "qual": None},
+            "impact": {"lat": None, "lon": None, "basis": None}}
+
+
+class TestEstimate(unittest.TestCase):
+    def rules(self):
+        known = [row(rng=r, apo=a) for r, a in ((350, 90), (400, 100), (300, 75), (380, 95))]
+        known += [row("scud-c", 500, 120), row("scud-c", 480, None)]
+        return B.estimate_rules(known)
+
+    def test_rules_need_three_samples(self):
+        r = self.rules()
+        self.assertEqual(r["range_by_missile"]["kn-25"], (365.0, 4))
+        self.assertNotIn("scud-c", r["range_by_missile"])
+        self.assertEqual(r["range_per_apogee"][1], 5)
+
+    def test_range_from_missile_median(self):
+        x = row(bearing=90)
+        B.estimate(x, self.rules())
+        self.assertEqual(x["range_km"]["v"], 365)
+        self.assertEqual(x["range_km"]["basis"], "provisional")
+        self.assertIn("n=4", x["range_km"]["qual"])
+        B.add_impact(x)
+        self.assertEqual(x["impact"]["basis"], "provisional")
+
+    def test_range_from_apogee_only_for_normal_trajectory(self):
+        x = row(missile="new", apo=100, bearing=90)
+        B.estimate(x, self.rules())
+        self.assertEqual(x["range_km"]["basis"], "provisional")
+        y = row(missile="new", apo=50, irregular=True, bearing=90)
+        B.estimate(y, self.rules())
+        self.assertIsNone(y["range_km"]["v"])
+
+    def test_failure_and_satellite_not_estimated(self):
+        for x in (row(outcome="failure"), row(kind="slv")):
+            B.estimate(x, self.rules())
+            self.assertIsNone(x["range_km"]["v"])
+
+    def test_bearing_from_direction_text(self):
+        x = row(rng=300, direction="北東方向")
+        B.estimate(x, self.rules())
+        self.assertEqual(x["bearing_deg"], {"v": 45, "basis": "provisional"})
+
+    def test_published_values_untouched(self):
+        x = row(rng=300, apo=60, bearing=80)
+        B.estimate(x, self.rules())
+        self.assertEqual((x["range_km"]["basis"], x["apogee_km"]["basis"], x["bearing_deg"]["basis"]),
+                         ("published", "published", "cns"))
+
+
 if __name__ == "__main__":
     unittest.main()

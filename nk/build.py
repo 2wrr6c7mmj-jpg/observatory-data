@@ -160,7 +160,58 @@ def add_impact(row: dict) -> None:
     s, b, rng = row["site"], row["bearing_deg"]["v"], row["range_km"]["v"]
     if row["impact"]["lat"] is None and s["lat"] is not None and b is not None and rng:
         lon, lat = impact_point([s["lon"], s["lat"]], b, rng)
-        row["impact"].update({"lat": lat, "lon": lon, "basis": "computed"})
+        # 推定の値（provisional）から計算した落下点は、それ自体も推定
+        guess = "provisional" in (row["bearing_deg"]["basis"], row["range_km"]["basis"])
+        row["impact"].update({"lat": lat, "lon": lon, "basis": "provisional" if guess else "computed"})
+
+
+# ------------------------------------------------------------------ 推定（所有者の了解、2026-12-16）
+DIRECTION_DEG = {"北": 0, "北北東": 22.5, "北東": 45, "東北東": 67.5, "東": 90, "東南東": 112.5, "南東": 135,
+                 "南南東": 157.5, "南": 180, "南南西": 202.5, "南西": 225, "西南西": 247.5, "西": 270,
+                 "西北西": 292.5, "北西": 315, "北北西": 337.5}
+MIN_SAMPLES = 3
+
+
+def estimate_rules(launches: list[dict]) -> dict:
+    """推定の物差しを、推定でない値から作る：弾種ごとの飛距離の中央値と、通常の軌道の「飛距離÷最高高度」の中央値。"""
+    by_missile = collections.defaultdict(list)
+    ratios = []
+    for r in launches:
+        rng, apo = r["range_km"], r["apogee_km"]
+        if rng["v"] and rng["basis"] != "provisional" and r["outcome"] != "failure" and r["missile"]["key"]:
+            by_missile[r["missile"]["key"]].append(rng["v"])
+        if (rng["v"] and apo["v"] and "provisional" not in (rng["basis"], apo["basis"])
+                and not r["irregular"]):
+            ratios.append(rng["v"] / apo["v"])
+    return {"range_by_missile": {k: (statistics.median(v), len(v)) for k, v in by_missile.items()
+                                 if len(v) >= MIN_SAMPLES},
+            "range_per_apogee": (round(statistics.median(ratios), 1), len(ratios)) if ratios else None}
+
+
+def estimate(row: dict, rules: dict) -> None:
+    """欠けた値を推定で埋める（出どころ provisional、qual に方法と母数）。失敗した発と衛星打上げは推定しない。"""
+    if row["outcome"] == "failure" or row["kind"] == "slv":
+        return
+    if row["bearing_deg"]["v"] is None and row["site"]["lat"] is not None:
+        d = (row["direction_text"] or "").replace("方向", "")
+        if d in DIRECTION_DEG:
+            row["bearing_deg"] = {"v": DIRECTION_DEG[d], "basis": "provisional"}
+    rng, apo = row["range_km"], row["apogee_km"]
+    ratio = rules["range_per_apogee"]
+    if rng["v"] is None:
+        med = rules["range_by_missile"].get(row["missile"]["key"] or "")
+        if med:
+            row["range_km"] = {"v": round(med[0]), "basis": "provisional", "qual": f"弾種の実績の中央値（n={med[1]}）"}
+        elif apo["v"] and not row["irregular"] and ratio:
+            row["range_km"] = {"v": round(apo["v"] * ratio[0]), "basis": "provisional",
+                               "qual": f"最高高度×{ratio[0]}（通常の軌道の中央値、n={ratio[1]}）"}
+    if apo["v"] is None and row["range_km"]["v"] and ratio:
+        if row["irregular"]:
+            row["apogee_km"] = {"v": min(50, round(row["range_km"]["v"] / ratio[0])), "basis": "provisional",
+                                "qual": "変則軌道の仮の高さ（50 km まで）"}
+        else:
+            row["apogee_km"] = {"v": round(row["range_km"]["v"] / ratio[0]), "basis": "provisional",
+                                "qual": f"飛距離÷{ratio[0]}（通常の軌道の中央値、n={ratio[1]}）"}
 
 
 def cns_row(c: dict, eid: str, seq: int, sites: dict) -> dict:
@@ -234,10 +285,18 @@ def build(parsed: list[dict], cns: list[dict], sites: dict) -> dict:
             cross.append({"date": day, "status": "CNS のみ", "mod": None,
                           "cns": {"date": day, "shots": len(cs)}, "diffs": []})
 
+    rules = estimate_rules(launches)
+    for r in launches:
+        estimate(r, rules)
+        add_impact(r)
+
     events.sort(key=lambda e: e["id"])
     launches.sort(key=lambda r: (r["event"], r["seq"]))
     cross.sort(key=lambda x: x["date"])
-    return {"events": events, "launches": launches, "crosscheck": cross, "month_only": month_only}
+    return {"events": events, "launches": launches, "crosscheck": cross, "month_only": month_only,
+            "rules": {"range_by_missile": {k: {"median_km": v[0], "n": v[1]} for k, v in rules["range_by_missile"].items()},
+                      "range_per_apogee": ({"ratio": rules["range_per_apogee"][0], "n": rules["range_per_apogee"][1]}
+                                           if rules["range_per_apogee"] else None)}}
 
 
 def _compare(e: dict, rows: list[dict], cday: str | None, cs: list[dict]) -> dict:
@@ -337,6 +396,13 @@ def main() -> int:
         "events_by_source": dict(collections.Counter(e["source"] for e in data["events"])),
         "crosscheck": dict(st),
         "cns_month_only": {"count": len(data["month_only"]), "months": sorted(set(data["month_only"]))},
+        "estimates": {
+            "range_km": sum(1 for r in data["launches"] if r["range_km"]["basis"] == "provisional"),
+            "apogee_km": sum(1 for r in data["launches"] if r["apogee_km"]["basis"] == "provisional"),
+            "bearing_deg": sum(1 for r in data["launches"] if r["bearing_deg"]["basis"] == "provisional"),
+            "impact": dict(collections.Counter(r["impact"]["basis"] or "なし" for r in data["launches"])),
+            "rules": data["rules"],
+        },
     })
     print(f"回 {len(data['events'])}・発 {len(data['launches'])}・突き合わせ {dict(st)}")
     return 0
