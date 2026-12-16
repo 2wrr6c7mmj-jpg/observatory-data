@@ -22,7 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Commons survey (probe/nk-images only)
+        continue-on-error: true
+        run: python -m nk.probe_commons --spec nk/probe_commons.json --out nk/probe_out/commons.json
       - name: Fetch the pages listed in nk/probe_urls.txt (once each)
+        continue-on-error: true
         run: python -m nk.probe_fetch --urls nk/probe_urls.txt --out nk/probe_out
       - name: Commit to this probe branch only
         if: always()

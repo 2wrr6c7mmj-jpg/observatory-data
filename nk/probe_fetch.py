@@ -40,7 +40,9 @@ from collectors import polite
 UA = "observatory-data/1 (+https://github.com/2wrr6c7mmj-jpg/observatory-data)"
 # 防衛省の古い発表は国立国会図書館の保存（WARP）に移っているが、取りに行かない（所有者の決定、2026-12-16）。
 # その年は CNS の記録から出典を明記して補う。
-ALLOWED_HOSTS = ("www.mod.go.jp",)
+ALLOWED_HOSTS = ("www.mod.go.jp", "kcna.kp", "www.kcna.kp", "rodong.rep.kp", "www.rodong.rep.kp")
+# probe/nk-images 枝だけ：北朝鮮の国営媒体は http で配っている
+HTTP_OK = ("kcna.kp", "www.kcna.kp", "rodong.rep.kp", "www.rodong.rep.kp")
 SLEEP_SECONDS = 5
 MAX_URLS = 40
 
@@ -59,7 +61,8 @@ def read_urls(text: str) -> list[str]:
 
 def file_name(url: str) -> str:
     """置くファイルの名前。パスの / を _ に変える（例：j_press_news_2026_12_10d.html）。"""
-    path = urlsplit(url).path.strip("/")
+    sp = urlsplit(url)
+    path = (sp.netloc + "/" + sp.path.strip("/") + ("_" + sp.query if sp.query else "")).strip("/")
     name = re.sub(r"[^A-Za-z0-9._-]", "_", path.replace("/", "_")) or "index"
     return name
 
@@ -110,7 +113,7 @@ def run(urls: list[str], out: Path, getter=None, sleep=time.sleep,
         if url in index:
             continue
         parts = urlsplit(url)
-        if parts.scheme != "https" or parts.netloc not in ALLOWED_HOSTS:
+        if parts.netloc not in ALLOWED_HOSTS or not (parts.scheme == "https" or (parts.scheme == "http" and parts.netloc in HTTP_OK)):
             _note("error", "nk-probe", f"{url}: 対象のホストではない")
             code = 1
             continue
