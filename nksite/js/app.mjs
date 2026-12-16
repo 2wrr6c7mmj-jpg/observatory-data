@@ -2,15 +2,15 @@
 import { MissileMap } from './map.mjs';
 import { dirName } from './geo.mjs';
 import {
-  v, basisOf, BASIS_LABEL, launchGeom, filterLaunches, shotsByYear, recentEvents, siteHabit, yearOf,
+  v, basisOf, BASIS_LABEL, launchGeom, filterLaunches, recentEvents, siteHabit, yearOf,
   outcomeOf, OUTCOME_LABEL, EMPTY_FILTER, fmtRange, lo, hi, fallText, drawable, PEAK_WIDTH,
 } from './data.mjs';
 import { intervalStats, nextWindow, todayJst } from './stats.mjs';
 import { hBars, windowRuler, profile, rangePos, esc } from './charts.mjs';
 import { parseHash } from './route.mjs';
 import {
-  YEAR_PRESETS, applyYearPreset, yearPresetOf, filterParts, isEmptyFilter, eventsFor, hourStats, WEEKDAYS, weekdayCounts,
-  siteHabits, salvoGaps, shotsPerEvent, followUps,
+  YEAR_PRESETS, applyYearPreset, yearPresetOf, filterParts, isEmptyFilter, WEEKDAYS,
+  SITE_MIN_EVENTS, trendsData, yearBars,
 } from './habits.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
@@ -130,7 +130,10 @@ function setupFilters() {
   $('filters').addEventListener('submit', (e) => e.preventDefault());
   const tg = $('filter-toggle');
   $('filters').dataset.open = 'false';
-  tg.addEventListener('click', () => { const o = $('filters').dataset.open !== 'true'; $('filters').dataset.open = String(o); tg.setAttribute('aria-expanded', String(o)); });
+  const openFilters = (o) => { $('filters').dataset.open = String(o); tg.setAttribute('aria-expanded', String(o)); };
+  tg.addEventListener('click', () => openFilters($('filters').dataset.open !== 'true'));
+  // スマホ：条件の欄を閉じて地図へ移る
+  $('f-go').addEventListener('click', () => { openFilters(false); $('v-map').querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   syncFilterInputs();
 }
 function syncFilterInputs() {
@@ -261,15 +264,22 @@ function renderCard(l) {
   if ($('c-next')) $('c-next').onclick = () => go(1);
 }
 
+// 年の棒：期間の外は薄く、年の一部だけが期間に入る年は、入る発を濃く・外の発を薄く重ねる
+const yearClass = (y) => (y.state === 'in' ? '' : y.state);
+const yearLabel = (y) => `${y.year} 年 ${y.shots} 発${y.state === 'part' ? `（期間内 ${y.inShots} 発）` : ''}`;
+function yearBar(y, max, H) {
+  const h = y.shots ? Math.max(2, Math.round(y.shots / max * H)) : 0;
+  const inner = y.state === 'part' && y.shots ? `<i style="height:${Math.round(y.inShots / y.shots * 100)}%"></i>` : '';
+  return `<span class="b" style="height:${h}px">${inner}</span>`;
+}
+
 function renderTimeline() {
-  const F = filterLaunches(S.L, S.f, { ignoreYear: true });
-  const ys = shotsByYear(F, S.years[0], S.years[1]);
+  const ys = yearBars(S.L, S.f, S.years[0], S.years[1]);
   const max = Math.max(1, ...ys.map((y) => y.shots));
   const one = S.f.y0 != null && S.f.y0 === S.f.y1 ? S.f.y0 : null;
   $('tl-note').textContent = one ? `${one} 年に絞り込み中（もう一度押すと戻す）` : '年を押すとその年に絞る';
   $('bars').innerHTML = ys.map((y) => {
-    const inR = (S.f.y0 == null || y.year >= S.f.y0) && (S.f.y1 == null || y.year <= S.f.y1) && (!S.f.d0 || y.year >= +S.f.d0.slice(0, 4));
-    return `<button type="button" data-y="${y.year}" aria-pressed="${one === y.year}" class="${inR ? '' : 'off'}" aria-label="${y.year} 年 ${y.shots} 発"><span class="c">${y.shots || ''}</span><span class="b" style="height:${y.shots ? Math.max(2, Math.round(y.shots / max * 56)) : 0}px"></span><span class="y">${String(y.year).slice(2)}</span></button>`;
+    return `<button type="button" data-y="${y.year}" aria-pressed="${one === y.year}" class="${yearClass(y)}" aria-label="${yearLabel(y)}"><span class="c">${y.shots || ''}</span>${yearBar(y, max, 56)}<span class="y">${String(y.year).slice(2)}</span></button>`;
   }).join('');
   $('bars').onclick = (e) => {
     const b = e.target.closest('button[data-y]'); if (!b) return;
@@ -299,20 +309,19 @@ function siteRowHtml(r) {
 }
 function renderTrends() {
   const st = S.stats, el = $('v-trends');
-  const F = filterLaunches(S.L, S.f), EV = eventsFor(S.E, S.L, S.f);
+  // 時刻・曜日・発射地・続けて撃つ傾向は、どれも絞り込みを当てた発と回から数える
+  const T = trendsData(S.L, S.E, S.f);
+  const { F, EV } = T;
   const parts = filterParts(S.f, filterNames);
-  // 時刻と曜日
-  const hs = hourStats(F), pk = hs.peak;
+  const hs = T.hours, pk = hs.peak;
   const hot = (i) => hs.n && ((i - pk.start + 24) % 24) < PEAK_WIDTH;
-  const wk = weekdayCounts(EV), wmax = Math.max(...wk);
-  // 発射地ごとの癖
-  const rows = siteHabits(F, { minEvents: 5 });
-  // 続けて撃つ傾向
-  const sg = salvoGaps(F), sp = shotsPerEvent(EV), fu = followUps(EV, 3);
+  const wk = T.weekdays, wmax = Math.max(...wk);
+  const rows = T.sites;
+  const sg = T.salvo, sp = T.shots, fu = T.follow;
   // 年ごと（地図の年ごとの数と同じ数え方）
-  const ys = shotsByYear(filterLaunches(S.L, S.f, { ignoreYear: true }), S.years[0], S.years[1]);
+  const ys = yearBars(S.L, S.f, S.years[0], S.years[1]);
   const ymax = Math.max(1, ...ys.map((y) => y.shots));
-  const inR = (y) => (S.f.y0 == null || y >= S.f.y0) && (S.f.y1 == null || y <= S.f.y1) && (!S.f.d0 || y >= +S.f.d0.slice(0, 4));
+  const part = ys.find((y) => y.state === 'part');
   // 次の発射の予想（すべての回の間隔から）
   const evs = S.E.slice().sort((a, b) => (a.id < b.id ? -1 : 1)), last = evs[evs.length - 1];
   const lastL = S.byId[last.launches[0]];
@@ -328,23 +337,23 @@ function renderTrends() {
     <section class="sec pk t-hour"><div class="sh">HOUR // 発射の時刻（日本時間）</div>
       <p class="lead">${hs.n ? `時刻の分かる ${hs.n} 発のうち <b>${pk.n} 発（${pct(pk.share)}）</b>が ${pad(pk.start)}〜${pad(pk.end)} 時台。` : '時刻の分かる発がない。'}</p>
       ${hBars(hs.counts.map((n, i) => ({ label: pad(i), n })), { hot, label: '時刻ごとの発数（日本時間、0〜23 時）' })}
-      <p class="note">時刻の記載が無い ${hs.missing} 発${hs.prov ? `と推定の ${hs.prov} 発` : ''}は数えない。差し色は最も多い ${PEAK_WIDTH} 時間。</p></section>
+      <p class="note">${[hs.missing ? `時刻の記載が無い ${hs.missing} 発` : '', hs.prov ? `推定の時刻の ${hs.prov} 発` : ''].filter(Boolean).join('と')}${hs.missing || hs.prov ? 'は数えない。' : ''}差し色は最も多い ${PEAK_WIDTH} 時間。</p></section>
     <section class="sec t-week"><div class="sh">WEEKDAY // 曜日（日本時間）</div>
       <p class="lead">${EV.length} 回のうち最多は<b>${esc(wk.map((n, i) => (n === wmax ? WEEKDAYS[i] + '曜' : null)).filter(Boolean).join('・'))}</b>（${wmax} 回）。</p>
       ${hBars(wk.map((n, i) => ({ label: WEEKDAYS[i], n })), { hot: (i) => wk[i] === wmax && wmax > 0, label: '曜日ごとの回数' })}
       <div class="sh" style="margin-top:22px">SALVO // 続けて撃つ傾向</div>
       <dl class="kv">
-        <dt>1 発目から 2 発目まで</dt><dd>${sg.n ? `中央値 <b>${nf(sg.median)} 分</b><small>範囲 ${sg.min}〜${sg.max} 分・両方の時刻が分かる ${sg.n} 回</small>` : '<span class="muted">時刻の分かる回がない</span>'}</dd>
-        <dt>1 回の発数</dt><dd>1 発 <b>${sp1(sp.one)}</b>・2 発 <b>${sp1(sp.two)}</b>・3 発以上 <b>${sp1(sp.more)}</b><small>${sp.n} 回。発数が数字で出ていない ${sp.open} 回を含む</small></dd>
+        <dt>1 発目から 2 発目まで</dt><dd>${sg.n ? `中央値 <b>${nf(sg.median)} 分</b><small>中ほど半分は ${nf(sg.q1)}〜${nf(sg.q3)} 分・2 発の時刻が分かる ${sg.n} 回${sg.same ? `（2 発に同じ時刻が付いた ${sg.same} 回を除く）` : ''}</small>` : `<span class="muted">2 発の時刻が分かる回がない</span>${sg.same ? `<small>2 発に同じ時刻が付いた ${sg.same} 回を除く</small>` : ''}`}</dd>
+        <dt>1 回の発数</dt><dd>1 発 <b>${sp1(sp.one)}</b>・2 発 <b>${sp1(sp.two)}</b>・3 発以上 <b>${sp1(sp.more)}</b>${sp.open ? `・発数不明 <b>${sp1(sp.open)}</b>` : ''}<small>${sp.n} 回${sp.open ? `。発数不明は発数が数字で出ていない回` : ''}</small></dd>
         <dt>3 日以内に次の回</dt><dd><b>${pct(fu.share)}</b><small>前の回から 1〜3 日で次の回が来た ${fu.near} / ${fu.n} 回${fu.same ? `。同じ日の別の回は ${fu.same} 回` : ''}</small></dd>
       </dl></section>
   </div>
-  <section class="sec pk t-sites"><div class="sh-row"><span class="sh">SITES // 発射地ごとの癖</span><span class="muted">行を押すと地図でその地点に絞る。表は横に送れる</span></div>
-    ${rows.length ? `<div class="tscroll"><table class="habits"><thead><tr><th>発射地</th><th>回数</th><th>最近</th><th>多い時間帯</th><th>方位の範囲</th><th>多い弾種</th><th>飛距離の中央値</th></tr></thead><tbody>${rows.map(siteRowHtml).join('')}</tbody></table></div>` : '<p class="note">数える範囲に 5 回以上の発射地がない。</p>'}
-    <p class="note">数える範囲で 5 回以上の発射地（${rows.length} 地点）。n は各欄の母数。時間帯は最も多い ${PEAK_WIDTH} 時間の割合。推定の時刻・方位・飛距離は数えず、除いた数を添える。</p></section>
+  <section class="sec pk t-sites"><div class="sh-row"><span class="sh">SITES // 発射地ごとの癖</span><span class="muted">行を押すと地図でその地点に絞る<span class="t-scrollhint" hidden>。表は横に送れる</span></span></div>
+    ${rows.length ? `<div class="tscroll"><table class="habits"><thead><tr><th>発射地</th><th>回数</th><th>最後の年</th><th>多い時間帯</th><th>方位の範囲</th><th>多い弾種</th><th>飛距離の中央値</th></tr></thead><tbody>${rows.map(siteRowHtml).join('')}</tbody></table></div>` : `<p class="note">数える範囲に ${SITE_MIN_EVENTS} 回以上の発射地がない。</p>`}
+    <p class="note">数える範囲で ${SITE_MIN_EVENTS} 回以上の発射地（${rows.length} 地点）。n は各欄の母数。時間帯は最も多い ${PEAK_WIDTH} 時間の割合。推定の時刻・方位・飛距離は数えず、除いた数を添える。</p></section>
   <section class="sec t-years"><div class="sh">YEARS // 年ごとの発射数</div>
-    <div class="ybars" role="img" aria-label="年ごとの発射数">${ys.map((y) => `<span class="${inR(y.year) ? '' : 'off'}" title="${y.year} 年 ${y.shots} 発"><span class="c">${y.shots || ''}</span><span class="b" style="height:${y.shots ? Math.max(2, Math.round(y.shots / ymax * 64)) : 0}px"></span><span class="y">${String(y.year).slice(2)}</span></span>`).join('')}</div>
-    <p class="note">地図の画面の年ごとの数と同じ数え方（発の数）。弾種・発射地・成否の絞り込みを当て、期間の外の年は薄く描く。</p></section>
+    <div class="ybars" role="img" aria-label="年ごとの発射数">${ys.map((y) => `<span class="${yearClass(y)}" title="${yearLabel(y)}"><span class="c">${y.shots || ''}</span>${yearBar(y, ymax, 64)}<span class="y">${String(y.year).slice(2)}</span></span>`).join('')}</div>
+    <p class="note">地図の画面の年ごとの数と同じ数え方（発の数）。弾種・発射地・成否の絞り込みを当て、期間の外の年は薄く描く。${part ? `一部だけ期間に入る ${part.year} 年は、${S.f.d0.slice(5).replace('-', '/')} から後の発だけを濃く描く。` : ''}</p></section>
   <section class="sec t-next"><div class="sh-row"><span class="sh">NEXT LAUNCH // 次の発射の予想</span>
       <span class="muted">前回 ${esc(last.date)} ${esc(v(lastL?.time_jst) || '')} ${esc(lastL ? siteName(lastL) : '')} ／ 経過 ${w.elapsed} 日</span></div>
     <div class="big"><span class="glow-n">${w.from.slice(5)} → ${w.to.slice(5)}</span><span>発射の間隔の中ほど半分（${w.q1}〜${w.q3} 日、${st.days_between_events?.n ?? iv.n} 回の間隔）。中央値なら ${w.mid.slice(5)}</span></div>
@@ -358,6 +367,14 @@ function renderTrends() {
     location.hash = '#map';
   });
   const yb = el.querySelector('.ybars'); if (yb) yb.scrollLeft = yb.scrollWidth;
+  // 表が横に送れる幅のときだけ、送れることを書く
+  const ts = el.querySelector('.tscroll'), hint = el.querySelector('.t-scrollhint');
+  if (ts && hint) {
+    const upd = () => { hint.hidden = ts.scrollWidth <= ts.clientWidth + 1; };
+    upd();
+    if (!renderTrends.ro) { renderTrends.ro = new ResizeObserver(() => { const t = $('v-trends').querySelector('.tscroll'), hh = $('v-trends').querySelector('.t-scrollhint'); if (t && hh) hh.hidden = t.scrollWidth <= t.clientWidth + 1; }); }
+    renderTrends.ro.disconnect(); renderTrends.ro.observe(ts);
+  }
   if ($('t-clear')) $('t-clear').onclick = () => { S.f = { ...EMPTY_FILTER }; syncFilterInputs(); renderTrends(); };
 }
 

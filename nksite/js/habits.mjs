@@ -1,6 +1,6 @@
 // 発射の癖と絞り込みの札（画面に依らない純粋な計算）
 import { v, isProv, yearOf, median, bearingMedian, peakHours, PEAK_WIDTH, matches, EMPTY_FILTER } from './data.mjs';
-import { addDays, daysBetween } from './stats.mjs';
+import { addDays, daysBetween, quantile } from './stats.mjs';
 
 // ---- 絞り込みの年の札 ----
 export const YEAR_PRESETS = [
@@ -133,21 +133,26 @@ export function siteHabits(L, { minEvents = 5 } = {}) {
 const minutes = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
 
 // 同じ回の 1 発目から 2 発目までの分。両方に時刻（推定でない）がある回だけ。日をまたげば 24 時間を足す
+// 2 発に同じ時刻が付いた回（出典が 1 回の全発に同じ時刻を付けたもの）は間隔が分からないので数えず、same に数を返す
+// 外れ値に引かれないよう、幅は四分位（中ほど半分）で返す
 export function salvoGaps(L) {
   const by = new Map();
   for (const l of L) { if (!by.has(l.event)) by.set(l.event, {}); by.get(l.event)[l.seq] = l; }
   const gaps = [];
+  let same = 0;
   for (const s of by.values()) {
     const a = s[1], b = s[2];
     if (!a || !b) continue;
     const ta = v(a.time_jst), tb = v(b.time_jst);
     if (!ta || !tb || isProv(a.time_jst) || isProv(b.time_jst)) continue;
+    if (ta === tb) { same++; continue; }
     let d = minutes(tb) - minutes(ta);
     if (d < 0) d += 1440;
     gaps.push(d);
   }
   gaps.sort((x, y) => x - y);
-  return { n: gaps.length, median: median(gaps), min: gaps.length ? gaps[0] : null, max: gaps.length ? gaps[gaps.length - 1] : null, gaps };
+  const q = gaps.length ? [quantile(gaps, 0.25), quantile(gaps, 0.5), quantile(gaps, 0.75)] : null;
+  return { n: gaps.length, same, median: q ? q[1] : null, q1: q ? q[0] : null, q3: q ? q[2] : null, gaps };
 }
 
 // 1 回の発数の内訳（発数が数字で無い発表は別に数える）
@@ -174,4 +179,40 @@ export function followUps(events, within = 3) {
   }
   const n = Math.max(0, ds.length - 1);
   return { n, near, same, share: n ? near / n : null };
+}
+
+// ---- 傾向と分析の画面に出す数（絞り込みを当てた発と回から） ----
+export const SITE_MIN_EVENTS = 5;
+export function trendsData(L, E, f) {
+  const F = L.filter((l) => matches(l, f));
+  const EV = eventsFor(E, L, f);
+  return {
+    F, EV,
+    hours: hourStats(F),
+    weekdays: weekdayCounts(EV),
+    sites: siteHabits(F, { minEvents: SITE_MIN_EVENTS }),
+    salvo: salvoGaps(F),
+    shots: shotsPerEvent(EV),
+    follow: followUps(EV, 3),
+  };
+}
+
+// ---- 年ごとの棒 ----
+// 年ごとの発数（弾種・発射地・成否の絞り込みを当てる）と、そのうち期間に入る発数。
+// state：in（年の全体が期間内）・part（年の一部だけが期間内、例：直近 1 年の始まりの年）・off（期間外）
+export function yearBars(L, f, first, last) {
+  const out = [];
+  for (let y = first; y <= last; y++) {
+    const full = (f.y0 == null || y >= f.y0) && (f.y1 == null || y <= f.y1);
+    const d0y = f.d0 ? +f.d0.slice(0, 4) : null;
+    const state = !full || (d0y != null && y < d0y) ? 'off' : d0y === y && f.d0.slice(5) !== '01-01' ? 'part' : 'in';
+    out.push({ year: y, shots: 0, inShots: 0, state });
+  }
+  for (const l of L) {
+    const i = yearOf(l) - first;
+    if (i < 0 || i >= out.length || !matches(l, f, { ignoreYear: true })) continue;
+    out[i].shots++;
+    if (matches(l, f)) out[i].inShots++;
+  }
+  return out;
 }

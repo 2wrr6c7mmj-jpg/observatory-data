@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   YEAR_PRESETS, applyYearPreset, yearPresetOf, filterParts, isEmptyFilter, eventsFor, hourStats, weekdayOf, weekdayCounts,
-  bearingSpan, siteHabits, salvoGaps, shotsPerEvent, followUps,
+  bearingSpan, siteHabits, salvoGaps, shotsPerEvent, followUps, trendsData, SITE_MIN_EVENTS, yearBars,
 } from '../../nksite/js/habits.mjs';
 import { EMPTY_FILTER, filterLaunches, shotsByYear } from '../../nksite/js/data.mjs';
 
@@ -103,7 +103,7 @@ test('続けて撃つ傾向：1 発目から 2 発目までの分・発数の割
     L({ event: 'd', seq: 1, time_jst: P('05:00') }),
   ];
   const g = salvoGaps(xs);
-  assert.deepEqual([g.n, g.min, g.max, g.median], [2, 10, 12, 11]);
+  assert.deepEqual([g.n, g.same, g.q1, g.median, g.q3], [2, 0, 10.5, 11, 11.5]);
   const E = [{ date: '2026-01-01', shots: 1 }, { date: '2026-01-03', shots: 2 }, { date: '2026-01-03', shots: 3 }, { date: '2026-02-01', shots: null }, { date: '2026-02-04', shots: 1 }];
   assert.deepEqual(shotsPerEvent(E), { one: 2, two: 1, more: 1, open: 1, n: 5 });
   const f = followUps(E, 3);
@@ -128,4 +128,64 @@ test('実データ：表の行はどれも 5 回以上で、母数は絞り込�
   }
   const h = hourStats(L0);
   assert.equal(h.n + h.prov + h.missing, L0.length);
+});
+
+test('続けて撃つ傾向：2 発に同じ時刻が付いた回は数えずに除いた数を返し、幅は四分位で出す', () => {
+  const pair = (ev, t1, t2) => [L({ event: ev, seq: 1, time_jst: P(t1) }), L({ event: ev, seq: 2, time_jst: P(t2) })];
+  const xs = [
+    ...pair('a', '07:00', '07:00'), ...pair('b', '05:00', '05:00'),
+    ...pair('c', '07:00', '07:10'), ...pair('d', '07:00', '07:20'), ...pair('e', '07:00', '07:30'), ...pair('f', '07:00', '07:40'),
+    ...pair('g', '06:33', '19:24'),
+  ];
+  const g = salvoGaps(xs);
+  assert.deepEqual([g.n, g.same], [5, 2]);
+  assert.ok(!g.gaps.includes(0));
+  assert.deepEqual([g.q1, g.median, g.q3], [20, 30, 40], '771 分の外れ値に幅を引かれない');
+  assert.equal(salvoGaps([...pair('a', '07:00', '07:00')]).median, null);
+});
+
+const REAL_L = JSON.parse(readFileSync(new URL('../../docs/data/nk/launches.json', import.meta.url)));
+const REAL_E = JSON.parse(readFileSync(new URL('../../docs/data/nk/events.json', import.meta.url)));
+
+test('実データ：続けて撃つ傾向に 0 分は入らず、同じ時刻の回を別に数える', () => {
+  const g = salvoGaps(REAL_L);
+  assert.ok(g.same >= 9, String(g.same));
+  assert.ok(g.n > 0 && !g.gaps.includes(0));
+  assert.ok(g.q1 <= g.median && g.median <= g.q3 && g.q3 < 771);
+});
+
+test('実データ：傾向と分析の数は絞り込みに追う（2022 年〜は 92 回・131 発）', () => {
+  const f = { ...EMPTY_FILTER, y0: 2022 };
+  const T = trendsData(REAL_L, REAL_E, f);
+  assert.deepEqual([T.EV.length, T.F.length], [92, 131]);
+  assert.equal(T.hours.n + T.hours.prov + T.hours.missing, 131, '時刻の表は絞り込みの発から');
+  assert.equal(T.weekdays.reduce((a, b) => a + b, 0), 92, '曜日は絞り込みの回から');
+  assert.equal(T.shots.n, 92);
+  const siteLaunches = T.sites.reduce((a, r) => a + r.launches, 0);
+  assert.ok(siteLaunches <= 131, '発射地の表は絞り込みの発から');
+  for (const r of T.sites) assert.ok(r.events >= SITE_MIN_EVENTS, r.key);
+  // 全期間とは違う数になる
+  const A = trendsData(REAL_L, REAL_E, EMPTY_FILTER);
+  assert.equal(A.F.length, REAL_L.length);
+  assert.notEqual(A.hours.counts.join(), T.hours.counts.join());
+});
+
+test('実データ：発射地の表は 5 回以上の地点だけ（3〜4 回の地点がある範囲で確かめる）', () => {
+  assert.equal(SITE_MIN_EVENTS, 5);
+  const f = { ...EMPTY_FILTER, y0: 2022 };
+  const T = trendsData(REAL_L, REAL_E, f);
+  const loose = siteHabits(T.F, { minEvents: 3 });
+  assert.ok(loose.some((r) => r.events < 5), '3〜4 回の地点がこの範囲にある');
+  assert.deepEqual(T.sites.map((r) => r.key), loose.filter((r) => r.events >= 5).map((r) => r.key));
+  for (const r of trendsData(REAL_L, REAL_E, EMPTY_FILTER).sites) assert.ok(r.events >= 5, r.key);
+});
+
+test('年の棒：直近 1 年の始まりの年は一部だけ期間に入る', () => {
+  const xs = [L({ date: '2024-06-01' }), L({ date: '2025-03-01' }), L({ date: '2025-12-20' }), L({ date: '2026-02-01' })];
+  const f = applyYearPreset(EMPTY_FILTER, 'last1', '2026-12-16');
+  const ys = yearBars(xs, f, 2024, 2026);
+  assert.deepEqual(ys.map((y) => [y.year, y.state, y.shots, y.inShots]), [[2024, 'off', 1, 0], [2025, 'part', 2, 1], [2026, 'in', 1, 1]]);
+  const g = yearBars(xs, { ...EMPTY_FILTER, y0: 2025 }, 2024, 2026);
+  assert.deepEqual(g.map((y) => y.state), ['off', 'in', 'in']);
+  assert.deepEqual(yearBars(xs, { ...EMPTY_FILTER, d0: '2025-01-01' }, 2024, 2026).map((y) => y.state), ['off', 'in', 'in']);
 });

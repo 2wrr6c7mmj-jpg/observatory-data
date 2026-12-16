@@ -61,3 +61,19 @@ test('傾向と分析は癖を先に、次の発射の予想を後に置く', ()
 test('画面の文に保身の言い回しと裏方の名前を書かない', () => {
   for (const w of ['とは限りません', 'とは限らない', 'ではありません', '保証', 'GitHub Pages', 'リポジトリ', 'observatory-data']) assert.ok(!html.includes(w), w);
 });
+
+test('傾向と分析の数は絞り込みを当てて数える（trendsData に S.f を渡す）', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  assert.ok(t.includes('trendsData(S.L, S.E, S.f)'));
+  for (const fn of ['hourStats(', 'siteHabits(', 'salvoGaps(', 'shotsPerEvent(', 'weekdayCounts(', 'eventsFor(']) assert.ok(!t.includes(fn), fn);
+  assert.ok(!/minEvents:\s*\d/.test(t), '閾値は SITE_MIN_EVENTS だけで決める');
+  assert.ok(t.includes('<th>最後の年</th>') && !t.includes('<th>最近</th>'));
+});
+
+test('スマホの絞り込み：欄の下に「地図を見る」、表の横送りの添え書きは送れる幅のときだけ', () => {
+  const i = html.indexOf('id="f-est"'), j = html.indexOf('id="f-go"'), k = html.indexOf('</form>');
+  assert.ok(i > 0 && i < j && j < k);
+  assert.match(html, /id="f-go"[^>]*>地図を見る</);
+  assert.ok(app.includes('<span class="t-scrollhint" hidden>'));
+  assert.ok(app.includes('ts.scrollWidth <= ts.clientWidth'));
+});

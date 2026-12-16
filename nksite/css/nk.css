@@ -49,6 +49,7 @@ button { cursor: pointer; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .filters .est { border-style: dashed; }
+.f-go { display: none; }
 
 .recent { display: flex; flex-direction: column; gap: 6px; min-height: 0; flex: 1; }
 .recent ol { list-style: none; margin: 0; padding: 0 4px 0 0; overflow-y: auto; min-height: 0; flex: 1; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
@@ -130,6 +131,8 @@ button { cursor: pointer; }
 .bars button .y { font-family: var(--mono); font-size: 10px; color: var(--muted); }
 .bars button.off .b { background: #3a1323; box-shadow: none; }
 .bars button.off .c { color: var(--muted); }
+.bars button.part .b, .ybars .part .b { background: #3a1323; box-shadow: none; display: flex; align-items: flex-end; }
+.bars button.part .b i, .ybars .part .b i { display: block; width: 100%; background: var(--pink); }
 .bars button[aria-pressed="true"] .b { background: #fff; box-shadow: 0 0 8px #fff; }
 .bars button[aria-pressed="true"] .y { color: #fff; }
 
@@ -281,6 +284,7 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
   .filters select { height: 48px; font-size: 15px; }
   .chips-f button, .seg button, .filters .est { min-height: 44px; font-size: 13px; }
   .fine summary { min-height: 44px; }
+  .f-go { display: block; min-height: 48px; background: var(--cyan); color: #000; border: 0; font-size: 15px; font-weight: 700; }
   .stage { order: 1; height: 440px; flex-shrink: 0; }
   .card { order: 2; border-left: 0; border-top: 1px solid var(--line); overflow: visible; padding: 14px 16px; }
   .left { order: 3; border-right: 0; border-top: 1px solid var(--line); padding: 14px 16px; }
