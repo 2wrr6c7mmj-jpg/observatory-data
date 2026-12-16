@@ -27,3 +27,61 @@ http://kcna.kp/en/gallery/detail/80e75d487c337f6485d4f25397130bb6
 http://rodong.rep.kp/en/index.php?OUAyMDI0LTExLTAxLTAwMUAxQEBAMUA5MkAx
 http://www.rodong.rep.kp/en/index.php?OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ==
 http://www.rodong.rep.kp/en/index.php?OUAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OUAx
+# 写真そのもの（参考画像の候補。記事の写真のページから選んだもの）
+# http://kcna.kp/en/gallery/detail/39dcac33bf91d84045e307be4e546587
+http://kcna.kp/photo/41d17f9a68e32a3cbaa859697e8a1b662654ea25922029057c30e9ef08a0e83e
+http://kcna.kp/photo/41d17f9a68e32a3cbaa859697e8a1b667e81982949671b831e92db2c18194be5
+http://kcna.kp/photo/41d17f9a68e32a3cbaa859697e8a1b6625d5bfc690360a60b591a4589d393418
+# http://kcna.kp/en/gallery/detail/7324cbbaaf871b1b1e4e12bb2715db3c
+http://kcna.kp/photo/6e97ab22b173624d414bd42be2e439bb4cccd6fa446d44bf287c06416f44d936
+http://kcna.kp/photo/6e97ab22b173624d414bd42be2e439bb6f6355d08ee4699480eb77d60d0e6ecf
+http://kcna.kp/photo/6e97ab22b173624d414bd42be2e439bb5cc77da9d65ea4a2ea01815244eb768e
+http://kcna.kp/photo/6e97ab22b173624d414bd42be2e439bb8e9f58b89d61f300f0d141801e624b39
+# http://kcna.kp/en/gallery/detail/7bd79afd1f94c934d8f316bcdf8be0ef
+http://kcna.kp/photo/0e055e1f78d2513958769c999314b2da3fd4b2f421985bfe6b518c1ca138dd67
+# http://kcna.kp/en/gallery/detail/80e75d487c337f6485d4f25397130bb6
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12dcf79e3da266e5c283fdbae0a1a408b4
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12dfb78626798641230ea2ee29d7a57d96
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c1225d5bfc690360a60b591a4589d393418
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12293902c74b23314ea2ab9869c4b0ad5f
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c1275f986a3b7feee8d521ebca4ec76a7d8
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c126d97d75363dc2871be388f71d8d6326c
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12438fa7ad45e0ecc0a81861eda2e1c9e0
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12d7014f6c9662171edc1405bbacff8983
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c128bf78db3c46fe8d42cb834296b675e3d
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c1259d574b4e9bae93fc1b8944275a22976
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12ad64e6c872dfcc4fb9129c59bd5c7a54
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c122eb5d060b6d504eb7cbc2c683ecc1518
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12acda1f248404cee429a80163d6cb1a3b
+http://kcna.kp/photo/cecbbe154b9d90844466f306e14e2c12198daf6439b7f32ce44c65b72e9f65e0
+# http://kcna.kp/en/gallery/detail/8bd3430be30b484b7d48f6c6de12f6ff
+http://kcna.kp/photo/c8ce8b5320831f04d1fa89423e000064df37e7667c40f6d37db130b1a7490a35
+http://kcna.kp/photo/c8ce8b5320831f04d1fa89423e0000641b57b66695adf43a744f48be7b2c9cf7
+http://kcna.kp/photo/c8ce8b5320831f04d1fa89423e000064962144ed6ff833ffe7cfe875729b131d
+http://kcna.kp/photo/c8ce8b5320831f04d1fa89423e000064edb446ca7a2986c6d09c0b5a0e59213c
+http://kcna.kp/photo/c8ce8b5320831f04d1fa89423e000064c12adbc2e6ff4d833ce26445d5513e2a
+http://kcna.kp/photo/c8ce8b5320831f04d1fa89423e000064f9dac1a44f225bad5a0f4189d4c3f693
+# http://kcna.kp/en/gallery/detail/b9da3af64ec9312174a47bfa4d826993
+http://kcna.kp/photo/983c74764d50d46eed473d67779f45ba9763d580317a854cf265f2ceb90f755a
+http://kcna.kp/photo/983c74764d50d46eed473d67779f45bac13140a83ac971ef76e1dd799959fecc
+http://kcna.kp/photo/983c74764d50d46eed473d67779f45ba1c1b438efc6d09f35914d5fad031cc36
+http://kcna.kp/photo/983c74764d50d46eed473d67779f45ba6c8888e8df85caba790b75b91426e1ac
+# http://kcna.kp/en/gallery/detail/ed0ce138267e71eb6a4396a8f2e08199
+http://kcna.kp/photo/c8e75760b21bd5d178714194f4e7e4519dc32691af9ac552243d4993746c1c42
+http://kcna.kp/photo/c8e75760b21bd5d178714194f4e7e4519c5bafe65352c7eb673f171553341a1b
+# http://rodong.rep.kp/en/index.php?OUAyMDI0LTExLTAxLTAwMUAxQEBAMUA5MkAx
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDEuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDIuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDMuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDQuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDUuanBn
+# http://www.rodong.rep.kp/en/index.php?OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ==
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDEuanBn
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDIuanBn
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDMuanBn
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDQuanBn
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDUuanBn
+# http://www.rodong.rep.kp/en/index.php?OUAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OUAx
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDEuanBn
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDIuanBn
+http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDMuanBn

@@ -44,7 +44,7 @@ ALLOWED_HOSTS = ("www.mod.go.jp", "kcna.kp", "www.kcna.kp", "rodong.rep.kp", "ww
 # probe/nk-images 枝だけ：北朝鮮の国営媒体は http で配っている
 HTTP_OK = ("kcna.kp", "www.kcna.kp", "rodong.rep.kp", "www.rodong.rep.kp")
 SLEEP_SECONDS = 5
-MAX_URLS = 40
+MAX_URLS = 100
 
 
 def read_urls(text: str) -> list[str]:
