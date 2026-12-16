@@ -1,6 +1,6 @@
 {
  "version": "ew-3",
- "generated_utc": "2026-12-16T08:48:05Z",
+ "generated_utc": "2026-12-16T09:02:57Z",
  "as_of": "2026-12-16",
  "verdict": "normal",
  "layers": [
@@ -26,8 +26,8 @@
    "id": "deployment",
    "name": "展開層",
    "lead": "数日前",
-   "mean": 0.5,
-   "max": 2,
+   "mean": 0.0,
+   "max": 0,
    "collected": 4,
    "total": 5
   },
@@ -43,9 +43,7 @@
  ],
  "hot_logistics": [],
  "hot_ops": [],
- "trial_hot": [
-  "cables"
- ],
+ "trial_hot": [],
  "ceiling": null,
  "ceiling_note": null,
  "indicators": [
@@ -1370,33 +1368,13 @@
    "kind": "event",
    "status": "collected",
    "value": 0,
-   "score": 2,
-   "note": "7 日の障害 0 件、最長 0.0 時間（連江・金門・澎湖） 報道：台美國家韌性峰會 蔡英文籲海巡海軍合作強化海纜保護；Ex-president urges Taiwan, Japan, US to jointly protect undersea cables；[政治] 卓榮泰：AI發展機會與風險並存 政府強化數位韌性守護國安",
+   "score": 0,
+   "note": "7 日の障害 0 件、最長 0.0 時間（連江・金門・澎湖）",
    "judged": false,
    "links": [
     {
      "label": "IODA",
      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-     "label": "[政治] 卓榮泰：AI發展機會與風險並存 政府強化數位韌性守護國安",
-     "url": "https://www.rti.org.tw/news?uid=3&pid=1057614",
-     "at": "2026-12-15"
-    },
-    {
-     "label": "Ex-president urges Taiwan, Japan, US to jointly protect undersea cables",
-     "url": "https://focustaiwan.tw/politics/202612140006",
-     "at": "2026-12-14"
-    },
-    {
-     "label": "台美國家韌性峰會 蔡英文籲海巡海軍合作強化海纜保護",
-     "url": "https://www.cna.com.tw/news/aipl/202612140100.aspx",
-     "at": "2026-12-14"
-    },
-    {
-     "label": "外交部推國情影片 林佳龍：持續與友邦分享經驗與技術",
-     "url": "https://newtalk.tw/news/view/2026-12-09/1076049",
-     "at": "2026-12-09"
     }
    ]
   },
