@@ -5,7 +5,7 @@
 読み取りだけ。1 要求ごとに 2 秒あけ、429 は retry-after を待つ。標準ライブラリだけ。
 """
 from __future__ import annotations
-import argparse, json, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, hashlib, json, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 UA = "observatory-data/1 (+https://github.com/2wrr6c7mmj-jpg/observatory-data)"
@@ -127,6 +127,30 @@ def main(argv=None):
         need = sorted(t for t in files if t not in prev["files"] and t.rsplit(".", 1)[-1].lower() in ("jpg", "jpeg", "png", "webp", "tif", "tiff", "gif"))
         for i in range(0, len(need), 50):
             prev["files"].update(info(need[i:i + 50]))
+            save()
+        dl = Path(out.parent / "commons_img")
+        dl.mkdir(exist_ok=True)
+        got = prev.setdefault("downloaded", {})
+        for t in spec.get("download", []):
+            if t in got or t not in prev["files"]:
+                continue
+            if time.time() > DEADLINE[0]:
+                raise OutOfTime()
+            f = prev["files"][t]
+            url = f["thumburl"] if f.get("thumburl") and (f.get("width") or 0) > 960 else f["url"]
+            name = hashlib.sha1(t.encode()).hexdigest()[:16] + "." + url.split("?")[0].rsplit(".", 1)[-1].lower()
+            for _ in range(5):
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+                        (dl / name).write_bytes(r.read())
+                    got[t] = name
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code != 429:
+                        print(f"::warning title=commons::{t}: HTTP {e.code}")
+                        break
+                    time.sleep(int(e.headers.get("retry-after") or 30) + 5)
+            time.sleep(1)
             save()
     except OutOfTime:
         print("::warning title=commons::out of time; push again to continue")
