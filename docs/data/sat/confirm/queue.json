@@ -1,7 +1,7 @@
 {
  "version": "confirm-queue-1",
- "queue_version": "2026-12-15-ea72ddcb",
- "generated_utc": "2026-12-15T04:12:35Z",
+ "queue_version": "2026-12-16-ea72ddcb",
+ "generated_utc": "2026-12-16T03:13:31Z",
  "rule_version": "confirm-v1x",
  "zoom": 8,
  "frame_m": 120.0,
@@ -7007,17 +7007,6 @@
     "height": 497
    }
   },
-  "QGZ|2026-12-01": {
-   "src": "confirm/img/QGZ/2026-12-01.webp",
-   "grid": {
-    "west": 119.955,
-    "south": 35.7,
-    "east": 120.019127,
-    "north": 35.745,
-    "width": 580,
-    "height": 497
-   }
-  },
   "QGZ|2026-11-21": {
    "src": "confirm/img/QGZ/2026-11-21.webp",
    "grid": {
@@ -7026,6 +7015,17 @@
     "east": 120.01,
     "north": 35.745,
     "width": 497,
+    "height": 497
+   }
+  },
+  "QGZ|2026-12-01": {
+   "src": "confirm/img/QGZ/2026-12-01.webp",
+   "grid": {
+    "west": 119.955,
+    "south": 35.7,
+    "east": 120.019127,
+    "north": 35.745,
+    "width": 580,
     "height": 497
    }
   },
@@ -7106,8 +7106,8 @@
     "height": 630
    }
   },
-  "SLP|2026-11-17": {
-   "src": "confirm/img/SLP/2026-11-17.webp",
+  "SLP|2026-11-07": {
+   "src": "confirm/img/SLP/2026-11-07.webp",
    "grid": {
     "west": 109.665,
     "south": 18.185,
@@ -7117,8 +7117,8 @@
     "height": 630
    }
   },
-  "SLP|2026-11-07": {
-   "src": "confirm/img/SLP/2026-11-07.webp",
+  "SLP|2026-11-17": {
+   "src": "confirm/img/SLP/2026-11-17.webp",
    "grid": {
     "west": 109.665,
     "south": 18.185,
@@ -7139,17 +7139,6 @@
     "height": 719
    }
   },
-  "SYL|2026-11-02": {
-   "src": "confirm/img/SYL/2026-11-02.webp",
-   "grid": {
-    "west": 109.525,
-    "south": 18.185,
-    "east": 109.585,
-    "north": 18.245,
-    "width": 634,
-    "height": 663
-   }
-  },
   "SYL|2026-10-18": {
    "src": "labels/SYL/img/2026-10-18.webp",
    "grid": {
@@ -7159,6 +7148,17 @@
     "north": 18.245,
     "width": 635,
     "height": 664
+   }
+  },
+  "SYL|2026-11-02": {
+   "src": "confirm/img/SYL/2026-11-02.webp",
+   "grid": {
+    "west": 109.525,
+    "south": 18.185,
+    "east": 109.585,
+    "north": 18.245,
+    "width": 634,
+    "height": 663
    }
   },
   "XSN|2026-12-07": {
@@ -7183,17 +7183,6 @@
     "height": 442
    }
   },
-  "XSN|2026-11-20": {
-   "src": "confirm/img/XSN/2026-11-20.webp",
-   "grid": {
-    "west": 121.745,
-    "south": 29.515,
-    "east": 121.8,
-    "north": 29.555,
-    "width": 533,
-    "height": 442
-   }
-  },
   "XSN|2026-03-15": {
    "src": "labels/XSN/img/2026-03-15.webp",
    "grid": {
@@ -7203,6 +7192,17 @@
     "north": 29.555,
     "width": 533,
     "height": 443
+   }
+  },
+  "XSN|2026-11-20": {
+   "src": "confirm/img/XSN/2026-11-20.webp",
+   "grid": {
+    "west": 121.745,
+    "south": 29.515,
+    "east": 121.8,
+    "north": 29.555,
+    "width": 533,
+    "height": 442
    }
   },
   "ZDH|2026-12-07": {
@@ -7227,28 +7227,6 @@
     "height": 497
    }
   },
-  "ZJG|2026-12-02": {
-   "src": "confirm/img/ZJG/2026-12-02.webp",
-   "grid": {
-    "west": 110.425,
-    "south": 21.195,
-    "east": 110.455,
-    "north": 21.265,
-    "width": 311,
-    "height": 774
-   }
-  },
-  "ZJG|2026-11-17": {
-   "src": "confirm/img/ZJG/2026-11-17.webp",
-   "grid": {
-    "west": 110.425,
-    "south": 21.195,
-    "east": 110.455,
-    "north": 21.265,
-    "width": 311,
-    "height": 774
-   }
-  },
   "ZJG|2026-12-07": {
    "src": "confirm/img/ZJG/2026-12-07.webp",
    "grid": {
@@ -7260,8 +7238,8 @@
     "height": 774
    }
   },
-  "ZJG|2026-11-29": {
-   "src": "confirm/img/ZJG/2026-11-29.webp",
+  "ZJG|2026-10-23": {
+   "src": "confirm/img/ZJG/2026-10-23.webp",
    "grid": {
     "west": 110.425,
     "south": 21.195,
@@ -7282,8 +7260,30 @@
     "height": 774
    }
   },
-  "ZJG|2026-10-23": {
-   "src": "confirm/img/ZJG/2026-10-23.webp",
+  "ZJG|2026-11-17": {
+   "src": "confirm/img/ZJG/2026-11-17.webp",
+   "grid": {
+    "west": 110.425,
+    "south": 21.195,
+    "east": 110.455,
+    "north": 21.265,
+    "width": 311,
+    "height": 774
+   }
+  },
+  "ZJG|2026-12-02": {
+   "src": "confirm/img/ZJG/2026-12-02.webp",
+   "grid": {
+    "west": 110.425,
+    "south": 21.195,
+    "east": 110.455,
+    "north": 21.265,
+    "width": 311,
+    "height": 774
+   }
+  },
+  "ZJG|2026-11-29": {
+   "src": "confirm/img/ZJG/2026-11-29.webp",
    "grid": {
     "west": 110.425,
     "south": 21.195,
