@@ -76,14 +76,15 @@ http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS
 http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDQuanBn
 http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDUuanBn
 # http://www.rodong.rep.kp/en/index.php?OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ==
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDEuanBn
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDIuanBn
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDMuanBn
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDQuanBn
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDUuanBn
 # http://www.rodong.rep.kp/en/index.php?OUAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OUAx
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDEuanBn
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDIuanBn
-http://www.rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDMuanBn
 # 再試行（労働新聞の名前解決の失敗、2026-12-16）
 # 続き
+# 労働新聞の写真（www の付かない名前で、www の名前解決が通らないため）
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDEuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDIuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDMuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDQuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMDQvMDMvMjEvMjAyNC0wNC0wMy0wMDEvMjAyNC0wNC0wMy0wMDUuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDEuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDIuanBn
+http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjUvMDEvMDcvMjEvMjAyNS0wMS0wNy0wMDEvMjAyNS0wMS0wNy0wMDMuanBn
