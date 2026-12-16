@@ -36,13 +36,14 @@ export const yearOf = (l) => +String(l.date).slice(0, 4);
 export const outcomeOf = (l) => (l.outcome === 'success' || l.outcome === 'failure' ? l.outcome : 'unknown');
 export const OUTCOME_LABEL = { success: '成功', failure: '失敗', unknown: '記載なし' };
 
-export const EMPTY_FILTER = Object.freeze({ y0: null, y1: null, missile: '', site: '', outcome: '', est: true });
+export const EMPTY_FILTER = Object.freeze({ y0: null, y1: null, d0: null, missile: '', site: '', outcome: '', est: true });
 
-// f = {y0, y1, missile（'' すべて・'_none' 不明・key）, site（'' すべて・key）, outcome（'' すべて・success・failure・unknown）}
+// f = {y0, y1, d0（この日付から、YYYY-MM-DD）, missile（'' すべて・'_none' 不明・key）, site（'' すべて・key）, outcome（'' すべて・success・failure・unknown）}
 export function matches(l, f, { ignoreYear = false } = {}) {
   const y = yearOf(l);
   if (!ignoreYear && f.y0 != null && y < f.y0) return false;
   if (!ignoreYear && f.y1 != null && y > f.y1) return false;
+  if (!ignoreYear && f.d0 && String(l.date) < f.d0) return false;
   const mk = l.missile?.key ?? null;
   if (f.missile === '_none' ? mk !== null : f.missile && mk !== f.missile) return false;
   if (f.site && (l.site?.key ?? null) !== f.site) return false;
@@ -139,16 +140,6 @@ export function siteHabit(L, lat, lon, r = 30) {
     rangeProvN,
     topMissile: topMissile ? { key: topMissile[0], n: topMissile[1] } : null,
   };
-}
-
-// 札の外へのリンク：防衛省の版があればそれ、CNS だけなら CNS のデータベース。どちらも無ければ null
-export function pressLink(sources) {
-  const ss = sources || [];
-  const mod = ss.find((s) => s.org?.startsWith('防衛省') && s.url);
-  if (mod) return { url: mod.url, label: '防衛省の発表' };
-  const cns = ss.find((s) => s.org?.startsWith('CNS') && s.url);
-  if (cns) return { url: cns.url, label: 'CNS のデータベース' };
-  return null;
 }
 
 // 落下の欄の文（HTML ではない部品の並び）。推定の落下点で海域の記載が無ければ、そう書く

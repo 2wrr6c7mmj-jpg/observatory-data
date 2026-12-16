@@ -2,11 +2,16 @@
 import { MissileMap } from './map.mjs';
 import { dirName } from './geo.mjs';
 import {
-  v, basisOf, BASIS_LABEL, launchGeom, filterLaunches, shotsByYear, recentEvents, siteHabit, yearOf,
-  outcomeOf, OUTCOME_LABEL, EMPTY_FILTER, fmtRange, lo, hi, pressLink, fallText, drawable, peakHours, PEAK_WIDTH,
+  v, basisOf, BASIS_LABEL, launchGeom, filterLaunches, recentEvents, siteHabit, yearOf,
+  outcomeOf, OUTCOME_LABEL, EMPTY_FILTER, fmtRange, lo, hi, fallText, drawable, PEAK_WIDTH,
 } from './data.mjs';
-import { intervalStats, nextWindow, todayJst, shotsBreakdown, argmaxAll, topN, checkCounts, CHECK_ORDER } from './stats.mjs';
-import { hourDial, weekRings, windowRuler, checkBand, profile, rangePos, esc, CHECK_COLORS } from './charts.mjs';
+import { intervalStats, nextWindow, todayJst } from './stats.mjs';
+import { hBars, windowRuler, profile, rangePos, esc } from './charts.mjs';
+import { parseHash } from './route.mjs';
+import {
+  YEAR_PRESETS, applyYearPreset, yearPresetOf, filterParts, isEmptyFilter, WEEKDAYS,
+  SITE_MIN_EVENTS, trendsData, yearBars,
+} from './habits.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
 export const DATA_BASE = 'https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/';
@@ -20,7 +25,8 @@ const $ = (id) => document.getElementById(id);
 const nf = (n) => (n == null ? '—' : Math.round(n).toLocaleString('ja-JP'));
 const pad = (n) => String(n).padStart(2, '0');
 
-const S = { L: [], E: [], C: [], stats: null, status: null, specs: null, sites: {}, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null, chk: new Set() };
+const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null };
+const TODAY = todayJst();
 let map;
 
 async function getJson(url) {
@@ -30,12 +36,12 @@ async function getJson(url) {
 }
 
 async function main() {
-  const names = ['launches', 'events', 'crosscheck', 'stats', 'status', 'specs'];
+  const names = ['launches', 'events', 'stats', 'status', 'specs'];
   const [data, land, sites] = await Promise.all([
     Promise.all(names.map((n) => getJson(BASE + n + '.json'))),
     getJson('geo/land.json'), getJson('geo/sites.json'),
   ]);
-  [S.L, S.E, S.C, S.stats, S.status, S.specs] = data;
+  [S.L, S.E, S.stats, S.status, S.specs] = data;
   S.L.sort((a, b) => (a.id < b.id ? -1 : 1));
   S.sites = Object.fromEntries(sites.sites.map((s) => [s.key, s]));
   S.missiles = Object.fromEntries(S.specs.missiles.map((m) => [m.key, m]));
@@ -68,18 +74,17 @@ const ID_BASIS = { official: '日本・韓国の当局の同定', dprk: '北朝�
 
 // ---- 切り替え ----
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  let view = 'map';
-  if (h.startsWith('launch=')) { const l = S.byId[h.slice(7)]; if (l) { S.sel = l; ensureVisible(l); } }
-  else if (h.startsWith('specs')) { view = 'specs'; const k = h.split('=')[1]; if (k && S.missiles[k]) S.specKey = k; }
-  else if (['trends', 'check', 'map'].includes(h)) view = h;
+  const r = parseHash(location.hash);
+  if (r.redirect) history.replaceState(null, '', r.redirect);
+  if (r.launch) { const l = S.byId[r.launch]; if (l) { S.sel = l; ensureVisible(l); } }
+  if (r.spec && S.missiles[r.spec]) S.specKey = r.spec;
+  const view = r.view;
   S.view = view;
-  for (const n of ['map', 'trends', 'specs', 'check']) $('v-' + n).hidden = n !== view;
+  for (const n of ['map', 'trends', 'specs']) $('v-' + n).hidden = n !== view;
   document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.view === view ? 'page' : 'false'));
   if (view === 'map') renderMap();
   if (view === 'trends') renderTrends();
   if (view === 'specs') renderSpecs();
-  if (view === 'check') renderCheck();
 }
 
 // 直接開いた発が絞り込みで隠れていれば、絞り込みを戻す
@@ -96,10 +101,13 @@ function select(l, fromMap) {
 }
 
 // ---- 絞り込み ----
+const filterNames = { missile: (k) => shortName(k), site: (k) => S.sites[k]?.name || k };
+function setFilter(f) { S.f = f; syncFilterInputs(); renderMap(); }
 function setupFilters() {
   const yrs = []; for (let y = S.years[1]; y >= S.years[0]; y--) yrs.push(y);
   $('f-y0').innerHTML = '<option value="">はじめ</option>' + yrs.slice().reverse().map((y) => `<option>${y}</option>`).join('');
   $('f-y1').innerHTML = '<option value="">いま</option>' + yrs.map((y) => `<option>${y}</option>`).join('');
+  $('f-years').innerHTML = YEAR_PRESETS.map((p) => `<button type="button" data-k="${p.key}">${esc(p.label)}</button>`).join('');
   const mc = {}; let none = 0;
   for (const l of S.L) { const k = l.missile?.key; if (k) mc[k] = (mc[k] || 0) + 1; else none++; }
   const ms = Object.keys(mc).sort((a, b) => mc[b] - mc[a]);
@@ -108,26 +116,37 @@ function setupFilters() {
   for (const l of S.L) if (l.site?.key) sc[l.site.key] = (sc[l.site.key] || 0) + 1;
   const ss = Object.keys(sc).sort((a, b) => sc[b] - sc[a]);
   $('f-site').innerHTML = `<option value="">すべて（${ss.length} 地点）</option>` + ss.map((k) => `<option value="${esc(k)}">${esc(S.sites[k]?.name || k)}（${sc[k]}）</option>`).join('');
-  const upd = () => {
+  const updYears = () => {
     const y0 = $('f-y0').value ? +$('f-y0').value : null, y1 = $('f-y1').value ? +$('f-y1').value : null;
-    S.f = { ...S.f, y0, y1: y0 != null && y1 != null && y1 < y0 ? y0 : y1, missile: $('f-missile').value, site: $('f-site').value };
-    syncFilterInputs(); renderMap();
+    setFilter({ ...S.f, d0: null, y0, y1: y0 != null && y1 != null && y1 < y0 ? y0 : y1 });
   };
-  for (const id of ['f-y0', 'f-y1', 'f-missile', 'f-site']) $(id).addEventListener('change', upd);
-  $('f-outcome').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.f = { ...S.f, outcome: b.dataset.v }; syncFilterInputs(); renderMap(); });
-  $('f-est').addEventListener('click', () => { S.f = { ...S.f, est: !S.f.est }; syncFilterInputs(); renderMap(); });
-  $('f-reset').addEventListener('click', () => { S.f = { ...EMPTY_FILTER }; syncFilterInputs(); renderMap(); });
+  for (const id of ['f-y0', 'f-y1']) $(id).addEventListener('change', updYears);
+  $('f-missile').addEventListener('change', () => setFilter({ ...S.f, missile: $('f-missile').value }));
+  $('f-site').addEventListener('change', () => setFilter({ ...S.f, site: $('f-site').value }));
+  $('f-years').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (b) setFilter(applyYearPreset(S.f, b.dataset.k, TODAY)); });
+  $('f-outcome').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setFilter({ ...S.f, outcome: b.dataset.v }); });
+  $('f-est').addEventListener('click', () => setFilter({ ...S.f, est: !S.f.est }));
+  $('f-clear').addEventListener('click', () => setFilter({ ...EMPTY_FILTER }));
   $('filters').addEventListener('submit', (e) => e.preventDefault());
   const tg = $('filter-toggle');
   $('filters').dataset.open = 'false';
-  tg.addEventListener('click', () => { const o = $('filters').dataset.open !== 'true'; $('filters').dataset.open = String(o); tg.setAttribute('aria-expanded', String(o)); });
+  const openFilters = (o) => { $('filters').dataset.open = String(o); tg.setAttribute('aria-expanded', String(o)); };
+  tg.addEventListener('click', () => openFilters($('filters').dataset.open !== 'true'));
+  // スマホ：条件の欄を閉じて地図へ移る
+  $('f-go').addEventListener('click', () => { openFilters(false); $('v-map').querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   syncFilterInputs();
 }
 function syncFilterInputs() {
   $('f-y0').value = S.f.y0 ?? ''; $('f-y1').value = S.f.y1 ?? '';
   $('f-missile').value = S.f.missile; $('f-site').value = S.f.site;
+  const yp = yearPresetOf(S.f, TODAY);
+  $('f-years').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === yp)));
+  if (!yp) $('f-fine').open = true;
   $('f-outcome').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.f.outcome)));
   $('f-est').setAttribute('aria-pressed', String(S.f.est));
+  const parts = filterParts(S.f, filterNames);
+  $('f-sum').textContent = parts.length ? parts.join('・') : 'すべて';
+  $('f-clear').hidden = isEmptyFilter(S.f);
 }
 
 function setupMapButtons() {
@@ -152,7 +171,7 @@ function renderMap() {
   const sel = S.sel;
   map.setData(F, sel, S.f);
   const hidden = F.filter((l) => !drawable(l, S.f)).length;
-  $('f-count').textContent = `${F.length} / ${S.L.length} 発${hidden ? `（推定の弧 ${hidden} 発を隠す）` : ''}`;
+  $('f-count').textContent = `${F.length} / ${S.L.length} 発${hidden ? `（推定の弧 ${hidden} 発は隠す）` : ''}`;
   // 一覧
   const ev = recentEvents(F);
   $('recent').innerHTML = ev.length ? ev.map((e) => {
@@ -218,7 +237,6 @@ function renderCard(l) {
       <div><b>${pk}</b><span>${pkl}</span></div>
       <div><b>${bm}</b><span>方位の中央値</span></div></div>${parts.length ? `<p>${parts.join('')}</p>` : ''}</div>`;
   }
-  const link = pressLink(l.sources);
   el.innerHTML = `
     <div class="top-row"><span class="tid">TARGET ${esc(l.id.toUpperCase())}</span>
       <span class="nav"><button type="button" id="c-prev" aria-label="同じ回の前の発" ${idx <= 0 ? 'disabled' : ''}>‹</button>${idx + 1} / ${sibs.length} 発<button type="button" id="c-next" aria-label="同じ回の次の発" ${idx >= sibs.length - 1 ? 'disabled' : ''}>›</button></span></div>
@@ -236,99 +254,139 @@ function renderCard(l) {
       <dt>軌道</dt><dd>${orbit}</dd>
       <dt>落下</dt><dd>${fall}</dd>
       <dt>成否</dt><dd>${OUTCOME_LABEL[outcomeOf(l)]}</dd>
-      <dt>出典と確度</dt><dd class="src">${src || '—'}</dd>
     </dl>
+    ${src ? `<details class="srcbox"><summary>出典と確度</summary><div class="src">${src}</div></details>` : ''}
     ${prof ? `<div class="box profile"><div class="bh">高度×距離の断面${others.length ? `（薄い線は同じ弾種の ${others.length} 発）` : ''}</div>${prof}</div>` : ''}
     ${habit}
-    <div class="links">${mk ? `<a class="pri" href="#specs=${esc(mk)}">弾種の諸元</a>` : ''}${link ? `<a href="${esc(link.url)}" rel="noopener">${esc(link.label)}</a>` : ''}</div>`;
+    ${mk ? `<div class="links"><a class="pri" href="#specs=${esc(mk)}">弾種の諸元</a></div>` : ''}`;
   const go = (d) => select(S.byId[sibs[idx + d]]);
   if ($('c-prev')) $('c-prev').onclick = () => go(-1);
   if ($('c-next')) $('c-next').onclick = () => go(1);
 }
 
+// 年の棒：期間の外は薄く、年の一部だけが期間に入る年は、入る発を濃く・外の発を薄く重ねる
+const yearClass = (y) => (y.state === 'in' ? '' : y.state);
+const yearLabel = (y) => `${y.year} 年 ${y.shots} 発${y.state === 'part' ? `（期間内 ${y.inShots} 発）` : ''}`;
+function yearBar(y, max, H) {
+  const h = y.shots ? Math.max(2, Math.round(y.shots / max * H)) : 0;
+  const inner = y.state === 'part' && y.shots ? `<i style="height:${Math.round(y.inShots / y.shots * 100)}%"></i>` : '';
+  return `<span class="b" style="height:${h}px">${inner}</span>`;
+}
+
 function renderTimeline() {
-  const F = filterLaunches(S.L, S.f, { ignoreYear: true });
-  const ys = shotsByYear(F, S.years[0], S.years[1]);
+  const ys = yearBars(S.L, S.f, S.years[0], S.years[1]);
   const max = Math.max(1, ...ys.map((y) => y.shots));
   const one = S.f.y0 != null && S.f.y0 === S.f.y1 ? S.f.y0 : null;
   $('tl-note').textContent = one ? `${one} 年に絞り込み中（もう一度押すと戻す）` : '年を押すとその年に絞る';
   $('bars').innerHTML = ys.map((y) => {
-    const inR = (S.f.y0 == null || y.year >= S.f.y0) && (S.f.y1 == null || y.year <= S.f.y1);
-    return `<button type="button" data-y="${y.year}" aria-pressed="${one === y.year}" class="${inR ? '' : 'off'}" aria-label="${y.year} 年 ${y.shots} 発"><span class="c">${y.shots || ''}</span><span class="b" style="height:${y.shots ? Math.max(2, Math.round(y.shots / max * 56)) : 0}px"></span><span class="y">${String(y.year).slice(2)}</span></button>`;
+    return `<button type="button" data-y="${y.year}" aria-pressed="${one === y.year}" class="${yearClass(y)}" aria-label="${yearLabel(y)}"><span class="c">${y.shots || ''}</span>${yearBar(y, max, 56)}<span class="y">${String(y.year).slice(2)}</span></button>`;
   }).join('');
   $('bars').onclick = (e) => {
     const b = e.target.closest('button[data-y]'); if (!b) return;
     const y = +b.dataset.y;
-    S.f = one === y ? { ...S.f, y0: null, y1: null } : { ...S.f, y0: y, y1: y };
+    S.f = one === y ? { ...S.f, y0: null, y1: null, d0: null } : { ...S.f, y0: y, y1: y, d0: null };
     syncFilterInputs(); renderMap();
   };
   if (!renderTimeline.done) { renderTimeline.done = true; $('bars').scrollLeft = $('bars').scrollWidth; }
 }
 
-// ---- 傾向と見積もり ----
+// ---- 傾向と分析 ----
 const WATCH = [
   '北朝鮮が出す航行警報・衛星打上げの予告の期間',
   '米韓・日米韓の演習の日程と、それに向けた北朝鮮の声明',
   '米軍の弾道ミサイル観測機の日本海への展開の報道',
   '西海・新浦などの試験場の衛星画像の変化',
 ];
+const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
+const deg3 = (d) => String(Math.round(d)).padStart(3, '0') + '°';
+function siteRowHtml(r) {
+  const pk = r.peak ? `${pad(r.peak.start)}〜${pad(r.peak.end)} 時台 <b>${pct(r.peak.share)}</b><small>n=${r.timeN}${r.timeProv ? `・推定 ${r.timeProv} を除く` : ''}</small>` : '<span class="muted">時刻の記載なし</span>';
+  const bg = r.bearing ? `${deg3(r.bearing.min)}〜${deg3(r.bearing.max)}<small>中央値 ${deg3(r.bearing.median)}・n=${r.bearing.n}${r.bearingProv ? `・推定 ${r.bearingProv} を除く` : ''}</small>` : '<span class="muted">—</span>';
+  const ms = r.missiles.length ? r.missiles.map((m) => `${esc(shortName(m.key))} <b>${pct(m.share)}</b>`).join('<br>') + `<small>n=${r.launches} 発</small>` : '<span class="muted">弾種不明</span>';
+  const rg = r.rangeMedian != null ? `<b>${nf(r.rangeMedian)} km</b><small>n=${r.rangeN}${r.rangeProv ? `・推定 ${r.rangeProv} を除く` : ''}</small>` : `<span class="muted">—</span>${r.rangeProv ? `<small>推定 ${r.rangeProv} を除く</small>` : ''}`;
+  return `<tr data-site="${esc(r.key)}"><th scope="row"><button type="button" data-site="${esc(r.key)}">${esc(S.sites[r.key]?.name || r.key)}</button></th>
+    <td><b>${r.events}</b> 回<small>${r.launches} 発</small></td><td class="num">${r.lastYear}</td><td>${pk}</td><td>${bg}</td><td>${ms}</td><td>${rg}</td></tr>`;
+}
 function renderTrends() {
   const st = S.stats, el = $('v-trends');
+  // 時刻・曜日・発射地・続けて撃つ傾向は、どれも絞り込みを当てた発と回から数える
+  const T = trendsData(S.L, S.E, S.f);
+  const { F, EV } = T;
+  const parts = filterParts(S.f, filterNames);
+  const hs = T.hours, pk = hs.peak;
+  const hot = (i) => hs.n && ((i - pk.start + 24) % 24) < PEAK_WIDTH;
+  const wk = T.weekdays, wmax = Math.max(...wk);
+  const rows = T.sites;
+  const sg = T.salvo, sp = T.shots, fu = T.follow;
+  // 年ごと（地図の年ごとの数と同じ数え方）
+  const ys = yearBars(S.L, S.f, S.years[0], S.years[1]);
+  const ymax = Math.max(1, ...ys.map((y) => y.shots));
+  const part = ys.find((y) => y.state === 'part');
+  // 次の発射の予想（すべての回の間隔から）
   const evs = S.E.slice().sort((a, b) => (a.id < b.id ? -1 : 1)), last = evs[evs.length - 1];
   const lastL = S.byId[last.launches[0]];
   const iv = intervalStats(S.E.map((e) => e.date));
   const q = st.days_between_events?.quartiles || iv.quartiles;
-  const w = nextWindow(last.date, q, todayJst());
+  const w = nextWindow(last.date, q, TODAY);
   const stateText = { before: `窓の前（窓の始まりまで ${w.q1 - w.elapsed} 日）`, in: '窓の中', after: `窓を過ぎた（窓の終わりから ${w.elapsed - w.q3} 日）` }[w.state];
-  const hc = st.hour_jst.counts, hn = st.hour_jst.n;
-  // 時間帯の幅は札の地点の癖（peakHours の既定）とそろえる
-  const pk = peakHours(hc, PEAK_WIDTH), best = { s: pk.start, n: pk.n }, hotEnd = pk.end, HOT_W = PEAK_WIDTH;
-  const wk = st.weekday, wtop = argmaxAll(wk.counts);
-  const sb = shotsBreakdown(st.shots_per_event.counts);
-  const cc = checkCounts(S.C);
-  const sites = topN(st.sites.counts, 6);
-  const smax = sites[0]?.n || 1;
+  const sp1 = (n) => pct(sp.n ? n / sp.n : null);
   el.innerHTML = `
-  <div class="t-main">
-    <section class="sec pk">
-      <div class="sh-row"><span class="sh">NEXT LAUNCH // 次の発射の見積もり</span>
-        <span class="muted">前回 ${esc(last.date)} ${esc(v(lastL?.time_jst) || '')} ${esc(lastL ? siteName(lastL) : '')} ／ 経過 ${w.elapsed} 日</span></div>
-      <div class="big"><span class="glow-n">${w.from.slice(5)} → ${w.to.slice(5)}</span><span>発射の間隔の中ほど半分（${w.q1}〜${w.q3} 日、${st.days_between_events?.n ?? iv.n} 回の間隔）。中央値なら ${w.mid.slice(5)}</span></div>
-      ${windowRuler(w, matchMedia('(max-width: 760px)').matches ? { W: 400, fs: 16 } : {})}
-      <div class="state">今日は<b>${stateText}</b>。間隔は ${S.years[0]}〜${S.years[1]} 年のすべての回から数える。</div>
-      <div class="sh" style="margin-top:14px">WATCH // 見るもの</div>
-      <ul class="watch">${WATCH.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-    </section>
-    <div class="t-row">
-      <section class="sec"><div class="sh">WEEKDAY // 曜日（日本時間、${wk.n} 回）</div>${weekRings(wk.labels, wk.counts)}
-        <p class="note">${esc(wtop.map((i) => wk.labels[i] + '曜').join('・'))}が最多（${wtop.length > 1 ? 'ともに ' : ''}${wk.counts[wtop[0]]} 回）。</p></section>
-      <section class="sec"><div class="sh">SHOTS // 1 回の発数</div>
-        <div class="big"><span class="glow-c" style="font-size:40px">${Math.round(sb.shareOneTwo * 100)}%</span><span>が 1〜2 発</span></div>
-        <p class="note">1 発 ${sb.one} 回 ／ 2 発 ${sb.two} 回 ／ 3 発以上 ${sb.more} 回 ／ 発数が数字で無い発表 ${sb.open} 回（${sb.n} 回中）</p></section>
-    </div>
-    <section class="sec">
-      <div class="check-row"><div><div class="sh">CROSSCHECK // 防衛省と CNS</div>${checkBand(cc)}</div>
-        <div class="kv3">${CHECK_ORDER.map((k) => `<div><span class="num" style="color:${CHECK_COLORS[k]}">${cc[k]}</span>${esc(k)}</div>`).join('')}</div></div>
-      <p class="note">防衛省の発表がある 2020 年以降の回を、CNS の記録と突き合わせた ${S.C.length} 件。<a href="#check">一覧を見る</a></p>
-    </section>
+  <div class="t-filter"><span>数える範囲：<b>${esc(parts.length ? parts.join('・') : 'すべての記録')}</b>（${EV.length} 回・${F.length} 発）</span>
+    <span class="t-fbtn"><a href="#map" id="t-tomap">地図で絞り込む</a>${isEmptyFilter(S.f) ? '' : '<button type="button" id="t-clear">解除</button>'}</span></div>
+  <div class="t-habits">
+    <section class="sec pk t-hour"><div class="sh">HOUR // 発射の時刻（日本時間）</div>
+      <p class="lead">${hs.n ? `時刻の分かる ${hs.n} 発のうち <b>${pk.n} 発（${pct(pk.share)}）</b>が ${pad(pk.start)}〜${pad(pk.end)} 時台。` : '時刻の分かる発がない。'}</p>
+      ${hBars(hs.counts.map((n, i) => ({ label: pad(i), n })), { hot, label: '時刻ごとの発数（日本時間、0〜23 時）' })}
+      <p class="note">${[hs.missing ? `時刻の記載が無い ${hs.missing} 発` : '', hs.prov ? `推定の時刻の ${hs.prov} 発` : ''].filter(Boolean).join('と')}${hs.missing || hs.prov ? 'は数えない。' : ''}差し色は最も多い ${PEAK_WIDTH} 時間。</p></section>
+    <section class="sec t-week"><div class="sh">WEEKDAY // 曜日（日本時間）</div>
+      <p class="lead">${EV.length} 回のうち最多は<b>${esc(wk.map((n, i) => (n === wmax ? WEEKDAYS[i] + '曜' : null)).filter(Boolean).join('・'))}</b>（${wmax} 回）。</p>
+      ${hBars(wk.map((n, i) => ({ label: WEEKDAYS[i], n })), { hot: (i) => wk[i] === wmax && wmax > 0, label: '曜日ごとの回数' })}
+      <div class="sh" style="margin-top:22px">SALVO // 続けて撃つ傾向</div>
+      <dl class="kv">
+        <dt>1 発目から 2 発目まで</dt><dd>${sg.n ? `中央値 <b>${nf(sg.median)} 分</b><small>中ほど半分は ${nf(sg.q1)}〜${nf(sg.q3)} 分・2 発の時刻が分かる ${sg.n} 回${sg.same ? `（2 発に同じ時刻が付いた ${sg.same} 回を除く）` : ''}</small>` : `<span class="muted">2 発の時刻が分かる回がない</span>${sg.same ? `<small>2 発に同じ時刻が付いた ${sg.same} 回を除く</small>` : ''}`}</dd>
+        <dt>1 回の発数</dt><dd>1 発 <b>${sp1(sp.one)}</b>・2 発 <b>${sp1(sp.two)}</b>・3 発以上 <b>${sp1(sp.more)}</b>${sp.open ? `・発数不明 <b>${sp1(sp.open)}</b>` : ''}<small>${sp.n} 回${sp.open ? `。発数不明は発数が数字で出ていない回` : ''}</small></dd>
+        <dt>3 日以内に次の回</dt><dd><b>${pct(fu.share)}</b><small>前の回から 1〜3 日で次の回が来た ${fu.near} / ${fu.n} 回${fu.same ? `。同じ日の別の回は ${fu.same} 回` : ''}</small></dd>
+      </dl></section>
   </div>
-  <div class="t-side">
-    <section class="sec"><div class="sh">HOUR // 発射の時刻（日本時間）</div>
-      ${hourDial(hc, { start: best.s, width: HOT_W }, `${Math.round(best.n / hn * 100)}%`, `${pad(best.s)}–${pad(hotEnd)} 時台`)}
-      <p class="note">時刻の分かる ${hn} 発のうち ${best.n} 発が ${pad(best.s)}〜${pad(hotEnd)} 時台。</p></section>
-    <section class="sec pk"><div class="sh">LAUNCH SITES // 発射地の上位（${st.sites.n} 発）</div>
-      <div class="sites">${sites.map((s) => `<div><div class="r"><span>${esc(S.sites[s.key]?.name || s.key)}</span><span>${s.n} 発</span></div><div class="bar" style="width:${Math.round(s.n / smax * 100)}%"></div></div>`).join('')}</div></section>
-  </div>`;
+  <section class="sec pk t-sites"><div class="sh-row"><span class="sh">SITES // 発射地ごとの癖</span><span class="muted">行を押すと地図でその地点に絞る<span class="t-scrollhint" hidden>。表は横に送れる</span></span></div>
+    ${rows.length ? `<div class="tscroll"><table class="habits"><thead><tr><th>発射地</th><th>回数</th><th>最後の年</th><th>多い時間帯</th><th>方位の範囲</th><th>多い弾種</th><th>飛距離の中央値</th></tr></thead><tbody>${rows.map(siteRowHtml).join('')}</tbody></table></div>` : `<p class="note">数える範囲に ${SITE_MIN_EVENTS} 回以上の発射地がない。</p>`}
+    <p class="note">数える範囲で ${SITE_MIN_EVENTS} 回以上の発射地（${rows.length} 地点）。n は各欄の母数。時間帯は最も多い ${PEAK_WIDTH} 時間の割合。推定の時刻・方位・飛距離は数えず、除いた数を添える。</p></section>
+  <section class="sec t-years"><div class="sh">YEARS // 年ごとの発射数</div>
+    <div class="ybars" role="img" aria-label="年ごとの発射数">${ys.map((y) => `<span class="${yearClass(y)}" title="${yearLabel(y)}"><span class="c">${y.shots || ''}</span>${yearBar(y, ymax, 64)}<span class="y">${String(y.year).slice(2)}</span></span>`).join('')}</div>
+    <p class="note">地図の画面の年ごとの数と同じ数え方（発の数）。弾種・発射地・成否の絞り込みを当て、期間の外の年は薄く描く。${part ? `一部だけ期間に入る ${part.year} 年は、${S.f.d0.slice(5).replace('-', '/')} から後の発だけを濃く描く。` : ''}</p></section>
+  <section class="sec t-next"><div class="sh-row"><span class="sh">NEXT LAUNCH // 次の発射の予想</span>
+      <span class="muted">前回 ${esc(last.date)} ${esc(v(lastL?.time_jst) || '')} ${esc(lastL ? siteName(lastL) : '')} ／ 経過 ${w.elapsed} 日</span></div>
+    <div class="big"><span class="glow-n">${w.from.slice(5)} → ${w.to.slice(5)}</span><span>発射の間隔の中ほど半分（${w.q1}〜${w.q3} 日、${st.days_between_events?.n ?? iv.n} 回の間隔）。中央値なら ${w.mid.slice(5)}</span></div>
+    ${windowRuler(w, matchMedia('(max-width: 760px)').matches ? { W: 400, fs: 16 } : { W: 820 })}
+    <div class="state">今日は<b>${stateText}</b>。間隔は ${S.years[0]}〜${S.years[1]} 年のすべての回から数える。</div>
+    <div class="sh" style="margin-top:14px">WATCH // 見るもの</div>
+    <ul class="watch">${WATCH.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  el.querySelector('.habits')?.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-site]'); if (!r) return;
+    S.f = { ...S.f, site: r.dataset.site }; syncFilterInputs();
+    location.hash = '#map';
+  });
+  const yb = el.querySelector('.ybars'); if (yb) yb.scrollLeft = yb.scrollWidth;
+  // 表が横に送れる幅のときだけ、送れることを書く
+  const ts = el.querySelector('.tscroll'), hint = el.querySelector('.t-scrollhint');
+  if (ts && hint) {
+    const upd = () => { hint.hidden = ts.scrollWidth <= ts.clientWidth + 1; };
+    upd();
+    if (!renderTrends.ro) { renderTrends.ro = new ResizeObserver(() => { const t = $('v-trends').querySelector('.tscroll'), hh = $('v-trends').querySelector('.t-scrollhint'); if (t && hh) hh.hidden = t.scrollWidth <= t.clientWidth + 1; }); }
+    renderTrends.ro.disconnect(); renderTrends.ro.observe(ts);
+  }
+  if ($('t-clear')) $('t-clear').onclick = () => { S.f = { ...EMPTY_FILTER }; syncFilterInputs(); renderTrends(); };
 }
 
 // ---- 諸元 ----
 function launchCount(key) { return S.L.filter((l) => l.missile?.key === key).length; }
 function figHtml(imgs) {
-  return imgs.map((im) => {
-    const lic = im.license_url ? `<a href="${esc(im.license_url)}" rel="noopener">${esc(im.license)}</a>` : esc(im.license);
-    return `<figure><a href="${esc(im.page_url || im.image_url)}" rel="noopener"><img src="${esc(BASE + im.file)}" alt="${esc(im.caption)}" loading="lazy"></a>
-      <figcaption>${esc(im.caption)}<br><span class="cr">${esc(im.author || im.media || '')}${im.author || im.media ? '、' : ''}${lic}</span></figcaption></figure>`;
-  }).join('');
+  return imgs.map((im) => `<figure><a href="${esc(im.page_url || im.image_url)}" rel="noopener"><img src="${esc(BASE + im.file)}" alt="${esc(im.caption)}" loading="lazy"></a>
+      <figcaption>${esc(im.caption)}</figcaption></figure>`).join('');
+}
+function creditHtml(im) {
+  const lic = im.license_url ? `<a href="${esc(im.license_url)}" rel="noopener">${esc(im.license)}</a>` : esc(im.license);
+  return `<li><a href="${esc(im.page_url || im.image_url)}" rel="noopener">${esc(im.caption)}</a> <span>${esc(im.author || im.media || '')}${im.author || im.media ? '、' : ''}${lic}</span></li>`;
 }
 function renderSpecs() {
   const el = $('v-specs');
@@ -352,6 +410,7 @@ function renderSpecs() {
   const lnch = (m.launchers || []).map((k) => S.launchers[k]).filter(Boolean);
   const n = launchCount(m.key);
   const flown = m.range_flown_km != null ? `<span class="num">${nf(m.range_flown_km)} km</span>` : '<span class="muted">—</span>';
+  const credits = [...imgs, ...lnch.flatMap((x) => x.images || [])];
   const srcs = (m.sources || []).map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.org)}</a> <span>${esc((s.field || []).map(fieldName).join('・'))}</span></li>`).join('');
   el.innerHTML = `
   <section class="sec pk">
@@ -383,9 +442,11 @@ function renderSpecs() {
         <dt>記録</dt><dd class="wide"><span class="num" style="color:#fff">${n}</span> 発 ${n ? `<a href="#map" id="s-onmap">地図で見る</a>` : ''}</dd>
       </dl></section>
     ${lnch.length ? `<section class="sec"><div class="sh">LAUNCHERS // 発射台</div><div class="launchers">${lnch.map((x) => `<div class="lc"><span class="k">${esc(x.kind || '')}${x.axles ? ` ／ ${x.axles} 軸` : ''}</span>${esc(x.name_ja)}${x.notes ? `<span class="muted" style="font-size:12px">${esc(x.notes)}</span>` : ''}${(x.images || []).length ? `<div class="figs">${figHtml(x.images)}</div>` : ''}</div>`).join('')}</div></section>` : ''}
-    <section class="sec two">
-      <div><div class="sh">SPLIT // 出典どうしの割れ</div><p>${esc(m.notes || '出典どうしの割れの記載はない。')}</p></div>
-      <div><div class="sh">SOURCES // 出典</div><ul class="srcs">${srcs}</ul></div>
+    <section class="sec"><div class="sh">SPLIT // 出典どうしの割れ</div><p class="split">${esc(m.notes || '出典どうしの割れの記載はない。')}</p>
+      <details class="srcbox"><summary>出典</summary>
+        <div class="fl">諸元</div><ul class="srcs">${srcs || '<li>—</li>'}</ul>
+        ${credits.length ? `<div class="fl">画像（作者と利用条件）</div><ul class="srcs">${credits.map(creditHtml).join('')}</ul>` : ''}
+      </details>
     </section>
   </div>`;
   $('s-pick').onchange = (e) => { location.hash = '#specs=' + e.target.value; };
@@ -393,34 +454,6 @@ function renderSpecs() {
 }
 const FIELD_JA = { range_km: '射程', range_flown_km: '実績の飛距離', propellant: '燃料', stages: '段数', launchers: '発射台', length_m: '全長', diameter_m: '直径', launch_mass_t: '発射重量', warhead: '弾頭', status: '配備', name_dprk: '北朝鮮の呼び名', first_flight: '初飛行', trajectory: '軌道', class: '区分', name_ja: '名前', names_other: '別名' };
 const fieldName = (f) => FIELD_JA[f] || f;
-
-// ---- 照合 ----
-const DIFF_JA = { time_jst: '時刻', apogee_km: '最高高度', range_km: '飛距離', bearing_deg: '方位', shots: '発数', date: '日付', missile: '弾種', site: '発射地' };
-function renderCheck() {
-  const el = $('v-check'), cc = checkCounts(S.C);
-  const on = S.chk;
-  const rows = S.C.filter((r) => !on.size || on.has(r.status)).sort((a, b) => (a.date < b.date ? 1 : -1));
-  const evByDate = {}; for (const e of S.E) (evByDate[e.date] ||= []).push(e);
-  el.innerHTML = `
-  <section class="sec"><div class="sh-row"><span class="sh">CROSSCHECK // 防衛省の発表と CNS の記録</span><span class="muted">${rows.length} / ${S.C.length} 件</span></div>
-  <p class="note">防衛省の発表がある 2020 年以降の回ごとに、CNS の記録と日付・発数・値を突き合わせた。どちらが正しいかは決めず、両方の値を並べる。</p></section>
-  <div class="chk-filter" role="group" aria-label="区分で絞る">${CHECK_ORDER.map((k) => `<button type="button" data-k="${esc(k)}" aria-pressed="${on.has(k)}"><i style="background:${CHECK_COLORS[k]}"></i>${esc(k)} <span class="num">${cc[k]}</span></button>`).join('')}</div>
-  <table class="chk"><thead><tr><th>日付</th><th>区分</th><th>防衛省</th><th>CNS</th><th>差</th><th></th></tr></thead><tbody>
-  ${rows.map((r) => {
-    const ev = r.mod ? S.evById[r.mod.event] : (evByDate[r.cns?.date] || [])[0];
-    const first = ev?.launches?.[0];
-    const mod = r.mod ? `${r.mod.shots != null ? r.mod.shots + ' 発' : (r.mod.min_shots != null ? r.mod.min_shots + ' 発以上' : '発数不明')}${r.mod.editions?.length ? ` <a href="${esc(r.mod.editions[r.mod.editions.length - 1])}" rel="noopener">発表</a>` : ''}` : '<span class="muted">発表なし</span>';
-    const cns = r.cns ? `${esc(r.cns.date)} ${r.cns.shots != null ? r.cns.shots + ' 発' : ''}` : '<span class="muted">記録なし</span>';
-    const diffs = r.diffs?.length ? `<ul>${r.diffs.map((d) => `<li>${esc(DIFF_JA[d.field] || d.field)}${d.seq ? `（${d.seq} 発目）` : ''}：防衛省 ${esc(fmtDiff(d.mod))} ／ CNS ${esc(fmtDiff(d.cns))}</li>`).join('')}</ul>` : '';
-    return `<tr><td class="d" data-k="日付">${esc(r.date)}</td><td data-k="区分"><span class="st"><i style="background:${CHECK_COLORS[r.status]}"></i>${esc(r.status)}</span></td><td data-k="防衛省">${mod}</td><td data-k="CNS">${cns}</td><td data-k="差">${diffs || '<span class="muted">—</span>'}</td><td>${first ? `<a class="go" href="#launch=${esc(first)}">地図</a>` : ''}</td></tr>`;
-  }).join('')}</tbody></table>`;
-  el.querySelector('.chk-filter').onclick = (e) => {
-    const b = e.target.closest('button[data-k]'); if (!b) return;
-    const k = b.dataset.k; if (on.has(k)) on.delete(k); else on.add(k);
-    renderCheck();
-  };
-}
-const fmtDiff = (x) => (x == null ? '—' : typeof x === 'object' ? JSON.stringify(x) : String(x).replace(/^>=(\d+)$/, '$1 以上'));
 
 main().catch((e) => {
   console.error(e);

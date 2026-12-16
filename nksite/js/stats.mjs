@@ -56,10 +56,3 @@ export function argmaxAll(xs) {
 export function topN(counts, n) {
   return Object.entries(counts).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([key, c]) => ({ key, n: c }));
 }
-
-export const CHECK_ORDER = ['一致', '値の差', '発数の差', '日付の差', '防衛省のみ', 'CNS のみ'];
-export function checkCounts(rows) {
-  const c = Object.fromEntries(CHECK_ORDER.map((k) => [k, 0]));
-  for (const r of rows) c[r.status] = (c[r.status] || 0) + 1;
-  return c;
-}

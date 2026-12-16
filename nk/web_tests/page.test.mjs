@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseHash } from '../../nksite/js/route.mjs';
+
+const read = (p) => readFileSync(new URL('../../nksite/' + p, import.meta.url), 'utf8');
+const html = read('index.html');
+const app = read('js/app.mjs');
+const all = [html, app, read('js/charts.mjs'), read('js/habits.mjs'), read('js/data.mjs'), read('js/stats.mjs'), read('js/route.mjs')].join('\n');
+
+test('古い #check は地図へ送る', () => {
+  assert.deepEqual(parseHash('#check'), { view: 'map', redirect: '#map' });
+  assert.deepEqual(parseHash('#trends'), { view: 'trends' });
+  assert.deepEqual(parseHash('#specs=kn-25'), { view: 'specs', spec: 'kn-25' });
+  assert.deepEqual(parseHash('#launch=2026-12-10-a-1'), { view: 'map', launch: '2026-12-10-a-1' });
+  assert.deepEqual(parseHash(''), { view: 'map' });
+});
+
+test('照合の画面と切り替えの項目は無い', () => {
+  assert.ok(!html.includes('#check') && !html.includes('v-check') && !html.includes('照合'));
+  assert.ok(!app.includes('#check') && !app.includes('crosscheck') && !app.includes('CROSSCHECK'));
+  assert.equal((html.match(/data-view="/g) || []).length, 3);
+});
+
+test('「見積もり」は画面に無く、「傾向と分析」にそろえる', () => {
+  assert.ok(!all.includes('見積もり'));
+  assert.match(html, /<a href="#trends" data-view="trends">傾向と分析<\/a>/);
+  assert.match(html, /aria-label="傾向と分析"/);
+  assert.match(html, /<meta name="description" content="[^"]*分析/);
+  assert.ok(app.includes('次の発射の予想'));
+});
+
+test('出典は閉じた details に入れる', () => {
+  assert.match(html, /<footer[^>]*>[\s\S]*<details class="srcbox"><summary>出典<\/summary>[\s\S]*<\/details>\s*<\/footer>/);
+  assert.ok(!/<details[^>]*\sopen/.test(html));
+  assert.ok(app.includes('<details class="srcbox"><summary>出典と確度</summary>'));
+  assert.ok(app.includes('<details class="srcbox"><summary>出典</summary>'));
+  // 画像の下には作者と利用条件を出さない
+  assert.ok(!/<figcaption>[^`]*license/.test(app));
+});
+
+test('絞り込みは地図の上から開け、年の札・中身の 1 行・解除がある', () => {
+  const i = html.indexOf('class="fpanel"'), j = html.indexOf('class="stage"');
+  assert.ok(i > 0 && i < j, '絞り込みは地図より前に置く');
+  for (const id of ['filter-toggle', 'f-sum', 'f-clear', 'f-years', 'f-y0', 'f-y1', 'f-missile', 'f-site', 'f-outcome']) assert.ok(html.includes(`id="${id}"`), id);
+  const css = read('css/nk.css');
+  const mob = css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mob, /\.fpanel \{ order: 0;/);
+  assert.match(mob, /\.chips-f button, \.seg button, \.filters \.est \{ min-height: 44px;/);
+  assert.match(mob, /\.filters select \{ height: 48px;/);
+});
+
+test('傾向と分析は癖を先に、次の発射の予想を後に置く', () => {
+  const t = app.slice(app.indexOf('function renderTrends'));
+  const pos = ['HOUR //', 'WEEKDAY //', 'SALVO //', 'SITES //', 'YEARS //', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
+  assert.ok(pos.every((p) => p > 0), String(pos));
+  assert.deepEqual([...pos].sort((a, b) => a - b), pos);
+  assert.ok(!t.includes('CROSSCHECK'));
+});
+
+test('画面の文に保身の言い回しと裏方の名前を書かない', () => {
+  for (const w of ['とは限りません', 'とは限らない', 'ではありません', '保証', 'GitHub Pages', 'リポジトリ', 'observatory-data']) assert.ok(!html.includes(w), w);
+});
+
+test('傾向と分析の数は絞り込みを当てて数える（trendsData に S.f を渡す）', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  assert.ok(t.includes('trendsData(S.L, S.E, S.f)'));
+  for (const fn of ['hourStats(', 'siteHabits(', 'salvoGaps(', 'shotsPerEvent(', 'weekdayCounts(', 'eventsFor(']) assert.ok(!t.includes(fn), fn);
+  assert.ok(!/minEvents:\s*\d/.test(t), '閾値は SITE_MIN_EVENTS だけで決める');
+  assert.ok(t.includes('<th>最後の年</th>') && !t.includes('<th>最近</th>'));
+});
+
+test('スマホの絞り込み：欄の下に「地図を見る」、表の横送りの添え書きは送れる幅のときだけ', () => {
+  const i = html.indexOf('id="f-est"'), j = html.indexOf('id="f-go"'), k = html.indexOf('</form>');
+  assert.ok(i > 0 && i < j && j < k);
+  assert.match(html, /id="f-go"[^>]*>地図を見る</);
+  assert.ok(app.includes('<span class="t-scrollhint" hidden>'));
+  assert.ok(app.includes('ts.scrollWidth <= ts.clientWidth'));
+});

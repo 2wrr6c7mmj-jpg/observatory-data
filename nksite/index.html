@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DPRK BM LOG — 北朝鮮の弾道ミサイル発射の記録</title>
-<meta name="description" content="北朝鮮の弾道ミサイル・衛星打上げの発射の記録を、発射地・弾種・軌道・時刻で見る地図と傾向・諸元。">
+<meta name="description" content="北朝鮮の弾道ミサイル・衛星打上げの発射の記録。発射地・弾種・軌道・時刻で見る地図、発射の癖の分析と次の発射の予想、弾種の諸元。">
 <meta name="theme-color" content="#020509">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/nk.css">
@@ -15,9 +15,8 @@
   <div class="brand"><span class="logo">DPRK BM LOG</span><h1>北朝鮮の弾道ミサイル発射の記録</h1></div>
   <nav class="tabs" aria-label="表示の切り替え">
     <a href="#map" data-view="map">地図</a>
-    <a href="#trends" data-view="trends">傾向と見積もり</a>
+    <a href="#trends" data-view="trends">傾向と分析</a>
     <a href="#specs" data-view="specs">諸元</a>
-    <a href="#check" data-view="check">防衛省との照合</a>
   </nav>
   <div class="counts mono" id="counts"></div>
 </header>
@@ -26,24 +25,32 @@
 <p class="loading" id="loading">読み込み中…</p>
 
 <section class="view v-map" id="v-map" hidden aria-label="地図">
-  <aside class="left" aria-label="絞り込みと一覧">
-    <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">絞り込み</button>
-    <form class="filters" id="filters" aria-label="絞り込み">
-      <div class="head">FILTER <span id="f-count" class="mono"></span></div>
-      <div class="row2">
-        <label>年から<select id="f-y0"></select></label>
-        <label>年まで<select id="f-y1"></select></label>
-      </div>
+  <div class="fpanel" aria-label="絞り込み">
+    <div class="fbar">
+      <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">絞り込み</button>
+      <div class="fsum"><span class="head">FILTER</span> <span id="f-sum"></span> <span id="f-count" class="mono"></span></div>
+      <button type="button" class="f-clear" id="f-clear" hidden>解除</button>
+    </div>
+    <form class="filters" id="filters" aria-label="絞り込みの条件">
+      <div class="fl">期間</div>
+      <div class="chips-f" role="group" aria-label="期間" id="f-years"></div>
+      <details class="fine" id="f-fine"><summary>年の範囲を細かく選ぶ</summary>
+        <div class="row2">
+          <label>年から<select id="f-y0"></select></label>
+          <label>年まで<select id="f-y1"></select></label>
+        </div>
+      </details>
       <label>弾種<select id="f-missile"></select></label>
       <label>発射地<select id="f-site"></select></label>
+      <div class="fl">成否</div>
       <div class="seg" role="group" aria-label="成否" id="f-outcome">
         <button type="button" data-v="">すべて</button><button type="button" data-v="success">成功</button><button type="button" data-v="failure">失敗</button><button type="button" data-v="unknown">記載なし</button>
       </div>
-      <div class="seg2">
-        <button type="button" id="f-est" aria-pressed="true" class="dashed">推定の弧を出す</button>
-        <button type="button" id="f-reset">戻す</button>
-      </div>
+      <button type="button" id="f-est" aria-pressed="true" class="dashed est">推定の弧を出す</button>
+      <button type="button" id="f-go" class="f-go">地図を見る</button>
     </form>
+  </div>
+  <aside class="left" aria-label="発射の一覧">
     <div class="recent">
       <div class="head">RECENT // 発射の一覧</div>
       <ol id="recent"></ol>
@@ -80,19 +87,20 @@
   </div>
 </section>
 
-<section class="view v-trends" id="v-trends" hidden aria-label="傾向と見積もり"></section>
+<section class="view v-trends" id="v-trends" hidden aria-label="傾向と分析"></section>
 <section class="view v-specs" id="v-specs" hidden aria-label="諸元"></section>
-<section class="view v-check" id="v-check" hidden aria-label="防衛省との照合"></section>
 </main>
 
 <footer class="credits" id="credits">
-  <p>出典：<a href="https://www.mod.go.jp/j/surround/northKorea/index.html" rel="noopener">防衛省・内閣官房「北朝鮮のミサイル等関連情報」</a>（2020 年以降の発表）。
+  <p class="tz">日時はすべて日本時間。「推定」と記した値は、同じ弾種の実績などから置いた値。</p>
+  <details class="srcbox"><summary>出典</summary>
+  <p><a href="https://www.mod.go.jp/j/surround/northKorea/index.html" rel="noopener">防衛省・内閣官房「北朝鮮のミサイル等関連情報」</a>（2020 年以降の発表）。
   <a href="https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/" rel="noopener">CNS North Korea Missile Test Database</a>（James Martin Center for Nonproliferation Studies が Nuclear Threat Initiative のために作成。防衛省の発表に無い回と値を補う）。
   地名・日本時間の整理は <a href="https://github.com/nagix/nk-missile-tests" rel="noopener">nk-missile-tests</a>（Apache License 2.0）による。
   ミサイル運用基地は <a href="https://beyondparallel.csis.org/" rel="noopener">CSIS Beyond Parallel</a>。諸元は防衛省・CSIS Missile Threat・Wikipedia ほか、各弾種に出典を示す。</p>
-  <p>参考画像は Wikimedia Commons ほか。作者と利用条件を各画像に示す。CC BY-SA の画像は縮めたものを同じ利用条件で配る。
+  <p>参考画像は Wikimedia Commons ほか。作者と利用条件は諸元の画面の「出典」に示す。CC BY-SA の画像は縮めたものを同じ利用条件で配る。
   地図の陸地は <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>（パブリックドメイン）を <a href="https://github.com/topojson/world-atlas" rel="noopener">world-atlas</a>（ISC ライセンス）から切り出したもの。</p>
-  <p>日時はすべて日本時間。「推定」と記した値は、同じ弾種の実績などから置いた値で、公表値ではない。</p>
+  </details>
 </footer>
 </body>
 </html>
