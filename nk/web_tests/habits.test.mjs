@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  YEAR_PRESETS, applyYearPreset, yearPresetOf, filterParts, isEmptyFilter, eventsFor, hourStats, weekdayOf, weekdayCounts,
+  bearingSpan, siteHabits, salvoGaps, shotsPerEvent, followUps,
+} from '../../nksite/js/habits.mjs';
+import { EMPTY_FILTER, filterLaunches, shotsByYear } from '../../nksite/js/data.mjs';
+
+const P = (v, basis = 'published') => ({ v, basis });
+let n = 0;
+function L(o = {}) {
+  n++;
+  return {
+    id: `x-${n}`, event: `e${n}`, seq: 1, date: '2026-12-10', time_jst: P('16:04'), kind: 'ballistic',
+    missile: { key: 'kn-25' }, site: { key: 'hodo', lat: 39.4, lon: 127.5, basis: 'cns' },
+    bearing_deg: P(72, 'cns'), apogee_km: P(70), range_km: P(590), impact: {}, outcome: null, sources: [], ...o,
+  };
+}
+
+test('年の札：全期間・直近 1 年・2022 年〜・2017 年〜。ほかの絞り込みは残す', () => {
+  assert.deepEqual(YEAR_PRESETS.map((p) => p.label), ['全期間', '直近 1 年', '2022 年〜', '2017 年〜']);
+  const today = '2026-12-16';
+  const f0 = { ...EMPTY_FILTER, missile: 'kn-25', y0: 2019, y1: 2020 };
+  const a = applyYearPreset(f0, 'last1', today);
+  assert.deepEqual([a.d0, a.y0, a.y1, a.missile], ['2025-12-16', null, null, 'kn-25']);
+  assert.equal(yearPresetOf(a, today), 'last1');
+  const b = applyYearPreset(a, 'since2022', today);
+  assert.deepEqual([b.d0, b.y0, b.y1], [null, 2022, null]);
+  assert.equal(yearPresetOf(b, today), 'since2022');
+  assert.equal(yearPresetOf(applyYearPreset(b, 'all', today), today), 'all');
+  // 細かい範囲はどの札にも当たらない
+  assert.equal(yearPresetOf(f0, today), null);
+  assert.equal(yearPresetOf({ ...EMPTY_FILTER, y0: 2019 }, today), null);
+});
+
+test('絞り込みの中身は 1 行の部品に、何も絞っていなければ空', () => {
+  const names = { missile: (k) => ({ 'kn-25': 'KN-25' }[k]), site: (k) => ({ hodo: '虎島半島' }[k]) };
+  assert.deepEqual(filterParts(EMPTY_FILTER, names), []);
+  assert.equal(isEmptyFilter(EMPTY_FILTER), true);
+  const f = { ...EMPTY_FILTER, y0: 2022, missile: 'kn-25', site: 'hodo', outcome: 'failure', est: false };
+  assert.deepEqual(filterParts(f, names), ['2022 年〜', 'KN-25', '虎島半島', '失敗', '推定の弧を隠す']);
+  assert.equal(isEmptyFilter(f), false);
+  assert.deepEqual(filterParts({ ...EMPTY_FILTER, y0: 2017, y1: 2017 }), ['2017 年']);
+  assert.deepEqual(filterParts({ ...EMPTY_FILTER, y1: 2019 }), ['〜2019 年']);
+  assert.deepEqual(filterParts({ ...EMPTY_FILTER, d0: '2025-12-16' }), ['2025-12-16 から']);
+  assert.deepEqual(filterParts({ ...EMPTY_FILTER, missile: '_none' }), ['弾種不明']);
+  assert.equal(isEmptyFilter({ ...EMPTY_FILTER, est: false }), false);
+});
+
+test('数える回：発の無い回は弾種・発射地・成否で絞っていないときだけ日付で数える', () => {
+  const xs = [L({ event: 'a', date: '2020-01-01' }), L({ event: 'b', date: '2023-01-01', site: { key: 'sohae' } })];
+  const E = [{ id: 'a', date: '2020-01-01', launches: ['x'] }, { id: 'b', date: '2023-01-01', launches: ['y'] }, { id: 'c', date: '2023-05-01', launches: [], shots: 2 }];
+  const ids = (f) => eventsFor(E, xs, { ...EMPTY_FILTER, ...f }).map((e) => e.id).join();
+  assert.equal(ids({}), 'a,b,c');
+  assert.equal(ids({ y0: 2022 }), 'b,c');
+  assert.equal(ids({ site: 'hodo' }), 'a');
+});
+
+test('時刻：推定の時刻と記載なしは数えず、最多の 3 時間を返す', () => {
+  const xs = [L({ time_jst: P('05:10') }), L({ time_jst: P('06:40') }), L({ time_jst: P('07:00') }), L({ time_jst: P('16:00') }),
+    L({ time_jst: P('06:00', 'provisional') }), L({ time_jst: P(null, null) })];
+  const h = hourStats(xs);
+  assert.deepEqual([h.n, h.prov, h.missing], [4, 1, 1]);
+  assert.deepEqual([h.peak.start, h.peak.end, h.peak.n], [5, 7, 3]);
+  assert.equal(h.counts.length, 24);
+});
+
+test('曜日は月曜を 0 に数える', () => {
+  assert.equal(weekdayOf('2026-12-14'), 0); // 月
+  assert.equal(weekdayOf('2026-12-20'), 6); // 日
+  assert.deepEqual(weekdayCounts([{ date: '2026-12-14' }, { date: '2026-12-16' }, { date: '2026-12-16' }]), [1, 0, 2, 0, 0, 0, 0]);
+});
+
+test('方位の範囲は北をまたいでよい', () => {
+  assert.deepEqual(bearingSpan([350, 10, 20, 0]), { min: 350, max: 20, median: 5, n: 4 });
+  assert.deepEqual(bearingSpan([60, 90, 120]), { min: 60, max: 120, median: 90, n: 3 });
+  assert.equal(bearingSpan([]), null);
+});
+
+test('発射地の癖の表：5 回以上の地点だけ。推定の値は除いて数え、除いた数を添える', () => {
+  const xs = [];
+  for (let i = 0; i < 5; i++) xs.push(L({ event: `h${i}`, date: `${2019 + i}-05-01`, time_jst: P(`0${5 + (i % 3)}:30`), bearing_deg: P(60 + i * 10), range_km: P(300 + i * 100) }));
+  xs.push(L({ event: 'h0', seq: 2, missile: { key: 'hwasong-11a' }, range_km: P(3000, 'provisional'), time_jst: P('05:40') }));
+  for (let i = 0; i < 4; i++) xs.push(L({ event: `s${i}`, site: { key: 'sohae' } }));
+  const rows = siteHabits(xs);
+  assert.equal(rows.length, 1, '4 回の地点は出さない');
+  const r = rows[0];
+  assert.deepEqual([r.key, r.events, r.launches, r.lastYear], ['hodo', 5, 6, 2026]);
+  assert.deepEqual([r.peak.start, r.peak.end, r.peak.n, r.timeN], [5, 7, 6, 6]);
+  assert.deepEqual([r.bearing.min, r.bearing.max, r.bearing.n], [60, 100, 6]);
+  assert.deepEqual([r.rangeMedian, r.rangeN, r.rangeProv], [500, 5, 1]);
+  assert.deepEqual(r.missiles.map((m) => [m.key, m.n]), [['kn-25', 5], ['hwasong-11a', 1]]);
+  assert.ok(Math.abs(r.missiles[0].share - 5 / 6) < 1e-12);
+  assert.equal(siteHabits(xs, { minEvents: 4 }).length, 2);
+});
+
+test('続けて撃つ傾向：1 発目から 2 発目までの分・発数の割合・3 日以内の次の回', () => {
+  const xs = [
+    L({ event: 'a', seq: 1, time_jst: P('07:00') }), L({ event: 'a', seq: 2, time_jst: P('07:12') }),
+    L({ event: 'b', seq: 1, time_jst: P('23:55') }), L({ event: 'b', seq: 2, time_jst: P('00:05') }),
+    L({ event: 'c', seq: 1, time_jst: P('05:00') }), L({ event: 'c', seq: 2, time_jst: P('05:30', 'provisional') }),
+    L({ event: 'd', seq: 1, time_jst: P('05:00') }),
+  ];
+  const g = salvoGaps(xs);
+  assert.deepEqual([g.n, g.min, g.max, g.median], [2, 10, 12, 11]);
+  const E = [{ date: '2026-01-01', shots: 1 }, { date: '2026-01-03', shots: 2 }, { date: '2026-01-03', shots: 3 }, { date: '2026-02-01', shots: null }, { date: '2026-02-04', shots: 1 }];
+  assert.deepEqual(shotsPerEvent(E), { one: 2, two: 1, more: 1, open: 1, n: 5 });
+  const f = followUps(E, 3);
+  assert.deepEqual([f.n, f.near, f.same], [4, 2, 1]);
+  assert.equal(f.share, 0.5);
+});
+
+test('年ごとの数は地図の年ごとの数と同じ数え方', () => {
+  const xs = [L({ date: '2020-01-01' }), L({ date: '2022-01-01' }), L({ date: '2022-03-01', site: { key: 'sohae' } })];
+  const f = { ...EMPTY_FILTER, site: 'hodo', y0: 2022 };
+  const a = shotsByYear(filterLaunches(xs, f, { ignoreYear: true }), 2020, 2022);
+  assert.deepEqual(a.map((y) => y.shots), [1, 0, 1]);
+});
+
+test('実データ：表の行はどれも 5 回以上で、母数は絞り込みの発の数を超えない', () => {
+  const L0 = JSON.parse(readFileSync(new URL('../../docs/data/nk/launches.json', import.meta.url)));
+  const rows = siteHabits(L0);
+  assert.ok(rows.length > 0);
+  for (const r of rows) {
+    assert.ok(r.events >= 5, r.key);
+    assert.ok(r.timeN + r.timeProv <= r.launches && r.rangeN + r.rangeProv <= r.launches, r.key);
+  }
+  const h = hourStats(L0);
+  assert.equal(h.n + h.prov + h.missing, L0.length);
+});

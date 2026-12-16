@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   launchGeom, usesEstimate, filterLaunches, drawable, shotsByYear, recentEvents, siteHabit, peakHours, bearingMedian,
-  median, lo, hi, fmtRange, outcomeOf, EMPTY_FILTER, pressLink, fallText,
+  median, lo, hi, fmtRange, outcomeOf, EMPTY_FILTER, fallText,
 } from '../../nksite/js/data.mjs';
 
 const P = (v, basis = 'published', qual = null) => ({ v, basis, qual });
@@ -49,6 +49,8 @@ test('絞り込み：年・弾種（不明を含む）・発射地・成否', ()
   assert.equal(ids({ site: 'hodo' }), 'c');
   assert.equal(ids({ outcome: 'unknown' }), 'c');
   assert.equal(filterLaunches(xs, { ...EMPTY_FILTER, y0: 2026, y1: 2026 }, { ignoreYear: true }).length, 3);
+  assert.equal(ids({ d0: '2022-01-05' }), 'b,c');
+  assert.equal(ids({ d0: '2022-01-06' }), 'c');
   assert.equal(outcomeOf(L({ outcome: 'partial' })), 'unknown');
 });
 
@@ -103,16 +105,6 @@ test('地点の癖：推定の飛距離は幅・中央値に入れず、数だ�
   assert.deepEqual([h.rangeMin, h.rangeMax, h.rangeMedian, h.rangeN, h.rangeProvN], [300, 500, 400, 2, 1]);
   const only = siteHabit([L({ range_km: P(200, 'provisional') })], 38.875, 125.926, 30);
   assert.deepEqual([only.rangeMin, only.rangeMax, only.rangeMedian, only.rangeProvN], [null, null, null, 1]);
-});
-
-test('札のリンク：防衛省の版があるときだけ「防衛省の発表」、CNS だけなら CNS のデータベース', () => {
-  const mod = { org: '防衛省・内閣官房', url: 'https://www.mod.go.jp/j/press/news/x.html', edition: '第1報' };
-  const cns = { org: 'CNS North Korea Missile Test Database', url: 'https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/', edition: null };
-  assert.deepEqual(pressLink([cns, mod]), { url: mod.url, label: '防衛省の発表' });
-  const c = pressLink([cns]);
-  assert.equal(c.label, 'CNS のデータベース'); assert.equal(c.url, cns.url);
-  assert.notEqual(c.label, '防衛省の発表');
-  assert.equal(pressLink([]), null); assert.equal(pressLink(undefined), null);
 });
 
 test('落下の欄：推定の落下点で海域の記載が無ければ「記載なし［推定］」にしない', () => {

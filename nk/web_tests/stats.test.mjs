@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { intervalStats, nextWindow, quantile, addDays, daysBetween, todayJst, shotsBreakdown, topN, checkCounts, argmaxAll } from '../../nksite/js/stats.mjs';
+import { intervalStats, nextWindow, quantile, addDays, daysBetween, todayJst, shotsBreakdown, topN, argmaxAll } from '../../nksite/js/stats.mjs';
 
 test('日付の足し引き（月・年をまたぐ）', () => {
   assert.equal(addDays('2026-12-10', 32), '2027-01-11');
@@ -50,8 +50,6 @@ test('1 回の発数の内訳', () => {
   assert.ok(Math.abs(b.shareOneTwo - 134 / 158) < 1e-12);
 });
 
-test('上位と照合の数', () => {
+test('上位', () => {
   assert.deepEqual(topN({ a: 3, b: 5, c: 3 }, 2), [{ key: 'b', n: 5 }, { key: 'a', n: 3 }]);
-  const c = checkCounts([{ status: '一致' }, { status: '一致' }, { status: 'CNS のみ' }]);
-  assert.equal(c['一致'], 2); assert.equal(c['CNS のみ'], 1); assert.equal(c['値の差'], 0);
 });
