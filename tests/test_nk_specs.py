@@ -1,6 +1,8 @@
 """nk.specs（弾種と発射台の諸元の表）の試験。"""
 import copy
+import tempfile
 import unittest
+from pathlib import Path
 
 from nk import specs as SP
 
@@ -16,10 +18,36 @@ def base():
 
 
 def img(**k):
-    x = {"target": "kn-25", "target_kind": "missile", "page_url": "http://kcna.kp/a", "image_url": None,
-         "published": "2024-01-01", "caption": "c", "found_via": None}
+    """Commons の CC BY-SA の 1 枚。"""
+    x = {"target": "kn-25", "target_kind": "missile", "file": "kn-25-1.jpg", "origin": "commons",
+         "page_url": "https://commons.wikimedia.org/wiki/File:A.jpg",
+         "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg", "retrieved": "2026-12-16",
+         "author": "Someone", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+         "media": None, "published": None, "caption": "c"}
     x.update(k)
     return x
+
+
+def kcna(**k):
+    return img(**dict({"origin": "kcna", "page_url": "http://kcna.kp/en/article/detail/x",
+                       "image_url": "http://kcna.kp/siteFiles/photo/202411/PIC1.jpg", "author": None,
+                       "license": "朝鮮中央通信の掲載写真（所有者の判断で参考として載せる）", "license_url": None,
+                       "media": "朝鮮中央通信", "published": "2024-11-01"}, **k))
+
+
+def jpeg_width(path: Path) -> int:
+    """JPEG の幅（SOF の欄を読む。pillow 無しで動く）。"""
+    b = path.read_bytes()
+    i = 2
+    while i < len(b) - 9:
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        m = b[i + 1]
+        if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            return int.from_bytes(b[i + 7:i + 9], "big")
+        i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+    raise ValueError(f"{path}: JPEG の幅が読めない")
 
 
 class TestValidate(unittest.TestCase):
@@ -73,13 +101,40 @@ class TestValidate(unittest.TestCase):
         es = self.errs(d)
         self.assertTrue(any("tel-z" in e for e in es) and any("scud-z" in e for e in es))
 
-    def test_image_hosts(self):
-        for ok in (img(), img(page_url="https://commons.wikimedia.org/wiki/File:A.jpg"),
-                   img(page_url="http://www.rodong.rep.kp/en/x"), img(page_url=None, image_url="http://kcna.kp/p.jpg")):
+    def test_image_records(self):
+        for ok in (img(), img(license="CC0", author=None), img(license="Public domain", author=None),
+                   img(license="CC BY 2.0"), kcna(), kcna(page_url=None),
+                   kcna(origin="rodong", media="労働新聞", page_url="http://www.rodong.rep.kp/en/x",
+                        image_url="http://www.rodong.rep.kp/photo/a.jpg")):
             self.assertEqual(self.errs(base(), [ok]), [], ok)
-        for bad in (img(page_url="https://en.wikipedia.org/wiki/KN-25"), img(page_url="https://kcna.kp.evil.com/a"),
-                    img(page_url=None), img(target="nope"), img(image_url="https://example.com/a.jpg")):
+        for bad in (img(page_url="https://en.wikipedia.org/wiki/KN-25"), img(page_url=None),
+                    img(image_url="https://example.com/a.jpg"), img(target="nope", file="nope-1.jpg"),
+                    img(file="kn-25.jpg"), img(file="tel-a-1.jpg"), img(license=""), img(license=None),
+                    img(license="Fair use"), img(author=None), img(author=" "), img(license="CC BY 4.0", author=""),
+                    img(retrieved=None), img(caption=""), img(origin="flickr"),
+                    kcna(media=None), kcna(published=None), kcna(page_url="https://kcna.kp.evil.com/a"),
+                    kcna(page_url=None, image_url=None), kcna(license=" ")):
             self.assertNotEqual(self.errs(base(), [bad]), [], bad)
+
+    def test_image_count_and_duplicates(self):
+        four = [img(file=f"kn-25-{i}.jpg") for i in range(1, 5)]
+        self.assertTrue(any("3 枚" in e for e in self.errs(base(), four)))
+        self.assertTrue(any("重複" in e for e in self.errs(base(), [img(), img()])))
+
+    def test_image_file_exists(self):
+        with tempfile.TemporaryDirectory() as d:
+            es = SP.validate(base(), [img()], set(), Path(d))
+            self.assertTrue(any("kn-25-1.jpg が無い" in e for e in es))
+            (Path(d) / "kn-25-1.jpg").write_bytes(b"x")
+            self.assertEqual(SP.validate(base(), [img()], set(), Path(d)), [])
+
+    def test_public_attaches_images(self):
+        pub = SP.public(base(), [img(), img(file="kn-25-2.jpg")])
+        self.assertNotIn("images", {k for k in pub if k not in ("missiles", "launchers", "generated")})
+        ims = pub["missiles"][0]["images"]
+        self.assertEqual([x["file"] for x in ims], ["img/kn-25-1.jpg", "img/kn-25-2.jpg"])
+        self.assertEqual(ims[0]["license"], "CC BY-SA 4.0")
+        self.assertEqual(pub["launchers"][0]["images"], [])
 
     def test_estimate_range(self):
         m = base()["missiles"][0]
@@ -95,7 +150,16 @@ class TestRepoTable(unittest.TestCase):
     """リポジトリの表の形（中身の数には完全一致を求めない）。"""
 
     def test_table_is_valid(self):
-        self.assertEqual(SP.validate(SP.load(), SP.load_images(), SP.cns_missile_keys()), [])
+        self.assertEqual(SP.validate(SP.load(), SP.load_images(), SP.cns_missile_keys(), SP.IMG_DIR), [])
+
+    def test_image_files(self):
+        """画像は幅 960px 以下・合計 30 MB 以内で、記録の無いファイルを置かない。"""
+        recorded = {im["file"] for im in SP.load_images()}
+        on_disk = {p.name for p in SP.IMG_DIR.glob("*")} if SP.IMG_DIR.exists() else set()
+        self.assertEqual(on_disk - recorded, set())
+        self.assertLessEqual(sum((SP.IMG_DIR / f).stat().st_size for f in recorded), 30_000_000)
+        for f in recorded:
+            self.assertLessEqual(jpeg_width(SP.IMG_DIR / f), SP.IMG_WIDTH_MAX, f)
 
     def test_no_operator_contact(self):
         text = (SP.SPECS.read_text(encoding="utf-8") + SP.IMAGES.read_text(encoding="utf-8")).lower()
