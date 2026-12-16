@@ -99,7 +99,9 @@ class CollectorParseTest(unittest.TestCase):
             ('防範中國切斷海纜 立院三讀修法', '', 'q2'),
             ('蓄意切斷台灣海纜最重判7年', '', 'q3'),
             ('Taiwan passes penalties for damaging undersea cables', '', 'q4'),
-            ('China could cut Taiwan off by severing undersea cables', '', 'q5'),
+            ('What happens if China severs Taiwan’s undersea cables?', '', 'q5'),
+            ('海纜若遭切斷 台灣如何維持通訊', '', 'q7'),
+            ('Taiwan must prepare for undersea cable cuts in a blockade', '', 'q8'),
             ('澎湖海纜中斷演練 中華電信', '', 'q6'),
         ]
         reports = [
@@ -110,6 +112,13 @@ class CollectorParseTest(unittest.TestCase):
             ('台澎3號海纜斷了', '', 'r5'),
             ('馬祖2條海纜全斷', '', 'r6'),
             ('貨輪船錨勾斷台馬海纜', '', 'r7'),
+            # in a PLA drill, or with how long the repair takes: the reports an early warning wants most
+            ('共軍演習期間 台馬海纜又斷', '', 'r8'),
+            ('Taiwan undersea cable cut during Chinese military drills', '', 'r9'),
+            ('Matsu undersea cable severed amid PLA exercise', '', 'r10'),
+            ('Matsu internet outage could last weeks after undersea cable cut', '', 'r11'),
+            ('Repairs to severed Taiwan undersea cable would take a month', '', 'r12'),
+            ('台澎海纜斷裂 中華電信：備援保護機制已啟動', '', 'r13'),
         ]
         m = ew2.feed_matches({'records': [{'title': t, 'summary': s, 'publishedAt': ms, 'url': u}
                                           for t, s, u in policy + reports]})

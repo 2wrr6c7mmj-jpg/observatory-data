@@ -354,11 +354,14 @@ CABLE_DAMAGE = re.compile(
     r'[纜缆](?:又|再|全|已|都)?[斷断]|受損|受损|損壞|损坏|損毀|损毁|毀損|毁损|損傷|损伤|破損|故障|障害|途絶|不通|'
     r'\bcut\b|\bcuts\b|\bcutting\b|\bsever(?:ed|s|ing)?\b|\bdamag(?:ed|es|ing)\b|\bcable damage\b|\bbroken\b|\bbroke\b|'
     r'\bsnap(?:s|ped)?\b|\boutages?\b|\bdisrupt(?:ed|ion|ions)?\b|\bruptured?\b', re.I)
+# 数えない語：法案・罰則・予算・防範の方針と、台湾側の訓練（演練・訓練）、仮定の話（若・如果・if・what happens・
+# prepare）。演習・drill・exercise・could・would・保護・law は入れない（「共軍演習期間 台馬海纜又斷」
+# 「cable cut during PLA drills」「outage could last weeks after cable cut」「備援保護機制已啟動」のような、
+# いちばん拾いたい障害の見出しに出る）。
 CABLE_POLICY = re.compile(
-    r'三讀|三读|修法|法案|草案|立法|條例|条例|判刑|刑責|刑责|刑期|重判|罰|罚|防範|防范|保護|保护|預算|预算|'
-    r'演練|演练|演習|演习|訓練|训练|'
-    r'\bbills?\b|\blaws?\b|\blegislat|\bpenalt|\bpunish|\bprotect|\bbudgets?\b|\bcould\b|\bwould\b|\bdrills?\b|'
-    r'\bexercises?\b', re.I)
+    r'三讀|三读|修法|法案|草案|立法|條例|条例|判刑|刑責|刑责|刑期|重判|罰|罚|防範|防范|預算|预算|演練|演练|訓練|训练|'
+    r'若|如果|假如|萬一|万一|一旦|'
+    r'\bbills?\b|\blegislat|\bpenalt|\bpunish|\bbudgets?\b|\bif\b|\bwhat happens\b|\bprepar(?:e|es|ing)\b', re.I)
 
 
 def cable_report(title) -> bool:
