@@ -266,6 +266,15 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
   .counts { display: none; }
   .sisters { margin-left: auto; }
 }
+/* 関連サイトのリンクは 1300 px 以下で短い名前にする（題字・タブ・件数と 1 段に収める） */
+@media (max-width: 1300px) {
+  .sisters .sl { display: none; }
+  .sisters .ss { display: inline; }
+}
+/* タブレット：関連サイトのリンクを足した分、副題を隠して題字とタブとリンクを 1 段に収める */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .brand h1 { display: none; }
+}
 
 /* スマホ */
 @media (max-width: 760px) {
