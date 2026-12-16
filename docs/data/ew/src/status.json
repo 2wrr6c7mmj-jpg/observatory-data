@@ -1,8 +1,9 @@
 {
  "sources": {
   "feed": {
-   "at": "2026-12-16T08:47:38Z",
-   "cables": 6,
+   "at": "2026-12-16T09:02:29Z",
+   "cables": 0,
+   "cables_other": 6,
    "conscription": 0,
    "mobilization": 1,
    "status": "ok"
