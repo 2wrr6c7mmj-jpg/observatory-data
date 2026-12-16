@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T02:00:40Z",
+ "generated_utc": "2026-12-16T03:46:58Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1266,7 +1266,7 @@
     ],
     [
      34.417,
-     121.63
+     121.629
     ],
     [
      26.338,
@@ -1275,7 +1275,6 @@
    ],
    "notices": [
     "maritime:鲁航警1089/2026",
-    "maritime:云航警216/2026",
     "aviation:A6504/26",
     "aviation:A6505/26",
     "aviation:P6363/26"
@@ -1289,9 +1288,6 @@
    ],
    "azimuth_deg": 136.1,
    "inclination_deg": 55.5,
-   "other_day": [
-    "maritime:云航警216/2026"
-   ],
    "recorded_launches": [
     {
      "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
@@ -1342,6 +1338,22 @@
      "pad": "Commercial LC-2"
     }
    ]
+  },
+  {
+   "window_start_utc": "2026-12-15T03:00Z",
+   "window_end_utc": "2026-12-15T06:00Z",
+   "areas": [
+    [
+     34.417,
+     121.63
+    ]
+   ],
+   "notices": [
+    "maritime:云航警216/2026"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
   },
   {
    "window_start_utc": "2026-12-18T17:04Z",
@@ -1916,7 +1928,7 @@
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
    "slug": "long-march-6a-unknown-payload",
-   "event_index": 48
+   "event_index": 49
   },
   {
    "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
@@ -1934,7 +1946,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 49
+   "event_index": 50
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
