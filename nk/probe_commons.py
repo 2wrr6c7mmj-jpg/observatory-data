@@ -11,12 +11,19 @@ from pathlib import Path
 UA = "observatory-data/1 (+https://github.com/2wrr6c7mmj-jpg/observatory-data)"
 API = "https://commons.wikimedia.org/w/api.php"
 _last = [0.0]
+DEADLINE = [time.time() + 480]
+
+
+class OutOfTime(Exception):
+    pass
 
 
 def api(**p):
     p.update(format="json", formatversion="2", maxlag="5")
     url = API + "?" + urllib.parse.urlencode(p)
     for _ in range(8):
+        if time.time() > DEADLINE[0]:
+            raise OutOfTime()
         w = 2 - (time.time() - _last[0])
         if w > 0:
             time.sleep(w)
@@ -26,7 +33,9 @@ def api(**p):
                 d = json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code in (429, 503):
-                time.sleep(int(e.headers.get("retry-after") or 30) + 5)
+                ra = int(e.headers.get("retry-after") or 30)
+                print(f"HTTP {e.code}, wait {ra}", flush=True)
+                time.sleep(min(ra + 5, 120))
                 continue
             raise
         if "error" in d:
@@ -76,35 +85,52 @@ def main(argv=None):
     spec = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     out = Path(a.out)
     prev = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {"categories": {}, "searches": {}, "files": {}}
-    cats, todo = prev["categories"], list(spec.get("categories", []))
-    depth = {c: 0 for c in todo}
-    while todo:
-        c = todo.pop(0)
-        if c in cats:
-            continue
-        try:
-            cats[c] = members(c)
-        except Exception as e:  # noqa
-            print(f"::warning title=commons::{c}: {e}")
-            cats[c] = []
-        if depth[c] < spec.get("depth", 1):
-            for s in cats[c]:
-                if s.startswith("Category:") and s not in depth:
-                    depth[s] = depth[c] + 1
-                    todo.append(s)
-    for q in spec.get("searches", []):
-        if q not in prev["searches"]:
-            try:
-                prev["searches"][q] = search(q)
-            except Exception as e:  # noqa
-                print(f"::warning title=commons::search {q}: {e}")
-    files = set(spec.get("files", []))
-    for v in list(cats.values()) + list(prev["searches"].values()):
-        files.update(t for t in v if t.startswith("File:"))
-    need = sorted(t for t in files if t not in prev["files"] and t.rsplit(".", 1)[-1].lower() in ("jpg", "jpeg", "png", "webp", "tif", "tiff", "gif"))
-    prev["files"].update(info(need))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(prev, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    def save():
+        out.write_text(json.dumps(prev, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    cats = prev["categories"]
+    try:
+        todo = list(spec.get("categories", []))
+        depth = {c: 0 for c in todo}
+        while todo:
+            c = todo.pop(0)
+            if c not in cats:
+                try:
+                    cats[c] = members(c)
+                except OutOfTime:
+                    raise
+                except Exception as e:  # noqa
+                    print(f"::warning title=commons::{c}: {e}")
+                    cats[c] = []
+                print(f"cat {c}: {len(cats[c])}", flush=True)
+            if depth[c] < spec.get("depth", 1):
+                for s_ in cats[c]:
+                    if s_.startswith("Category:") and s_ not in depth:
+                        depth[s_] = depth[c] + 1
+                        todo.append(s_)
+        save()
+        for q in spec.get("searches", []):
+            if q not in prev["searches"]:
+                try:
+                    prev["searches"][q] = search(q)
+                except OutOfTime:
+                    raise
+                except Exception as e:  # noqa
+                    print(f"::warning title=commons::search {q}: {e}")
+                print(f"search {q}: {len(prev['searches'].get(q, []))}", flush=True)
+        save()
+        files = set(spec.get("files", []))
+        for v in list(cats.values()) + list(prev["searches"].values()):
+            files.update(t for t in v if t.startswith("File:"))
+        need = sorted(t for t in files if t not in prev["files"] and t.rsplit(".", 1)[-1].lower() in ("jpg", "jpeg", "png", "webp", "tif", "tiff", "gif"))
+        for i in range(0, len(need), 50):
+            prev["files"].update(info(need[i:i + 50]))
+            save()
+    except OutOfTime:
+        print("::warning title=commons::out of time; push again to continue")
+    save()
     print(f"::notice title=commons::categories {len(cats)}, searches {len(prev['searches'])}, files {len(prev['files'])}")
     return 0
 

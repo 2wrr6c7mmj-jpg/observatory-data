@@ -16,7 +16,7 @@ jobs:
   probe:
     if: ${{ !contains(github.event.head_commit.message, '[nk-probe-result]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +24,7 @@ jobs:
           python-version: '3.12'
       - name: Commons survey (probe/nk-images only)
         continue-on-error: true
+        timeout-minutes: 10
         run: python -m nk.probe_commons --spec nk/probe_commons.json --out nk/probe_out/commons.json
       - name: Fetch the pages listed in nk/probe_urls.txt (once each)
         continue-on-error: true
