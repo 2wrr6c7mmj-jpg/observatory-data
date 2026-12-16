@@ -77,3 +77,10 @@ test('スマホの絞り込み：欄の下に「地図を見る」、表の横�
   assert.ok(app.includes('<span class="t-scrollhint" hidden>'));
   assert.ok(app.includes('ts.scrollWidth <= ts.clientWidth'));
 });
+
+test('上の帯にほかの 3 サイトへのリンクがある', () => {
+  const head = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+  for (const u of ['https://notam-watch.pages.dev/', 'https://observatory-watch.pages.dev/', 'https://eastasia-forces.pages.dev/']) {
+    assert.match(head, new RegExp(`<a href="${u.replace(/[.\/]/g, '\\$&')}" target="_blank" rel="noopener"`), u);
+  }
+});
