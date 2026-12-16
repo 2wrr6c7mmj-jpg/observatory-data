@@ -265,14 +265,16 @@ class SiteClockRestartsTheModel(FakeModel, ClockRun, unittest.TestCase):
     """The clock checks the model server before each translation and brings it back; when it cannot, the rest of the
     run goes without the translation and stays green (so it hands over to the next run)."""
 
-    def run_clock_with_model(self, seconds=6, **extra):
+    def run_clock_with_model(self, seconds=6, quick=True, **extra):
         import tempfile
         site = Site({"upkeep": 2, "lastRunAt": None})
         site.up_file = str(self.up)
         with tempfile.TemporaryDirectory() as d:
             tok = Path(d) / "upkeep"
             tok.write_text("t0ken")
-            env = self.env(site, MODEL_SERVER="success", UPKEEP_TOKEN_FILE=str(tok), MODEL_WAIT="1", **extra)
+            if quick:   # the translation right after each upkeep round needs the upkeep token
+                extra["UPKEEP_TOKEN_FILE"] = str(tok)
+            env = self.env(site, MODEL_SERVER="success", MODEL_WAIT="1", **extra)
             return self.run_clock(None, seconds=seconds, extra=env, site=site)
 
     def test_a_server_that_cannot_be_brought_back_ends_the_translation_not_the_run(self):
@@ -285,6 +287,15 @@ class SiteClockRestartsTheModel(FakeModel, ClockRun, unittest.TestCase):
         self.assertIn("model server lost after 1 restarts", out.stdout)
         self.assertNotIn("::error", out.stdout)
         self.assertGreaterEqual(site.maintenance, 2)                     # the upkeep goes on
+
+    def test_the_hourly_translation_also_gives_up_without_turning_the_run_red(self):
+        # without the upkeep token only the hourly translation runs (審査 #272: this path had no test of its own)
+        site, out = self.run_clock_with_model(quick=False, START_UP="0", TRANSLATE_EVERY="2", TRANSLATE_MINUTES="0",
+                                              TRANSLATE_MARGIN="0", MAX_STREAK="1")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual(self.docker_calls().count("start"), 1)
+        self.assertIn("model server lost after 1 restarts", out.stdout)
+        self.assertNotIn("翻訳または公開に失敗", out.stdout)
 
     def test_a_server_brought_back_is_counted(self):
         site, out = self.run_clock_with_model(START_UP="1", seconds=4)
