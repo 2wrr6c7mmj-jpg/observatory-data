@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T20:25:28Z",
+ "generated_utc": "2026-12-16T22:20:05Z",
  "snapshot": "snapshot-7cd7241d6b303c4e.json",
  "items": [
   {
@@ -1681,7 +1681,7 @@
     "start_utc": "2026-12-16T22:00:00Z",
     "end_utc": "2026-12-18T11:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "16 2200/0300 17 0400/1100 2200/0300 18 0400/1100"
    },
@@ -1896,7 +1896,7 @@
    },
    "launch": {
     "notice_key": "aviation:B6526/26",
-    "event_index": 50,
+    "event_index": 51,
     "site": "文昌",
     "method": "schedule",
     "window_start_utc": "2026-12-20T23:00Z",
@@ -2002,7 +2002,7 @@
    },
    "launch": {
     "notice_key": "aviation:B6527/26",
-    "event_index": 50,
+    "event_index": 51,
     "site": "文昌",
     "method": "schedule",
     "window_start_utc": "2026-12-20T23:00Z",
@@ -2111,7 +2111,7 @@
    },
    "launch": {
     "notice_key": "aviation:P6288/26",
-    "event_index": 51,
+    "event_index": 52,
     "site": null,
     "method": "none",
     "window_start_utc": "2026-12-20T23:45Z",
@@ -2276,7 +2276,7 @@
    },
    "launch": {
     "notice_key": "aviation:P6392/26",
-    "event_index": 52,
+    "event_index": 53,
     "site": null,
     "method": "none",
     "window_start_utc": "2026-12-26T10:00Z",
@@ -81383,7 +81383,7 @@
     "start_utc": "2026-12-16T21:00:00Z",
     "end_utc": "2026-12-18T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "16 2100/0200 17 0500/0900 2100/0200 18 0500/0900"
    },
@@ -81446,7 +81446,7 @@
     "start_utc": "2026-12-16T21:00:00Z",
     "end_utc": "2026-12-17T13:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -91849,7 +91849,7 @@
    },
    "launch": {
     "notice_key": "aviation:A6507/26",
-    "event_index": 49,
+    "event_index": 50,
     "site": "太原",
     "method": "schedule",
     "window_start_utc": "2026-12-18T17:04Z",
