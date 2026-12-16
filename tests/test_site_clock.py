@@ -22,6 +22,8 @@ class Site:
         self.status_reads = 0
         self.dispatches = []          # (path, Authorization, body) of POSTs (the GitHub API's workflow_dispatch)
         self.dispatch_code = 204
+        self.health_reads = 0
+        self.up_file = None
         site = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -37,6 +39,10 @@ class Site:
                 self.end_headers()
 
             def do_GET(self):
+                if self.path == "/health":   # the model server (tools/model_alive.sh): up once `up_file` exists
+                    site.health_reads += 1
+                    up = site.up_file is not None and Path(site.up_file).exists()
+                    return self.reply(200 if up else 503, {"status": "ok" if up else "loading"})
                 if self.path == "/api/status":
                     site.status_reads += 1
                     if isinstance(site.status, int):
@@ -156,6 +162,126 @@ class SiteClockStartsJso(ClockRun, unittest.TestCase):
         site, out = self.run_clock({"upkeep": 2, "lastRunAt": None}, seconds=3)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertEqual(site.dispatches, [])
+
+
+FAKE_DOCKER = """#!/usr/bin/env bash
+# A stand-in for docker: records each call; `start` makes the server answer (touches UP_FILE) unless START_RC is set.
+echo "$*" >> "$CALLS"
+case $1 in
+  inspect) echo "status=exited exit=137 oom=true error= finished=2026-12-15T17:53:49Z" ;;
+  logs) echo "srv  update_slots: all slots are idle"; echo "Killed" ;;
+  start) [ -n "${START_RC:-}" ] && exit "$START_RC"; [ "${START_UP:-1}" = 1 ] && touch "$UP_FILE"; echo llama ;;
+esac
+"""
+
+
+class FakeModel:
+    """A fake site whose /health is the model server's, and a fake docker in a temporary directory."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        d = Path(self.tmp.name)
+        self.docker = d / "docker"
+        self.docker.write_text(FAKE_DOCKER)
+        self.docker.chmod(0o755)
+        self.calls = d / "calls"
+        self.calls.write_text("")
+        self.up = d / "up"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def env(self, site, **extra):
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("UPKEEP_", "PUSH_TOKEN", "JSO_", "GITHUB_", "START_"))}
+        env.update(DOCKER=str(self.docker), CALLS=str(self.calls), UP_FILE=str(self.up), MODEL_URL=site.url,
+                   MODEL_WAIT="3", MODEL_POLL="1", NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
+        env.update(extra)
+        return env
+
+    def docker_calls(self):
+        return [line.split()[0] for line in self.calls.read_text().splitlines()]
+
+
+@unittest.skipUnless(shutil.which("bash") and shutil.which("curl"), "bash and curl are needed")
+class ModelAlive(FakeModel, unittest.TestCase):
+    """tools/model_alive.sh: 0 when the server answers, else the container's state and output, and `docker start`."""
+
+    def run_alive(self, *args, **extra):
+        site = Site({})
+        site.up_file = str(self.up)
+        try:
+            out = subprocess.run(["bash", str(ROOT / "tools/model_alive.sh"), *args], env=self.env(site, **extra),
+                                 cwd=ROOT, capture_output=True, text=True, timeout=60)
+            return site, out
+        finally:
+            site.close()
+
+    def test_answering_server_is_left_alone(self):
+        self.up.touch()
+        _, out = self.run_alive("--restart")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual(self.docker_calls(), [])
+        self.assertEqual(out.stdout, "")
+
+    def test_stopped_server_is_reported_with_how_it_ended(self):
+        _, out = self.run_alive()
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("::warning title=llama::モデルのサーバが応答しない（status=exited exit=137 oom=true", out.stdout)
+        self.assertIn("llama: Killed", out.stdout)
+        self.assertEqual(self.docker_calls(), ["inspect", "logs"])   # no restart without --restart
+
+    def test_quiet_check_only_gives_the_code(self):
+        _, out = self.run_alive("--quiet")
+        self.assertEqual(out.returncode, 1)
+        self.assertEqual(out.stdout, "")
+        self.assertEqual(self.docker_calls(), [])
+
+    def test_stopped_server_is_started_again(self):
+        site, out = self.run_alive("--restart")
+        self.assertEqual(out.returncode, 2, out.stdout + out.stderr)
+        self.assertEqual(self.docker_calls(), ["inspect", "logs", "start"])
+        self.assertIn("::notice title=llama::モデルのサーバを起こし直した", out.stdout)
+        self.assertGreaterEqual(site.health_reads, 2)
+
+    def test_failed_start_and_a_server_that_stays_down(self):
+        _, out = self.run_alive("--restart", START_RC="1")
+        self.assertEqual(out.returncode, 3, out.stdout + out.stderr)
+        self.assertIn("docker start llama に失敗した", out.stdout)
+        self.calls.write_text("")
+        _, out = self.run_alive("--restart", START_UP="0")
+        self.assertEqual(out.returncode, 3, out.stdout + out.stderr)
+        self.assertIn("3 秒たっても応答しない", out.stdout)
+
+
+@unittest.skipUnless(shutil.which("bash") and shutil.which("curl"), "bash and curl are needed")
+class SiteClockRestartsTheModel(FakeModel, ClockRun, unittest.TestCase):
+    """The clock checks the model server before the translation right after each upkeep round, starts it again
+    MODEL_RESTARTS times at most in a run, and counts the restarts in its summary."""
+
+    def run_clock_with_model(self, up_after_start, seconds=8):
+        import tempfile
+        site = Site({"upkeep": 2, "lastRunAt": None})
+        site.up_file = str(self.up)
+        with tempfile.TemporaryDirectory() as d:
+            tok = Path(d) / "upkeep"
+            tok.write_text("t0ken")
+            extra = self.env(site, MODEL_SERVER="success", UPKEEP_TOKEN_FILE=str(tok), MODEL_RESTARTS="2",
+                             START_UP="1" if up_after_start else "0", MODEL_WAIT="1")
+            return self.run_clock(None, seconds=seconds, extra=extra, site=site)
+
+    def test_restarts_are_capped_and_counted(self):
+        site, out = self.run_clock_with_model(up_after_start=False)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertGreaterEqual(site.maintenance, 3)                     # several upkeep rounds, each followed by a check
+        self.assertEqual(self.docker_calls().count("start"), 2)          # MODEL_RESTARTS
+        self.assertIn("model server restarted 2", out.stdout)
+
+    def test_without_the_model_step_nothing_is_checked(self):
+        site, out = self.run_clock({"upkeep": 2, "lastRunAt": None}, seconds=4)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual(site.health_reads, 0)
+        self.assertNotIn("model server restarted", out.stdout)
 
 
 if __name__ == "__main__":

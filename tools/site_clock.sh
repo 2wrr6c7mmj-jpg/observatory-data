@@ -15,6 +15,9 @@
 # - the site refused the upkeep token (401/403) even once (no more upkeep in this run then),
 # - more than half of this run's upkeep rounds failed (about 30 rounds in a run, every 10 min),
 # - the translation failed MAX_STREAK times in a row, or there were more than MAX_FAILS failures in all.
+# The model server can stop in the middle of a run (2026-12-14 and 12-15, 2.5 to 3 hours in): before each
+# translation the clock checks it and starts it again (tools/model_alive.sh, MODEL_RESTARTS times at most in a
+# run), so a stopped server costs one translation instead of the rest of the run and the hand-over.
 # A failed publish never leaves a rebase half done or the commit behind (push_retry.sh --reset-on-fail):
 # the next hour translates again from the newest main.
 set -u
@@ -36,6 +39,7 @@ TRANSLATE_EVERY=${TRANSLATE_EVERY:-3600}   # 60 min
 TRANSLATE_MINUTES=${TRANSLATE_MINUTES:-15}
 MAX_STREAK=${MAX_STREAK:-3}
 MAX_FAILS=${MAX_FAILS:-10}
+MODEL_RESTARTS=${MODEL_RESTARTS:-3}
 here=$(cd "$(dirname "$0")" && pwd)
 # site-clock.yml passes the outcome of its model server step: anything but success (the download failed or
 # stalled) leaves this run without the translation, which is then neither tried nor counted as failing.
@@ -52,6 +56,18 @@ upkeep_fails=0; upkeep_denied=false; last_legacy=""; translate_streak=0; worst_t
 
 upkeep() {
   STEPS=$1 bash "$here/site_upkeep.sh"
+}
+
+# Only where site-clock.yml started the server (MODEL_SERVER=success): true when it answers, after starting it
+# again if it had stopped. Once MODEL_RESTARTS are used up, only checked (quietly): the translation then fails as before.
+model_restarts=0
+model_ok() {
+  [ "${MODEL_SERVER:-}" = success ] || return 0
+  local rc
+  if [ "$model_restarts" -lt "$MODEL_RESTARTS" ]; then bash "$here/model_alive.sh" --restart; rc=$?
+  else bash "$here/model_alive.sh" --quiet; rc=$?; fi
+  case $rc in 2|3) model_restarts=$((model_restarts+1)) ;; esac
+  [ $rc = 0 ] || [ $rc = 2 ]
 }
 
 # The site's upkeep version from /api/status ("upkeep"); 0 when it is missing or cannot be read.
@@ -86,6 +102,7 @@ QUICK_STEPS=${QUICK_STEPS:-6}
 quick_rounds=0; quick_fails=0; quick_off=false
 translate_quick() {
   [ "$no_model" = false ] && [ "$quick_off" = false ] && [ -n "${UPKEEP_TOKEN_FILE:-}" ] && [ -s "$UPKEEP_TOKEN_FILE" ] || return 0
+  model_ok || { quick_fails=$((quick_fails+1)); return 0; }
   mkdir -p docs/data/translations
   local out rc
   out=$(python -m translate.headlines --model "$MODEL" --minutes "$QUICK_MINUTES" --push --site-only 2>&1); rc=$?
@@ -198,7 +215,7 @@ while :; do
   now=$(date +%s)
   if [ "$now" -ge "$next_translate" ] && [ $((now - start + TRANSLATE_MINUTES*60 + 120)) -lt "$RUN_SECONDS" ]; then
     if [ "$no_model" = true ]; then :
-    elif translate; then translations=$((translations+1)); translate_streak=0
+    elif model_ok && translate; then translations=$((translations+1)); translate_streak=0
     else
       fails=$((fails+1)); translate_streak=$((translate_streak+1))
       echo "::warning title=site clock::翻訳または公開に失敗（$translate_streak 回続けて）"
@@ -219,7 +236,7 @@ while :; do
   fi
   sleep "${TICK:-30}"
 done
-echo "::notice title=site clock::$([ "$no_model" = true ] && echo "no model server, ")upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)"
+echo "::notice title=site clock::$([ "$no_model" = true ] && echo "no model server, ")upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)$([ "$model_restarts" -gt 0 ] && echo ", model server restarted $model_restarts")"
 ok=true
 [ "$upkeep_denied" = true ] && { echo "::error title=site clock::/api/maintenance がトークンを拒否した（Secret UPKEEP_TOKEN をサイト側の値と合わせる）"; ok=false; }
 [ $((upkeep_fails * 2)) -gt $((upkeeps + upkeep_fails)) ] && { echo "::error title=site clock::背景更新が $((upkeeps + upkeep_fails)) 回中 $upkeep_fails 回失敗"; ok=false; }
