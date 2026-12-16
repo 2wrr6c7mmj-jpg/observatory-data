@@ -95,7 +95,27 @@
   },
   "2026-12-15-ru339-tsushima-north": {
    "registered_utc": "2026-12-15T05:02:51Z",
-   "item_sha": "f074ca53275d65c4"
+   "item_sha": "f074ca53275d65c4",
+   "result": {
+    "status": "miss",
+    "reason": "期間より前に条件に合う通過（外れ・時期）",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-16",
+      "strait": "tsushima",
+      "strait_jp": "対馬海峡",
+      "waters_from": "東シナ海",
+      "waters_to": "日本海",
+      "hulls": "339",
+      "units": "ステレグシチー級フリゲート(339)",
+      "release_id": "2026/p20261216_01",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261216_01.pdf"
+     }
+    ],
+    "due": "2027-01-10",
+    "settled_utc": "2026-12-16T10:09:13Z"
+   }
   },
   "2026-12-16-cn102": {
    "registered_utc": "2026-12-15T17:14:02Z",
