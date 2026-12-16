@@ -13705,21 +13705,185 @@
     "version": "naval-1"
    },
    "quay_result": "counted"
+  },
+  {
+   "site_id": "WHI",
+   "acquired_utc": "2026-12-15T09:47:40Z",
+   "platform": "sentinel-1d",
+   "orbit_direction": "ascending",
+   "relative_orbit": 98,
+   "mask_version": "WHI-land-v1",
+   "catalog_ids": [
+    "S1D_IW_GRDH_1SDV_20261215T094740_20261215T094809_005914_00B695_901A_COG.SAFE"
+   ],
+   "retrieved_utc": "2026-12-16T01:31:02Z",
+   "processing_units": 0.341278076171875,
+   "coverage": 0.999,
+   "quay_band_excluded": {
+    "off_berth": 0,
+    "coastline": 4
+   },
+   "fixed": {
+    "structure": 2,
+    "registry": 0,
+    "registry_over_guard": 0,
+    "guarded": 0,
+    "point": 0,
+    "field": 0,
+    "high": 5,
+    "medium": 2,
+    "low": 1,
+    "no_baseline": 0,
+    "guarded_by": {
+     "naval_long": 0,
+     "naval_near": 0,
+     "yard_site": 0,
+     "yard_sector": 0,
+     "yard_line": 0
+    },
+    "version": "fix-2",
+    "revision": 2,
+    "registry_hash": ""
+   },
+   "window_excluded": {
+    "land": 0,
+    "pond": 0,
+    "enclosed": 0,
+    "anchorage": 1,
+    "version": "win-1"
+   },
+   "naval_excluded": {
+    "civil": 0,
+    "unknown": 0,
+    "version": "naval-1"
+   },
+   "result": "counted",
+   "detector_info": {
+    "valid_fraction": 0.92,
+    "water_fraction": 0.4104,
+    "threshold_sigma": 4.265,
+    "guard_px": 7,
+    "outer_px": 22,
+    "hit_pixels": 154,
+    "clusters": 34,
+    "dropped_small": 22,
+    "dropped_vh": 2
+   },
+   "quay_excluded": {
+    "segments": 1,
+    "length_m": 90,
+    "max": 1,
+    "berth_version": "berth-1"
+   },
+   "quay_naval_excluded": {
+    "civil": {
+     "segments": 0,
+     "max": 0
+    },
+    "unknown": {
+     "segments": 0,
+     "max": 0
+    },
+    "version": "naval-1"
+   },
+   "quay_result": "counted"
+  },
+  {
+   "site_id": "LSN",
+   "acquired_utc": "2026-12-15T09:48:09Z",
+   "platform": "sentinel-1d",
+   "orbit_direction": "ascending",
+   "relative_orbit": 98,
+   "mask_version": "LSN-land-v1",
+   "catalog_ids": [
+    "S1D_IW_GRDH_1SDV_20261215T094809_20261215T094826_005914_00B695_AB6E_COG.SAFE"
+   ],
+   "retrieved_utc": "2026-12-16T01:30:48Z",
+   "processing_units": 1.61920166015625,
+   "coverage": 1.0,
+   "quay_band_excluded": {
+    "off_berth": 0,
+    "coastline": 20
+   },
+   "fixed": {
+    "structure": 1,
+    "registry": 0,
+    "registry_over_guard": 0,
+    "guarded": 0,
+    "point": 0,
+    "field": 0,
+    "high": 8,
+    "medium": 19,
+    "low": 2,
+    "no_baseline": 0,
+    "guarded_by": {
+     "naval_long": 0,
+     "naval_near": 0,
+     "yard_site": 0,
+     "yard_sector": 0,
+     "yard_line": 0
+    },
+    "version": "fix-2",
+    "revision": 2,
+    "registry_hash": ""
+   },
+   "window_excluded": {
+    "land": 0,
+    "pond": 1,
+    "enclosed": 0,
+    "anchorage": 2,
+    "version": "win-1"
+   },
+   "naval_excluded": {
+    "civil": 0,
+    "unknown": 0,
+    "version": "naval-1"
+   },
+   "result": "counted",
+   "detector_info": {
+    "valid_fraction": 0.9402,
+    "water_fraction": 0.2295,
+    "threshold_sigma": 4.265,
+    "guard_px": 8,
+    "outer_px": 24,
+    "hit_pixels": 424,
+    "clusters": 102,
+    "dropped_small": 67,
+    "dropped_vh": 5
+   },
+   "quay_excluded": {
+    "segments": 7,
+    "length_m": 640,
+    "max": 12,
+    "berth_version": "berth-1"
+   },
+   "quay_naval_excluded": {
+    "civil": {
+     "segments": 0,
+     "max": 0
+    },
+    "unknown": {
+     "segments": 0,
+     "max": 0
+    },
+    "version": "naval-1"
+   },
+   "quay_result": "counted"
   }
  ],
  "last_run": {
-  "run_utc": "2026-12-14T23:04:56Z",
+  "run_utc": "2026-12-16T01:30:44Z",
   "sites": [
    {
     "site_id": "ZJG",
     "lookback_days": 6,
     "catalog_items": 2,
     "acquisitions": 2,
-    "new": 1,
-    "counted": 1,
+    "new": 0,
+    "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "SYL",
@@ -13730,7 +13894,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "SLP",
@@ -13741,7 +13905,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "QGZ",
@@ -13752,7 +13916,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "ZDH",
@@ -13763,7 +13927,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "QDH",
@@ -13774,7 +13938,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "XSN",
@@ -13785,7 +13949,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "SWS",
@@ -13796,7 +13960,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "QJG",
@@ -13807,18 +13971,18 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 903.08
    },
    {
     "site_id": "LSN",
     "lookback_days": 6,
-    "catalog_items": 0,
-    "acquisitions": 0,
-    "new": 0,
-    "counted": 0,
+    "catalog_items": 1,
+    "acquisitions": 1,
+    "new": 1,
+    "counted": 1,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "XMN",
@@ -13829,7 +13993,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "STU",
@@ -13840,7 +14004,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "MAW",
@@ -13851,7 +14015,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "PDG",
@@ -13862,7 +14026,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "NDS",
@@ -13873,7 +14037,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "DXE",
@@ -13884,7 +14048,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "BHI",
@@ -13895,18 +14059,18 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 904.31
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "XCD",
     "lookback_days": 6,
-    "catalog_items": 2,
-    "acquisitions": 2,
-    "new": 1,
-    "counted": 1,
+    "catalog_items": 1,
+    "acquisitions": 1,
+    "new": 0,
+    "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 903.97
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "LYG",
@@ -13917,43 +14081,10 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 903.97
+    "budget_left_pu": 901.46
    },
    {
     "site_id": "JMN",
-    "lookback_days": 6,
-    "catalog_items": 1,
-    "acquisitions": 1,
-    "new": 0,
-    "counted": 0,
-    "skipped": 0,
-    "errors": 0,
-    "budget_left_pu": 903.97
-   },
-   {
-    "site_id": "HPU",
-    "lookback_days": 6,
-    "catalog_items": 1,
-    "acquisitions": 1,
-    "new": 0,
-    "counted": 0,
-    "skipped": 0,
-    "errors": 0,
-    "budget_left_pu": 903.97
-   },
-   {
-    "site_id": "HKG",
-    "lookback_days": 6,
-    "catalog_items": 1,
-    "acquisitions": 1,
-    "new": 0,
-    "counted": 0,
-    "skipped": 0,
-    "errors": 0,
-    "budget_left_pu": 903.97
-   },
-   {
-    "site_id": "WHI",
     "lookback_days": 6,
     "catalog_items": 0,
     "acquisitions": 0,
@@ -13961,7 +14092,40 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 903.97
+    "budget_left_pu": 901.46
+   },
+   {
+    "site_id": "HPU",
+    "lookback_days": 6,
+    "catalog_items": 0,
+    "acquisitions": 0,
+    "new": 0,
+    "counted": 0,
+    "skipped": 0,
+    "errors": 0,
+    "budget_left_pu": 901.46
+   },
+   {
+    "site_id": "HKG",
+    "lookback_days": 6,
+    "catalog_items": 0,
+    "acquisitions": 0,
+    "new": 0,
+    "counted": 0,
+    "skipped": 0,
+    "errors": 0,
+    "budget_left_pu": 901.46
+   },
+   {
+    "site_id": "WHI",
+    "lookback_days": 6,
+    "catalog_items": 1,
+    "acquisitions": 1,
+    "new": 1,
+    "counted": 1,
+    "skipped": 0,
+    "errors": 0,
+    "budget_left_pu": 901.12
    }
   ],
   "s2": [
@@ -14013,10 +14177,10 @@
    },
    {
     "site_id": "ZDH",
-    "days": 0,
+    "days": 1,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -14035,10 +14199,10 @@
    },
    {
     "site_id": "XSN",
-    "days": 0,
+    "days": 1,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -14046,10 +14210,10 @@
    },
    {
     "site_id": "SWS",
-    "days": 0,
+    "days": 1,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -14112,10 +14276,10 @@
    },
    {
     "site_id": "PDG",
-    "days": 0,
+    "days": 1,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -14134,10 +14298,10 @@
    },
    {
     "site_id": "DXE",
-    "days": 0,
+    "days": 1,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 0,
+    "skipped": 1,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -14145,6 +14309,17 @@
    },
    {
     "site_id": "BHI",
+    "days": 1,
+    "clear": 0,
+    "cloudy": 0,
+    "skipped": 1,
+    "deferred": 0,
+    "errors": 0,
+    "processing_units": 0.0,
+    "requests": 1
+   },
+   {
+    "site_id": "XCD",
     "days": 0,
     "clear": 0,
     "cloudy": 0,
@@ -14153,17 +14328,6 @@
     "errors": 0,
     "processing_units": 0.0,
     "requests": 1
-   },
-   {
-    "site_id": "XCD",
-    "days": 1,
-    "clear": 1,
-    "cloudy": 0,
-    "skipped": 0,
-    "deferred": 0,
-    "errors": 0,
-    "processing_units": 0.281,
-    "requests": 3
    },
    {
     "site_id": "LYG",
@@ -14178,36 +14342,36 @@
    },
    {
     "site_id": "JMN",
-    "days": 1,
-    "clear": 1,
+    "days": 0,
+    "clear": 0,
     "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.325,
-    "requests": 4
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "HPU",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
-    "skipped": 0,
-    "deferred": 0,
-    "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
-   },
-   {
-    "site_id": "HKG",
-    "days": 1,
-    "clear": 1,
     "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.28,
-    "requests": 5
+    "processing_units": 0.0,
+    "requests": 1
+   },
+   {
+    "site_id": "HKG",
+    "days": 0,
+    "clear": 0,
+    "cloudy": 0,
+    "skipped": 0,
+    "deferred": 0,
+    "errors": 0,
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "WHI",
@@ -14221,16 +14385,16 @@
     "requests": 1
    }
   ],
-  "s2_requests": 33,
-  "s2_processing_units": 0.891,
-  "requests": 58,
-  "processing_units": 3.062,
+  "s2_requests": 23,
+  "s2_processing_units": 0.0,
+  "requests": 48,
+  "processing_units": 1.96,
   "pu_source": "header",
   "scenes": 2,
-  "month_pu_before": 93.855,
+  "month_pu_before": 96.917,
   "month_pu_cap": 1000.0
  },
- "updated_utc": "2026-12-14T23:04:56Z",
+ "updated_utc": "2026-12-16T01:30:44Z",
  "series_breaks": [
   {
    "site_id": "ZJG",
@@ -14287,9 +14451,9 @@
    "from_mask_version": "ZJG-land-v3",
    "to_mask_version": "ZJG-land-v3",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "SYL",
@@ -14297,9 +14461,9 @@
    "from_mask_version": "SYL-land-v3",
    "to_mask_version": "SYL-land-v3",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "SLP",
@@ -14307,9 +14471,9 @@
    "from_mask_version": "SLP-land-v2",
    "to_mask_version": "SLP-land-v2",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "QGZ",
@@ -14317,9 +14481,9 @@
    "from_mask_version": "QGZ-land-v3",
    "to_mask_version": "QGZ-land-v3",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "ZDH",
@@ -14327,9 +14491,9 @@
    "from_mask_version": "ZDH-land-v2",
    "to_mask_version": "ZDH-land-v2",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "QJG",
@@ -14337,9 +14501,9 @@
    "from_mask_version": "QJG-land-v1",
    "to_mask_version": "QJG-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "QDH",
@@ -14347,9 +14511,9 @@
    "from_mask_version": "QDH-land-v2",
    "to_mask_version": "QDH-land-v2",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "XSN",
@@ -14357,9 +14521,9 @@
    "from_mask_version": "XSN-land-v1",
    "to_mask_version": "XSN-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "LSN",
@@ -14367,9 +14531,9 @@
    "from_mask_version": "LSN-land-v1",
    "to_mask_version": "LSN-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "SWS",
@@ -14377,9 +14541,9 @@
    "from_mask_version": "SWS-land-v2",
    "to_mask_version": "SWS-land-v2",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "XMN",
@@ -14387,9 +14551,9 @@
    "from_mask_version": "XMN-land-v1",
    "to_mask_version": "XMN-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "STU",
@@ -14397,9 +14561,9 @@
    "from_mask_version": "STU-land-v1",
    "to_mask_version": "STU-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "MAW",
@@ -14407,9 +14571,9 @@
    "from_mask_version": "MAW-land-v2",
    "to_mask_version": "MAW-land-v2",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "PDG",
@@ -14417,9 +14581,9 @@
    "from_mask_version": "PDG-land-v1",
    "to_mask_version": "PDG-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "NDS",
@@ -14427,9 +14591,9 @@
    "from_mask_version": "NDS-land-v1",
    "to_mask_version": "NDS-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "DXE",
@@ -14437,9 +14601,9 @@
    "from_mask_version": "DXE-land-v1",
    "to_mask_version": "DXE-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "BHI",
@@ -14447,9 +14611,9 @@
    "from_mask_version": "BHI-land-v1",
    "to_mask_version": "BHI-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "XCD",
@@ -14457,9 +14621,9 @@
    "from_mask_version": "XCD-land-v1",
    "to_mask_version": "XCD-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "LYG",
@@ -14467,9 +14631,9 @@
    "from_mask_version": "LYG-land-v1",
    "to_mask_version": "LYG-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "JMN",
@@ -14477,9 +14641,9 @@
    "from_mask_version": "JMN-land-v1",
    "to_mask_version": "JMN-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "HPU",
@@ -14487,9 +14651,9 @@
    "from_mask_version": "HPU-land-v2",
    "to_mask_version": "HPU-land-v2",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "HKG",
@@ -14497,9 +14661,9 @@
    "from_mask_version": "HKG-land-v1",
    "to_mask_version": "HKG-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "WHI",
@@ -14507,9 +14671,9 @@
    "from_mask_version": "WHI-land-v1",
    "to_mask_version": "WHI-land-v1",
    "from_version": "quay-v1・est-2",
-   "to_version": "quay-v2・est-2.1（berth-1）",
+   "to_version": "quay-v2・est-2.2（berth-1）",
    "date_utc": "2026-11-01",
-   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.1 は過去の撮影も岸壁だけで計算した値"
+   "note": "集計の対象を岸壁に限定（2026-11-01）：岸壁の数（quay_counts.csv の quay_version＝quay-v2 の行）・推定 est-1・est-2・岸壁帯の候補数（quay_candidates）・赤枠（chips）は船が着く線（sat/berths.json）に沿うものだけ。quay-v1 の行（それより前の撮影）は海岸線の区間も含むため直接比べない（行は書き換えない）。est-2 は毎回保存済みのファイルから全撮影を数え直すので、est-2.2 は過去の撮影も岸壁だけで計算した値"
   },
   {
    "site_id": "ZJG",
