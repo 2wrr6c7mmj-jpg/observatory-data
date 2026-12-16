@@ -26,6 +26,10 @@ button { cursor: pointer; }
 .tabs a { text-decoration: none; padding: 0 14px; height: 36px; display: flex; align-items: center; font-size: 13px; color: var(--muted2); border: 1px solid var(--line2); white-space: nowrap; }
 .tabs a[aria-current="page"] { color: #000; background: var(--cyan); border-color: var(--cyan); font-weight: 700; }
 .counts { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; gap: 18px; white-space: nowrap; }
+.sisters { display: flex; gap: 14px; flex-shrink: 0; }
+.sisters a { font-size: 12px; color: var(--muted2); text-decoration: none; white-space: nowrap; }
+.sisters a:hover { color: var(--cyan); }
+.sisters .ss { display: none; }
 
 /* 地図の画面 */
 .v-map { display: grid; grid-template-columns: 280px minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr) 132px; grid-template-areas: "fil stage card" "left stage card" "time time time"; height: calc(100vh - var(--head-h)); min-height: 640px; }
@@ -260,6 +264,7 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
   .t-habits { grid-template-columns: minmax(0, 1fr); }
   .v-specs { grid-template-columns: minmax(0, 1fr); }
   .counts { display: none; }
+  .sisters { margin-left: auto; }
 }
 
 /* スマホ */
@@ -268,6 +273,11 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
   body { font-size: 14px; }
   .top { height: auto; flex-wrap: wrap; gap: 0; padding: 0; }
   .brand { padding: 8px 14px 6px; flex-direction: column; gap: 0; }
+  .sisters { order: 1; margin-left: auto; padding: 0 14px 0 8px; gap: 12px; }
+  .tabs { order: 2; }
+  .sisters a { min-height: 44px; display: flex; align-items: center; }
+  .sisters .sl { display: none; }
+  .sisters .ss { display: inline; }
   .logo { font-size: 15px; }
   .brand h1 { font-size: 11px; font-weight: 400; color: var(--muted2); }
   .tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
