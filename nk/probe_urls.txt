@@ -15,3 +15,15 @@ http://kcna.kp/en/article/detail/7637a5365c6c205cf924fcefa81ed237
 http://kcna.kp/en/article/detail/43471f3e8d3913afbf81811967e5fbdf
 http://kcna.kp/en/article/detail/107be162f396a78038471465d23bc799
 http://kcna.kp/en/article/detail/9a1147f85ed12f40c0fb4f275f21c417
+# 写真のページ（記事の写真の一覧）
+http://kcna.kp/en/gallery/detail/7324cbbaaf871b1b1e4e12bb2715db3c
+http://kcna.kp/en/gallery/detail/b9da3af64ec9312174a47bfa4d826993
+http://kcna.kp/en/gallery/detail/7bd79afd1f94c934d8f316bcdf8be0ef
+http://kcna.kp/en/gallery/detail/ed0ce138267e71eb6a4396a8f2e08199
+http://kcna.kp/en/gallery/detail/39dcac33bf91d84045e307be4e546587
+http://kcna.kp/en/gallery/detail/8bd3430be30b484b7d48f6c6de12f6ff
+http://kcna.kp/en/gallery/detail/b2c7113346a46e3829b6af97d9df3c8c
+http://kcna.kp/en/gallery/detail/80e75d487c337f6485d4f25397130bb6
+http://rodong.rep.kp/en/index.php?OUAyMDI0LTExLTAxLTAwMUAxQEBAMUA5MkAx
+http://www.rodong.rep.kp/en/index.php?OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ==
+http://www.rodong.rep.kp/en/index.php?OUAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OUAx
