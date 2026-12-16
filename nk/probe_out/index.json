@@ -547,5 +547,50 @@
   "content_type": null,
   "final_url": "http://kcna.kp/photo/c8e75760b21bd5d178714194f4e7e4519c5bafe65352c7eb673f171553341a1b",
   "fetched_utc": "2026-12-16T09:52Z"
+ },
+ "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDEuanBn": {
+  "file": "rodong.rep.kp_en_index.php_MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDEuanBn",
+  "status": 200,
+  "bytes": 228227,
+  "sha256": "9d4b7eceb92d7b85c5bd1938fbdb1849663388fc073d6830f5bda099af2b7660",
+  "content_type": "image/jpeg",
+  "final_url": "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDEuanBn",
+  "fetched_utc": "2026-12-16T10:00Z"
+ },
+ "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDIuanBn": {
+  "file": "rodong.rep.kp_en_index.php_MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDIuanBn",
+  "status": 200,
+  "bytes": 232816,
+  "sha256": "559c6450f4961f065ebb9caeb0c93d012a1039dd7896f4f048ce2338f8d020f2",
+  "content_type": "image/jpeg",
+  "final_url": "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDIuanBn",
+  "fetched_utc": "2026-12-16T10:00Z"
+ },
+ "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDMuanBn": {
+  "file": "rodong.rep.kp_en_index.php_MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDMuanBn",
+  "status": 200,
+  "bytes": 194577,
+  "sha256": "4aacd0eebc9f21d7c49af992df27eae8e15e16f39e1855edece9cbf44c173870",
+  "content_type": "image/jpeg",
+  "final_url": "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDMuanBn",
+  "fetched_utc": "2026-12-16T10:00Z"
+ },
+ "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDQuanBn": {
+  "file": "rodong.rep.kp_en_index.php_MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDQuanBn",
+  "status": 200,
+  "bytes": 259753,
+  "sha256": "be977994076ccf3c7f2b9b2c34b52e2593a25be991e73c34e9901876796dac00",
+  "content_type": "image/jpeg",
+  "final_url": "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDQuanBn",
+  "fetched_utc": "2026-12-16T10:00Z"
+ },
+ "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDUuanBn": {
+  "file": "rodong.rep.kp_en_index.php_MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDUuanBn",
+  "status": 200,
+  "bytes": 61804,
+  "sha256": "f231cab7819710817d00a4e57ac88719ffe59bf9410f0f95b82d2d04e1a8f6ca",
+  "content_type": "image/jpeg",
+  "final_url": "http://rodong.rep.kp/en/index.php?MjRAQEBAcEAxQDIwMjQvMTEvMDEvMjEvMjAyNC0xMS0wMS0wMDEvMjAyNC0xMS0wMS0wMDUuanBn",
+  "fetched_utc": "2026-12-16T10:00Z"
  }
 }
