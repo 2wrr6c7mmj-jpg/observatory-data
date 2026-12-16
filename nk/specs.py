@@ -1,7 +1,9 @@
-"""弾種と発射台の諸元の表（nk/specs.json）と参考画像の掲載元（nk/images.json）。
+"""弾種と発射台の諸元の表（nk/specs.json）と参考画像（nk/images.json・docs/data/nk/img/）。
 
 - 値は数値か、出典どうしで割れたときの {"min","max"}（片側は null でよい）。不明は null。
 - 各行の sources に、どの欄（field）をどの機関（org）の何（title・url）から取ったかを書く。
+- images.json は採った画像 1 枚＝1 件。画像は docs/data/nk/img/<対象の鍵>-<番号>.jpg（幅 960px 以下）。
+  元のページ・作者・利用条件・取った日を持ち、北朝鮮の国営媒体なら媒体名と掲載日も持つ。
 - range_km は出典どうしの幅で、防衛省の実績値と能力値が混ざる。range_flown_km は防衛省（無ければ CNS）が
   実績として書いた飛距離。
 
@@ -17,9 +19,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "nk" / "specs.json"
 IMAGES = ROOT / "nk" / "images.json"
+IMG_DIR = ROOT / "docs" / "data" / "nk" / "img"
 CNS = ROOT / "nk" / "source" / "cns.json"
 
-IMAGE_HOSTS = ("kcna.kp", "rodong.rep.kp", "kcna.co.jp", "commons.wikimedia.org")
+# 画像の出どころ：Wikimedia Commons と北朝鮮の国営媒体（朝鮮中央通信・労働新聞）
+IMAGE_ORIGINS = {"commons": (("commons.wikimedia.org",), ("upload.wikimedia.org",)),
+                 "kcna": (("kcna.kp",), ("kcna.kp",)),
+                 "rodong": (("rodong.rep.kp",), ("rodong.rep.kp",))}
+DPRK_MEDIA = {"kcna": "朝鮮中央通信", "rodong": "労働新聞"}
+# Commons で採る利用条件（LicenseShortName の頭）。BY を含むものは作者が要る
+FREE_LICENSES = ("CC0", "Public domain", "PD", "CC BY ", "CC BY-SA ")
+IMAGES_PER_TARGET = 3
+IMG_WIDTH_MAX = 960
+IMG_FILE_RE = re.compile(r"^([a-z0-9][a-z0-9-]*)-([1-9])\.jpg$")
 # 北朝鮮の国営媒体は https で配っていないので、出典の URL に限り http を認める
 HTTP_HOSTS = ("kcna.kp", "rodong.rep.kp", "kcna.co.jp")
 NUMERIC = {"missiles": ("range_km", "range_flown_km", "stages", "length_m", "diameter_m", "launch_mass_t"),
@@ -79,7 +91,8 @@ def _num_err(v) -> str | None:
     return "数値でない"
 
 
-def validate(doc: dict, images: list[dict] | None = None, cns_keys: set[str] | None = None) -> list[str]:
+def validate(doc: dict, images: list[dict] | None = None, cns_keys: set[str] | None = None,
+             img_dir: Path | None = None) -> list[str]:
     errs: list[str] = []
     keys = {}
     for group in ("missiles", "launchers"):
@@ -142,27 +155,86 @@ def validate(doc: dict, images: list[dict] | None = None, cns_keys: set[str] | N
                 errs.append(f"launchers[{r.get('key')}].carries: {x} が弾種の表に無い")
     for x in sorted((cns_keys or set()) - mk):
         errs.append(f"cns.json の弾種 {x} が表に無い")
-    for i, im in enumerate(images or []):
+    errs += validate_images(images or [], mk, lk, img_dir)
+    return errs
+
+
+def validate_images(images: list[dict], mk: set[str], lk: set[str], img_dir: Path | None = None) -> list[str]:
+    """採った画像の記録の形。img_dir を渡すと、ファイルがあるかも確かめる。"""
+    errs: list[str] = []
+    per: dict[tuple, int] = {}
+    files = set()
+    for i, im in enumerate(images):
         w = f"images[{i}]"
         kind = im.get("target_kind")
         if kind not in ("missile", "launcher"):
             errs.append(f"{w}: target_kind が missile・launcher でない")
         elif im.get("target") not in (mk if kind == "missile" else lk):
             errs.append(f"{w}: target {im.get('target')} が表に無い")
-        if im.get("page_url") is None and im.get("image_url") is None:
-            errs.append(f"{w}: page_url も image_url も無い")
-        for f in ("page_url", "image_url"):
-            url = im.get(f)
+        tk = (kind, im.get("target"))
+        per[tk] = per.get(tk, 0) + 1
+        if per[tk] > IMAGES_PER_TARGET:
+            errs.append(f"{w}: {im.get('target')} の画像が {IMAGES_PER_TARGET} 枚を超える")
+        f = im.get("file")
+        m = IMG_FILE_RE.match(f) if isinstance(f, str) else None
+        if not m or m.group(1) != im.get("target"):
+            errs.append(f"{w}.file: <対象の鍵>-<番号>.jpg の形でない")
+        elif f in files:
+            errs.append(f"{w}.file: 重複")
+        elif img_dir is not None and not (img_dir / f).is_file():
+            errs.append(f"{w}.file: {f} が無い")
+        files.add(f)
+        origin = im.get("origin")
+        if origin not in IMAGE_ORIGINS:
+            errs.append(f"{w}.origin: {'・'.join(IMAGE_ORIGINS)} のどれでもない")
+            continue
+        page_hosts, img_hosts = IMAGE_ORIGINS[origin]
+        if im.get("page_url") is None and origin == "commons":
+            errs.append(f"{w}.page_url: Commons のファイルのページが無い")
+        for fld, hosts in (("page_url", page_hosts), ("image_url", img_hosts)):
+            url = im.get(fld)
             if url is None:
                 continue
-            if not _url_ok(url, IMAGE_HOSTS) or not _host_in(url, IMAGE_HOSTS):
-                errs.append(f"{w}.{f}: 掲載元が {'・'.join(IMAGE_HOSTS)} のどれでもない")
-        via = im.get("found_via")
-        if isinstance(via, str) and via.startswith("http") and not _url_ok(via, HTTP_HOSTS):
-            errs.append(f"{w}.found_via: url が https でない")
-        if im.get("published") is not None and not DATE_RE.match(str(im["published"])):
-            errs.append(f"{w}.published: 日付でない")
+            if not _url_ok(url, HTTP_HOSTS) or not _host_in(url, hosts):
+                errs.append(f"{w}.{fld}: 掲載元が {'・'.join(hosts)} でない")
+        if im.get("page_url") is None and im.get("image_url") is None:
+            errs.append(f"{w}: page_url も image_url も無い")
+        if not DATE_RE.match(str(im.get("retrieved") or "")) or len(str(im.get("retrieved"))) != 10:
+            errs.append(f"{w}.retrieved: 取った日（YYYY-MM-DD）が無い")
+        lic = im.get("license")
+        if not isinstance(lic, str) or not lic.strip():
+            errs.append(f"{w}.license: 利用条件が空")
+            lic = ""
+        author = im.get("author")
+        if origin == "commons":
+            if lic and not lic.startswith(FREE_LICENSES):
+                errs.append(f"{w}.license: Commons で採る利用条件（CC0・PD・CC BY・CC BY-SA）でない")
+            if "BY" in lic and not (isinstance(author, str) and author.strip()):
+                errs.append(f"{w}.author: CC BY 系なのに作者が無い")
+            if im.get("license_url") is not None and not _url_ok(im["license_url"]):
+                errs.append(f"{w}.license_url: https でない")
+        else:
+            if im.get("media") != DPRK_MEDIA[origin]:
+                errs.append(f"{w}.media: {DPRK_MEDIA[origin]} でない")
+            if not DATE_RE.match(str(im.get("published") or "")):
+                errs.append(f"{w}.published: 掲載日が無い")
+        if not isinstance(im.get("caption"), str) or not im["caption"].strip():
+            errs.append(f"{w}.caption: 説明が無い")
     return errs
+
+
+def attach_images(doc: dict, images: list[dict]) -> dict:
+    """公開用：各対象（弾種・発射台）に画像の並び images を入れた写し。file は docs/data/nk/ からの相対。"""
+    out = {"missiles": [], "launchers": []}
+    for group, kind in (("missiles", "missile"), ("launchers", "launcher")):
+        for r in doc[group]:
+            ims = [{"file": "img/" + im["file"], "caption": im["caption"], "author": im.get("author"),
+                    "license": im["license"], "license_url": im.get("license_url"), "page_url": im.get("page_url"),
+                    "image_url": im.get("image_url"), "origin": im["origin"], "media": im.get("media"),
+                    "published": im.get("published"), "retrieved": im["retrieved"]}
+                   for im in images if im.get("target_kind") == kind and im.get("target") == r["key"]]
+            out[group].append(dict(r, images=ims))
+    return out
 
 
 def estimate_range(m: dict | None) -> tuple[float, str] | None:
@@ -185,12 +257,11 @@ def _low(v):
 
 
 def public(doc: dict, images: list[dict]) -> dict:
-    return {"generated": doc.get("generated"), "missiles": doc["missiles"], "launchers": doc["launchers"],
-            "images": images}
+    return {"generated": doc.get("generated"), **attach_images(doc, images)}
 
 
 def main() -> int:
-    errs = validate(load(), load_images(), cns_missile_keys())
+    errs = validate(load(), load_images(), cns_missile_keys(), IMG_DIR)
     for e in errs[:50]:
         print(f"::error title=nk.specs::{e}")
     if not errs:

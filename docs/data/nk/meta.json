@@ -120,7 +120,7 @@
   "crosscheck.json": "防衛省の発表と CNS の記録の回ごとの突き合わせ。status は 一致・値の差・発数の差・日付の差（前後 1 日で組んだもの）・防衛省のみ・CNS のみ。diffs に両方の値を並べる。どちらが正しいかは決めない。防衛省の発表が手元にある最初の回より前は入れない",
   "stats.json": "回・発の数の年ごとの数、時刻（日本時間、時台）・曜日・1 回の発数・発射日の間隔・発射地点ごとの数。各欄に母数 n",
   "status.json": "件数・範囲・出どころごとの回の数・突き合わせの結果の数・日付が月までしか無い CNS の記録の数・推定の件数（estimates）",
-  "specs.json": "弾種（missiles）と発射台（launchers）の諸元の表と、参考画像の掲載元（images）。定義は specs"
+  "specs.json": "弾種（missiles）と発射台（launchers）の諸元の表。各行の images に参考画像の並び（0〜3 枚）。定義は specs と images"
  },
  "coverage": {
   "mod": "防衛省・内閣官房の発表を読んだ回：2020〜2026 年（防衛省の北朝鮮のページの年別の一覧と、報道発表の年別の一覧に載る発表）。2019 年以前の発表は国立国会図書館の保存（WARP）にしか無く、取りに行かない（所有者の決定、2026-12-16）",
@@ -135,7 +135,16 @@
   "range_flown_km": "防衛省（無ければ CNS）が実績として書いた飛距離",
   "sources": "行ごとの出典。field はその出典から取った欄、org は機関、url は元の掲載。北朝鮮の国営媒体の URL は http（https で配っていない）",
   "class_kind": "class・trajectory・kind・status は出典の記述をこちらで短い語に整理したもの",
-  "images": "写真の元の掲載（朝鮮中央通信・労働新聞・Wikimedia Commons）の所在だけを持つ。画像そのものは保存しない。image_url が null のものは記事の所在だけ",
+  "images": "各行の参考画像の並び。中身は images の欄",
   "keys": "弾種の key は CNS の弾種の区分と同じ。cns.json の弾種はすべて表にある"
+ },
+ "images": {
+  "files": "img/<対象の鍵>-<番号>.jpg。幅 960px 以下に縮めた JPEG で、撮影情報（EXIF）は消した。1 対象 1〜3 枚。写真が無い対象は空の並び",
+  "origin": "出どころ。commons＝Wikimedia Commons、kcna＝朝鮮中央通信（kcna.kp）、rodong＝労働新聞（rodong.rep.kp）",
+  "commons": "Commons のファイルは、ファイルのページに書かれた利用条件が CC0・パブリックドメイン・CC BY・CC BY-SA のものだけを採る。author・license はファイルのページの値（extmetadata の Artist・LicenseShortName）、license_url はその利用条件の本文の URL。CC BY 系は作者と利用条件を画像に添えて表示する。CC BY-SA のものを縮めた画像は同じ CC BY-SA で配る",
+  "dprk_media": "北朝鮮の国営媒体の写真は、元の記事（page_url）・写真の URL（image_url）・媒体名（media）・掲載日（published）を持つ。参考として載せることは運営者の判断による。license にはその旨を書く",
+  "caption": "写っているものの説明（日本語）。こちらの同定で、元の説明と違うときは caption に書く",
+  "retrieved": "画像を取った日（日本時間）",
+  "fetch": "Commons は API とファイルの配信元（upload.wikimedia.org）から、北朝鮮の国営媒体は robots.txt を確かめて 1 枚ずつ取った。ボット対策の画面が出たら取らない"
  }
 }

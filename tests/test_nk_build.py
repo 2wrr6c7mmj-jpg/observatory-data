@@ -125,7 +125,12 @@ class TestPublished(unittest.TestCase):
     def test_specs_published(self):
         d = ROOT / "docs" / "data" / "nk"
         doc = json.loads((d / "specs.json").read_text(encoding="utf-8"))
-        self.assertEqual(SP.validate(doc, doc["images"]), [])
+        self.assertEqual(SP.validate(doc), [])
+        for r in doc["missiles"] + doc["launchers"]:
+            self.assertIsInstance(r["images"], list, r["key"])
+            for im in r["images"]:
+                self.assertTrue((d / im["file"]).is_file(), im["file"])
+                self.assertTrue(im["license"])
         st = json.loads((d / "status.json").read_text(encoding="utf-8"))["estimates"]
         self.assertEqual(sum(st["range_km_by_rule"].values()), st["range_km"])
 
