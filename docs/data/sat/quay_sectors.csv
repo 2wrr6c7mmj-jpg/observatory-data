@@ -425,3 +425,5 @@ WHI,2026-12-15T09:47:40Z,98,WHI-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est
 LSN,2026-12-15T09:48:09Z,98,LSN-land-v1,A1,旅順の内港（半島先端の湖状の港、港口の内側）,naval,7,22,est-1,15,11,18,est-2.2,5,3,7,ZJG,quay-v2
 LSN,2026-12-15T09:48:09Z,98,LSN-land-v1,A2,南の潜水艦の櫛形桟橋（老虎尾）,naval,3,9,est-1,5,3,7,est-2.2,1,0,3,ZJG,quay-v2
 LSN,2026-12-15T09:48:09Z,98,LSN-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+HKG,2026-12-16T10:24:49Z,113,HKG-land-v1,A1,昂船洲の南岸の四角い港池,naval,3,3,est-1,3,3,4,est-2.2,1,0,2,ZJG,quay-v2
+HKG,2026-12-16T10:24:49Z,113,HKG-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2

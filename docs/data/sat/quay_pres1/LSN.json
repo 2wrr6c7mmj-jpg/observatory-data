@@ -1976,7 +1976,7 @@
   },
   {
    "acquired_utc": "2026-12-15T09:48:09Z",
-   "relative_orbit": 98,
+   "relative_orbit": "98",
    "present_pres1": 6,
    "present_current": 4,
    "change_flags": 2,
