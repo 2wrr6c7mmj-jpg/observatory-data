@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T11:42:45Z",
+ "generated_utc": "2026-12-16T13:31:31Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1291,11 +1291,11 @@
    "recorded_launches": [
     {
      "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
-     "name": "Kinetica 1 | Unknown Payload",
-     "status": "Go",
-     "net_utc": "2026-12-16T03:15:00Z",
+     "name": "Kinetica 1 | 2 satellites",
+     "status": "Success",
+     "net_utc": "2026-12-16T03:21:00Z",
      "rocket": "Kinetica 1",
-     "orbit": "N/A",
+     "orbit": "LEO",
      "pad": "Yellow Sea (launch location 6)"
     }
    ]
@@ -1912,20 +1912,20 @@
   },
   {
    "ll2_id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
-   "name": "Kinetica 1 | Unknown Payload",
-   "status": "Go",
-   "net_utc": "2026-12-16T03:15:00Z",
+   "name": "Kinetica 1 | 2 satellites",
+   "status": "Success",
+   "net_utc": "2026-12-16T03:21:00Z",
    "rocket": "Kinetica 1",
    "provider": "CAS Space",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
+   "orbit": "LEO",
+   "mission_type": "Earth Science",
    "pad": "Yellow Sea (launch location 6)",
    "location": "Haiyang Oriental Spaceport",
    "country": "CHN",
    "lat": 35.15,
    "lon": 120.766667,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
-   "slug": "kinetica-1-unknown-payload",
+   "slug": "kinetica-1-2-satellites",
    "event_index": 46
   },
   {
