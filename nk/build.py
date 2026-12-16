@@ -7,6 +7,7 @@
   一覧の発射の日・発表時刻）
 - nk/source/cns.json：CNS North Korea Missile Test Database の記録（nk.cns_import が写したもの）
 - nk/sites.json：発射地点の表
+- nk/specs.json・nk/images.json：弾種と発射台の諸元、参考画像の掲載元（nk.specs）
 
 書くもの（docs/data/nk/）：
 - launches.json：発 1 つに 1 行（nk.schema.validate_launch の形）
@@ -14,6 +15,7 @@
 - crosscheck.json：防衛省の発表と CNS の記録の突き合わせ（回ごと）
 - stats.json：癖の集計（母数つき）
 - status.json：件数と範囲
+- specs.json：諸元の表（公開用）
 
 決まり（所有者の決定、2026-12-16）：
 - 防衛省の発表がある回は、その値を採る。発表に無い欄（発射地点の座標・方位・弾種）だけを、同じ発射の
@@ -32,6 +34,7 @@ from pathlib import Path
 
 from nk.mod_collect import merge_editions
 from nk.mod_parse import parse_release
+from nk import specs as SP
 from nk.schema import validate_event, validate_launch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,8 +175,9 @@ DIRECTION_DEG = {"北": 0, "北北東": 22.5, "北東": 45, "東北東": 67.5, "
 MIN_SAMPLES = 3
 
 
-def estimate_rules(launches: list[dict]) -> dict:
-    """推定の物差しを、推定でない値から作る：弾種ごとの飛距離の中央値と、通常の軌道の「飛距離÷最高高度」の中央値。"""
+def estimate_rules(launches: list[dict], specs: dict | None = None) -> dict:
+    """推定の物差しを作る：弾種ごとの飛距離の中央値と、通常の軌道の「飛距離÷最高高度」の中央値（推定でない値から）、
+    諸元の射程（実績の飛距離があればそれ、無ければ範囲の小さい側。specs は nk/specs.json）。"""
     by_missile = collections.defaultdict(list)
     ratios = []
     for r in launches:
@@ -183,28 +187,45 @@ def estimate_rules(launches: list[dict]) -> dict:
         if (rng["v"] and apo["v"] and "provisional" not in (rng["basis"], apo["basis"])
                 and not r["irregular"]):
             ratios.append(rng["v"] / apo["v"])
+    by_spec = {}
+    for m in (specs or {}).get("missiles", []):
+        got = SP.estimate_range(m)
+        if got:
+            by_spec[m["key"]] = got
     return {"range_by_missile": {k: (statistics.median(v), len(v)) for k, v in by_missile.items()
                                  if len(v) >= MIN_SAMPLES},
+            "range_by_spec": by_spec,
             "range_per_apogee": (round(statistics.median(ratios), 1), len(ratios)) if ratios else None}
 
 
-def estimate(row: dict, rules: dict) -> None:
-    """欠けた値を推定で埋める（出どころ provisional、qual に方法と母数）。失敗した発と衛星打上げは推定しない。"""
+def estimate(row: dict, rules: dict) -> str | None:
+    """欠けた値を推定で埋める（出どころ provisional、qual に方法と母数）。失敗した発と衛星打上げは推定しない。
+    飛距離の順：弾種の実績の中央値 → 諸元の射程（落下の海域の記載がある発だけ）→ 最高高度×比。
+    飛距離を埋めた規則の名を返す。"""
     if row["outcome"] == "failure" or row["kind"] == "slv":
-        return
+        return None
     if row["bearing_deg"]["v"] is None and row["site"]["lat"] is not None:
         d = (row["direction_text"] or "").replace("方向", "")
         if d in DIRECTION_DEG:
             row["bearing_deg"] = {"v": DIRECTION_DEG[d], "basis": "provisional"}
     rng, apo = row["range_km"], row["apogee_km"]
     ratio = rules["range_per_apogee"]
+    used = None
     if rng["v"] is None:
-        med = rules["range_by_missile"].get(row["missile"]["key"] or "")
+        key = row["missile"]["key"] or ""
+        med = rules["range_by_missile"].get(key)
+        spec = rules.get("range_by_spec", {}).get(key)
         if med:
             row["range_km"] = {"v": round(med[0]), "basis": "provisional", "qual": f"弾種の実績の中央値（n={med[1]}）"}
+            used = "missile_median"
+        elif spec and row["impact"].get("area_text"):
+            # 諸元は能力の値なので、落ちた海域の記載がある（どこかまで飛んだと分かる）発にだけ使う
+            row["range_km"] = {"v": round(spec[0]), "basis": "provisional", "qual": f"諸元の射程（{spec[1]}、nk/specs.json）"}
+            used = "spec_flown" if spec[1] == "実績" else "spec_low"
         elif apo["v"] and not row["irregular"] and ratio:
             row["range_km"] = {"v": round(apo["v"] * ratio[0]), "basis": "provisional",
                                "qual": f"最高高度×{ratio[0]}（通常の軌道の中央値、n={ratio[1]}）"}
+            used = "apogee_ratio"
     if apo["v"] is None and row["range_km"]["v"] and ratio:
         if row["irregular"]:
             row["apogee_km"] = {"v": min(50, round(row["range_km"]["v"] / ratio[0])), "basis": "provisional",
@@ -212,6 +233,7 @@ def estimate(row: dict, rules: dict) -> None:
         else:
             row["apogee_km"] = {"v": round(row["range_km"]["v"] / ratio[0]), "basis": "provisional",
                                 "qual": f"飛距離÷{ratio[0]}（通常の軌道の中央値、n={ratio[1]}）"}
+    return used
 
 
 def cns_row(c: dict, eid: str, seq: int, sites: dict) -> dict:
@@ -242,7 +264,7 @@ def cns_row(c: dict, eid: str, seq: int, sites: dict) -> dict:
 
 
 # ------------------------------------------------------------------ 作る
-def build(parsed: list[dict], cns: list[dict], sites: dict) -> dict:
+def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None = None) -> dict:
     mod_events = merge_editions(parsed)
     cns_by_day = collections.defaultdict(list)
     month_only = []
@@ -285,16 +307,21 @@ def build(parsed: list[dict], cns: list[dict], sites: dict) -> dict:
             cross.append({"date": day, "status": "CNS のみ", "mod": None,
                           "cns": {"date": day, "shots": len(cs)}, "diffs": []})
 
-    rules = estimate_rules(launches)
+    rules = estimate_rules(launches, specs)
+    by_rule = collections.Counter()
     for r in launches:
-        estimate(r, rules)
+        used = estimate(r, rules)
+        if used:
+            by_rule[used] += 1
         add_impact(r)
 
     events.sort(key=lambda e: e["id"])
     launches.sort(key=lambda r: (r["event"], r["seq"]))
     cross.sort(key=lambda x: x["date"])
     return {"events": events, "launches": launches, "crosscheck": cross, "month_only": month_only,
+            "range_by_rule": {k: by_rule.get(k, 0) for k in ("missile_median", "spec_flown", "spec_low", "apogee_ratio")},
             "rules": {"range_by_missile": {k: {"median_km": v[0], "n": v[1]} for k, v in rules["range_by_missile"].items()},
+                      "range_by_spec": {k: {"km": v[0], "from": v[1]} for k, v in sorted(rules["range_by_spec"].items())},
                       "range_per_apogee": ({"ratio": rules["range_per_apogee"][0], "n": rules["range_per_apogee"][1]}
                                            if rules["range_per_apogee"] else None)}}
 
@@ -369,8 +396,9 @@ def stats(events: list[dict], launches: list[dict]) -> dict:
 
 
 def main() -> int:
-    data = build(load_releases(), load_cns(), load_sites())
-    errs = []
+    spec_doc, images = SP.load(), SP.load_images()
+    errs = [f"nk/specs.json: {x}" for x in SP.validate(spec_doc, images, SP.cns_missile_keys())]
+    data = build(load_releases(), load_cns(), load_sites(), spec_doc)
     for e in data["events"]:
         errs += [f"{e['id']}: {x}" for x in validate_event({k: v for k, v in e.items() if k != "source"})]
     for r in data["launches"]:
@@ -388,6 +416,7 @@ def main() -> int:
     write("launches.json", data["launches"])
     write("crosscheck.json", data["crosscheck"])
     write("stats.json", stats(data["events"], data["launches"]))
+    write("specs.json", SP.public(spec_doc, images))
     st = collections.Counter(x["status"] for x in data["crosscheck"])
     write("status.json", {
         "events": len(data["events"]), "launches": len(data["launches"]),
@@ -398,6 +427,7 @@ def main() -> int:
         "cns_month_only": {"count": len(data["month_only"]), "months": sorted(set(data["month_only"]))},
         "estimates": {
             "range_km": sum(1 for r in data["launches"] if r["range_km"]["basis"] == "provisional"),
+            "range_km_by_rule": data["range_by_rule"],
             "apogee_km": sum(1 for r in data["launches"] if r["apogee_km"]["basis"] == "provisional"),
             "bearing_deg": sum(1 for r in data["launches"] if r["bearing_deg"]["basis"] == "provisional"),
             "impact": dict(collections.Counter(r["impact"]["basis"] or "なし" for r in data["launches"])),

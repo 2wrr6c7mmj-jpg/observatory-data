@@ -23,7 +23,7 @@
   "published": "発表の本文に書かれた値",
   "figure": "発表の図から読み取った値",
   "computed": "ほかの値から計算した値",
-  "provisional": "推定の値。方法と母数は qual に書く：飛距離＝同じ弾種の実績の中央値（推定でない値が 3 発以上ある弾種だけ）か、通常の軌道なら最高高度×（飛距離÷最高高度の中央値）。最高高度＝飛距離÷同じ比（変則軌道は 50 km まで）。方位＝本文の方向の語。推定から計算した落下点も provisional。失敗した発と衛星打上げは推定しない。物差しの値は status.json の estimates.rules",
+  "provisional": "推定の値。方法と母数は qual に書く：飛距離＝同じ弾種の実績の中央値（推定でない値が 3 発以上ある弾種だけ）、無ければ諸元の射程（specs.json の range_flown_km、無ければ range_km の小さい側。落下の海域の記載がある発だけ）、無ければ通常の軌道なら最高高度×（飛距離÷最高高度の中央値）。最高高度＝飛距離÷同じ比（変則軌道は 50 km まで）。方位＝本文の方向の語。推定から計算した落下点も provisional。失敗した発と衛星打上げは推定しない。物差しの値は status.json の estimates.rules、規則ごとの件数は estimates.range_km_by_rule",
   "cns": "CNS North Korea Missile Test Database の値（防衛省の発表に無い値を、出典を明記して補ったもの）"
  },
  "id_basis": {
@@ -119,12 +119,23 @@
   "launches.json": "発 1 つに 1 行（launch_fields）",
   "crosscheck.json": "防衛省の発表と CNS の記録の回ごとの突き合わせ。status は 一致・値の差・発数の差・日付の差（前後 1 日で組んだもの）・防衛省のみ・CNS のみ。diffs に両方の値を並べる。どちらが正しいかは決めない。防衛省の発表が手元にある最初の回より前は入れない",
   "stats.json": "回・発の数の年ごとの数、時刻（日本時間、時台）・曜日・1 回の発数・発射日の間隔・発射地点ごとの数。各欄に母数 n",
-  "status.json": "件数・範囲・出どころごとの回の数・突き合わせの結果の数・日付が月までしか無い CNS の記録の数"
+  "status.json": "件数・範囲・出どころごとの回の数・突き合わせの結果の数・日付が月までしか無い CNS の記録の数・推定の件数（estimates）",
+  "specs.json": "弾種（missiles）と発射台（launchers）の諸元の表と、参考画像の掲載元（images）。定義は specs"
  },
  "coverage": {
   "mod": "防衛省・内閣官房の発表を読んだ回：2020〜2026 年（防衛省の北朝鮮のページの年別の一覧と、報道発表の年別の一覧に載る発表）。2019 年以前の発表は国立国会図書館の保存（WARP）にしか無く、取りに行かない（所有者の決定、2026-12-16）",
   "cns": "それ以外の回は CNS North Korea Missile Test Database の記録から作る（1984 年〜）。日付が月までしか無い記録（1984〜1992 年の 8 件）は回にしない",
   "fill": "防衛省の発表がある回でも、発表に無い欄（発射地点の座標・方位・弾種・最高高度・飛距離・成否）は同じ発射の CNS の値で補い、出どころを cns にする。発の組み方は、同じ日（なければ前後 1 日）の回の中で時刻が 30 分以内の近い順",
   "cns_source": "CNS North Korea Missile Test Database（James Martin Center for Nonproliferation Studies が Nuclear Threat Initiative のために作成）。日本時間の時刻・方位・日本語の名前は nk-missile-tests（Apache License 2.0）の整理による"
+ },
+ "specs": {
+  "source": "nk/specs.json・nk/images.json（形は nk.specs の validate が確かめる）",
+  "values": "数値か {min, max}。{min, max} は出典どうしの幅で、片側が null なら「以上」「まで」の片側だけが分かっている。null は出典が無い",
+  "range_km": "射程。防衛省の能力の値・実績の値、CSIS・Wikipedia の値が混ざり、その幅を min・max に置く",
+  "range_flown_km": "防衛省（無ければ CNS）が実績として書いた飛距離",
+  "sources": "行ごとの出典。field はその出典から取った欄、org は機関、url は元の掲載。北朝鮮の国営媒体の URL は http（https で配っていない）",
+  "class_kind": "class・trajectory・kind・status は出典の記述をこちらで短い語に整理したもの",
+  "images": "写真の元の掲載（朝鮮中央通信・労働新聞・Wikimedia Commons）の所在だけを持つ。画像そのものは保存しない。image_url が null のものは記事の所在だけ",
+  "keys": "弾種の key は CNS の弾種の区分と同じ。cns.json の弾種はすべて表にある"
  }
 }

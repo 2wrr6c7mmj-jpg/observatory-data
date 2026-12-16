@@ -1,0 +1,3863 @@
+{
+ "generated": "2026-12-16",
+ "missiles": [
+  {
+   "key": "scud-b",
+   "name_dprk": "화성-5형",
+   "name_ja": "スカッドB",
+   "names_other": [
+    "Hwasong-5"
+   ],
+   "class": "SRBM",
+   "propellant": "液体",
+   "stages": 1,
+   "range_km": 300,
+   "range_flown_km": null,
+   "length_m": 10.94,
+   "diameter_m": 0.88,
+   "launch_mass_t": 5.86,
+   "warhead": "単弾頭",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-maz543"
+   ],
+   "first_flight": "1984-04-09",
+   "status": "配備",
+   "notes": "射程は防衛省と CSIS で一致。北朝鮮の呼び名は Wikipedia による。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-5」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-5/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-5」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-5",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "scud-b-marv",
+   "name_dprk": null,
+   "name_ja": "スカッドB MaRV",
+   "names_other": [],
+   "class": "SRBM",
+   "propellant": null,
+   "stages": null,
+   "range_km": {
+    "min": null,
+    "max": 250
+   },
+   "range_flown_km": 250,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": null,
+   "trajectory": null,
+   "launchers": [],
+   "first_flight": "2017-08-26",
+   "status": null,
+   "notes": "CNS の区分。2017-08-26 の 3 発（うち 1 発失敗）だけが該当し、飛距離 250km は CNS の記録（実績）。諸元・発射台を示す公的な出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "class",
+      "range_km",
+      "first_flight",
+      "range_flown_km"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "scud-c",
+   "name_dprk": "화성-6형",
+   "name_ja": "スカッドC",
+   "names_other": [
+    "Hwasong-6"
+   ],
+   "class": "SRBM",
+   "propellant": "液体",
+   "stages": 1,
+   "range_km": 500,
+   "range_flown_km": null,
+   "length_m": 10.94,
+   "diameter_m": 0.88,
+   "launch_mass_t": 6.095,
+   "warhead": "単弾頭 700〜770kg（CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-maz543"
+   ],
+   "first_flight": "1990-06",
+   "status": "配備",
+   "notes": "射程は防衛省（約500km）と CSIS（500km）で一致。発射台は MAZ-543 系（Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-6」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-6/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-6」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-6",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "scud-c-marv",
+   "name_dprk": null,
+   "name_ja": "スカッドC MaRV",
+   "names_other": [
+    "KN-18"
+   ],
+   "class": "SRBM",
+   "propellant": "液体",
+   "stages": 1,
+   "range_km": {
+    "min": 450,
+    "max": null
+   },
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": "機動弾頭（MaRV）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "tel-tracked-kn18"
+   ],
+   "first_flight": "2017-05-29",
+   "status": null,
+   "notes": "CNS の scud-c-marv と CSIS の KN-18 は同じ 2017 年 5 月末の試験（CSIS は 5 月 28 日と書く。時差）。全長 11.5〜11.9m は Wikipedia だけが書く。CSIS は状態を「開発中」と「配備」の両方で書いている。",
+   "sources": [
+    {
+     "field": [
+      "names_other",
+      "propellant",
+      "stages",
+      "range_km",
+      "warhead",
+      "launchers"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-18 (Scud MaRV)」",
+     "url": "https://missilethreat.csis.org/missile/kn-18-marv-scud-variant/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "trajectory"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「KN-18」",
+     "url": "https://en.wikipedia.org/wiki/KN-18",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "er-scud",
+   "name_dprk": "화성-9형",
+   "name_ja": "スカッドER",
+   "names_other": [
+    "Hwasong-9",
+    "Scud-ER"
+   ],
+   "class": "MRBM",
+   "propellant": "液体",
+   "stages": 1,
+   "range_km": {
+    "min": 700,
+    "max": 1000
+   },
+   "range_flown_km": null,
+   "length_m": 13.5,
+   "diameter_m": 0.88,
+   "launch_mass_t": 6.4,
+   "warhead": "単弾頭。300kg（防衛省、ジェーン年鑑）／500kg（CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-maz543"
+   ],
+   "first_flight": "2016-09-05",
+   "status": "配備",
+   "notes": "射程は防衛省・CSIS が約1,000km、Wikipedia が 700〜1,000km。弾頭重量は防衛省（ジェーン年鑑）300kg と CSIS 500kg で割れる。CSIS は初飛行を 1993 年と書くが、CNS の記録は 2016 年から。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "warhead"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-9」",
+     "url": "https://missilethreat.csis.org/missile/scud-er/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "range_km",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-9」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-9",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "nodong",
+   "name_dprk": "화성-7형",
+   "name_ja": "ノドン",
+   "names_other": [
+    "Hwasong-7",
+    "Nodong-1"
+   ],
+   "class": "MRBM",
+   "propellant": "液体",
+   "stages": 1,
+   "range_km": {
+    "min": 1200,
+    "max": 1500
+   },
+   "range_flown_km": null,
+   "length_m": 16.2,
+   "diameter_m": 1.36,
+   "launch_mass_t": 16.5,
+   "warhead": "単弾頭 700〜1,200kg（防衛省、ジェーン年鑑）／1,200kg（CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-nodong-5axle"
+   ],
+   "first_flight": "1990-05",
+   "status": "配備",
+   "notes": "防衛省は約1,300km（改良型 約1,500km）、CSIS は 1,200〜1,500km。寸法は CSIS（16.2m・1.36m）と Wikipedia（15.6m・1.25m）で割れる。CSIS は初の飛行試験を 1993 年と書く。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "warhead"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "launchers",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong 7 (Nodong 1)」",
+     "url": "https://missilethreat.csis.org/missile/no-dong/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "length_m",
+      "diameter_m"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-7」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-7",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "kn-02",
+   "name_dprk": "화성-11",
+   "name_ja": "KN-02（トクサ）",
+   "names_other": [
+    "KN-02",
+    "Toksa"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 120,
+    "max": 170
+   },
+   "range_flown_km": null,
+   "length_m": 6.4,
+   "diameter_m": 0.65,
+   "launch_mass_t": 2.01,
+   "warhead": "単弾頭 250kg または 485kg",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-kn02"
+   ],
+   "first_flight": "2013-05-18",
+   "status": "配備",
+   "notes": "北朝鮮の呼び名「화성-11」は Wikipedia だけが書き、後の「화성포-11가」系とは別物。CSIS は初の試験を 2004 年（失敗）・2006 年と書き、CNS の記録は 2013 年から。",
+   "sources": [
+    {
+     "field": [
+      "names_other",
+      "propellant",
+      "stages",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-02 (Toksa)」",
+     "url": "https://missilethreat.csis.org/missile/kn-02/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「KN-02 Toksa」",
+     "url": "https://en.wikipedia.org/wiki/KN-02_Toksa",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "musudan",
+   "name_dprk": "화성-10형",
+   "name_ja": "ムスダン",
+   "names_other": [
+    "Hwasong-10",
+    "BM-25"
+   ],
+   "class": "IRBM",
+   "propellant": "液体",
+   "stages": 1,
+   "range_km": {
+    "min": 2500,
+    "max": 4000
+   },
+   "range_flown_km": null,
+   "length_m": 12.0,
+   "diameter_m": {
+    "min": 1.5,
+    "max": 2.0
+   },
+   "launch_mass_t": {
+    "min": 19,
+    "max": 26
+   },
+   "warhead": "単弾頭 500〜1,200kg",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-musudan"
+   ],
+   "first_flight": "2016-04-15",
+   "status": null,
+   "notes": "CSIS は欄で「開発中」、本文で「配備」と書き、状態を決められない。北朝鮮の発表は 2016-06-22 の発射を「화성-10」と呼ぶ。",
+   "sources": [
+    {
+     "field": [
+      "names_other",
+      "propellant",
+      "stages",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「BM-25 Musudan」",
+     "url": "https://missilethreat.csis.org/missile/musudan/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「김정은위원장 중장거리탄도로케트 《화성-10》시험발사를 지도」",
+     "url": "http://www.kcna.co.jp/calendar/2016/06/06-23/2016-0623-013.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Musudan (missile)」",
+     "url": "https://en.wikipedia.org/wiki/Musudan_(missile)",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-12",
+   "name_dprk": "화성-12형",
+   "name_ja": "火星12",
+   "names_other": [],
+   "class": "IRBM",
+   "propellant": "液体",
+   "stages": 1,
+   "range_km": {
+    "min": 4500,
+    "max": 5000
+   },
+   "range_flown_km": null,
+   "length_m": 17.4,
+   "diameter_m": {
+    "min": 1.5,
+    "max": 1.65
+   },
+   "launch_mass_t": null,
+   "warhead": "単弾頭 500kg（CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-6axle-hs12",
+    "platform-detachable"
+   ],
+   "first_flight": "2017-04-05",
+   "status": null,
+   "notes": "射程は防衛省 約5,000km、CSIS 4,500km、Wikipedia 3,700〜6,000km。直径は CSIS 1.65m、Wikipedia 1.5m（推定）。2017-04 の 3 回は CNS の区分で、初の成功は 2017-05-14。CSIS は状態を「開発中」とする。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "warhead",
+      "launchers"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-12」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-12/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "diameter_m"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-12」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-12",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-12a",
+   "name_dprk": null,
+   "name_ja": "火星12A（「極超音速ミサイル」）",
+   "names_other": [
+    "Hwasong-12A"
+   ],
+   "class": "MRBM",
+   "propellant": "液体",
+   "stages": null,
+   "range_km": {
+    "min": 700,
+    "max": 2000
+   },
+   "range_flown_km": 700,
+   "length_m": 14.5,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": "機動弾頭（MaRV）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "tel-6axle-hs12"
+   ],
+   "first_flight": "2022-01-05",
+   "status": null,
+   "notes": "北朝鮮は「극초음속미싸일」とだけ呼ぶ。防衛省は 2022-01-11 に最高高度約50km・最大マッハ10で水平機動を含む変則軌道で飛んだ可能性を示し、射程は実績で約700km以上。2,000km 超・全長 14.5m・6 軸の発射台は Wikipedia。「滑空再跳躍」は北朝鮮側の主張。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "trajectory",
+      "range_flown_km"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "range_km",
+      "length_m",
+      "warhead",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-12A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-12A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "class",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-12b",
+   "name_dprk": "화성-8형",
+   "name_ja": "火星8（火星12B）",
+   "names_other": [
+    "Hwasong-8",
+    "Hwasong-12B"
+   ],
+   "class": "HGV",
+   "propellant": "液体",
+   "stages": null,
+   "range_km": null,
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": "極超音速滑空体（HGV）",
+   "trajectory": "滑空",
+   "launchers": [
+    "tel-6axle-hs12"
+   ],
+   "first_flight": "2021-09-28",
+   "status": "開発中",
+   "notes": "防衛省は「弾道ミサイルの可能性があるもの」とし、射程を示さない。北朝鮮側の主張は新開発の極超音速ミサイル「火星8」型。射程は Wikipedia の 2 つの記事で 700km と 6,000km 超に割れ、載せない。6 軸の発射台は Wikipedia。",
+   "sources": [
+    {
+     "field": [
+      "name_dprk",
+      "propellant"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「국방과학원 새로 개발한 극초음속미싸일 《화성-8》형시험발사」",
+     "url": "http://www.kcna.co.jp/calendar/2021/09/09-29/2021-0929-005.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "warhead",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-12B」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-12B",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "class",
+      "trajectory",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "new-irbm-2022",
+   "name_dprk": null,
+   "name_ja": "新型IRBM（2022-10-04）",
+   "names_other": [],
+   "class": "IRBM",
+   "propellant": null,
+   "stages": null,
+   "range_km": {
+    "min": 4500,
+    "max": null
+   },
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": null,
+   "trajectory": null,
+   "launchers": [],
+   "first_flight": "2022-10-04",
+   "status": null,
+   "notes": "2022-10-04 に日本上空を越えた 1 発。北朝鮮側は「新型地対地中長距離弾道ミサイル」と発表（2022-10-10 の朝鮮中央通信）。飛距離 4,500km・最高高度 970km は CNS の記録。防衛省の資料（令和8年8月）は火星12 の発射事例にこの日を入れていない。燃料・寸法の出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "class",
+      "range_km",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「김정은총비서 조선인민군 전술핵운용부대들의 군사훈련 지도」",
+     "url": "http://www.kcna.co.jp/calendar/2022/10/10-10/2022-1010-001.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-14",
+   "name_dprk": "화성-14형",
+   "name_ja": "火星14",
+   "names_other": [],
+   "class": "ICBM",
+   "propellant": "液体",
+   "stages": 2,
+   "range_km": {
+    "min": 10000,
+    "max": null
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 19.5,
+    "max": 19.8
+   },
+   "diameter_m": {
+    "min": 1.8,
+    "max": 1.85
+   },
+   "launch_mass_t": {
+    "min": 31,
+    "max": 32
+   },
+   "warhead": "単弾頭（CSIS：通常または核）",
+   "trajectory": "通常",
+   "launchers": [
+    "platform-detachable"
+   ],
+   "first_flight": "2017-07-04",
+   "status": null,
+   "notes": "運搬車から分離式の台に載せ替え、地上の台から発射する（Wikipedia）。運搬車の軸数の出典は見つからなかった。CSIS は状態を「配備」とする。防衛省の資料（令和8年8月）の一覧には火星14 の欄が無い。",
+   "sources": [
+    {
+     "field": [
+      "propellant",
+      "stages",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "warhead"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-14」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-14/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-14」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-14",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-15",
+   "name_dprk": "화성-15형",
+   "name_ja": "火星15",
+   "names_other": [
+    "KN-22"
+   ],
+   "class": "ICBM",
+   "propellant": "液体",
+   "stages": 2,
+   "range_km": {
+    "min": 8500,
+    "max": 14000
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 21,
+    "max": 22.5
+   },
+   "diameter_m": {
+    "min": 2.0,
+    "max": 2.4
+   },
+   "launch_mass_t": 72,
+   "warhead": "核弾頭（Wikipedia：1,000kg、多弾頭の可能性）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-9axle-hs15",
+    "platform-detachable"
+   ],
+   "first_flight": "2017-11-29",
+   "status": "配備",
+   "notes": "射程は防衛省 14,000km 以上（弾頭重量等による）、CSIS 8,500〜13,000km、Wikipedia 13,000km（推定）で割れる。発射台は 9 軸（防衛省）で、中国製 WS51200 に 1 軸を足したものとされ、分離式の台から撃つ（CSIS）。重量 72t は Wikipedia。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launchers",
+      "status",
+      "names_other"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-15」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-15-kn-22/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "launch_mass_t",
+      "warhead"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-15」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-15",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-16a",
+   "name_dprk": null,
+   "name_ja": "火星16A（中長距離固体燃料弾道ミサイル、2024-01-14）",
+   "names_other": [
+    "Hwasong-16A"
+   ],
+   "class": "IRBM",
+   "propellant": "固体",
+   "stages": 2,
+   "range_km": {
+    "min": 500,
+    "max": 1000
+   },
+   "range_flown_km": 500,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": "機動弾頭（MaRV）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [],
+   "first_flight": "2024-01-14",
+   "status": "開発中",
+   "notes": "北朝鮮は型の名を出さず「中長距離級極超音速機動型操縦戦闘部」の滑空・機動の確認と発表（北朝鮮側の主張）。防衛省は少なくとも約500km（実績）、韓国側は約1,000km（CSIS が引用）。「火星16A」の名は Wikipedia の推定。2 段は Wikipedia。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "range_flown_km"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "warhead"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-16B」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-16b/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "stages",
+      "warhead"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-16A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-16A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "class",
+      "trajectory",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-16b",
+   "name_dprk": "화성포-16나형",
+   "name_ja": "火星16B（火星16ナ）",
+   "names_other": [
+    "Hwasong-16B"
+   ],
+   "class": "IRBM",
+   "propellant": "固体",
+   "stages": 2,
+   "range_km": {
+    "min": 3000,
+    "max": 5500
+   },
+   "range_flown_km": 1100,
+   "length_m": 21,
+   "diameter_m": 2.1,
+   "launch_mass_t": null,
+   "warhead": "極超音速滑空体（HGV）、円錐形の機動弾頭も確認",
+   "trajectory": "滑空",
+   "launchers": [
+    "tel-7axle"
+   ],
+   "first_flight": "2024-04-02",
+   "status": "配備",
+   "notes": "防衛省の射程は実績の約1,100km（韓国合参）。能力としての射程は CSIS 5,500km、Wikipedia 3,000〜5,500km（推定）。発射台は 7 軸でガス発生器のコールド・ローンチ（CSIS）。2025-01-06 の発射は「火星16ナ」かその改良型と防衛省は推定。",
+   "sources": [
+    {
+     "field": [
+      "name_ja",
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers",
+      "trajectory",
+      "range_flown_km"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "warhead"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launchers",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-16B」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-16b/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "range_km"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-16B」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-16B",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-17",
+   "name_dprk": "화성포-17형",
+   "name_ja": "火星17",
+   "names_other": [
+    "KN-28",
+    "HS-17"
+   ],
+   "class": "ICBM",
+   "propellant": "液体",
+   "stages": 2,
+   "range_km": {
+    "min": 15000,
+    "max": null
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 24,
+    "max": 26
+   },
+   "diameter_m": {
+    "min": 2.4,
+    "max": 2.7
+   },
+   "launch_mass_t": {
+    "min": 80,
+    "max": 110
+   },
+   "warhead": "核弾頭、多弾頭化の可能性の指摘（防衛省・CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-11axle"
+   ],
+   "first_flight": "2022-02-27",
+   "status": "配備",
+   "notes": "射程は防衛省 15,000km 以上（弾頭重量等による）、CSIS 15,000km。直径は CSIS 2.4〜2.5m、Wikipedia 2.7m。初飛行は防衛省の発射事例（2022-02-27、北朝鮮は偵察衛星開発の試験と発表）。CNS が火星17 と区分する最初の記録は 2022-03-16（失敗）。2022-03-24 の発射は北朝鮮が火星17 と発表し、韓国側は火星15 と見た。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers",
+      "warhead",
+      "first_flight"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-17」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-17/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "diameter_m"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-17」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-17",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-18",
+   "name_dprk": "화성포-18형",
+   "name_ja": "火星18",
+   "names_other": [],
+   "class": "ICBM",
+   "propellant": "固体",
+   "stages": 3,
+   "range_km": {
+    "min": 15000,
+    "max": null
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 25,
+    "max": 26.95
+   },
+   "diameter_m": {
+    "min": 2.0,
+    "max": 2.1
+   },
+   "launch_mass_t": {
+    "min": 55,
+    "max": 60
+   },
+   "warhead": "単弾頭（CSIS）、多弾頭の可能性（Wikipedia）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-9axle-hs18"
+   ],
+   "first_flight": "2023-04-13",
+   "status": "配備",
+   "notes": "射程は防衛省 15,000km 以上、CSIS 15,000km（ロフテッドの試験から推定）。キャニスターに収めて 9 軸の発射台からコールド・ローンチ（防衛省・CSIS）。依頼の例にあった KN-28 は、CSIS が火星17 の別名とするので入れていない。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-18」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-18/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "diameter_m",
+      "launch_mass_t"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-18」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-18",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-19",
+   "name_dprk": "화성포-19형",
+   "name_ja": "火星19",
+   "names_other": [],
+   "class": "ICBM",
+   "propellant": "固体",
+   "stages": 3,
+   "range_km": {
+    "min": 15000,
+    "max": null
+   },
+   "range_flown_km": null,
+   "length_m": 28,
+   "diameter_m": null,
+   "launch_mass_t": 80,
+   "warhead": "単弾頭または多弾頭（CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-11axle"
+   ],
+   "first_flight": "2024-10-31",
+   "status": "開発中",
+   "notes": "防衛省は射程 15,000km 以上、火星18 を超える大きさで多弾頭化を企図した可能性を挙げる。1 回の試験は約86分・最高高度約7,000km 超（防衛白書）。北朝鮮側は「火星18 と共に運用する最終完結版 ICBM」と発表。CSIS は状態を「開発中」とする。重量 80t 以上は Wikipedia。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers",
+      "warhead"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "trajectory",
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "length_m",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-19」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-19/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "launch_mass_t"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-19」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-19",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-20",
+   "name_dprk": "화성포-20형",
+   "name_ja": "火星20",
+   "names_other": [],
+   "class": "ICBM",
+   "propellant": "固体",
+   "stages": 3,
+   "range_km": {
+    "min": 15000,
+    "max": 16000
+   },
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": "弾頭部の形が火星19 と違い、多弾頭の可能性（ACA）",
+   "trajectory": null,
+   "launchers": [
+    "tel-11axle"
+   ],
+   "first_flight": null,
+   "status": "開発中",
+   "notes": "2025-10-10 の軍事パレードで 11 軸の発射台に載って初登場（防衛白書・ACA）。発射は確認されていない。2025-09 に炭素繊維複合材の固体燃料発動機の地上燃焼試験（北朝鮮側の主張、推力約1,971kN は Wikipedia）。射程は Wikipedia の推定だけ。12 軸の発射台も確認されている（ACA）。",
+   "sources": [
+    {
+     "field": [
+      "launchers",
+      "first_flight",
+      "status"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "propellant",
+      "stages",
+      "warhead",
+      "launchers"
+     ],
+     "org": "Arms Control Association",
+     "title": "Arms Control Association「North and South Korea Invest in New Missiles」（2025-11）",
+     "url": "https://www.armscontrol.org/act/2025-11/news/north-and-south-korea-invest-new-missiles",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "range_km"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-20」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-20",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "朝鮮中央通信",
+     "title": "朝鮮中央通信「Military Parade Marks 80th Founding Anniversary of WPK」",
+     "url": "http://kcna.kp/en/article/detail/c7969eb6cec223010d236cb330fa18b3",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "pukguksong-1",
+   "name_dprk": "북극성-1형",
+   "name_ja": "北極星1（北極星）",
+   "names_other": [
+    "KN-11"
+   ],
+   "class": "SLBM",
+   "propellant": "固体",
+   "stages": 2,
+   "range_km": {
+    "min": 1000,
+    "max": 1200
+   },
+   "range_flown_km": null,
+   "length_m": 9,
+   "diameter_m": {
+    "min": 1.07,
+    "max": 1.5
+   },
+   "launch_mass_t": null,
+   "warhead": null,
+   "trajectory": "通常",
+   "launchers": [
+    "sub-gorae",
+    "barge-test"
+   ],
+   "first_flight": "2015-05-08",
+   "status": null,
+   "notes": "防衛省は 1,000km 以上、CSIS は約1,200km、Wikipedia は 500〜2,500km（推定）。直径は CSIS 1.5m、Wikipedia 1.07〜1.13m で割れる。2015-05 の試験は水中の台船から（CSIS、米国の情報）。2016-08-24 にコレ級から約500km 飛んだ（防衛省）。北朝鮮の発表は「북극성」とだけ呼ぶ。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launchers"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Pukguksong-1 (KN-11)」",
+     "url": "https://missilethreat.csis.org/missile/kn-11/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "diameter_m"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Pukguksong-1」",
+     "url": "https://en.wikipedia.org/wiki/Pukguksong-1",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "pukguksong-2",
+   "name_dprk": "북극성-2형",
+   "name_ja": "北極星2",
+   "names_other": [
+    "KN-15"
+   ],
+   "class": "MRBM",
+   "propellant": "固体",
+   "stages": 2,
+   "range_km": {
+    "min": 1000,
+    "max": 2000
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 9,
+    "max": 9.3
+   },
+   "diameter_m": 1.5,
+   "launch_mass_t": null,
+   "warhead": "単弾頭",
+   "trajectory": "通常",
+   "launchers": [
+    "tel-tracked-pk2"
+   ],
+   "first_flight": "2017-02-12",
+   "status": "配備",
+   "notes": "防衛省は 1,000km 以上、CSIS は 1,200〜2,000km、Wikipedia は 1,200〜3,000km（推定）。装軌式の発射台から密閉キャニスターでコールド・ローンチ（CSIS・防衛白書）。CSIS の状態は「配備」、就役期間を 2018〜2019 と書く。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "warhead",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Pukguksong-2 (KN-15)」",
+     "url": "https://missilethreat.csis.org/missile/pukkuksong-2/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "length_m"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Pukguksong-2」",
+     "url": "https://en.wikipedia.org/wiki/Pukguksong-2",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "pukguksong-3",
+   "name_dprk": "북극성-3형",
+   "name_ja": "北極星3",
+   "names_other": [
+    "KN-26"
+   ],
+   "class": "SLBM",
+   "propellant": "固体",
+   "stages": 2,
+   "range_km": {
+    "min": 1900,
+    "max": 2000
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 7.8,
+    "max": 9.15
+   },
+   "diameter_m": 1.5,
+   "launch_mass_t": null,
+   "warhead": null,
+   "trajectory": "通常",
+   "launchers": [
+    "barge-test"
+   ],
+   "first_flight": "2019-10-02",
+   "status": null,
+   "notes": "防衛省は約2,000km（実績としての射程、ロフテッドで約450km 飛翔）、CSIS は 1,900km。全長は CSIS 7.8〜8.3m、Wikipedia 9.15m（弾頭込み）。2019-10-02 は水中発射試験装置から発射された可能性（防衛省）。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "range_km",
+      "length_m",
+      "diameter_m"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Pukguksong-3 (KN-26)」",
+     "url": "https://missilethreat.csis.org/missile/pukguksong-3/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "length_m"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Pukguksong-3」",
+     "url": "https://en.wikipedia.org/wiki/Pukguksong-3",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-11s",
+   "name_dprk": null,
+   "name_ja": "火星11S（小型SLBM）",
+   "names_other": [
+    "KN-33",
+    "Hwasong-11S"
+   ],
+   "class": "SLBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 600,
+    "max": 650
+   },
+   "range_flown_km": 650,
+   "length_m": {
+    "min": 6.8,
+    "max": 8.45
+   },
+   "diameter_m": {
+    "min": 1.0,
+    "max": 1.1
+   },
+   "launch_mass_t": null,
+   "warhead": "戦術核弾頭（Wikipedia）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "sub-824-yongung",
+    "underwater-silo"
+   ],
+   "first_flight": "2021-10-19",
+   "status": null,
+   "notes": "防衛省は小型SLBM、射程約650km（実績）、低空・変則軌道。2021-10-19 は 8.24 英雄号（コレ級）から、2022-09-25 は水中発射試験装置からと推定（防衛省）。北朝鮮側は 2022-09-25 を貯水池の下の発射場からの発射と発表。呼び名「Hwasong-11ㅅ」は Wikipedia。Wikipedia は駆逐艦も発射台に挙げるが、裏付けは見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "trajectory",
+      "launchers",
+      "range_flown_km"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "length_m",
+      "diameter_m",
+      "warhead"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11S」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11S",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-11a",
+   "name_dprk": "화성포-11가형",
+   "name_ja": "火星11A（短距離弾道ミサイルA）",
+   "names_other": [
+    "KN-23"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 690,
+    "max": 800
+   },
+   "range_flown_km": 800,
+   "length_m": {
+    "min": 7.5,
+    "max": 8.77
+   },
+   "diameter_m": {
+    "min": 0.95,
+    "max": 1.1
+   },
+   "launch_mass_t": 3.415,
+   "warhead": "500kg（CSIS、450km まで）。核弾頭搭載可能との指摘（防衛省）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "tel-kn23-wheeled",
+    "tel-kn23-tracked",
+    "rail-car",
+    "silo"
+   ],
+   "first_flight": "2019-05-04",
+   "status": "配備",
+   "notes": "防衛省は約800km（実績）、100km 未満の低高度の変則軌道。CSIS は 690km（500kg なら 450km）、Wikipedia は 190〜900km。寸法は CSIS（7.5m・0.95m）と Wikipedia（8.77m・1.1m）で割れる。ロシアに渡りウクライナで使われたと報じられている（Wikipedia）。2026-12-09 の発射は韓国軍関係者が KN-23 の射程延長型と見ている（報道）。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "trajectory",
+      "warhead",
+      "range_flown_km"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "trajectory"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-23」",
+     "url": "https://missilethreat.csis.org/missile/kn-23/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "length_m",
+      "diameter_m",
+      "launchers",
+      "status"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "rail-mobile-kn-23",
+   "name_dprk": null,
+   "name_ja": "鉄道発射型の火星11A",
+   "names_other": [
+    "KN-23"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": null,
+    "max": 800
+   },
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": null,
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "rail-car"
+   ],
+   "first_flight": "2021-09-15",
+   "status": "配備",
+   "notes": "弾は火星11A（KN-23）とみられ、北朝鮮は型名を出さず「鉄道機動ミサイル連隊」の射撃訓練と発表。防衛省は SRBM A の運用に鉄道発射型を含める。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "trajectory"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "status",
+      "launchers"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「박정천비서 철도기동미싸일련대의 검열사격훈련 지도」",
+     "url": "http://www.kcna.co.jp/calendar/2021/09/09-16/2021-0916-005.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "silo-based-kn-23",
+   "name_dprk": null,
+   "name_ja": "サイロ発射の火星11A",
+   "names_other": [
+    "KN-23"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": null,
+    "max": 800
+   },
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": null,
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "silo"
+   ],
+   "first_flight": "2023-03-19",
+   "status": null,
+   "notes": "2023-03-19 の 1 発（約800km・最高高度約50km は CNS の記録）。北朝鮮は「核反撃仮想総合戦術訓練」の戦術弾道ミサイルと発表。サイロからの発射は Wikipedia（火星11A）が書く。",
+   "sources": [
+    {
+     "field": [
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "trajectory",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「핵반격가상종합전술훈련-김정은총비서 지도」",
+     "url": "http://www.kcna.co.jp/calendar/2023/03/03-20/2023-0320-001.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-11b",
+   "name_dprk": "화성포-11나형",
+   "name_ja": "火星11B（短距離弾道ミサイルB）",
+   "names_other": [
+    "KN-24"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 400,
+    "max": 410
+   },
+   "range_flown_km": 400,
+   "length_m": {
+    "min": 4.57,
+    "max": 7.2
+   },
+   "diameter_m": {
+    "min": 0.7,
+    "max": 1.0
+   },
+   "launch_mass_t": 1.67,
+   "warhead": "400〜500kg（CSIS）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "tel-kn24-tracked",
+    "tel-kn24-wheeled"
+   ],
+   "first_flight": "2019-08-10",
+   "status": "配備",
+   "notes": "防衛省は約400km（実績）、角型キャニスターで ATACMS に似る、低高度の変則軌道。CSIS は 410km。全長は CSIS 4.57〜5.55m、Wikipedia 7.2m、直径は CSIS 0.7〜0.85m、Wikipedia 1.0m で大きく割れる。発射重量は CSIS の「1,670kg 超」の下限。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "trajectory",
+      "range_flown_km"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-24」",
+     "url": "https://missilethreat.csis.org/missile/kn-24/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "length_m",
+      "diameter_m",
+      "launchers",
+      "status"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11B」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11B",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-11c",
+   "name_dprk": "화성포-11다형",
+   "name_ja": "火星11C（短距離弾道ミサイルD）",
+   "names_other": [
+    "KN-30",
+    "KN-23A",
+    "KN-23B"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 600,
+    "max": 1000
+   },
+   "range_flown_km": null,
+   "length_m": 10.1,
+   "diameter_m": 1.26,
+   "launch_mass_t": null,
+   "warhead": "2.5t（北朝鮮側の主張）、火山31 核弾頭の搭載を北朝鮮が示す",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "tel-hs11c-5axle"
+   ],
+   "first_flight": "2021-03-25",
+   "status": "配備",
+   "notes": "防衛省の「短距離弾道ミサイルD」。射程は最大約750km に及ぶ可能性（防衛省）、Wikipedia は 600〜1,000km。北朝鮮は「既存の戦術誘導弾の技術を利用し弾頭重量 2.5t に改良」と発表。米国の呼び名は KN-23A／KN-23B から 2025 年に KN-30 にまとめられた（Wikipedia）。寸法・5 軸 2 発の発射台は Wikipedia。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "trajectory",
+      "warhead"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "names_other",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launchers",
+      "status"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11C」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11C",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-11-da-45",
+   "name_dprk": "화성포-11다-4.5형",
+   "name_ja": "火星11ダ-4.5",
+   "names_other": [],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 400,
+    "max": 600
+   },
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": "4.5t の「超大型弾頭」（北朝鮮側の主張）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [],
+   "first_flight": "2024-07-01",
+   "status": "開発中",
+   "notes": "火星11C の弾頭を 4.5t にした型（北朝鮮側の主張、Wikipedia）。飛距離は CNS の記録（2024-07-01 約600km、2024-09-18 約400km）で実績。韓国合参は 2024-07-01 の 2 発目を失敗と見た（報道）。発射台の出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "name_dprk",
+      "propellant",
+      "stages",
+      "warhead"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11C」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11C",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "trajectory",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「조선미싸일총국 신형전술탄도미싸일시험발사 성공」",
+     "url": "http://www.kcna.co.jp/calendar/2024/07/07-02/2024-0702-011.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-11d",
+   "name_dprk": "화성포-11라형",
+   "name_ja": "火星11D（短距離弾道ミサイルE、火星11ラ）",
+   "names_other": [
+    "KN-35"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 100,
+    "max": 300
+   },
+   "range_flown_km": null,
+   "length_m": 5.5,
+   "diameter_m": 0.76,
+   "launch_mass_t": 3.0,
+   "warhead": "500〜700kg、火山31 核弾頭（Wikipedia）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "tel-hs11d-3axle",
+    "tel-hs11d-light"
+   ],
+   "first_flight": "2022-04-16",
+   "status": "配備",
+   "notes": "防衛省の「短距離弾道ミサイルE」（「火星11ラ」）。2026-04-19 に発射、装輪式 3 軸の発射台、A〜D より小型で射程が短い（防衛省・防衛白書）。射程は韓国合参の 140km 程度（防衛省が引用）、Wikipedia は 100〜300km。2024-08-04 に発射台 250 両の引き渡し式（朝鮮中央通信、Wikipedia）。KN-35 は CNS の区分名で、他の出典で確かめていない。",
+   "sources": [
+    {
+     "field": [
+      "name_ja",
+      "range_km",
+      "propellant",
+      "trajectory"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "status"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11D」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11D",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "names_other",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "hwasong-11e",
+   "name_dprk": "화성포-11마형",
+   "name_ja": "火星11E（火星11マ）",
+   "names_other": [
+    "Hwasong-11Ma"
+   ],
+   "class": "MRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 800,
+    "max": 1500
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 7.3,
+    "max": 9.8
+   },
+   "diameter_m": 0.9,
+   "launch_mass_t": 3.4,
+   "warhead": "極超音速滑空体（HGV）",
+   "trajectory": "滑空",
+   "launchers": [
+    "tel-hs11e-5axle",
+    "tel-hs11e-6axle"
+   ],
+   "first_flight": "2026-01-04",
+   "status": "開発中",
+   "notes": "火星11 系の推進部に楔形の極超音速滑空体を載せた型（TWZ）。2025-10 の展示会と軍事パレードで 5 軸の発射台に載って初登場。改良型「화성포-11마-1」は 2026-09-20 に 6 軸の発射台から試射し、日本は約440km・約590km、韓国合参は約450km・600km 超と発表。北朝鮮の画面表示は 908.2km（北朝鮮側の主張）。射程 800〜1,500km は Wikipedia の推定。段数 1 は Wikipedia（火星11C 系）の書き方からで、直接の出典はない。",
+   "sources": [
+    {
+     "field": [
+      "names_other",
+      "warhead",
+      "launchers",
+      "notes"
+     ],
+     "org": "The War Zone",
+     "title": "The War Zone「North Korea Tests New Hwasong-11Ma Hypersonic Missile」",
+     "url": "https://www.twz.com/land/north-korea-tests-new-hwasong-11ma-hypersonic-missile",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "USNI News",
+     "title": "USNI News「North Korea Tests New Hypersonic Missile」（2026-09-23）",
+     "url": "https://news.usni.org/2026/09/23/north-korea-tests-new-hypersonic-missile",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "launchers"
+     ],
+     "org": "Arms Control Association",
+     "title": "Arms Control Association「North and South Korea Invest in New Missiles」（2025-11）",
+     "url": "https://www.armscontrol.org/act/2025-11/news/north-and-south-korea-invest-new-missiles",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "propellant",
+      "stages",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11E」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11E",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "class",
+      "trajectory",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "kn-25",
+   "name_dprk": "초대형방사포",
+   "name_ja": "600mm 超大型放射砲（短距離弾道ミサイルC）",
+   "names_other": [
+    "KN-25"
+   ],
+   "class": "SRBM",
+   "propellant": "固体",
+   "stages": 1,
+   "range_km": {
+    "min": 380,
+    "max": 400
+   },
+   "range_flown_km": 400,
+   "length_m": {
+    "min": 8.2,
+    "max": 8.6
+   },
+   "diameter_m": 0.6,
+   "launch_mass_t": 3.0,
+   "warhead": "不明、通常弾頭の可能性（CSIS）。火山31 の搭載を北朝鮮が示す（Wikipedia）",
+   "trajectory": "変則（引き起こし）",
+   "launchers": [
+    "mrl-kn25-wheeled4",
+    "mrl-kn25-tracked6",
+    "mrl-kn25-wheeled6"
+   ],
+   "first_flight": "2019-07-31",
+   "status": "配備",
+   "notes": "北朝鮮は多連装ロケット砲（「超大型放射砲」「600mm 多連装放射砲」）と呼び、日米韓は SRBM と扱う。防衛省は約400km（実績）、筒型キャニスター、1 分未満の連続発射。CSIS は 380km。初飛行は CNS が 2019-07-31 の発射を KN-25 に区分、防衛省の発射事例は 2019-08-24 から。",
+   "sources": [
+    {
+     "field": [
+      "name_dprk",
+      "range_km",
+      "propellant",
+      "trajectory",
+      "range_flown_km"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "warhead",
+      "launchers",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-25」",
+     "url": "https://missilethreat.csis.org/missile/kn-25/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "range_km",
+      "length_m",
+      "launch_mass_t",
+      "warhead",
+      "launchers"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「KN-25」",
+     "url": "https://en.wikipedia.org/wiki/KN-25",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "taepodong-1",
+   "name_dprk": null,
+   "name_ja": "テポドン1号",
+   "names_other": [
+    "Taepodong-1"
+   ],
+   "class": "SLV",
+   "propellant": "液体",
+   "stages": 3,
+   "range_km": {
+    "min": 2000,
+    "max": 5000
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 25,
+    "max": 32
+   },
+   "diameter_m": {
+    "min": 1.25,
+    "max": 1.8
+   },
+   "launch_mass_t": {
+    "min": 20.7,
+    "max": 33.4
+   },
+   "warhead": "750kg（CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "pad-tonghae"
+   ],
+   "first_flight": "1998-08-31",
+   "status": "退役",
+   "notes": "1998-08-31 の 1 回だけの飛行で、北朝鮮側は人工衛星「光明星1号」の打上げと発表。CSIS は 2 段（液体）・3 段の構成で 2,000〜5,000km、技術実証機とする。寸法・重量は CSIS と Wikipedia で割れる（全長 25〜32m／25.8m、直径 1.25〜1.36m／1.8m、重量 20.7t／33.4t）。3 段目の燃料の出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "propellant",
+      "stages",
+      "range_km",
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "launchers",
+      "status"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Taepodong-1」",
+     "url": "https://missilethreat.csis.org/missile/taepodong-1/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "length_m",
+      "diameter_m",
+      "launch_mass_t"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Taepodong-1」",
+     "url": "https://en.wikipedia.org/wiki/Taepodong-1",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "class",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "unha",
+   "name_dprk": "은하-2호",
+   "name_ja": "銀河2号（テポドン2）",
+   "names_other": [
+    "Taepodong-2",
+    "Unha-2"
+   ],
+   "class": "SLV",
+   "propellant": "液体",
+   "stages": 3,
+   "range_km": {
+    "min": 6000,
+    "max": 10000
+   },
+   "range_flown_km": null,
+   "length_m": 32,
+   "diameter_m": 2.4,
+   "launch_mass_t": 64.3,
+   "warhead": "搭載量 1,000〜1,500kg（CSIS）",
+   "trajectory": "通常",
+   "launchers": [
+    "pad-tonghae"
+   ],
+   "first_flight": "2006-07-05",
+   "status": "退役",
+   "notes": "CNS は 2006-07-05（テポドン2、失敗）と 2009-04-05（北朝鮮側は「光明星2号」の打上げと発表）をまとめて unha と区分する。防衛白書はテポドン2 を 2 段で約6,000km、3 段の派生型を 10,000km 超の可能性とする。CSIS は 3 段液体で 4,000〜10,000km。寸法は CSIS の Taepodong-2（1 段目の直径 2.4m）。",
+   "sources": [
+    {
+     "field": [
+      "range_km"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "length_m",
+      "diameter_m",
+      "launch_mass_t",
+      "warhead",
+      "range_km"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Taepodong-2 (Unha-3)」",
+     "url": "https://missilethreat.csis.org/missile/taepodong-2/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Unha」",
+     "url": "https://en.wikipedia.org/wiki/Unha",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "class",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "unha-3",
+   "name_dprk": "은하-3호",
+   "name_ja": "銀河3号",
+   "names_other": [
+    "Taepodong-2 派生型",
+    "Unha-3"
+   ],
+   "class": "SLV",
+   "propellant": "液体",
+   "stages": 3,
+   "range_km": {
+    "min": 10000,
+    "max": null
+   },
+   "range_flown_km": null,
+   "length_m": {
+    "min": 28,
+    "max": 32
+   },
+   "diameter_m": 2.4,
+   "launch_mass_t": {
+    "min": 64.3,
+    "max": 91
+   },
+   "warhead": "低軌道に 200kg（Wikipedia）",
+   "trajectory": "通常",
+   "launchers": [
+    "pad-sohae"
+   ],
+   "first_flight": "2012-04-13",
+   "status": "退役",
+   "notes": "防衛省はテポドン2 派生型を 3 段液体、射程 10,000km 以上、発射場からとする。CNS は 2016-02-07（北朝鮮側は地球観測衛星「光明星4号」の打上げと発表）も unha-3 に区分する。全長は Wikipedia 28〜30m、CSIS 32m。重量は CSIS 64.3t、Wikipedia 86.75〜91t で割れる。",
+   "sources": [
+    {
+     "field": [
+      "range_km",
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "length_m",
+      "diameter_m",
+      "launch_mass_t"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Taepodong-2 (Unha-3)」",
+     "url": "https://missilethreat.csis.org/missile/taepodong-2/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "length_m",
+      "launch_mass_t",
+      "warhead"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Unha」",
+     "url": "https://en.wikipedia.org/wiki/Unha",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "class",
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "chollima-1",
+   "name_dprk": "천리마-1형",
+   "name_ja": "千里馬1",
+   "names_other": [
+    "Chollima-1"
+   ],
+   "class": "SLV",
+   "propellant": "液体",
+   "stages": 3,
+   "range_km": null,
+   "range_flown_km": null,
+   "length_m": {
+    "min": 36.2,
+    "max": 40
+   },
+   "diameter_m": {
+    "min": 2.4,
+    "max": 2.6
+   },
+   "launch_mass_t": null,
+   "warhead": "偵察衛星「万里鏡1号」",
+   "trajectory": "通常",
+   "launchers": [
+    "pad-sohae"
+   ],
+   "first_flight": "2023-05-31",
+   "status": "開発中",
+   "notes": "3 回打ち上げ、2023-11-21 に 1 回成功（北朝鮮側の発表）。防衛省は液体 3 段、発射場から。寸法は Wikipedia。1 段目は火星17 系の発動機とされる（Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "propellant",
+      "stages",
+      "launchers"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "length_m",
+      "diameter_m",
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Chollima-1」",
+     "url": "https://en.wikipedia.org/wiki/Chollima-1",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_dprk",
+      "warhead"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「조선중앙통신사 보도 군사정찰위성발사시 사고 발생」",
+     "url": "http://www.kcna.co.jp/calendar/2023/05/05-31/2023-0531-012.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_flight"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "new-slv-2024",
+   "name_dprk": null,
+   "name_ja": "新型衛星運搬ロケット（2024-05-27）",
+   "names_other": [],
+   "class": "SLV",
+   "propellant": "液体",
+   "stages": null,
+   "range_km": null,
+   "range_flown_km": null,
+   "length_m": null,
+   "diameter_m": null,
+   "launch_mass_t": null,
+   "warhead": "偵察衛星「万里鏡1-1号」",
+   "trajectory": null,
+   "launchers": [
+    "pad-sohae"
+   ],
+   "first_flight": "2024-05-27",
+   "status": null,
+   "notes": "2024-05-27 に西海衛星発射場から打ち上げ、1 段目の飛行中に空中爆発。北朝鮮側は新しく開発した「液体酸素＋石油」の発動機の信頼性が原因と発表。cns.json に鍵が無い（その日の行は missile が空）ので新しく足した。",
+   "sources": [
+    {
+     "field": [
+      "name_ja",
+      "propellant",
+      "warhead",
+      "launchers",
+      "first_flight",
+      "notes"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「조선중앙통신사 보도 군사정찰위성발사시 사고발생」",
+     "url": "http://www.kcna.co.jp/calendar/2024/05/05-27/2024-0527-012.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  }
+ ],
+ "launchers": [
+  {
+   "key": "tel-maz543",
+   "name_ja": "MAZ-543 系の発射台付き車両（スカッド用）",
+   "kind": "装輪の発射台付き車両",
+   "axles": 4,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "scud-b",
+    "scud-c",
+    "er-scud"
+   ],
+   "first_seen": null,
+   "notes": "ソ連の MAZ-543 とその北朝鮮製の写し（CSIS）。4 軸は Wikipedia（スカッドER の発射台）。スカッドB・C の発射台の軸数を直接書く出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "name_ja"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-5」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-5/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "axles",
+      "carries"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-9」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-9",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-6」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-6",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-nodong-5axle",
+   "name_ja": "ノドンの 5 軸の発射台付き車両",
+   "kind": "装輪の発射台付き車両",
+   "axles": 5,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "nodong"
+   ],
+   "first_seen": null,
+   "notes": "CSIS は MAZ-543 を北朝鮮で手直しした 5 軸の車両と書く。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "carries",
+      "notes"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong 7 (Nodong 1)」",
+     "url": "https://missilethreat.csis.org/missile/no-dong/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-kn02",
+   "name_ja": "KN-02 の発射台付き車両",
+   "kind": "装輪の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "kn-02"
+   ],
+   "first_seen": null,
+   "notes": "軸数の出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "kind"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「KN-02 Toksa」",
+     "url": "https://en.wikipedia.org/wiki/KN-02_Toksa",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-musudan",
+   "name_ja": "ムスダンの発射台付き車両",
+   "kind": "装輪の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "musudan"
+   ],
+   "first_seen": null,
+   "notes": "MAZ 系の車両（Wikipedia）。軸数の出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "kind",
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Musudan (missile)」",
+     "url": "https://en.wikipedia.org/wiki/Musudan_(missile)",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-6axle-hs12",
+   "name_ja": "6 軸の発射台付き車両（火星12 系）",
+   "kind": "装輪の発射台付き車両",
+   "axles": 6,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-12",
+    "hwasong-12a",
+    "hwasong-12b"
+   ],
+   "first_seen": "2017",
+   "notes": "火星12 の発射台は 6 軸（防衛省）。CSIS はムスダンの発射台に似た車両で運び、台に載せて撃ったと書く。火星12A・火星8 の 6 軸は Wikipedia。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "carries"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-12」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-12/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-12A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-12A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-12B」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-12B",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "platform-detachable",
+   "name_ja": "分離式の発射台（運搬車から降ろして撃つ台）",
+   "kind": "固定の発射台",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-12",
+    "hwasong-14",
+    "hwasong-15"
+   ],
+   "first_seen": "2017",
+   "notes": "運搬・起立の車両から台を切り離し、地上（コンクリート）の台から発射する方式。",
+   "sources": [
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-15」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-15-kn-22/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-12」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-12/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-14」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-14",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-9axle-hs15",
+   "name_ja": "9 軸の運搬・起立車両（火星15）",
+   "kind": "装輪の発射台付き車両",
+   "axles": 9,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-15"
+   ],
+   "first_seen": "2017-11-29",
+   "notes": "中国製の木材運搬車 WS51200（8 軸）に 9 軸目を足したものとみられる（CSIS）。発射は分離式の台から。",
+   "sources": [
+    {
+     "field": [
+      "axles"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "axles",
+      "notes"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-15」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-15-kn-22/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-9axle-hs18",
+   "name_ja": "9 軸の発射台付き車両（火星18、キャニスター）",
+   "kind": "装輪の発射台付き車両",
+   "axles": 9,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-18"
+   ],
+   "first_seen": "2023-02-08",
+   "notes": "発射筒を兼ねるキャニスターを車体の前寄りに載せ、コールド・ローンチで撃つ（CSIS）。2023-02-08 の軍事パレードに初登場（防衛省）。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "first_seen"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "axles",
+      "notes"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-18」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-18/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-11axle",
+   "name_ja": "11 軸の発射台付き車両",
+   "kind": "装輪の発射台付き車両",
+   "axles": 11,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-17",
+    "hwasong-19",
+    "hwasong-20"
+   ],
+   "first_seen": "2020-10-10",
+   "notes": "世界で最も車輪の多い発射台で北朝鮮製との指摘（防衛省）。国連専門家パネルも国産を示唆（CSIS）。2020-10-10 の軍事パレードで火星17 と共に初登場。火星20 も 11 軸に載って登場し、12 軸の車両も確認された（ACA）。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "carries",
+      "first_seen",
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-17」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-17/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries",
+      "notes"
+     ],
+     "org": "Arms Control Association",
+     "title": "Arms Control Association「North and South Korea Invest in New Missiles」（2025-11）",
+     "url": "https://www.armscontrol.org/act/2025-11/news/north-and-south-korea-invest-new-missiles",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-7axle",
+   "name_ja": "7 軸の発射台付き車両（火星16B）",
+   "kind": "装輪の発射台付き車両",
+   "axles": 7,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-16b"
+   ],
+   "first_seen": "2024-04-02",
+   "notes": "ガス発生器によるコールド・ローンチ（CSIS）。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "carries"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Hwasong-16B」",
+     "url": "https://missilethreat.csis.org/missile/hwasong-16b/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-tracked-pk2",
+   "name_ja": "北極星2 の装軌式発射台付き車両",
+   "kind": "装軌の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "pukguksong-2"
+   ],
+   "first_seen": "2017-02-12",
+   "notes": "密閉キャニスターから蒸気などのガスで数 m 押し出してから点火する（CSIS）。それまでの装輪式と違う（CSIS）。",
+   "sources": [
+    {
+     "field": [
+      "kind"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "kind",
+      "notes"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Pukguksong-2 (KN-15)」",
+     "url": "https://missilethreat.csis.org/missile/pukkuksong-2/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-tracked-kn18",
+   "name_ja": "スカッド MaRV（KN-18）の装軌式発射台付き車両",
+   "kind": "装軌の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "scud-c-marv"
+   ],
+   "first_seen": "2017-04-15",
+   "notes": "2017-04-15 の軍事パレードで初めて見えた（CSIS）。",
+   "sources": [
+    {
+     "field": [
+      "kind",
+      "first_seen"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-18 (Scud MaRV)」",
+     "url": "https://missilethreat.csis.org/missile/kn-18-marv-scud-variant/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-kn23-wheeled",
+   "name_ja": "火星11A の 4 軸装輪式発射台付き車両",
+   "kind": "装輪の発射台付き車両",
+   "axles": 4,
+   "missiles_per_launcher": null,
+   "carries": [
+    "hwasong-11a"
+   ],
+   "first_seen": "2018-02-08",
+   "notes": "8×8 の装輪式（Wikipedia）。CSIS は 2019-07 の発射を装輪式からと書く。2018-02-08 の軍事パレードで弾が初登場（Wikipedia）。1 両あたりの弾数の出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "first_seen"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "kind"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-23」",
+     "url": "https://missilethreat.csis.org/missile/kn-23/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-kn23-tracked",
+   "name_ja": "火星11A の装軌式発射台",
+   "kind": "装軌の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": null,
+   "carries": [
+    "hwasong-11a"
+   ],
+   "first_seen": null,
+   "notes": "Wikipedia が発射台の一つに挙げる。",
+   "sources": [
+    {
+     "field": [
+      "kind"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11A",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "rail-car",
+   "name_ja": "鉄道の発射車両",
+   "kind": "鉄道",
+   "axles": null,
+   "missiles_per_launcher": 2,
+   "carries": [
+    "rail-mobile-kn-23",
+    "hwasong-11a"
+   ],
+   "first_seen": "2021-09-15",
+   "notes": "改造した貨車から 2 発を撃った（2021-09-15、Wikipedia）。北朝鮮は「鉄道機動ミサイル連隊」と呼ぶ。1 両あたり 2 発は 2021-09-15 の発射数からで、搭載数の公表ではない。",
+   "sources": [
+    {
+     "field": [
+      "missiles_per_launcher",
+      "first_seen"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「박정천비서 철도기동미싸일련대의 검열사격훈련 지도」",
+     "url": "http://www.kcna.co.jp/calendar/2021/09/09-16/2021-0916-005.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "silo",
+   "name_ja": "地下サイロ",
+   "kind": "サイロ",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "silo-based-kn-23",
+    "hwasong-11a"
+   ],
+   "first_seen": "2023-03-19",
+   "notes": "2023-03-19 の発射が初の確認（CNS・Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "kind"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11A」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11A",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_seen"
+     ],
+     "org": "CNS（James Martin Center for Nonproliferation Studies）",
+     "title": "CNS North Korea Missile Test Database（nk/source/cns.json の区分と日付）",
+     "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-kn24-tracked",
+   "name_ja": "火星11B の装軌式発射台（2 連装）",
+   "kind": "装軌の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 2,
+   "carries": [
+    "hwasong-11b"
+   ],
+   "first_seen": "2019-08-10",
+   "notes": "角型キャニスター 2 本（Wikipedia、防衛省は角型キャニスターと書く）。北極星2 の装軌式発射台に似る。",
+   "sources": [
+    {
+     "field": [
+      "missiles_per_launcher",
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11B」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11B",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-kn24-wheeled",
+   "name_ja": "火星11B の 4 軸装輪式発射台",
+   "kind": "装輪の発射台付き車両",
+   "axles": 4,
+   "missiles_per_launcher": null,
+   "carries": [
+    "hwasong-11b"
+   ],
+   "first_seen": null,
+   "notes": "8×8 の装輪式（Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "axles"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11B」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11B",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-hs11c-5axle",
+   "name_ja": "火星11C の 5 軸装輪式発射台（2 連装）",
+   "kind": "装輪の発射台付き車両",
+   "axles": 5,
+   "missiles_per_launcher": 2,
+   "carries": [
+    "hwasong-11c"
+   ],
+   "first_seen": "2021",
+   "notes": "10×10 の車体に 2 発を載せる。2022-04-25 の軍事パレードで 12 発が 5 軸の発射台に載って登場（Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "missiles_per_launcher",
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11C」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11C",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-hs11d-3axle",
+   "name_ja": "火星11D の 3 軸装輪式発射台",
+   "kind": "装輪の発射台付き車両",
+   "axles": 3,
+   "missiles_per_launcher": 4,
+   "carries": [
+    "hwasong-11d"
+   ],
+   "first_seen": "2022-04-16",
+   "notes": "装輪式 3 軸（防衛省・防衛白書）。1 両に最大 4 発（Wikipedia）。2024-08-04 に 250 両を前線部隊へ引き渡す式（朝鮮中央通信）。",
+   "sources": [
+    {
+     "field": [
+      "axles"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "axles"
+     ],
+     "org": "防衛省",
+     "title": "令和8年版防衛白書 第I部第3章第4節1 北朝鮮",
+     "url": "https://www.mod.go.jp/j/press/wp/wp2026/html/n130401000.html",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "missiles_per_launcher",
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11D」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11D",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「신형전술탄도미싸일무기체계 인계인수기념식-김정은총비서 참석」",
+     "url": "http://www.kcna.co.jp/calendar/2024/08/08-05/2024-0805-002.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-hs11d-light",
+   "name_ja": "軽量の発射台（火星11D と 240mm ロケットの混載型を含む）",
+   "kind": "装輪の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-11d"
+   ],
+   "first_seen": "2026-05-26",
+   "notes": "2026-05-26 の試験で装輪式の発射台 2 両が見え、1 両は 240mm ロケットの筒、もう 1 両は戦術弾道ミサイル 1 発を載せた（USNI）。2025-10 の展示会でモジュール式の発射台も見えた（Wikipedia）。軸数の出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "missiles_per_launcher",
+      "first_seen",
+      "notes"
+     ],
+     "org": "USNI News",
+     "title": "USNI News「North Korea Tests New Lightweight Launch System and Tactical Cruise Missiles」（2026-05-27）",
+     "url": "https://news.usni.org/2026/05/27/north-korea-tests-new-lightweight-launch-system-and-tactical-cruise-missiles",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11D」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11D",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-hs11e-5axle",
+   "name_ja": "火星11E の 5 軸装輪式発射台",
+   "kind": "装輪の発射台付き車両",
+   "axles": 5,
+   "missiles_per_launcher": null,
+   "carries": [
+    "hwasong-11e"
+   ],
+   "first_seen": "2025-10",
+   "notes": "2025-10 の軍事パレードに 5 軸の発射台で登場（TWZ・Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "first_seen"
+     ],
+     "org": "The War Zone",
+     "title": "The War Zone「North Korea Tests New Hwasong-11Ma Hypersonic Missile」",
+     "url": "https://www.twz.com/land/north-korea-tests-new-hwasong-11ma-hypersonic-missile",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "axles"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11E」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11E",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "tel-hs11e-6axle",
+   "name_ja": "火星11E-1 の 6 軸装輪式発射台",
+   "kind": "装輪の発射台付き車両",
+   "axles": 6,
+   "missiles_per_launcher": null,
+   "carries": [
+    "hwasong-11e"
+   ],
+   "first_seen": "2026-09-20",
+   "notes": "2026-09-20 の試射は 6 軸の発射台から。実用の車両か試験用かは不明（TWZ）。",
+   "sources": [
+    {
+     "field": [
+      "axles",
+      "first_seen",
+      "notes"
+     ],
+     "org": "The War Zone",
+     "title": "The War Zone「North Korea Tests New Hwasong-11Ma Hypersonic Missile」",
+     "url": "https://www.twz.com/land/north-korea-tests-new-hwasong-11ma-hypersonic-missile",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "mrl-kn25-wheeled4",
+   "name_ja": "600mm 放射砲の装輪式 4 連装発射台",
+   "kind": "装輪の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 4,
+   "carries": [
+    "kn-25"
+   ],
+   "first_seen": "2019",
+   "notes": "CSIS が書く唯一の型。",
+   "sources": [
+    {
+     "field": [
+      "missiles_per_launcher",
+      "carries"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「KN-25」",
+     "url": "https://missilethreat.csis.org/missile/kn-25/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "mrl-kn25-tracked6",
+   "name_ja": "600mm 放射砲の装軌式 6 連装発射台",
+   "kind": "装軌の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 6,
+   "carries": [
+    "kn-25"
+   ],
+   "first_seen": null,
+   "notes": "装輪または装軌、筒 4〜6 本（Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "kind",
+      "missiles_per_launcher"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「KN-25」",
+     "url": "https://en.wikipedia.org/wiki/KN-25",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "mrl-kn25-wheeled6",
+   "name_ja": "600mm 放射砲の装輪式 6 連装発射台",
+   "kind": "装輪の発射台付き車両",
+   "axles": null,
+   "missiles_per_launcher": 6,
+   "carries": [
+    "kn-25"
+   ],
+   "first_seen": null,
+   "notes": "Wikipedia は装輪・装軌で筒 4〜6 本と書くだけで、装輪 6 連装の軸数の出典は見つからなかった。2023-01-01 に 30 門の贈呈式（朝鮮中央通信）、2026-02 にも贈呈式（防衛省）。",
+   "sources": [
+    {
+     "field": [
+      "missiles_per_launcher"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「KN-25」",
+     "url": "https://en.wikipedia.org/wiki/KN-25",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「600㎜초대형방사포증정식-김정은총비서 참석」",
+     "url": "http://www.kcna.co.jp/calendar/2023/01/01-01/2023-0101-019.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "sub-gorae",
+   "name_ja": "コレ級（シンポ級）弾道ミサイル潜水艦",
+   "kind": "潜水艦",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "pukguksong-1"
+   ],
+   "first_seen": "2014",
+   "notes": "1 隻保有、水中排水量 1,500t、SLBM 1 発を搭載可能との指摘、2014 年 3 月に進水との指摘（防衛省）。",
+   "sources": [
+    {
+     "field": [
+      "missiles_per_launcher",
+      "first_seen",
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Pukguksong-1 (KN-11)」",
+     "url": "https://missilethreat.csis.org/missile/kn-11/",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "sub-824-yongung",
+   "name_ja": "「8.24 英雄」号（コレ級）",
+   "kind": "潜水艦",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-11s"
+   ],
+   "first_seen": "2016",
+   "notes": "小型SLBM の 2021-10-19 の発射艦（防衛省はコレ級と書き、艦名は Wikipedia）。コレ級と同じ艦とみられる。",
+   "sources": [
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "name_ja"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11S」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11S",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "sub-hero-kim-kun-ok",
+   "name_ja": "「英雄金君玉」号（戦術核攻撃潜水艦）",
+   "kind": "潜水艦",
+   "axles": null,
+   "missiles_per_launcher": null,
+   "carries": [],
+   "first_seen": "2023-09-06",
+   "notes": "北朝鮮が「戦術核攻撃潜水艦」と呼び 2023-09 に進水式（防衛省・朝鮮中央通信）。どの弾を積むかの出典は見つからなかった。",
+   "sources": [
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "first_seen"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「새로 건조한 잠수함 진수식-김정은총비서 참석」",
+     "url": "http://www.kcna.co.jp/calendar/2023/09/09-08/2023-0908-001.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "barge-test",
+   "name_ja": "水中発射試験装置（潜水台船）",
+   "kind": "水中の発射台",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "pukguksong-1",
+    "pukguksong-3"
+   ],
+   "first_seen": "2015-05",
+   "notes": "2015-05 の北極星の試験は台船から（CSIS、米国の情報）。2019-10-02 の北極星3 も水中発射試験装置からの可能性（防衛省）。",
+   "sources": [
+    {
+     "field": [
+      "first_seen"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Pukguksong-1 (KN-11)」",
+     "url": "https://missilethreat.csis.org/missile/kn-11/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "underwater-silo",
+   "name_ja": "貯水池の水中発射場",
+   "kind": "水中の発射台",
+   "axles": null,
+   "missiles_per_launcher": 1,
+   "carries": [
+    "hwasong-11s"
+   ],
+   "first_seen": "2022-09-25",
+   "notes": "北朝鮮側は 2022-09-25 の発射を貯水池の下の発射場からと発表。防衛省は水中発射試験装置からと推定。",
+   "sources": [
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "防衛省",
+     "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」（令和8年8月）",
+     "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Hwasong-11S」",
+     "url": "https://en.wikipedia.org/wiki/Hwasong-11S",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "pad-tonghae",
+   "name_ja": "東海衛星発射場（舞水端里）の発射台",
+   "kind": "固定の発射台",
+   "axles": null,
+   "missiles_per_launcher": null,
+   "carries": [
+    "taepodong-1",
+    "unha"
+   ],
+   "first_seen": "1998",
+   "notes": "テポドン1・2 の発射場（Wikipedia の Unha は東海と西海を発射場に挙げる）。",
+   "sources": [
+    {
+     "field": [
+      "kind"
+     ],
+     "org": "CSIS Missile Threat",
+     "title": "CSIS Missile Threat「Taepodong-1」",
+     "url": "https://missilethreat.csis.org/missile/taepodong-1/",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Unha」",
+     "url": "https://en.wikipedia.org/wiki/Unha",
+     "accessed": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "key": "pad-sohae",
+   "name_ja": "西海衛星発射場（東倉里）の発射台",
+   "kind": "固定の発射台",
+   "axles": null,
+   "missiles_per_launcher": null,
+   "carries": [
+    "unha-3",
+    "chollima-1",
+    "new-slv-2024"
+   ],
+   "first_seen": "2012",
+   "notes": "千里馬1 は沿岸の新しい発射台からも打ち上げた（Wikipedia）。",
+   "sources": [
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Unha」",
+     "url": "https://en.wikipedia.org/wiki/Unha",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "notes"
+     ],
+     "org": "Wikipedia",
+     "title": "Wikipedia（英語）「Chollima-1」",
+     "url": "https://en.wikipedia.org/wiki/Chollima-1",
+     "accessed": "2026-12-16"
+    },
+    {
+     "field": [
+      "carries"
+     ],
+     "org": "朝鮮中央通信（朝鮮通信社の写し）",
+     "title": "朝鮮中央通信（朝鮮通信社の写し）「조선중앙통신사 보도 군사정찰위성발사시 사고발생」",
+     "url": "http://www.kcna.co.jp/calendar/2024/05/05-27/2024-0527-012.html",
+     "accessed": "2026-12-16"
+    }
+   ]
+  }
+ ]
+}
