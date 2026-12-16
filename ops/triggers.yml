@@ -415,7 +415,7 @@ nodes:
       - {fires_for: human_only, push: {branches: [main], paths: ['collectors/**', 'tests/**', 'jso/**', 'notam/**', 'sat/**', 'ocean/**',
                                           'analysis/**', 'tools/**', 'translate/**', 'exercises/**', 'briefing/**',
                                           '.github/**', 'ops/**', 'estimates/**']}}
-    gate: [notam/*.test.mjs, unittest discover]
+    gate: [nk/web_tests/*.test.mjs, notam/*.test.mjs, unittest discover]
     note: 起動関係の図の照合（python -m tools.triggers check・render --check）もここで回す。収集の前段には入れない。
 
   # ---- probe（push probe/* だけ。main は書かない。監視しない）

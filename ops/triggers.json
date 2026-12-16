@@ -1170,6 +1170,7 @@
     }
    ],
    "gate": [
+    "nk/web_tests/*.test.mjs",
     "notam/*.test.mjs",
     "unittest discover"
    ],
