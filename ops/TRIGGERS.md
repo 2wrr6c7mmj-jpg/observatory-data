@@ -140,6 +140,8 @@ flowchart LR
 | od/sat-s2-backfill | `sat-s2-backfill.yml`<br>Sentinel-2 clear-day backfill probe | push（branches `probe/sat-s2-backfill`・`probe/sat-s2-backfill-*`） | — | — | probe-sat-s2-main<br>40 分 | — | docs/data/sat/ | — | unittest discover |
 | od/sat-s2-labels | `sat-s2-labels.yml`<br>Sentinel-2 quay labels probe | push（branches `probe/sat-s2-labels`・`probe/sat-s2-labels-*`） | — | — | probe-sat-s2-labels-main<br>40 分 | — | docs/data/sat/<br>probe-raw/ | — | unittest discover |
 | od/github-pages | github-pages | — | — | — | — | od:docs/ | pages:https://2wrr6c7mmj-jpg.github.io/observatory-data/ | — | — |
+| od/nk-site | `nk-site.yml`<br>NK site publish | push（branches `main`、paths `nksite/**`・`nk/web_tests/**`・`.github/workflows/nk-site.yml`）<br>dispatch | — | — | nk-site-publish<br>15 分 | od:nksite/ | site:https://dprk-bm-log.pages.dev/ | なし：画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/github-pages の docs/data/nk/ で決まる | nk/web_tests/*.test.mjs |
+| od/nk-screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/ | — | — | — |
 
 ## notam-collector
 

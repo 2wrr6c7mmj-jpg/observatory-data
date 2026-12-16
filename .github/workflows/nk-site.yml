@@ -1,0 +1,87 @@
+name: NK site publish
+# 北朝鮮の発射記録の画面（nksite/）を Cloudflare Pages の dprk-bm-log へ直接アップロードする。
+# データは画面が GitHub Pages（docs/data/nk/）から読むので、ここでは画面のファイルだけを出す。
+# 鍵（secrets の CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）が無ければ公開を飛ばして成功で終える。
+# 鍵は job 全体でなく、有無を見る工程と Cloudflare に触れる工程の env にだけ渡す。
+on:
+  push:
+    branches: [main]
+    paths: ['nksite/**', 'nk/web_tests/**', '.github/workflows/nk-site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nk-site-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PAGES_PROJECT: dprk-bm-log
+      # wrangler は版を固定して npx で呼ぶ
+      WRANGLER: wrangler@4.173.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test nk/web_tests/*.test.mjs
+      - name: 鍵の有無
+        id: keys
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID が無いので公開を飛ばす"
+          fi
+      - name: Pages のプロジェクトが無ければ作る
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Actions のログ本文は外から読めないので、失敗の中身は注釈に出す（鍵は出さない）
+          code=$(curl -sS -o resp.json -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT")
+          errs=$(node -e 'try{const j=JSON.parse(require("fs").readFileSync("resp.json","utf8"));console.log((j.errors||[]).map(e=>e.code+" "+e.message).join(" / "))}catch{console.log("")}')
+          rm -f resp.json
+          echo "::notice::プロジェクトの確かめ：HTTP $code ${errs}"
+          if [ "$code" = "200" ]; then
+            echo "プロジェクト $PAGES_PROJECT はある"
+          elif [ "$code" = "404" ]; then
+            set +e
+            npx --yes "$WRANGLER" pages project create "$PAGES_PROJECT" --production-branch main > create.log 2>&1
+            st=$?
+            set -e
+            cat create.log
+            if [ $st -ne 0 ]; then
+              grep -v '^\s*$' create.log | tail -n 15 | sed 's/^/::error::作る：/'
+              exit $st
+            fi
+          else
+            echo "::error::プロジェクトの有無を確かめられない（HTTP $code ${errs}）"
+            exit 1
+          fi
+      - name: 公開
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          npx --yes "$WRANGLER" pages deploy nksite --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true > deploy.log 2>&1
+          st=$?
+          set -e
+          cat deploy.log
+          if [ $st -ne 0 ]; then
+            grep -v '^\s*$' deploy.log | tail -n 15 | sed 's/^/::error::公開：/'
+            exit $st
+          fi
+          url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -n 1)
+          echo "::notice::公開した：${url}"
