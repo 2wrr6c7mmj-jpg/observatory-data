@@ -341,6 +341,30 @@ CHINA_SIDE = re.compile(r'福建|浙江|广东|廣東|江苏|山东|厦门|廈�
 ROUTINE = re.compile(r'征兵工作会议|征兵开始|征兵工作启动|征兵体检|民兵整组|征兵宣传')
 TAIWAN_SIDE = re.compile(r'台湾|台灣|臺灣|國軍|国軍|Taiwan', re.I)
 CABLE_PLACE = re.compile(r'台湾|台灣|臺灣|金门|金門|马祖|馬祖|澎湖|沖縄|中国|中國|Taiwan|Matsu|Kinmen|Penghu|Okinawa|China|Chinese')
+# 海底ケーブルの記事は、見出しに損傷・切断・障害の語があるものだけを数える（2026-12-16、自己改善の提案 40 番）。
+# 語と地名だけで数えていた 11-24〜12-15 の当たり 6 件は、どれも保護の方針の発言や論壇の記事で、
+# 障害 0 件の週に警戒の画面へ 2 点の参考の指標として出た。見出しだけを見るのは、要約に過去の切断事件の
+# 経緯がよく入るため。「斷」「断」の 1 字は 不斷・判斷・壟斷 に当たるので熟語で書く。
+CABLE_DAMAGE = re.compile(
+    r'切斷|切断|中斷|中断|斷裂|断裂|斷線|断线|断線|斷訊|断讯|拖斷|拖断|扯斷|扯断|割斷|割断|斷纜|断缆|'
+    r'受損|受损|損壞|损坏|損毀|损毁|毀損|毁损|損傷|损伤|故障|障害|途絶|不通|'
+    r'\bcut\b|\bcuts\b|\bsever(?:ed|s|ing)?\b|\bdamag(?:ed|es|ing)\b|\bbroken\b|\boutages?\b|'
+    r'\bdisrupt(?:ed|ion|ions)?\b|\bruptured?\b', re.I)
+
+
+def cable_report(title) -> bool:
+    """見出しに損傷・切断・障害の語がある（海底ケーブルの記事として数える）。"""
+    return bool(CABLE_DAMAGE.search(title or ''))
+
+
+def keep_cable_reports(doc: dict) -> int:
+    """保存済みの海底ケーブルの記事を、今の決まり（cable_report）で振り分け直す。外した件数を返す。"""
+    items = (doc.get('items') or {}).get('cables')
+    if not items:
+        return 0
+    kept = [i for i in items if cable_report(i.get('title'))]
+    doc['items']['cables'] = kept
+    return len(items) - len(kept)
 
 
 def feed_matches(feed: dict) -> dict[str, list]:
@@ -351,7 +375,7 @@ def feed_matches(feed: dict) -> dict[str, list]:
         day = datetime.fromtimestamp(ts / 1000, tz=timezone.utc).date().isoformat() if isinstance(ts, (int, float)) else None
         for k, pat in FEED_WORDS.items():
             if k == 'cables':
-                place = CABLE_PLACE.search(text)
+                place = CABLE_PLACE.search(text) and cable_report(r.get('title'))
             else:
                 place = CHINA_SIDE.search(text) and not TAIWAN_SIDE.search(text) and not ROUTINE.search(text)
             if pat.search(text) and place and day:
@@ -361,6 +385,9 @@ def feed_matches(feed: dict) -> dict[str, list]:
 
 def run_feed() -> dict:
     doc = load('feed', {'items': {k: [] for k in FEED_WORDS}})
+    dropped = keep_cable_reports(doc)
+    if dropped:
+        print(f'feed: cables: {dropped} stored items without a damage word in the headline dropped')
     # 自分のサイトの公開の API（exercises/sources.py と同じ読み方。robots.txt は無く、Pages は HTML を返すことがある）
     req = urllib.request.Request(FEED, headers={'Accept': 'application/json', 'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=60) as r:
