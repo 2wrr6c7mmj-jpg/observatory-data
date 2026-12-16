@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<META name="keywords" content="Rodong Sinmun,Rodong,Korea,North Korea,N.Korea,Democratic People's Republic of Korea,DPRK,PRK,Revolutionary Activities,Kim Jong Il,Kim Jong Un">
+	<META name="description" content="organ of the Central Committee of the Workers' Party of Korea,C.C.,WPK organ,WPK,C.C.,WPK newspaper">
+	<title>Rodong Sinmun</title>
+	<meta charset="utf-8">
+  	<meta name="robots" content="ALL">
+	<meta name="google" content="notranslate">
+  	<meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="360">
+	<link rel="stylesheet" href="css/HP43m.css?v=1.1.0" type="text/css"/>
+	<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css"/>
+	<link rel="stylesheet" href="css/jquery.ad-gallery.css" type="text/css">
+	<link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+	<link rel="stylesheet"  href="css/grid-listview.css" type="text/css">
+	<link rel="stylesheet"  href="css/jquery.mobile-1.3.2.min.css"> 
+	<script type="text/javascript" src="js/jquery-1.11.3.min.js"></script>
+	<script type="text/javascript" src="js/jquery.mobile-1.3.2.min.js"></script> 
+	<script type="text/javascript" src="js/function.js"></script>
+	<script type="text/javascript" src="js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="js/jquery.ad-gallery.js"></script>
+</head>
+<body id="myPage" data-spy="scroll" data-target=".navbar">
+<div data-role="page" id="phonePage">
+<div data-role="header" data-theme="d" data-position="fixed" class="container" style="padding-right:0px !important;padding-left:0px !important;" id="HeaderDIV2">	
+	<div id="mGoMark" data-direction="reverse"><a href="#" data-rel="back" data-iconpos="notext" data-shadow="false" class="ui-link-inherit"><i class="fa fa-arrow-circle-left"></i></a></div>
+	<div id="mViewHeaderMark" align="left"><a href="index.php?QEBAQEAx"><img src="images/rodong_view_mark.png" border=0 alt=""></a></div>
+	<div id="mNewsInfo">
+	<div id="article-homepage"></div>
+	<div id="article-date"></div></div>
+</div>
+<center>
+<script language="javascript">
+	$("#mHeaderMark img, #mFooterMark img, #mViewHeaderMark img").on("click", function(){
+		window.location="index.php?QEBAQEAx";
+	});
+	function checkChars(strValue) {
+		if (!strValue || strValue.match(/[\\\/\^\*\'\"\(\)\[\]\|\$\-<>;,&%+=?]/))
+			return false;
+		else
+			return true;
+	};
+	function onClickSearch() {
+		if (!checkChars($("#strSchKey").val()))	{
+			$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();return false;
+		} else {
+			$("#strSchKey").css("background-color", "#fff");
+		}
+		onSearch("");
+	};
+	function onClickSearch1() {
+		if (!checkChars($("#strSchKey1").val()))	{
+			$("#strSchKey1").css("background-color", "#ffe0e0");$("#strSchKey1").focus();return false;
+		} else {
+			$("#strSchKey1").css("background-color", "#fff");
+		}
+		onSearch1("");
+	};
+	function onSearch() {
+		jQuery.ajax({type:"POST", dataType:"html",
+			url:"index.php?NUBAQEBAMQ==",
+			data:"strSchKey=" + $("#strSchKey").val(),
+			complete:function(jqXHR, status, responseText) {
+				if (jqXHR.responseText.length > 0) {
+					window.location = "index.php?" + jqXHR.responseText;
+				} else {
+					$("#strSchKey").val("");$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();
+				}
+			}
+		});
+	};
+	function onSearch1() {
+		jQuery.ajax({type:"POST", dataType:"html",
+			url:"index.php?NUBAQEBAMQ==",
+			data:"strSchKey=" + $("#strSchKey1").val(),
+			complete:function(jqXHR, status, responseText) {
+				if (jqXHR.responseText.length > 0) {
+					window.location = "index.php?" + jqXHR.responseText;
+				} else {
+					$("#strSchKey1").val("");$("#strSchKey1").css("background-color", "#ffe0e0");$("#strSchKey1").focus();
+				}
+			}
+		});
+	};
+	function onSelCalendar(){
+		window.location="index.php?MTFAQEBAQDE=";
+	};
+	function his(v_strNewsID){
+		$.ajax({ 
+		   type: "GET", 
+		   url: "index.php?N0A=", 
+		   data: "NewsID="+v_strNewsID, 
+		   complete:function(jqXHR, status, responseText) {
+		     
+		   } 
+		});
+	};
+	$(window).on("orientationchange",function(event){
+		window.location.reload();
+	});
+	$(document).bind("mobileinit", function(){
+ 		$.mobile.orientationChangeEnabled = false;
+	});	
+</script><div data-role="content" class="container ui-content" style="padding:10px;" id="news_view">
+<p class="TitleP">DPRK Missile Administration Succeeds in Test-fire of New-type Intermediate-range Hypersonic Missile</p><br><p class="TextP">A test-fire of new-type intermediate-range hypersonic missile of another military strategic value was successfully conducted in the great heyday of development of the Juche-oriented defence industry that witnesses powerful absolute weaponry of Korean style being developed in succession thanks to the devoted efforts of defence scientists upholding with their steadfast faith and correct practice the plan and decision of the Workers&rsquo; Party of Korea to bolster up the national defence capability in every way at the highest level.</p><p class="TextP"><nobr><b>Kim Jong Un</b></nobr>, general secretary of the Workers&#039; Party of Korea (WPK) and president of the State Affairs of the Democratic People&rsquo;s Republic of Korea (DPRK), guided the first test-fire of Hwasongpho-16-Na, a new-type intermediate-range solid-fueled ballistic missile loaded with newly-developed hypersonic glide vehicle, on the spot on April 2.</p><p class="TextP">Accompanying him was Kim Jong Sik, vice department director of the WPK Central Committee.</p><p class="TextP">The respected Comrade <nobr><b>Kim Jong Un</b></nobr> was greeted on the spot by General Jang Chang Ha, general director of the Missile Administration, and leading officials in the field of defence science.</p><p class="TextP">The test-fire was aimed at confirming the designed technical specifications of the new-type intermediate-range hypersonic missile as a whole and verifying the reliability of this weapon system.</p><p class="TextP">It was conducted in the way of verifying the characteristics of pull-up flight orbit and cross-range maneuvering capability of the while confining its range to 1 000 kilometers, in consideration of safety, and forcibly controlling the speed and altitude by means of delaying the start-up of the second-stage engine and rapidly changing the flight orbit in the active region.</p><p class="TextP">The defence scientists were filled with the boundless pride of being scientists of the great military power, great confidence and militant enthusiasm as they were to conduct the test-fire of another powerful ultra-modern weapon capable of defending our state&rsquo;s right to self-defence in the presence of <nobr><b>Kim Jong Un</b></nobr>  again, who has personally blazed the ceaseless untrodden path to developing and perfecting ultra-modern weapons with his unshakable will and inexhaustible energy, out of the noble sense of responsibility for the destiny of the country and people, and devoted himself to their steady and rapid development.</p><p class="TextP"><nobr><b>Kim Jong Un</b></nobr> went to the launching position and looked round the new-type intermediate-range solid-fueled ballistic missile Hwasongpho-16-Na loaded with a hypersonic glide vehicle to learn in detail about the weapon system.</p><p class="TextP">Then he mounted the command observation post and received a report on the plan for test-fire of the missile and issued an order to launch it.</p><p class="TextP">General Jang Chang Ha guided the test-fire.</p><p class="TextP">When a command was given, the high-tech missile was launched, fully demonstrating the military muscle of the Republic.</p><p class="TextP">The hypersonic glide vehicle, separated from the missile after its launch northeastward at an army unit&#039;s training field in a suburb of Pyongyang, reached its first peak at the height of 101.1 kilometers and the second peak at the height of 72.3 kilometers while making 1 000-km-long flight as scheduled and accurately landed on the waters of the East Sea of Korea.</p><p class="TextP">The test-fire had no negative effect on the security of the neighboring countries.</p><p class="TextP">The characteristics of the prompt and excellent maneuverability of the newly-developed hypersonic glide vehicle was clearly proved through the test-fire and the important military strategic value of the new-type intermediate-range hypersonic missile received a significant appreciation through verification under the extremely worst test conditions.</p><p class="TextP">Expressing great satisfaction over the result of the test-fire, <nobr><b>Kim Jong Un</b></nobr> highly appreciated the feats of the officials, scientists and technicians in the field of defence science who carried out the order given by the Party most excellently, truthfully and perfectly by turning out with their do-or-die determination in the drive for developing the Juche-based weaponry to implement the strategic plan of the Party Central Committee and fully displaying their intense loyalty and patriotism.</p><p class="TextP">He said with pride that another powerful strategic offensive weapon was developed to demonstrate the absolute advantage of our defence science and technology and thus we came to successfully implement the Party Central Committee&rsquo;s three principles of building missile armed force for rapidly, accurately and powerfully striking any enemy target on the globe by perfecting the project for putting all the tactical, operational and strategic missiles with various ranges on a solid-fueled, warhead-controlled and nuclear warhead-carrying basis.</p><p class="TextP">Noting that the current epoch-making success serves as a special event in which a great change will be brought about in enhancing the nuclear war deterrent of the armed forces of our Republic, he stressed that it is a precious fruition born of our arduous defence science research spanning nearly ten years, a demonstration of the validity of the WPK&rsquo;s line of building the military capability for self-defence and a worthwhile victory won by our strength, wisdom and efforts.</p><p class="TextP">Gravely referring to the military confrontational acts against the DPRK by the enemies who have recently run higher fever in boosting their military alliance and staging all sorts of war drills, thus threatening the security of our state day after day, he said that it is the most urgent task at present for our state to develop an overwhelming power capable of containing and controlling the enemies and that our defence science sector should continuously bring bigger successes, remaining more faithful to its historic duty to steadily improve the strongest national defence capacity.</p><p class="TextP">He affirmed that the WPK will reliably defend the peace, prosperity and future of the country by steadily, rapidly and more thoroughly bolstering up the military capability for self-defence.</p><p class="TextP">He set forth the strategic tasks for making a continued leap forward and innovations in the development of ultra-modern weapons by more signally strengthening the self-supporting and modern character of the Juche-oriented military industry.</p><p class="TextP">Inspired by his deep trust and militant encouragement, all the defence scientists hardened the firm determination to devote themselves with redoubled courage to the sacred struggle for further boosting the arsenal of the Juche revolution, true to the leadership of the Party Central Committee, and thus bolster up the matchless national defence capability with serial successes in developing ultra-modern strategic and tactical weapon systems.</p><p class="WriterP">Political News Team</p><br><br><div class="goList"><a rel="external" href="index.php?MUBAMUA3QEAx">Go List <i class="fa fa-hand-o-right"></i></a></div><br></div><style type="text/css">
+	.ad-gallery .ad-image-wrapper {border:1pt solid #ddd !important;}
+	.ui-bar-c{border: none !important;}
+</style>
+<script> 
+    	var iType = 3;
+	var strPreParam = 'OEBAMUBAQDFAMjE2';
+	var strNextParam = '';     
+	$("#article-homepage").html('Apr. 3, 2024 Wednesday ');
+	$("#article-date").html('<a rel="external" href="index.php?OUAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTdAMQ=="><button type="button" id="btnGallery" class="btn btn-primary" title="Photo"><i class="fa fa-camera-retro" title="Photo"></i></button></a>');
+    $(".TextP, .NewsDetail, .TitleP, .SubTitleP, p").on( "swipeleft", function() {
+		if(strNextParam)
+			window.location = "index.php?" + strNextParam;
+    });
+    $(".TextP, .NewsDetail, .TitleP, .SubTitleP, p").on( "swiperight", function() {
+        if(strPreParam)
+			window.location = "index.php?" + strPreParam;
+    });
+    var objImg = $("div").find("img");    
+    if(objImg.length){jsSetImgSize(objImg);}
+    function jsSetImgSize(objImg){
+	    for (var i = 0; i < objImg.length; i++) {
+	    	var imgID = $(objImg[i]).attr('id');
+	    	if($(objImg[i]).attr('src').indexOf("data:;base64,") != -1){
+			    var image_width = $(objImg[i]).width();
+			    var image_height = $(objImg[i]).height();
+			    if(image_width <= 100){
+				    var ratio = image_width / 100;
+				    image_width = Math.round(image_width * 1.8);
+				    if(image_width > 100){image_width = 98;}
+				    $($(objImg[i]).parent().get(0)).css('text-indent', "0px");
+				    $(objImg[i]).css({"width":image_width+"%", height:"auto"});
+			    }else{
+					if(image_width > outwidth) {
+				  	    var ratio = image_height / image_width;
+				  	    image_width = outwidth;
+				  	    image_height = outwidth * ratio;
+				  	    $(objImg[i]).css("width", image_width);
+				    	$(objImg[i]).css("height", image_height);
+				  	};
+				}
+				if(iType == 2 && $("#article-date a").attr("href").indexOf("#") == -1){
+    				$("#article-date a").attr("href", "#"+imgID);
+				}
+		  	}
+	    }
+	};
+</script>
+</center>
+<div data-role="footer" data-position="fixed" data-theme="d" class="ArticleFooterCopy" align="center" style="color: white;" id="HooterDIV2"><div style="float:left; width:60%; line-height:1.2;">Copyright @ 2026 by The Rodong Sinmun. <br>All rights reserved.</div><div id="mDomainMark"><img src="images/page_bottom_mark.png" border=0 alt=""></div>
+</div>
+<script type="text/javascript">
+	var EventUtil = {
+		addHandler: function(element, type, handler){
+			if (element.addEventListener){
+				element.addEventListener(type, handler, false);
+			} else if (element.attachEvent){
+				element.attachEvent("on" + type, handler);
+			} else {
+				element["on" + type] = handler;
+			}
+		},
+		
+		getEvent: function(event){
+			return event ? event : window.event;
+		},
+		
+		getTarget: function(event){
+			return event.target || event.srcElement;
+		},
+		
+		preventDefault: function(event){
+			if (event.preventDefault){
+				event.preventDefault();
+			} else {
+				event.returnValue = false;
+			}
+		},
+		
+		removeHandler: function(element, type, handler){
+			if (element.removeEventListener){
+				element.removeEventListener(type, handler, false);
+			} else if (element.detachEvent){
+				element.detachEvent("on" + type, handler);
+			} else {
+				element["on" + type] = null;
+			}
+		},
+		stopPropagation: function(event){
+			if (event.stopPropagation){
+				event.stopPropagation();
+			} else {
+				event.cancelBubble = true;
+			}
+		}
+	};
+    
+    	var initialize = function() {
+			$("#home-content, #m_revo_listview, #m_NewsList, #m_dayList, #media-content").css({"padding-top":$(".navbar").height()-$("#HeaderDIV1").height()+3});
+    		var objImg = $(".ui-desc").find("img");	
+			for (var i = 0; i < objImg.length; i++) {
+				var computedStyle = document.defaultView.getComputedStyle(objImg[i], null);
+				var oPhoH = computedStyle.height;
+				var oPhoHNum = oPhoH.replace("px", "") * 1;
+				var oPhoW = computedStyle.width;
+				var oPhoWNum = oPhoW.replace("px", "") * 1;
+				var objSpecPhotoCon = $(objImg[i]).parent().get(0);
+				if(objSpecPhotoCon.className != 'ui-desc'){
+					objSpecPhotoCon = $(objSpecPhotoCon).parent().get(0);
+				}
+				computedStyle = document.defaultView.getComputedStyle(objSpecPhotoCon, null);
+				var conH = computedStyle.height;
+				var conHNum = conH.replace("px", "") * 1;
+				var conW = computedStyle.width;
+				var conWNum = conW.replace("px", "") * 1;	
+				if(oPhoHNum > conHNum) {
+					var ratio = oPhoWNum / oPhoHNum;
+					oPhoHNum = conHNum;
+					oPhoWNum = Math.floor(conHNum * ratio);
+				};
+				if(oPhoWNum > conWNum) {
+					var ratio = oPhoHNum / oPhoWNum;
+					oPhoWNum = conWNum;
+					oPhoHNum = Math.floor(conWNum * ratio);
+				};	   
+				topY = Math.floor(( conHNum - oPhoHNum ) / 2 );
+				leftX = Math.floor(( conWNum - oPhoWNum ) / 2 );	
+				$(objImg[i]).css({ width:Math.round(oPhoWNum), height:Math.round(oPhoHNum)-2, top: topY});
+			}
+		};
+	
+    EventUtil.addHandler(window, "load", initialize);
+    EventUtil.addHandler(window, "resize", initialize);
+    EventUtil.addHandler(window, "orientationchange", initialize);
+</script>
+</body>
+</html>

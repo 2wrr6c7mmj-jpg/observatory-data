@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<META name="keywords" content="Rodong Sinmun,Rodong,Korea,North Korea,N.Korea,Democratic People's Republic of Korea,DPRK,PRK,Revolutionary Activities,Kim Jong Il,Kim Jong Un">
+	<META name="description" content="organ of the Central Committee of the Workers' Party of Korea,C.C.,WPK organ,WPK,C.C.,WPK newspaper">
+	<title>Rodong Sinmun</title>
+	<meta charset="utf-8">
+  	<meta name="robots" content="ALL">
+	<meta name="google" content="notranslate">
+  	<meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="360">
+	<link rel="stylesheet" href="css/HP43m.css?v=1.1.0" type="text/css"/>
+	<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css"/>
+	<link rel="stylesheet" href="css/jquery.ad-gallery.css" type="text/css">
+	<link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+	<link rel="stylesheet"  href="css/grid-listview.css" type="text/css">
+	<link rel="stylesheet"  href="css/jquery.mobile-1.3.2.min.css"> 
+	<script type="text/javascript" src="js/jquery-1.11.3.min.js"></script>
+	<script type="text/javascript" src="js/jquery.mobile-1.3.2.min.js"></script> 
+	<script type="text/javascript" src="js/function.js"></script>
+	<script type="text/javascript" src="js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="js/jquery.ad-gallery.js"></script>
+</head>
+<body id="myPage" data-spy="scroll" data-target=".navbar">
+<div data-role="page" id="phonePage">
+<div data-role="header" data-theme="d" data-position="fixed" class="container" style="padding-right:0px !important;padding-left:0px !important;" id="HeaderDIV2">	
+	<div id="mGoMark" data-direction="reverse"><a href="#" data-rel="back" data-iconpos="notext" data-shadow="false" class="ui-link-inherit"><i class="fa fa-arrow-circle-left"></i></a></div>
+	<div id="mViewHeaderMark" align="left"><a href="index.php?QEBAQEAx"><img src="images/rodong_view_mark.png" border=0 alt=""></a></div>
+	<div id="mNewsInfo">
+	<div id="article-homepage"></div>
+	<div id="article-date"></div></div>
+</div>
+<center>
+<script language="javascript">
+	$("#mHeaderMark img, #mFooterMark img, #mViewHeaderMark img").on("click", function(){
+		window.location="index.php?QEBAQEAx";
+	});
+	function checkChars(strValue) {
+		if (!strValue || strValue.match(/[\\\/\^\*\'\"\(\)\[\]\|\$\-<>;,&%+=?]/))
+			return false;
+		else
+			return true;
+	};
+	function onClickSearch() {
+		if (!checkChars($("#strSchKey").val()))	{
+			$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();return false;
+		} else {
+			$("#strSchKey").css("background-color", "#fff");
+		}
+		onSearch("");
+	};
+	function onClickSearch1() {
+		if (!checkChars($("#strSchKey1").val()))	{
+			$("#strSchKey1").css("background-color", "#ffe0e0");$("#strSchKey1").focus();return false;
+		} else {
+			$("#strSchKey1").css("background-color", "#fff");
+		}
+		onSearch1("");
+	};
+	function onSearch() {
+		jQuery.ajax({type:"POST", dataType:"html",
+			url:"index.php?NUBAQEBAMQ==",
+			data:"strSchKey=" + $("#strSchKey").val(),
+			complete:function(jqXHR, status, responseText) {
+				if (jqXHR.responseText.length > 0) {
+					window.location = "index.php?" + jqXHR.responseText;
+				} else {
+					$("#strSchKey").val("");$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();
+				}
+			}
+		});
+	};
+	function onSearch1() {
+		jQuery.ajax({type:"POST", dataType:"html",
+			url:"index.php?NUBAQEBAMQ==",
+			data:"strSchKey=" + $("#strSchKey1").val(),
+			complete:function(jqXHR, status, responseText) {
+				if (jqXHR.responseText.length > 0) {
+					window.location = "index.php?" + jqXHR.responseText;
+				} else {
+					$("#strSchKey1").val("");$("#strSchKey1").css("background-color", "#ffe0e0");$("#strSchKey1").focus();
+				}
+			}
+		});
+	};
+	function onSelCalendar(){
+		window.location="index.php?MTFAQEBAQDE=";
+	};
+	function his(v_strNewsID){
+		$.ajax({ 
+		   type: "GET", 
+		   url: "index.php?N0A=", 
+		   data: "NewsID="+v_strNewsID, 
+		   complete:function(jqXHR, status, responseText) {
+		     
+		   } 
+		});
+	};
+	$(window).on("orientationchange",function(event){
+		window.location.reload();
+	});
+	$(document).bind("mobileinit", function(){
+ 		$.mobile.orientationChangeEnabled = false;
+	});	
+</script><div data-role="content" class="container ui-content" style="padding:10px;" id="news_view">
+<p class="TitleP" style="text-align:center;">Crucial Test Demonstrating DPRK’s Definite Reaction Will and Absolute Superiority of Its Strategic Strike Capability<br>Test-fire of DPRK’s Latest-type ICBM Hwasongpho-19 Successfully Conducted under Guidance of Respected Comrade <nobr><b>Kim Jong Un</b></nobr></p><br><p class="TextP">The cause of the DPRK reliably defending the regional and global peace and security as a responsible nuclear weapons state and achieving the comprehensive rejuvenation of the country and promoting the well-being of its people is accompanied with vicious challenges of the most hostile and threatening rival states and an ever-growing war crisis.</p> <p class="TextP">The most hostile enemies of the DPRK have evolved into a nuclear alliance and the U.S. imperialists and the ROK puppets have recently intensified the frantic arms buildup and provocative attempts at the most serious level in history while often letting loose reckless threatening remarks against the DPRK government. All these are posing a grave danger to the DPRK&rsquo;s sovereignty and security environment and provoking the surging anger and retaliatory will of its army and people.</p> <p class="TextP">The present grave reality, seriously reminding people of the instructive law of history that the disrupted balance of forces between friend and foe just leads to a war, more clearly emphasizes the necessity of the absolute power capable of deterring the enemy and controlling the situation at all times and the validity of its steady increase. It also calls for continuously developing and updating the strategic weapons as a deterrent capable of actively coping with any military threat and foiling the enemy&rsquo;s provocative attempt and will for war in advance.</p> <p class="TextP">At a time when the strategic option for reliably defending national security and regional peace from the adventurous military manoeuvres of the U.S. and its vassal forces for aggression and the urgency of its powerful implementation are being further highlighted, another new entity has emerged to demonstrate the absolute edge of the DPRK nuclear combat forces rapidly developing with each passing day.</p> <p class="TextP"><nobr><b>Kim Jong Un</b></nobr>, general secretary of the Workers&rsquo; Party of Korea and president of the State Affairs of the Democratic People&rsquo;s Republic of Korea, issued an order to the Missile Administration to conduct a test-fire of the latest-type ICBM Hwasongpho-19 and oversaw on the spot the crucial test, which would set an epochal milestone in perpetuating the absolute superiority of the strategic armed forces of the DPRK, on the morning of October 31.</p> <p class="TextP">The tremendously powerful absolute weapon, a product of the DPRK&rsquo;s might and spirit which have been steadily augmented for the great dignity and honour of the country and people, for the duty of defending peace and the right to existence that should never be conceded, and for a new world of justice where war, hegemony and injustice are not allowed, advanced to the launching position at dawn, showing signs of new strength the world has never experienced.</p> <p class="TextP">The respected Comrade <nobr><b>Kim Jong Un</b></nobr>, assuming the noblest and heavy mission of firmly safeguarding the sovereignty of the DPRK and its absolute security and rights to development, went to the launch site to learn about the preparations and plan for the test-fire and went to the central command and observation post.</p> <p class="TextP">The launch site, prior to the historic moment when the DPRK&rsquo;s new updated ultra-powerful offensive means, an ICBM of ultimate version, would reveal its appearance, was seething with the will of all the defence scientists and strategic missile soldiers to strike terror into the most ferocious enemies keen on nuclear confrontation with the DPRK by demonstrating its war deterrent which has reached the highest level in the world.</p> <p class="TextP">The moment has come to display the awesome force of the world&rsquo;s most powerful strategic missile.</p> <p class="TextP">When <nobr><b>Kim Jong Un</b></nobr> approved the test-fire, General Jang Chang Ha, director general of the Missile Administration, gave an order to the Honoured 2nd Red Flag Company.</p> <p class="TextP">The moment, the entity with absolute power lifted off revealing its imposing figure, loaded with the DPRK people&rsquo;s bitter enmity and strong will to punish all evils and injustice on earth and annihilate the enemy.</p> <p class="TextP">The missile travelled up to the maximum altitude of 7 687.5km and flew a distance of 1 001.2km for 5 156 seconds before landing on the preset target area in the open waters of the East Sea of Korea.</p> <p class="TextP">The test-fire had no negative effect on the security of neighbouring countries.</p> <p class="TextP">The test of the ultramodern strategic weapon system updated the latest records of strategic missile capabilities and showed off the modernity and creditability of the world&rsquo;s most powerful strategic deterrent of the DPRK.</p> <p class="TextP">On the spot, <nobr><b>Kim Jong Un</b></nobr> expressed great satisfaction, saying that the successful test-fire of the new-type ICBM has come to prove before the world that the dominant position the DPRK has secured in the development and manufacture of nuclear delivery means of the same kind is absolutely irreversible.</p> <p class="TextP">The perfected weapon system of ICBM Hwasongpho-19, to be used by the strategic forces of the DPRK along with Hwasongpho-18, pursuant to the long-term plan for building the state nuclear forces set forth by the Party Congress, will perform the mission and duty as the primary core means in defending the DPRK, thoroughly deterring the enemies&rsquo; acts of aggression and reliably protecting national security.</p> <p class="TextP"><nobr><b>Kim Jong Un</b></nobr> said that the test-fire is an appropriate military action that fully meets the purpose of declaring the DPRK&rsquo;s counteraction will to the rivals who have recently escalated the regional situation deliberately and posed a threat to its security, and also constitutes an indispensable process in the course of constantly developing its strategic strike forces.</p> <p class="TextP">He went on to say:</p> <p class="TextP">As we have witnessed these days, the rivals&rsquo; dangerous moves to strengthen their nuclear alliance and various adventurist military activities further highlight the importance of the buildup of our nuclear forces. We should never allow any threat to approach the sphere of influence of our national security.</p> <p class="TextP">The security situation of our state and the ever-growing prospective threats and challenges require us to continue to bolster up our modern strategic strike forces and more perfectly round off our nuclear response posture.</p> <p class="TextP">He clearly reaffirmed that the DPRK would never change its line of bolstering up its nuclear forces under any circumstances.</p> <p class="TextP">On behalf of the Party, the government and all the Korean people, he gave the highest thanks to the defence scientists and the munitions workers for their distinguished contribution to fully demonstrating the DPRK&rsquo;s matchless strategic nuclear strike capability to the whole world.</p> <p class="TextP">He once again stressed that only the peace that can be defended by the strength great enough to control and deter the enemy is the reliable, secure and durable peace and herein lies a sure guarantee for the peace and future of the DPRK and its people. And he clarified important tasks to be constantly tackled by the defence science field in implementing the line of bolstering up the state nuclear forces.</p> <p class="TextP">Expressing expectation and belief that the defence science and technology group, always faithful and absolute in fulfilling the demand of the revolution, would achieve better defence development successes and thus always remain faithful to the sacred obligation and duty, he had a photo session with the masters of this great event at the historic site where the absolute prestige of the state was lifted once again.</p> <p class="TextP">All the defence scientists and strategic missile soldiers vowed to devote themselves with redoubled courage to the sacred struggle for building up the arsenal of the Juche revolution into an invincible one and strengthening the state&rsquo;s nuclear response posture.</p> <p class="WriterP">Political News Team</p><br><br><div class="goList"><a rel="external" href="index.php?MUBAMUAzQEAx">Go List <i class="fa fa-hand-o-right"></i></a></div><br></div><style type="text/css">
+	.ad-gallery .ad-image-wrapper {border:1pt solid #ddd !important;}
+	.ui-bar-c{border: none !important;}
+</style>
+<script> 
+    	var iType = 3;
+	var strPreParam = 'OEAyMDI2LTA2LTA5LTAwOEAxQEBAMUA5MQ==';
+	var strNextParam = 'OEAyMDI2LTA2LTA5LTAwNkAxQEBAMUA5Mw==';     
+	$("#article-homepage").html('Nov. 1, 2024 Friday ');
+	$("#article-date").html('<a rel="external" href="index.php?OUAyMDI0LTExLTAxLTAwMUAxQEBAMUA5MkAx"><button type="button" id="btnGallery" class="btn btn-primary" title="Photo"><i class="fa fa-camera-retro" title="Photo"></i></button></a>');
+    $(".TextP, .NewsDetail, .TitleP, .SubTitleP, p").on( "swipeleft", function() {
+		if(strNextParam)
+			window.location = "index.php?" + strNextParam;
+    });
+    $(".TextP, .NewsDetail, .TitleP, .SubTitleP, p").on( "swiperight", function() {
+        if(strPreParam)
+			window.location = "index.php?" + strPreParam;
+    });
+    var objImg = $("div").find("img");    
+    if(objImg.length){jsSetImgSize(objImg);}
+    function jsSetImgSize(objImg){
+	    for (var i = 0; i < objImg.length; i++) {
+	    	var imgID = $(objImg[i]).attr('id');
+	    	if($(objImg[i]).attr('src').indexOf("data:;base64,") != -1){
+			    var image_width = $(objImg[i]).width();
+			    var image_height = $(objImg[i]).height();
+			    if(image_width <= 100){
+				    var ratio = image_width / 100;
+				    image_width = Math.round(image_width * 1.8);
+				    if(image_width > 100){image_width = 98;}
+				    $($(objImg[i]).parent().get(0)).css('text-indent', "0px");
+				    $(objImg[i]).css({"width":image_width+"%", height:"auto"});
+			    }else{
+					if(image_width > outwidth) {
+				  	    var ratio = image_height / image_width;
+				  	    image_width = outwidth;
+				  	    image_height = outwidth * ratio;
+				  	    $(objImg[i]).css("width", image_width);
+				    	$(objImg[i]).css("height", image_height);
+				  	};
+				}
+				if(iType == 2 && $("#article-date a").attr("href").indexOf("#") == -1){
+    				$("#article-date a").attr("href", "#"+imgID);
+				}
+		  	}
+	    }
+	};
+</script>
+</center>
+<div data-role="footer" data-position="fixed" data-theme="d" class="ArticleFooterCopy" align="center" style="color: white;" id="HooterDIV2"><div style="float:left; width:60%; line-height:1.2;">Copyright @ 2026 by The Rodong Sinmun. <br>All rights reserved.</div><div id="mDomainMark"><img src="images/page_bottom_mark.png" border=0 alt=""></div>
+</div>
+<script type="text/javascript">
+	var EventUtil = {
+		addHandler: function(element, type, handler){
+			if (element.addEventListener){
+				element.addEventListener(type, handler, false);
+			} else if (element.attachEvent){
+				element.attachEvent("on" + type, handler);
+			} else {
+				element["on" + type] = handler;
+			}
+		},
+		
+		getEvent: function(event){
+			return event ? event : window.event;
+		},
+		
+		getTarget: function(event){
+			return event.target || event.srcElement;
+		},
+		
+		preventDefault: function(event){
+			if (event.preventDefault){
+				event.preventDefault();
+			} else {
+				event.returnValue = false;
+			}
+		},
+		
+		removeHandler: function(element, type, handler){
+			if (element.removeEventListener){
+				element.removeEventListener(type, handler, false);
+			} else if (element.detachEvent){
+				element.detachEvent("on" + type, handler);
+			} else {
+				element["on" + type] = null;
+			}
+		},
+		stopPropagation: function(event){
+			if (event.stopPropagation){
+				event.stopPropagation();
+			} else {
+				event.cancelBubble = true;
+			}
+		}
+	};
+    
+    	var initialize = function() {
+			$("#home-content, #m_revo_listview, #m_NewsList, #m_dayList, #media-content").css({"padding-top":$(".navbar").height()-$("#HeaderDIV1").height()+3});
+    		var objImg = $(".ui-desc").find("img");	
+			for (var i = 0; i < objImg.length; i++) {
+				var computedStyle = document.defaultView.getComputedStyle(objImg[i], null);
+				var oPhoH = computedStyle.height;
+				var oPhoHNum = oPhoH.replace("px", "") * 1;
+				var oPhoW = computedStyle.width;
+				var oPhoWNum = oPhoW.replace("px", "") * 1;
+				var objSpecPhotoCon = $(objImg[i]).parent().get(0);
+				if(objSpecPhotoCon.className != 'ui-desc'){
+					objSpecPhotoCon = $(objSpecPhotoCon).parent().get(0);
+				}
+				computedStyle = document.defaultView.getComputedStyle(objSpecPhotoCon, null);
+				var conH = computedStyle.height;
+				var conHNum = conH.replace("px", "") * 1;
+				var conW = computedStyle.width;
+				var conWNum = conW.replace("px", "") * 1;	
+				if(oPhoHNum > conHNum) {
+					var ratio = oPhoWNum / oPhoHNum;
+					oPhoHNum = conHNum;
+					oPhoWNum = Math.floor(conHNum * ratio);
+				};
+				if(oPhoWNum > conWNum) {
+					var ratio = oPhoHNum / oPhoWNum;
+					oPhoWNum = conWNum;
+					oPhoHNum = Math.floor(conWNum * ratio);
+				};	   
+				topY = Math.floor(( conHNum - oPhoHNum ) / 2 );
+				leftX = Math.floor(( conWNum - oPhoWNum ) / 2 );	
+				$(objImg[i]).css({ width:Math.round(oPhoWNum), height:Math.round(oPhoHNum)-2, top: topY});
+			}
+		};
+	
+    EventUtil.addHandler(window, "load", initialize);
+    EventUtil.addHandler(window, "resize", initialize);
+    EventUtil.addHandler(window, "orientationchange", initialize);
+</script>
+</body>
+</html>

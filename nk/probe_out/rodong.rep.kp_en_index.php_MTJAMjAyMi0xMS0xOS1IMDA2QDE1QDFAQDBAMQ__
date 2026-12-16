@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<META name="keywords" content="Rodong Sinmun,Rodong,Korea,North Korea,N.Korea,Democratic People's Republic of Korea,DPRK,PRK,Revolutionary Activities,Kim Jong Il,Kim Jong Un">
+	<META name="description" content="organ of the Central Committee of the Workers' Party of Korea,C.C.,WPK organ,WPK,C.C.,WPK newspaper">
+	<title>Rodong Sinmun</title>
+	<meta charset="utf-8">
+	<meta name="robots" content="ALL">
+	<meta name="google" content="notranslate">
+  	<meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="360">
+	<link rel="stylesheet" href="css/HP43n.css?v=1.1.0" type="text/css"/>	
+	<link rel="stylesheet" href="css/dhtmlxcalendar.css" type="text/css"/>
+	<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css"/>
+	<link rel="stylesheet" href="css/font-awesome.min.css" type="text/css"> 
+	<link rel="stylesheet" href="css/jquery.fancybox.css?v=2.1.2" type="text/css" media="screen" /> 
+	<link rel="stylesheet" href="css/jquery.fancybox-buttons.css" type="text/css"> 
+	<link rel="stylesheet" href="css/jquery.fancybox-thumbs.css" type="text/css">
+	<script type="text/javascript" src="js/function.js"></script>
+	<script type="text/javascript" src="js/dhtmlxcalendar.min.js"></script>
+	<script type="text/javascript" src="js/jquery.min.js"></script>
+	<script type="text/javascript" src="js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="js/jquery-1.11.3.min.js"></script>
+	<script src="js/jquery.fancybox.js?v=2.1.5"></script> 
+	<script src="js/jquery.fancybox-buttons.js?v=1.0.5"></script>
+	<script src="js/jquery.fancybox-thumbs.js?v=1.0.7"></script> 
+	<script src="js/jquery.fancybox-media.js?v=1.0.5"></script> 
+</head>
+<body onload="doOnLoad();" id="myPage" data-spy="scroll" data-target=".navbar" oncontextmenu="return false;" oncontextmenu="return false;" oncontrolselect="return false;" ondragstart="return false;">
+<script language="javascript">
+	var myCalendar;
+	function doOnLoad() {
+		myCalendar = new dhtmlXCalendarObject("calendar");
+		myCalendar.hideTime();
+		myCalendar.setDate("2026-12-16");
+		myCalendar.attachEvent("onClick", function (){
+			myCalendar.hide();
+			window.location.href = "index.php?MDZAQEBA@" + myCalendar.getFormatedDate("%Y-%m-%d", myCalendar.getDate());
+		});
+		$("#topDate, .fa-calendar").click(function(){
+			var calendarOffset = $("#calendar").offset();
+			var dtOffset = $("#topDate").offset();
+			myCalendar.show();
+			myCalendar.setPosition(calendarOffset.left-175, calendarOffset.top+15);
+		});
+		document.onclick = function(objEvent) {if (g_bIE) {g_objEvent = window.event;objTarget = g_objEvent.srcElement;mousebutton = g_objEvent.button;}else{g_objEvent = objEvent;objTarget = objEvent.target;mousebutton = objEvent.button;} if(objTarget.className != 'fa fa-calendar' && objTarget.id != 'topDate'){myCalendar.hide();}
+		};
+	};
+	$("#strSchKey").bind("keyup",function(e) {
+		if (e.keyCode == 13) {onClickSearch();}
+	});
+	function checkChars(strValue) {
+		if (!strValue || strValue.match(/[\\\/\^\*\'\"\(\)\[\]\|\$\-<>;,&%+=?]/))
+			return false;
+		else
+			return true;
+	}
+	function onClickSearch() {
+		if (!checkChars($("#strSchKey").val()))	{
+			$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();return false;
+		} else {
+			$("#strSchKey").css("background-color", "#fff");
+		}
+		onSearch("");
+	}
+	function onSearch() {
+		jQuery.ajax({type:"POST", dataType:"html",
+			url:"index.php?MDlA",
+			data:"strSchKey=" + $("#strSchKey").val(),
+			complete:function(jqXHR, status, responseText) {
+				if (jqXHR.responseText.length > 0) {
+					window.location = "index.php?" + jqXHR.responseText;
+				} else {
+					$("#strSchKey").val("");$("#strSchKey").css("background-color", "#ffe0e0");$("#strSchKey").focus();
+				}
+			}
+		});
+	}
+	function his(v_strNewsID){
+		$.ajax({ 
+		   type: "GET", 
+		   url: "index.php?MDRA", 
+		   data: "NewsID="+v_strNewsID, 
+		   complete:function(jqXHR, status, responseText) {
+		     		   } 
+		});
+	};
+	function jsPaging(key, v_imid, ipage){
+		jQuery.ajax({ 
+		   type: "GET", 
+		   url: "index.php?MDNA", 
+		   data: "key="+key+"&imid="+v_imid+"&ipage="+ipage, 
+		   complete:function(jqXHR, status, responseText) {
+		   		switch(key){
+			   		case 1: $("#revoList, .col-sm-4").html(jqXHR.responseText); break;
+			   		case 2: var arr = jqXHR.responseText.split("@");
+			   			$("#leftp").html(arr[0]); $("#rightl").html(arr[1]);break;
+		   		}
+		   } 
+		});
+	};
+	$(window).scroll(function(){
+		if ($(document).scrollTop() > 50) {
+	      $(".scroll-to-top").css("display", "black").fadeIn("slow");
+	    } else {
+	      $(".scroll-to-top").css("display", "black").fadeOut("slow");
+	    }
+    });	
+    $(document).ready(function() {	
+		$(".revoPhotoBG img").hover(function () { setScu(1); }, function () { setScu(0); });
+		$(".revo_img img").hover(function () { setScu(1); }, function () { setScu(0); });
+		$(".fancybox-media").attr("rel", "media-gallery").fancybox({
+			openEffect:"none", mcloseEffect:"none", prevEffect:"none", nextEffect:"none",
+			type:"iframe", arrows:false,
+			helpers:{media:{}, buttons:{}}
+		});	
+	});
+	function setScu(key){
+		if(key == 1){ document.body.oncontextmenu = function(objEvent) { return false; }; document.body.oncontrolselect = function(objEvent) { return false; }; document.body.ondragstart = function(objEvent) { return false; }; document.body.onselectstart = function(objEvent) { return false; };
+		}else{ document.body.oncontextmenu = function(objEvent) { return true; }; document.body.oncontrolselect = function(objEvent) { return true; }; document.body.ondragstart = function(objEvent) { return true; };document.body.onselectstart = function(objEvent) { return true; };
+		}
+	};
+	var bctrlKey = 0;
+	$(function(){ $('*:not(body)').on('mousewheel',function(e){if(bctrlKey == 1){e.preventDefault(); e.stopPropagation();}
+		});});
+	document.addEventListener('keyup', (event) => {
+		var keyName = event.key;
+		if (keyName === 'Control') {bctrlKey = 0;}
+	}, false);
+	document.addEventListener('keydown', (event) => {
+		var keyName = event.key;
+		if (keyName === 'Control') {bctrlKey = 1;}
+		if (event.ctrlKey == true && event.keyCode == 70) {bctrlKey = 0;}
+		if(event.keyCode == 123 || (event.ctrlKey == true && (event.keyCode == 107 || event.keyCode == 109)) || (event.ctrlKey == true && event.shiftKey && event.keyCode == 73)){event.preventDefault();}
+	}, false);	
+</script>

@@ -1,0 +1,146 @@
+{
+ "http://rodong.rep.kp/en/index.php?strPageID=SF01_02_01&newsID=2022-01-06-0001": {
+  "file": "rodong.rep.kp_en_index.php_strPageID_SF01_02_01_newsID_2022-01-06-0001",
+  "status": 200,
+  "bytes": 7751044,
+  "sha256": "fbf636ec31fd218a99fd4b9ddde9086974b41a25cbec61d1477d588e614e3a88",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://rodong.rep.kp/en/index.php?strPageID=SF01_02_01&newsID=2022-01-06-0001",
+  "fetched_utc": "2026-12-16T09:24Z"
+ },
+ "http://www.kcna.kp/en/article/q/611dc19a40250ea986556d681e327fae.kcmsf": {
+  "file": null,
+  "status": 404,
+  "bytes": 1294,
+  "sha256": "f59c7e2f1f597e415c71a02c740205f12771b0eebc7e7759b2a1459907599179",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://www.kcna.kp/en/article/q/611dc19a40250ea986556d681e327fae.kcmsf",
+  "fetched_utc": "2026-12-16T09:24Z"
+ },
+ "http://www.rodong.rep.kp/en/index.php?OEAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTc=": {
+  "file": "www.rodong.rep.kp_en_index.php_OEAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTc_",
+  "status": 200,
+  "bytes": 17260,
+  "sha256": "f46458a7de3eee53be536ba99ca556fbc627a35a7196de01f288ceb0011b0717",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://www.rodong.rep.kp/en/index.php?OEAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTc=",
+  "fetched_utc": "2026-12-16T09:24Z"
+ },
+ "http://www.rodong.rep.kp/en/index.php?OEAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OQ==": {
+  "file": "www.rodong.rep.kp_en_index.php_OEAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OQ__",
+  "status": 200,
+  "bytes": 14443,
+  "sha256": "c74897d1de7be02e283c58890ebd50eba7824723fef974faff488f987dfd13a2",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://www.rodong.rep.kp/en/index.php?OEAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OQ==",
+  "fetched_utc": "2026-12-16T09:24Z"
+ },
+ "http://rodong.rep.kp/en/index.php?MTJAMjAyMi0xMS0xOS1IMDA2QDE1QDFAQDBAMQ==": {
+  "file": "rodong.rep.kp_en_index.php_MTJAMjAyMi0xMS0xOS1IMDA2QDE1QDFAQDBAMQ__",
+  "status": 200,
+  "bytes": 6642,
+  "sha256": "b02e41f31f9ae77ecd870bde86b9060dc621611ce6bd4a420d7b3ad807a67486",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://rodong.rep.kp/en/index.php?MTJAMjAyMi0xMS0xOS1IMDA2QDE1QDFAQDBAMQ==",
+  "fetched_utc": "2026-12-16T09:24Z"
+ },
+ "http://www.kcna.kp/en/article/q/e6a5ad1eb4cf499d76874d5eb90e8258.kcmsf": {
+  "file": null,
+  "status": 404,
+  "bytes": 1294,
+  "sha256": "f59c7e2f1f597e415c71a02c740205f12771b0eebc7e7759b2a1459907599179",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://www.kcna.kp/en/article/q/e6a5ad1eb4cf499d76874d5eb90e8258.kcmsf",
+  "fetched_utc": "2026-12-16T09:24Z"
+ },
+ "http://rodong.rep.kp/en/index.php?OEAyMDI0LTExLTAxLTAwMUAxQEBAMUA5Mg==": {
+  "file": "rodong.rep.kp_en_index.php_OEAyMDI0LTExLTAxLTAwMUAxQEBAMUA5Mg__",
+  "status": 200,
+  "bytes": 18539,
+  "sha256": "21a154957af5f2b990df3d5f284ca82272544ce7e8489f3109620c74f918c58b",
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "http://rodong.rep.kp/en/index.php?OEAyMDI0LTExLTAxLTAwMUAxQEBAMUA5Mg==",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/siteFiles/photo/202411/PIC0085398.jpg": {
+  "file": null,
+  "status": 404,
+  "bytes": 1294,
+  "sha256": "f59c7e2f1f597e415c71a02c740205f12771b0eebc7e7759b2a1459907599179",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/siteFiles/photo/202411/PIC0085398.jpg",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/c7969eb6cec223010d236cb330fa18b3": {
+  "file": "kcna.kp_en_article_detail_c7969eb6cec223010d236cb330fa18b3",
+  "status": 200,
+  "bytes": 23797,
+  "sha256": "0e56aedf04b01f9cf8c19b95be0afdb1e89bddad0ae4fa3b086c89664b00c49a",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/c7969eb6cec223010d236cb330fa18b3",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/c26ceb1182a92a3d0223cbf03b942b23": {
+  "file": "kcna.kp_en_article_detail_c26ceb1182a92a3d0223cbf03b942b23",
+  "status": 200,
+  "bytes": 6000,
+  "sha256": "7157eaf882380e3569e1ba29278b7f3e65e1fe49d47eee32de937529627f8845",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/c26ceb1182a92a3d0223cbf03b942b23",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/718a78bda31c66610dc2da3ab372be2f": {
+  "file": "kcna.kp_en_article_detail_718a78bda31c66610dc2da3ab372be2f",
+  "status": 200,
+  "bytes": 5135,
+  "sha256": "982210a35a189b99d7284681f55ef0e399fb671f48a1a50bb8d2a490382d7a48",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/718a78bda31c66610dc2da3ab372be2f",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/8b3c27da60e250c290e6f7e47ed5ad5b": {
+  "file": "kcna.kp_en_article_detail_8b3c27da60e250c290e6f7e47ed5ad5b",
+  "status": 200,
+  "bytes": 6600,
+  "sha256": "3b4493bbb4713a2fe4f9c73b5e6c8b6cc33ff45235b08342f4571f9f8d7b2ef6",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/8b3c27da60e250c290e6f7e47ed5ad5b",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/7637a5365c6c205cf924fcefa81ed237": {
+  "file": "kcna.kp_en_article_detail_7637a5365c6c205cf924fcefa81ed237",
+  "status": 200,
+  "bytes": 7680,
+  "sha256": "d7e6b605ac1ed6d082fce339a5b0d98258171e63ec5ddf847909184388edd05c",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/7637a5365c6c205cf924fcefa81ed237",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/43471f3e8d3913afbf81811967e5fbdf": {
+  "file": "kcna.kp_en_article_detail_43471f3e8d3913afbf81811967e5fbdf",
+  "status": 200,
+  "bytes": 5920,
+  "sha256": "5b5d19851bebaf0fb526d35fb5f0aec8dae64b2fd4dcc7fa98a2610ab726914b",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/43471f3e8d3913afbf81811967e5fbdf",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/107be162f396a78038471465d23bc799": {
+  "file": "kcna.kp_en_article_detail_107be162f396a78038471465d23bc799",
+  "status": 200,
+  "bytes": 14227,
+  "sha256": "6c69523732ff62f1f9553a5996c41992551709166f37c4fe6b3730d093ca1d13",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/107be162f396a78038471465d23bc799",
+  "fetched_utc": "2026-12-16T09:25Z"
+ },
+ "http://kcna.kp/en/article/detail/9a1147f85ed12f40c0fb4f275f21c417": {
+  "file": "kcna.kp_en_article_detail_9a1147f85ed12f40c0fb4f275f21c417",
+  "status": 200,
+  "bytes": 8956,
+  "sha256": "42a9f20973e007f9a9c2bbb844c9d1659aaf13d357b848454204302286c751cc",
+  "content_type": "text/html;charset=UTF-8",
+  "final_url": "http://kcna.kp/en/article/detail/9a1147f85ed12f40c0fb4f275f21c417",
+  "fetched_utc": "2026-12-16T09:25Z"
+ }
+}
