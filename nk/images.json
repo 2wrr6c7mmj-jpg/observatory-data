@@ -1,0 +1,902 @@
+[
+ {
+  "target": "scud-c",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2016/07/07-20/2016-0720-001.html",
+  "image_url": null,
+  "published": "2016-07-20",
+  "caption": "朝鮮中央通信「김정은위원장 전략군 화성포병부대들의 탄도로케트발사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2016/07/07-20/2016-07-20.html"
+ },
+ {
+  "target": "nodong",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2016/07/07-20/2016-0720-001.html",
+  "image_url": null,
+  "published": "2016-07-20",
+  "caption": "朝鮮中央通信「김정은위원장 전략군 화성포병부대들의 탄도로케트발사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2016/07/07-20/2016-07-20.html"
+ },
+ {
+  "target": "er-scud",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2016/09/09-06/2016-0906-001.html",
+  "image_url": null,
+  "published": "2016-09-06",
+  "caption": "朝鮮中央通信「김정은위원장 전략군 화성포병부대 탄도로케트발사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2016/09/09-06/2016-09-06.html"
+ },
+ {
+  "target": "er-scud",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/03/03-07/2017-0307-001.html",
+  "image_url": null,
+  "published": "2017-03-07",
+  "caption": "朝鮮中央通信「김정은위원장 전략군 화성포병부대들의 탄도로케트발사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/03/03-07/2017-03-07.html"
+ },
+ {
+  "target": "scud-c-marv",
+  "target_kind": "missile",
+  "page_url": "http://kcna.co.jp/item/2017/201705/news30/20170530-01ee.html",
+  "image_url": null,
+  "published": "2017-05-30",
+  "caption": "朝鮮中央通信「Kim Jong Un Guides Ballistic Rocket Test-Fire through Precision Control Guidance System」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/KN-18"
+ },
+ {
+  "target": "kn-02",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2014/06/06-27/2014-0627-001.html",
+  "image_url": null,
+  "published": "2014-06-27",
+  "caption": "朝鮮中央通信「김정은제1비서 새로 개발한 전술유도탄시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2014/06/06-27/2014-06-27.html"
+ },
+ {
+  "target": "kn-02",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2014/08/08-15/2014-0815-006.html",
+  "image_url": null,
+  "published": "2014-08-15",
+  "caption": "朝鮮中央通信「김정은제1비서 전술로케트탄시험발사를 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2014/08/08-15/2014-08-15.html"
+ },
+ {
+  "target": "musudan",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2016/06/06-23/2016-0623-013.html",
+  "image_url": null,
+  "published": "2016-06-23",
+  "caption": "朝鮮中央通信「김정은위원장 중장거리탄도로케트 《화성-10》시험발사를 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2016/06/06-23/2016-06-23.html"
+ },
+ {
+  "target": "hwasong-12",
+  "target_kind": "missile",
+  "page_url": "http://kcna.co.jp/item/2017/201705/news15/20170515-01ee.html",
+  "image_url": null,
+  "published": "2017-05-15",
+  "caption": "朝鮮中央通信「Kim Jong Un Guides Test-Fire of New Rocket」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-12"
+ },
+ {
+  "target": "hwasong-12",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/08/08-30/2017-0830-001.html",
+  "image_url": null,
+  "published": "2017-08-30",
+  "caption": "朝鮮中央通信「김정은위원장 중장거리전략탄도로케트발사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/08/08-30/2017-08-30.html"
+ },
+ {
+  "target": "hwasong-12",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/01/01-31/2022-0131-001.html",
+  "image_url": null,
+  "published": "2022-01-31",
+  "caption": "朝鮮中央通信「지상대지상중장거리탄도미싸일 《화성-12》형 검수사격시험」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/01/01-31/2022-01-31.html"
+ },
+ {
+  "target": "hwasong-12a",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/01/01-06/2022-0106-012.html",
+  "image_url": null,
+  "published": "2022-01-06",
+  "caption": "朝鮮中央通信「국방과학원 극초음속미싸일시험발사」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/01/01-06/2022-01-06.html"
+ },
+ {
+  "target": "hwasong-12a",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/01/01-12/2022-0112-001.html",
+  "image_url": null,
+  "published": "2022-01-12",
+  "caption": "朝鮮中央通信「극초음속미싸일시험발사 련속성공-김정은총비서 참관」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/01/01-12/2022-01-12.html"
+ },
+ {
+  "target": "hwasong-12a",
+  "target_kind": "missile",
+  "page_url": "http://rodong.rep.kp/en/index.php?strPageID=SF01_02_01&newsID=2022-01-06-0001",
+  "image_url": null,
+  "published": "2022-01-06",
+  "caption": "労働新聞「（題は未確認）」。URL の符号の日付と発射日だけで対応を推定、本文は届かず確かめていない",
+  "found_via": "WebSearch（kcna.kp・rodong.rep.kp に絞った検索、2026-12-16）"
+ },
+ {
+  "target": "hwasong-12b",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2021/09/09-29/2021-0929-005.html",
+  "image_url": null,
+  "published": "2021-09-29",
+  "caption": "朝鮮中央通信「국방과학원 새로 개발한 극초음속미싸일 《화성-8》형시험발사」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2021/09/09-29/2021-09-29.html"
+ },
+ {
+  "target": "new-irbm-2022",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/10/10-10/2022-1010-001.html",
+  "image_url": null,
+  "published": "2022-10-10",
+  "caption": "朝鮮中央通信「김정은총비서 조선인민군 전술핵운용부대들의 군사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/10/10-10/2022-10-10.html"
+ },
+ {
+  "target": "hwasong-14",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/07/07-05/2017-0705-001.html",
+  "image_url": null,
+  "published": "2017-07-05",
+  "caption": "朝鮮中央通信「김정은위원장 대륙간탄도로케트 《화성-14》형 시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/07/07-05/2017-07-05.html"
+ },
+ {
+  "target": "hwasong-14",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/07/07-29/2017-0729-004.html",
+  "image_url": null,
+  "published": "2017-07-29",
+  "caption": "朝鮮中央通信「김정은위원장 대륙간탄도로케트 《화성-14》형 2차시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/07/07-29/2017-07-29.html"
+ },
+ {
+  "target": "hwasong-15",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/11/11-29/2017-1129-014.html",
+  "image_url": null,
+  "published": "2017-11-29",
+  "caption": "朝鮮中央通信「김정은위원장 대륙간탄도로케트《화성-15》형시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/11/11-29/2017-11-29.html"
+ },
+ {
+  "target": "hwasong-15",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/02/02-19/2023-0219-001.html",
+  "image_url": null,
+  "published": "2023-02-19",
+  "caption": "朝鮮中央通信「대륙간탄도미싸일 《화성포-15》형 발사훈련」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/02/02-19/2023-02-19.html"
+ },
+ {
+  "target": "hwasong-16a",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.kp/en/article/q/611dc19a40250ea986556d681e327fae.kcmsf",
+  "image_url": null,
+  "published": "2024-01-15",
+  "caption": "朝鮮中央通信「Hypersonic Missile Test-fire Conducted in DPRK」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-16A"
+ },
+ {
+  "target": "hwasong-16a",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/01/01-15/2024-0115-001.html",
+  "image_url": null,
+  "published": "2024-01-15",
+  "caption": "朝鮮中央通信「극초음속미싸일시험발사」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/01/01-15/2024-01-15.html"
+ },
+ {
+  "target": "hwasong-16b",
+  "target_kind": "missile",
+  "page_url": "http://www.rodong.rep.kp/en/index.php?OEAyMDI0LTA0LTAzLTAwMUAxQEBAMUAyMTc=",
+  "image_url": null,
+  "published": "2024-04-03",
+  "caption": "労働新聞「DPRK Missile Administration Succeeds in Test-fire of New-type Intermediate-range Hypersonic Missile」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-16B"
+ },
+ {
+  "target": "hwasong-16b",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/04/04-03/2024-0403-001.html",
+  "image_url": null,
+  "published": "2024-04-03",
+  "caption": "朝鮮中央通信「김정은총비서 신형극초음속미싸일시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/04/04-03/2024-04-03.html"
+ },
+ {
+  "target": "hwasong-16b",
+  "target_kind": "missile",
+  "page_url": "http://www.rodong.rep.kp/en/index.php?OEAyMDI1LTAxLTA3LTAwMUAxQEBAMUA1OQ==",
+  "image_url": null,
+  "published": "2025-01-07",
+  "caption": "労働新聞「（題は未確認、2025-01-06 の発射の記事とみられる）」。URL の符号の日付と発射日だけで対応を推定、本文は届かず確かめていない",
+  "found_via": "WebSearch（kcna.kp・rodong.rep.kp に絞った検索、2026-12-16）"
+ },
+ {
+  "target": "hwasong-17",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/03/03-25/2022-0325-002.html",
+  "image_url": null,
+  "published": "2022-03-25",
+  "caption": "朝鮮中央通信「김정은총비서 신형대륙간탄도미싸일 《화성포-17》형시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/03/03-25/2022-03-25.html"
+ },
+ {
+  "target": "hwasong-17",
+  "target_kind": "missile",
+  "page_url": "http://rodong.rep.kp/en/index.php?MTJAMjAyMi0xMS0xOS1IMDA2QDE1QDFAQDBAMQ==",
+  "image_url": null,
+  "published": "2022-11-19",
+  "caption": "労働新聞「WPK Solemnly Declares Its Immutable Will to React to Enemy's Nuke and Full-frontal Confrontation in Kind」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-17"
+ },
+ {
+  "target": "hwasong-17",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.kp/en/article/q/e6a5ad1eb4cf499d76874d5eb90e8258.kcmsf",
+  "image_url": null,
+  "published": "2023-03-17",
+  "caption": "朝鮮中央通信「Demonstration of Toughest Response Posture of DPRK's Strategic Forces」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-17"
+ },
+ {
+  "target": "hwasong-18",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/04/04-14/2023-0414-001.html",
+  "image_url": null,
+  "published": "2023-04-14",
+  "caption": "朝鮮中央通信「신형대륙간탄도미싸일 《화성포-18》형 시험발사-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/04/04-14/2023-04-14.html"
+ },
+ {
+  "target": "hwasong-18",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/07/07-13/2023-0713-001.html",
+  "image_url": null,
+  "published": "2023-07-13",
+  "caption": "朝鮮中央通信「신형대륙간탄도미싸일 《화성포-18》형시험발사-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/07/07-13/2023-07-13.html"
+ },
+ {
+  "target": "hwasong-18",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/12/12-19/2023-1219-001.html",
+  "image_url": null,
+  "published": "2023-12-19",
+  "caption": "朝鮮中央通信「대륙간탄도미싸일《화성포-18》형발사훈련-김정은총비서 참관」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/12/12-19/2023-12-19.html"
+ },
+ {
+  "target": "hwasong-19",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/11/11-01/2024-1101-001.html",
+  "image_url": null,
+  "published": "2024-11-01",
+  "caption": "朝鮮中央通信「최신형대륙간탄도미싸일《화성포-19》형 시험발사-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/11/11-01/2024-11-01.html"
+ },
+ {
+  "target": "hwasong-19",
+  "target_kind": "missile",
+  "page_url": "http://rodong.rep.kp/en/index.php?OEAyMDI0LTExLTAxLTAwMUAxQEBAMUA5Mg==",
+  "image_url": null,
+  "published": "2024-11-01",
+  "caption": "労働新聞「（題は未確認、2024-10-31 の発射の記事とみられる）」。URL の符号の日付と発射日だけで対応を推定、本文は届かず確かめていない",
+  "found_via": "WebSearch（kcna.kp・rodong.rep.kp に絞った検索、2026-12-16）"
+ },
+ {
+  "target": "hwasong-19",
+  "target_kind": "missile",
+  "page_url": null,
+  "image_url": "http://kcna.kp/siteFiles/photo/202411/PIC0085398.jpg",
+  "published": "2024-11",
+  "caption": "朝鮮中央通信の写真。武装装備展示会「国防発展-2024」に置かれた火星19（Wikipedia の説明による）。載っている記事の URL は分からない",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-19"
+ },
+ {
+  "target": "hwasong-20",
+  "target_kind": "missile",
+  "page_url": "http://kcna.kp/en/article/detail/c7969eb6cec223010d236cb330fa18b3",
+  "image_url": null,
+  "published": "2025-10-11",
+  "caption": "朝鮮中央通信「Military Parade Marks 80th Founding Anniversary of WPK」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-20"
+ },
+ {
+  "target": "hwasong-20",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2025/10/10-11/2025-1011-001.html",
+  "image_url": null,
+  "published": "2025-10-11",
+  "caption": "朝鮮中央通信「조선로동당창건 80돐경축 열병식-김정은총비서 참가」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2025/10/10-11/2025-10-11.html"
+ },
+ {
+  "target": "hwasong-20",
+  "target_kind": "missile",
+  "page_url": "http://kcna.kp/en/article/detail/c26ceb1182a92a3d0223cbf03b942b23",
+  "image_url": null,
+  "published": "2025-09-09",
+  "caption": "朝鮮中央通信「DPRK Missile Administration Conducts Ground Jet Test of Carbon Fiber Solid-fuel Engine」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-20"
+ },
+ {
+  "target": "pukguksong-1",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2016/04/04-24/2016-0424-015.html",
+  "image_url": null,
+  "published": "2016-04-24",
+  "caption": "朝鮮中央通信「김정은제1비서 전략잠수함 탄도탄수중시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2016/04/04-24/2016-04-24.html"
+ },
+ {
+  "target": "pukguksong-1",
+  "target_kind": "missile",
+  "page_url": "http://kcna.co.jp/item/2016/201608/news25/20160825-01ee.html",
+  "image_url": null,
+  "published": "2016-08-25",
+  "caption": "朝鮮中央通信「Kim Jong Un Guides Strategic Submarine Underwater Ballistic Missile Test-fire」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/Pukguksong-1"
+ },
+ {
+  "target": "pukguksong-2",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/02/02-13/2017-0213-001.html",
+  "image_url": null,
+  "published": "2017-02-13",
+  "caption": "朝鮮中央通信「중장거리탄도탄 《북극성-2》형시험발사-김정은위원장 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/02/02-13/2017-02-13.html"
+ },
+ {
+  "target": "pukguksong-3",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2019/10/10-03/2019-1003-001.html",
+  "image_url": null,
+  "published": "2019-10-03",
+  "caption": "朝鮮中央通信「새형의 잠수함탄도탄 《북극성-3》형 시험발사 성공」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2019/10/10-03/2019-10-03.html"
+ },
+ {
+  "target": "hwasong-11s",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2021/10/10-20/2021-1020-003.html",
+  "image_url": null,
+  "published": "2021-10-20",
+  "caption": "朝鮮中央通信「국방과학원 신형잠수함발사탄도탄 시험발사 성공」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2021/10/10-20/2021-10-20.html"
+ },
+ {
+  "target": "hwasong-11s",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/10/10-10/2022-1010-001.html",
+  "image_url": null,
+  "published": "2022-10-10",
+  "caption": "朝鮮中央通信「김정은총비서 조선인민군 전술핵운용부대들의 군사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/10/10-10/2022-10-10.html"
+ },
+ {
+  "target": "hwasong-11a",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2019/07/07-26/2019-0726-001.html",
+  "image_url": null,
+  "published": "2019-07-26",
+  "caption": "朝鮮中央通信「김정은위원장 신형전술유도무기 위력시위사격을 조직지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2019/07/07-26/2019-07-26.html"
+ },
+ {
+  "target": "hwasong-11a",
+  "target_kind": "missile",
+  "page_url": "http://kcna.co.jp/item/2019/201908/news07/20190807-01ee.html",
+  "image_url": null,
+  "published": "2019-08-07",
+  "caption": "朝鮮中央通信「Supreme Leader Kim Jong Un Watches Demonstration Fire of New-Type Tactical Guided Missiles」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11A"
+ },
+ {
+  "target": "rail-mobile-kn-23",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2021/09/09-16/2021-0916-005.html",
+  "image_url": null,
+  "published": "2021-09-16",
+  "caption": "朝鮮中央通信「박정천비서 철도기동미싸일련대의 검열사격훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2021/09/09-16/2021-09-16.html"
+ },
+ {
+  "target": "rail-mobile-kn-23",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/01/01-15/2022-0115-001.html",
+  "image_url": null,
+  "published": "2022-01-15",
+  "caption": "朝鮮中央通信「평안북도 철도기동미싸일련대 검열사격훈련」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/01/01-15/2022-01-15.html"
+ },
+ {
+  "target": "silo-based-kn-23",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/03/03-20/2023-0320-001.html",
+  "image_url": null,
+  "published": "2023-03-20",
+  "caption": "朝鮮中央通信「핵반격가상종합전술훈련-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/03/03-20/2023-03-20.html"
+ },
+ {
+  "target": "hwasong-11b",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2019/08/08-11/2019-0811-001.html",
+  "image_url": null,
+  "published": "2019-08-11",
+  "caption": "朝鮮中央通信「김정은위원장 새 무기 시험사격 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2019/08/08-11/2019-08-11.html"
+ },
+ {
+  "target": "hwasong-11b",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2020/03/03-22/2020-0322-002.html",
+  "image_url": null,
+  "published": "2020-03-22",
+  "caption": "朝鮮中央通信「김정은위원장 전술유도무기 시범사격 시찰」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2020/03/03-22/2020-03-22.html"
+ },
+ {
+  "target": "hwasong-11b",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/01/01-18/2022-0118-006.html",
+  "image_url": null,
+  "published": "2022-01-18",
+  "caption": "朝鮮中央通信「전술유도탄검수사격시험」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/01/01-18/2022-01-18.html"
+ },
+ {
+  "target": "hwasong-11c",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2021/03/03-26/2021-0326-003.html",
+  "image_url": null,
+  "published": "2021-03-26",
+  "caption": "朝鮮中央通信「국방과학원 신형전술유도탄시험발사 성공」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2021/03/03-26/2021-03-26.html"
+ },
+ {
+  "target": "hwasong-11c",
+  "target_kind": "missile",
+  "page_url": "http://kcna.kp/en/article/detail/718a78bda31c66610dc2da3ab372be2f",
+  "image_url": null,
+  "published": "2026-10-13",
+  "caption": "朝鮮中央通信「DPRK Missile Administration Test-fires Tactical Ballistic Missile for Confirming Technical Upgrading of Important Core E…」（題は Wikipedia の引用で途中まで）",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11C"
+ },
+ {
+  "target": "hwasong-11-da-45",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/07/07-02/2024-0702-011.html",
+  "image_url": null,
+  "published": "2024-07-02",
+  "caption": "朝鮮中央通信「조선미싸일총국 신형전술탄도미싸일시험발사 성공」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/07/07-02/2024-07-02.html"
+ },
+ {
+  "target": "hwasong-11-da-45",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/09/09-19/2024-0919-001.html",
+  "image_url": null,
+  "published": "2024-09-19",
+  "caption": "朝鮮中央通信「신형탄도미싸일과 개량형순항미싸일 시험발사-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/09/09-19/2024-09-19.html"
+ },
+ {
+  "target": "hwasong-11d",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/04/04-17/2022-0417-001.html",
+  "image_url": null,
+  "published": "2022-04-17",
+  "caption": "朝鮮中央通信「김정은총비서 신형전술유도무기시험발사 참관」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/04/04-17/2022-04-17.html"
+ },
+ {
+  "target": "hwasong-11d",
+  "target_kind": "missile",
+  "page_url": "http://kcna.kp/en/article/detail/8b3c27da60e250c290e6f7e47ed5ad5b",
+  "image_url": null,
+  "published": "2026-04-20",
+  "caption": "朝鮮中央通信「DPRK Missile Administration Test-fires Tactical Ballistic Missiles」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11D"
+ },
+ {
+  "target": "hwasong-11e",
+  "target_kind": "missile",
+  "page_url": "http://kcna.kp/en/article/detail/7637a5365c6c205cf924fcefa81ed237",
+  "image_url": null,
+  "published": "2026-01-05",
+  "caption": "朝鮮中央通信「Hypersonic Missile Launching Drill Conducted in DPRK」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11E"
+ },
+ {
+  "target": "hwasong-11e",
+  "target_kind": "missile",
+  "page_url": "http://kcna.kp/en/article/detail/43471f3e8d3913afbf81811967e5fbdf",
+  "image_url": null,
+  "published": "2026-09-22",
+  "caption": "朝鮮中央通信「DPRK Missile Administration Tests New, Important Combat Weapon System」（火星11マ-1）",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11E"
+ },
+ {
+  "target": "hwasong-11e",
+  "target_kind": "missile",
+  "page_url": "http://kcna.kp/en/article/detail/107be162f396a78038471465d23bc799",
+  "image_url": null,
+  "published": "2025-10-05",
+  "caption": "朝鮮中央通信「Military Hardware Exhibition Defence Development-2025 Opens」（展示会の模型）",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11E"
+ },
+ {
+  "target": "kn-25",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2019/08/08-03/2019-0803-001.html",
+  "image_url": null,
+  "published": "2019-08-03",
+  "caption": "朝鮮中央通信「김정은위원장 신형대구경조종방사포시험사격 또다시 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2019/08/08-03/2019-08-03.html"
+ },
+ {
+  "target": "kn-25",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/05/05-31/2024-0531-001.html",
+  "image_url": null,
+  "published": "2024-05-31",
+  "caption": "朝鮮中央通信「600㎜초대형방사포병구분대 위력시위사격-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/05/05-31/2024-05-31.html"
+ },
+ {
+  "target": "kn-25",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2020/03/03-30/2020-0300-002.html",
+  "image_url": null,
+  "published": "2020-03-30",
+  "caption": "朝鮮中央通信「국방과학원 초대형방사포 시 험사격」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2020/03/03-30/2020-03-30.html"
+ },
+ {
+  "target": "unha",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2009/04/04-05/2009-0405-007.html",
+  "image_url": null,
+  "published": "2009-04-05",
+  "caption": "朝鮮中央通信「인공지구위성《광명성2호》를 성과적으로 발사」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2009/04/04-05/2009-04-05.html"
+ },
+ {
+  "target": "unha-3",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2012/12/12-12/2012-1212-012.html",
+  "image_url": null,
+  "published": "2012-12-12",
+  "caption": "朝鮮中央通信「조선중앙통신사 보도 《광명성-3》호 2호기를 성과적으로 발사」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2012/12/12-12/2012-12-12.html"
+ },
+ {
+  "target": "unha-3",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2016/02/02-07/2016-0207-013.html",
+  "image_url": null,
+  "published": "2016-02-07",
+  "caption": "朝鮮中央通信「조선국가우주개발국 지구관측위성 《광명성-4》호 발사,완전성공」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2016/02/02-07/2016-02-07.html"
+ },
+ {
+  "target": "chollima-1",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/05/05-31/2023-0531-012.html",
+  "image_url": null,
+  "published": "2023-05-31",
+  "caption": "朝鮮中央通信「조선중앙통신사 보도 군사정찰위성발사시 사고 발생」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/05/05-31/2023-05-31.html"
+ },
+ {
+  "target": "chollima-1",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/11/11-22/2023-1122-002.html",
+  "image_url": null,
+  "published": "2023-11-22",
+  "caption": "朝鮮中央通信「정찰위성 성공적으로 발사-김정은총비서 참관」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/11/11-22/2023-11-22.html"
+ },
+ {
+  "target": "new-slv-2024",
+  "target_kind": "missile",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/05/05-27/2024-0527-012.html",
+  "image_url": null,
+  "published": "2024-05-27",
+  "caption": "朝鮮中央通信「조선중앙통신사 보도 군사정찰위성발사시 사고발생」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/05/05-27/2024-05-27.html"
+ },
+ {
+  "target": "tel-11axle",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2020/10/10-10/2020-1010-007.html",
+  "image_url": null,
+  "published": "2020-10-10",
+  "caption": "朝鮮中央通信「조선로동당창건 75돐경축 열병식-김정은위원장 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2020/10/10-10/2020-10-10.html"
+ },
+ {
+  "target": "tel-11axle",
+  "target_kind": "launcher",
+  "page_url": "http://kcna.co.jp/item/2022/202211/news27/20221127-04ee.html",
+  "image_url": null,
+  "published": "2022-11-27",
+  "caption": "朝鮮中央通信「Title of DPRK Hero Awarded to New-type ICBM Hwasongpho-17 Launching Vehicle」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-17"
+ },
+ {
+  "target": "tel-9axle-hs18",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/02/02-09/2023-0209-007.html",
+  "image_url": null,
+  "published": "2023-02-09",
+  "caption": "朝鮮中央通信「조선인민군창건 75돐경축 열병식-김정은총비서 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/02/02-09/2023-02-09.html"
+ },
+ {
+  "target": "tel-9axle-hs18",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/04/04-14/2023-0414-001.html",
+  "image_url": null,
+  "published": "2023-04-14",
+  "caption": "朝鮮中央通信「신형대륙간탄도미싸일 《화성포-18》형 시험발사-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/04/04-14/2023-04-14.html"
+ },
+ {
+  "target": "tel-9axle-hs15",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/11/11-29/2017-1129-014.html",
+  "image_url": null,
+  "published": "2017-11-29",
+  "caption": "朝鮮中央通信「김정은위원장 대륙간탄도로케트《화성-15》형시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/11/11-29/2017-11-29.html"
+ },
+ {
+  "target": "tel-7axle",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/04/04-03/2024-0403-001.html",
+  "image_url": null,
+  "published": "2024-04-03",
+  "caption": "朝鮮中央通信「김정은총비서 신형극초음속미싸일시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/04/04-03/2024-04-03.html"
+ },
+ {
+  "target": "tel-6axle-hs12",
+  "target_kind": "launcher",
+  "page_url": "http://kcna.co.jp/item/2017/201705/news15/20170515-01ee.html",
+  "image_url": null,
+  "published": "2017-05-15",
+  "caption": "朝鮮中央通信「Kim Jong Un Guides Test-Fire of New Rocket」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-12"
+ },
+ {
+  "target": "platform-detachable",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/07/07-05/2017-0705-001.html",
+  "image_url": null,
+  "published": "2017-07-05",
+  "caption": "朝鮮中央通信「김정은위원장 대륙간탄도로케트 《화성-14》형 시험발사 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/07/07-05/2017-07-05.html"
+ },
+ {
+  "target": "tel-musudan",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2016/06/06-23/2016-0623-013.html",
+  "image_url": null,
+  "published": "2016-06-23",
+  "caption": "朝鮮中央通信「김정은위원장 중장거리탄도로케트 《화성-10》시험발사를 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2016/06/06-23/2016-06-23.html"
+ },
+ {
+  "target": "tel-tracked-pk2",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2017/02/02-13/2017-0213-001.html",
+  "image_url": null,
+  "published": "2017-02-13",
+  "caption": "朝鮮中央通信「중장거리탄도탄 《북극성-2》형시험발사-김정은위원장 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2017/02/02-13/2017-02-13.html"
+ },
+ {
+  "target": "tel-tracked-kn18",
+  "target_kind": "launcher",
+  "page_url": "http://kcna.co.jp/item/2017/201705/news30/20170530-01ee.html",
+  "image_url": null,
+  "published": "2017-05-30",
+  "caption": "朝鮮中央通信「Kim Jong Un Guides Ballistic Rocket Test-Fire through Precision Control Guidance System」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/KN-18"
+ },
+ {
+  "target": "tel-kn23-wheeled",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2019/07/07-26/2019-0726-001.html",
+  "image_url": null,
+  "published": "2019-07-26",
+  "caption": "朝鮮中央通信「김정은위원장 신형전술유도무기 위력시위사격을 조직지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2019/07/07-26/2019-07-26.html"
+ },
+ {
+  "target": "tel-kn24-tracked",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2019/08/08-11/2019-0811-001.html",
+  "image_url": null,
+  "published": "2019-08-11",
+  "caption": "朝鮮中央通信「김정은위원장 새 무기 시험사격 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2019/08/08-11/2019-08-11.html"
+ },
+ {
+  "target": "tel-hs11c-5axle",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/04/04-26/2022-0426-001.html",
+  "image_url": null,
+  "published": "2022-04-26",
+  "caption": "朝鮮中央通信「조선인민혁명군창건 90돐경축 열병식-김정은총비서 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/04/04-26/2022-04-26.html"
+ },
+ {
+  "target": "tel-hs11d-3axle",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2024/08/08-05/2024-0805-002.html",
+  "image_url": null,
+  "published": "2024-08-05",
+  "caption": "朝鮮中央通信「신형전술탄도미싸일무기체계 인계인수기념식-김정은총비서 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2024/08/08-05/2024-08-05.html"
+ },
+ {
+  "target": "tel-hs11d-light",
+  "target_kind": "launcher",
+  "page_url": "http://kcna.kp/en/article/detail/9a1147f85ed12f40c0fb4f275f21c417",
+  "image_url": null,
+  "published": "2026-05-27",
+  "caption": "朝鮮中央通信「Defence Science Research Institutions of DPRK Conduct Tests of Major Weapons」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11D"
+ },
+ {
+  "target": "tel-hs11e-5axle",
+  "target_kind": "launcher",
+  "page_url": "http://kcna.kp/en/article/detail/c7969eb6cec223010d236cb330fa18b3",
+  "image_url": null,
+  "published": "2025-10-11",
+  "caption": "朝鮮中央通信「Military Parade Marks 80th Founding Anniversary of WPK」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-20"
+ },
+ {
+  "target": "tel-hs11e-6axle",
+  "target_kind": "launcher",
+  "page_url": "http://kcna.kp/en/article/detail/43471f3e8d3913afbf81811967e5fbdf",
+  "image_url": null,
+  "published": "2026-09-22",
+  "caption": "朝鮮中央通信「DPRK Missile Administration Tests New, Important Combat Weapon System」",
+  "found_via": "https://en.wikipedia.org/wiki/Hwasong-11E"
+ },
+ {
+  "target": "mrl-kn25-wheeled4",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/01/01-01/2023-0101-019.html",
+  "image_url": null,
+  "published": "2023-01-01",
+  "caption": "朝鮮中央通信「600㎜초대형방사포증정식-김정은총비서 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/01/01-01/2023-01-01.html"
+ },
+ {
+  "target": "mrl-kn25-tracked6",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/01/01-01/2023-0101-019.html",
+  "image_url": null,
+  "published": "2023-01-01",
+  "caption": "朝鮮中央通信「600㎜초대형방사포증정식-김정은총비서 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/01/01-01/2023-01-01.html"
+ },
+ {
+  "target": "mrl-kn25-wheeled6",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/01/01-01/2023-0101-019.html",
+  "image_url": null,
+  "published": "2023-01-01",
+  "caption": "朝鮮中央通信「600㎜초대형방사포증정식-김정은총비서 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/01/01-01/2023-01-01.html"
+ },
+ {
+  "target": "rail-car",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2021/09/09-16/2021-0916-005.html",
+  "image_url": null,
+  "published": "2021-09-16",
+  "caption": "朝鮮中央通信「박정천비서 철도기동미싸일련대의 검열사격훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2021/09/09-16/2021-09-16.html"
+ },
+ {
+  "target": "rail-car",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/01/01-15/2022-0115-001.html",
+  "image_url": null,
+  "published": "2022-01-15",
+  "caption": "朝鮮中央通信「평안북도 철도기동미싸일련대 검열사격훈련」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/01/01-15/2022-01-15.html"
+ },
+ {
+  "target": "silo",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/03/03-20/2023-0320-001.html",
+  "image_url": null,
+  "published": "2023-03-20",
+  "caption": "朝鮮中央通信「핵반격가상종합전술훈련-김정은총비서 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/03/03-20/2023-03-20.html"
+ },
+ {
+  "target": "sub-gorae",
+  "target_kind": "launcher",
+  "page_url": "http://kcna.co.jp/item/2016/201608/news25/20160825-01ee.html",
+  "image_url": null,
+  "published": "2016-08-25",
+  "caption": "朝鮮中央通信「Kim Jong Un Guides Strategic Submarine Underwater Ballistic Missile Test-fire」（朝鮮通信社の英文の写し、本文のみ）",
+  "found_via": "https://en.wikipedia.org/wiki/Pukguksong-1"
+ },
+ {
+  "target": "sub-824-yongung",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2021/10/10-20/2021-1020-003.html",
+  "image_url": null,
+  "published": "2021-10-20",
+  "caption": "朝鮮中央通信「국방과학원 신형잠수함발사탄도탄 시험발사 성공」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2021/10/10-20/2021-10-20.html"
+ },
+ {
+  "target": "sub-hero-kim-kun-ok",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/09/09-08/2023-0908-001.html",
+  "image_url": null,
+  "published": "2023-09-08",
+  "caption": "朝鮮中央通信「새로 건조한 잠수함 진수식-김정은총비서 참석」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/09/09-08/2023-09-08.html"
+ },
+ {
+  "target": "underwater-silo",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2022/10/10-10/2022-1010-001.html",
+  "image_url": null,
+  "published": "2022-10-10",
+  "caption": "朝鮮中央通信「김정은총비서 조선인민군 전술핵운용부대들의 군사훈련 지도」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2022/10/10-10/2022-10-10.html"
+ },
+ {
+  "target": "barge-test",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2019/10/10-03/2019-1003-001.html",
+  "image_url": null,
+  "published": "2019-10-03",
+  "caption": "朝鮮中央通信「새형의 잠수함탄도탄 《북극성-3》형 시험발사 성공」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2019/10/10-03/2019-10-03.html"
+ },
+ {
+  "target": "pad-sohae",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2023/11/11-22/2023-1122-002.html",
+  "image_url": null,
+  "published": "2023-11-22",
+  "caption": "朝鮮中央通信「정찰위성 성공적으로 발사-김정은총비서 참관」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2023/11/11-22/2023-11-22.html"
+ },
+ {
+  "target": "pad-tonghae",
+  "target_kind": "launcher",
+  "page_url": "http://www.kcna.co.jp/calendar/2009/04/04-05/2009-0405-010.html",
+  "image_url": null,
+  "published": "2009-04-05",
+  "caption": "朝鮮中央通信「김정일총비서 《광명성２호》발사과정을 관찰」（朝鮮通信社の写し、本文のみ。写真は朝鮮中央通信・労働新聞の同じ日の記事にある）",
+  "found_via": "http://www.kcna.co.jp/calendar/2009/04/04-05/2009-04-05.html"
+ }
+]

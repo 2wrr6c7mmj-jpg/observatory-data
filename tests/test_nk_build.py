@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from nk import build as B
+from nk import specs as SP
 from nk.schema import validate_event, validate_launch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,6 +122,13 @@ class TestPublished(unittest.TestCase):
         for e in events:
             self.assertIn(e["source"], ("mod", "cns"))
 
+    def test_specs_published(self):
+        d = ROOT / "docs" / "data" / "nk"
+        doc = json.loads((d / "specs.json").read_text(encoding="utf-8"))
+        self.assertEqual(SP.validate(doc, doc["images"]), [])
+        st = json.loads((d / "status.json").read_text(encoding="utf-8"))["estimates"]
+        self.assertEqual(sum(st["range_km_by_rule"].values()), st["range_km"])
+
 
 def row(missile="kn-25", rng=None, apo=None, irregular=None, outcome=None, kind="ballistic", direction=None, bearing=None):
     return {"missile": {"key": missile, "id_basis": "cns"}, "kind": kind, "outcome": outcome, "irregular": irregular,
@@ -169,6 +177,42 @@ class TestEstimate(unittest.TestCase):
         x = row(rng=300, direction="北東方向")
         B.estimate(x, self.rules())
         self.assertEqual(x["bearing_deg"], {"v": 45, "basis": "provisional"})
+
+    def spec_rules(self, **m):
+        specs = {"missiles": [dict({"key": "kn-02", "range_km": {"min": 120, "max": 170}, "range_flown_km": None}, **m)]}
+        return B.estimate_rules([row(rng=r, apo=a) for r, a in ((350, 90), (400, 100), (300, 75))], specs)
+
+    def test_order_median_then_spec_then_apogee(self):
+        rules = self.spec_rules()
+        x = row(bearing=90)  # kn-25：実績の中央値が先
+        self.assertEqual(B.estimate(x, rules), "missile_median")
+        y = row(missile="kn-02", apo=100, bearing=90)
+        y["impact"]["area_text"] = "日本海"
+        self.assertEqual(B.estimate(y, rules), "spec_low")
+        self.assertEqual(y["range_km"], {"v": 120, "basis": "provisional", "qual": "諸元の射程（範囲の小さい側、nk/specs.json）"})
+        B.add_impact(y)
+        self.assertEqual(y["impact"]["basis"], "provisional")
+        z = row(missile="new", apo=100, bearing=90)
+        self.assertEqual(B.estimate(z, rules), "apogee_ratio")
+
+    def test_spec_flown_value_first(self):
+        y = row(missile="kn-02", bearing=90)
+        y["impact"]["area_text"] = "日本海"
+        self.assertEqual(B.estimate(y, self.spec_rules(range_flown_km=150)), "spec_flown")
+        self.assertEqual(y["range_km"]["v"], 150)
+
+    def test_spec_needs_landing_area(self):
+        y = row(missile="kn-02", apo=40, bearing=90)
+        self.assertEqual(B.estimate(y, self.spec_rules()), "apogee_ratio")
+        w = row(missile="kn-02", bearing=90)
+        self.assertIsNone(B.estimate(w, self.spec_rules()))
+        self.assertIsNone(w["range_km"]["v"])
+
+    def test_spec_not_for_failure(self):
+        y = row(missile="kn-02", outcome="failure", bearing=90)
+        y["impact"]["area_text"] = "日本海"
+        self.assertIsNone(B.estimate(y, self.spec_rules()))
+        self.assertIsNone(y["range_km"]["v"])
 
     def test_published_values_untouched(self):
         x = row(rng=300, apo=60, bearing=80)
