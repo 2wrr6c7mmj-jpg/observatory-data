@@ -81,6 +81,63 @@ class CollectorParseTest(unittest.TestCase):
         m = ew2.feed_matches({'records': [{'title': '解放军福建民兵演练', 'publishedAt': ms, 'url': 'q'}]})
         self.assertEqual([i['url'] for i in m['mobilization']], ['q'])
 
+    # 2026-11-24〜12-15 に海底ケーブルとして数えた 6 件の見出し：どれも保護の方針の発言や論壇で、障害の報道ではない
+    CABLE_POLICY = [
+        'From fridges to cyber-attacks, Russia is escalating its hybrid war on Europe. Isn’t it time we really hit back? | Simon Tisdall',
+        '[專題] 選後新局／中共介選目標轉向 不求在地代理人勝選但求分化台灣',
+        '外交部推國情影片 林佳龍：持續與友邦分享經驗與技術',
+        '台美國家韌性峰會 蔡英文籲海巡海軍合作強化海纜保護',
+        'Ex-president urges Taiwan, Japan, US to jointly protect undersea cables',
+        '[政治] 卓榮泰：AI發展機會與風險並存 政府強化數位韌性守護國安',
+    ]
+
+    def test_cables_need_a_damage_word_in_the_headline(self):
+        ms = int(datetime(2026, 12, 14, tzinfo=timezone.utc).timestamp() * 1000)
+        summary = 'Taiwan undersea cable to Matsu was cut in 2023; China'   # the background a policy story carries
+        policy = [(t, summary, 'p%d' % n) for n, t in enumerate(self.CABLE_POLICY)] + [
+            ('政府不斷強化海纜保護 台灣', '', 'q1'),                          # 不斷 (constantly) is not a cut
+            ('防範中國切斷海纜 立院三讀修法', '', 'q2'),
+            ('蓄意切斷台灣海纜最重判7年', '', 'q3'),
+            ('Taiwan passes penalties for damaging undersea cables', '', 'q4'),
+            ('What happens if China severs Taiwan’s undersea cables?', '', 'q5'),
+            ('海纜若遭切斷 台灣如何維持通訊', '', 'q7'),
+            ('Taiwan must prepare for undersea cable cuts in a blockade', '', 'q8'),
+            ('澎湖海纜中斷演練 中華電信', '', 'q6'),
+        ]
+        reports = [
+            ('台馬2號海纜斷裂 馬祖網路中斷', '', 'r1'),
+            ('Chinese-crewed ship suspected of damaging Taiwan undersea cable', '', 'r2'),
+            ('澎湖海纜受損 中華電信啟動備援', '', 'r3'),
+            ('Matsu internet outage after subsea cable severed', '', 'r4'),
+            ('台澎3號海纜斷了', '', 'r5'),
+            ('馬祖2條海纜全斷', '', 'r6'),
+            ('貨輪船錨勾斷台馬海纜', '', 'r7'),
+            # in a PLA drill, or with how long the repair takes: the reports an early warning wants most
+            ('共軍演習期間 台馬海纜又斷', '', 'r8'),
+            ('Taiwan undersea cable cut during Chinese military drills', '', 'r9'),
+            ('Matsu undersea cable severed amid PLA exercise', '', 'r10'),
+            ('Matsu internet outage could last weeks after undersea cable cut', '', 'r11'),
+            ('Repairs to severed Taiwan undersea cable would take a month', '', 'r12'),
+            ('台澎海纜斷裂 中華電信：備援保護機制已啟動', '', 'r13'),
+        ]
+        m = ew2.feed_matches({'records': [{'title': t, 'summary': s, 'publishedAt': ms, 'url': u}
+                                          for t, s, u in policy + reports]})
+        self.assertEqual([i['url'] for i in m['cables']], [u for _, _, u in reports])
+        self.assertEqual([i['url'] for i in m['cables_other']], [u for _, _, u in policy])   # kept, not counted
+
+    def test_stored_cable_items_are_sorted_again_by_the_headline(self):
+        counted = {'date': '2026-12-10', 'title': '台馬2號海纜斷裂', 'url': 'k'}
+        moved_in = {'date': '2026-12-12', 'title': '台馬海纜又斷', 'url': 'n'}   # left out by an older rule
+        policy = [{'date': '2026-12-14', 'title': t, 'url': 'x%d' % n} for n, t in enumerate(self.CABLE_POLICY)]
+        doc = {'items': {'cables': policy + [counted], 'cables_other': [moved_in, dict(counted)],
+                         'mobilization': [{'date': '2026-12-01', 'title': '福建民兵演练', 'url': 'm'}]}}
+        self.assertEqual(ew2.sort_cable_items(doc), (6, 1))
+        self.assertEqual([i['url'] for i in doc['items']['cables']], ['k', 'n'])
+        self.assertEqual(sorted(i['url'] for i in doc['items']['cables_other']), sorted(i['url'] for i in policy))
+        self.assertEqual(len(doc['items']['mobilization']), 1)   # the other words are left as they are
+        self.assertEqual(ew2.sort_cable_items(doc), (0, 0))
+        self.assertEqual(ew2.sort_cable_items({'items': {}}), (0, 0))
+
     def test_jodi_names_and_ok(self):
         self.assertTrue(ew2.jodi_url(2026, 2026).endswith('/primaryyear2026.csv'))
         self.assertTrue(ew2.jodi_url(2024, 2026).endswith('/2024.csv'))
