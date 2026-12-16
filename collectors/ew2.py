@@ -340,54 +340,69 @@ CHINA_SIDE = re.compile(r'福建|浙江|广东|廣東|江苏|山东|厦门|廈�
 # 年 2 回のいつもの徴兵・民兵の整組の報道は数えない
 ROUTINE = re.compile(r'征兵工作会议|征兵开始|征兵工作启动|征兵体检|民兵整组|征兵宣传')
 TAIWAN_SIDE = re.compile(r'台湾|台灣|臺灣|國軍|国軍|Taiwan', re.I)
-CABLE_PLACE = re.compile(r'台湾|台灣|臺灣|金门|金門|马祖|馬祖|澎湖|沖縄|中国|中國|Taiwan|Matsu|Kinmen|Penghu|Okinawa|China|Chinese')
-# 海底ケーブルの記事は、見出しに損傷・切断・障害の語があるものだけを数える（2026-12-16、自己改善の提案 40 番）。
-# 語と地名だけで数えていた 11-24〜12-15 の当たり 6 件は、どれも保護の方針の発言や論壇の記事で、
-# 障害 0 件の週に警戒の画面へ 2 点の参考の指標として出た。見出しだけを見るのは、要約に過去の切断事件の
-# 経緯がよく入るため。「斷」「断」の 1 字は 不斷・判斷・壟斷 に当たるので熟語で書く。
+# 台馬・台澎・台金は台湾本島と馬祖・澎湖・金門を結ぶ海纜の呼び名（「台馬2號海纜」）
+CABLE_PLACE = re.compile(r'台湾|台灣|臺灣|金门|金門|马祖|馬祖|澎湖|台馬|台马|台澎|台金|中華電信|沖縄|中国|中國|Taiwan|Matsu|Kinmen|Penghu|Okinawa|China|Chinese')
+# 海底ケーブルの記事は、語と地名に当たったものを全部残す。数えるのは、見出しに損傷・切断・障害の語があり、法案・罰則・
+# 防範・演練など方針や訓練の語の無い記事（items の cables）で、ほかは cables_other に分けて残す。/api/feeds は直近
+# 24 時間しか返さないので、集める段で捨てた記事は取り戻せない。決まりを直したら、報道の一覧を取るたびに両方を
+# 振り分け直す（sort_cable_items）。
+# 2026-12-16（自己改善の提案 40 番）：語と地名だけで数えていた 11-24〜12-15 の当たり 6 件は、どれも保護の方針の発言や
+# 論壇の記事で、障害 0 件の週に警戒の画面へ 2 点の参考の指標として出た。見出しだけを見るのは、要約に過去の切断事件の
+# 経緯がよく入るため。「斷」「断」の 1 字は 不斷・判斷・壟斷 に当たるので、熟語か「纜斷」の形で書く。
 CABLE_DAMAGE = re.compile(
-    r'切斷|切断|中斷|中断|斷裂|断裂|斷線|断线|断線|斷訊|断讯|拖斷|拖断|扯斷|扯断|割斷|割断|斷纜|断缆|'
-    r'受損|受损|損壞|损坏|損毀|损毁|毀損|毁损|損傷|损伤|故障|障害|途絶|不通|'
-    r'\bcut\b|\bcuts\b|\bsever(?:ed|s|ing)?\b|\bdamag(?:ed|es|ing)\b|\bbroken\b|\boutages?\b|'
-    r'\bdisrupt(?:ed|ion|ions)?\b|\bruptured?\b', re.I)
+    r'切斷|切断|中斷|中断|斷裂|断裂|斷線|断线|断線|斷訊|断讯|拖斷|拖断|扯斷|扯断|割斷|割断|勾斷|勾断|'
+    r'[纜缆](?:又|再|全|已|都)?[斷断]|受損|受损|損壞|损坏|損毀|损毁|毀損|毁损|損傷|损伤|破損|故障|障害|途絶|不通|'
+    r'\bcut\b|\bcuts\b|\bcutting\b|\bsever(?:ed|s|ing)?\b|\bdamag(?:ed|es|ing)\b|\bcable damage\b|\bbroken\b|\bbroke\b|'
+    r'\bsnap(?:s|ped)?\b|\boutages?\b|\bdisrupt(?:ed|ion|ions)?\b|\bruptured?\b', re.I)
+CABLE_POLICY = re.compile(
+    r'三讀|三读|修法|法案|草案|立法|條例|条例|判刑|刑責|刑责|刑期|重判|罰|罚|防範|防范|保護|保护|預算|预算|'
+    r'演練|演练|演習|演习|訓練|训练|'
+    r'\bbills?\b|\blaws?\b|\blegislat|\bpenalt|\bpunish|\bprotect|\bbudgets?\b|\bcould\b|\bwould\b|\bdrills?\b|'
+    r'\bexercises?\b', re.I)
 
 
 def cable_report(title) -> bool:
-    """見出しに損傷・切断・障害の語がある（海底ケーブルの記事として数える）。"""
-    return bool(CABLE_DAMAGE.search(title or ''))
+    """見出しに損傷・切断・障害の語があり、方針・訓練の語が無い（海底ケーブルの記事として数える）。"""
+    t = title or ''
+    return bool(CABLE_DAMAGE.search(t)) and not CABLE_POLICY.search(t)
 
 
-def keep_cable_reports(doc: dict) -> int:
-    """保存済みの海底ケーブルの記事を、今の決まり（cable_report）で振り分け直す。外した件数を返す。"""
-    items = (doc.get('items') or {}).get('cables')
-    if not items:
-        return 0
-    kept = [i for i in items if cable_report(i.get('title'))]
-    doc['items']['cables'] = kept
-    return len(items) - len(kept)
+def sort_cable_items(doc: dict) -> tuple[int, int]:
+    """保存済みの海底ケーブルの記事（cables と cables_other）を、今の決まり（cable_report）で振り分け直す。
+    cables から外した件数と、cables に移した件数を返す。"""
+    items = doc.setdefault('items', {})
+    was = {i.get('url') for i in items.get('cables', [])}
+    seen, every = set(), []
+    for i in items.get('cables', []) + items.get('cables_other', []):
+        if i.get('url') not in seen:
+            seen.add(i.get('url'))
+            every.append(i)
+    every.sort(key=lambda i: i['date'])
+    items['cables'] = [i for i in every if cable_report(i.get('title'))]
+    items['cables_other'] = [i for i in every if not cable_report(i.get('title'))]
+    now = {i.get('url') for i in items['cables']}
+    return len(was - now), len(now - was)
 
 
 def feed_matches(feed: dict) -> dict[str, list]:
     out = {k: [] for k in FEED_WORDS}
+    out['cables_other'] = []   # cables の語と地名に当たったが、数えない記事（sort_cable_items）
     for r in feed.get('records', []):
         text = f"{r.get('title') or ''} {r.get('summary') or ''}"
         ts = r.get('publishedAt')
         day = datetime.fromtimestamp(ts / 1000, tz=timezone.utc).date().isoformat() if isinstance(ts, (int, float)) else None
         for k, pat in FEED_WORDS.items():
             if k == 'cables':
-                place = CABLE_PLACE.search(text) and cable_report(r.get('title'))
+                place = CABLE_PLACE.search(text)
             else:
                 place = CHINA_SIDE.search(text) and not TAIWAN_SIDE.search(text) and not ROUTINE.search(text)
             if pat.search(text) and place and day:
-                out[k].append({'date': day, 'title': (r.get('title') or '')[:200], 'url': r.get('url'), 'source': r.get('source')})
+                out[k if k != 'cables' or cable_report(r.get('title')) else 'cables_other'].append({'date': day, 'title': (r.get('title') or '')[:200], 'url': r.get('url'), 'source': r.get('source')})
     return out
 
 
 def run_feed() -> dict:
     doc = load('feed', {'items': {k: [] for k in FEED_WORDS}})
-    dropped = keep_cable_reports(doc)
-    if dropped:
-        print(f'feed: cables: {dropped} stored items without a damage word in the headline dropped')
     # 自分のサイトの公開の API（exercises/sources.py と同じ読み方。robots.txt は無く、Pages は HTML を返すことがある）
     req = urllib.request.Request(FEED, headers={'Accept': 'application/json', 'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -397,6 +412,9 @@ def run_feed() -> dict:
         have = {i['url'] for i in doc['items'].setdefault(k, [])}
         doc['items'][k] += [i for i in items if i['url'] not in have]
         doc['items'][k].sort(key=lambda i: i['date'])
+    out_, in_ = sort_cable_items(doc)
+    if out_ or in_:
+        print(f'feed: cables: {out_} stored items moved to cables_other, {in_} moved to cables (the headline rule)')
     # /api/feeds returns the last 24 hours; this run has seen [run − 24 h, run] (UTC, to the minute)
     doc['covered'] = merge_spans(doc.get('covered', []) + [[iso(run - timedelta(hours=FEED_WINDOW_H)), iso(run)]])
     doc.update(source='東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語', url=FEED, retrieved_utc=now_utc())
