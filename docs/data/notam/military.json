@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T22:20:05Z",
+ "generated_utc": "2026-12-17T00:14:50Z",
  "snapshot": "snapshot-7cd7241d6b303c4e.json",
  "items": [
   {
@@ -28032,7 +28032,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-19T03:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "16-17 2300/0900 18 2300/0300"
    },
@@ -28124,7 +28124,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-19T03:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "16-17 2300/0900 18 2300/0300"
    },
@@ -28209,7 +28209,7 @@
     "start_utc": "2026-12-17T00:00:00Z",
     "end_utc": "2026-12-24T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DEC 17 18 23 24 0000-0400 0500-0900"
    },
@@ -31715,6 +31715,90 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "P6368/26",
+    "snapshot": "snapshot-7cd7241d6b303c4e.json"
+   },
+   "launch": null
+  },
+  {
+   "key": "maritime:TW-FA-1393",
+   "id": "TW-FA-1393",
+   "dataset": "maritime",
+   "type": "海上",
+   "issuer": {
+    "code": null,
+    "name": "台湾漁業署 射擊通報",
+    "country": "TW"
+   },
+   "q_code": null,
+   "category": "firing",
+   "categories": [
+    "firing"
+   ],
+   "basis": [
+    {
+     "by": "source-category",
+     "category": "firing",
+     "rule": "retained-source-category",
+     "matched": ""
+    }
+   ],
+   "valid": {
+    "start_utc": "2027-01-16T00:00:00Z",
+    "end_utc": "2027-01-23T13:00:00Z",
+    "permanent": false,
+    "status": "upcoming",
+    "basis": "item",
+    "periods": [
+     {
+      "start_utc": "2027-01-16T00:00:00Z",
+      "end_utc": "2027-01-16T13:00:00Z"
+     },
+     {
+      "start_utc": "2027-01-23T00:00:00Z",
+      "end_utc": "2027-01-23T13:00:00Z"
+     }
+    ],
+    "schedule": null
+   },
+   "area": {
+    "basis": "shape",
+    "shapes": [
+     {
+      "kind": "polygon",
+      "points": [
+       [
+        10.4194,
+        114.3094
+       ],
+       [
+        10.4214,
+        114.43
+       ],
+       [
+        10.3492,
+        114.4347
+       ],
+       [
+        10.3367,
+        114.3094
+       ]
+      ]
+     }
+    ]
+   },
+   "original": {
+    "text": "116年第1季--海洋委員會海巡署東南沙分署南沙指揮部南沙太平島環海海域實彈射擊\n公式原文: https://www.fa.gov.tw/view.php?theme=Shooting_bulletin&subtheme=&id=1393\n掲載日: 2026-12-01（日付精度・時刻記載なし）\n原文添付: https://www.fa.gov.tw/redirect_file.php?theme=Shooting_bulletin&id=26444\n原文添付: https://www.fa.gov.tw/redirect_file.php?theme=Shooting_bulletin&id=26445\n原文添付: https://www.fa.gov.tw/redirect_file.php?theme=Shooting_bulletin&id=26446"
+   },
+   "source": {
+    "name": "台湾漁業署 射擊通報",
+    "url": "https://www.fa.gov.tw/view.php?theme=Shooting_bulletin&subtheme=&id=1393",
+    "country": "TW",
+    "via": "NOTAM Watch"
+   },
+   "notam_watch": {
+    "url": "https://notam-watch.pages.dev/",
+    "dataset": "maritime",
+    "id": "TW-FA-1393",
     "snapshot": "snapshot-7cd7241d6b303c4e.json"
    },
    "launch": null
@@ -51505,7 +51589,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-17T00:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -51591,7 +51675,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-17T00:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -51669,7 +51753,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-17T00:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -51747,7 +51831,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-17T00:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -74889,88 +74973,6 @@
    "launch": null
   },
   {
-   "key": "aviation:Y0631/26",
-   "id": "Y0631/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-11T00:00:00Z",
-    "end_utc": "2026-12-16T23:59:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        49.1781,
-        142.0831
-       ],
-       [
-        49.1731,
-        142.0672
-       ],
-       [
-        49.1594,
-        142.0217
-       ],
-       [
-        48.9242,
-        142.1414
-       ],
-       [
-        48.9433,
-        142.2142
-       ],
-       [
-        49.1781,
-        142.0831
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "Y0631/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/010/4903N14207E008\r\nA)UHHH B)2612110000 C)2612162359\r\nE)AIRSPACE CLSD WI AREA:\r\n491041N1420459E-491023N1420402E-490934N1420118E-\r\n485527N1420829E-485636N1421251E-491041N1420459E\r\nF)SFC  G)100M AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y0631/26",
-    "snapshot": "snapshot-7cd7241d6b303c4e.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:Y1053/26",
    "id": "Y1053/26",
    "dataset": "aviation",
@@ -81510,7 +81512,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-18T07:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DAILY 2300-0700"
    },
@@ -81588,7 +81590,7 @@
     "start_utc": "2026-12-16T23:00:00Z",
     "end_utc": "2026-12-18T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "16 2300-2359, 17 0000-0900 2300-2359, 18 0000-0900"
    },
@@ -81712,7 +81714,7 @@
     "start_utc": "2026-12-17T00:00:00Z",
     "end_utc": "2027-03-17T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -81775,7 +81777,7 @@
     "start_utc": "2026-12-17T00:00:00Z",
     "end_utc": "2027-03-17T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -81838,7 +81840,7 @@
     "start_utc": "2026-12-17T00:00:00Z",
     "end_utc": "2026-12-22T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -81920,7 +81922,7 @@
     "start_utc": "2026-12-17T00:00:00Z",
     "end_utc": "2026-12-19T05:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DAILY 0000-0500"
    },
@@ -81983,7 +81985,7 @@
     "start_utc": "2026-12-17T00:00:00Z",
     "end_utc": "2026-12-22T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "17-22 0000-0800"
    },
@@ -82061,7 +82063,7 @@
     "start_utc": "2026-12-17T00:00:00Z",
     "end_utc": "2026-12-18T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "17 18 0000-0630"
    },
@@ -82153,7 +82155,7 @@
     "start_utc": "2026-12-17T00:10:00Z",
     "end_utc": "2026-12-18T06:20:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "17 0010-0040 0420-0445, 18 0040-0110 0550-0620"
    },
@@ -107236,6 +107238,69 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "Y1405/26",
+    "snapshot": "snapshot-7cd7241d6b303c4e.json"
+   },
+   "launch": null
+  },
+  {
+   "key": "aviation:E5639/26",
+   "id": "E5639/26",
+   "dataset": "aviation",
+   "type": "航空",
+   "issuer": {
+    "code": "RKRR",
+    "name": null,
+    "country": "KR"
+   },
+   "q_code": "QRTCA",
+   "category": "danger_area",
+   "categories": [
+    "danger_area"
+   ],
+   "basis": [
+    {
+     "by": "q-code",
+     "category": "danger_area",
+     "rule": "Q-RT",
+     "matched": "QRTCA"
+    }
+   ],
+   "valid": {
+    "start_utc": "2027-01-15T23:00:00Z",
+    "end_utc": "2027-01-31T11:00:00Z",
+    "permanent": false,
+    "status": "upcoming",
+    "basis": "item",
+    "schedule": "15 2300-2359, 16 0000-1100 2300-2359, 17 0000-1100, 22 2300-2359, \r\n23 0000-1100 2300-2359, 24 0000-1100, 29 2300-2359, 30 0000-1100 \r\n2300-2359, 31 0000-1100"
+   },
+   "area": {
+    "basis": "shape",
+    "shapes": [
+     {
+      "kind": "circle",
+      "points": [
+       [
+        36.2881,
+        126.5375
+       ]
+      ],
+      "radius_m": 3704
+     }
+    ]
+   },
+   "original": {
+    "text": "E5639/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/000/005/3617N12632E003\r\nA)RKRR B)2701152300 C)2701311100\r\nD)15 2300-2359, 16 0000-1100 2300-2359, 17 0000-1100, 22 2300-2359, \r\n23 0000-1100 2300-2359, 24 0000-1100, 29 2300-2359, 30 0000-1100 \r\n2300-2359, 31 0000-1100\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nA CIRCLE RADIUS 2NM CENTERED ON 361717N1263215E\r\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\r\nF)SFC G)500FT AGL"
+   },
+   "source": {
+    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
+    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+    "via": "NOTAM Watch",
+    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
+   },
+   "notam_watch": {
+    "url": "https://notam-watch.pages.dev/",
+    "dataset": "aviation",
+    "id": "E5639/26",
     "snapshot": "snapshot-7cd7241d6b303c4e.json"
    },
    "launch": null
