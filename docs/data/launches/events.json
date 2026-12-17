@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T09:39:57Z",
+ "generated_utc": "2026-12-17T11:36:15Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1405,44 +1405,6 @@
    ]
   },
   {
-   "window_start_utc": "2026-12-20T23:00Z",
-   "window_end_utc": "2026-12-21T02:00Z",
-   "areas": [
-    [
-     13.025,
-     116.484
-    ],
-    [
-     7.628,
-     120.703
-    ]
-   ],
-   "notices": [
-    "aviation:B6526/26",
-    "aviation:B6527/26"
-   ],
-   "method": "schedule",
-   "site": "文昌",
-   "country": "CN",
-   "site_latlon": [
-    19.597275,
-    110.930753
-   ],
-   "azimuth_deg": 140.2,
-   "inclination_deg": 52.9,
-   "recorded_launches": [
-    {
-     "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
-     "name": "Long March 8A | SatNet LEO Group TBD?",
-     "status": "TBC",
-     "net_utc": "2026-12-20T23:00:00Z",
-     "rocket": "Long March 8A",
-     "orbit": "LEO",
-     "pad": "Commercial LC-1"
-    }
-   ]
-  },
-  {
    "window_start_utc": "2026-12-20T23:45Z",
    "window_end_utc": "2026-12-27T03:16Z",
    "areas": [
@@ -1459,6 +1421,74 @@
    "country": null
   },
   {
+   "window_start_utc": "2026-12-21T00:35Z",
+   "window_end_utc": "2026-12-21T01:11Z",
+   "areas": [
+    [
+     12.696,
+     116.7
+    ],
+    [
+     7.581,
+     120.706
+    ]
+   ],
+   "notices": [
+    "aviation:B6683/26",
+    "aviation:B6685/26"
+   ],
+   "method": "schedule",
+   "site": "文昌",
+   "country": "CN",
+   "site_latlon": [
+    19.597275,
+    110.930753
+   ],
+   "recorded_launches": [
+    {
+     "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
+     "name": "Long March 8A | SatNet LEO Group TBD?",
+     "status": "TBC",
+     "net_utc": "2026-12-20T23:00:00Z",
+     "rocket": "Long March 8A",
+     "orbit": "LEO",
+     "pad": "Commercial LC-1"
+    }
+   ]
+  },
+  {
+   "window_start_utc": "2026-12-21T18:28Z",
+   "window_end_utc": "2026-12-21T18:50Z",
+   "areas": [
+    [
+     39.721,
+     101.775
+    ]
+   ],
+   "notices": [
+    "aviation:A6576/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
+   "window_start_utc": "2026-12-24T14:21Z",
+   "window_end_utc": "2026-12-24T14:46Z",
+   "areas": [
+    [
+     18.38,
+     111.575
+    ]
+   ],
+   "notices": [
+    "aviation:A6577/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-12-26T10:00Z",
    "window_end_utc": "2026-12-31T13:00Z",
    "areas": [
@@ -1473,6 +1503,40 @@
    "method": "none",
    "site": null,
    "country": null
+  },
+  {
+   "window_start_utc": "2026-12-28T20:00Z",
+   "window_end_utc": "2026-12-28T23:00Z",
+   "areas": [
+    [
+     9.108,
+     119.275
+    ]
+   ],
+   "notices": [
+    "aviation:B6689/26"
+   ],
+   "method": "schedule",
+   "site": "文昌",
+   "country": "CN",
+   "site_latlon": [
+    19.59755,
+    110.936481
+   ],
+   "other_day": [
+    "aviation:B6689/26"
+   ],
+   "recorded_launches": [
+    {
+     "ll2_id": "84f8dd64-8146-45e1-b34c-7df662a59c65",
+     "name": "Hyperbola-3 | Demo Flight",
+     "status": "TBD",
+     "net_utc": "2026-12-31T00:00:00Z",
+     "rocket": "Hyperbola-3",
+     "orbit": "N/A",
+     "pad": "Commercial LC-2"
+    }
+   ]
   }
  ],
  "recorded_launches": [
@@ -1978,7 +2042,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 51
+   "event_index": 52
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -2014,7 +2078,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/84f8dd64-8146-45e1-b34c-7df662a59c65/",
    "slug": "hyperbola-3-demo-flight",
-   "event_index": null
+   "event_index": 56
   },
   {
    "ll2_id": "8d2a11e2-51e3-4841-a616-d41589373025",
