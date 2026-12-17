@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-17T07:30:00Z",
+ "generated_utc": "2026-12-17T07:32:32Z",
  "state": "warn",
  "summary": {
-  "ok": 24,
-  "warn": 2,
+  "ok": 25,
+  "warn": 1,
   "alert": 0,
   "halt": 1,
   "info": 1,
@@ -149,7 +149,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-12-16T14:53:07Z",
-   "heartbeat_age_h": 16.6,
+   "heartbeat_age_h": 16.7,
    "data_date": "2026-12-15",
    "data_date_tz": "JST",
    "data_age_days": 2,
@@ -234,7 +234,7 @@
    "kind": "daily",
    "workflow": "collect.yml",
    "heartbeat_utc": "2026-12-17T06:40:45Z",
-   "heartbeat_age_h": 0.8,
+   "heartbeat_age_h": 0.9,
    "data_date": "2026-12-17",
    "data_date_tz": "UTC",
    "data_age_days": 0,
@@ -251,22 +251,16 @@
    "name": "分析の試作（proto）",
    "kind": "derived",
    "workflow": "proto.yml",
-   "heartbeat_utc": "2026-12-17T06:40:49Z",
-   "heartbeat_age_h": 0.8,
+   "heartbeat_utc": "2026-12-17T07:29:51Z",
+   "heartbeat_age_h": 0.0,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
-   "state": "warn",
-   "reasons": [
-    {
-     "level": "warn",
-     "code": "older_than_input",
-     "text": "最後の成功 2026-12-17T06:40:49Z が入力の更新 2026-12-17T07:29:43Z より前"
-    }
-   ],
+   "state": "ok",
+   "reasons": [],
    "values": {
     "files": 10,
-    "computed_utc_max": "2026-12-16T14:55:55Z",
+    "computed_utc_max": "2026-12-17T07:32:17Z",
     "newest_input_utc": "2026-12-17T07:29:43Z"
    }
   },
@@ -292,7 +286,7 @@
    "kind": "derived",
    "workflow": "exercises.yml",
    "heartbeat_utc": "2026-12-17T07:11:08Z",
-   "heartbeat_age_h": 0.3,
+   "heartbeat_age_h": 0.4,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -987,13 +981,13 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-17T06:40:49Z",
-   "last_success_event": "workflow_dispatch",
+   "last_success_started_utc": "2026-12-17T07:29:51Z",
+   "last_success_event": "workflow_run",
    "last_scheduled": {
     "id": 50001210485,
     "started_utc": "2026-12-17T07:29:51Z",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/50001210485"
    },
    "consecutive_failures": 0
@@ -1059,14 +1053,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-17T07:11:29Z",
+   "last_success_started_utc": "2026-12-17T07:30:37Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 50001240755,
-    "started_utc": "2026-12-17T07:30:03Z",
-    "status": "pending",
-    "conclusion": null,
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/50001240755"
+    "id": 50001334393,
+    "started_utc": "2026-12-17T07:30:37Z",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/50001334393"
    },
    "consecutive_failures": 0
   },
