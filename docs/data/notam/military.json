@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T00:14:50Z",
+ "generated_utc": "2026-12-17T01:07:30Z",
  "snapshot": "snapshot-7cd7241d6b303c4e.json",
  "items": [
   {
@@ -51563,343 +51563,6 @@
    "launch": null
   },
   {
-   "key": "aviation:P6282/26",
-   "id": "P6282/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "SELF DEFENCE FORCE ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-16T23:00:00Z",
-    "end_utc": "2026-12-17T00:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "line",
-      "points": [
-       [
-        41.4167,
-        141.4958
-       ],
-       [
-        41.4167,
-        142.1167
-       ],
-       [
-        40.7425,
-        142.1781
-       ],
-       [
-        40.7528,
-        141.4172
-       ],
-       [
-        40.8356,
-        141.4006
-       ],
-       [
-        41.0778,
-        141.4
-       ],
-       [
-        41.4167,
-        141.4958
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6282/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/300/4104N14148E027\r\nA)RJJJ B)2612162300 C)2612170030\r\nE)JAPAN SELF DEFENCE FORCE ACT WILL BE CONDUCTED AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n412500N1412945E - 412500N1420700E - 404433N1421041E - 404510N1412502E\r\n- 405008N1412402E - 410440N1412400E\r\nTO POINT OF ORIGIN, THE LINE CONNECTING POINT 404510N1412502E TO\r\n405008N1412402E IS ALONG THE COASTLINE.\r\nEXCLUDING THE OVERLAPPING AIRSPACE OF MISAWA CTR AND MISAWA NR1/NR2\r\nPOSITIVE CONTROL AREA.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY V22, Y10 AND Y302 AFFECTED AT OR BLW FL310,\r\nREQ TO FILE ALTN AWY AS FLW EXC DEPARTURE ACFT FM RJCC.\r\n V22 - CHE V30 HWE V31 MRE V13 WAPPA HPE V33/V34\r\n Y10 - CHE Y12 HWE Y144 IWASE Y125 METEL Y102 SDE Y106 RUBIS\r\n Y302 - CHE Y12 HWE Y144 MAGGY Y32 YTE Y304 GUGBI Y30 SWAMP\r\nRMK: ATM CENTER TEL 81-92-608-8872 \r\nF)5000FT AMSL G)FL300"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6282/26",
-    "snapshot": "snapshot-7cd7241d6b303c4e.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6283/26",
-   "id": "P6283/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "SELF DEFENCE FORCE ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-16T23:00:00Z",
-    "end_utc": "2026-12-17T00:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        40.7528,
-        141.4172
-       ],
-       [
-        40.7425,
-        142.1781
-       ],
-       [
-        40.2028,
-        142.2297
-       ],
-       [
-        40.0211,
-        141.8983
-       ],
-       [
-        40.7528,
-        141.4172
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6283/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/300/4026N14147E027\r\nA)RJJJ B)2612162300 C)2612170030\r\nE)JAPAN SELF DEFENCE FORCE ACT WILL BE CONDUCTED AS FLW,\r\nAREA: BOUNDED BY THE POINTS\r\n404510N1412502E - 404433N1421041E - 401210N1421347E - 400116N1415354E\r\nTO POINT OF ORIGIN, THE LINE CONNECTING POINT 400116N1415354E TO\r\n404510N1412502E IS ALONG THE COASTLINE.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY V22, Y10 AND Y302 AFFECTED AT OR BLW FL310,\r\nREQ TO FILE ALTN AWY AS FLW EXC DEPARTURE ACFT FM RJCC.\r\n V22 - CHE V30 HWE V31 MRE V13 WAPPA HPE V33/V34\r\n Y10 - CHE Y12 HWE Y144 IWASE Y125 METEL Y102 SDE Y106 RUBIS\r\n Y302 - CHE Y12 HWE Y144 MAGGY Y32 YTE Y304 GUGBI Y30 SWAMP\r\n\r\nRMK: ATM CENTER TEL 81-92-608-8872\r\nF)5000FT AMSL G)FL300"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6283/26",
-    "snapshot": "snapshot-7cd7241d6b303c4e.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6284/26",
-   "id": "P6284/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "SELF DEFENCE FORCE ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-16T23:00:00Z",
-    "end_utc": "2026-12-17T00:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        41.5833,
-        142.1
-       ],
-       [
-        41.5833,
-        141.55
-       ],
-       [
-        41.4167,
-        141.4958
-       ],
-       [
-        41.4167,
-        142.1167
-       ],
-       [
-        41.5833,
-        142.1
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6284/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/270/4129N14148E016\r\nA)RJJJ B)2612162300 C)2612170030\r\nE)JAPAN SELF DEFENCE FORCE ACT WILL BE CONDUCTED AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n413500N1420600E - 413500N1413300E - 412500N1412945E - 412500N1420700E\r\n- 413500N1420600E \r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY V22, Y10 AND Y302 AFFECTED AT OR BELOW FL270,\r\nREQ TO FILE ALTN AWY AS FLW EXC DEPARTURE ACFT FROM RJCC.\r\n V22-CHE V30 HWE V31 MRE V13 WAPPA HPE V33/V34\r\n Y10-CHE Y12 HWE Y144 IWASE Y125 METEL Y102 SDE Y106 RUBIS\r\n Y302-CHE Y12 HWE Y144 MAGGY Y32 YTE Y304 GUGBI Y30 SWAMP\r\nRMK: ATM CENTER TEL 81-92-608-8872\r\nF)5000FT AMSL G)FL270"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6284/26",
-    "snapshot": "snapshot-7cd7241d6b303c4e.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6285/26",
-   "id": "P6285/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "forces",
-     "matched": "SELF DEFENCE FORCE ACT"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-16T23:00:00Z",
-    "end_utc": "2026-12-17T00:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "line",
-      "points": [
-       [
-        41.4167,
-        141.4958
-       ],
-       [
-        41.0778,
-        141.4
-       ],
-       [
-        40.8356,
-        141.4006
-       ],
-       [
-        40.8356,
-        141.1214
-       ],
-       [
-        40.9006,
-        140.9022
-       ],
-       [
-        41.4167,
-        141.1586
-       ],
-       [
-        41.4167,
-        141.4958
-       ]
-      ]
-     },
-     {
-      "kind": "point",
-      "points": [
-       [
-        40.7389,
-        140.7049
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6285/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/050/240/4109N14113E022\r\nA)RJJJ B)2612162300 C)2612170030\r\nE)JAPAN SELF DEFENCE FORCE ACT WILL BE CONDUCTED AS FLW,\r\nAREA: BOUNDED BY FLW POINTS\r\n412500N1412945E - 410440N1412400E - 405008N1412402E - 405008N1410717E\r\n- 405402N1405408E - 412500N1410931E - 412500N1412945E \r\nEXCLUDING THE OVERLAPPING AIRSPACE BLW 9000FT WI 18NM RADIUS OF\r\n404420.20N1404217.77E(MRE) AND MISAWA NR1/NR2 POSITIVE CONTROL AREA.\r\nATC WILL NOT CLEAR NON-PARTICIPATING IFR FLT THRU THIS AREA.\r\nPORTION OF AWY Y11 AFFECTED AT OR BLW FL240, REQ TO FILE ALTN AWY AS\r\nFLW.\r\n SAMBO Y135 MRE Y13 CHE\r\nRMK: ATM CENTER TEL 81-92-608-8872\r\nF)5000FT AMSL G)FL240"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6285/26",
-    "snapshot": "snapshot-7cd7241d6b303c4e.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:P6303/26",
    "id": "P6303/26",
    "dataset": "aviation",
@@ -51926,7 +51589,7 @@
     "start_utc": "2026-12-17T00:30:00Z",
     "end_utc": "2026-12-17T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -52012,7 +51675,7 @@
     "start_utc": "2026-12-17T00:30:00Z",
     "end_utc": "2026-12-17T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -52090,7 +51753,7 @@
     "start_utc": "2026-12-17T00:30:00Z",
     "end_utc": "2026-12-17T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -52168,7 +51831,7 @@
     "start_utc": "2026-12-17T00:30:00Z",
     "end_utc": "2026-12-17T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -73064,69 +72727,6 @@
    "launch": null
   },
   {
-   "key": "aviation:D3470/26",
-   "id": "D3470/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRDCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RD",
-     "matched": "QRDCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-01T22:00:00Z",
-    "end_utc": "2026-12-17T01:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "01 2200-2359, 02 0000-0100 2200-2359, 03 0000-0100, 08 2200-2359, \r\n09 0000-0100 2200-2359, 10 0000-0100, 15 2200-2359, 16 0000-0100 \r\n2200-2359, 17 0000-0100"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        36.3153,
-        127.3892
-       ]
-      ],
-      "radius_m": 148.16
-     }
-    ]
-   },
-   "original": {
-    "text": "D3470/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/010/3619N12723E001\r\nA)RKRR B)2612012200 C)2612170100\r\nD)01 2200-2359, 02 0000-0100 2200-2359, 03 0000-0100, 08 2200-2359, \r\n09 0000-0100 2200-2359, 10 0000-0100, 15 2200-2359, 16 0000-0100 \r\n2200-2359, 17 0000-0100\r\nE)TEMPO DANGER AREA ACT AS FLW\r\nA CIRCLE RADIUS 0.08NM CENTERED ON 361855N1272321E\r\n\r\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\r\nF)SFC G)985FT AGL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3470/26",
-    "snapshot": "snapshot-7cd7241d6b303c4e.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:E5637/26",
    "id": "E5637/26",
    "dataset": "aviation",
@@ -82218,7 +81818,7 @@
     "start_utc": "2026-12-17T00:20:00Z",
     "end_utc": "2026-12-18T06:10:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "17 0020-0050 0410-0435, 18 0020-0050 0540-0610"
    },
@@ -82552,7 +82152,7 @@
     "start_utc": "2026-12-17T00:20:00Z",
     "end_utc": "2026-12-18T06:10:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "17 0020-0050 0410-0435, 18 0020-0050 0540-0610"
    },
@@ -82846,7 +82446,7 @@
     "start_utc": "2026-12-17T00:20:00Z",
     "end_utc": "2026-12-18T06:10:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "17 0020-0050 0410-0435, 18 0020-0050 0540-0610"
    },
@@ -83104,7 +82704,7 @@
     "start_utc": "2026-12-17T00:30:00Z",
     "end_utc": "2026-12-17T08:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0030-0230 0630-0830"
    },
@@ -83167,7 +82767,7 @@
     "start_utc": "2026-12-17T00:30:00Z",
     "end_utc": "2026-12-18T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "17 0030-0530, 18 0100-0600"
    },
@@ -83257,7 +82857,7 @@
     "start_utc": "2026-12-17T01:00:00Z",
     "end_utc": "2026-12-17T03:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -83320,7 +82920,7 @@
     "start_utc": "2026-12-17T01:00:00Z",
     "end_utc": "2026-12-17T01:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -83634,7 +83234,7 @@
     "start_utc": "2026-12-17T01:00:00Z",
     "end_utc": "2026-12-17T01:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -83752,7 +83352,7 @@
     "start_utc": "2026-12-17T01:00:00Z",
     "end_utc": "2026-12-17T01:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
