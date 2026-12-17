@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T14:39:38Z",
+ "generated_utc": "2026-12-17T16:40:30Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,74 +9,6 @@
  },
  "launch_horizon_days": 7,
  "launches": [
-  {
-   "id": "notice:2026-12-17T12:40Z:unknown:A6564/26",
-   "basis": "notices",
-   "name": null,
-   "rocket": null,
-   "rocket_ja": null,
-   "provider": null,
-   "status": null,
-   "net_utc": null,
-   "window_start_utc": "2026-12-17T12:40:00Z",
-   "window_end_utc": "2026-12-17T15:10:00Z",
-   "orbit": null,
-   "mission_type": null,
-   "url": null,
-   "slug": null,
-   "site": null,
-   "vehicle_candidates": [],
-   "estimated_window": {
-    "start_utc": "2026-12-17T12:40:00Z",
-    "end_utc": "2026-12-17T15:10:00Z"
-   },
-   "notice_state": "matched",
-   "notices": [
-    {
-     "key": "aviation:A6564/26",
-     "id": "A6564/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZWUQ）",
-     "country": "CN",
-     "start_utc": "2026-12-17T12:40:00Z",
-     "end_utc": "2026-12-17T15:10:00Z",
-     "slot_start_utc": "2026-12-17T12:40:00Z",
-     "slot_end_utc": "2026-12-17T15:10:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "polygons": [
-      [
-       [
-        40.2933,
-        92.09
-       ],
-       [
-        40.2572,
-        90.9356
-       ],
-       [
-        39.5833,
-        88.0833
-       ],
-       [
-        38.4167,
-        88.5
-       ],
-       [
-        40.3333,
-        92.9833
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6564/26 NOTAMN\r\nQ)ZWUQ/QRTCA/IV/BO/W/000/999/\r\nA)ZWUQ B)2612171240 C)2612171510 \r\nE) ALL ACFT ARE FORBIDDEN TO FLY INTO THE AREA,BOUNDED BY: \r\nN401736E0920524-N401526E0905608-N393500E0880500-N382500E0883000-SUN\r\nPU-ADMUX-N402000E0925900  BACK TO START.\r\nF)GND G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZWUQ"
-    }
-   ]
-  },
   {
    "id": "ll2:71b49ac5-941f-4804-9943-e9346877914a",
    "basis": "ll2",
