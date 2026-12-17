@@ -1,20 +1,20 @@
 {
- "days": 5206,
+ "days": 5207,
  "first_day": "2012-09-14",
- "generated_utc": "2026-12-16T14:53:07Z",
- "last_day": "2026-12-15",
+ "generated_utc": "2026-12-17T10:33:49Z",
+ "last_day": "2026-12-16",
  "last_run": {
   "fetched": 1,
-  "finished_utc": "2026-12-16T14:53:07Z",
+  "finished_utc": "2026-12-17T10:33:49Z",
   "not_modified": 0,
   "result": "ok",
   "robots": "https://www.kaiho.mlit.go.jp/robots.txt: HTTP 404, no robots.txt (all allowed)",
-  "started_utc": "2026-12-16T14:52:55Z"
+  "started_utc": "2026-12-17T10:33:36Z"
  },
  "not_published": {},
  "page": {
   "links": 172,
-  "retrieved_utc": "2026-12-16T14:53:01Z",
+  "retrieved_utc": "2026-12-17T10:33:43Z",
   "sha256": "0eaff74b52c94fa4f52437ba6db532c29427236297f5b256eae90b5d3ab8ab86",
   "url": "https://www.kaiho.mlit.go.jp/mission/senkaku/senkaku.html"
  },
