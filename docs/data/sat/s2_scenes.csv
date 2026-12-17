@@ -545,3 +545,7 @@ QDH,QDH-land-v2,2026-12-16,2026-12-16T02:57:39Z,sentinel-2b,96.77,,,,,,tile_clou
 QGZ,QGZ-land-v3,2026-12-16,2026-12-16T02:57:53Z,sentinel-2b,99.44,,,,,,tile_cloudy,,,0.0,s2nc-2,2026-12-16T16:13:05Z,,
 QJG,QJG-land-v1,2026-12-16,2026-12-16T02:57:39Z,sentinel-2b,96.77,,,,,,tile_cloudy,,,0.0,s2nc-2,2026-12-16T16:13:05Z,,
 STU,STU-land-v1,2026-12-16,2026-12-16T03:01:28Z,sentinel-2b,99.85,,,,,,tile_cloudy,,,0.0,s2nc-2,2026-12-16T16:13:05Z,,
+BHI,BHI-land-v1,2026-12-17,2026-12-17T03:22:11Z,sentinel-2c,99.93,,,,,,tile_cloudy,,,0.0,s2nc-2,2026-12-17T11:56:54Z,,
+SLP,SLP-land-v2,2026-12-17,2026-12-17T03:22:55Z,sentinel-2c,32.41,0.387,0.517,,,,pre_cloudy,,,0.012,s2nc-2,2026-12-17T11:56:54Z,,
+SYL,SYL-land-v3,2026-12-17,2026-12-17T03:22:55Z,sentinel-2c,32.41,0.2946,0.2138,,,,pre_cloudy,,,0.016,s2nc-2,2026-12-17T11:56:54Z,,
+ZJG,ZJG-land-v3,2026-12-17,2026-12-17T03:22:08Z,sentinel-2c,99.88,,,,,,tile_cloudy,,,0.0,s2nc-2,2026-12-17T11:56:54Z,,
