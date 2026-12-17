@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T13:25:31Z",
+ "generated_utc": "2026-12-17T14:39:38Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -423,6 +423,70 @@
      "text": "A6576/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3943N10146E014\r\nA)ZLHW B)2612211828 C)2612211850 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED \r\nBY:N394700E1012900-N395700E1014500-N394000E1020400-N392900E1014800,\r\n BACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZLHW"
+    }
+   ]
+  },
+  {
+   "id": "notice:2026-12-24T14:21Z:unknown:A6577/26",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-24T14:21:00Z",
+   "window_end_utc": "2026-12-24T14:46:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "vehicle_candidates": [],
+   "estimated_window": {
+    "start_utc": "2026-12-24T14:21:00Z",
+    "end_utc": "2026-12-24T14:46:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6577/26",
+     "id": "A6577/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZJSA）",
+     "country": "CN",
+     "start_utc": "2026-12-24T14:21:00Z",
+     "end_utc": "2026-12-24T14:46:00Z",
+     "slot_start_utc": "2026-12-24T14:21:00Z",
+     "slot_end_utc": "2026-12-24T14:46:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        18.45,
+        111.0333
+       ],
+       [
+        18.8833,
+        111.65
+       ],
+       [
+        18.3167,
+        112.1333
+       ],
+       [
+        17.8667,
+        111.4833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6577/26 NOTAMN\r\nQ)ZJSA/QRDCA/IV/BO/W/000/999/1822N11134E032\r\nA)ZJSA B)2612241421 C)2612241446 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY: \r\nN182700E1110200-N185300E1113900-N181900E1120800-N175200E1112900,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZJSA"
     }
    ]
   }

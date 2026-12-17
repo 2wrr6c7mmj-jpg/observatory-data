@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T13:25:29Z",
+ "generated_utc": "2026-12-17T14:39:36Z",
  "snapshot": "snapshot-6ad031f8a750de34.json",
  "items": [
   {
@@ -41118,69 +41118,6 @@
    "launch": null
   },
   {
-   "key": "aviation:N4695/26",
-   "id": "N4695/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJOI",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWELW",
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "exercise",
-     "rule": "Q-WE",
-     "matched": "QWELW"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-15T08:30:00Z",
-    "end_utc": "2026-12-17T13:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "0830/1330"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        34.145,
-        132.2469
-       ]
-      ],
-      "radius_m": 9260
-     }
-    ]
-   },
-   "original": {
-    "text": "N4695/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/AW/000/005/3409N13215E005\r\nA)RJOI B)2612150830 C)2612171330\r\nD)0830/1330\r\nE)UNLIGHTED ACFT FLT EXER:\r\nACFT: EH10 X 2\r\nAREA: RADIUS 5NM CENTER 340842N1321449E\r\n(OVER SETONAIKAI SEA)\r\n(EXCLUDING LAND PARTS EXC RJOI)\r\nWX COND: VMC ONLY\r\nF)SFC G)500FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "N4695/26",
-    "snapshot": "snapshot-6ad031f8a750de34.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:U3233/26",
    "id": "U3233/26",
    "dataset": "aviation",
@@ -78968,92 +78905,6 @@
    "launch": null
   },
   {
-   "key": "aviation:D3812/26",
-   "id": "D3812/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRDCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RD",
-     "matched": "QRDCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-15T00:00:00Z",
-    "end_utc": "2026-12-17T14:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "15 0000-1200, 17 0900-1400"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        37.9833,
-        124.0694
-       ],
-       [
-        37.9833,
-        124.6361
-       ],
-       [
-        37.9892,
-        124.7083
-       ],
-       [
-        37.9,
-        124.7083
-       ],
-       [
-        37.9,
-        124.6361
-       ],
-       [
-        37.9,
-        124.0694
-       ],
-       [
-        37.9833,
-        124.0694
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "D3812/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/050/3757N12423E019\r\nA)RKRR B)2612150000 C)2612171400\r\nD)15 0000-1200, 17 0900-1400\r\nE)DANGER AREA RK D131 ACT\r\nF)SFC G)5000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3812/26",
-    "snapshot": "snapshot-6ad031f8a750de34.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:Y1219/26",
    "id": "Y1219/26",
    "dataset": "aviation",
@@ -80422,70 +80273,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "P6311/26",
-    "snapshot": "snapshot-6ad031f8a750de34.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6367/26",
-   "id": "P6367/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RA",
-     "matched": "QRACA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-16T21:00:00Z",
-    "end_utc": "2026-12-17T13:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        32.8167,
-        132.05
-       ]
-      ],
-      "radius_m": 374104,
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "P6367/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/000/999/3249N13203E202\r\nA)RJJJ B)2612162100 C)2612171330\r\nE)IWAKUNI TEMPO RESERVED AIRSPACE ACT AS FLW,\r\nNAME/ID      ALT           PERIOD\r\nITRA-E       SFC/FL250     2612162200/2612171330\r\nITRA-N1      SFC/FL180     2612162200/2612171330\r\nITRA-N2      SFC/FL600     2612162200/2612171330\r\nITRA-N3      SFC/FL240     2612162200/2612171330\r\nITRA-S10     SFC/FL600     2612162200/2612171330\r\nITRA-S11     SFC/FL600     2612162100/2612171330\r\nITRA-S12     SFC/FL600     2612162100/2612171330\r\nITRA-S13     SFC/FL600     2612162100/2612171330\r\nITRA-S14     SFC/FL600     2612162200/2612171330\r\nITRA-S15     SFC/FL600     2612162200/2612171330\r\nITRA-S16     SFC/FL600     2612162200/2612171330\r\nITRA-S20     SFC/FL450     2612162200/2612171330\r\nITRA-S21     SFC/FL450     2612162200/2612171330\r\nITRA-S22     SFC/FL450     2612162200/2612171330\r\nITRA-S23     SFC/FL450     2612162200/2612171330\r\nITRA-S24     SFC/FL450     2612162200/2612171330\r\nITRA-S25     SFC/FL450     2612162200/2612171330\r\nITRA-S30     SFC/FL250     2612162200/2612171330\r\nITRA-S31     SFC/FL250     2612162200/2612171330\r\nITRA-S32     SFC/FL250     2612162200/2612171330\r\nITRA-S33     SFC/FL250     2612162200/2612171330\r\nRMK: REF AIP SUP 023/26"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6367/26",
     "snapshot": "snapshot-6ad031f8a750de34.json"
    },
    "launch": null
@@ -82225,84 +82012,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "E5779/26",
-    "snapshot": "snapshot-6ad031f8a750de34.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:D3814/26",
-   "id": "D3814/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRRCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RR",
-     "matched": "QRRCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-17T10:00:00Z",
-    "end_utc": "2026-12-17T14:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        37.95,
-        124.6833
-       ],
-       [
-        37.95,
-        124.7333
-       ],
-       [
-        37.75,
-        124.8333
-       ],
-       [
-        37.75,
-        124.7833
-       ],
-       [
-        37.95,
-        124.6833
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "D3814/26 NOTAMN  \r\nQ)RKRR/QRRCA/IV/BO/W/000/050/3751N12445E010\r\nA)RKRR B)2612171000 C)2612171400\r\nE)RESTRICTED AREA RK R132 ACT\r\nF)SFC G)5000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3814/26",
     "snapshot": "snapshot-6ad031f8a750de34.json"
    },
    "launch": null
