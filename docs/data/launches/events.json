@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T18:36:00Z",
+ "generated_utc": "2026-12-17T20:00:24Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1372,6 +1372,38 @@
    "country": "CN"
   },
   {
+   "window_start_utc": "2026-12-18T02:20Z",
+   "window_end_utc": "2026-12-18T04:30Z",
+   "areas": [
+    [
+     39.793,
+     90.502
+    ]
+   ],
+   "notices": [
+    "aviation:A6596/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
+   "window_start_utc": "2026-12-18T12:20Z",
+   "window_end_utc": "2026-12-18T13:00Z",
+   "areas": [
+    [
+     39.642,
+     88.996
+    ]
+   ],
+   "notices": [
+    "aviation:A6595/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-12-18T17:04Z",
    "window_end_utc": "2026-12-18T17:25Z",
    "areas": [
@@ -2024,7 +2056,7 @@
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
    "slug": "long-march-6a-unknown-payload",
-   "event_index": 50
+   "event_index": 52
   },
   {
    "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
@@ -2042,7 +2074,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 52
+   "event_index": 54
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -2078,7 +2110,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/84f8dd64-8146-45e1-b34c-7df662a59c65/",
    "slug": "hyperbola-3-demo-flight",
-   "event_index": 56
+   "event_index": 58
   },
   {
    "ll2_id": "8d2a11e2-51e3-4841-a616-d41589373025",
