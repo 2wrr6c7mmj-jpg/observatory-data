@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-17T13:48:35Z",
- "today": "2026-12-17",
+ "generated_utc": "2026-12-17T15:07:01Z",
+ "today": "2026-12-18",
  "days": 31,
  "counts": {
   "event": 1,
@@ -14,9 +14,9 @@
  },
  "items": [
   {
-   "id": "event:88e4268723a826d0",
+   "id": "event:03a7e635fa4f2c7a",
    "kind": "event",
-   "name": "Liaoning 航空母艦の遠海訓練",
+   "name": "年度例行訓練計畫",
    "countries": [
     "中国"
    ],
@@ -25,11 +25,20 @@
    "lat": 21.5,
    "lon": 132.0,
    "region": "フィリピン海・西太平洋",
-   "confidence": "低",
-   "confidenceBasis": "1 系列のみ：ストレーツ・タイムズ アジア",
-   "content": "遠海での訓練を実施",
-   "forces": "Liaoning aircraft carrier task group",
+   "confidence": "中",
+   "confidenceBasis": "独立した 2 系列：中央広播電台（Rti、台湾）、ストレーツ・タイムズ アジア",
+   "content": "遼寧艦率領海軍任務編隊進行年度例行訓練",
+   "forces": "遼寧艦率領的海軍任務編隊",
    "sources": [
+    {
+     "url": "https://www.rti.org.tw/news?uid=3&pid=1058195",
+     "title": "[兩岸] 環球時報：遼寧艦出海逾2月 創下該艦最長紀錄",
+     "titleJa": "［両岸］環球時報：遼寧艦出海2か月超、同艦最長記録",
+     "source": "rti",
+     "sourceName": "中央広播電台（Rti、台湾）",
+     "kind": "公共放送",
+     "publishedAt": 1797513570000
+    },
     {
      "url": "https://www.straitstimes.com/asia/east-asia/chinas-liaoning-aircraft-carrier-sets-record-with-over-two-months-of-far-sea-training-state-media",
      "title": "China’s Liaoning aircraft carrier sets record with over two months of far-sea training, state media reports",
@@ -41,7 +50,7 @@
     }
    ],
    "notices": [],
-   "event_id": "88e4268723a826d0",
+   "event_id": "03a7e635fa4f2c7a",
    "ongoing": true
   },
   {
