@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T23:38:43Z",
+ "generated_utc": "2026-12-18T01:01:20Z",
  "snapshot": "snapshot-6f57b39f83f15c88.json",
  "items": [
   {
@@ -41534,210 +41534,6 @@
    "launch": null
   },
   {
-   "key": "maritime:LN458/2026",
-   "id": "LN458/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "葫芦岛海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "MILITARY EXERCISES"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-17T18:00:00Z",
-    "end_utc": "2026-12-18T00:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "activity-period",
-    "periods": [
-     {
-      "start_utc": "2026-12-17T18:00:00Z",
-      "end_utc": "2026-12-18T00:00:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        40.7032,
-        121.1688
-       ],
-       [
-        40.6693,
-        121.233
-       ],
-       [
-        40.7725,
-        121.3352
-       ],
-       [
-        40.8015,
-        121.2712
-       ]
-      ],
-      "joined": true
-     },
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        40.3992,
-        120.8982
-       ],
-       [
-        40.3555,
-        120.8565
-       ],
-       [
-        40.3343,
-        120.8945
-       ],
-       [
-        40.3778,
-        120.9362
-       ]
-      ],
-      "joined": true
-     }
-    ]
-   },
-   "original": {
-    "text": "LN458/26 BOHAI SEA MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 40-42.19N 121-10.13E，40-40.16N 121-13.98E，40-46.35N 121-20.11E，40-48.09N 121-16.27E AND AREA BOUNDED BY THE LINES JOINING 40-23.95N 120-53.89E，40-21.33N 120-51.39E，40-20.06N 120-53.67E，40-22.67N 120-56.17E FROM 171800UTC TO 180000UTC DEC.ENTERING PROHIBITED.LIAONING MSA CHINA."
-   },
-   "source": {
-    "name": "葫芦岛海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8a5132b9e27b7bc7.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "LN458/2026",
-    "snapshot": "snapshot-6f57b39f83f15c88.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:辽航警528/2026",
-   "id": "辽航警528/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "葫芦岛海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "军事演习"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-17T18:00:00Z",
-    "end_utc": "2026-12-18T00:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "periods": [
-     {
-      "start_utc": "2026-12-17T18:00:00Z",
-      "end_utc": "2026-12-18T00:00:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        40.7032,
-        121.1688
-       ],
-       [
-        40.6693,
-        121.233
-       ],
-       [
-        40.7725,
-        121.3352
-       ],
-       [
-        40.8015,
-        121.2712
-       ]
-      ]
-     },
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        40.3992,
-        120.8982
-       ],
-       [
-        40.3555,
-        120.8565
-       ],
-       [
-        40.3343,
-        120.8945
-       ],
-       [
-        40.3778,
-        120.9362
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "辽航警528/26，渤海，自12月18日0200时至0800时在40-42.19N 121-10.13E、40-40.16N 121-13.98E、40-46.35N 121-20.11E、40-48.09N 121-16.27E诸点连线范围内和40-23.95N 120-53.89E、40-21.33N 120-51.39E、40-20.06N 120-53.67E、40-22.67N 120-56.17E诸点连线范围内进行军事演习。禁止驶入。"
-   },
-   "source": {
-    "name": "葫芦岛海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/62a0642352174e6f9343fec0e8f66404.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "辽航警528/2026",
-    "snapshot": "snapshot-6f57b39f83f15c88.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:P6257/26",
    "id": "P6257/26",
    "dataset": "aviation",
@@ -52295,7 +52091,7 @@
     "start_utc": "2026-12-18T00:30:00Z",
     "end_utc": "2026-12-18T02:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -52381,7 +52177,7 @@
     "start_utc": "2026-12-18T00:30:00Z",
     "end_utc": "2026-12-18T02:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -52459,7 +52255,7 @@
     "start_utc": "2026-12-18T00:30:00Z",
     "end_utc": "2026-12-18T02:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -52537,7 +52333,7 @@
     "start_utc": "2026-12-18T00:30:00Z",
     "end_utc": "2026-12-18T02:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -82345,7 +82141,7 @@
     "start_utc": "2026-12-18T00:00:00Z",
     "end_utc": "2027-03-18T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0900"
    },
@@ -82408,7 +82204,7 @@
     "start_utc": "2026-12-18T00:00:00Z",
     "end_utc": "2027-03-18T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0900"
    },
@@ -82471,7 +82267,7 @@
     "start_utc": "2026-12-18T00:00:00Z",
     "end_utc": "2027-03-18T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0900"
    },
@@ -82534,7 +82330,7 @@
     "start_utc": "2026-12-18T00:00:00Z",
     "end_utc": "2027-03-18T09:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000-0900"
    },
@@ -82597,7 +82393,7 @@
     "start_utc": "2026-12-18T00:00:00Z",
     "end_utc": "2026-12-22T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "18 21-22 0000-0800"
    },
@@ -82679,7 +82475,7 @@
     "start_utc": "2026-12-18T00:00:00Z",
     "end_utc": "2026-12-18T07:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000/0100 0300/0400 0610/0700"
    },
@@ -82742,7 +82538,7 @@
     "start_utc": "2026-12-18T00:00:00Z",
     "end_utc": "2026-12-29T06:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "18 0000-0400, 19 0400-0800, 22 0600-1000, 24 0000-0400, 25\r\n  0600-1000, 29 0200-0600"
    },
@@ -82828,7 +82624,7 @@
     "start_utc": "2026-12-18T01:00:00Z",
     "end_utc": "2026-12-18T03:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
