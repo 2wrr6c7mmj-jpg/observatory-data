@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-18T10:58:48Z",
+ "generated_utc": "2026-12-18T13:29:52Z",
  "today": "2026-12-18",
  "days": 31,
  "counts": {
   "event": 1,
-  "notice": 5,
+  "notice": 6,
   "forecast": 0
  },
  "rules": {
@@ -133,6 +133,284 @@
    ]
   },
   {
+   "id": "notice:maritime:LN460/2026",
+   "kind": "notice",
+   "name": "演習（葫芦島海事局）",
+   "countries": [
+    "中国"
+   ],
+   "start": "2026-12-18",
+   "end": "2026-12-19",
+   "lat": 39.67,
+   "lon": 120.18,
+   "region": null,
+   "notices": [
+    {
+     "key": "maritime:LN460/2026",
+     "id": "LN460/2026",
+     "issuer": "葫芦島海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-12-18T20:25:00Z",
+     "end_utc": "2026-12-19T08:25:00Z",
+     "polygons": [
+      [
+       [
+        40.0813,
+        120.8195
+       ],
+       [
+        40.203,
+        120.6463
+       ],
+       [
+        39.9367,
+        120.3313
+       ],
+       [
+        39.8147,
+        120.5037
+       ]
+      ],
+      [
+       [
+        39.233,
+        119.8567
+       ],
+       [
+        39.3387,
+        119.9453
+       ],
+       [
+        39.447,
+        119.7317
+       ],
+       [
+        39.3412,
+        119.6428
+       ]
+      ]
+     ],
+     "text": "LN460/26 BOHAI SEA MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 40-04.88N 120-49.17E，40-12.18N 120-38.78E，39-56.20N 120-19.88E，39-48.88N 120-30.22E AND AREA BOUNDED BY THE LINES JOINING 39-13.98N 119-51.40E，39-20.32N 119-56.72E，39-26.82N 119-43.90E，39-20.47N 119-38.57E FROM 182025UTC TO 190825UTC DEC.ENTERING PROHIBITED.LIAONING MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/7e6a056ef21e9660.html",
+     "location": null
+    },
+    {
+     "key": "maritime:辽航警530/2026",
+     "id": "辽航警530/2026",
+     "issuer": "葫芦島海事局",
+     "country": "CN",
+     "category": "exercise",
+     "start_utc": "2026-12-18T20:25:00Z",
+     "end_utc": "2026-12-19T08:25:00Z",
+     "polygons": [
+      [
+       [
+        40.0813,
+        120.8195
+       ],
+       [
+        40.203,
+        120.6463
+       ],
+       [
+        39.9367,
+        120.3313
+       ],
+       [
+        39.8147,
+        120.5037
+       ]
+      ],
+      [
+       [
+        39.233,
+        119.8567
+       ],
+       [
+        39.3387,
+        119.9453
+       ],
+       [
+        39.447,
+        119.7317
+       ],
+       [
+        39.3412,
+        119.6428
+       ]
+      ]
+     ],
+     "text": "辽航警530/26，渤海，自12月19日0425时至1625时在40-04.88N 120-49.17E、40-12.18N 120-38.78E、39-56.20N 120-19.88E、39-48.88N 120-30.22E诸点连线范围内和39-13.98N 119-51.40E、39-20.32N 119-56.72E、39-26.82N 119-43.90E、39-20.47N 119-38.57E诸点连线范围内进行军事演习。禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/048818598af5416ca9eca0d14ffd683c.html",
+     "location": null
+    }
+   ]
+  },
+  {
+   "id": "notice:maritime:GD797/2026",
+   "kind": "notice",
+   "name": "射撃（珠海海事局）",
+   "countries": [
+    "中国"
+   ],
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "lat": 21.83,
+   "lon": 113.94,
+   "region": null,
+   "notices": [
+    {
+     "key": "maritime:GD797/2026",
+     "id": "GD797/2026",
+     "issuer": "珠海海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-22T00:00:00Z",
+     "end_utc": "2026-12-24T09:00:00Z",
+     "periods": [
+      [
+       "2026-12-22T00:00:00Z",
+       "2026-12-22T09:00:00Z"
+      ],
+      [
+       "2026-12-24T00:00:00Z",
+       "2026-12-24T09:00:00Z"
+      ]
+     ],
+     "polygons": [
+      [
+       [
+        21.7833,
+        113.6333
+       ],
+       [
+        21.7833,
+        113.6833
+       ],
+       [
+        21.7333,
+        113.6833
+       ],
+       [
+        21.7333,
+        113.6333
+       ]
+      ]
+     ],
+     "text": "GD797/26 SOUTH CHINA SEA GUN FIRING IN AREA BOUNDED BY 21-47.00N 113-38.00E，21-47.00N 113-41.00E，21-44.00N 113-41.00E AND 21-44.00N 113-38.00E. FROM 220000 UTC TO 220900 UTC AND FROM 240000 UTC TO 240900 UTC DEC. ENTERING PROHIBITED. GUANGDONG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c086c098483cb8b0.html",
+     "location": null
+    },
+    {
+     "key": "maritime:粤航警925/2026",
+     "id": "粤航警925/2026",
+     "issuer": "珠海海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-22T00:00:00Z",
+     "end_utc": "2026-12-24T09:00:00Z",
+     "periods": [
+      [
+       "2026-12-22T00:00:00Z",
+       "2026-12-22T09:00:00Z"
+      ],
+      [
+       "2026-12-24T00:00:00Z",
+       "2026-12-24T09:00:00Z"
+      ]
+     ],
+     "polygons": [
+      [
+       [
+        21.7833,
+        113.6333
+       ],
+       [
+        21.7833,
+        113.6833
+       ],
+       [
+        21.7333,
+        113.6833
+       ],
+       [
+        21.7333,
+        113.6333
+       ]
+      ]
+     ],
+     "text": "粤航警925/26，南海，12月22日和24日每天0800时至1700时，在以下四点连线海域内进行实弹射击： （1）21-47.00N 113-38.00E； （2）21-47.00N 113-41.00E； （3）21-44.00N 113-41.00E； （4）21-44.00N 113-38.00E。禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/ab2029c88609423aa9fcbabb492b9dc7.html",
+     "location": null
+    },
+    {
+     "key": "maritime:GD795/2026",
+     "id": "GD795/2026",
+     "issuer": "珠海海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-23T02:00:00Z",
+     "end_utc": "2026-12-23T06:00:00Z",
+     "polygons": [
+      [
+       [
+        21.8967,
+        114.2033
+       ],
+       [
+        21.9187,
+        114.232
+       ],
+       [
+        21.8967,
+        114.2583
+       ],
+       [
+        21.8747,
+        114.2292
+       ]
+      ]
+     ],
+     "text": "GD795/26 SOUTH CHINA SEA GUN FIRING IN AREA BOUNDED BY 21-53.80N 114-12.20E，21-55.12N 114-13.92E，21-53.80N 114-15.50E AND 21-52.48N 114-13.75E. FROM 230200 UTC TO 230600 UTC DEC. ENTERING PROHIBITED. GUANGDONG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/3d4195f2fa3e9da4.html",
+     "location": null
+    },
+    {
+     "key": "maritime:粤航警923/2026",
+     "id": "粤航警923/2026",
+     "issuer": "珠海海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-23T02:00:00Z",
+     "end_utc": "2026-12-23T06:00:00Z",
+     "polygons": [
+      [
+       [
+        21.8967,
+        114.2033
+       ],
+       [
+        21.9187,
+        114.232
+       ],
+       [
+        21.8967,
+        114.2583
+       ],
+       [
+        21.8747,
+        114.2292
+       ]
+      ]
+     ],
+     "text": "粤航警923/26，南海，12月23日1000时至1400时，在以下四点连线海域内进行实弹射击： （1）21-53.80N 114-12.20E； （2）21-55.12N 114-13.92E； （3）21-53.80N 114-15.50E； （4）21-52.48N 114-13.75E。禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c02be54fd54d41f5986f3f41f6d596d3.html",
+     "location": null
+    }
+   ]
+  },
+  {
    "id": "notice:maritime:琼航警279/2026",
    "kind": "notice",
    "name": "演習（三亜海事局）",
@@ -207,85 +485,6 @@
      ],
      "text": "琼航警279/26，南海，2026年12月23日至12月31日，在17-42.25N 110-07.81E，17-44.30N 110-28.80E，17-46.75N 110-53.86E，17-49.31N 111-20.03E，18-12.03N 111-20.20E，18-33.40N 111-20.36E，18-45.50N 111-08.43E，18-59.06N 110-54.86E，18-40.05N 110-35.16E，18-23.73N 110-18.16E，18-04.03N 110-08.98E，17-47.91N 110-01.46E十二点连线水域范围内进行军事训练，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/d3dad6f5f731492daad20c75716c81af.html",
-     "location": null
-    }
-   ]
-  },
-  {
-   "id": "notice:maritime:GD795/2026",
-   "kind": "notice",
-   "name": "射撃（珠海海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-23",
-   "end": "2026-12-23",
-   "lat": 21.9,
-   "lon": 114.23,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:GD795/2026",
-     "id": "GD795/2026",
-     "issuer": "珠海海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-23T02:00:00Z",
-     "end_utc": "2026-12-23T06:00:00Z",
-     "polygons": [
-      [
-       [
-        21.8967,
-        114.2033
-       ],
-       [
-        21.9187,
-        114.232
-       ],
-       [
-        21.8967,
-        114.2583
-       ],
-       [
-        21.8747,
-        114.2292
-       ]
-      ]
-     ],
-     "text": "GD795/26 SOUTH CHINA SEA GUN FIRING IN AREA BOUNDED BY 21-53.80N 114-12.20E，21-55.12N 114-13.92E，21-53.80N 114-15.50E AND 21-52.48N 114-13.75E. FROM 230200 UTC TO 230600 UTC DEC. ENTERING PROHIBITED. GUANGDONG MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/3d4195f2fa3e9da4.html",
-     "location": null
-    },
-    {
-     "key": "maritime:粤航警923/2026",
-     "id": "粤航警923/2026",
-     "issuer": "珠海海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-23T02:00:00Z",
-     "end_utc": "2026-12-23T06:00:00Z",
-     "polygons": [
-      [
-       [
-        21.8967,
-        114.2033
-       ],
-       [
-        21.9187,
-        114.232
-       ],
-       [
-        21.8967,
-        114.2583
-       ],
-       [
-        21.8747,
-        114.2292
-       ]
-      ]
-     ],
-     "text": "粤航警923/26，南海，12月23日1000时至1400时，在以下四点连线海域内进行实弹射击： （1）21-53.80N 114-12.20E； （2）21-55.12N 114-13.92E； （3）21-53.80N 114-15.50E； （4）21-52.48N 114-13.75E。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c02be54fd54d41f5986f3f41f6d596d3.html",
      "location": null
     }
    ]
