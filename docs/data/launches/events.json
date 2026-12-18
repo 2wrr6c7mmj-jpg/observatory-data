@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T16:14:41Z",
+ "generated_utc": "2026-12-18T18:01:31Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1437,6 +1437,38 @@
    ]
   },
   {
+   "window_start_utc": "2026-12-19T05:29Z",
+   "window_end_utc": "2026-12-19T06:49Z",
+   "areas": [
+    [
+     38.996,
+     89.6
+    ]
+   ],
+   "notices": [
+    "aviation:A6611/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
+   "window_start_utc": "2026-12-19T09:06Z",
+   "window_end_utc": "2026-12-19T10:26Z",
+   "areas": [
+    [
+     38.996,
+     89.6
+    ]
+   ],
+   "notices": [
+    "aviation:A6613/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-12-20T22:40Z",
    "window_end_utc": "2026-12-21T04:40Z",
    "areas": [
@@ -2160,7 +2192,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 53
+   "event_index": 55
   },
   {
    "ll2_id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
@@ -2178,7 +2210,7 @@
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
    "slug": "kuaizhou-11-unknown-payload",
-   "event_index": 55
+   "event_index": 57
   },
   {
    "ll2_id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
@@ -2196,7 +2228,7 @@
    "lon": 102.029008,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
    "slug": "long-march-2c-unknown-payload",
-   "event_index": 56
+   "event_index": 58
   },
   {
    "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
@@ -2214,7 +2246,7 @@
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
    "slug": "long-march-4b-unknown-payload",
-   "event_index": 57
+   "event_index": 59
   },
   {
    "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
@@ -2232,7 +2264,7 @@
    "lon": 119.598667,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
    "slug": "smart-dragon-3-unknown-payload",
-   "event_index": 58
+   "event_index": 60
   },
   {
    "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
@@ -2250,7 +2282,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 59
+   "event_index": 61
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
