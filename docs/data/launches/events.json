@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T06:30:10Z",
+ "generated_utc": "2026-12-18T07:16:53Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1476,12 +1476,14 @@
     19.597275,
     110.930753
    ],
+   "azimuth_deg": 140.4,
+   "inclination_deg": 53.1,
    "recorded_launches": [
     {
      "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
      "name": "Long March 8A | SatNet LEO Group TBD?",
-     "status": "TBC",
-     "net_utc": "2026-12-20T23:00:00Z",
+     "status": "Go",
+     "net_utc": "2026-12-21T00:40:00Z",
      "rocket": "Long March 8A",
      "orbit": "LEO",
      "pad": "Commercial LC-1"
@@ -1500,9 +1502,26 @@
    "notices": [
     "aviation:A6576/26"
    ],
-   "method": "none",
-   "site": null,
-   "country": "CN"
+   "method": "schedule",
+   "site": "酒泉",
+   "country": "CN",
+   "site_latlon": [
+    40.969117,
+    100.343333
+   ],
+   "azimuth_deg": 138.4,
+   "inclination_deg": 59.9,
+   "recorded_launches": [
+    {
+     "ll2_id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
+     "name": "Kuaizhou 11 | Unknown Payload",
+     "status": "Go",
+     "net_utc": "2026-12-21T18:35:00Z",
+     "rocket": "Kuaizhou 11",
+     "orbit": "N/A",
+     "pad": "Launch Area 95A"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-24T14:21Z",
@@ -1516,13 +1535,30 @@
    "notices": [
     "aviation:A6577/26"
    ],
-   "method": "none",
-   "site": null,
-   "country": "CN"
+   "method": "schedule",
+   "site": "西昌",
+   "country": "CN",
+   "site_latlon": [
+    28.247059,
+    102.029008
+   ],
+   "azimuth_deg": 136.4,
+   "inclination_deg": 52.6,
+   "recorded_launches": [
+    {
+     "ll2_id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
+     "name": "Long March 2C | Unknown Payload",
+     "status": "Go",
+     "net_utc": "2026-12-24T14:25:00Z",
+     "rocket": "Long March 2C",
+     "orbit": "N/A",
+     "pad": "Launch Complex 3 (LC-3/LA-1)"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-26T10:00Z",
-   "window_end_utc": "2026-12-31T13:00Z",
+   "window_end_utc": "2026-12-26T13:00Z",
    "areas": [
     [
      30.259,
@@ -1532,9 +1568,59 @@
    "notices": [
     "aviation:P6392/26"
    ],
-   "method": "none",
-   "site": null,
-   "country": null
+   "method": "schedule",
+   "site": "酒泉",
+   "country": "CN",
+   "site_latlon": [
+    40.960482,
+    100.298059
+   ],
+   "azimuth_deg": 109.0,
+   "inclination_deg": 44.4,
+   "recorded_launches": [
+    {
+     "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
+     "name": "Long March 4B | Unknown Payload",
+     "status": "TBC",
+     "net_utc": "2026-12-26T10:00:00Z",
+     "rocket": "Long March 4B",
+     "orbit": "N/A",
+     "pad": "Launch Area 94 (SLS-2 / 603)"
+    }
+   ]
+  },
+  {
+   "window_start_utc": "2026-12-27T00:00Z",
+   "window_end_utc": "2026-12-27T04:00Z",
+   "areas": [
+    [
+     26.875,
+     132.204
+    ]
+   ],
+   "notices": [
+    "aviation:P6410/26"
+   ],
+   "method": "schedule",
+   "site": "海陽（海上発射）",
+   "country": "CN",
+   "site_latlon": [
+    35.391667,
+    119.598667
+   ],
+   "azimuth_deg": 124.9,
+   "inclination_deg": 48.0,
+   "recorded_launches": [
+    {
+     "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
+     "name": "Smart Dragon 3 | Unknown Payload",
+     "status": "TBC",
+     "net_utc": "2026-12-27T00:00:00Z",
+     "rocket": "Smart Dragon 3",
+     "orbit": "N/A",
+     "pad": "Rizhao offshore launch location"
+    }
+   ]
   },
   {
    "window_start_utc": "2026-12-28T20:00Z",
@@ -1555,51 +1641,17 @@
     19.59755,
     110.936481
    ],
-   "other_day": [
-    "aviation:B6689/26"
-   ],
+   "azimuth_deg": 141.3,
+   "inclination_deg": 53.9,
    "recorded_launches": [
     {
-     "ll2_id": "84f8dd64-8146-45e1-b34c-7df662a59c65",
-     "name": "Hyperbola-3 | Demo Flight",
-     "status": "TBD",
-     "net_utc": "2026-12-31T00:00:00Z",
-     "rocket": "Hyperbola-3",
-     "orbit": "N/A",
-     "pad": "Commercial LC-2"
-    }
-   ]
-  },
-  {
-   "window_start_utc": "2026-12-31T00:00Z",
-   "window_end_utc": "2026-12-31T04:00Z",
-   "areas": [
-    [
-     26.875,
-     132.204
-    ]
-   ],
-   "notices": [
-    "aviation:P6410/26"
-   ],
-   "method": "schedule",
-   "site": "酒泉",
-   "country": "CN",
-   "site_latlon": [
-    40.891596,
-    100.217289
-   ],
-   "azimuth_deg": 108.0,
-   "inclination_deg": 44.0,
-   "recorded_launches": [
-    {
-     "ll2_id": "dc570565-4dcf-4ab9-8174-bf88efef477f",
-     "name": "Long March 12A | Flight 2",
-     "status": "TBD",
-     "net_utc": "2026-12-31T00:00:00Z",
-     "rocket": "Long March 12A",
+     "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
+     "name": "Long March 12 | SatNet LEO Group TBD?",
+     "status": "TBC",
+     "net_utc": "2026-12-28T20:00:00Z",
+     "rocket": "Long March 12",
      "orbit": "LEO",
-     "pad": "Long March 12 series Pad"
+     "pad": "Commercial LC-2"
     }
    ]
   }
@@ -2094,8 +2146,8 @@
   {
    "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
    "name": "Long March 8A | SatNet LEO Group TBD?",
-   "status": "TBC",
-   "net_utc": "2026-12-20T23:00:00Z",
+   "status": "Go",
+   "net_utc": "2026-12-21T00:40:00Z",
    "rocket": "Long March 8A",
    "provider": "China Aerospace Science and Technology Corporation",
    "orbit": "LEO",
@@ -2108,6 +2160,96 @@
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
    "event_index": 54
+  },
+  {
+   "ll2_id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
+   "name": "Kuaizhou 11 | Unknown Payload",
+   "status": "Go",
+   "net_utc": "2026-12-21T18:35:00Z",
+   "rocket": "Kuaizhou 11",
+   "provider": "ExPace",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "pad": "Launch Area 95A",
+   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "country": "CHN",
+   "lat": 40.969117,
+   "lon": 100.343333,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+   "slug": "kuaizhou-11-unknown-payload",
+   "event_index": 55
+  },
+  {
+   "ll2_id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
+   "name": "Long March 2C | Unknown Payload",
+   "status": "Go",
+   "net_utc": "2026-12-24T14:25:00Z",
+   "rocket": "Long March 2C",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "pad": "Launch Complex 3 (LC-3/LA-1)",
+   "location": "Xichang Satellite Launch Center, People's Republic of China",
+   "country": "CHN",
+   "lat": 28.247059,
+   "lon": 102.029008,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
+   "slug": "long-march-2c-unknown-payload",
+   "event_index": 56
+  },
+  {
+   "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
+   "name": "Long March 4B | Unknown Payload",
+   "status": "TBC",
+   "net_utc": "2026-12-26T10:00:00Z",
+   "rocket": "Long March 4B",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "pad": "Launch Area 94 (SLS-2 / 603)",
+   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "country": "CHN",
+   "lat": 40.960482,
+   "lon": 100.298059,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "slug": "long-march-4b-unknown-payload",
+   "event_index": 57
+  },
+  {
+   "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
+   "name": "Smart Dragon 3 | Unknown Payload",
+   "status": "TBC",
+   "net_utc": "2026-12-27T00:00:00Z",
+   "rocket": "Smart Dragon 3",
+   "provider": "China Rocket Co. Ltd.",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "pad": "Rizhao offshore launch location",
+   "location": "Haiyang Oriental Spaceport",
+   "country": "CHN",
+   "lat": 35.391667,
+   "lon": 119.598667,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+   "slug": "smart-dragon-3-unknown-payload",
+   "event_index": 58
+  },
+  {
+   "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
+   "name": "Long March 12 | SatNet LEO Group TBD?",
+   "status": "TBC",
+   "net_utc": "2026-12-28T20:00:00Z",
+   "rocket": "Long March 12",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "orbit": "LEO",
+   "mission_type": "Communications",
+   "pad": "Commercial LC-2",
+   "location": "Wenchang Space Launch Site, People's Republic of China",
+   "country": "CHN",
+   "lat": 19.59755,
+   "lon": 110.936481,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
+   "slug": "long-march-12-satnet-leo-group-tbd",
+   "event_index": 59
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -2143,7 +2285,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/84f8dd64-8146-45e1-b34c-7df662a59c65/",
    "slug": "hyperbola-3-demo-flight",
-   "event_index": 58
+   "event_index": null
   },
   {
    "ll2_id": "8d2a11e2-51e3-4841-a616-d41589373025",
@@ -2215,7 +2357,7 @@
    "lon": 100.217289,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/dc570565-4dcf-4ab9-8174-bf88efef477f/",
    "slug": "long-march-12a-flight-2",
-   "event_index": 59
+   "event_index": null
   },
   {
    "ll2_id": "21561fba-dc41-41b3-9d18-e13339fc3396",

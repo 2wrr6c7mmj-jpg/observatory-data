@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T06:30:10Z",
+ "generated_utc": "2026-12-18T07:16:53Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -243,10 +243,10 @@
    "rocket": "Long March 8A",
    "rocket_ja": "長征8A号",
    "provider": "China Aerospace Science and Technology Corporation",
-   "status": "TBC",
-   "net_utc": "2026-12-20T23:00:00Z",
-   "window_start_utc": "2026-12-20T23:00:00Z",
-   "window_end_utc": "2026-12-21T02:00:00Z",
+   "status": "Go",
+   "net_utc": "2026-12-21T00:40:00Z",
+   "window_start_utc": "2026-12-21T00:35:00Z",
+   "window_end_utc": "2026-12-21T01:00:00Z",
    "orbit": "LEO",
    "mission_type": "Communications",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
@@ -260,6 +260,8 @@
     "pad": "Commercial LC-1",
     "method": "schedule"
    },
+   "azimuth_deg": 140.4,
+   "inclination_deg": 53.1,
    "estimated_window": {
     "start_utc": "2026-12-21T00:36:00Z",
     "end_utc": "2026-12-21T01:00:00Z"
@@ -359,22 +361,31 @@
    ]
   },
   {
-   "id": "notice:2026-12-21T18:28Z:unknown:A6576/26",
-   "basis": "notices",
-   "name": null,
-   "rocket": null,
-   "rocket_ja": null,
-   "provider": null,
-   "status": null,
-   "net_utc": null,
+   "id": "ll2:ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
+   "basis": "ll2",
+   "name": "Kuaizhou 11 | Unknown Payload",
+   "rocket": "Kuaizhou 11",
+   "rocket_ja": "快舟11",
+   "provider": "ExPace",
+   "status": "Go",
+   "net_utc": "2026-12-21T18:35:00Z",
    "window_start_utc": "2026-12-21T18:28:00Z",
    "window_end_utc": "2026-12-21T18:50:00Z",
-   "orbit": null,
-   "mission_type": null,
-   "url": null,
-   "slug": null,
-   "site": null,
-   "vehicle_candidates": [],
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+   "slug": "kuaizhou-11-unknown-payload",
+   "site": {
+    "name": "酒泉",
+    "lat": 40.969117,
+    "lon": 100.343333,
+    "country": "CN",
+    "inland": true,
+    "pad": "Launch Area 95A",
+    "method": "schedule"
+   },
+   "azimuth_deg": 138.4,
+   "inclination_deg": 59.9,
    "estimated_window": {
     "start_utc": "2026-12-21T18:28:00Z",
     "end_utc": "2026-12-21T18:50:00Z"
@@ -395,6 +406,7 @@
      "slot_end_utc": "2026-12-21T18:50:00Z",
      "role": "main",
      "reserve_slots": 0,
+     "place": "track",
      "polygons": [
       [
        [
@@ -423,22 +435,31 @@
    ]
   },
   {
-   "id": "notice:2026-12-24T14:21Z:unknown:A6577/26",
-   "basis": "notices",
-   "name": null,
-   "rocket": null,
-   "rocket_ja": null,
-   "provider": null,
-   "status": null,
-   "net_utc": null,
+   "id": "ll2:113d7d42-1e9d-4431-87a7-ccdf61580f4e",
+   "basis": "ll2",
+   "name": "Long March 2C | Unknown Payload",
+   "rocket": "Long March 2C",
+   "rocket_ja": "長征2C号",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "status": "Go",
+   "net_utc": "2026-12-24T14:25:00Z",
    "window_start_utc": "2026-12-24T14:21:00Z",
    "window_end_utc": "2026-12-24T14:46:00Z",
-   "orbit": null,
-   "mission_type": null,
-   "url": null,
-   "slug": null,
-   "site": null,
-   "vehicle_candidates": [],
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
+   "slug": "long-march-2c-unknown-payload",
+   "site": {
+    "name": "西昌",
+    "lat": 28.247059,
+    "lon": 102.029008,
+    "country": "CN",
+    "inland": true,
+    "pad": "Launch Complex 3 (LC-3/LA-1)",
+    "method": "schedule"
+   },
+   "azimuth_deg": 136.4,
+   "inclination_deg": 52.6,
    "estimated_window": {
     "start_utc": "2026-12-24T14:21:00Z",
     "end_utc": "2026-12-24T14:46:00Z"
@@ -459,6 +480,7 @@
      "slot_end_utc": "2026-12-24T14:46:00Z",
      "role": "main",
      "reserve_slots": 0,
+     "place": "track",
      "polygons": [
       [
        [
