@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T12:58:48Z",
+ "generated_utc": "2026-12-18T14:27:35Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1437,35 +1437,20 @@
    ]
   },
   {
-   "window_start_utc": "2026-12-20T23:45Z",
-   "window_end_utc": "2026-12-27T03:16Z",
+   "window_start_utc": "2026-12-20T22:40Z",
+   "window_end_utc": "2026-12-21T04:40Z",
    "areas": [
     [
-     26.947,
-     155.78
-    ]
-   ],
-   "notices": [
-    "aviation:P6288/26"
-   ],
-   "method": "none",
-   "site": null,
-   "country": null
-  },
-  {
-   "window_start_utc": "2026-12-21T00:35Z",
-   "window_end_utc": "2026-12-21T01:11Z",
-   "areas": [
-    [
-     12.696,
+     12.698,
      116.7
     ],
     [
-     7.581,
-     120.706
+     7.715,
+     120.601
     ]
    ],
    "notices": [
+    "maritime:NAVAREA XI 26-0555",
     "aviation:B6683/26",
     "aviation:B6685/26"
    ],
@@ -1489,6 +1474,22 @@
      "pad": "Commercial LC-1"
     }
    ]
+  },
+  {
+   "window_start_utc": "2026-12-20T23:45Z",
+   "window_end_utc": "2026-12-27T03:16Z",
+   "areas": [
+    [
+     26.947,
+     155.78
+    ]
+   ],
+   "notices": [
+    "aviation:P6288/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": null
   },
   {
    "window_start_utc": "2026-12-21T18:28Z",
@@ -2159,7 +2160,7 @@
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
    "slug": "long-march-8a-satnet-leo-group-tbd",
-   "event_index": 54
+   "event_index": 53
   },
   {
    "ll2_id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",

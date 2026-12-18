@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T12:58:48Z",
+ "generated_utc": "2026-12-18T14:27:35Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,70 +9,6 @@
  },
  "launch_horizon_days": 7,
  "launches": [
-  {
-   "id": "notice:2026-12-18T12:20Z:unknown:A6595/26",
-   "basis": "notices",
-   "name": null,
-   "rocket": null,
-   "rocket_ja": null,
-   "provider": null,
-   "status": null,
-   "net_utc": null,
-   "window_start_utc": "2026-12-18T12:20:00Z",
-   "window_end_utc": "2026-12-18T13:00:00Z",
-   "orbit": null,
-   "mission_type": null,
-   "url": null,
-   "slug": null,
-   "site": null,
-   "vehicle_candidates": [],
-   "estimated_window": {
-    "start_utc": "2026-12-18T12:20:00Z",
-    "end_utc": "2026-12-18T13:00:00Z"
-   },
-   "notice_state": "matched",
-   "notices": [
-    {
-     "key": "aviation:A6595/26",
-     "id": "A6595/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZWUQ）",
-     "country": "CN",
-     "start_utc": "2026-12-18T12:20:00Z",
-     "end_utc": "2026-12-18T13:00:00Z",
-     "slot_start_utc": "2026-12-18T12:20:00Z",
-     "slot_end_utc": "2026-12-18T13:00:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "polygons": [
-      [
-       [
-        41.325,
-        94.4275
-       ],
-       [
-        39.4297,
-        84.6581
-       ],
-       [
-        37.8686,
-        85.1067
-       ],
-       [
-        39.6339,
-        92.0411
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6595/26 NOTAMN\r\nQ)ZWUQ/QRTCA/IV/BO/W/000/999/\r\nA)ZWUQ B)2612181220 C)2612181300 \r\nE) ALL ACFT ARE FORBIDDEN TO FLY INTO THE AREA,BOUNDED BY: \r\nN411930E0942539-N392547E0843929-N375207E0850624-N393802E0920228  \r\nBACK TO START.\r\nF)GND G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZWUQ"
-    }
-   ]
-  },
   {
    "id": "ll2:71b49ac5-941f-4804-9943-e9346877914a",
    "basis": "ll2",
@@ -268,6 +204,83 @@
    },
    "notice_state": "matched",
    "notices": [
+    {
+     "key": "maritime:NAVAREA XI 26-0555",
+     "id": "NAVAREA XI 26-0555",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "日本（海上保安庁）",
+     "country": "JP",
+     "start_utc": "2026-12-20T22:40:00Z",
+     "end_utc": "2026-12-21T04:40:00Z",
+     "slot_start_utc": "2026-12-20T22:40:00Z",
+     "slot_end_utc": "2026-12-21T04:40:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "place": "track",
+     "axis_gap_deg": 0.7,
+     "polygons": [
+      [
+       [
+        12.09,
+        116.82
+       ],
+       [
+        12.96,
+        116.13
+       ],
+       [
+        13.3,
+        116.58
+       ],
+       [
+        12.44,
+        117.27
+       ]
+      ],
+      [
+       [
+        7.08,
+        120.74
+       ],
+       [
+        7.95,
+        120.06
+       ],
+       [
+        8.29,
+        120.51
+       ],
+       [
+        7.42,
+        121.18
+       ]
+      ],
+      [
+       [
+        7.09,
+        120.62
+       ],
+       [
+        7.96,
+        119.95
+       ],
+       [
+        8.4,
+        120.54
+       ],
+       [
+        7.53,
+        121.21
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "NO.26-0555 　　　発表日時：2026年12月18日 21時\n\n\nSOUTH CHINA SEA, NORTHERN PART AND SULU \nSEA.\nSPACE DEBRIS.\n202240Z TO 210440Z DEC. AREAS BOUNDED BY\nA. 12-05.4N 116-49.2E\n   12-57.6N 116-07.8E\n   13-18.0N 116-34.8E\n   12-26.4N 117-16.2E.\nB. 07-04.8N 120-44.4E\n   07-57.0N 120-03.6E\n   08-17.4N 120-30.6E\n   07-25.2N 121-10.8E.\nC. 07-05.4N 120-37.2E\n   07-57.6N 119-57.0E\n   08-24.0N 120-32.4E\n   07-31.8N 121-12.6E.\nCANCEL THIS MSG 210540Z DEC.",
+     "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260555&LANG=JP",
+     "location": "南シナ海北部及びスールー海、宇宙ゴミ落下"
+    },
     {
      "key": "aviation:B6683/26",
      "id": "B6683/26",
