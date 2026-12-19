@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-19T08:59:46Z",
+ "generated_utc": "2026-12-19T10:56:26Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,70 +9,6 @@
  },
  "launch_horizon_days": 7,
  "launches": [
-  {
-   "id": "notice:2026-12-19T09:06Z:unknown:A6613/26",
-   "basis": "notices",
-   "name": null,
-   "rocket": null,
-   "rocket_ja": null,
-   "provider": null,
-   "status": null,
-   "net_utc": null,
-   "window_start_utc": "2026-12-19T09:06:00Z",
-   "window_end_utc": "2026-12-19T10:26:00Z",
-   "orbit": null,
-   "mission_type": null,
-   "url": null,
-   "slug": null,
-   "site": null,
-   "vehicle_candidates": [],
-   "estimated_window": {
-    "start_utc": "2026-12-19T09:06:00Z",
-    "end_utc": "2026-12-19T10:26:00Z"
-   },
-   "notice_state": "matched",
-   "notices": [
-    {
-     "key": "aviation:A6613/26",
-     "id": "A6613/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZWUQ）",
-     "country": "CN",
-     "start_utc": "2026-12-19T09:06:00Z",
-     "end_utc": "2026-12-19T10:26:00Z",
-     "slot_start_utc": "2026-12-19T09:06:00Z",
-     "slot_end_utc": "2026-12-19T10:26:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "polygons": [
-      [
-       [
-        39.05,
-        91.1667
-       ],
-       [
-        39.4667,
-        88.4667
-       ],
-       [
-        38.9167,
-        88.3
-       ],
-       [
-        38.5253,
-        90.4542
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6613/26 NOTAMN\r\nQ)ZWUQ/QRTCA/IV/BO/W/000/999/\r\nA)ZWUQ B)2612190906 C)2612191026 \r\nE) ALL ACFT ARE FORBIDDEN TO FLY INTO THE AREA,BOUNDED BY: \r\nN390300E0911000-N392800E0882800-N385500E0881800-N383131E0902715 \r\nBACK TO START.\r\nF)GND G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZWUQ"
-    }
-   ]
-  },
   {
    "id": "notice:2026-12-20T23:45Z:unknown:P6288/26",
    "basis": "notices",
@@ -507,6 +443,80 @@
      "text": "A6577/26 NOTAMN\r\nQ)ZJSA/QRDCA/IV/BO/W/000/999/1822N11134E032\r\nA)ZJSA B)2612241421 C)2612241446 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY: \r\nN182700E1110200-N185300E1113900-N181900E1120800-N175200E1112900,BAC\r\nK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZJSA"
+    }
+   ]
+  },
+  {
+   "id": "ll2:517a5db1-26e7-499c-9b1b-67a81d88e7bd",
+   "basis": "ll2",
+   "name": "Long March 4B | Unknown Payload",
+   "rocket": "Long March 4B",
+   "rocket_ja": "長征4B号",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "status": "TBC",
+   "net_utc": "2026-12-26T10:00:00Z",
+   "window_start_utc": "2026-12-26T10:00:00Z",
+   "window_end_utc": "2026-12-26T13:00:00Z",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "slug": "long-march-4b-unknown-payload",
+   "site": {
+    "name": "酒泉",
+    "lat": 40.960482,
+    "lon": 100.298059,
+    "country": "CN",
+    "inland": true,
+    "pad": "Launch Area 94 (SLS-2 / 603)",
+    "method": "schedule"
+   },
+   "azimuth_deg": 109.0,
+   "inclination_deg": 44.4,
+   "estimated_window": {
+    "start_utc": "2026-12-26T10:00:00Z",
+    "end_utc": "2026-12-26T13:00:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:P6392/26",
+     "id": "P6392/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-26T10:00:00Z",
+     "end_utc": "2026-12-31T13:00:00Z",
+     "slot_start_utc": "2026-12-26T10:00:00Z",
+     "slot_end_utc": "2026-12-26T13:00:00Z",
+     "role": "main",
+     "reserve_slots": 5,
+     "place": "track",
+     "polygons": [
+      [
+       [
+        30.25,
+        126.6
+       ],
+       [
+        29.8,
+        126.25
+       ],
+       [
+        30.2333,
+        125.55
+       ],
+       [
+        30.75,
+        125.8333
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6392/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12601E031\r\nA)RJJJ B)2612261000 C)2612311300\r\nD)1000/1300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 26-31 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3014N12533E - 3045N12550E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     }
    ]
   }
