@@ -172,3 +172,6 @@ ZJG,2026-12-14T10:40:58Z,sentinel-1d,ascending,84,ZJG-land-v3,naval-1,0,0,0,21,0
 WHI,2026-12-15T09:47:40Z,sentinel-1d,ascending,98,WHI-land-v1,naval-1,0,0,0,5,0,0,7,0,0,9,0,0
 LSN,2026-12-15T09:48:09Z,sentinel-1d,ascending,98,LSN-land-v1,naval-1,0,0,0,8,0,0,15,0,0,31,0,0
 HKG,2026-12-16T10:24:49Z,sentinel-1d,ascending,113,HKG-land-v1,naval-1,0,0,0,5,1,0,3,1,0,3,5,0
+XMN,2026-12-18T10:08:55Z,sentinel-1d,ascending,142,XMN-land-v1,naval-1,0,0,0,1,6,0,4,10,0,5,11,0
+MAW,2026-12-18T10:09:24Z,sentinel-1d,ascending,142,MAW-land-v2,naval-1,1,0,0,1,0,2,0,0,2,0,0,3
+NDS,2026-12-18T10:09:24Z,sentinel-1d,ascending,142,NDS-land-v1,naval-1,0,0,0,3,0,1,10,0,2,20,0,3

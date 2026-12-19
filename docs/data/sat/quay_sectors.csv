@@ -427,3 +427,9 @@ LSN,2026-12-15T09:48:09Z,98,LSN-land-v1,A2,南の潜水艦の櫛形桟橋（老�
 LSN,2026-12-15T09:48:09Z,98,LSN-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
 HKG,2026-12-16T10:24:49Z,113,HKG-land-v1,A1,昂船洲の南岸の四角い港池,naval,3,3,est-1,3,3,4,est-2.2,1,0,2,ZJG,quay-v2
 HKG,2026-12-16T10:24:49Z,113,HKG-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+XMN,2026-12-18T10:08:55Z,142,XMN-land-v1,A1,廈門水警区（OSM way/409154029）,naval,1,5,est-1,3,2,4,est-2.2,1,0,2,ZJG,quay-v2
+XMN,2026-12-18T10:08:55Z,142,XMN-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+MAW,2026-12-18T10:09:24Z,142,MAW-land-v2,A1,馬尾造船所の岸壁（OSM way/431595199）,naval,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+MAW,2026-12-18T10:09:24Z,142,MAW-land-v2,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+NDS,2026-12-18T10:09:24Z,142,NDS-land-v1,A1,南岸（城澳）の桟橋（約 850 m、連絡橋 3 本）,naval,4,20,est-1,9,5,12,est-2.2,3,2,5,ZJG,quay-v2
+NDS,2026-12-18T10:09:24Z,142,NDS-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
