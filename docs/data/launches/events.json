@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-19T06:25:48Z",
+ "generated_utc": "2026-12-19T07:00:30Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1427,11 +1427,11 @@
    "recorded_launches": [
     {
      "ll2_id": "71b49ac5-941f-4804-9943-e9346877914a",
-     "name": "Long March 6A | Unknown Payload",
-     "status": "Go",
-     "net_utc": "2026-12-18T17:10:00Z",
+     "name": "Long March 6A | Yaogan 50-05",
+     "status": "Success",
+     "net_utc": "2026-12-18T17:12:00Z",
      "rocket": "Long March 6A",
-     "orbit": "N/A",
+     "orbit": "LEO",
      "pad": "Launch Complex 9A"
     }
    ]
@@ -2160,20 +2160,20 @@
   },
   {
    "ll2_id": "71b49ac5-941f-4804-9943-e9346877914a",
-   "name": "Long March 6A | Unknown Payload",
-   "status": "Go",
-   "net_utc": "2026-12-18T17:10:00Z",
+   "name": "Long March 6A | Yaogan 50-05",
+   "status": "Success",
+   "net_utc": "2026-12-18T17:12:00Z",
    "rocket": "Long March 6A",
    "provider": "China Aerospace Science and Technology Corporation",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
+   "orbit": "LEO",
+   "mission_type": "Government/Top Secret",
    "pad": "Launch Complex 9A",
    "location": "Taiyuan Satellite Launch Center, People's Republic of China",
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
-   "slug": "long-march-6a-unknown-payload",
+   "slug": "long-march-6a-yaogan-50-05",
    "event_index": 52
   },
   {

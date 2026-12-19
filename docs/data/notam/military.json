@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-19T06:25:46Z",
+ "generated_utc": "2026-12-19T07:00:27Z",
  "snapshot": "snapshot-8ae2dc4893823432.json",
  "items": [
   {
@@ -27503,87 +27503,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "P6189/26",
-    "snapshot": "snapshot-8ae2dc4893823432.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6203/26",
-   "id": "P6203/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWMLW",
-   "category": "firing",
-   "categories": [
-    "firing",
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "firing",
-     "rule": "firing",
-     "matched": "FRNG"
-    },
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-source",
-     "matched": "SOURCE/JSDF"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-14T22:00:00Z",
-    "end_utc": "2026-12-19T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "2200/0700"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        35.3136,
-        138.82
-       ],
-       [
-        35.2939,
-        138.8508
-       ],
-       [
-        35.2972,
-        138.8139
-       ],
-       [
-        35.3136,
-        138.82
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6203/26 NOTAMN\r\nQ)RJJJ/QWMLW/IV/BO/W/000/109/3518N13850E002\r\nA)RJJJ B)2612142200 C)2612190700\r\nD)2200/0700\r\nE)FRNG:\r\nWEAPON: 81MORTAR\r\nAREA: BOUNDED BY FLW POINTS\r\n351849N1384912E - 351738N1385103E - 351750N1384850E - 351849N1384912E\r\nR-114(HIGASHIFUJI MANEUVERING AREA)\r\n(GOTENBA-SHI IN SHIZUOKA)\r\nRMK: SOURCE/JSDF-G(RJAT)\r\nF)SFC G)10900FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6203/26",
     "snapshot": "snapshot-8ae2dc4893823432.json"
    },
    "launch": null
@@ -76098,92 +76017,6 @@
    "launch": null
   },
   {
-   "key": "aviation:D3797/26",
-   "id": "D3797/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRDCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RD",
-     "matched": "QRDCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-13T23:00:00Z",
-    "end_utc": "2026-12-19T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "13 2300-14 0900, 16 2300-17 0900, 18 19 0500-0700"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        34.6844,
-        128.7242
-       ],
-       [
-        34.7683,
-        128.8419
-       ],
-       [
-        34.7789,
-        128.8939
-       ],
-       [
-        34.5631,
-        129.0558
-       ],
-       [
-        34.1536,
-        128.7197
-       ],
-       [
-        34.3367,
-        128.5872
-       ],
-       [
-        34.6844,
-        128.7242
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "D3797/26 NOTAMN  \r\nQ)RKRR/QRDCA/IV/BO/W/000/050/3428N12848E024\r\nA)RKRR B)2612132300 C)2612190700\r\nD)13 2300-14 0900, 16 2300-17 0900, 18 19 0500-0700\r\nE)DANGER AREA RK D99 ACT\r\nF)SFC G)5000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "D3797/26",
-    "snapshot": "snapshot-8ae2dc4893823432.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3810/26",
    "id": "D3810/26",
    "dataset": "aviation",
@@ -80643,7 +80476,7 @@
     "start_utc": "2026-12-19T06:45:00Z",
     "end_utc": "2026-12-20T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "19 0645-0730, 20 0545-0630"
    },
