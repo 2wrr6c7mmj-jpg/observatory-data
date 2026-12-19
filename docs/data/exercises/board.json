@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-19T06:42:04Z",
+ "generated_utc": "2026-12-19T09:27:01Z",
  "today": "2026-12-19",
  "days": 31,
  "counts": {
   "event": 1,
-  "notice": 6,
+  "notice": 5,
   "forecast": 0
  },
  "rules": {
@@ -128,121 +128,6 @@
      ],
      "text": "辽航警521/26，渤海海峡黄海北部，自12月14日1000时至27日1600时在38-51.7N121-38.2E、38-34.2N121-38.2E、38-33.9N121-07.9E、38-48.2N121-14.1E诸点连线范围内执行军事任务。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/48512854f408439e95ff92bd5ddace1d.html",
-     "location": null
-    }
-   ]
-  },
-  {
-   "id": "notice:maritime:LN460/2026",
-   "kind": "notice",
-   "name": "演習（葫芦島海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-18",
-   "end": "2026-12-19",
-   "lat": 39.67,
-   "lon": 120.18,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:LN460/2026",
-     "id": "LN460/2026",
-     "issuer": "葫芦島海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-18T20:25:00Z",
-     "end_utc": "2026-12-19T08:25:00Z",
-     "polygons": [
-      [
-       [
-        40.0813,
-        120.8195
-       ],
-       [
-        40.203,
-        120.6463
-       ],
-       [
-        39.9367,
-        120.3313
-       ],
-       [
-        39.8147,
-        120.5037
-       ]
-      ],
-      [
-       [
-        39.233,
-        119.8567
-       ],
-       [
-        39.3387,
-        119.9453
-       ],
-       [
-        39.447,
-        119.7317
-       ],
-       [
-        39.3412,
-        119.6428
-       ]
-      ]
-     ],
-     "text": "LN460/26 BOHAI SEA MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 40-04.88N 120-49.17E，40-12.18N 120-38.78E，39-56.20N 120-19.88E，39-48.88N 120-30.22E AND AREA BOUNDED BY THE LINES JOINING 39-13.98N 119-51.40E，39-20.32N 119-56.72E，39-26.82N 119-43.90E，39-20.47N 119-38.57E FROM 182025UTC TO 190825UTC DEC.ENTERING PROHIBITED.LIAONING MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/7e6a056ef21e9660.html",
-     "location": null
-    },
-    {
-     "key": "maritime:辽航警530/2026",
-     "id": "辽航警530/2026",
-     "issuer": "葫芦島海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-18T20:25:00Z",
-     "end_utc": "2026-12-19T08:25:00Z",
-     "polygons": [
-      [
-       [
-        40.0813,
-        120.8195
-       ],
-       [
-        40.203,
-        120.6463
-       ],
-       [
-        39.9367,
-        120.3313
-       ],
-       [
-        39.8147,
-        120.5037
-       ]
-      ],
-      [
-       [
-        39.233,
-        119.8567
-       ],
-       [
-        39.3387,
-        119.9453
-       ],
-       [
-        39.447,
-        119.7317
-       ],
-       [
-        39.3412,
-        119.6428
-       ]
-      ]
-     ],
-     "text": "辽航警530/26，渤海，自12月19日0425时至1625时在40-04.88N 120-49.17E、40-12.18N 120-38.78E、39-56.20N 120-19.88E、39-48.88N 120-30.22E诸点连线范围内和39-13.98N 119-51.40E、39-20.32N 119-56.72E、39-26.82N 119-43.90E、39-20.47N 119-38.57E诸点连线范围内进行军事演习。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/048818598af5416ca9eca0d14ffd683c.html",
      "location": null
     }
    ]
