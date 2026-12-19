@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-19T12:43:41Z",
+ "generated_utc": "2026-12-19T13:37:47Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -473,8 +473,8 @@
    "azimuth_deg": 109.0,
    "inclination_deg": 44.4,
    "estimated_window": {
-    "start_utc": "2026-12-26T10:00:00Z",
-    "end_utc": "2026-12-26T13:00:00Z"
+    "start_utc": "2026-12-26T11:33:00Z",
+    "end_utc": "2026-12-26T11:54:00Z"
    },
    "notice_state": "matched",
    "notices": [
@@ -517,6 +517,87 @@
      "text": "P6392/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3016N12601E031\r\nA)RJJJ B)2612261000 C)2612311300\r\nD)1000/1300\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 26-31 2026.\r\n\r\nAREA:\r\n3015N12636E - 2948N12615E - 3014N12533E - 3045N12550E - 3015N12636E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
+    },
+    {
+     "key": "aviation:A6619/26",
+     "id": "A6619/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-26T11:32:00Z",
+     "end_utc": "2026-12-26T11:54:00Z",
+     "slot_start_utc": "2026-12-26T11:32:00Z",
+     "slot_end_utc": "2026-12-26T11:54:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "place": "track",
+     "polygons": [
+      [
+       [
+        39.3333,
+        107.1667
+       ],
+       [
+        39.2167,
+        107.5833
+       ],
+       [
+        39.0333,
+        107.5
+       ],
+       [
+        39.15,
+        107.0833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6619/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3911N10719E012\r\nA)ZLHW B)2612261132 C)2612261154 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED \r\nBY:N392000E1071000-N391300E1073500-N390200E1073000-N390900E1070500,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    },
+    {
+     "key": "aviation:A6620/26",
+     "id": "A6620/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-26T11:33:00Z",
+     "end_utc": "2026-12-26T11:58:00Z",
+     "slot_start_utc": "2026-12-26T11:33:00Z",
+     "slot_end_utc": "2026-12-26T11:58:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "place": "track",
+     "axis_gap_deg": 1.1,
+     "polygons": [
+      [
+       [
+        38.8333,
+        109.2
+       ],
+       [
+        38.6333,
+        109.85
+       ],
+       [
+        38.3667,
+        109.7167
+       ],
+       [
+        38.55,
+        109.0667
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6620/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3835N10927E019\r\nA)ZLHW B)2612261133 C)2612261158 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED \r\nBY:N385000E1091200-N383800E1095100-N382200E1094300-N383300E1090400,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
     }
    ]
   }
