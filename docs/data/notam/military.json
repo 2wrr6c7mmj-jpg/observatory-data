@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T23:36:51Z",
+ "generated_utc": "2026-12-19T00:54:51Z",
  "snapshot": "snapshot-e7cdf645058f9e43.json",
  "items": [
   {
@@ -42031,7 +42031,7 @@
     "start_utc": "2026-12-19T00:00:00Z",
     "end_utc": "2026-12-23T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "19 23 0000/0800"
    },
@@ -42094,7 +42094,7 @@
     "start_utc": "2026-12-19T00:00:00Z",
     "end_utc": "2026-12-30T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "19 30 0000/0800"
    },
@@ -76508,166 +76508,6 @@
    "launch": null
   },
   {
-   "key": "aviation:E5740/26",
-   "id": "E5740/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-13T23:30:00Z",
-    "end_utc": "2026-12-18T23:59:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "13 15-16 18 2330-2359"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        35,
-        127.3039
-       ],
-       [
-        35,
-        128.375
-       ],
-       [
-        34.825,
-        128.3583
-       ],
-       [
-        34.1464,
-        127.3036
-       ],
-       [
-        35,
-        127.3039
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "E5740/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/200/430/3434N12750E038\r\nA)RKRR B)2612132330 C)2612182359\r\nD)13 15-16 18 2330-2359\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nAREA BOUNDED BY THE FOLLOWING\r\n350000N1271814E-350000N1282230E-344930N1282130E-340847N1271813E-35000\r\n0N1271814E\r\nRMK : EXC SKED CIV ACFT INBOUND TO/OUTBOUND FM RKJY AND RKPS\r\nF)FL200 G)FL430"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "E5740/26",
-    "snapshot": "snapshot-e7cdf645058f9e43.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:E5741/26",
-   "id": "E5741/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RKRR",
-    "name": null,
-    "country": "KR"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-13T23:30:00Z",
-    "end_utc": "2026-12-18T23:59:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "13 15-16 18 2330-2359"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "line",
-      "points": [
-       [
-        35.6361,
-        127.4806
-       ],
-       [
-        35.6611,
-        128.4028
-       ],
-       [
-        35.6292,
-        128.4306
-       ],
-       [
-        35.2542,
-        128.3972
-       ],
-       [
-        35.2333,
-        127.4
-       ],
-       [
-        35.6361,
-        127.4806
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "E5741/26 NOTAMN  \r\nQ)RKRR/QRTCA/IV/BO/W/200/430/3526N12755E029\r\nA)RKRR B)2612132330 C)2612182359\r\nD)13 15-16 18 2330-2359\r\nE)TEMPO RESTRICTED AREA ACT AS FLW\r\nAREA BOUNDED BY THE FOLLOWING\r\n353810N1272850E-353940N1282410E-353745N1282550E-351515N1282350E-35140\r\n0N1272400E-353810N1272850E\r\nRMK : 1. EXC SKED CIV ACFT INBOUND TO/OUTBOUND FM RKJY AND RKPS\r\n      2. EXCLUDING THE AREA THAT OVERLAP WITH ATS RTE V547/Y657\r\nF)FL200 G)FL430"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "E5741/26",
-    "snapshot": "snapshot-e7cdf645058f9e43.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3789/26",
    "id": "D3789/26",
    "dataset": "aviation",
@@ -77350,128 +77190,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "Y1219/26",
-    "snapshot": "snapshot-e7cdf645058f9e43.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:Y1287/26",
-   "id": "Y1287/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-15T00:00:00Z",
-    "end_utc": "2026-12-18T23:59:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        48.1967,
-        135.0331
-       ],
-       [
-        48.4158,
-        135.0369
-       ],
-       [
-        48.4806,
-        134.9556
-       ],
-       [
-        48.5475,
-        134.9489
-       ],
-       [
-        48.5994,
-        134.9678
-       ],
-       [
-        48.6314,
-        135.0689
-       ],
-       [
-        48.6119,
-        135.3617
-       ],
-       [
-        48.5664,
-        135.4164
-       ],
-       [
-        48.5217,
-        135.3942
-       ],
-       [
-        48.4986,
-        135.3428
-       ],
-       [
-        48.4039,
-        135.3144
-       ],
-       [
-        48.3094,
-        135.2764
-       ],
-       [
-        48.2878,
-        135.1833
-       ],
-       [
-        48.2167,
-        135.1653
-       ],
-       [
-        48.1689,
-        135.0739
-       ],
-       [
-        48.1967,
-        135.0331
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "Y1287/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/070/4823N13513E016\r\nA)UHHH B)2612150000 C)2612182359\r\nE)AIRSPACE CLSD WI AREA:\r\n481148N1350159E-482457N1350213E-482850N1345720E-483251N1345656E-\r\n483558N1345804E-483753N1350408E-483643N1352142E-483359N1352459E-\r\n483118N1352339E-482955N1352034E-482414N1351852E-481834N1351635E-\r\n481716N1351100E-481300N1350955E-481008N1350426E-481148N1350159E\r\nACFT FLT NOT AFFECTED:\r\n- VIP SPECIAL FLT AND ACFT FOR THEIR SUPPORT,\r\n- ACFT CARRYING OUT INTL AND DOM FLT ALONG ATS RTE,\r\n- ACFT CARRYING OUT NON-SKED FLT OR FLT WITH DEVIATION FROM\r\n  SCHEDULE,\r\n- AREAS UHU1, UHU2, UHU3.\r\nF)GND  G)2000M AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y1287/26",
     "snapshot": "snapshot-e7cdf645058f9e43.json"
    },
    "launch": null
@@ -79839,7 +79557,7 @@
     "start_utc": "2026-12-19T00:00:00Z",
     "end_utc": "2026-12-21T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "19-21 0000-0630"
    },
@@ -79939,7 +79657,7 @@
     "start_utc": "2026-12-19T00:00:00Z",
     "end_utc": "2026-12-22T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
