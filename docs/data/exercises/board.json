@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-20T01:41:01Z",
+ "generated_utc": "2026-12-20T04:47:22Z",
  "today": "2026-12-20",
  "days": 31,
  "counts": {
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "id": "notice:maritime:LN464/2026",
+   "id": "notice:maritime:LN465/2026",
    "kind": "notice",
    "name": "演習（葫芦島海事局）",
    "countries": [
@@ -141,90 +141,10 @@
    ],
    "start": "2026-12-19",
    "end": "2026-12-20",
-   "lat": 40.43,
-   "lon": 120.82,
+   "lat": 40.38,
+   "lon": 120.73,
    "region": null,
    "notices": [
-    {
-     "key": "maritime:LN464/2026",
-     "id": "LN464/2026",
-     "issuer": "葫芦島海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-19T20:00:00Z",
-     "end_utc": "2026-12-20T02:00:00Z",
-     "polygons": [
-      [
-       [
-        40.4403,
-        120.8178
-       ],
-       [
-        40.4042,
-        120.8695
-       ],
-       [
-        40.453,
-        120.9322
-       ],
-       [
-        40.4695,
-        120.907
-       ],
-       [
-        40.5345,
-        120.9875
-       ],
-       [
-        40.5578,
-        120.9528
-       ]
-      ]
-     ],
-     "text": "LN464/26 BOHAI SEA MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 40-26.42N 120-49.07E,40-24.25N 120-52.17E,40-27.18N 120-55.93E,40-28.17N 120-54.42E,40-32.07N 120-59.25E AND 40-33.47N 120-57.17E FROM 192000UTC TO 200200UTC DEC.ENTERING PROHIBITED.LIAONING MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/72014364f766163f.html",
-     "location": null
-    },
-    {
-     "key": "maritime:辽航警534/2026",
-     "id": "辽航警534/2026",
-     "issuer": "葫芦島海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-19T20:00:00Z",
-     "end_utc": "2026-12-20T02:00:00Z",
-     "polygons": [
-      [
-       [
-        40.4403,
-        120.8178
-       ],
-       [
-        40.4042,
-        120.8695
-       ],
-       [
-        40.453,
-        120.9322
-       ],
-       [
-        40.4695,
-        120.907
-       ],
-       [
-        40.5345,
-        120.9875
-       ],
-       [
-        40.5578,
-        120.9528
-       ]
-      ]
-     ],
-     "text": "辽航警534/26，渤海，自12月20日0400时至1000时在40-26.42N 120-49.07E、40-24.25N 120-52.17E、40-27.18N 120-55.93E、40-28.17N 120-54.42E、40-32.07N 120-59.25E和40-33.47N 120-57.17E诸点连线范围内进行军事演习。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/0f1432313563475e9a2db7755d104d10.html",
-     "location": null
-    },
     {
      "key": "maritime:LN465/2026",
      "id": "LN465/2026",
