@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-20T11:33:50Z",
+ "generated_utc": "2026-12-20T13:32:49Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -205,6 +205,59 @@
      "text": "NO.26-0555 　　　発表日時：2026年12月18日 21時\n\n\nSOUTH CHINA SEA, NORTHERN PART AND SULU \nSEA.\nSPACE DEBRIS.\n202240Z TO 210440Z DEC. AREAS BOUNDED BY\nA. 12-05.4N 116-49.2E\n   12-57.6N 116-07.8E\n   13-18.0N 116-34.8E\n   12-26.4N 117-16.2E.\nB. 07-04.8N 120-44.4E\n   07-57.0N 120-03.6E\n   08-17.4N 120-30.6E\n   07-25.2N 121-10.8E.\nC. 07-05.4N 120-37.2E\n   07-57.6N 119-57.0E\n   08-24.0N 120-32.4E\n   07-31.8N 121-12.6E.\nCANCEL THIS MSG 210540Z DEC.",
      "url": "https://www1.kaiho.mlit.go.jp/TUHO/keiho/cgi/disp_warnings.cgi?TYPE=NAVAREA11&TANA=260555&LANG=JP",
      "location": "南シナ海北部及びスールー海、宇宙ゴミ落下"
+    },
+    {
+     "key": "maritime:HN274/2026",
+     "id": "HN274/2026",
+     "dataset": "maritime",
+     "kind": "rocket",
+     "kind_ja": "ロケット打上げ",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-20T23:40:00Z",
+     "end_utc": "2026-12-23T01:40:00Z",
+     "slot_start_utc": "2026-12-20T23:40:00Z",
+     "slot_end_utc": "2026-12-21T01:40:00Z",
+     "role": "main",
+     "reserve_slots": 2,
+     "place": "pad",
+     "polygons": [],
+     "circles": [],
+     "text": "HN274/26 SOUTH CHINA SEA .ROCKET FIRING IN AREA WITHIN 5.4 SEA MILES RADIUS OF 19-36.00N 110-55.80E FROM 2340 UTC TO 0140 UTC DAILY FROM 20 TO 22 DEC. ENTERING PROHIBITED. HAINAN MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/680477b1e08bf027.html",
+     "location": "中国沿海"
+    },
+    {
+     "key": "maritime:琼航警282/2026",
+     "id": "琼航警282/2026",
+     "dataset": "maritime",
+     "kind": "rocket",
+     "kind_ja": "ロケット打上げ",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-20T23:40:00Z",
+     "end_utc": "2026-12-22T01:40:00Z",
+     "slot_start_utc": "2026-12-20T23:40:00Z",
+     "slot_end_utc": "2026-12-21T01:40:00Z",
+     "role": "main",
+     "reserve_slots": 1,
+     "place": "pad",
+     "polygons": [],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         19.6,
+         110.93
+        ]
+       ],
+       "radius": 10000.800000000001
+      }
+     ],
+     "text": "琼航警282/26，南海，自12月21日至12月22日，每日0740时至0940时，在以19-36.00N 110-55.80E 为中心，5.4海里为半径的圆形区域内进行火箭发射，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/7c75daa671a04b26a1dfadf401603b28.html",
+     "location": "南海"
     },
     {
      "key": "aviation:B6683/26",
