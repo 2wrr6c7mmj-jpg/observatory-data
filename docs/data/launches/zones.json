@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-19T22:35:21Z",
+ "generated_utc": "2026-12-20T00:31:01Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -598,6 +598,99 @@
      "text": "A6620/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3835N10927E019\r\nA)ZLHW B)2612261133 C)2612261158 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED \r\nBY:N385000E1091200-N383800E1095100-N382200E1094300-N383300E1090400,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZLHW"
+    }
+   ]
+  },
+  {
+   "id": "ll2:fa12ae06-9a43-447b-836b-977e5a3fdc97",
+   "basis": "ll2",
+   "name": "Smart Dragon 3 | Unknown Payload",
+   "rocket": "Smart Dragon 3",
+   "rocket_ja": "Smart Dragon 3",
+   "provider": "China Rocket Co. Ltd.",
+   "status": "TBC",
+   "net_utc": "2026-12-27T00:00:00Z",
+   "window_start_utc": "2026-12-27T00:00:00Z",
+   "window_end_utc": "2026-12-27T04:00:00Z",
+   "orbit": "N/A",
+   "mission_type": "Unknown",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+   "slug": "smart-dragon-3-unknown-payload",
+   "site": {
+    "name": "海陽（海上発射）",
+    "lat": 35.391667,
+    "lon": 119.598667,
+    "country": "CN",
+    "inland": false,
+    "pad": "Rizhao offshore launch location",
+    "method": "schedule"
+   },
+   "azimuth_deg": 124.9,
+   "inclination_deg": 48.0,
+   "estimated_window": {
+    "start_utc": "2026-12-27T00:00:00Z",
+    "end_utc": "2026-12-27T04:00:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:P6410/26",
+     "id": "P6410/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-27T00:00:00Z",
+     "end_utc": "2026-12-31T04:00:00Z",
+     "slot_start_utc": "2026-12-27T00:00:00Z",
+     "slot_end_utc": "2026-12-27T04:00:00Z",
+     "role": "main",
+     "reserve_slots": 4,
+     "place": "track",
+     "axis_gap_deg": 0.5,
+     "polygons": [
+      [
+       [
+        26.2833,
+        132.3167
+       ],
+       [
+        27.25,
+        131.1167
+       ],
+       [
+        27.7833,
+        131.6667
+       ],
+       [
+        26.8167,
+        132.85
+       ]
+      ],
+      [
+       [
+        25.95,
+        132.7333
+       ],
+       [
+        26.9333,
+        131.55
+       ],
+       [
+        27.4667,
+        132.1
+       ],
+       [
+        26.5,
+        133.2833
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6410/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2652N13212E063\r\nA)RJJJ B)2612270000 C)2612310400\r\nD)0000/0400\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 27-31 2026.\r\n\r\nAREA1:\r\n2617N13219E - 2715N13107E - 2747N13140E - 2649N13251E - 2617N13219E\r\n\r\nAREA2:\r\n2557N13244E - 2656N13133E - 2728N13206E - 2630N13317E - 2557N13244E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     }
    ]
   }
