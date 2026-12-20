@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-20T06:10:12Z",
+ "generated_utc": "2026-12-20T07:57:20Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -453,10 +453,10 @@
    "rocket": "Long March 4B",
    "rocket_ja": "長征4B号",
    "provider": "China Aerospace Science and Technology Corporation",
-   "status": "TBC",
-   "net_utc": "2026-12-26T10:00:00Z",
-   "window_start_utc": "2026-12-26T10:00:00Z",
-   "window_end_utc": "2026-12-26T13:00:00Z",
+   "status": "Go",
+   "net_utc": "2026-12-26T11:40:00Z",
+   "window_start_utc": "2026-12-26T11:32:00Z",
+   "window_end_utc": "2026-12-26T11:54:00Z",
    "orbit": "N/A",
    "mission_type": "Unknown",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
@@ -470,8 +470,8 @@
     "pad": "Launch Area 94 (SLS-2 / 603)",
     "method": "schedule"
    },
-   "azimuth_deg": 109.0,
-   "inclination_deg": 44.4,
+   "azimuth_deg": 106.9,
+   "inclination_deg": 43.7,
    "estimated_window": {
     "start_utc": "2026-12-26T11:33:00Z",
     "end_utc": "2026-12-26T11:54:00Z"

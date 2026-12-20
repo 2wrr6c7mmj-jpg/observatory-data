@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-20T06:10:12Z",
+ "generated_utc": "2026-12-20T07:57:20Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1618,14 +1618,14 @@
     40.960482,
     100.298059
    ],
-   "azimuth_deg": 109.0,
-   "inclination_deg": 44.4,
+   "azimuth_deg": 106.9,
+   "inclination_deg": 43.7,
    "recorded_launches": [
     {
      "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
      "name": "Long March 4B | Unknown Payload",
-     "status": "TBC",
-     "net_utc": "2026-12-26T10:00:00Z",
+     "status": "Go",
+     "net_utc": "2026-12-26T11:40:00Z",
      "rocket": "Long March 4B",
      "orbit": "N/A",
      "pad": "Launch Area 94 (SLS-2 / 603)"
@@ -2243,8 +2243,8 @@
   {
    "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
    "name": "Long March 4B | Unknown Payload",
-   "status": "TBC",
-   "net_utc": "2026-12-26T10:00:00Z",
+   "status": "Go",
+   "net_utc": "2026-12-26T11:40:00Z",
    "rocket": "Long March 4B",
    "provider": "China Aerospace Science and Technology Corporation",
    "orbit": "N/A",
