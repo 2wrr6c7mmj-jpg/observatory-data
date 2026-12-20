@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-20T09:36:36Z",
+ "built_utc": "2026-12-20T11:15:59Z",
  "events": 48,
  "by_strait": {
   "luzon": 25,
@@ -51,23 +51,23 @@
  "dropped": [],
  "jso_passages_with_hulls": 1070,
  "auto_last_run": {
-  "at": 1797759395397,
-  "generated_utc": "2026-12-20T09:36:36Z",
+  "at": 1797765243724,
+  "generated_utc": "2026-12-20T11:15:59Z",
   "model": "unsloth/Qwen3-8B-GGUF:Q4_K_M",
   "feed": {
-   "records": 413,
-   "candidates": 1
+   "records": 418,
+   "candidates": 2
   },
   "new": 1,
-  "read": 0,
+  "read": 1,
   "relevant": 0,
-  "skipped": 1,
+  "skipped": 0,
   "failed": 0,
-  "not_relevant_reasons": {},
-  "bodies": {
-   "blocked": 1
+  "not_relevant_reasons": {
+   "not a passage": 1
   },
-  "minutes": 0.0,
+  "bodies": {},
+  "minutes": 1.9,
   "left": 0
  }
 }
