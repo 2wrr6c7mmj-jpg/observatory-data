@@ -1,5 +1,6 @@
 // 斜めに倒した作戦図ふうの地図（canvas）。指・マウスで動かす
-import { makeProjection, arcPoints, dest, km } from './geo.mjs';
+import { makeProjection, arcPoints, dest, km, merc, heightDeg } from './geo.mjs';
+import { landMask, eachLandDot, stampDot } from './landdots.mjs';
 import { launchGeom, drawable, v } from './data.mjs';
 
 const PINK = '#ff3f8e', WHITE = '#ffffff';
@@ -26,14 +27,42 @@ export function impactField(geoms) {
   return out;
 }
 
+// 動かない線は [経度, メルカトルの y, 高さ（度）, …] に直して持ち、描くたびの三角関数を省く
+const flat = (pts) => { const o = new Float64Array(pts.length * 3); pts.forEach(([lon, lat, h = 0], i) => { o[3 * i] = lon; o[3 * i + 1] = merc(lat); o[3 * i + 2] = h ? heightDeg(h, lat) : 0; }); return o; };
+const flatArc = (g, n) => flat(arcPoints(g, n).map((q) => [q.lon, q.lat, q.h]));
+const flatRing = (lat, lon, r, step) => { const o = []; for (let a = 0; a <= 360; a += step) { const [la, lo] = dest(lat, lon, a, r); o.push([lo, la]); } return flat(o); };
+const project = (p, f) => { const o = []; for (let i = 0; i < f.length; i += 3) o.push(p.ptm(f[i], f[i + 1], f[i + 2])); return o; };
+
+function stripeLines() {
+  const out = [];
+  for (let k = -30; k <= 40; k += 0.22) { const ps = []; for (let lat = 22; lat <= 56; lat += 0.5) ps.push([118 + k + (lat - 28) * 0.55, lat]); out.push(flat(ps)); }
+  return out;
+}
+function gridLines() {
+  const out = [];
+  for (let lon = 110; lon <= 180; lon += 2) { const ps = []; for (let lat = 22; lat <= 56; lat += 0.5) ps.push([lon, lat]); out.push(flat(ps)); }
+  for (let lat = 22; lat <= 56; lat += 2) { const ps = []; for (let lon = 108; lon <= 180; lon += 0.5) ps.push([lon, lat]); out.push(flat(ps)); }
+  return out;
+}
+// 枠で切った辺（海岸線として描かない）
+const onFrame = (x1, y1, x2, y2) => (x1 === x2 && (x1 === 105 || x1 === 165)) || (y1 === y2 && (y1 === 18 || y1 === 60));
+
 export class MissileMap {
   constructor(canvas, geo, { onSelect } = {}) {
     this.cv = canvas; this.ctx = canvas.getContext('2d');
-    this.land = geo.land.rings; this.sites = geo.sites; this.bases = geo.bases;
+    this.land = geo.land.rings.map((r) => {
+      const n = r.length / 2, xm = new Float64Array(r.length), skip = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { const j = (i + 1) % n; xm[2 * i] = r[2 * i]; xm[2 * i + 1] = merc(r[2 * i + 1]); skip[i] = onFrame(r[2 * i], r[2 * i + 1], r[2 * j], r[2 * j + 1]) ? 1 : 0; }
+      return { xm, skip };
+    });
+    this.mask = landMask(geo.land.rings); this.stripes = stripeLines(); this.grid = gridLines();
+    this.sites = geo.sites; this.bases = geo.bases;
     this.view = { ...DEFAULT_VIEW };
     this.onSelect = onSelect || (() => {});
     this.items = []; this.sel = null; this.filter = null; this.field = []; this.siteMarks = [];
-    this.hits = []; this.base = document.createElement('canvas'); this.baseKey = '';
+    this.hits = []; this.base = document.createElement('canvas'); this.baseKey = ''; this.fieldNo = 0;
+    this.dots = document.createElement('canvas');
+    this.back = document.createElement('canvas'); this.backKey = '';
     this.pointers = new Map(); this.raf = 0;
     this.bind();
     new ResizeObserver(() => this.draw()).observe(canvas);
@@ -41,15 +70,21 @@ export class MissileMap {
 
   setData(filtered, sel, filter) {
     this.filter = filter;
-    this.items = filtered.map((l) => ({ l, g: launchGeom(l) })).filter((x) => x.g && drawable(x.l, filter));
     const changed = sel?.id !== this.sel?.l.id;
-    this.sel = sel ? { l: sel, g: launchGeom(sel) } : null;
+    if (changed || !sel) this.sel = sel ? { l: sel, g: launchGeom(sel) } : null;
     if (changed) this.fitSelection();
-    this.field = impactField(this.items.map((x) => x.g));
-    const cnt = {};
-    for (const l of filtered) if (l.site?.key) cnt[l.site.key] = (cnt[l.site.key] || 0) + 1;
-    this.siteMarks = this.sites.filter((s) => !s.parent && cnt[s.key] >= 5).map((s) => ({ ...s, n: cnt[s.key] }))
-      .sort((a, b) => b.n - a.n).slice(0, 10);
+    // 選ぶ発だけが変わったときは、弧と密度を作り直さない
+    const same = this.src && this.srcEst === filter.est && this.src.length === filtered.length && filtered.every((l, i) => l === this.src[i]);
+    if (!same) {
+      this.src = filtered.slice(); this.srcEst = filter.est;
+      this.items = filtered.map((l) => ({ l, g: launchGeom(l) })).filter((x) => x.g && drawable(x.l, filter));
+      for (const it of this.items) it.arc = flatArc(it.g, 32);
+      this.field = impactField(this.items.map((x) => x.g)); this.fieldNo++;
+      const cnt = {};
+      for (const l of filtered) if (l.site?.key) cnt[l.site.key] = (cnt[l.site.key] || 0) + 1;
+      this.siteMarks = this.sites.filter((s) => !s.parent && cnt[s.key] >= 5).map((s) => ({ ...s, n: cnt[s.key], ring: flatRing(s.lat, s.lon, 60, 8) }))
+        .sort((a, b) => b.n - a.n).slice(0, 10);
+    }
     this.draw();
   }
 
@@ -157,13 +192,17 @@ export class MissileMap {
     if (best) this.onSelect(best);
   }
 
-  // 地図の下地（陸・海・格子・落下の密度）。視点か大きさが変わったときだけ描き直す
-  renderBase(p, W, H, dpr) {
-    const key = JSON.stringify([this.view, W, H, dpr, this.field.length, this.fieldKey]);
-    if (key === this.baseKey) return;
-    this.baseKey = key;
-    const b = this.base; b.width = W * dpr; b.height = H * dpr;
-    const c = b.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sizeTo(cv, W, H, dpr) {
+    const w = Math.floor(W * dpr), h = Math.floor(H * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  }
+
+  // 下地のいちばん下の色のにじみ。視点に依らないので、大きさが変わったときだけ描く
+  renderBack(W, H, dpr) {
+    const key = [W, H, dpr].join();
+    if (key === this.backKey) return;
+    this.backKey = key; this.sizeTo(this.back, W, H, dpr);
+    const c = this.back.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
     const bg = c.createRadialGradient(W * 0.55, H * 0.45, 0, W * 0.55, H * 0.45, Math.max(W, H) * 0.8);
     bg.addColorStop(0, '#061724'); bg.addColorStop(0.6, '#03080e'); bg.addColorStop(1, '#000');
     c.fillStyle = bg; c.fillRect(0, 0, W, H);
@@ -172,22 +211,44 @@ export class MissileMap {
       g.addColorStop(0, `rgba(255,31,90,${a})`); g.addColorStop(1, 'rgba(255,31,90,0)');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
     }
-    const line = (pts) => { let pen = false; for (const q of pts) { if (!q || q[0] < -2000 || q[0] > W + 2000 || q[1] < -2000 || q[1] > H + 2000) { pen = false; continue; } if (pen) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); pen = true; } };
+  }
+
+  // 地図の下地（陸・海・格子・落下の密度）。視点か大きさが変わったときだけ描き直す
+  renderBase(p, W, H, dpr) {
+    const key = JSON.stringify([this.view, W, H, dpr, this.fieldNo]);
+    if (key === this.baseKey) return;
+    this.baseKey = key;
+    const b = this.base; this.sizeTo(b, W, H, dpr);
+    const c = b.getContext('2d');
+    this.renderBack(W, H, dpr);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.back, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const near = (q) => q && q[0] >= -2000 && q[0] <= W + 2000 && q[1] >= -2000 && q[1] <= H + 2000;
+    // 線分の両端が画面の同じ側の外（余白 M）なら見えない
+    const M = 16, off = (a, d) => (a[0] < -M && d[0] < -M) || (a[0] > W + M && d[0] > W + M) || (a[1] < -M && d[1] < -M) || (a[1] > H + M && d[1] > H + M);
+    const line = (f) => {
+      let prev = null, pen = false;
+      for (let i = 0; i < f.length; i += 3) {
+        const q = p.ptm(f[i], f[i + 1]);
+        if (!near(q)) { prev = null; pen = false; continue; }
+        if (prev && !off(prev, q)) { if (!pen) c.moveTo(prev[0], prev[1]); c.lineTo(q[0], q[1]); pen = true; } else pen = false;
+        prev = q;
+      }
+    };
     // 海の斜めの縞
     c.beginPath();
-    for (let k = -30; k <= 40; k += 0.22) { const ps = []; for (let lat = 22; lat <= 56; lat += 0.5) ps.push(p.pt(118 + k + (lat - 28) * 0.55, lat)); line(ps); }
+    for (const f of this.stripes) line(f);
     c.strokeStyle = 'rgba(26,168,255,0.30)'; c.lineWidth = 1; c.stroke();
     // 陸の面（縞を隠す）
-    const landPath = new Path2D();
-    for (const r of this.land) {
-      let first = true, ok = true; const sub = new Path2D();
-      for (let i = 0; i < r.length; i += 2) { const q = p.pt(r[i], r[i + 1]); if (!q) { ok = false; break; } if (first) { sub.moveTo(q[0], q[1]); first = false; } else sub.lineTo(q[0], q[1]); }
-      if (ok) { sub.closePath(); landPath.addPath(sub); }
+    const landPath = new Path2D(), rings = [];
+    for (const { xm, skip } of this.land) {
+      const qs = []; let ok = true;
+      for (let i = 0; i < xm.length; i += 2) { const q = p.ptm(xm[i], xm[i + 1]); if (!q) ok = false; qs.push(q); }
+      rings.push({ qs, skip });
+      if (!ok) continue;
+      qs.forEach((q, i) => (i ? landPath.lineTo(q[0], q[1]) : landPath.moveTo(q[0], q[1]))); landPath.closePath();
     }
     c.fillStyle = '#02070c'; c.fill(landPath);
-    // 陸の点の群れ
-    c.save(); c.clip(landPath);
-    c.fillStyle = 'rgba(207,227,234,0.36)';
+    // 陸の点の群れ。海の点は計算せず、画素の層にまとめて書いて 1 回で貼る
     const stp = 0.13 / Math.min(2, Math.max(0.5, Math.sqrt(this.view.zoom)));
     let la0 = 22, la1 = 58, lo0 = 108, lo1 = 165;
     const corners = [[0, 0], [W, 0], [0, H], [W, H], [W / 2, 0], [0, H / 2], [W, H / 2], [W / 2, H]].map(([x, y]) => p.unproject(x, y));
@@ -195,31 +256,27 @@ export class MissileMap {
       lo0 = Math.max(lo0, Math.min(...corners.map((q) => q[0])) - 0.5); lo1 = Math.min(lo1, Math.max(...corners.map((q) => q[0])) + 0.5);
       la0 = Math.max(la0, Math.min(...corners.map((q) => q[1])) - 0.5); la1 = Math.min(la1, Math.max(...corners.map((q) => q[1])) + 0.5);
     } else { const bot = corners.filter(Boolean); if (bot.length) la0 = Math.max(la0, Math.min(...bot.map((q) => q[1])) - 0.5); }
-    la0 = Math.floor(la0 / stp) * stp; lo0 = Math.floor(lo0 / stp) * stp;
-    for (let lat = la0; lat <= la1; lat += stp) for (let lon = lo0; lon <= lo1; lon += stp) {
-      const j = ((lat * 977 + lon * 131) % 1 + 1) % 1;
-      const q = p.pt(lon + j * stp * 0.7, lat + ((j * 7) % 1) * stp * 0.7);
-      if (q && q[0] >= 0 && q[0] <= W && q[1] >= 0 && q[1] <= H) c.fillRect(q[0], q[1], 1.1, 1.1);
-    }
-    c.restore();
+    const dw = b.width, dh = b.height, dc = this.dots.getContext('2d');
+    if (!this.dotImg || this.dotImg.width !== dw || this.dotImg.height !== dh) { this.dots.width = dw; this.dots.height = dh; this.dotImg = dc.createImageData(dw, dh); this.dotPx = new Uint32Array(this.dotImg.data.buffer); } else this.dotPx.fill(0);
+    eachLandDot(this.mask, stp, { la0, la1, lo0, lo1 }, (lon, m) => {
+      const q = p.ptm(lon, m);
+      if (q && q[0] >= 0 && q[0] <= W && q[1] >= 0 && q[1] <= H) stampDot(this.dotPx, dw, dh, q[0] * dpr, q[1] * dpr, 1.1 * dpr, 0xeae3cf, 0.36);
+    });
+    dc.putImageData(this.dotImg, 0, 0);
+    c.save(); c.clip(landPath); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.dots, 0, 0); c.restore();
     // 海岸線（枠で切った辺は描かない）
     c.beginPath();
-    for (const r of this.land) {
-      const n = r.length / 2;
-      for (let i = 0; i < n; i++) {
-        const j = (i + 1) % n, x1 = r[2 * i], y1 = r[2 * i + 1], x2 = r[2 * j], y2 = r[2 * j + 1];
-        if ((x1 === x2 && (x1 === 105 || x1 === 165)) || (y1 === y2 && (y1 === 18 || y1 === 60))) continue;
-        const a = p.pt(x1, y1), bq = p.pt(x2, y2); if (!a || !bq) continue;
-        c.moveTo(a[0], a[1]); c.lineTo(bq[0], bq[1]);
-      }
+    for (const { qs, skip } of rings) for (let i = 0; i < qs.length; i++) {
+      const a = qs[i], d = qs[(i + 1) % qs.length];
+      if (skip[i] || !a || !d || off(a, d)) continue;
+      c.moveTo(a[0], a[1]); c.lineTo(d[0], d[1]);
     }
     c.strokeStyle = 'rgba(232,244,247,0.85)'; c.lineWidth = 1; c.shadowColor = 'rgba(200,240,255,0.8)'; c.shadowBlur = 4; c.stroke(); c.shadowBlur = 0;
     // 格子と目盛り
     c.beginPath();
-    for (let lon = 110; lon <= 180; lon += 2) { const ps = []; for (let lat = 22; lat <= 56; lat += 0.5) ps.push(p.pt(lon, lat)); line(ps); }
-    for (let lat = 22; lat <= 56; lat += 2) { const ps = []; for (let lon = 108; lon <= 180; lon += 0.5) ps.push(p.pt(lon, lat)); line(ps); }
+    for (const f of this.grid) line(f);
     c.strokeStyle = 'rgba(191,233,255,0.14)'; c.lineWidth = 0.8; c.stroke();
-    c.beginPath(); const e1 = []; for (let lon = 110; lon <= 180; lon += 0.5) e1.push(p.pt(lon, 30)); line(e1);
+    c.beginPath(); const e1 = []; for (let lon = 110; lon <= 180; lon += 0.5) e1.push([lon, 30]); line(flat(e1));
     c.font = `11px ${MONO}`; c.fillStyle = 'rgba(223,246,255,0.8)'; c.textAlign = 'center';
     for (let lon = 110; lon <= 180; lon += 0.5) {
       const a = p.pt(lon, 30), bq = p.pt(lon, lon % 2 === 0 ? 30.35 : 30.15);
@@ -241,18 +298,16 @@ export class MissileMap {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     const c = this.ctx, p = this.proj();
-    this.fieldKey = this.field.map((f) => f.c).join('').length + ':' + this.items.length;
     this.renderBase(p, W, H, dpr);
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.base, 0, 0);
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const toScreen = (pts) => pts.map((q) => p.pt(q.lon, q.lat, q.h));
     const stroke = (pts) => { c.beginPath(); let pen = false; for (const q of pts) { if (!q) { pen = false; continue; } if (pen) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); pen = true; } c.stroke(); };
     // 弧（重なりで光るように加算で描く）
     this.hits = [];
     c.save(); c.globalCompositeOperation = 'lighter'; c.lineWidth = 0.9;
     for (const it of this.items) {
       if (this.sel && it.l.id === this.sel.l.id) continue;
-      const s = toScreen(arcPoints(it.g, 32));
+      const s = project(p, it.arc);
       this.hits.push({ l: it.l, pts: s.filter(Boolean) });
       c.setLineDash(it.g.estimated ? [3, 3] : []);
       c.strokeStyle = 'rgba(255,63,142,0.30)'; stroke(s);
@@ -262,7 +317,7 @@ export class MissileMap {
     c.save(); c.strokeStyle = PINK; c.lineWidth = 1; c.shadowColor = PINK; c.shadowBlur = 6;
     const marks = [];
     for (const s of this.siteMarks) {
-      const ring = []; for (let a = 0; a <= 360; a += 8) { const [la, lo] = dest(s.lat, s.lon, a, 60); ring.push(p.pt(lo, la)); }
+      const ring = project(p, s.ring);
       c.setLineDash([2, 4]); stroke(ring); c.setLineDash([]);
       const q = p.pt(s.lon, s.lat); if (!q) continue;
       c.fillStyle = PINK; c.fillRect(q[0] - 3, q[1] - 3, 6, 6);
@@ -289,9 +344,9 @@ export class MissileMap {
     }
     // 選んだ発
     if (this.sel && this.sel.g) {
-      const g = this.sel.g, est = g.estimated, arc = toScreen(arcPoints(g, 48));
+      const g = this.sel.g, est = g.estimated, arc = project(p, this.sel.arc ??= flatArc(g, 48));
       this.hits.push({ l: this.sel.l, pts: arc.filter(Boolean) });
-      const ring = []; for (let a = 0; a <= 360; a += 3) { const [la, lo] = dest(g.lat0, g.lon0, a, g.range); ring.push(p.pt(lo, la)); }
+      const ring = project(p, this.sel.ring ??= flatRing(g.lat0, g.lon0, g.range, 3));
       c.save(); c.strokeStyle = 'rgba(255,255,255,0.5)'; c.setLineDash([5, 5]); c.lineWidth = 1; stroke(ring);
       c.setLineDash(est ? [7, 5] : []);
       c.shadowColor = PINK; c.shadowBlur = 16; c.strokeStyle = 'rgba(255,63,142,0.6)'; c.lineWidth = 5; stroke(arc);

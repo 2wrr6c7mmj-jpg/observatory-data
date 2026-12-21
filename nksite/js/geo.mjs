@@ -43,21 +43,25 @@ export function arcPoints(g, n = 40) {
   return out;
 }
 
+// 高さ（km）を、その緯度の地図の上の度に
+export const heightDeg = (hkm, lat) => hkm / (111.32 * Math.cos(lat * D2R));
+
 // 斜めに倒した平面の地図。view = {lon, lat, tilt（度、0 で真上から）, rot（度、時計回り）, zoom}
 export function makeProjection(view, W, H) {
   const sc = Math.min(W, H * 1.6) / 20 * view.zoom, cx = W * 0.5, cy = H * 0.6, Dd = 22;
   const sP = Math.sin(view.tilt * D2R), cP = Math.cos(view.tilt * D2R);
   const cr = Math.cos(view.rot * D2R), sr = Math.sin(view.rot * D2R);
   const my = merc(view.lat);
-  function pt(lon, lat, hkm = 0) {
-    const x0 = lon - view.lon, y0 = merc(lat) - my;
+  // 緯度をメルカトルの y（m = merc(lat)）、高さを度（dz）で先に計算してある点。動かない点を毎回描くときに使う
+  function ptm(lon, m, dz = 0) {
+    const x0 = lon - view.lon, y0 = m - my;
     const x = x0 * cr + y0 * sr, y = -x0 * sr + y0 * cr;
-    const dz = hkm / (111.32 * Math.cos(lat * D2R));
     const depth = Dd + y * sP - dz * cP;
     if (depth < 2) return null;
     const f = sc * Dd / depth;
     return [cx + f * x, cy - f * (y * cP + dz * sP)];
   }
+  const pt = (lon, lat, hkm = 0) => ptm(lon, merc(lat), hkm ? heightDeg(hkm, lat) : 0);
   // 画面の点から地面（高さ 0）の経緯度へ。地平の向こうなら null
   function unproject(X, Y) {
     const k = cy - Y, den = sc * Dd * cP - k * sP;
@@ -68,7 +72,7 @@ export function makeProjection(view, W, H) {
     const x0 = x * cr - y * sr, y0 = x * sr + y * cr;
     return [view.lon + x0, unmerc(y0 + my)];
   }
-  return { pt, unproject, W, H, scale: sc };
+  return { pt, ptm, unproject, W, H, scale: sc };
 }
 
 // 方位を 16 方位の日本語に
