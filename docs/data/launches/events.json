@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T04:33:00Z",
+ "generated_utc": "2026-12-21T06:21:50Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1515,7 +1515,7 @@
   },
   {
    "window_start_utc": "2026-12-20T23:45Z",
-   "window_end_utc": "2026-12-27T03:16Z",
+   "window_end_utc": "2026-12-21T04:11Z",
    "areas": [
     [
      26.947,
@@ -1612,13 +1612,9 @@
    ]
   },
   {
-   "window_start_utc": "2026-12-26T10:00Z",
-   "window_end_utc": "2026-12-26T13:00Z",
+   "window_start_utc": "2026-12-26T11:32Z",
+   "window_end_utc": "2026-12-26T12:01Z",
    "areas": [
-    [
-     30.259,
-     126.059
-    ],
     [
      39.184,
      107.333
@@ -1626,12 +1622,16 @@
     [
      38.596,
      109.459
+    ],
+    [
+     30.101,
+     126.251
     ]
    ],
    "notices": [
-    "aviation:P6392/26",
     "aviation:A6619/26",
-    "aviation:A6620/26"
+    "aviation:A6620/26",
+    "aviation:P6477/26"
    ],
    "method": "schedule",
    "site": "酒泉",
