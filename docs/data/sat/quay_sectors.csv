@@ -437,3 +437,25 @@ ZJG,2026-12-19T10:48:59Z,157,ZJG-land-v3,A,軍港区画,naval,21,56,est-1,28,24,
 ZJG,2026-12-19T10:48:59Z,157,ZJG-land-v3,B,水道,other,0,0,est-1,0,0,0,est-2.2,0,0,0,self,quay-v2
 BHI,2026-12-19T10:49:24Z,157,BHI-land-v1,A1,地角の北端の T 字の桟橋,naval,3,5,est-1,3,3,4,est-2.2,2,1,3,ZJG,quay-v2
 BHI,2026-12-19T10:49:24Z,157,BHI-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+DXE,2026-12-20T09:54:00Z,171,DXE-land-v1,A1,大榭島の南岸の桟橋の並び（水道の北側）,naval,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+DXE,2026-12-20T09:54:00Z,171,DXE-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+XSN,2026-12-20T09:54:00Z,171,XSN-land-v1,A1,潜水艦基地（OSM way/351273275）,naval,1,1,est-1,1,0,1,est-2.2,0,0,0,ZJG,quay-v2
+XSN,2026-12-20T09:54:00Z,171,XSN-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+ZDH,2026-12-20T09:54:00Z,171,ZDH-land-v2,A1,西岸の横付け岸壁 W1〜W4（駆逐艦第 3 支隊）,naval,15,40,est-1,26,21,28,est-2.2,16,13,20,ZJG,quay-v2
+ZDH,2026-12-20T09:54:00Z,171,ZDH-land-v2,A2,舟山水警区の岸壁（小型艦）,naval,5,16,est-1,9,7,12,est-2.2,7,5,9,ZJG,quay-v2
+ZDH,2026-12-20T09:54:00Z,171,ZDH-land-v2,B,それ以外（定海の商港・北西の工業港の桟橋）,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+PDG,2026-12-20T09:54:25Z,171,PDG-land-v1,A1,長江南岸の桟橋（約 1.4 km、岸と平行）と連絡橋,naval,11,16,est-1,11,9,12,est-2.2,3,1,5,ZJG,quay-v2
+PDG,2026-12-20T09:54:25Z,171,PDG-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+SWS,2026-12-20T09:54:25Z,171,SWS-land-v2,A1,上海水警区と水兵訓練基地（OSM way/653753242・988368515）,naval,6,17,est-1,11,8,14,est-2.2,3,1,4,ZJG,quay-v2
+SWS,2026-12-20T09:54:25Z,171,SWS-land-v2,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+QDH,2026-12-20T09:55:40Z,171,QDH-land-v2,A1,海軍基地（OSM way/979396338）,naval,12,19,est-1,14,12,15,est-2.2,4,2,7,ZJG,quay-v2
+QDH,2026-12-20T09:55:40Z,171,QDH-land-v2,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+QGZ,2026-12-20T09:55:40Z,171,QGZ-land-v3,A1,外港の東の桟橋 O1〜O3（NMF の桟橋 5〜7 と推定。O3＝空母の桟橋 5）,naval,3,6,est-1,3,2,4,est-2.2,2,1,3,ZJG,quay-v2
+QGZ,2026-12-20T09:55:40Z,171,QGZ-land-v3,A2,内港（防波堤 C の内側の岸壁・斜めの桟橋 4 本）,naval,23,47,est-1,29,25,33,est-2.2,13,10,16,ZJG,quay-v2
+QGZ,2026-12-20T09:55:40Z,171,QGZ-land-v3,A3,空母の桟橋の東の新しい桟橋群（使い始めは未確認）,naval,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+QGZ,2026-12-20T09:55:40Z,171,QGZ-land-v3,B,それ以外（古鎮湾の外の泊地・南の防波堤）,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+QJG,2026-12-20T09:55:40Z,171,QJG-land-v1,A1,潜水艦の桟橋（姜哥荘、ORF の座標の周り）,naval,1,2,est-1,2,1,2,est-2.2,0,0,1,ZJG,quay-v2
+QJG,2026-12-20T09:55:40Z,171,QJG-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+LSN,2026-12-20T09:56:30Z,171,LSN-land-v1,A1,旅順の内港（半島先端の湖状の港、港口の内側）,naval,11,26,est-1,18,15,21,est-2.2,7,4,10,ZJG,quay-v2
+LSN,2026-12-20T09:56:30Z,171,LSN-land-v1,A2,南の潜水艦の櫛形桟橋（老虎尾）,naval,4,8,est-1,4,3,7,est-2.2,1,0,2,ZJG,quay-v2
+LSN,2026-12-20T09:56:30Z,171,LSN-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
