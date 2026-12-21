@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T19:05:21Z",
+ "generated_utc": "2026-12-21T20:27:55Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -481,6 +481,81 @@
      "text": "P6410/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2652N13212E063\r\nA)RJJJ B)2612270000 C)2612310400\r\nD)0000/0400\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 27-31 2026.\r\n\r\nAREA1:\r\n2617N13219E - 2715N13107E - 2747N13140E - 2649N13251E - 2617N13219E\r\n\r\nAREA2:\r\n2557N13244E - 2656N13133E - 2728N13206E - 2630N13317E - 2557N13244E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nTHE EXACT AFFECTED DATE AND TIME WILL BE NOTIFIED BY FURTHER NOTAM\r\nRJJJ.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
+    }
+   ]
+  },
+  {
+   "id": "ll2:2827cda3-4066-4607-a3f5-2baac564cafd",
+   "basis": "ll2",
+   "name": "Long March 12 | SatNet LEO Group TBD?",
+   "rocket": "Long March 12",
+   "rocket_ja": "長征12号",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "status": "TBC",
+   "net_utc": "2026-12-28T20:00:00Z",
+   "window_start_utc": "2026-12-28T20:00:00Z",
+   "window_end_utc": "2026-12-28T23:00:00Z",
+   "orbit": "LEO",
+   "mission_type": "Communications",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
+   "slug": "long-march-12-satnet-leo-group-tbd",
+   "site": {
+    "name": "文昌",
+    "lat": 19.59755,
+    "lon": 110.936481,
+    "country": "CN",
+    "inland": false,
+    "pad": "Commercial LC-2",
+    "method": "schedule"
+   },
+   "azimuth_deg": 141.3,
+   "inclination_deg": 53.9,
+   "estimated_window": {
+    "start_utc": "2026-12-28T20:00:00Z",
+    "end_utc": "2026-12-28T23:00:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:B6689/26",
+     "id": "B6689/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "フィリピン（航空当局 RPHI）",
+     "country": "PH",
+     "start_utc": "2026-12-28T20:00:00Z",
+     "end_utc": "2026-12-30T23:00:00Z",
+     "slot_start_utc": "2026-12-28T20:00:00Z",
+     "slot_end_utc": "2026-12-28T23:00:00Z",
+     "role": "main",
+     "reserve_slots": 2,
+     "place": "track",
+     "axis_gap_deg": 0.5,
+     "polygons": [
+      [
+       [
+        9.2667,
+        118.95
+       ],
+       [
+        9.4667,
+        119.2167
+       ],
+       [
+        8.95,
+        119.6
+       ],
+       [
+        8.75,
+        119.3333
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "B6689/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\r\nA) RPHI B) 2612282000 C) 2612302300\r\nD) 2000-2300\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA. \r\nEST FALL AREA FOR UNBURNED DEBRIS WI:\r\n091600N 1185700E - \r\n092800N 1191300E - \r\n085700N 1193600E - \r\n084500N 1192000E - \r\n091600N 1185700E\r\n(30NM SOUTHEAST OF RPVP).\r\nF) SFC G) UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RPHI"
     }
    ]
   }
