@@ -257,6 +257,6 @@ test('実データ：日の出の差に数える回・数えない回・発の�
     assert.equal(T.sun.parts.morning + T.sun.parts.day + T.sun.parts.night, T.sun.parts.n);
     assert.equal(T.months.reduce((a, b) => a + b, 0), T.EV.length, '月は数える回から');
     assert.ok(T.clusters.inBundle <= T.clusters.days && T.clusters.days <= T.EV.length);
-    assert.ok(T.shift.now.parts.n <= T.shift.now.events && T.shift.prev.parts.n <= T.shift.prev.events);
+    assert.ok(T.shift.now.parts.n <= T.shift.now.launches && T.shift.prev.parts.n <= T.shift.prev.launches, '朝昼夜に数える回は、その期間の発の数を超えない');
   }
 });
