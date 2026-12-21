@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T17:11:34Z",
+ "generated_utc": "2026-12-21T19:05:21Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,80 +9,6 @@
  },
  "launch_horizon_days": 7,
  "launches": [
-  {
-   "id": "ll2:ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
-   "basis": "ll2",
-   "name": "Kuaizhou 11 | Unknown Payload",
-   "rocket": "Kuaizhou 11",
-   "rocket_ja": "快舟11",
-   "provider": "ExPace",
-   "status": "Go",
-   "net_utc": "2026-12-21T18:35:00Z",
-   "window_start_utc": "2026-12-21T18:28:00Z",
-   "window_end_utc": "2026-12-21T18:50:00Z",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
-   "slug": "kuaizhou-11-unknown-payload",
-   "site": {
-    "name": "酒泉",
-    "lat": 40.969117,
-    "lon": 100.343333,
-    "country": "CN",
-    "inland": true,
-    "pad": "Launch Area 95A",
-    "method": "schedule"
-   },
-   "azimuth_deg": 138.4,
-   "inclination_deg": 59.9,
-   "estimated_window": {
-    "start_utc": "2026-12-21T18:28:00Z",
-    "end_utc": "2026-12-21T18:50:00Z"
-   },
-   "notice_state": "matched",
-   "notices": [
-    {
-     "key": "aviation:A6576/26",
-     "id": "A6576/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZLHW）",
-     "country": "CN",
-     "start_utc": "2026-12-21T18:28:00Z",
-     "end_utc": "2026-12-21T18:50:00Z",
-     "slot_start_utc": "2026-12-21T18:28:00Z",
-     "slot_end_utc": "2026-12-21T18:50:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "place": "track",
-     "polygons": [
-      [
-       [
-        39.7833,
-        101.4833
-       ],
-       [
-        39.95,
-        101.75
-       ],
-       [
-        39.6667,
-        102.0667
-       ],
-       [
-        39.4833,
-        101.8
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6576/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3943N10146E014\r\nA)ZLHW B)2612211828 C)2612211850 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED \r\nBY:N394700E1012900-N395700E1014500-N394000E1020400-N392900E1014800,\r\n BACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZLHW"
-    }
-   ]
-  },
   {
    "id": "notice:2026-12-21T23:45Z:unknown:P6482/26",
    "basis": "notices",
