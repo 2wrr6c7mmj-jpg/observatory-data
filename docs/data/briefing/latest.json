@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1797452999839,
+ "createdAt": 1797888528628,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,207 +14,78 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 101.68,
-  "bytes": 813888
+  "seconds": 89.76,
+  "bytes": 718464
  },
  "counts": {
-  "records": 1046,
-  "sources": 78,
-  "clusters": 845,
-  "multiSource": 43
+  "records": 781,
+  "sources": 71,
+  "clusters": 647,
+  "multiSource": 36
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 96.75,
+  "start": 84.83,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 14.77,
+   "end": 13.92,
    "category": "military",
-   "label": "軍事 · フィリピン",
-   "country": "PH",
+   "label": "軍事 · 中国",
+   "country": "CN",
    "countries": [
-    "PH",
     "CN"
    ],
    "place": {
-    "name": "スカボロー礁",
-    "lon": 117.76,
-    "lat": 15.15
+    "name": "青島",
+    "lon": 120.38,
+    "lat": 36.07
    },
    "anim": {
-    "kind": "alert"
+    "kind": "ship"
    },
-   "headline": "中国 フィリピン周辺で活動拡大",
+   "headline": "空母「遼寧」が青島に帰港",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "フィリピン軍は、中国の人民解放軍や海警の活動範囲が、スカボロー礁や北部の島々などへ広がったと発表しました。"
+     "text": "中国海軍は、空母「遼寧」が遠海での訓練を終え、母港の青島に戻ったと発表しました。"
     },
     {
-     "start": 10.6,
+     "start": 9.2,
      "sub": "",
-     "text": "艦船の配備は、数から能力を重視する形に変わったとしています。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 1,
-    "names": [
-     "マニラ・タイムズ",
-     "GMA ニュース"
-    ],
-    "items": [
-     {
-      "source": "manilatimes",
-      "title": "China expanded military operations to Philippine Rise, northern islands – AFP",
-      "url": "https://www.manilatimes.net/2026/12/16/news/china-expanded-military-operations-to-philippine-rise-northern-islands-afp/2492847"
-     },
-     {
-      "source": "gma",
-      "title": "China expands military ops to PH Rise, northern islands -- AFP",
-      "url": "https://www.gmanetwork.com/news/topstories/nation/1012809/china-expands-military-ops-to-ph-rise-northern-islands-afp/story/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 1,
-    "families": [
-     "gma",
-     "manilatimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 15.67,
-   "end": 30.9,
-   "category": "diplomacy",
-   "label": "外交 · アメリカ",
-   "country": "US",
-   "countries": [
-    "US",
-    "CN"
-   ],
-   "place": {
-    "name": "マイアミ",
-    "lon": -80.19,
-    "lat": 25.76
-   },
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "米中首脳 半導体で協力合意",
-   "lines": [
-    {
-     "start": 15.67,
-     "sub": "",
-     "text": "中国の国営メディアは、習近平国家主席とトランプ大統領がフロリダで会談し、半導体分野で協力することで合意したと伝えました。"
-    },
-    {
-     "start": 24.34,
-     "sub": "",
-     "text": "台湾の大陸委員会は、中国が会談の場を使って台湾について誤った主張を広めていると反論しました。"
-    }
-   ],
-   "sources": {
-    "count": 4,
-    "countries": 3,
-    "names": [
-     "ザ・ヒンドゥー 国際",
-     "サウスチャイナ・モーニング・ポスト 中国",
-     "香港フリープレス"
-    ],
-    "items": [
-     {
-      "source": "thehindu",
-      "title": "China, U.S. agree to cooperate on chips in Xi-Trump talks",
-      "url": "https://www.thehindu.com/news/international/china-us-agree-to-cooperate-on-chips-in-xi-trump-talks/article71824229.ece"
-     },
-     {
-      "source": "scmp-china",
-      "title": "Xi, Trump agree chip cooperation as AI risks hang over G20 summit",
-      "url": "https://www.scmp.com/plus/news/china/diplomacy/article/3378323/xi-trump-agree-chip-cooperation-ai-risks-hang-over-g20-summit"
-     },
-     {
-      "source": "hkfp",
-      "title": "Xi Jinping, Donald Trump agree to cooperate in semiconductor sector – Chinese state media",
-      "url": "https://hongkongfp.com/2026/12/16/xi-jinping-donald-trump-agree-to-cooperate-in-semiconductor-sector-chinese-state-media/"
-     },
-     {
-      "source": "ecns",
-      "title": "Xi calls for strengthening global energy, innovation cooperation at G20 summit",
-      "url": "http://www.ecns.cn/china/china-world/2026-12-16/detail-ihfnzsym3212513.shtml"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "cn-state",
-     "hkfp",
-     "scmp",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 31.8,
-   "end": 39.8,
-   "category": "diplomacy",
-   "label": "外交 · 中国",
-   "country": "CN",
-   "countries": [
-    "CN",
-    "KR"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "中国 韓国人技術者にスパイ罪",
-   "lines": [
-    {
-     "start": 31.8,
-     "sub": "",
-     "text": "中国の裁判所が、韓国の半導体技術者にスパイ罪で懲役8年の判決を言い渡したと、技術者の娘が明らかにしました。"
+     "text": "訓練は2か月余りに及び、海上展開としては最も長いとしています。"
     }
    ],
    "sources": {
     "count": 2,
     "countries": 2,
     "names": [
-     "中央広播電台",
+     "gCaptain",
      "ストレーツ・タイムズ アジア"
     ],
     "items": [
      {
-      "source": "rti",
-      "title": "[兩岸] 南韓晶片工程師據報遭中國判刑 涉間諜罪判8年",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1057959"
+      "source": "gcaptain",
+      "title": "China’s ‘Liaoning’ Carrier Returns After Record Two-month Combat Training Mission",
+      "url": "https://gcaptain.com/chinas-liaoning-carrier-returns-after-record-two-month-combat-training-mission/"
      },
      {
       "source": "straitstimes",
-      "title": "China jails South Korean chip engineer for 8 years on espionage charges, daughter says",
-      "url": "https://www.straitstimes.com/asia/east-asia/china-jails-south-korean-chip-engineer-for-8-years-on-espionage-charges-daughter-says"
+      "title": "China's Liaoning carrier returns after record two-month combat training mission",
+      "url": "https://www.straitstimes.com/asia/chinas-liaoning-carrier-returns-after-record-two-month-combat-training-mission"
      }
     ]
    },
    "debug": {
-    "rank": 3,
+    "rank": 1,
     "families": [
-     "rti",
+     "gcaptain",
      "straitstimes"
     ],
     "notes": [],
@@ -223,87 +94,53 @@
    }
   },
   {
-   "start": 40.7,
-   "end": 54.57,
+   "start": 14.82,
+   "end": 24.43,
    "category": "military",
-   "label": "軍事 · 北朝鮮",
-   "country": "KP",
+   "label": "軍事 · 中国",
+   "country": "CN",
    "countries": [
-    "KP",
-    "KR"
+    "CN"
    ],
    "place": {
-    "name": "チョンジュ",
-    "lon": 125.22,
-    "lat": 39.69
+    "name": "大連",
+    "lon": 121.61,
+    "lat": 38.93
    },
    "anim": {
-    "kind": "missile"
+    "kind": "none"
    },
-   "headline": "北朝鮮 黄海へ弾道ミサイル",
+   "headline": "中国の新空母、4基目のカタパルト",
    "lines": [
     {
-     "start": 40.7,
+     "start": 14.82,
      "sub": "",
-     "text": "韓国軍の合同参謀本部は、北朝鮮が黄海に向けて、近距離弾道ミサイルを含む複数の飛翔体を発射したと発表しました。"
+     "text": "中国が大連で建造している004型空母に、4基目の電磁カタパルトが付くことが、新しい衛星画像で分かりました。"
     },
     {
-     "start": 49.08,
+     "start": 22.5,
      "sub": "",
-     "text": "発射地点はピョンアン北道のチョンジュ付近で、弾道ミサイルの発射は12月10日以来です。"
+     "text": "空母「福建」より1基多くなります。"
     }
    ],
    "sources": {
-    "count": 7,
-    "countries": 5,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "日本放送協会 国際",
-     "中央広播電台",
-     "中央通訊社"
+     "19FortyFive"
     ],
     "items": [
      {
-      "source": "nhk",
-      "title": "韓国軍「北朝鮮が黄海に短距離の弾道ミサイルなど発射」",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261216de92609"
-     },
-     {
-      "source": "rti",
-      "title": "[國際] 北韓朝黃海試射 南韓證實為數枚短程彈道飛彈",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1057951"
-     },
-     {
-      "source": "cna-intl",
-      "title": "南韓：北韓朝黃海發射數枚短程彈道飛彈",
-      "url": "https://www.cna.com.tw/news/aopl/202612160344.aspx"
-     },
-     {
-      "source": "yonhap",
-      "title": "(LEAD) N. Korea fires close-range ballistic missiles toward Yellow Sea: JCS",
-      "url": "https://en.yna.co.kr/view/AEN20261209009151315"
-     },
-     {
-      "source": "japantimes",
-      "title": "North Korea fires at least one ballistic missile, Seoul says",
-      "url": "https://www.japantimes.co.jp/news/2026/12/16/asia-pacific/north-korea-missiles-g20-south-korea/"
-     },
-     {
-      "source": "straitstimes",
-      "title": "North Korea fires short-range ballistic missiles off its west coast, Seoul says",
-      "url": "https://www.straitstimes.com/asia/east-asia/north-korea-fires-short-range-ballistic-missiles-off-its-west-coast-seoul-says"
+      "source": "19fortyfive",
+      "title": "New Satellite Image Suggests China’s Type 004 Aircraft Carrier Will Match the USS Gerald R. Ford’s 4-Catapult Layout",
+      "url": "https://www.19fortyfive.com/2026/12/new-satellite-image-suggests-chinas-type-004-aircraft-carrier-will-match-the-uss-gerald-r-fords-4-catapult-layout/"
      }
     ]
    },
    "debug": {
-    "rank": 4,
+    "rank": 2,
     "families": [
-     "cna-tw",
-     "japantimes",
-     "nhk",
-     "rti",
-     "ru-state",
-     "straitstimes",
-     "yonhap"
+     "19fortyfive"
     ],
     "notes": [],
     "tries": [],
@@ -311,49 +148,126 @@
    }
   },
   {
-   "start": 55.47,
-   "end": 65.71,
-   "category": "conflict",
-   "label": "紛争 · フィンランド",
-   "country": "FI",
+   "start": 25.33,
+   "end": 35.87,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
    "countries": [
-    "FI",
-    "RU"
+    "TW"
    ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
+   "place": {
+    "name": "台東",
+    "lon": 121.18,
+    "lat": 22.79
    },
-   "headline": "フィンランド 露国境に対無人機網",
+   "anim": {
+    "kind": "aircraft"
+   },
+   "headline": "台湾にF-16Vの二人乗りが初到着",
    "lines": [
     {
-     "start": 55.47,
+     "start": 25.33,
      "sub": "",
-     "text": "フィンランド国境警備隊は、ロシアとの東部国境と海岸線に、無人機に対処するシステムを配備すると発表しました。"
+     "text": "台湾がアメリカから購入した戦闘機F-16のV型3機が、台東の志航基地に到着しました。"
     },
     {
-     "start": 62.89,
+     "start": 32.27,
      "sub": "",
-     "text": "調達の費用は、7600万ユーロです。"
+     "text": "発注した機体のうち、二人乗りが届くのは初めてです。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "中央広播電台"
+     "ユーラシアン・タイムズ"
     ],
     "items": [
      {
-      "source": "rti",
-      "title": "[國際] 芬蘭斥資7600萬歐元 強化俄邊境反無人機能力",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1057937"
+      "source": "eurasiantimes",
+      "title": "U.S. F-16s Gave Taiwan a Decisive Edge Over China in 1992. Here’s Why Trump’s Vipers Can’t Match It",
+      "url": "https://www.eurasiantimes.com/bushs-f-16s-gave-taiwan-a-decisive-edge/"
      }
     ]
    },
    "debug": {
-    "rank": 5,
+    "rank": 3,
     "families": [
+     "eurasiantimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": [
+     {
+      "class": "aircraft",
+      "values": {
+       "66": [
+        "cna-tw"
+       ],
+       "70": [
+        "cna-tw",
+        "eurasiantimes"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "start": 36.77,
+   "end": 48.12,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": {
+    "name": "淡水",
+    "lon": 121.44,
+    "lat": 25.17
+   },
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "台湾の海巡署、52隻を沿岸部隊へ",
+   "lines": [
+    {
+     "start": 36.77,
+     "sub": "",
+     "text": "台湾の海巡署は、沿岸用の多機能艇52隻を、海上の部隊から各地の岸巡隊へ移しました。"
+    },
+    {
+     "start": 43.47,
+     "sub": "",
+     "text": "岸と海の警備を一つの指揮にまとめ、不審な船への対応を速めるとしています。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "新頭殼",
+     "中央広播電台"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "海巡多功能艇移撥成軍 明年起啟動「岸海聯防」模式",
+      "url": "https://newtalk.tw/news/view/2026-12-21/1078035"
+     },
+     {
+      "source": "rti",
+      "title": "[政治] 多功能艇移撥岸巡隊 海巡署：強化岸際執法效能",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1058702"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "newtalk",
      "rti"
     ],
     "notes": [],
@@ -362,60 +276,130 @@
    }
   },
   {
-   "start": 66.61,
-   "end": 74.35,
-   "category": "military",
-   "label": "軍事 · トルコ",
-   "country": "TR",
+   "start": 49.02,
+   "end": 59.72,
+   "category": "diplomacy",
+   "label": "外交 · セルビア",
+   "country": "RS",
    "countries": [
-    "TR",
-    "ID",
+    "RS",
     "RU"
    ],
-   "place": null,
-   "anim": {
-    "kind": "none"
+   "place": {
+    "name": "ベオグラード",
+    "lon": 20.46,
+    "lat": 44.82
    },
-   "headline": "トルコ S-400移転を協議",
+   "anim": {
+    "kind": "strike"
+   },
+   "headline": "セルビア工場爆発にロシア関与の見方",
    "lines": [
     {
-     "start": 66.61,
+     "start": 49.02,
      "sub": "",
-     "text": "トルコのエルドアン大統領は、保有するロシア製の防空システムの移転について、インドネシアやロシアと協議していると明らかにしました。"
+     "text": "セルビアの爆薬工場で起きた爆発について、アメリカの情報機関がロシア軍の情報機関の関与を指摘したと報じられました。"
+    },
+    {
+     "start": 56.58,
+     "sub": "",
+     "text": "ロシア側は、客観的な調査を求めています。"
     }
    ],
    "sources": {
-    "count": 3,
-    "countries": 2,
+    "count": 5,
+    "countries": 5,
     "names": [
-     "アルモニター",
-     "ディフェンス・ニュース",
-     "タス通信"
+     "アルジャジーラ",
+     "メドゥーザ 英語版",
+     "モスクワ・タイムズ"
     ],
     "items": [
      {
-      "source": "almonitor",
-      "title": "Erdogan confirms talks with Indonesia over Turkey’s Russian S-400s",
-      "url": "https://www.al-monitor.com/originals/2026/12/erdogan-confirms-talks-indonesia-over-turkeys-russian-s-400s"
+      "source": "aj",
+      "title": "Russia accused of involvement in deadly Serbia factory blasts",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/russia-accused-of-involvement-in-deadly-serbia-factory-blasts?traffic_source=rss"
      },
      {
-      "source": "defensenews",
-      "title": "Erdogan says Turkey in talks with Indonesia, Russia over offloading S-400",
-      "url": "https://www.defensenews.com/pentagon/2026/12/16/erdogan-says-turkey-in-talks-with-indonesia-russia-over-offloading-s-400/"
+      "source": "meduza",
+      "title": "Moscow calls U.S. intelligence claims of Russian involvement in Serbian explosives plant blasts an ‘information attack on Russia-Serbia relations’",
+      "url": "https://meduza.io/en/news/2026/12/21/moscow-calls-u-s-intelligence-claims-of-russian-involvement-in-serbian-explosives-plant-blasts-an-information-attack-on-russia-serbia-relations"
+     },
+     {
+      "source": "moscowtimes",
+      "title": "Russia Demands Role in Investigation Into Serbia Plant Blast",
+      "url": "https://www.themoscowtimes.com/2026/12/21/russia-demands-role-in-investigation-into-serbia-plant-blast-a812586"
+     },
+     {
+      "source": "guardian-russia",
+      "title": "EU sends experts to Serbia to help investigate explosives factory blasts",
+      "url": "https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts"
      },
      {
       "source": "tass",
-      "title": "States hoping to ensure security at Russia's expense have another thing coming — diplomat",
-      "url": "https://tass.com/politics/2236479"
+      "title": "Serbia calls for EU to be excluded from probe into blast at defense plant",
+      "url": "https://tass.com/world/2239037"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "aj",
+     "guardian",
+     "meduza",
+     "moscowtimes",
+     "ru-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 60.62,
+   "end": 67.43,
+   "category": "conflict",
+   "label": "紛争 · リビア",
+   "country": "LY",
+   "countries": [
+    "LY",
+    "RU"
+   ],
+   "place": {
+    "name": "ベンガジ",
+    "lon": 20.07,
+    "lat": 32.12
+   },
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "ロシアの貨物船2隻がインド洋に",
+   "lines": [
+    {
+     "start": 60.62,
+     "sub": "",
+     "text": "海事専門メディアによると、リビアのベンガジ港を離れたロシアの貨物船2隻が、インド洋を航行しています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "マリタイム・エグゼクティブ"
+    ],
+    "items": [
+     {
+      "source": "maritimeexec",
+      "title": "Russian Med Cargo Fleet Now Cruising the Indian Ocean",
+      "url": "https://maritime-executive.com/article/russian-med-cargo-fleet-now-cruising-the-indian-ocean"
      }
     ]
    },
    "debug": {
     "rank": 6,
     "families": [
-     "almonitor",
-     "ru-state",
-     "sightline"
+     "maritimeexec"
     ],
     "notes": [],
     "tries": [],
@@ -423,96 +407,71 @@
    }
   },
   {
-   "start": 75.25,
-   "end": 85.34,
-   "category": "conflict",
-   "label": "紛争 · シリア",
-   "country": "SY",
+   "start": 68.33,
+   "end": 74.22,
+   "category": "military",
+   "label": "軍事 · レバノン",
+   "country": "LB",
    "countries": [
-    "SY",
-    "IL"
+    "LB",
+    "FR"
    ],
    "place": null,
    "anim": {
-    "kind": "strike"
+    "kind": "none"
    },
-   "headline": "シリアの国連施設に砲弾",
+   "headline": "マクロン大統領がレバノン訪問",
    "lines": [
     {
-     "start": 75.25,
+     "start": 68.33,
      "sub": "",
-     "text": "国連によると、シリア南部の国連施設にイスラエル軍の砲弾が当たり、平和維持部隊の要員が死亡しました。"
-    },
-    {
-     "start": 82.36,
-     "sub": "",
-     "text": "イスラエル軍は、意図しないものだったと説明しました。"
+     "text": "フランスのマクロン大統領がレバノンで、国連の平和維持活動に加わるフランス軍の部隊を訪ねました。"
     }
    ],
    "sources": {
-    "count": 20,
-    "countries": 12,
+    "count": 5,
+    "countries": 5,
     "names": [
-     "英国公共放送 国際",
-     "ミドル・イースト・アイ",
-     "キーウ・インディペンデント"
+     "フランス24",
+     "アルモニター",
+     "アルジャジーラ"
     ],
     "items": [
      {
-      "source": "bbc",
-      "title": "Three UN peacekeepers killed by Israeli artillery in southern Syria, Nepal says",
-      "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no"
-     },
-     {
-      "source": "mee",
-      "title": "Four dead from Israeli strike on UN facility in Syria",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/four-dead-israeli-strike-un-facility-syria"
-     },
-     {
-      "source": "kyivindependent",
-      "title": "Ukraine war latest: Ukraine returns 1002 POWs over 2 days in biggest prisoner exchange of Russia's war",
-      "url": "https://kyivindependent.com/ukraine-war-latest-ukraine-returns-1002-pows-over-2-days-in-the-biggest-prisoner-exchange-of-russias-war/"
+      "source": "f24",
+      "title": "Lebanon: Macron visits French peacekeepers",
+      "url": "https://www.france24.com/en/video/20261221-lebanon-macron-visits-french-peacekeepers"
      },
      {
       "source": "almonitor",
-      "title": "Israeli strike kills two Nepalese peacekeepers at UN facility in Syria, UN says",
-      "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-kills-two-nepalese-peacekeepers-un-facility-syria-un-says"
+      "title": "Macron in Lebanon to celebrate Christmas with French peacekeepers",
+      "url": "https://www.al-monitor.com/originals/2026/12/macron-lebanon-celebrate-christmas-french-peacekeepers"
      },
      {
       "source": "aj",
-      "title": "UN Chief Guterres mourns two peacekeepers killed by Israeli fire",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/un-chief-guterres-mourns-two-peacekeepers-killed-by-israeli-fire?traffic_source=rss"
+      "title": "France’s Macron to visit peacekeepers as tension rises in Lebanon",
+      "url": "https://www.aljazeera.com/news/2026/12/21/frances-macron-to-visit-peacekeepers-as-tension-rises-in-lebanon?traffic_source=rss"
      },
      {
-      "source": "africanews",
-      "title": "Russia and Ukraine exchange 1,000 prisoners in largest swap of nearly five-year war",
-      "url": "http://www.africanews.com/2026/12/16/russia-and-ukraine-exchange-1000-prisoners-in-largest-swap-of-nearly-five-year-war/"
+      "source": "rti",
+      "title": "[國際] 聯合國維和部隊將撤出黎巴嫩 傳馬克宏將赴當地探視法軍",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1058815"
+     },
+     {
+      "source": "tass",
+      "title": "Macron says wants to create military mission in Lebanon to replace UN peacekeepers",
+      "url": "https://tass.com/world/2239049"
      }
     ]
    },
    "debug": {
     "rank": 7,
     "families": [
-     "africanews",
      "aj",
      "almonitor",
-     "asahi",
-     "bbc",
-     "cna-tw",
      "france24",
-     "japantimes",
-     "jiji",
-     "kyivindependent",
-     "meduza",
-     "mee",
-     "moscowtimes",
-     "newtalk",
-     "nhk",
      "rti",
-     "ru-state",
-     "thehindu",
-     "ua-state",
-     "un"
+     "ru-state"
     ],
     "notes": [],
     "tries": [],
@@ -520,121 +479,78 @@
    }
   },
   {
-   "start": 86.24,
-   "end": 95.85,
+   "start": 75.12,
+   "end": 83.93,
    "category": "conflict",
-   "label": "紛争 · ウクライナ",
-   "country": "UA",
+   "label": "紛争 · ガザ",
+   "country": "PS",
    "countries": [
-    "UA",
-    "RU"
+    "PS",
+    "IL"
    ],
    "place": {
-    "name": "キーウ",
-    "lon": 30.52,
-    "lat": 50.45
+    "name": "ガザ",
+    "lon": 34.45,
+    "lat": 31.5
    },
    "anim": {
-    "kind": "strike"
+    "kind": "none"
    },
-   "headline": "露軍 キーウを攻撃",
+   "headline": "フランス外相がガザに入る",
    "lines": [
     {
-     "start": 86.24,
+     "start": 75.12,
      "sub": "",
-     "text": "キーウ市長によると、ロシア軍の弾道ミサイル攻撃で、キーウで少なくとも7人が死亡しました。"
+     "text": "フランスのバロ外相は、支援物資を届けるため、ガザに短時間入ったと述べました。"
     },
     {
-     "start": 92.43,
+     "start": 80.44,
      "sub": "",
-     "text": "ロシアとウクライナは、大規模な捕虜の交換を始めました。"
+     "text": "イスラエル側は、ガザの封鎖は破られていないとしています。"
     }
    ],
    "sources": {
-    "count": 20,
-    "countries": 12,
+    "count": 4,
+    "countries": 4,
     "names": [
-     "英国公共放送 国際",
-     "ミドル・イースト・アイ",
-     "キーウ・インディペンデント"
+     "アルジャジーラ",
+     "フランス24",
+     "ミドル・イースト・アイ"
     ],
     "items": [
      {
-      "source": "bbc",
-      "title": "Three UN peacekeepers killed by Israeli artillery in southern Syria, Nepal says",
-      "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no"
+      "source": "aj",
+      "title": "France’s foreign minister briefly visits Gaza",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/frances-foreign-minister-briefly-visits-gaza?traffic_source=rss"
+     },
+     {
+      "source": "f24",
+      "title": "France's Barrot steps into Gaza to deliver aid in first for a foreign minister since war",
+      "url": "https://www.france24.com/en/middle-east/20261221-france-barrot-steps-into-gaza-to-deliver-aid-in-first-for-foreign-minister-since-war"
      },
      {
       "source": "mee",
-      "title": "Four dead from Israeli strike on UN facility in Syria",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/four-dead-israeli-strike-un-facility-syria"
-     },
-     {
-      "source": "kyivindependent",
-      "title": "Ukraine war latest: Ukraine returns 1002 POWs over 2 days in biggest prisoner exchange of Russia's war",
-      "url": "https://kyivindependent.com/ukraine-war-latest-ukraine-returns-1002-pows-over-2-days-in-the-biggest-prisoner-exchange-of-russias-war/"
+      "title": "Israel denies Gaza blockade breached after French foreign minister visits crossing",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-denies-gaza-blockade-breached-after-french-foreign-minister"
      },
      {
       "source": "almonitor",
-      "title": "Israeli strike kills two Nepalese peacekeepers at UN facility in Syria, UN says",
-      "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-kills-two-nepalese-peacekeepers-un-facility-syria-un-says"
-     },
-     {
-      "source": "aj",
-      "title": "UN Chief Guterres mourns two peacekeepers killed by Israeli fire",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/un-chief-guterres-mourns-two-peacekeepers-killed-by-israeli-fire?traffic_source=rss"
-     },
-     {
-      "source": "africanews",
-      "title": "Russia and Ukraine exchange 1,000 prisoners in largest swap of nearly five-year war",
-      "url": "http://www.africanews.com/2026/12/16/russia-and-ukraine-exchange-1000-prisoners-in-largest-swap-of-nearly-five-year-war/"
+      "title": "France's Barrot enters Gaza briefly, first foreign minister since war",
+      "url": "https://www.al-monitor.com/originals/2026/12/frances-barrot-enters-gaza-briefly-first-foreign-minister-war"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
-     "africanews",
      "aj",
      "almonitor",
-     "asahi",
-     "bbc",
-     "cna-tw",
      "france24",
-     "japantimes",
-     "jiji",
-     "kyivindependent",
-     "meduza",
-     "mee",
-     "moscowtimes",
-     "newtalk",
-     "nhk",
-     "rti",
-     "ru-state",
-     "thehindu",
-     "ua-state",
-     "un"
+     "mee"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": [
-     {
-      "class": "people",
-      "values": {
-       "12": [
-        "almonitor",
-        "newtalk",
-        "thehindu"
-       ],
-       "3404": [
-        "newtalk"
-       ],
-       "500": [
-        "newtalk"
-       ]
-      }
-     }
-    ]
+    "numberConflicts": []
    }
   }
  ],
@@ -644,28 +560,28 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.09,
+   "clusterSec": 0.07,
    "scriptSec": 0.1,
-   "audioSec": 31.2,
-   "totalSec": 33.2
+   "audioSec": 29.2,
+   "totalSec": 30.7
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "フィリピン'グンワ、チュ'ウゴクノ/ジンミンカイホ'オグンヤ/カイケイノ'/カツドオハ'ンイガ、_スカボロオ'ショオヤ/ホ'クブノ/シマ'ジマナドエ/ヒロガッタ'ト/ハッピョオ'/シマ'_シタ",
-   "0.1": "カンセンノ'/ハ'イビワ、カ'ズカラ/ノ'オリョクオ/ジュ'ウ_シ/スル'/カタチニ'/カワッタ'ト/_シテ'/イマ'_ス",
-   "1.0": "チュ'ウゴクノ/コクエエメ'ディアワ、シュウキンペエコッカシュ'セ_キト/トランプダイト'オリョオガ/フロリダデ'/カイダン'/シ'、ハンドオタイブ'ンヤデ/キョオリョ_ク'/スル'/コト'デ/ゴオイ'/_シタ'ト/_ツタエマ'_シタ",
-   "1.1": "タイワ'ンノ/タイリクイイン'カイワ、チュ'ウゴクガ/カイダンノ'/バオ'/_ツカッテ'/タイワ'ンニ/ツ'イテ/アヤマ'ッタ/_シュチョオオ'/ヒロメテ'/イルト'/ハンロン'/シマ'_シタ",
-   "2.0": "チュ'ウゴクノ/サイバンショ'ガ、カ'ンコクノ/ハンドオタイギジュ_ツシャニ'/_スパイ'ザイデ/チョオエ_キ'/ハチ'ネンノ/ハンケツオ'/イイワタ_シタ'ト、ギジュ_ツシャノ'/ムスメ'ガ/アキ'ラカニ/シマ'_シタ",
-   "3.0": "カンコク'グンノ/ゴオドオサンボオホ'ンブワ、_キタチョオセ'ンガ/コ'オカイニ/ムケテ'、キンキョリダンドオミサ'イルオ/_フク'ム/_フクス'ウノ/_ヒショオタ'イオ/ハッシャ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "3.1": "ハッシャチ'テンワ/ピョンアン_プクトノ'/チョンジュフ'キンデ、ダンドオミサ'イルノ/ハッシャワ'/ジュウニガツ'/トオカ'/イ'ライデ_ス",
-   "4.0": "フィンランド'コッキョオケエビタイワ、ロ'シアトノ/トオブコ'ッキョオト/カイガンセンニ'、ムジン'キニ/タ'イショ/スル'/シ'_ステムオ/ハ'イビ/スルト'/ハッピョオ'/シマ'_シタ",
-   "4.1": "チョオタツノ'/ヒ'ヨオワ、ナナセ'ン/ロッピャクマンユ'ウロデ_ス",
-   "5.0": "ト'ルコノ/エルドアンダイト'オリョオワ、ホユウ'/スル'/ロシアセエノ'/ボオクウシ'_ステムノ/イテンニ'/ツ'イテ、インドネ'シアヤ/ロ'シアト/キョ'オギ/_シテ'/イルト'/アキ'ラカニ/シマ'_シタ",
-   "6.0": "コクレンニ'/ヨルト'、シリアナ'ンブノ/コクレンシ'セツニ/イスラエル'グンノ/ホオダンガ'/アタリ'、ヘエワイジブ'タイノ/ヨオインガ'/シボオ'/シマ'_シタ",
-   "6.1": "イスラエル'グンワ、イ'ト/シナイ'/モノ'ダッタト/セツメエ'/シマ'_シタ",
-   "7.0": "キイウシ'チョオニ/ヨルト'、ロシア'グンノ/ダンドオミサイルコ'オゲキデ、キ'イウデ/_スクナ'_クトモ/_シチ'ニンガ/シボオ'/シマ'_シタ",
-   "7.1": "ロ'シアト/ウクラ'イナワ、ダイ'キボナ/ホ'リョノ/コオカンオ'/ハジメマ'_シタ",
+   "0.0": "チュウゴ_クカ'イグンワ、ク'ウボリョオニンガ/エンカイデノ'/ク'ンレンオ/オエ'、ボ'コオノ/チ'ンタオニ/モド'ッタト/ハッピョオ'/シマ'_シタ",
+   "0.1": "ク'ンレンワ/ニカゲツアマリ'ニ/オヨビ'、カイジョオテ'ンカイト/_シテワ'/モット'モ/ナガ'イト/_シテ'/イマ'_ス",
+   "1.0": "チュ'ウゴクガ/タ'イレンデ/ケンゾオ'/_シテ'/イル'/ゼロゼ'ロ/ヨンガタ'/ク'ウボニ、ヨンキ'メノ/デンジカタパ'ルトガ/ツ'_ク/コト'ガ、アタラシ'イ/エエセエガ'ゾオデ/ワカリマ'_シタ",
+   "1.1": "ク'ウボ/フッケンヨリ'/イッ'キ/オオクナリマ'_ス",
+   "2.0": "タイワ'ンガ/アメリカカラ'/コオニュウ'/_シタ'/セントオ'キ/エ'フ、イチロ'クノ/ブイガタ'/サン'キガ、タイトオノ'/_シコウキ'チニ/トオチャ_ク'/シマ'_シタ",
+   "2.1": "ハッチュウ'/_シタ'/_キタイノ'/ウチ'、_フタリ'ノリガ/トド'ク/ノワ'/ハジ'メテデ_ス",
+   "3.0": "タイワ'ンノ/カイジュンショ'ワ、エンガン'ヨオノ/タキノオテエ'/ゴジュウ'/ニ'セキオ、カイジョオノ'/ブ'タイカラ/カ'_クチノ/ガンジュンタイエ'/ウ_ツシマ'_シタ",
+   "3.1": "_キシ'ト/ウ'ミノ/ケ'エビオ/_ヒト'ツノ/_シキ'ニ/マトメ'、_フシンナ'/フ'ネエノ/タイオオオ'/ハヤメ'ルト/_シテ'/イマ'_ス",
+   "4.0": "セルビアノ'/バクヤ_クコオジョ'オデ/オキ'タ/バ_クハツニ'/ツ'イテ、アメリカノ'/ジョオホオキ'カンガ/ロシア'グンノ/ジョオホオキ'カンノ/カ'ンヨオ/_シテキ'/_シタ'ト/ホオジラレマ'_シタ",
+   "4.1": "ロシアガワワ'、キャッカン'テキナ/チョ'オサオ/モトメ'テ/イマ'_ス",
+   "5.0": "カイジセンモンメ'ディアニ/ヨルト'、リ'ビアノ/ベンガジコ'オオ/ハ'ナレタ/ロ'シアノ/カモ_ツセン'/ニ'セキガ、インド'ヨオオ/コ'オコオ/_シテ'/イマ'_ス",
+   "6.0": "フランスノ'/マクロンダイト'オリョオガ/レ'バノンデ、コクレンノ'/ヘエワ'/イジカ'ツドオニ/クワワル'/フランス'グンノ/ブ'タイオ/タズネマ'_シタ",
+   "7.0": "フランスノ'/バロガ'イショオワ、シエンブ'ッシオ/トドケ'ル/タメ'、ガ'ザニ/タンジ'カン/ハ'イッタト/ノベマ'_シタ",
+   "7.1": "イスラエルガワワ'、ガ'ザノ/フウサワ'/ヤブ'ラレテ/イナイト'/_シテ'/イマ'_ス",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
