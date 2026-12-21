@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T13:16:59Z",
+ "generated_utc": "2026-12-21T15:13:31Z",
  "snapshot": "snapshot-05cf6fe9bfd0f3a9.json",
  "items": [
   {
@@ -1837,7 +1837,14 @@
     "id": "P6482/26",
     "snapshot": "snapshot-05cf6fe9bfd0f3a9.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:P6482/26",
+    "event_index": 58,
+    "site": null,
+    "method": "none",
+    "window_start_utc": "2026-12-21T23:45Z",
+    "window_end_utc": "2026-12-23T03:16Z"
+   }
   },
   {
    "key": "aviation:Q3046/26",
@@ -1914,7 +1921,10 @@
     "id": "Q3046/26",
     "snapshot": "snapshot-05cf6fe9bfd0f3a9.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:Q3046/26",
+    "event_index": null
+   }
   },
   {
    "key": "aviation:P6477/26",
@@ -1994,7 +2004,7 @@
    },
    "launch": {
     "notice_key": "aviation:P6477/26",
-    "event_index": 60,
+    "event_index": 61,
     "site": "酒泉",
     "method": "schedule",
     "window_start_utc": "2026-12-26T11:32Z",
@@ -2099,7 +2109,7 @@
    },
    "launch": {
     "notice_key": "aviation:P6410/26",
-    "event_index": 61,
+    "event_index": 62,
     "site": "海陽（海上発射）",
     "method": "schedule",
     "window_start_utc": "2026-12-27T00:00Z",
@@ -2197,7 +2207,7 @@
    },
    "launch": {
     "notice_key": "aviation:B6689/26",
-    "event_index": 62,
+    "event_index": 63,
     "site": "文昌",
     "method": "schedule",
     "window_start_utc": "2026-12-28T20:00Z",
@@ -2304,7 +2314,14 @@
     "id": "P6484/26",
     "snapshot": "snapshot-05cf6fe9bfd0f3a9.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:P6484/26",
+    "event_index": 64,
+    "site": null,
+    "method": "none",
+    "window_start_utc": "2027-01-04T23:45Z",
+    "window_end_utc": "2027-01-08T03:16Z"
+   }
   },
   {
    "key": "aviation:Q3047/26",
@@ -2381,7 +2398,10 @@
     "id": "Q3047/26",
     "snapshot": "snapshot-05cf6fe9bfd0f3a9.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "aviation:Q3047/26",
+    "event_index": null
+   }
   },
   {
    "key": "maritime:GD639/2026",
@@ -56365,6 +56385,113 @@
    "launch": null
   },
   {
+   "key": "aviation:U4804/26",
+   "id": "U4804/26",
+   "dataset": "aviation",
+   "type": "航空",
+   "issuer": {
+    "code": "RJJJ",
+    "name": null,
+    "country": "JP"
+   },
+   "q_code": "QWULW",
+   "category": "military",
+   "categories": [
+    "military"
+   ],
+   "basis": [
+    {
+     "by": "keyword",
+     "category": "military",
+     "rule": "military-source",
+     "matched": "SOURCE/JSDF"
+    }
+   ],
+   "valid": {
+    "start_utc": "2027-01-20T15:00:00Z",
+    "end_utc": "2027-01-22T15:00:00Z",
+    "permanent": false,
+    "status": "upcoming",
+    "basis": "item",
+    "schedule": null
+   },
+   "area": {
+    "basis": "shape",
+    "shapes": [
+     {
+      "kind": "polygon",
+      "points": [
+       [
+        35.3606,
+        138.8286
+       ],
+       [
+        35.3558,
+        138.8364
+       ],
+       [
+        35.3361,
+        138.8214
+       ],
+       [
+        35.3403,
+        138.8161
+       ],
+       [
+        35.3606,
+        138.8286
+       ]
+      ]
+     },
+     {
+      "kind": "polygon",
+      "points": [
+       [
+        35.2711,
+        138.8119
+       ],
+       [
+        35.2692,
+        138.8261
+       ],
+       [
+        35.2758,
+        138.8447
+       ],
+       [
+        35.2733,
+        138.8669
+       ],
+       [
+        35.265,
+        138.8228
+       ],
+       [
+        35.2711,
+        138.8119
+       ]
+      ]
+     }
+    ]
+   },
+   "original": {
+    "text": "U4804/26 NOTAMN\r\nQ)RJJJ/QWULW/IV/BO/W/000/113/3519N13850E004\r\nA)RJJJ B)2701201500 C)2701221500\r\nE)BEYOND VISUAL LINE OF SIGHT UNMANNED ACFT:\r\n(1)AREA: BOUNDED BY FLW POINTS\r\n352138N1384943E - 352121N1385011E - 352010N1384917E - 352025N1384858E\r\n- 352138N1384943E \r\n(2)AREA: BOUNDED BY FLW POINTS\r\n351616N1384843E - 351609N1384934E - 351633N1385041E - 351624N1385201E\r\n- 351554N1384922E - 351616N1384843E \r\nR-114(HIGASHIFUJI MANEUVERING AREA)\r\n(GOTENBA-SHI,SUSONO-SHI,SUNTO-GUN IN SHIZUOKA)\r\nWT: 2.0KG\r\nNUMBER: 8\r\nCONTACT INFORMATION: 0550-75-2311 (EXTENSION 2428)\r\nRMK: SOURCE/JSDF-G(RJAT)\r\nF)SFC G)11300FT AMSL"
+   },
+   "source": {
+    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
+    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+    "via": "NOTAM Watch",
+    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
+   },
+   "notam_watch": {
+    "url": "https://notam-watch.pages.dev/",
+    "dataset": "aviation",
+    "id": "U4804/26",
+    "snapshot": "snapshot-05cf6fe9bfd0f3a9.json"
+   },
+   "launch": null
+  },
+  {
    "key": "aviation:Z0906/26",
    "id": "Z0906/26",
    "dataset": "aviation",
@@ -77270,70 +77397,6 @@
    "launch": null
   },
   {
-   "key": "aviation:P6415/26",
-   "id": "P6415/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QRACA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RA",
-     "matched": "QRACA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-20T22:00:00Z",
-    "end_utc": "2026-12-21T13:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        32.8167,
-        132.05
-       ]
-      ],
-      "radius_m": 374104,
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "P6415/26 NOTAMN\r\nQ)RJJJ/QRACA/IV/NBO/W/000/999/3249N13203E202\r\nA)RJJJ B)2612202200 C)2612211330\r\nE)IWAKUNI TEMPO RESERVED AIRSPACE ACT AS FLW,\r\nNAME/ID      ALT           PERIOD\r\nITRA-E       SFC/FL250     2612202200/2612211330\r\nITRA-N1      SFC/FL180     2612202200/2612211330\r\nITRA-N2      SFC/FL600     2612202200/2612211330\r\nITRA-N3      SFC/FL240     2612202200/2612211330\r\nITRA-S10     SFC/FL600     2612202200/2612211330\r\nITRA-S11     SFC/FL600     2612202200/2612211330\r\nITRA-S12     SFC/FL600     2612202200/2612211330\r\nITRA-S13     SFC/FL600     2612202200/2612211330\r\nITRA-S14     SFC/FL600     2612202200/2612211330\r\nITRA-S15     SFC/FL600     2612202200/2612211330\r\nITRA-S16     SFC/FL600     2612202200/2612211330\r\nITRA-S20     SFC/FL450     2612202200/2612211330\r\nITRA-S21     SFC/FL450     2612202200/2612211330\r\nITRA-S22     SFC/FL450     2612202200/2612211330\r\nITRA-S23     SFC/FL450     2612202200/2612211330\r\nITRA-S24     SFC/FL450     2612202200/2612211330\r\nITRA-S25     SFC/FL450     2612202200/2612211330\r\nITRA-S30     SFC/FL250     2612202200/2612211330\r\nITRA-S31     SFC/FL250     2612202200/2612211330\r\nITRA-S32     SFC/FL250     2612202200/2612211330\r\nITRA-S33     SFC/FL250     2612202200/2612211330\r\nRMK: REF AIP SUP 023/26"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6415/26",
-    "snapshot": "snapshot-05cf6fe9bfd0f3a9.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:Y1517/26",
    "id": "Y1517/26",
    "dataset": "aviation",
@@ -80418,7 +80481,7 @@
     "start_utc": "2026-12-21T15:00:00Z",
     "end_utc": "2026-12-29T14:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -80500,7 +80563,7 @@
     "start_utc": "2026-12-21T15:00:00Z",
     "end_utc": "2026-12-29T14:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -80582,7 +80645,7 @@
     "start_utc": "2026-12-21T15:00:00Z",
     "end_utc": "2026-12-29T14:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -90175,7 +90238,7 @@
    },
    "launch": {
     "notice_key": "aviation:A6577/26",
-    "event_index": 59,
+    "event_index": 60,
     "site": "西昌",
     "method": "schedule",
     "window_start_utc": "2026-12-24T14:21Z",
@@ -90777,7 +90840,7 @@
    },
    "launch": {
     "notice_key": "aviation:A6619/26",
-    "event_index": 60,
+    "event_index": 61,
     "site": "酒泉",
     "method": "schedule",
     "window_start_utc": "2026-12-26T11:32Z",
@@ -90862,7 +90925,7 @@
    },
    "launch": {
     "notice_key": "aviation:A6620/26",
-    "event_index": 60,
+    "event_index": 61,
     "site": "酒泉",
     "method": "schedule",
     "window_start_utc": "2026-12-26T11:32Z",
