@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T06:21:50Z",
+ "generated_utc": "2026-12-21T08:09:49Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1504,9 +1504,9 @@
    "recorded_launches": [
     {
      "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
-     "name": "Long March 8A | SatNet LEO Group TBD?",
-     "status": "Go",
-     "net_utc": "2026-12-21T00:40:00Z",
+     "name": "Long March 8A | SatNet LEO Group 32",
+     "status": "Success",
+     "net_utc": "2026-12-21T00:46:00Z",
      "rocket": "Long March 8A",
      "orbit": "LEO",
      "pad": "Commercial LC-1"
@@ -2210,9 +2210,9 @@
   },
   {
    "ll2_id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
-   "name": "Long March 8A | SatNet LEO Group TBD?",
-   "status": "Go",
-   "net_utc": "2026-12-21T00:40:00Z",
+   "name": "Long March 8A | SatNet LEO Group 32",
+   "status": "Success",
+   "net_utc": "2026-12-21T00:46:00Z",
    "rocket": "Long March 8A",
    "provider": "China Aerospace Science and Technology Corporation",
    "orbit": "LEO",
@@ -2223,7 +2223,7 @@
    "lat": 19.597275,
    "lon": 110.930753,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
-   "slug": "long-march-8a-satnet-leo-group-tbd",
+   "slug": "long-march-8a-satnet-leo-group-32",
    "event_index": 55
   },
   {
