@@ -1,4 +1,6 @@
 // 図を SVG の文字列で作る（画面に依らない純粋な関数）
+import { NOW_MONTHS } from './shift.mjs';
+
 export const PINK = '#ff3f8e', CYAN = '#5ff2ff', WHITE = '#ffffff';
 const f1 = (x) => (Math.round(x * 10) / 10).toString();
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -7,11 +9,17 @@ const glow = (id, sd = 2.4) => `<filter id="${id}" x="-40%" y="-40%" width="180%
 const svg = (w, h, label, body, defs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${body}</svg>`;
 const pad2 = (n) => String(n).padStart(2, '0');
 
-// 普通の横の棒グラフ（HTML）。rows = [{label, n, title?}]、hot(i) が真の行は差し色
+// 普通の横の棒グラフ（HTML）。rows = [{label, n, now?}]、hot(i) が真の行は差し色
 // 棒は右へ伸び、値は棒の端に置く
+// now（その行のうち直近 24 か月の数）が 1 以上の行は、棒の左端から now / n の幅を重ね、行の title に数を入れる
 export function hBars(rows, { hot = () => false, label = '', unit = '' } = {}) {
   const max = Math.max(1, ...rows.map((r) => r.n));
-  const li = rows.map((r, i) => `<li class="${hot(i) ? 'hot' : ''}"><span class="k">${esc(r.label)}</span><span class="t"><span class="b" style="--w:${(r.n / max).toFixed(4)}"></span><span class="n">${r.n}${esc(unit)}</span></span></li>`).join('');
+  const li = rows.map((r, i) => {
+    const now = r.now >= 1 ? r.now : 0;
+    const title = now ? ` title="うち直近 ${NOW_MONTHS} か月 ${now}"` : '';
+    const inner = now ? `<i style="--p:${(now / r.n).toFixed(4)}"></i>` : '';
+    return `<li class="${hot(i) ? 'hot' : ''}"${title}><span class="k">${esc(r.label)}</span><span class="t"><span class="b${now ? ' now' : ''}" style="--w:${(r.n / max).toFixed(4)}">${inner}</span><span class="n">${r.n}${esc(unit)}</span></span></li>`;
+  }).join('');
   return `<ol class="hbars" aria-label="${esc(label)}">${li}</ol>`;
 }
 

@@ -1,6 +1,9 @@
 // 発射の癖と絞り込みの札（画面に依らない純粋な計算）
 import { v, isProv, yearOf, median, bearingMedian, peakHours, PEAK_WIDTH, matches, EMPTY_FILTER } from './data.mjs';
-import { addDays, daysBetween, quantile } from './stats.mjs';
+import { addDays, daysBetween, quantile, todayJst } from './stats.mjs';
+import { sunTimesJst } from './sun.mjs';
+import { firstShots, offsets, daypartCounts, sunriseBins, monthCounts, clusters } from './rhythm.mjs';
+import { periodWindows, nowAndBefore, yearRows } from './shift.mjs';
 
 // ---- 絞り込みの年の札 ----
 export const YEAR_PRESETS = [
@@ -181,11 +184,35 @@ export function followUps(events, within = 3) {
   return { n, near, same, share: n ? near / n : null };
 }
 
+// ---- 今日の日の出と日没を出す地点 ----
+// 発射地で絞っていればその地点（座標は、その鍵を持つ発から）。絞っていなければ、回の 1 発目（first）のうち
+// 座標つきの発で回数が最も多い地点、同数は鍵の昇順。座標が取れなければ null
+function sunToday(L, first, f, today) {
+  const sited = (l) => l.site?.key && l.site.lat != null && l.site.lon != null;
+  let key = f.site || null;
+  if (!key) {
+    const c = {};
+    for (const l of first) if (sited(l)) c[l.site.key] = (c[l.site.key] || 0) + 1;
+    key = Object.keys(c).sort((a, b) => c[b] - c[a] || (a < b ? -1 : 1))[0] ?? null;
+  }
+  const s = key ? L.find((l) => sited(l) && l.site.key === key)?.site : null;
+  const t = s ? sunTimesJst(today, s.lat, s.lon) : null;
+  return t ? { key, rise: t.rise, set: t.set } : null;
+}
+
 // ---- 傾向と分析の画面に出す数（絞り込みを当てた発と回から） ----
 export const SITE_MIN_EVENTS = 5;
-export function trendsData(L, E, f) {
+// 年ごとの表の始まりの年
+export const YEARS_FROM = 2012;
+export function trendsData(L, E, f, today = todayJst()) {
   const F = L.filter((l) => matches(l, f));
   const EV = eventsFor(E, L, f);
+  // 日の出からの差は回の 1 発目で数える。今の分は「今」の窓の始まりの日から
+  const first = firstShots(F), offs = offsets(F);
+  const nowFrom = periodWindows(today).now.from;
+  // 今とその前・年ごとの表は、期間の絞り込みを外し、弾種・発射地・成否の絞り込みだけを当てる
+  const fp = { ...f, y0: null, y1: null, d0: null };
+  const Lp = L.filter((l) => matches(l, fp)), Ep = eventsFor(E, L, fp);
   return {
     F, EV,
     hours: hourStats(F),
@@ -194,6 +221,17 @@ export function trendsData(L, E, f) {
     salvo: salvoGaps(F),
     shots: shotsPerEvent(EV),
     follow: followUps(EV, 3),
+    sun: {
+      offs, parts: daypartCounts(offs), bins: sunriseBins(offs, (o) => o.date >= nowFrom),
+      // skipped：1 発目に時刻が無い・時刻が推定・発射地の座標が無い回。noRows：発の記録が 1 つも無い回
+      skipped: first.length - offs.length,
+      noRows: EV.filter((e) => !e.launches?.length).length,
+      today: sunToday(L, first, f, today),
+    },
+    months: monthCounts(EV),
+    clusters: clusters(EV),
+    shift: nowAndBefore(Lp, Ep, today),
+    years: yearRows(Lp, Ep, YEARS_FROM, +today.slice(0, 4)),
   };
 }
 

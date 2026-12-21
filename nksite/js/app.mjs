@@ -12,6 +12,10 @@ import {
   YEAR_PRESETS, applyYearPreset, yearPresetOf, filterParts, isEmptyFilter, WEEKDAYS,
   SITE_MIN_EVENTS, trendsData, yearBars,
 } from './habits.mjs';
+import { hhmm } from './sun.mjs';
+import { DAYPART_LABEL, dominantPart } from './rhythm.mjs';
+import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
+import { MIN_N, pct as shareOf, fewLine, compareLine, monthLine } from './findings.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
 export const DATA_BASE = 'https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/';
@@ -309,8 +313,8 @@ function siteRowHtml(r) {
 }
 function renderTrends() {
   const st = S.stats, el = $('v-trends');
-  // 時刻・曜日・発射地・続けて撃つ傾向は、どれも絞り込みを当てた発と回から数える
-  const T = trendsData(S.L, S.E, S.f);
+  // 時刻・曜日・月・発射地・続けて撃つ傾向は、どれも絞り込みを当てた発と回から数える
+  const T = trendsData(S.L, S.E, S.f, TODAY);
   const { F, EV } = T;
   const parts = filterParts(S.f, filterNames);
   const hs = T.hours, pk = hs.peak;
@@ -318,6 +322,30 @@ function renderTrends() {
   const wk = T.weekdays, wmax = Math.max(...wk);
   const rows = T.sites;
   const sg = T.salvo, sp = T.shots, fu = T.follow;
+  // 今とその前（期間の絞り込みは当てない）。上の 1 行は、今の最多の区分の割合を今とその前で並べる
+  const { now: nw, prev: pv } = T.shift;
+  const dp = dominantPart(nw.parts);
+  const nowLead = compareLine({ now: { k: dp ? nw.parts[dp] : 0, n: nw.parts.n }, prev: { k: dp ? pv.parts[dp] : 0, n: pv.parts.n }, fact: dp ? DAYPART_LABEL[dp] : '' });
+  const spanCell = (r) => `<small><span>${esc(r.from)}</span>〜<span>${esc(r.to)}</span></small>`;
+  const countCell = (r) => `<td><b>${r.events}</b> 回・<b>${r.launches}</b> 発<small>時刻の分かる回 ${r.parts.n}</small></td>`;
+  // 朝・昼・夜の欄。母数が足りなければ割合を書かず、数だけ
+  const partCell = (p, k) => `<td>${p.n >= MIN_N ? `<b>${shareOf(p[k], p.n)}</b>（${p[k]}/${p.n}）` : `${p[k]}/${p.n}`}</td>`;
+  const partRows = Object.keys(DAYPART_LABEL).map((k) => `<tr><th scope="row">${DAYPART_LABEL[k]}</th>${partCell(nw.parts, k)}${partCell(pv.parts, k)}</tr>`).join('');
+  // 年ごとの行。0 回の年は行ごと、時刻の分かる回が無い年は朝・昼・夜の欄を薄く描く
+  const yearTr = (y) => `<tr${y.events ? (y.parts.n ? '' : ' class="nt"') : ' class="zero"'}><th scope="row">${y.year}</th><td>${y.events}</td><td>${y.launches}</td><td>${y.parts.morning}</td><td>${y.parts.day}</td><td>${y.parts.night}</td><td>${y.parts.n}</td></tr>`;
+  // 日の出からの差。上の 1 行は日の出の前後の回の割合を今とその前で並べ、棒は絞り込みに追う
+  const sun = T.sun;
+  const sunLead = compareLine({ now: { k: nw.parts.core, n: nw.parts.n }, prev: { k: pv.parts.core, n: pv.parts.n }, fact: '日の出の 30 分前〜60 分後' });
+  const sunOut = [sun.skipped ? `時刻の記載が無い回・推定の時刻の回・発射地の座標が無い回（${sun.skipped} 回）` : '', sun.noRows ? `発ごとの記録が無い回（${sun.noRows} 回）` : ''].filter(Boolean).join('と');
+  const periodOn = S.f.y0 != null || S.f.y1 != null || !!S.f.d0;
+  // 月と、7 日以内に続く束
+  const mo = T.months, mmax = Math.max(...mo);
+  const cl = T.clusters, gap = cl.between;
+  // 束の発射日数の中央値は 2 と 3 の間（2.5）がありうるので、丸めずに書く
+  const half = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+  const bundleHtml = cl.bundles
+    ? `発射日 ${cl.days} のうち <b>${cl.inBundle}${cl.days >= MIN_N ? `（${shareOf(cl.inBundle, cl.days)}）` : ''}</b>が束の中<small>束は ${cl.bundles}・発射日数の中央値 ${half(cl.medianDays)}</small><small>最大は ${esc(cl.max.from)}〜${esc(cl.max.to)} の ${cl.max.days} 日</small>${gap.n ? `<small>発射日の間が 8 日以上あいたのは ${gap.n} 回・中央値 ${nf(gap.median)} 日（中ほど半分は ${nf(gap.q1)}〜${nf(gap.q3)} 日）</small>` : ''}`
+    : '<span class="muted">7 日以内に続いた発射日は無い</span>';
   // 年ごと（地図の年ごとの数と同じ数え方）
   const ys = yearBars(S.L, S.f, S.years[0], S.years[1]);
   const ymax = Math.max(1, ...ys.map((y) => y.shots));
@@ -333,21 +361,42 @@ function renderTrends() {
   el.innerHTML = `
   <div class="t-filter"><span>数える範囲：<b>${esc(parts.length ? parts.join('・') : 'すべての記録')}</b>（${EV.length} 回・${F.length} 発）</span>
     <span class="t-fbtn"><a href="#map" id="t-tomap">地図で絞り込む</a>${isEmptyFilter(S.f) ? '' : '<button type="button" id="t-clear">解除</button>'}</span></div>
+  <div class="t-top">
+    <section class="sec pk t-now"><div class="sh">NOW // 今の癖とその前</div>
+      <p class="lead">${esc(nowLead)}</p>
+      <table class="cmp"><thead><tr><td></td><th scope="col">直近 ${NOW_MONTHS} か月${spanCell(nw)}</th><th scope="col">その前の ${PREV_MONTHS} か月${spanCell(pv)}</th></tr></thead>
+        <tbody><tr><th scope="row">回・発</th>${countCell(nw)}${countCell(pv)}</tr>${partRows}</tbody></table>
+      <details class="yearbox"><summary>年ごとに見る</summary>
+        <table class="cmp years"><thead><tr><th scope="col">年</th><th scope="col">回</th><th scope="col">発</th><th scope="col">朝</th><th scope="col">昼</th><th scope="col">夜</th><th scope="col">時刻の分かる回</th></tr></thead>
+          <tbody>${T.years.map(yearTr).join('')}</tbody></table></details>
+      <p class="note">朝は日の出の 30 分前〜180 分後、夜は日没の 30 分後〜日の出の 30 分前、昼はその間。回の 1 発目の時刻で数える。期間の絞り込みは当てない。</p></section>
+    <section class="sec t-sun"><div class="sh">SUNRISE // 日の出からの差</div>
+      <p class="lead">${esc(sunLead)}</p>
+      ${hBars(sun.bins, { hot: (i) => sun.bins[i].label === '日の出', label: '日の出からの差ごとの回数（60 分刻み）' })}
+      ${sun.today ? `<p class="sun-today">今日の${esc(S.sites[sun.today.key]?.name || sun.today.key)}の日の出は <b>${hhmm(sun.today.rise)}</b>、日没は <b>${hhmm(sun.today.set)}</b>。</p>` : ''}
+      <p class="note">棒は 60 分刻みで、「日の出」の行は日の出から 59 分後まで。差し色は直近 ${NOW_MONTHS} か月の分。${sunOut ? `${sunOut}は数えない。` : ''}${periodOn ? '上の 1 行は期間の絞り込みを当てない。' : ''}</p></section>
+  </div>
   <div class="t-habits">
     <section class="sec pk t-hour"><div class="sh">HOUR // 発射の時刻（日本時間）</div>
       <p class="lead">${hs.n ? `時刻の分かる ${hs.n} 発のうち <b>${pk.n} 発（${pct(pk.share)}）</b>が ${pad(pk.start)}〜${pad(pk.end)} 時台。` : '時刻の分かる発がない。'}</p>
       ${hBars(hs.counts.map((n, i) => ({ label: pad(i), n })), { hot, label: '時刻ごとの発数（日本時間、0〜23 時）' })}
       <p class="note">${[hs.missing ? `時刻の記載が無い ${hs.missing} 発` : '', hs.prov ? `推定の時刻の ${hs.prov} 発` : ''].filter(Boolean).join('と')}${hs.missing || hs.prov ? 'は数えない。' : ''}差し色は最も多い ${PEAK_WIDTH} 時間。</p></section>
-    <section class="sec t-week"><div class="sh">WEEKDAY // 曜日（日本時間）</div>
-      <p class="lead">${EV.length} 回のうち最多は<b>${esc(wk.map((n, i) => (n === wmax ? WEEKDAYS[i] + '曜' : null)).filter(Boolean).join('・'))}</b>（${wmax} 回）。</p>
-      ${hBars(wk.map((n, i) => ({ label: WEEKDAYS[i], n })), { hot: (i) => wk[i] === wmax && wmax > 0, label: '曜日ごとの回数' })}
-      <div class="sh" style="margin-top:22px">SALVO // 続けて撃つ傾向</div>
-      <dl class="kv">
-        <dt>1 発目から 2 発目まで</dt><dd>${sg.n ? `中央値 <b>${nf(sg.median)} 分</b><small>中ほど半分は ${nf(sg.q1)}〜${nf(sg.q3)} 分・2 発の時刻が分かる ${sg.n} 回${sg.same ? `（2 発に同じ時刻が付いた ${sg.same} 回を除く）` : ''}</small>` : `<span class="muted">2 発の時刻が分かる回がない</span>${sg.same ? `<small>2 発に同じ時刻が付いた ${sg.same} 回を除く</small>` : ''}`}</dd>
-        <dt>1 回の発数</dt><dd>1 発 <b>${sp1(sp.one)}</b>・2 発 <b>${sp1(sp.two)}</b>・3 発以上 <b>${sp1(sp.more)}</b>${sp.open ? `・発数不明 <b>${sp1(sp.open)}</b>` : ''}<small>${sp.n} 回${sp.open ? `。発数不明は発数が数字で出ていない回` : ''}</small></dd>
-        <dt>3 日以内に次の回</dt><dd><b>${pct(fu.share)}</b><small>前の回から 1〜3 日で次の回が来た ${fu.near} / ${fu.n} 回${fu.same ? `。同じ日の別の回は ${fu.same} 回` : ''}</small></dd>
-      </dl></section>
+    <div class="t-side">
+      <section class="sec t-week"><div class="sh">WEEKDAY // 曜日（日本時間）</div>
+        <p class="lead">${EV.length ? `${EV.length} 回のうち最多は<b>${esc(wk.map((n, i) => (n === wmax ? WEEKDAYS[i] + '曜' : null)).filter(Boolean).join('・'))}</b>（${wmax} 回）。` : esc(fewLine(0))}</p>
+        ${hBars(wk.map((n, i) => ({ label: WEEKDAYS[i], n })), { hot: (i) => wk[i] === wmax && wmax > 0, label: '曜日ごとの回数' })}</section>
+      <section class="sec t-month"><div class="sh">MONTH // 月</div>
+        <p class="lead">${esc(monthLine(mo))}</p>
+        ${hBars(mo.map((n, i) => ({ label: String(i + 1), n })), { hot: (i) => mo[i] === mmax && mmax > 0, label: '月ごとの回数（1〜12 月）' })}</section>
+    </div>
   </div>
+  <section class="sec t-salvo"><div class="sh">SALVO // 続けて撃つ傾向</div>
+    <dl class="kv">
+      <dt>1 発目から 2 発目まで</dt><dd>${sg.n ? `中央値 <b>${nf(sg.median)} 分</b><small>中ほど半分は ${nf(sg.q1)}〜${nf(sg.q3)} 分・2 発の時刻が分かる ${sg.n} 回${sg.same ? `（2 発に同じ時刻が付いた ${sg.same} 回を除く）` : ''}</small>` : `<span class="muted">2 発の時刻が分かる回がない</span>${sg.same ? `<small>2 発に同じ時刻が付いた ${sg.same} 回を除く</small>` : ''}`}</dd>
+      <dt>1 回の発数</dt><dd>1 発 <b>${sp1(sp.one)}</b>・2 発 <b>${sp1(sp.two)}</b>・3 発以上 <b>${sp1(sp.more)}</b>${sp.open ? `・発数不明 <b>${sp1(sp.open)}</b>` : ''}<small>${sp.n} 回${sp.open ? `。発数不明は発数が数字で出ていない回` : ''}</small></dd>
+      <dt>3 日以内に次の回</dt><dd><b>${pct(fu.share)}</b><small>前の回から 1〜3 日で次の回が来た ${fu.near} / ${fu.n} 回${fu.same ? `。同じ日の別の回は ${fu.same} 回` : ''}</small></dd>
+      <dt>7 日以内に続く束</dt><dd>${bundleHtml}</dd>
+    </dl></section>
   <section class="sec pk t-sites"><div class="sh-row"><span class="sh">SITES // 発射地ごとの癖</span><span class="muted">行を押すと地図でその地点に絞る<span class="t-scrollhint" hidden>。表は横に送れる</span></span></div>
     ${rows.length ? `<div class="tscroll"><table class="habits"><thead><tr><th>発射地</th><th>回数</th><th>最後の年</th><th>多い時間帯</th><th>方位の範囲</th><th>多い弾種</th><th>飛距離の中央値</th></tr></thead><tbody>${rows.map(siteRowHtml).join('')}</tbody></table></div>` : `<p class="note">数える範囲に ${SITE_MIN_EVENTS} 回以上の発射地がない。</p>`}
     <p class="note">数える範囲で ${SITE_MIN_EVENTS} 回以上の発射地（${rows.length} 地点）。n は各欄の母数。時間帯は最も多い ${PEAK_WIDTH} 時間の割合。推定の時刻・方位・飛距離は数えず、除いた数を添える。</p></section>

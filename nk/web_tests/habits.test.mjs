@@ -189,3 +189,74 @@ test('年の棒：直近 1 年の始まりの年は一部だけ期間に入る',
   assert.deepEqual(g.map((y) => y.state), ['off', 'in', 'in']);
   assert.deepEqual(yearBars(xs, { ...EMPTY_FILTER, d0: '2025-01-01' }, 2024, 2026).map((y) => y.state), ['off', 'in', 'in']);
 });
+
+test('傾向の数：日の出・月・束は絞り込みに追い、今とその前は期間の絞り込みを外す', () => {
+  const xs = [
+    L({ event: 'a', date: '2026-12-10', time_jst: P('16:04'), site: { key: 'chunghwa', lat: 38.875, lon: 125.926 } }),
+    L({ event: 'b', date: '2026-10-03', time_jst: P('06:36'), site: { key: 'wonsan', lat: 39.1667, lon: 127.4833 } }),
+    L({ event: 'c', date: '2026-10-05', time_jst: P('12:00'), site: { key: 'wonsan', lat: 39.1667, lon: 127.4833 } }),
+    L({ event: 'd', date: '2022-03-05', time_jst: P('08:48'), site: { key: 'wonsan', lat: 39.1667, lon: 127.4833 }, missile: { key: 'scud-c' } }),
+    L({ event: 'e', date: '2022-03-16', time_jst: null, site: { key: null, lat: null, lon: null } }),
+  ];
+  const E = xs.map((l) => ({ id: l.event, date: l.date, launches: [l.id], shots: 1 }));
+  const T = trendsData(xs, E, { ...EMPTY_FILTER, y0: 2026 }, '2026-12-22');
+  assert.deepEqual([T.sun.parts.n, T.sun.parts.day, T.sun.parts.morning, T.sun.skipped], [3, 2, 1, 0]);
+  assert.equal(T.sun.bins.length, 17);
+  assert.equal(T.sun.bins.reduce((s, r) => s + r.now, 0), 3);
+  assert.equal(T.sun.today.key, 'wonsan');
+  assert.deepEqual([T.months[9], T.months[11], T.months[2]], [2, 1, 0]);
+  assert.deepEqual([T.clusters.days, T.clusters.bundles], [3, 1]);
+  assert.deepEqual([T.shift.now.events, T.shift.prev.events, T.shift.prev.parts.n], [3, 2, 1]);   // 期間の絞り込みを外す
+  assert.deepEqual([T.years[0].year, T.years.at(-1).year], [2012, 2026]);
+  const M = trendsData(xs, E, { ...EMPTY_FILTER, missile: 'scud-c' }, '2026-12-22');
+  assert.deepEqual([M.shift.now.events, M.shift.prev.events, M.sun.today.key], [0, 1, 'wonsan']);    // 弾種の絞り込みは当てる
+  const Z = trendsData(xs, E, { ...EMPTY_FILTER, site: 'sohae' }, '2026-12-22');
+  assert.deepEqual([Z.sun.parts.n, Z.sun.today, Z.clusters.days], [0, null, 0]);
+  const S = trendsData(xs, E, { ...EMPTY_FILTER, y0: 2022, y1: 2022 }, '2026-12-22');
+  assert.equal(S.sun.skipped, 1);                                                                    // 時刻と座標の無い回
+});
+
+// ---- ここから下は計画の試験に足した分 ----
+test('傾向の数：発の記録が無い回は別に数え、今日の日の出は 1 発目の最も多い地点（同数は鍵の順）か絞り込んだ発射地で出す', async () => {
+  const { sunTimesJst } = await import('../../nksite/js/sun.mjs');
+  const W = { key: 'wonsan', lat: 39.1667, lon: 127.4833 }, C = { key: 'chunghwa', lat: 38.875, lon: 125.926 };
+  const xs = [
+    L({ event: 'a', date: '2026-10-03', time_jst: P('06:36'), site: W }),
+    L({ event: 'b', date: '2026-10-05', time_jst: P('12:00'), site: C }),
+    L({ event: 'c', date: '2026-10-07', time_jst: P('12:00'), site: { key: null, lat: null, lon: null } }),
+    L({ event: 'd', date: '2026-10-09', time_jst: P('05:00', 'provisional'), site: { key: 'sinpo', lat: 40.03, lon: 128.18 } }),
+  ];
+  const E = [...xs.map((l) => ({ id: l.event, date: l.date, launches: [l.id], shots: 1 })), { id: 'z', date: '2026-10-20', launches: [], shots: null }];
+  const T = trendsData(xs, E, EMPTY_FILTER, '2026-12-22');
+  assert.deepEqual([T.EV.length, T.sun.parts.n, T.sun.skipped, T.sun.noRows], [5, 2, 2, 1]);
+  assert.equal(T.EV.length, T.sun.offs.length + T.sun.skipped + T.sun.noRows, '数える回は 3 つに分かれて余らない');
+  assert.deepEqual(T.sun.today, { key: 'chunghwa', ...sunTimesJst('2026-12-22', C.lat, C.lon) });
+  // 発射地で絞ると発の記録が無い回は数える回に入らない。期間で 0 発になっても、地点の座標は全部の発から取る
+  const S = trendsData(xs, E, { ...EMPTY_FILTER, site: 'wonsan', y0: 2030 }, '2026-12-22');
+  assert.deepEqual([S.F.length, S.EV.length, S.sun.noRows, S.sun.skipped], [0, 0, 0, 0]);
+  assert.deepEqual(S.sun.today, { key: 'wonsan', ...sunTimesJst('2026-12-22', W.lat, W.lon) });
+  assert.deepEqual([S.shift.now.events, S.shift.now.parts.morning], [1, 1], '今とその前は期間の絞り込みを外す');
+});
+
+test('傾向の数：今の分は、直近 24 か月の始まりの日を含む', () => {
+  const A = { key: 'pyongyang', lat: 39.2002, lon: 125.6733 };
+  const xs = [L({ event: 'a', date: '2024-12-22', time_jst: P('08:00'), site: A }), L({ event: 'b', date: '2024-12-21', time_jst: P('08:00'), site: A })];
+  const E = xs.map((l) => ({ id: l.event, date: l.date, launches: [l.id], shots: 1 }));
+  const T = trendsData(xs, E, EMPTY_FILTER, '2026-12-22');
+  assert.deepEqual(T.sun.bins.map((r) => [r.n, r.now]).filter(([n]) => n), [[2, 1]]);
+  assert.deepEqual([T.shift.now.parts.n, T.shift.prev.parts.n], [1, 1]);
+  assert.equal(T.years.length, 15);
+  assert.deepEqual(T.years.filter((y) => y.events).map((y) => [y.year, y.events, y.parts.morning]), [[2024, 2, 2]]);
+});
+
+test('実データ：日の出の差に数える回・数えない回・発の記録が無い回で、数える回を余さず分ける', () => {
+  for (const f of [EMPTY_FILTER, { ...EMPTY_FILTER, y0: 2022 }, { ...EMPTY_FILTER, missile: '_none' }, { ...EMPTY_FILTER, site: 'pyongyang' }]) {
+    const T = trendsData(REAL_L, REAL_E, f, '2026-12-22');
+    assert.equal(T.sun.offs.length + T.sun.skipped + T.sun.noRows, T.EV.length, JSON.stringify(f));
+    assert.equal(T.sun.bins.reduce((s, r) => s + r.n, 0), T.sun.parts.n);
+    assert.equal(T.sun.parts.morning + T.sun.parts.day + T.sun.parts.night, T.sun.parts.n);
+    assert.equal(T.months.reduce((a, b) => a + b, 0), T.EV.length, '月は数える回から');
+    assert.ok(T.clusters.inBundle <= T.clusters.days && T.clusters.days <= T.EV.length);
+    assert.ok(T.shift.now.parts.n <= T.shift.now.events && T.shift.prev.parts.n <= T.shift.prev.events);
+  }
+});

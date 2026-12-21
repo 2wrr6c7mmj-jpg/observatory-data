@@ -183,6 +183,38 @@ svg { max-width: 100%; }
 .hbars li.hot .k, .hbars li.hot .n { color: var(--pink3); }
 .t-week .hbars li { min-height: 24px; }
 .t-week .hbars .b { height: 16px; }
+/* 棒の中の今の分（直近 24 か月）：棒の左端から差し色を重ねる。重ねる棒は、差し色の行でも地を水色にする */
+.hbars li .b.now { position: relative; opacity: 1; background: rgba(95,242,255,0.55); background: color-mix(in srgb, var(--cyan) 55%, transparent); box-shadow: none; }
+.hbars .b.now i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(100% * var(--p)); min-width: 2px; background: var(--pink); box-shadow: 0 0 6px rgba(255,63,142,0.7); }
+/* 日の出からの差：日の出の行は線と札の字で示し、棒の差し色は今の分だけに使う */
+.t-sun .hbars li { grid-template-columns: 84px minmax(0, 1fr); }
+.t-sun .hbars .k { white-space: nowrap; }
+.t-sun .hbars li.hot { border-top: 1px dashed rgba(255,255,255,0.5); margin-top: 2px; padding-top: 3px; }
+.t-sun .hbars li.hot .b:not(.now) { background: var(--cyan); opacity: 0.55; box-shadow: none; }
+.t-sun .hbars li.hot .k { color: #fff; }
+.t-sun .hbars li.hot .n { color: #b9d3d7; }
+.sun-today { margin: 10px 0 0; font-size: 13px; }
+.sun-today b { color: #fff; font-family: var(--mono); font-weight: 500; }
+/* 今の癖とその前の表・年ごとの表（字と線は発射地の表と同じ） */
+.t-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
+.t-side { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+table.cmp { border-collapse: collapse; font-size: 13px; width: 100%; margin-top: 10px; }
+table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); font-weight: 400; }
+table.cmp thead th, table.cmp thead td { font-weight: 500; color: var(--muted); font-size: 12px; border-bottom-color: var(--line2); }
+table.cmp tbody th { color: var(--muted); white-space: nowrap; }
+table.cmp b { color: #fff; font-family: var(--mono); font-weight: 500; }
+table.cmp small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+table.cmp small span { white-space: nowrap; }
+table.cmp.years { margin-top: 0; width: auto; }
+table.cmp.years th, table.cmp.years td { text-align: right; padding: 6px 12px; }
+table.cmp.years tbody th, table.cmp.years td { font-family: var(--mono); }
+table.cmp.years td { color: #fff; }
+table.cmp.years tr.zero th, table.cmp.years tr.zero td, table.cmp.years tr.nt td:nth-child(n+4) { color: var(--muted); }
+.yearbox { margin-top: 4px; }
+.yearbox summary { list-style: none; cursor: pointer; min-height: 36px; display: flex; align-items: center; font-size: 13px; color: var(--cyan); }
+.yearbox summary::-webkit-details-marker { display: none; }
+.yearbox summary::before { content: "▸"; display: inline-block; width: 1.1em; }
+.yearbox[open] summary::before { content: "▾"; }
 .kv { margin: 10px 0 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 14px; font-size: 13px; }
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; }
@@ -258,10 +290,15 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
 .credits .tz { margin-bottom: 0; }
 .credits .srcbox summary { min-height: 44px; }
 
+/* 広い幅：続けて撃つ傾向の 4 行を 2 列に並べる */
+@media (min-width: 1181px) {
+  .t-salvo .kv { grid-template-columns: 150px minmax(0, 1fr) 150px minmax(0, 1fr); }
+}
 /* 中くらいの幅 */
 @media (max-width: 1180px) {
   .v-map { grid-template-columns: 250px minmax(0, 1fr) 310px; }
   .t-habits { grid-template-columns: minmax(0, 1fr); }
+  .t-top { grid-template-columns: minmax(0, 1fr); }
   .v-specs { grid-template-columns: minmax(0, 1fr); }
   .counts { display: none; }
   .sisters { margin-left: auto; }
@@ -321,6 +358,9 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
   .bars { grid-auto-columns: 30px; }
   .v-trends, .v-specs { padding: 16px; }
   .t-habits { grid-template-columns: minmax(0, 1fr); }
+  table.cmp th, table.cmp td { padding: 8px 6px; }
+  table.cmp.years th, table.cmp.years td { padding: 6px 8px; }
+  .yearbox summary { min-height: 44px; }
   .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .kv dd { margin-bottom: 8px; }
   .t-filter { flex-direction: column; align-items: stretch; }
