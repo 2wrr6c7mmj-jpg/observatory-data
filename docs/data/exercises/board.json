@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-21T13:37:55Z",
- "today": "2026-12-21",
+ "generated_utc": "2026-12-21T16:17:14Z",
+ "today": "2026-12-22",
  "days": 31,
  "counts": {
-  "event": 1,
+  "event": 0,
   "notice": 8,
   "forecast": 0
  },
@@ -155,36 +155,6 @@
      "location": null
     }
    ]
-  },
-  {
-   "id": "event:f45c6451753b24c3",
-   "kind": "event",
-   "name": "実戦想定訓練",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-21",
-   "end": "2026-12-21",
-   "lat": 21.5,
-   "lon": 132.0,
-   "region": "フィリピン海・西太平洋",
-   "confidence": "低",
-   "confidenceBasis": "1 系列のみ：日本放送協会 国際",
-   "content": "実戦を想定した訓練を実施",
-   "forces": "空母「遼寧」を中心とする艦隊",
-   "sources": [
-    {
-     "url": "https://news.web.nhk/newsweb/na/nd-20261221de95374",
-     "title": "中国軍空母が遠方海域の実戦想定訓練を終了 2か月余りは最長",
-     "titleJa": "中国軍空母が遠方海域の実戦想定訓練を終了 2か月余りは最長",
-     "source": "nhk",
-     "sourceName": "日本放送協会 国際",
-     "kind": "報道",
-     "publishedAt": 1797855216000
-    }
-   ],
-   "notices": [],
-   "event_id": "f45c6451753b24c3"
   },
   {
    "id": "notice:maritime:LN467/2026",
