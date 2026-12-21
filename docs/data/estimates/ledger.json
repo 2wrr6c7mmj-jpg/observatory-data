@@ -11,7 +11,36 @@
   },
   "2026-12-09-cn16-unreported": {
    "registered_utc": "2026-12-09T00:17:46Z",
-   "item_sha": "956ba6926bb5cd5c"
+   "item_sha": "956ba6926bb5cd5c",
+   "result": {
+    "status": "miss",
+    "reason": "期間内に条件に合う通過",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-19",
+      "strait": "miyako",
+      "strait_jp": "宮古海峡",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "103 104 16",
+      "units": "クズネツォフ級空母(16) / レンハイ級ミサイル駆逐艦(103) / レンハイ級ミサイル駆逐艦(104)",
+      "release_id": "2026/p20261221_03",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_03.pdf"
+     }
+    ],
+    "due": "2027-01-10",
+    "reports_used": [
+     {
+      "item": "2026-12-16-cn16",
+      "kind": "sighting",
+      "date": "2026-11-25",
+      "place": "南シナ海",
+      "url": "https://defence-blog.com/chinas-liaoning-aircraft-carrier-returns-to-south-china-sea/"
+     }
+    ],
+    "settled_utc": "2026-12-21T08:21:52Z"
+   }
   },
   "2026-12-09-qingdao-count": {
    "registered_utc": "2026-12-09T00:17:46Z",
@@ -139,7 +168,48 @@
   },
   "2026-12-16-cn16#a": {
    "registered_utc": "2026-12-15T17:14:02Z",
-   "item_sha": "6ca81f5fca883f67"
+   "item_sha": "6ca81f5fca883f67",
+   "result": {
+    "status": "miss",
+    "reason": "期間内に条件に合う通過",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-18",
+      "strait": "miyako",
+      "strait_jp": "宮古海峡",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "123",
+      "units": "ルーヤンⅢ級ミサイル駆逐艦(123)",
+      "release_id": "2026/p20261221_03",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_03.pdf"
+     },
+     {
+      "kind": "passage",
+      "date": "2026-12-19",
+      "strait": "miyako",
+      "strait_jp": "宮古海峡",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "103 104 16",
+      "units": "クズネツォフ級空母(16) / レンハイ級ミサイル駆逐艦(103) / レンハイ級ミサイル駆逐艦(104)",
+      "release_id": "2026/p20261221_03",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_03.pdf"
+     }
+    ],
+    "due": "2027-01-25",
+    "reports_used": [
+     {
+      "item": "2026-12-16-cn16",
+      "kind": "sighting",
+      "date": "2026-11-25",
+      "place": "南シナ海",
+      "url": "https://defence-blog.com/chinas-liaoning-aircraft-carrier-returns-to-south-china-sea/"
+     }
+    ],
+    "settled_utc": "2026-12-21T08:21:52Z"
+   }
   },
   "2026-12-16-ru535": {
    "registered_utc": "2026-12-15T17:14:02Z",
