@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-20T22:53:03Z",
+ "generated_utc": "2026-12-21T01:04:45Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -125,7 +125,7 @@
    "inclination_deg": 53.1,
    "estimated_window": {
     "start_utc": "2026-12-21T00:36:00Z",
-    "end_utc": "2026-12-21T01:00:00Z"
+    "end_utc": "2026-12-21T01:11:00Z"
    },
    "notice_state": "matched",
    "notices": [
@@ -258,47 +258,6 @@
      "text": "琼航警282/26，南海，自12月21日至12月22日，每日0740时至0940时，在以19-36.00N 110-55.80E 为中心，5.4海里为半径的圆形区域内进行火箭发射，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/7c75daa671a04b26a1dfadf401603b28.html",
      "location": "南海"
-    },
-    {
-     "key": "aviation:B6683/26",
-     "id": "B6683/26",
-     "dataset": "aviation",
-     "kind": "fall",
-     "kind_ja": "落下区域",
-     "issuer": "フィリピン（航空当局 RPHI）",
-     "country": "PH",
-     "start_utc": "2026-12-21T00:35:00Z",
-     "end_utc": "2026-12-21T01:00:00Z",
-     "slot_start_utc": "2026-12-21T00:35:00Z",
-     "slot_end_utc": "2026-12-21T01:00:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "place": "track",
-     "axis_gap_deg": 0.6,
-     "polygons": [
-      [
-       [
-        12.9667,
-        116.1333
-       ],
-       [
-        13.3,
-        116.5833
-       ],
-       [
-        12.4333,
-        117.2667
-       ],
-       [
-        12.0833,
-        116.8167
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "B6683/26 NOTAMN\r\nQ) RPHI/QWMLW/IV/BO /W /000/999/1242N11642E039\r\nA) RPHI B) 2612210035 C) 2612210100\r\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA. \r\nEST FALL AREA OF UNBURNED DEBRIS WI:\r\n125800N 1160800E - \r\n131800N 1163500E - \r\n122600N 1171600E - \r\n120500N 1164900E - \r\n125800N 1160800E\r\n(181NM NORTHWEST OF RPVP).\r\nF) SFC G) UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "RPHI"
     },
     {
      "key": "aviation:B6685/26",
