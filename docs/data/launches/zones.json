@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T11:15:00Z",
+ "generated_utc": "2026-12-21T13:17:01Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -80,6 +80,94 @@
      "text": "A6576/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3943N10146E014\r\nA)ZLHW B)2612211828 C)2612211850 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED \r\nBY:N394700E1012900-N395700E1014500-N394000E1020400-N392900E1014800,\r\n BACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZLHW"
+    }
+   ]
+  },
+  {
+   "id": "notice:2026-12-21T23:45Z:unknown:P6482/26",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-21T23:45:00Z",
+   "window_end_utc": "2026-12-23T03:16:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "vehicle_candidates": [],
+   "estimated_window": {
+    "start_utc": "2026-12-21T23:45:00Z",
+    "end_utc": "2026-12-22T03:16:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:P6482/26",
+     "id": "P6482/26",
+     "dataset": "aviation",
+     "kind": "related",
+     "kind_ja": "打上げ関連",
+     "issuer": "日本（航空当局 RJJJ）",
+     "country": "JP",
+     "start_utc": "2026-12-21T23:45:00Z",
+     "end_utc": "2026-12-23T03:16:00Z",
+     "slot_start_utc": "2026-12-21T23:45:00Z",
+     "slot_end_utc": "2026-12-22T03:16:00Z",
+     "role": "main",
+     "reserve_slots": 1,
+     "polygons": [
+      [
+       [
+        23.9333,
+        144.6167
+       ],
+       [
+        26.15,
+        151.2333
+       ],
+       [
+        27.7667,
+        156.6
+       ],
+       [
+        29.45,
+        165
+       ],
+       [
+        28.4,
+        165
+       ],
+       [
+        28.2,
+        163.75
+       ],
+       [
+        27,
+        157.8167
+       ],
+       [
+        27,
+        155
+       ],
+       [
+        26.3333,
+        155
+       ],
+       [
+        23.45,
+        144.8167
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "P6482/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2630N15445E573\r\nA)RJJJ B)2612212345 C)2612230316\r\nD)2345/0316\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 21-22 2026,\r\n2345-0316 DLY.\r\n\r\nAREA:\r\n2356N14437E - 2609N15114E - 2746N15636E - 2927N16500E - 2824N16500E\r\n- 2812N16345E - 2700N15749E - 2700N15500E - 2620N15500E - 2327N14449E\r\n- 2356N14437E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "RJJJ"
     }
    ]
   },
