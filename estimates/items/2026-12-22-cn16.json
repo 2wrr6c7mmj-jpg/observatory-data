@@ -1,0 +1,181 @@
+{
+ "schema": 2,
+ "id": "2026-12-22-cn16",
+ "created": "2026-12-22T06:34:34+09:00",
+ "data_cutoff": "2026-12-21",
+ "trigger": [
+  "2026/p20261221_03"
+ ],
+ "nation": "CN",
+ "hulls": [
+  "16",
+  "103",
+  "104",
+  "123"
+ ],
+ "title": "空母遼寧の群　1/31 までの行動",
+ "situation": "10/14 に宮古海峡から太平洋へ出て、翌日に南シナ海へ向かった。南シナ海・スールー海・セレベス海・西太平洋で行動し、12/18 に 123、12/19 に遼寧と 103・104 が宮古海峡を北上して東シナ海へ戻った（66 日）。中国側の発表では、12/21 に青島へ帰港し、寄港なしの 30 課目を終えた。遼寧の海上展開として最も長い。",
+ "coas": [
+  {
+   "key": "a",
+   "role": "likely",
+   "label": "1/31 まで、遼寧と随伴の 3 隻のどれも南西諸島から太平洋へ出る公表が出ない",
+   "p": 0.82,
+   "reasoning": "2019 年以降、遼寧の群が南西諸島を北上して戻った公表は今回の前に 5 回。5〜44 日後に遼寧が再び太平洋へ出た公表は 0 回、随伴の艦は 15 隻のうち 2 隻（13%。2021 年の 131 が 35 日後、2026 年の 124 が 26 日後）。随伴 3 隻のどれかで数えると基準は 0.65 前後になる。66 日の展開は、2 隻が早く出た時の展開（2021 年の 23 日、2026 年の 40 日）より長く、整備と休養の期間が延びる側なので上げた。",
+   "check": {
+    "type": "no_transit",
+    "hulls": [
+     "16",
+     "103",
+     "104",
+     "123"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "太平洋",
+    "from": "2026-12-24",
+    "to": "2027-01-31"
+   }
+  },
+  {
+   "key": "b",
+   "role": "dangerous",
+   "label": "1/31 までに、遼寧が再び南西諸島から太平洋へ出る",
+   "p": 0.03,
+   "reasoning": "過去 5 回の帰投の後、44 日以内に再び出た公表は 0 回。帰りから次の出港の公表までは、分かっている例で最短 116 日（2026 年 6/20 → 10/14）。66 日の展開の直後なので、低い側に置いた。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "16"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "太平洋",
+    "from": "2026-12-24",
+    "to": "2027-01-31"
+   }
+  },
+  {
+   "key": "c",
+   "role": "other",
+   "label": "1/31 までに、随伴の 3 隻のどれかが対馬海峡を北上して日本海へ出る公表が出る",
+   "p": 0.06,
+   "reasoning": "2019 年以降、太平洋から東シナ海へ戻った通過 151 件で、5〜44 日後に同じ艦が対馬海峡を北上したのは 5 件（3%）。遼寧の群では 5 回のうち 1 回（2022 年の 120、23 日後）。随伴 3 隻は北の海域でも行動しており、全体の割合より少し上げた。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "103",
+     "104",
+     "123"
+    ],
+    "match": "any",
+    "straits": [
+     "tsushima"
+    ],
+    "toward": "日本海",
+    "from": "2026-12-24",
+    "to": "2027-01-31"
+   }
+  }
+ ],
+ "basis": [
+  {
+   "text": "遼寧・103・104・123 の宮古海峡の北西進（12/18〜19）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_03.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "遼寧の群の宮古海峡の南東進（10/14）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261014_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "中国新聞網：遼寧の編隊が 12/21 に青島の母港へ帰港。30 課目、寄港なし",
+   "url": "https://www.chinanews.com.cn/gn/2026/12-21/10752356.shtml",
+   "rating": "B2",
+   "kind": "return",
+   "date": "2026-12-21",
+   "hulls": [
+    "16"
+   ]
+  },
+  {
+   "text": "USNI News：展開の海域と帰路の経過",
+   "url": "https://news.usni.org/2026/12/21/chinese-carrier-liaoning-wraps-record-breaking-patrol",
+   "rating": "B2"
+  },
+  {
+   "text": "随伴の早い再出港の例：131 が 2021/4/26 に遼寧と戻り、5/31 に太平洋へ",
+   "url": "https://www.mod.go.jp/js/pdf/2021/p20210601_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "随伴の早い再出港の例：124 が 2026/6/20 に遼寧と戻り、7/16 に太平洋へ",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260716_02.pdf",
+   "rating": "A2"
+  }
+ ],
+ "indicators": [
+  {
+   "observe": "103・104・123 のどれかが宮古海峡・大隅海峡から太平洋へ出る公表",
+   "means": "本線は外れ。随伴の艦が別の編成で先に出た"
+  },
+  {
+   "observe": "遼寧が青島の岸壁を離れた画像、または東シナ海を南下する遼寧の公表",
+   "means": "休養を短く切り上げた再出港",
+   "coa": "b"
+  },
+  {
+   "observe": "対馬海峡を北東進する 103・104・123 の公表",
+   "means": "日本海での行動",
+   "coa": "c"
+  },
+  {
+   "observe": "1/31 まで 4 隻の公表なし",
+   "means": "本線どおり。整備・休養の期間",
+   "coa": "a"
+  }
+ ],
+ "confidence": "中",
+ "capability": "055 型 2 隻と 052D 型 1 隻で垂直発射装置 288 セル。艦載機は J-15。",
+ "news": [
+  {
+   "title": "Chinese Carrier Liaoning Wraps Record-Breaking Patrol",
+   "source": "USNI News",
+   "date": "2026-12-21",
+   "url": "https://news.usni.org/2026/12/21/chinese-carrier-liaoning-wraps-record-breaking-patrol"
+  },
+  {
+   "title": "海军辽宁舰编队完成远海实战化训练",
+   "source": "中国新聞網",
+   "date": "2026-12-21",
+   "url": "https://www.chinanews.com.cn/gn/2026/12-21/10752356.shtml"
+  }
+ ]
+}
