@@ -225,9 +225,9 @@ export class MissileMap {
     const near = (q) => q && q[0] >= -2000 && q[0] <= W + 2000 && q[1] >= -2000 && q[1] <= H + 2000;
     // 線分の両端が画面の同じ側の外（余白 M）なら見えない
     const M = 16, off = (a, d) => (a[0] < -M && d[0] < -M) || (a[0] > W + M && d[0] > W + M) || (a[1] < -M && d[1] < -M) || (a[1] > H + M && d[1] > H + M);
-    const line = (f, step = 3) => {
+    const line = (f) => {
       let prev = null, pen = false;
-      for (let i = 0; i < f.length; i += step) {
+      for (let i = 0; i < f.length; i += 3) {
         const q = p.ptm(f[i], f[i + 1]);
         if (!near(q)) { prev = null; pen = false; continue; }
         if (prev && !off(prev, q)) { if (!pen) c.moveTo(prev[0], prev[1]); c.lineTo(q[0], q[1]); pen = true; } else pen = false;
@@ -236,7 +236,7 @@ export class MissileMap {
     };
     // 海の斜めの縞
     c.beginPath();
-    for (const f of this.stripes) line(f, this.view.zoom < 2.5 ? 6 : 3); // 引いているときは 1 度刻みで足りる
+    for (const f of this.stripes) line(f);
     c.strokeStyle = 'rgba(26,168,255,0.30)'; c.lineWidth = 1; c.stroke();
     // 陸の面（縞を隠す）
     const landPath = new Path2D(), rings = [];

@@ -44,11 +44,11 @@ test('陸の升目：海とした升目に陸は無く、陸とした升目に�
 });
 
 test('陸の点：前の描き方（全部の格子の点を陸の形で切り抜く）と同じ点が出る', () => {
-  const stp = 0.13, box = { la0: Math.floor(33 / stp) * stp, la1: 43, lo0: Math.floor(124 / stp) * stp, lo1: 132 };
+  const stp = 0.13, box = { la0: 33, la1: 43, lo0: 124, lo1: 132 };
   const got = [];
   eachLandDot(mask, stp, box, (lon, m) => got.push([lon, m]));
   const want = [];
-  for (let lat = box.la0; lat <= box.la1; lat += stp) for (let lon = box.lo0; lon <= box.lo1; lon += stp) {
+  for (let lat = Math.floor(box.la0 / stp) * stp; lat <= box.la1; lat += stp) for (let lon = Math.floor(box.lo0 / stp) * stp; lon <= box.lo1; lon += stp) {
     const j = ((lat * 977 + lon * 131) % 1 + 1) % 1;
     const x = lon + j * stp * 0.7, y = lat + ((j * 7) % 1) * stp * 0.7;
     if (inLand(x, y)) want.push([x, merc(y)]);
@@ -57,8 +57,7 @@ test('陸の点：前の描き方（全部の格子の点を陸の形で切り�
   assert.ok(want.length > 500 && got.length >= want.length);
   const near = (q) => got.some((g) => Math.abs(g[0] - q[0]) < 1e-5 && Math.abs(g[1] - q[1]) < 1e-5);
   const miss = want.filter((q) => !near(q));
-  // 行と列を足し算でなく掛け算で進めるので、ずらしの端数が 1 をまたぐ点がごくまれに食い違う
-  assert.ok(miss.length <= want.length * 0.005, `欠けた点 ${miss.length} / ${want.length}`);
+  assert.equal(miss.length, 0, `欠けた点 ${miss.length} / ${want.length}`);
   assert.ok(got.length < want.length * 1.6, '海の点を出しすぎない');
 });
 

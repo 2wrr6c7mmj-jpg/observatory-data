@@ -43,13 +43,13 @@ export function maskAt(mask, lon, lat) {
 
 // 間隔 stp（度）の格子を少しずつずらした点のうち、海でないものを each(lon, メルカトルの y) に渡す
 export function eachLandDot(mask, stp, { la0, la1, lo0, lo1 }, each) {
-  const i0 = Math.floor(lo0 / stp), j0 = Math.floor(la0 / stp);
-  for (let j = j0; j * stp <= la1; j++) {
-    const lat = j * stp, m0 = merc(lat);
+  // 格子は前から足し算で進める（掛け算にすると、ずらしの端数が食い違う点が出る）
+  const lonA = Math.floor(lo0 / stp) * stp;
+  for (let lat = Math.floor(la0 / stp) * stp; lat <= la1; lat += stp) {
+    const m0 = merc(lat);
     // 行の中のずれ（0.1 度まで）は、メルカトルの y を 2 次までの展開で出す
     const sec = 1 / Math.cos(lat * D2R), k2 = sec * Math.tan(lat * D2R) * D2R / 2;
-    for (let i = i0; i * stp <= lo1; i++) {
-      const lon = i * stp;
+    for (let lon = lonA; lon <= lo1; lon += stp) {
       const t = lat * 977 + lon * 131, h = t - Math.floor(t), h7 = h * 7;
       const x = lon + h * stp * 0.7, dy = (h7 - Math.floor(h7)) * stp * 0.7;
       if (maskAt(mask, x, lat + dy) !== SEA) each(x, m0 + dy * (sec + dy * k2));
