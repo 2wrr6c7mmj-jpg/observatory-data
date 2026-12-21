@@ -1,0 +1,142 @@
+{
+ "schema": 2,
+ "id": "2026-12-22-cn901",
+ "created": "2026-12-22T06:34:34+09:00",
+ "data_cutoff": "2026-12-21",
+ "trigger": [
+  "2026/p20261221_02"
+ ],
+ "nation": "CN",
+ "hulls": [
+  "121",
+  "901"
+ ],
+ "title": "中国艦 121・補給艦 901　1/31 までの行動",
+ "situation": "121 と 901 は 10/17 に大隅海峡から太平洋へ出て 11/1 に戻り、11/12 に宮古海峡から再び出た。121 は 11/2〜4 と 11/12〜16 にも、補給艦を替えながら往復した。12/18 に喜界島の東を西進し、12/18〜19 に奄美大島と横当島の間を抜けて東シナ海へ戻った。同じ 2 日間に遼寧の群が宮古海峡を北上した。中国側の映像には、両艦が遼寧の展開中に洋上補給をする場面がある。",
+ "coas": [
+  {
+   "key": "a",
+   "role": "likely",
+   "label": "1/31 まで、121 と 901 のどちらも南西諸島から太平洋へ出る公表が出ない",
+   "p": 0.9,
+   "reasoning": "2019 年以降、補給艦を伴う群が太平洋から東シナ海へ戻った 37 件のうち、5〜44 日後に群の艦が再び太平洋へ出たのは 4 件（11%）。そのうち 1 件は、遼寧を支えていた今秋の 121・901。遼寧は 12/21 に青島へ戻り、往復を重ねる理由が無くなった。基準率とほぼ同じに置いた。",
+   "check": {
+    "type": "no_transit",
+    "hulls": [
+     "121",
+     "901"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "太平洋",
+    "from": "2026-12-24",
+    "to": "2027-01-31"
+   }
+  },
+  {
+   "key": "b",
+   "role": "dangerous",
+   "label": "1/31 までに、901 が再び太平洋へ出て、別の空母か水上部隊へ補給する",
+   "p": 0.04,
+   "reasoning": "a の裏の一部で、判定条件は a に付けた。補給艦が戻った 37 件で、同じ補給艦が 5〜44 日後に再び出たのは 2 件（5%。2025 年の 902 が 32 日後、2026 年の 901 が 11 日後）。901 の 1 件は遼寧の展開の途中で、展開を終えた後の例ではないので少し下げた。"
+  },
+  {
+   "key": "c",
+   "role": "other",
+   "label": "1/31 までに、121 か 901 が対馬海峡を北上して日本海へ出る公表が出る",
+   "p": 0.05,
+   "reasoning": "同じ 37 件で、5〜44 日後に群の艦が対馬海峡を北上したのは 3 件（8%。2021 年の 101・548、2022 年の 120）。3 件とも補給艦でなく戦闘艦だった。ここで当てはまる戦闘艦は 121 の 1 隻なので下げた。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "121",
+     "901"
+    ],
+    "match": "any",
+    "straits": [
+     "tsushima"
+    ],
+    "toward": "日本海",
+    "from": "2026-12-24",
+    "to": "2027-01-31"
+   }
+  }
+ ],
+ "basis": [
+  {
+   "text": "121・901 の奄美大島・横当島間の南西進（12/18〜19）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・901 の宮古海峡の南東進（11/12）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261113_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・890 の宮古海峡の北西進（11/16）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261116_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・901 の帰りと 121・890 の再出港（11/1〜2）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261102_04.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・901 の大隅海峡の東進（10/17）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261019_03.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "USNI News：121・901 の洋上補給の映像と、遼寧の青島への帰港",
+   "url": "https://news.usni.org/2026/12/21/chinese-carrier-liaoning-wraps-record-breaking-patrol",
+   "rating": "B2"
+  }
+ ],
+ "indicators": [
+  {
+   "observe": "宮古海峡・大隅海峡から太平洋へ出る 901 の公表",
+   "means": "太平洋側に補給を受ける部隊がいる",
+   "coa": "b"
+  },
+  {
+   "observe": "空母が太平洋へ出る公表と、同じ週の補給艦の通過",
+   "means": "空母の長い展開の始まり",
+   "coa": "b"
+  },
+  {
+   "observe": "対馬海峡を北東進する 121 の公表",
+   "means": "日本海での行動",
+   "coa": "c"
+  },
+  {
+   "observe": "1/31 まで公表なし",
+   "means": "本線どおり。遼寧の支援を終えて整備・休養に入った",
+   "coa": "a"
+  }
+ ],
+ "confidence": "中",
+ "capability": "901 型は空母の随伴に使う大型の高速補給艦。121 は 052D 型で垂直発射装置 64 セル。",
+ "news": [
+  {
+   "title": "Chinese Carrier Liaoning Wraps Record-Breaking Patrol",
+   "source": "USNI News",
+   "date": "2026-12-21",
+   "url": "https://news.usni.org/2026/12/21/chinese-carrier-liaoning-wraps-record-breaking-patrol"
+  }
+ ]
+}
