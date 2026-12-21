@@ -123,3 +123,16 @@ test('0 回の範囲では、曜日の行も「数える範囲に 0 回しかな
   const week = t.slice(t.indexOf('WEEKDAY //'), t.indexOf('MONTH //'));
   assert.match(week, /<p class="lead">\$\{EV\.length \? `[^`]*最多は[^`]*` : esc\(fewLine\(0\)\)\}<\/p>/);
 });
+
+test('SUNRISE の注：期間で絞っているときは、どの行が絞り込みに追わないかを行の書き出しで示す', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const sun = t.slice(t.indexOf('SUNRISE //'), t.indexOf('HOUR //'));
+  assert.ok(sun.includes('periodOn ? `「直近 ${NOW_MONTHS} か月は…」の行は期間の絞り込みを当てない。` : \'\''));
+  assert.ok(!t.includes('上の 1 行'), '「上の 1 行」は、すぐ上の今日の日の出の行と取り違える');
+});
+
+test('年ごとの表：時刻の分かる回が無い年の印は、画面と見た目の両方にある', () => {
+  const css = read('css/nk.css');
+  assert.ok(app.includes(' class="nt"') && css.includes('table.cmp.years tr.nt td:nth-child(n+4)'));
+  assert.ok(app.includes(' class="zero"') && css.includes('table.cmp.years tr.zero td'));
+});

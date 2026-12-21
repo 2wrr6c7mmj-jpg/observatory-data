@@ -322,7 +322,7 @@ function renderTrends() {
   const wk = T.weekdays, wmax = Math.max(...wk);
   const rows = T.sites;
   const sg = T.salvo, sp = T.shots, fu = T.follow;
-  // 今とその前（期間の絞り込みは当てない）。上の 1 行は、今の最多の区分の割合を今とその前で並べる
+  // 今とその前（期間の絞り込みは当てない）。節の頭の文は、今の最多の区分の割合を今とその前で並べる
   const { now: nw, prev: pv } = T.shift;
   const dp = dominantPart(nw.parts);
   const nowLead = compareLine({ now: { k: dp ? nw.parts[dp] : 0, n: nw.parts.n }, prev: { k: dp ? pv.parts[dp] : 0, n: pv.parts.n }, fact: dp ? DAYPART_LABEL[dp] : '' });
@@ -333,7 +333,7 @@ function renderTrends() {
   const partRows = Object.keys(DAYPART_LABEL).map((k) => `<tr><th scope="row">${DAYPART_LABEL[k]}</th>${partCell(nw.parts, k)}${partCell(pv.parts, k)}</tr>`).join('');
   // 年ごとの行。0 回の年は行ごと、時刻の分かる回が無い年は朝・昼・夜の欄を薄く描く
   const yearTr = (y) => `<tr${y.events ? (y.parts.n ? '' : ' class="nt"') : ' class="zero"'}><th scope="row">${y.year}</th><td>${y.events}</td><td>${y.launches}</td><td>${y.parts.morning}</td><td>${y.parts.day}</td><td>${y.parts.night}</td><td>${y.parts.n}</td></tr>`;
-  // 日の出からの差。上の 1 行は日の出の前後の回の割合を今とその前で並べ、棒は絞り込みに追う
+  // 日の出からの差。節の頭の文は日の出の前後の回の割合を今とその前で並べ、棒は絞り込みに追う
   const sun = T.sun;
   const sunLead = compareLine({ now: { k: nw.parts.core, n: nw.parts.n }, prev: { k: pv.parts.core, n: pv.parts.n }, fact: '日の出の 30 分前〜60 分後' });
   const sunOut = [sun.skipped ? `時刻の記載が無い回・推定の時刻の回・発射地の座標が無い回（${sun.skipped} 回）` : '', sun.noRows ? `発ごとの記録が無い回（${sun.noRows} 回）` : ''].filter(Boolean).join('と');
@@ -344,7 +344,7 @@ function renderTrends() {
   // 束の発射日数の中央値は 2 と 3 の間（2.5）がありうるので、丸めずに書く
   const half = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
   const bundleHtml = cl.bundles
-    ? `発射日 ${cl.days} のうち <b>${cl.inBundle}${cl.days >= MIN_N ? `（${shareOf(cl.inBundle, cl.days)}）` : ''}</b>が束の中<small>束は ${cl.bundles}・発射日数の中央値 ${half(cl.medianDays)}</small><small>最大は ${esc(cl.max.from)}〜${esc(cl.max.to)} の ${cl.max.days} 日</small>${gap.n ? `<small>発射日の間が 8 日以上あいたのは ${gap.n} 回・中央値 ${nf(gap.median)} 日（中ほど半分は ${nf(gap.q1)}〜${nf(gap.q3)} 日）</small>` : ''}`
+    ? `発射日 ${cl.days} のうち <b>${cl.inBundle}${cl.days >= MIN_N ? `（${shareOf(cl.inBundle, cl.days)}）` : ' '}</b>が束の中<small>束は ${cl.bundles}・発射日数の中央値 ${half(cl.medianDays)}</small><small>最大は ${esc(cl.max.from)}〜${esc(cl.max.to)} の ${cl.max.days} 日</small>${gap.n ? `<small>発射日の間が 8 日以上あいたのは ${gap.n} 回・中央値 ${nf(gap.median)} 日（中ほど半分は ${nf(gap.q1)}〜${nf(gap.q3)} 日）</small>` : ''}`
     : '<span class="muted">7 日以内に続いた発射日は無い</span>';
   // 年ごと（地図の年ごとの数と同じ数え方）
   const ys = yearBars(S.L, S.f, S.years[0], S.years[1]);
@@ -374,7 +374,7 @@ function renderTrends() {
       <p class="lead">${esc(sunLead)}</p>
       ${hBars(sun.bins, { hot: (i) => sun.bins[i].label === '日の出', label: '日の出からの差ごとの回数（60 分刻み）' })}
       ${sun.today ? `<p class="sun-today">今日の${esc(S.sites[sun.today.key]?.name || sun.today.key)}の日の出は <b>${hhmm(sun.today.rise)}</b>、日没は <b>${hhmm(sun.today.set)}</b>。</p>` : ''}
-      <p class="note">棒は 60 分刻みで、「日の出」の行は日の出から 59 分後まで。差し色は直近 ${NOW_MONTHS} か月の分。${sunOut ? `${sunOut}は数えない。` : ''}${periodOn ? '上の 1 行は期間の絞り込みを当てない。' : ''}</p></section>
+      <p class="note">棒は 60 分刻みで、「日の出」の行は日の出から 59 分後まで。差し色は直近 ${NOW_MONTHS} か月の分。${sunOut ? `${sunOut}は数えない。` : ''}${periodOn ? `「直近 ${NOW_MONTHS} か月は…」の行は期間の絞り込みを当てない。` : ''}</p></section>
   </div>
   <div class="t-habits">
     <section class="sec pk t-hour"><div class="sh">HOUR // 発射の時刻（日本時間）</div>
