@@ -1,0 +1,11 @@
+{
+ "https://www.mod.go.jp/j/surround/pdf/dprk_bm_a.pdf": {
+  "file": "j_surround_pdf_dprk_bm_a.pdf",
+  "status": 200,
+  "bytes": 318805,
+  "sha256": "69f0d7e79d4e2b2be64310a892cf7de829add64b34b01208c9257ec56747f4fd",
+  "content_type": "application/pdf",
+  "final_url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_a.pdf",
+  "fetched_utc": "2026-12-22T01:34Z"
+ }
+}
