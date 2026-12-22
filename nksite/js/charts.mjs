@@ -11,14 +11,16 @@ const pad2 = (n) => String(n).padStart(2, '0');
 
 // 普通の横の棒グラフ（HTML）。rows = [{label, n, now?}]、hot(i) が真の行は差し色
 // 棒は右へ伸び、値は棒の端に置く
-// now（その行のうち直近 24 か月の数）が 1 以上の行は、棒の左端から now / n の幅を重ね、行の title に数を入れる
+// now（その行のうち直近 24 か月の数）が 1 以上の行は、棒の左端から now / n の幅を重ね、値の後ろに今の数を小さく添える。
+// 色の見分けに頼らずに読めるように数字でも出し、行の title にも数を入れる
 export function hBars(rows, { hot = () => false, label = '', unit = '' } = {}) {
   const max = Math.max(1, ...rows.map((r) => r.n));
   const li = rows.map((r, i) => {
     const now = r.now >= 1 ? r.now : 0;
     const title = now ? ` title="うち直近 ${NOW_MONTHS} か月 ${now}"` : '';
     const inner = now ? `<i style="--p:${(now / r.n).toFixed(4)}"></i>` : '';
-    return `<li class="${hot(i) ? 'hot' : ''}"${title}><span class="k">${esc(r.label)}</span><span class="t"><span class="b${now ? ' now' : ''}" style="--w:${(r.n / max).toFixed(4)}">${inner}</span><span class="n">${r.n}${esc(unit)}</span></span></li>`;
+    const nowNum = now ? `<span class="nw">${now}</span>` : '';
+    return `<li class="${hot(i) ? 'hot' : ''}"${title}><span class="k">${esc(r.label)}</span><span class="t"><span class="b${now ? ' now' : ''}" style="--w:${(r.n / max).toFixed(4)}">${inner}</span><span class="n">${r.n}${esc(unit)}</span>${nowNum}</span></li>`;
   }).join('');
   return `<ol class="hbars" aria-label="${esc(label)}">${li}</ol>`;
 }

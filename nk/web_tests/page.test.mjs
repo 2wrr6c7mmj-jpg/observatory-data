@@ -154,3 +154,21 @@ test('朝・昼・夜の欄と束の行は、文を findings で組み、画面�
   assert.ok(!t.includes('/${p.n}') && !t.includes('cl.max') && !t.includes('toFixed('), '文の組み立てを画面に残さない');
   assert.ok(t.includes('7 日以内に続いた発射日は無い'));
 });
+
+test('NOW の注：座標の無い回も朝・昼・夜に数えないことと、発の数え方を言い切る', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const now = t.slice(t.indexOf('NOW //'), t.indexOf('SUNRISE //'));
+  assert.ok(now.includes('回の 1 発目の時刻で数え、時刻の記載が無い回・推定の時刻の回・発射地の座標が無い回は朝・昼・夜に数えない。'));
+  assert.ok(now.includes('発の数は、発ごとの記録がある発だけで、記録の無い回の発は入らない。'));
+  assert.ok(now.includes('期間の絞り込みは当てない。'));
+});
+
+test('棒の今の分は、色だけでなく数字でも読める（値の後ろに差し色の小さい数字）', () => {
+  const css = read('css/nk.css');
+  assert.match(css, /\.hbars \.nw \{[^}]*font-size: 11px;[^}]*color: var\(--pink2\);/);
+  // 数字 2 つ分の場所を棒の右に空ける（日の出からの差の棒だけ。行ごとに棒の縮尺を変えない）
+  assert.match(css, /\.t-sun \.hbars \.b \{ width: calc\(\(100% - 64px\) \* var\(--w\)\); \}/);
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const sun = t.slice(t.indexOf('SUNRISE //'), t.indexOf('HOUR //'));
+  assert.ok(sun.includes('棒の差し色と、値の後ろの差し色の数字は、直近 ${NOW_MONTHS} か月の分。'));
+});

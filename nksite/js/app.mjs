@@ -369,12 +369,12 @@ function renderTrends() {
       <details class="yearbox"><summary>年ごとに見る</summary>
         <table class="cmp years"><thead><tr><th scope="col">年</th><th scope="col">回</th><th scope="col">発</th><th scope="col">朝</th><th scope="col">昼</th><th scope="col">夜</th><th scope="col">${TIMED}回</th></tr></thead>
           <tbody>${T.years.map(yearTr).join('')}</tbody></table></details>
-      <p class="note">朝は日の出の 30 分前〜180 分後、夜は日没の 30 分後〜日の出の 30 分前、昼はその間。回の 1 発目の時刻で数える。期間の絞り込みは当てない。</p></section>
+      <p class="note">朝は日の出の 30 分前〜180 分後、夜は日没の 30 分後〜日の出の 30 分前、昼はその間。回の 1 発目の時刻で数え、時刻の記載が無い回・推定の時刻の回・発射地の座標が無い回は朝・昼・夜に数えない。発の数は、発ごとの記録がある発だけで、記録の無い回の発は入らない。期間の絞り込みは当てない。</p></section>
     <section class="sec t-sun"><div class="sh">SUNRISE // 日の出からの差</div>
       <p class="lead">${esc(sunLead)}</p>
       ${hBars(sun.bins, { hot: (i) => sun.bins[i].label === '日の出', label: '日の出からの差ごとの回数（60 分刻み）' })}
       ${sun.today ? `<p class="sun-today">今日の${esc(S.sites[sun.today.key]?.name || sun.today.key)}の日の出は <b>${hhmm(sun.today.rise)}</b>、日没は <b>${hhmm(sun.today.set)}</b>。</p>` : ''}
-      <p class="note">棒は 60 分刻みで、「日の出」の行は日の出から 59 分後まで。差し色は直近 ${NOW_MONTHS} か月の分。${sunOut ? `${sunOut}は数えない。` : ''}${periodOn ? `「直近 ${NOW_MONTHS} か月は…」の行は期間の絞り込みを当てない。` : ''}</p></section>
+      <p class="note">棒は 60 分刻みで、「日の出」の行は日の出から 59 分後まで。棒の差し色と、値の後ろの差し色の数字は、直近 ${NOW_MONTHS} か月の分。${sunOut ? `${sunOut}は数えない。` : ''}${periodOn ? `「直近 ${NOW_MONTHS} か月は…」の行は期間の絞り込みを当てない。` : ''}</p></section>
   </div>
   <div class="t-habits">
     <section class="sec pk t-hour"><div class="sh">HOUR // 発射の時刻（日本時間）</div>
