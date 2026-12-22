@@ -23,7 +23,7 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from nk.mod_parse import TITLE
 
@@ -124,6 +124,12 @@ class _YearPage(HTMLParser):
             self._href = None
 
 
+def page_url(base: str, href: str) -> str:
+    """リンク先のページの URL。# と ? から後ろは落とす（同じページを別の発表と数えない）。"""
+    p = urlsplit(urljoin(base, href))
+    return urlunsplit((p.scheme, p.netloc, p.path, "", ""))
+
+
 def list_releases(index_html: str, base: str) -> list[dict]:
     """年別の一覧から発表を拾う。返す要素：{"url", "label"（速報・続報など、原文）, "event_date"（発射の日、
     見出しの日付）, "published_jst"（発表の日時 YYYY-MM-DDTHH:MM）, "format"（html・pdf）, "archive"（国会図書館の
@@ -132,7 +138,7 @@ def list_releases(index_html: str, base: str) -> list[dict]:
     p.feed(index_html)
     out, seen = [], set()
     for r in p.rows:
-        url = urljoin(base, r.pop("href"))
+        url = page_url(base, r.pop("href"))
         if url in seen:
             continue
         seen.add(url)
@@ -170,7 +176,7 @@ def release_links(index_html: str, base: str) -> list[str]:
     for href, _ in p.links:
         if not href:
             continue
-        url = urljoin(base, href)
+        url = page_url(base, href)
         parts = urlsplit(url)
         if (parts.scheme == "https" and parts.netloc == RELEASE_HOST and RELEASE_PATH.match(parts.path)
                 and url not in out):

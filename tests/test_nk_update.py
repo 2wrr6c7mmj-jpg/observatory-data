@@ -170,7 +170,8 @@ class TestFetchMod(Case):
         net = self.net()
         self.fetch(net)
         self.assertEqual(net.agents, {probe_fetch.UA})                 # 名乗りは今のまま
-        self.assertEqual(net.calls, [ROBOTS, U.INDEX] + D10)           # 一覧は 1 回、発表は新しい分だけ
+        self.assertEqual(net.calls[:2], [ROBOTS, U.INDEX])             # 一覧は 1 回、発表は新しい分だけ
+        self.assertEqual(sorted(net.calls[2:]), D10)
         self.assertTrue(all(u.startswith("https://www.mod.go.jp/") for u in net.calls))
 
     def test_twice_adds_nothing(self):
@@ -197,11 +198,63 @@ class TestFetchMod(Case):
         self.seed()
         net = self.net()
         got = self.fetch(net, limit=2)
-        self.assertEqual((got["added"], got["left"]), (D10[:2], 1))
-        self.assertEqual(net.fetched(), [U.INDEX] + D10[:2])
+        self.assertEqual((got["added"], got["left"]), ([D10[0], D10[2]], 1))   # 一番新しい 1 本と、古い方から
+        self.assertEqual(net.fetched(), [U.INDEX, D10[2], D10[0]])
         got = self.fetch(self.net(), limit=2)
-        self.assertEqual((got["added"], got["left"]), (D10[2:], 0))
-        self.assertEqual([r["url"] for r in self.rows()][-3:], D10)
+        self.assertEqual((got["added"], got["left"]), ([D10[1]], 0))
+        self.assertEqual(sorted(r["url"] for r in self.rows())[-3:], D10)
+
+    def many(self, n):
+        """一覧の見本：2026-11-01 から 1 日 1 本の速報が n 本。返すのは（一覧, URL の並び）。"""
+        items = [(f"11{d:02d}", f"../../press/news/2026/11/{d:02d}a.html", "速報", f"令和8年11月{d}日（日）07:00")
+                 for d in range(n, 0, -1)]
+        return year_page(2026, 8, items), [NEWS + f"2026/11/{d:02d}a.html" for d in range(1, n + 1)]
+
+    def test_releases_that_never_come_do_not_hold_back_the_new_one(self):
+        """取れない古い発表が上限の数だけたまっても、新しい発表は取れる。"""
+        self.path.write_text("", encoding="utf-8")
+        index, urls = self.many(14)
+        body = release_pages()[D10[0]]
+        for status in (404, 503):
+            self.path.write_text("", encoding="utf-8")
+            got = self.fetch(self.net({**{u: (status, b"") for u in urls[:-1]}, urls[-1]: body}, index=index))
+            self.assertEqual(got["added"], [urls[-1]], status)
+
+    def test_403_and_503_in_a_row_end_this_run(self):
+        self.path.write_text("", encoding="utf-8")
+        index, urls = self.many(10)
+        for status in (403, 503):
+            net = self.net({u: (status, b"") for u in urls}, index=index)
+            got = self.fetch(net)
+            self.assertEqual((len(net.fetched()), len(got["skipped"]), got["left"]), (4, 3, 7), status)   # 一覧と 3 本
+        body = release_pages()[D10[0]]                                  # 間に取れた物があれば続ける
+        pages = {u: (503, b"") if i % 2 else body for i, u in enumerate(urls)}
+        got = self.fetch(self.net(pages, index=index))
+        self.assertEqual((len(got["added"]), len(got["skipped"]), got["left"]), (5, 5, 0))
+
+    def test_index_without_the_title_raises(self):
+        """200 でも、題「北朝鮮のミサイル等関連情報」の無いページ（メンテナンスの案内）は一覧と読まない。"""
+        self.path.write_text("", encoding="utf-8")
+        for page in ("<html><head><title>メンテナンス</title></head><body><h1>ただいまメンテナンス中です</h1></body></html>",
+                     "<html><body><h1>お知らせ</h1><a href='/x'>北朝鮮のミサイル等関連情報</a></body></html>"):
+            with self.assertRaises(U.IndexUnreadable):
+                self.fetch(self.net(index=page.encode()), today=datetime.date(2027, 1, 20))
+
+    def test_titles_of_the_real_lists_are_accepted(self):
+        """今の一覧の題は「…ミサイル等関連情報」、年別の一覧の題は「…ミサイル等発射事案｜令和7（2025）年」。"""
+        old = (FIX / "lists" / "j_surround_northKorea_2025.html").read_bytes()
+        rows = listed_2026() + C.list_releases(old.decode("utf-8"), LISTS + "2025.html")
+        self.seed(missing=(), listed=rows)
+        got = self.fetch(self.net({LISTS + "2025.html": old}), today=datetime.date(2026, 1, 3))
+        self.assertEqual((got["added"], [p["status"] for p in got["pages"]]), ([], [200, 200]))
+
+    def test_url_is_compared_without_fragment_and_query(self):
+        self.seed()
+        page = INDEX_HTML.replace(b"2026/12/10d.html", b"2026/12/10d.html?ref=top#main").replace(b"2026/12/09e.html", b"2026/12/09e.html#a")
+        net = self.net(index=page)
+        got = self.fetch(net)
+        self.assertEqual((got["added"], got["unread"]), (D10, []))
+        self.assertIn(D10[2], net.calls)
 
     def test_one_release_503_is_skipped(self):
         before = self.seed()
@@ -219,9 +272,9 @@ class TestFetchMod(Case):
         import http.client
         self.seed()
         for err in (OSError("timed out"), http.client.IncompleteRead(b"x")):
-            got = self.fetch(self.net({D10[0]: err}), limit=1)
+            got = self.fetch(self.net({D10[2]: err}), limit=1)
             self.assertEqual(got["added"], [])
-            self.assertEqual([s["url"] for s in got["skipped"]], [D10[0]])
+            self.assertEqual([s["url"] for s in got["skipped"]], [D10[2]])
             self.assertIn("取れなかった", got["skipped"][0]["why"])
 
     def test_429_ends_this_run(self):
@@ -229,10 +282,10 @@ class TestFetchMod(Case):
         self.seed()
         net = self.net({D10[1]: (429, b"<html><body>Too Many Requests</body></html>")})
         got = self.fetch(net)
-        self.assertEqual(got["added"], [D10[0]])
+        self.assertEqual(got["added"], [D10[2]])
         self.assertEqual(got["skipped"], [{"url": D10[1], "why": "HTTP 429"}])
         self.assertEqual(got["left"], 1)
-        self.assertNotIn(D10[2], net.calls)
+        self.assertNotIn(D10[0], net.calls)
 
     def test_page_that_is_not_a_release_is_skipped(self):
         """200 で返っても発表の本文でないページ（工事中の案内など）は、発表として足さない。"""
@@ -260,6 +313,18 @@ class TestFetchMod(Case):
         self.assertEqual(len(net.fetched()), 4)                        # 一覧 1・発表 3
         self.assertEqual(self.sleeps, [probe_fetch.SLEEP_SECONDS] * 3)  # 2 回目からは 5 秒あける
 
+    def test_unread_links_are_handed_to_the_last_step(self):
+        """形の読めないリンクの数を GITHUB_OUTPUT に残す（公開の後の段が失敗にする）。"""
+        from unittest import mock
+        self.seed()
+        page = INDEX_HTML.replace(b'<section class="tab-content y2026_1210">',
+                                  b'<a href="../../press/news/2026/12/21a.html">x</a><section class="tab-content y2026_1210">', 1)
+        out = Path(self.tmp.name) / "output"
+        with mock.patch.dict("os.environ", {"GITHUB_OUTPUT": str(out)}), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(U.run_mod(self.path, DEC22, getter=self.net(index=page), sleep=self.sleeps.append), 0)
+            self.assertEqual(U.run_mod(self.path, DEC22, getter=self.net(), sleep=self.sleeps.append), 0)
+        self.assertEqual(out.read_text(encoding="utf-8").splitlines(), ["unread=1", "unread=0"])
+
     def test_index_503_raises(self):
         before = self.seed()
         for bad in ((503, b"<html><body>Service Unavailable</body></html>"), (404, b"nf"), OSError("timed out")):
@@ -285,7 +350,7 @@ class TestFetchMod(Case):
     def test_index_with_links_in_an_unknown_form_raises(self):
         """発表のページへのリンクはあるのに、見出しの形で 1 本も拾えない：取り済みの発表が無い年でも失敗にする。"""
         self.path.write_text("", encoding="utf-8")
-        page = ('<html><body><h2>発射事案 ｜ 令和９年</h2><section class="tab-content y2027_0105"><ul>'
+        page = ('<html><body><h1>北朝鮮のミサイル等関連情報</h1><h2>発射事案 ｜ 令和９年</h2><section class="tab-content y2027_0105"><ul>'
                 '<li><a href="../../press/news/2027/01/05a.html">【速報】北朝鮮のミサイル等関連情報（1月5日 07:10）</a></li>'
                 '</ul></section></body></html>').encode()
         with self.assertRaises(U.IndexUnreadable) as e:
@@ -333,7 +398,7 @@ class TestFetchMod(Case):
         """続報が欠けた状態（速報と落下推定だけ）で組み立てても形の検査を通り、次の回で続報が入る。"""
         self.path.write_text("", encoding="utf-8")
         listed = [r for r in listed_2026() if r["url"] in D10]
-        index = ('<html><body><h2>発射事案 ｜ 令和８年</h2><section class="tab-content y2026_1210"><ul>'
+        index = ('<html><body><h1>北朝鮮のミサイル等関連情報</h1><h2>発射事案 ｜ 令和８年</h2><section class="tab-content y2026_1210"><ul>'
                  + "".join(f'<li><a href="{r["url"]}">お知らせ（{r["label"]}）｜令和8年12月10日（木）{r["published_jst"][-5:]}</a></li>'
                            for r in listed) + "</ul></section></body></html>").encode()
         sites = B.load_sites()
@@ -704,6 +769,28 @@ class TestRefreshCns(CnsCase):
         write_src(self.data, self.ten(8))                              # 8 割ちょうどは書く
         self.assertTrue(U.refresh_cns(self.data, self.out, B40, WHEN_B))
         self.assertEqual(len(self.doc()["rows"]), 8)
+
+    def test_renamed_or_emptied_fields_keep_the_copy(self):
+        """元の欄の名前や書き方が変わって値が消える時は、写しを変えずに失敗にする。"""
+        rows = [dict(r, outcome="success") for r in self.ten()]
+        write_src(self.data, rows)
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+
+        def renamed(a, b):
+            return [{(b if k == a else k): v for k, v in r.items()} for r in rows]
+        for why, new, table in (("facility の名前", renamed("facility", "site"), None),
+                                ("missile の名前", renamed("missile", "type"), None),
+                                ("bearing の名前", renamed("bearing", "azimuth"), None),
+                                ("(JST) が無い", [dict(r, time="16:04") for r in rows], None),
+                                ("弾種の表が空", rows, {}),
+                                ("距離が文字になった", [dict(r, distance="560 km") for r in rows], None),
+                                ("1 行だけ欄が無い", rows[:9] + [{k: v for k, v in rows[9].items() if k != "landing"}], None)):
+            write_src(self.data, new, table)
+            self.broken(why)
+        few = [dict(r, facility="unknown") if i < 2 else r for i, r in enumerate(rows)]   # 8 割ちょうどは書く
+        few = [{k: v for k, v in r.items() if k != "series"} for r in few]               # 連番は無くてもよい
+        write_src(self.data, few)
+        self.assertTrue(U.refresh_cns(self.data, self.out, B40, WHEN_B))
 
     def test_empty_source_is_never_written(self):
         write_src(self.data, [])
