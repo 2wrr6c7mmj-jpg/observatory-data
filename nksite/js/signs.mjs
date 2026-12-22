@@ -69,7 +69,7 @@ export function signLeads(doc) {
   const flat = full.filter((s) => s.periods.every((p) => p.verdict === 'none'));
   const thin = full.filter((s) => s.periods.every((p) => p.verdict === 'weak'));
   const out = hit.map((s) => signLine(s)), names = (xs) => xs.map((s) => s.name).join('、') + (xs.length > 1 ? `の ${xs.length} 種類` : ''), spans = (s) => `${s.periods.map(periodLabel).join('も ')}も`;
-  if (flat.length) out.push(`${names(flat)}は、${spans(flat[0])}、前後の発射にふだんとの差が無い。`);
+  if (flat.length) out.push(`${names(flat)}は、${spans(flat[0])}、前後の発射がふだんより多いとも少ないとも言えない。`);
   if (thin.length) out.push(`${names(thin)}は、${spans(thin[0])}、件数が足りず判断できない。`);
   out.push(...full.filter((s) => ![hit, flat, thin].some((xs) => xs.includes(s))).map((s) => signLine(s)));
   const ex = [...flat, ...thin].find((s) => s.key === RATIO_OF);
