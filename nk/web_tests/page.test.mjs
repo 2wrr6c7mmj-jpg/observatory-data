@@ -136,3 +136,14 @@ test('年ごとの表：時刻の分かる回が無い年の印は、画面と�
   assert.ok(app.includes(' class="nt"') && css.includes('table.cmp.years tr.nt td:nth-child(n+4)'));
   assert.ok(app.includes(' class="zero"') && css.includes('table.cmp.years tr.zero td'));
 });
+
+// ---- ここから下は審査の後の直しで足した分 ----
+test('NOW と SUNRISE の頭の文は、母数の名（時刻の分かる）を渡して組み、表の小さい字も同じ名にする', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const calls = t.match(/compareLine\(\{[^;]*\}\);/g) || [];
+  assert.equal(calls.length, 2);
+  for (const c of calls) assert.ok(c.includes('scope: TIMED'), c.slice(0, 60));
+  assert.ok(app.includes("const TIMED = '時刻の分かる';"));
+  assert.ok(t.includes('<small>${TIMED}回 ${r.parts.n}</small>') && t.includes('<th scope="col">${TIMED}回</th>'));
+  assert.ok(!t.includes('時刻の分かる回'), '名は 1 か所の定数から作る');
+});

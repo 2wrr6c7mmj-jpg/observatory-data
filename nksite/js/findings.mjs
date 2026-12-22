@@ -14,12 +14,13 @@ export function shareLine({ scope, n, k, fact }) {
   return n < MIN_N ? fewLine(n) : `${scope} ${share(n, k)}が${fact}。`;
 }
 
-// 「直近 24 か月は 〈母数〉 回のうち 〈数〉 回（〈割合〉）が〈事実〉。その前は 〈母数〉 回のうち 〈数〉 回（〈割合〉）。」
-// 今の母数が足りなければ回数だけ、その前の母数が足りなければ今の文だけ
-export function compareLine({ now, prev, fact }) {
-  const head = `直近 ${NOW_MONTHS} か月は`;
-  if (now.n < MIN_N) return `${head} ${now.n} 回しかない。`;
-  const first = `${head} ${share(now.n, now.k)}が${fact}。`;
+// 「直近 24 か月は、〈母数の名〉 〈母数〉 回のうち 〈数〉 回（〈割合〉）が〈事実〉。その前は 〈母数〉 回のうち 〈数〉 回（〈割合〉）。」
+// scope は母数の名（例：時刻の分かる）。表の回数と母数が違うときに、どの回を数えたかを文に入れる
+// 今の母数が足りなければ回数だけ（「直近 24 か月は、〈母数の名〉回が 〈母数〉 回しかない。」）、その前の母数が足りなければ今の文だけ
+export function compareLine({ now, prev, fact, scope = '' }) {
+  const head = `直近 ${NOW_MONTHS} か月は${scope ? '、' : ''}`;
+  if (now.n < MIN_N) return scope ? `${head}${scope}回が ${now.n} 回しかない。` : `${head} ${now.n} 回しかない。`;
+  const first = `${head}${scope} ${share(now.n, now.k)}が${fact}。`;
   return prev.n < MIN_N ? first : `${first}その前は ${share(prev.n, prev.k)}。`;
 }
 

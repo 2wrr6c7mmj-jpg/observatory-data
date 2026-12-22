@@ -302,6 +302,8 @@ const WATCH = [
   '西海・新浦などの試験場の衛星画像の変化',
 ];
 const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
+// 朝・昼・夜と日の出からの差に数える回の名（頭の文・表の小さい字・年ごとの表の見出しで同じ名を使う）
+const TIMED = '時刻の分かる';
 const deg3 = (d) => String(Math.round(d)).padStart(3, '0') + '°';
 function siteRowHtml(r) {
   const pk = r.peak ? `${pad(r.peak.start)}〜${pad(r.peak.end)} 時台 <b>${pct(r.peak.share)}</b><small>n=${r.timeN}${r.timeProv ? `・推定 ${r.timeProv} を除く` : ''}</small>` : '<span class="muted">時刻の記載なし</span>';
@@ -325,17 +327,17 @@ function renderTrends() {
   // 今とその前（期間の絞り込みは当てない）。節の頭の文は、今の最多の区分の割合を今とその前で並べる
   const { now: nw, prev: pv } = T.shift;
   const dp = dominantPart(nw.parts);
-  const nowLead = compareLine({ now: { k: dp ? nw.parts[dp] : 0, n: nw.parts.n }, prev: { k: dp ? pv.parts[dp] : 0, n: pv.parts.n }, fact: dp ? DAYPART_LABEL[dp] : '' });
+  const nowLead = compareLine({ now: { k: dp ? nw.parts[dp] : 0, n: nw.parts.n }, prev: { k: dp ? pv.parts[dp] : 0, n: pv.parts.n }, fact: dp ? DAYPART_LABEL[dp] : '', scope: TIMED });
   const spanCell = (r) => `<small><span>${esc(r.from)}</span>〜<span>${esc(r.to)}</span></small>`;
-  const countCell = (r) => `<td><b>${r.events}</b> 回・<b>${r.launches}</b> 発<small>時刻の分かる回 ${r.parts.n}</small></td>`;
+  const countCell = (r) => `<td><b>${r.events}</b> 回・<b>${r.launches}</b> 発<small>${TIMED}回 ${r.parts.n}</small></td>`;
   // 朝・昼・夜の欄。母数が足りなければ割合を書かず、数だけ
   const partCell = (p, k) => `<td>${p.n >= MIN_N ? `<b>${shareOf(p[k], p.n)}</b>（${p[k]}/${p.n}）` : `${p[k]}/${p.n}`}</td>`;
   const partRows = Object.keys(DAYPART_LABEL).map((k) => `<tr><th scope="row">${DAYPART_LABEL[k]}</th>${partCell(nw.parts, k)}${partCell(pv.parts, k)}</tr>`).join('');
-  // 年ごとの行。0 回の年は行ごと、時刻の分かる回が無い年は朝・昼・夜の欄を薄く描く
+  // 年ごとの行。0 回の年は行ごと、朝・昼・夜に数える回が無い年は朝・昼・夜の欄を薄く描く
   const yearTr = (y) => `<tr${y.events ? (y.parts.n ? '' : ' class="nt"') : ' class="zero"'}><th scope="row">${y.year}</th><td>${y.events}</td><td>${y.launches}</td><td>${y.parts.morning}</td><td>${y.parts.day}</td><td>${y.parts.night}</td><td>${y.parts.n}</td></tr>`;
   // 日の出からの差。節の頭の文は日の出の前後の回の割合を今とその前で並べ、棒は絞り込みに追う
   const sun = T.sun;
-  const sunLead = compareLine({ now: { k: nw.parts.core, n: nw.parts.n }, prev: { k: pv.parts.core, n: pv.parts.n }, fact: '日の出の 30 分前〜60 分後' });
+  const sunLead = compareLine({ now: { k: nw.parts.core, n: nw.parts.n }, prev: { k: pv.parts.core, n: pv.parts.n }, fact: '日の出の 30 分前〜60 分後', scope: TIMED });
   const sunOut = [sun.skipped ? `時刻の記載が無い回・推定の時刻の回・発射地の座標が無い回（${sun.skipped} 回）` : '', sun.noRows ? `発ごとの記録が無い回（${sun.noRows} 回）` : ''].filter(Boolean).join('と');
   const periodOn = S.f.y0 != null || S.f.y1 != null || !!S.f.d0;
   // 月と、7 日以内に続く束
@@ -367,7 +369,7 @@ function renderTrends() {
       <table class="cmp"><thead><tr><td></td><th scope="col">直近 ${NOW_MONTHS} か月${spanCell(nw)}</th><th scope="col">その前の ${PREV_MONTHS} か月${spanCell(pv)}</th></tr></thead>
         <tbody><tr><th scope="row">回・発</th>${countCell(nw)}${countCell(pv)}</tr>${partRows}</tbody></table>
       <details class="yearbox"><summary>年ごとに見る</summary>
-        <table class="cmp years"><thead><tr><th scope="col">年</th><th scope="col">回</th><th scope="col">発</th><th scope="col">朝</th><th scope="col">昼</th><th scope="col">夜</th><th scope="col">時刻の分かる回</th></tr></thead>
+        <table class="cmp years"><thead><tr><th scope="col">年</th><th scope="col">回</th><th scope="col">発</th><th scope="col">朝</th><th scope="col">昼</th><th scope="col">夜</th><th scope="col">${TIMED}回</th></tr></thead>
           <tbody>${T.years.map(yearTr).join('')}</tbody></table></details>
       <p class="note">朝は日の出の 30 分前〜180 分後、夜は日没の 30 分後〜日の出の 30 分前、昼はその間。回の 1 発目の時刻で数える。期間の絞り込みは当てない。</p></section>
     <section class="sec t-sun"><div class="sh">SUNRISE // 日の出からの差</div>
