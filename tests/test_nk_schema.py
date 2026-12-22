@@ -16,7 +16,7 @@ def launch():
         "time_jst": {"v": "16:04", "basis": "published"},
         "time_text": "16時4分頃",
         "kind": "ballistic", "kind_certain": True, "kind_text": "弾道ミサイル",
-        "missile": {"key": None, "id_basis": None},
+        "missile": {"key": None, "id_basis": None, "class": None, "class_basis": None, "text": None},
         "site": {"key": None, "lat": None, "lon": None, "basis": None,
                  "text": "北朝鮮西岸付近"},
         "bearing_deg": {"v": None, "basis": None}, "direction_text": "東方向",
@@ -293,11 +293,23 @@ class TestLaunch(unittest.TestCase):
             row["outcome"] = v
             self.bad(row, "outcome")
 
+    def test_missile_class_and_text(self):
+        """区分（class）は決まった語で、出どころ（class_basis）と必ず組。原文（text）は文字列か null。"""
+        row = launch()
+        for good in ({"class": "SRBM", "class_basis": "official", "text": "短距離弾道ミサイル"},
+                     {"class": "ICBM", "class_basis": "cns"}, {"text": "新型弾道ミサイル"}):
+            row["missile"] = dict(launch()["missile"], **good)
+            self.assertEqual(schema.validate_launch(row), [], good)
+        for bad in ({"class": "SRBM"}, {"class_basis": "cns"}, {"class": "短距離", "class_basis": "cns"},
+                    {"class": "SRBM", "class_basis": "hq"}, {"text": 3}):
+            row["missile"] = dict(launch()["missile"], **bad)
+            self.bad(row, "missile")
+
     def test_missile_id_basis(self):
         row = launch()
-        row["missile"] = {"key": None, "id_basis": "hq"}
+        row["missile"] = dict(row["missile"], id_basis="hq")
         self.bad(row, "missile")
-        row["missile"] = {"key": "hwasong-18", "id_basis": None}
+        row["missile"] = dict(row["missile"], key="hwasong-18", id_basis=None)
         self.bad(row, "missile")
         row["missile"]["id_basis"] = "guess"
         self.bad(row, "missile")

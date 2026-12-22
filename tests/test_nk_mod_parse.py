@@ -76,7 +76,7 @@ class RealCopies(unittest.TestCase):
             self.assertEqual(x["impact"]["area_text"], "日本海")
             self.assertEqual((x["kind"], x["kind_certain"], x["kind_text"]),
                              ("ballistic", True, "弾道ミサイル"))
-            self.assertEqual(x["missile"], {"key": None, "id_basis": None})
+            self.assertEqual(x["missile"], {"key": None, "id_basis": None, "class": None, "class_basis": None, "text": None})
             self.assertIsNone(x["outcome"])
             self.assertIs(x["irregular"], True)   # 「なお、変則軌道で飛翔した可能性を含め」
             self.assertFalse({"id", "event", "sources"} & set(x))
@@ -379,7 +379,7 @@ class MadeUpText(unittest.TestCase):
     def test_input_is_not_changed_and_no_extra_keys(self):
         r = text_release(self.LEAD)
         self.assertEqual(set(r), {"date", "title", "edition", "shots", "min_shots", "shots_text",
-                                  "time_text", "launches", "figure_url", "text"})
+                                  "time_text", "launches", "figure_url", "text", "launch_day", "day_from", "undated"})
 
 
 if __name__ == "__main__":

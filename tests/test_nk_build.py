@@ -80,7 +80,7 @@ class TestBuildSmall(unittest.TestCase):
         self.assertEqual(r["site"]["key"], "chunghwa")
         self.assertEqual(r["site"]["basis"], "cns")
         self.assertEqual(r["bearing_deg"], {"v": 72, "basis": "cns"})
-        self.assertEqual(r["missile"], {"key": "kn-25", "id_basis": "cns"})
+        self.assertEqual((r["missile"]["key"], r["missile"]["id_basis"]), ("kn-25", "cns"))
         self.assertEqual(r["impact"]["basis"], "computed")
         self.assertEqual(r["sources"][0]["org"], "防衛省・内閣官房")
 
@@ -123,6 +123,9 @@ def dec10():
     return out
 
 
+NO_MISSILE = {"key": None, "id_basis": None, "class": None, "class_basis": None, "text": None}
+
+
 def table(*keys):
     """弾種の表（nk/specs.json）の見本。鍵だけを持つ。"""
     return {"missiles": [{"key": k} for k in keys], "launchers": []}
@@ -146,7 +149,7 @@ class TestUnknownKeys(unittest.TestCase):
         cs = [cns("2026-12-10", "16:04", "chunghwa", 72, 70, 560, "zz-new"),
               cns("2026-12-10", "16:16", "chunghwa", 72, 70, 590, "zz-new", series=2)]
         out = B.build(dec10(), cs, self.sites, table("kn-25"))
-        self.assertEqual([r["missile"] for r in out["launches"]], [{"key": None, "id_basis": None}] * 2)
+        self.assertEqual([r["missile"] for r in out["launches"]], [NO_MISSILE] * 2)
         self.assertEqual(out["unknown_keys"], {"missiles": {"zz-new": 2}, "sites": {}})
         self.assertEqual([r["site"]["key"] for r in out["launches"]], ["chunghwa", "chunghwa"])  # ほかの欄は補う
         self.check_valid(out)
@@ -154,7 +157,7 @@ class TestUnknownKeys(unittest.TestCase):
         cs = [cns("2016-02-07", "09:31", "sohae", 180, None, None, "zz-new"),
               cns("2016-02-07", "09:40", "sohae", 180, None, None, "zz-new", series=2)]
         out = B.build([], cs, self.sites, table("kn-25"))
-        self.assertEqual([r["missile"] for r in out["launches"]], [{"key": None, "id_basis": None}] * 2)
+        self.assertEqual([r["missile"] for r in out["launches"]], [NO_MISSILE] * 2)
         self.assertEqual(out["unknown_keys"], {"missiles": {"zz-new": 2}, "sites": {}})
         self.check_valid(out)
 
@@ -171,7 +174,7 @@ class TestUnknownKeys(unittest.TestCase):
         site = out["launches"][0]["site"]
         self.assertEqual((site["key"], site["lat"], site["lon"], site["basis"]), (None, None, None, None))
         self.assertEqual(out["unknown_keys"], {"missiles": {}, "sites": {"zz-site": 1}})
-        self.assertEqual(out["launches"][0]["missile"], {"key": "kn-25", "id_basis": "cns"})
+        self.assertEqual(out["launches"][0]["missile"], dict(NO_MISSILE, key="kn-25", id_basis="cns"))
         self.check_valid(out)
         # 防衛省の回を補う側：発射地は発表の言い回しだけが残る
         cs = [cns("2026-12-10", "16:04", "zz-site", 72, 70, 560, "kn-25"),
@@ -201,7 +204,7 @@ class TestUnknownKeys(unittest.TestCase):
         self.assertEqual(out["unknown_keys"], {"missiles": {}, "sites": {}})
         # 表を渡さない呼び方では、弾種の鍵をすべて通す
         out = B.build([], [cns("2016-02-07", "09:31", "sohae", 180, None, None, "zz-new")], self.sites)
-        self.assertEqual(out["launches"][0]["missile"], {"key": "zz-new", "id_basis": "cns"})
+        self.assertEqual(out["launches"][0]["missile"], dict(NO_MISSILE, key="zz-new", id_basis="cns"))
         self.assertEqual(out["unknown_keys"], {"missiles": {}, "sites": {}})
 
     def test_status_carries_unknown_keys(self):
@@ -230,6 +233,180 @@ class TestUnknownKeys(unittest.TestCase):
             self.assertEqual(st["launches"], 3)
             launches = json.loads((out / "launches.json").read_text(encoding="utf-8"))
             self.assertEqual([r["missile"]["key"] for r in launches], ["unha-3", None, None])
+
+
+def release(url, *lines, event_date=None, published=None):
+    """発表の見本：1 行目は公表の日。"""
+    from nk.mod_parse import parse_release
+    r = parse_release("<html><body><h1>北朝鮮のミサイル等関連情報</h1>" + "".join(f"<p>{x}</p>" for x in lines)
+                      + "</body></html>", url)
+    r.update(url=url, published_jst=published)
+    if event_date:
+        r["event_date"] = event_date
+    return r
+
+
+NEWS = "https://www.mod.go.jp/j/press/news/"
+EMPTY = release(NEWS + "2020/03/02a.html", "令和２年３月２日", "防衛省", "北朝鮮による発射事案については、我が国の領域への飛来は確認されていません。")
+
+
+class TestEmptyEvents(unittest.TestCase):
+    """防衛省の回で本文から発が読めない時は、同じ回の CNS の発で行を作る。"""
+
+    def build(self, parsed, cs, **k):
+        out = B.build(parsed, cs, B.load_sites(), {"missiles": [{"key": "kn-25", "class": "SRBM"}], "launchers": []}, **k)
+        for e in out["events"]:
+            self.assertEqual(validate_event({k: v for k, v in e.items() if k != "source"}), [], e["id"])
+        for r in out["launches"]:
+            self.assertEqual(validate_launch(r), [], r["id"])
+        return out
+
+    def test_rows_come_from_cns_with_both_sources(self):
+        cs = [cns("2020-03-02", "12:37", missile="kn-25", series=i) for i in (1, 2)]
+        out = self.build([EMPTY], cs)
+        e, = out["events"]
+        self.assertEqual((e["source"], e["shots"], e["min_shots"], e["launches"]),
+                         ("mod", 2, 2, ["2020-03-02-a-1", "2020-03-02-a-2"]))
+        r = out["launches"][0]
+        self.assertEqual((r["missile"]["key"], r["missile"]["id_basis"], r["time_jst"]), ("kn-25", "cns", {"v": "12:37", "basis": "cns"}))
+        self.assertEqual([s["org"] for s in r["sources"]], ["防衛省・内閣官房", B.CNS_ORG])
+        self.assertEqual(r["sources"][0]["url"], EMPTY["url"])
+
+    def test_without_cns_the_event_stays_empty(self):
+        out = self.build([EMPTY], [])
+        self.assertEqual((out["events"][0]["launches"], out["events"][0]["shots"], out["launches"]), ([], None, []))
+
+    def test_shots_of_the_ministry_come_first(self):
+        said = release(NEWS + "2022/10/28c.html", "令和４年１０月２８日", "本日昼頃、北朝鮮はミサイルを２発発射しました。")
+        cs = [cns("2022-10-28", t, series=i) for i, t in enumerate(("11:59", "12:18", "12:30"), start=1)]
+        out = self.build([said], cs)
+        self.assertEqual((out["events"][0]["shots"], len(out["launches"])), (2, 2))    # 防衛省の 2 発を超えて行を作らない
+        self.assertEqual(out["crosscheck"][0]["diffs"], [{"field": "shots", "mod": 2, "cns": 3}])
+        some = release(NEWS + "2026/04/19b.html", "令和８年４月１９日", "北朝鮮は、本日、複数発の弾道ミサイルを発射しました。")
+        out = self.build([some], [cns("2026-04-19", "06:10", series=i) for i in range(1, 6)])
+        e = out["events"][0]
+        self.assertEqual((e["shots"], e["min_shots"], e["shots_text"], len(e["launches"])), (None, 5, "複数発", 5))
+
+
+class TestOfficialTypes(unittest.TestCase):
+    """防衛省の弾種の表（nk/source/mod_types.json）。"""
+
+    SPECS = {"missiles": [{"key": "kn-25", "class": "SRBM"}, {"key": "hwasong-15", "class": "ICBM"},
+                          {"key": "hwasong-17", "class": "ICBM"}, {"key": "hwasong-11e", "class": "MRBM"}], "launchers": []}
+
+    def one(self, key, *types, parsed=(), day="2022-03-24"):
+        out = B.build(list(parsed), [cns(day, "14:34", missile=key)], B.load_sites(), self.SPECS, list(types))
+        for r in out["launches"]:
+            self.assertEqual(validate_launch(r), [], r["id"])
+        return out
+
+    def t(self, key=None, cls=None, text="原文", time=None, date="2022-03-24"):
+        return {"date": date, "time": time, "text": text, "class": cls, "key": key}
+
+    def test_order_of_key_and_class(self):
+        def m(out):
+            x = out["launches"][0]["missile"]
+            return x["key"], x["id_basis"], x["class"], x["class_basis"], x["text"]
+        self.assertEqual(m(self.one("kn-25")), ("kn-25", "cns", "SRBM", "cns", None))
+        self.assertEqual(m(self.one(None)), (None, None, None, None, None))
+        self.assertEqual(m(self.one(None, self.t("kn-25", "SRBM"))), ("kn-25", "official", "SRBM", "official", "原文"))
+        self.assertEqual(m(self.one("kn-25", self.t(None, "SRBM"))), ("kn-25", "cns", "SRBM", "official", "原文"))
+        self.assertEqual(m(self.one("kn-25", self.t())), ("kn-25", "cns", "SRBM", "cns", "原文"))
+        self.assertEqual(m(self.one("hwasong-11e", self.t(None, "SRBM"))), (None, None, "SRBM", "official", "原文"))   # 区分が食い違う
+
+    def test_difference_from_cns_is_in_the_crosscheck(self):
+        said = release(NEWS + "2022/03/24a.html", "令和４年３月２４日", "北朝鮮は、本日１４時３３分頃、１発の弾道ミサイルを発射しました。")
+        out = self.one("hwasong-15", self.t("hwasong-17", "ICBM"), parsed=[said])
+        self.assertIn({"field": "missile", "seq": 1, "mod": "hwasong-17", "cns": "hwasong-15"}, out["crosscheck"][0]["diffs"])
+        self.assertEqual(out["crosscheck"][0]["status"], "値の差")
+        out = self.one("hwasong-11e", self.t(None, "SRBM"), parsed=[said])
+        self.assertIn({"field": "missile", "seq": 1, "mod": "SRBM", "cns": "hwasong-11e"}, out["crosscheck"][0]["diffs"])
+
+    def test_row_with_a_time_goes_to_that_launch_and_unmatched_rows_are_returned(self):
+        cs = [cns("2022-10-06", "06:00"), cns("2022-10-06", "06:15")]
+        types = [self.t("kn-25", "SRBM", time="06:00", date="2022-10-06"), self.t("hwasong-17", "ICBM", time="07:00", date="2022-10-06"),
+                 self.t(None, "SRBM", date="2022-10-07")]
+        out = B.build([], cs, B.load_sites(), self.SPECS, types)
+        self.assertEqual([r["missile"]["key"] for r in out["launches"]], ["kn-25", None])
+        self.assertEqual([(x["date"], x["time"]) for x in out["mod_types_unmatched"]], [("2022-10-06", "07:00"), ("2022-10-07", None)])
+
+    def test_copy_of_the_table_is_well_formed(self):
+        doc = json.loads((ROOT / "nk" / "source" / "mod_types.json").read_text(encoding="utf-8"))
+        table = {m["key"]: m["class"] for m in SP.load()["missiles"]}
+        self.assertTrue(doc["source"]["url"].startswith("https://www.mod.go.jp/"))
+        seen = set()
+        for r in doc["rows"]:
+            self.assertEqual(set(r), {"date", "time", "text", "class", "key"})
+            self.assertTrue(r["text"])
+            if r["key"]:
+                self.assertEqual(table[r["key"]], r["class"], r)
+            self.assertNotIn((r["date"], r["time"]), seen)
+            seen.add((r["date"], r["time"]))
+
+
+class TestPastDates(unittest.TestCase):
+    """過去の発表（変わらない事実）：発の日付は本文が書く発射の日、回の日付は 1 発目の発射の日。"""
+
+    def test_dates_of_past_events(self):
+        from nk.mod_collect import merge_editions
+        ev = {e["id"]: e for e in merge_editions(B.load_releases())}
+        for day, times in (("2022-01-17", ["08:49", "08:52"]), ("2022-02-27", ["07:51"]), ("2022-03-05", ["08:47"]),
+                           ("2023-07-24", ["23:54", "23:59"]), ("2023-08-30", ["23:38", "23:46"]), ("2023-11-21", ["22:43"]),
+                           ("2023-12-17", ["22:37"]), ("2024-05-27", ["22:43"])):
+            rows = ev[f"{day}-a"]["rows"]
+            self.assertEqual([(r["date"], r["time_jst"]["v"]) for r in rows], [(day, t) for t in times][:len(rows)], day)
+        self.assertEqual(len(ev["2023-07-24-a"]["editions"]), 2)
+        self.assertIn("2022-04-16-a", ev)                              # 「昨日（４月１６日）」
+        for gone in ("2023-07-25-a", "2024-05-28-a", "2022-04-17-a"):
+            self.assertNotIn(gone, ev)
+        for e in ev.values():                                          # 回と日が違うのは、日付をまたぐ回の 2 発目以降だけ
+            if e["rows"]:
+                self.assertEqual(e["rows"][0]["date"], e["date"], e["id"])
+
+
+class TestLaunchDay(unittest.TestCase):
+    def days(self, *releases):
+        from nk.mod_collect import merge_editions
+        return [(e["id"], [(r["date"], r["time_jst"]["v"]) for r in e["rows"]]) for e in merge_editions(list(releases))]
+
+    def test_day_written_in_the_text(self):
+        for said, want in (("北朝鮮は、１７日８時４９分頃、１発の弾道ミサイルを発射しました。", "2022-01-17"),
+                           ("北朝鮮は１月１７日２３時１０分頃、１発の弾道ミサイルを発射しました。", "2022-01-17"),
+                           ("北朝鮮は、昨日２２時４３分頃、１発の弾道ミサイルを発射しました。", "2022-01-17"),
+                           ("北朝鮮は、３１日２２時４３分頃、１発の弾道ミサイルを発射しました。", "2021-12-31"),
+                           ("北朝鮮は、１２月３１日２２時４３分頃、１発の弾道ミサイルを発射しました。", "2021-12-31"),
+                           ("北朝鮮は、本日８時４９分頃、１発の弾道ミサイルを発射しました。", "2022-01-18"),
+                           ("北朝鮮は、８時４９分頃、１発の弾道ミサイルを発射しました。", "2022-01-18")):
+            day = "2022-01-01" if "３１日" in said else "2022-01-18"
+            head = "令和４年１月１日" if "３１日" in said else "令和４年１月１８日"
+            got = self.days(release(NEWS + day.replace("-", "/") + "a.html", head, said))
+            self.assertEqual([(d, x[0][0]) for d, x in got], [(want + "-a", want)], said)
+
+    def test_no_day_in_the_text_takes_the_event_day(self):
+        r = release(NEWS + "2022/01/18a.html", "令和４年１月１８日", "北朝鮮は、８時４９分頃、１発の弾道ミサイルを発射しました。", event_date="2022-01-17")
+        self.assertEqual(self.days(r), [("2022-01-17-a", [("2022-01-17", "08:49")])])
+
+    def test_event_over_midnight(self):
+        r = release(NEWS + "2027/01/06a.html", "令和９年１月６日", "北朝鮮は、１月５日２３時５０分頃から、２発の弾道ミサイルを発射しました。",
+                    "① １月５日２３時５０分頃発射し、約３００ｋｍ程度飛翔。", "② １月６日０時１０分頃発射し、約３００ｋｍ程度飛翔。")
+        self.assertEqual(self.days(r), [("2027-01-05-a", [("2027-01-05", "23:50"), ("2027-01-06", "00:10")])])
+
+
+class TestPlaces(unittest.TestCase):
+    def test_places(self):
+        sites = B.load_sites()
+        shots = {"pyongyang": 9, "sunan": 3, "chunghwa": 2, "ryokpo": 2, "baegun": 1, "kusong": 4, "wonsan": 5}
+        launches = [{"site": {"key": k}} for k, n in shots.items() for _ in range(n)] + [{"site": {"key": None}}]
+        places = B.places(launches, sites)
+        by = {s: p for p in places for s in p["sites"]}
+        self.assertEqual(sorted(by), sorted(sites))
+        self.assertEqual(sum(len(p["sites"]) for p in places), len(sites))    # どの地点もちょうど 1 つ
+        for a, b, key in (("pyongyang", "sunan", "pyongyang"), ("chunghwa", "ryokpo", "chunghwa"), ("baegun", "kusong", "kusong")):
+            self.assertIs(by[a], by[b])
+            self.assertEqual(by[a]["key"], key)                               # 発の多い方。同数なら鍵の順
+            self.assertEqual((by[a]["name"], by[a]["lat"], by[a]["lon"]), (sites[key]["name_ja"], sites[key]["lat"], sites[key]["lon"]))
+        self.assertEqual(by["wonsan"]["sites"], ["wonsan"])
+        self.assertEqual(by["samsok-test"]["sites"], ["samsok-test"])          # 発の無い地点はつながない
 
 
 class TestPublished(unittest.TestCase):

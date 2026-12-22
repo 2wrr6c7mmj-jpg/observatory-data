@@ -23,6 +23,10 @@ BASIS = ("published", "figure", "computed", "provisional", "cns")
 # 弾種の同定の出どころ
 ID_BASIS = ("official", "dprk", "hq", "cns")
 
+# 弾種の区分と、その出どころ（official＝防衛省の弾種の表、cns＝CNS の同定した弾種の区分）
+CLASSES = ("SRBM", "MRBM", "IRBM", "ICBM", "SLBM", "HGV", "SLV")
+CLASS_BASIS = ("official", "cns")
+
 KINDS = ("ballistic", "slv")
 EEZ = ("内", "外", "不明", None)
 OUTCOMES = ("success", "failure", None)
@@ -39,7 +43,7 @@ EVENT_FIELDS = (
 # 入れ子の欄。sources・editions は並びの 1 件ごとの欄
 NESTED_FIELDS = {
     "time_jst": ("v", "basis"),
-    "missile": ("key", "id_basis"),
+    "missile": ("key", "id_basis", "class", "class_basis", "text"),
     "site": ("key", "lat", "lon", "basis", "text"),
     "bearing_deg": ("v", "basis"),
     "apogee_km": ("v", "basis", "qual"),
@@ -256,7 +260,7 @@ def validate_launch(row: dict) -> list[str]:
     if "missile" in row:
         m = row["missile"]
         if not isinstance(m, dict):
-            errs.append("missile：key と id_basis を持つ形で書く")
+            errs.append(f"missile：{'・'.join(NESTED_FIELDS['missile'])} を持つ形で書く")
         else:
             _keys(m, NESTED_FIELDS["missile"], errs, "missile.")
             key, idb = m.get("key"), m.get("id_basis")
@@ -269,6 +273,13 @@ def validate_launch(row: dict) -> list[str]:
                 errs.append("missile：key があるのに id_basis が無い")
             elif key is None and idb is not None:
                 errs.append("missile：key が null なのに id_basis がある")
+            for f, words in (("class", CLASSES), ("class_basis", CLASS_BASIS)):
+                v = m.get(f)
+                if v is not None and not (isinstance(v, str) and v in words):
+                    errs.append(f"missile.{f}：{'・'.join(words)} のどれかか null（{v!r}）")
+            if (m.get("class") is None) != (m.get("class_basis") is None):
+                errs.append("missile：class と class_basis は両方書くか、両方 null")
+            _opt_text(m, "text", errs, "missile.")
 
     _position(row, "site", errs)
     if isinstance(row.get("site"), dict):

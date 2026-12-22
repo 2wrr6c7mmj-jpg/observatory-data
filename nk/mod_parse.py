@@ -5,11 +5,15 @@
 返す形：
     {"date": "YYYY-MM-DD", "title": str, "edition": "初報"|"落下推定"|"続報"|"N発目",
      "shots": int|None, "min_shots": int|None, "shots_text": str|None,
-     "time_text": str|None, "launches": [発の辞書], "figure_url": str|None, "text": str}
+     "time_text": str|None, "launches": [発の辞書], "figure_url": str|None, "text": str,
+     "launch_day": "YYYY-MM-DD"|None, "day_from": "text"|"today"|None, "undated": [seq, …]}
 
 - 発の辞書は docs/data/nk/meta.json の launch_fields のうち、id・event・sources を除いたもの
   （この 3 つは集める部品 nk.mod_collect が付ける）。本文から分からない欄は null。
 - 値の出どころ（basis）は published だけ。null は不明。0 は原文に 0 と書かれた時だけ。
+- 発の date は本文が書く発射の日（「１７日８時４９分」「１月１７日に発射した」「昨日２２時４３分」）。「本日」は公表の日。
+  日が書かれていない発も公表の日を入れ、番号を undated に並べる（集める部品が回の日に直す）。launch_day は最初に
+  述べる発射の日で、day_from は「text」＝日付か「昨日」、「today」＝「本日」、null＝書かれていない。
 - edition：発表のページの題の「速報」は 初報、「ミサイル落下推定情報」「落下推定」は 落下推定、
   「（N発目）」は N発目、それ以外で本文に詳細があるものは 続報。
 - 発数：「N発」「少なくともN発」は shots＝N・min_shots＝N（言い回しは shots_text に残す）。
@@ -215,6 +219,48 @@ def _time(s: str) -> tuple[str | None, str | None]:
     return None, None
 
 
+# 発射の日：時刻の前に書かれた日付、発射した日の日付、昨日・本日
+_DAY_TIME = re.compile(r"(?:(\d{1,2})月)?(\d{1,2})日(?:\(.\))?[、の]?\s*(?:午前|午後)?\d{1,2}時")
+_DAY_LAUNCHED = re.compile(r"(\d{1,2})月(\d{1,2})日(?:\(.\))?に発射")
+_DAY_WORD = re.compile(r"昨日|昨夜|昨晩|本日")
+
+
+def _past_day(date: str, month: str | None, day: str) -> str | None:
+    """月日（月は無くてもよい）を、公表の日かそれより前で最も近い実在の日にする。"""
+    d = datetime.date.fromisoformat(date)
+    y, m = d.year, int(month) if month else d.month
+    for _ in range(12):
+        try:
+            got = datetime.date(y, m, int(day))
+            if got <= d:
+                return got.isoformat()
+        except ValueError:
+            pass
+        if month:
+            y -= 1
+        else:
+            y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    return None
+
+
+def _launch_day(s: str, date: str | None) -> tuple[str | None, str | None]:
+    """本文の 1 段（か 1 つの箇条）が書く発射の日と、その出どころ（text・today）。書かれていなければ (None, None)。"""
+    if not date:
+        return None, None
+    m = _DAY_TIME.search(s)
+    got = _past_day(date, m.group(1), m.group(2)) if m else None
+    if got:
+        return got, "text"
+    w = _DAY_WORD.search(s)
+    if w:
+        if w.group(0) == "本日":
+            return date, "today"
+        return (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat(), "text"
+    m = _DAY_LAUNCHED.search(s)
+    got = _past_day(date, m.group(1), m.group(2)) if m else None
+    return (got, "text") if got else (None, None)
+
+
 def _km(m, apogee: bool) -> dict:
     if not m:
         return {"v": None, "basis": None, "qual": None}
@@ -312,9 +358,9 @@ def _one_paragraph(lines: list[str], start: int, date: str | None) -> dict:
     area = _AREA_A.search(lead) or _AREA_B.search(lead)
     eez = _EEZ.search(lead)
 
-    day = date
-    if date and re.search(r"昨日|昨夜|昨晩", lead):
-        day = (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat()
+    day, day_from = _launch_day(lead, date)
+    if day is None and items:
+        day, day_from = _launch_day(items[0], date)
 
     # 変則軌道：「以下②については」と番号で指されていればその発だけ、そうでなければ全部
     irregular_all, irregular_marks = None, set()
@@ -327,6 +373,8 @@ def _one_paragraph(lines: list[str], start: int, date: str | None) -> dict:
         else:
             irregular_all = True
 
+    dated: list[bool] = []
+
     def row(seq: int, src: str, mark: str = "") -> dict:
         t, t_text = _time(src)
         if t is None and not items:
@@ -334,12 +382,14 @@ def _one_paragraph(lines: list[str], start: int, date: str | None) -> dict:
         irregular = irregular_all
         if "変則軌道" in src or (mark and mark in irregular_marks):
             irregular = True
+        own = _launch_day(src, date)[0] if items else None
+        dated.append(bool(own or day))
         return {
-            "seq": seq, "date": day,
+            "seq": seq, "date": own or day or date,
             "time_jst": {"v": t, "basis": "published" if t else None},
             "time_text": t_text,
             "kind": kind, "kind_certain": certain, "kind_text": kind_text,
-            "missile": {"key": None, "id_basis": None},
+            "missile": {"key": None, "id_basis": None, "class": None, "class_basis": None, "text": None},
             "site": {"key": None, "lat": None, "lon": None, "basis": None,
                      "text": site.group(1) if site else None},
             "bearing_deg": {"v": None, "basis": None},
@@ -359,7 +409,7 @@ def _one_paragraph(lines: list[str], start: int, date: str | None) -> dict:
         launches = [row(1, lead)]
     min_n = max(min_n or 1, len(launches))
     return {"shots": shots, "min_shots": min_n, "shots_text": shots_text, "time_text": event_time_text,
-            "launches": launches, "counted": bool(m)}
+            "launches": launches, "counted": bool(m), "day": day, "day_from": day_from, "dated": dated}
 
 
 _STOP = re.compile(r"^(防衛省から|政府より|総理には|これを受け|これまでの|防衛省・自衛隊としては)")
@@ -392,10 +442,13 @@ def parse_release(html: str, url: str) -> dict:
     parts = [_one_paragraph(lines, st, date) for st in starts]
     launches, n_all, min_all, texts, band_text = [], 0, 0, [], None
     numeric = bool(parts)
+    undated = []
     for part in parts:
-        for r in part["launches"]:
+        for r, dated in zip(part["launches"], part["dated"]):
             r["seq"] = len(launches) + 1
             launches.append(r)
+            if not dated:
+                undated.append(r["seq"])
         if part["shots"] is None:
             numeric = False
         n_all += part["shots"] or 0
@@ -422,4 +475,6 @@ def parse_release(html: str, url: str) -> dict:
         "shots": shots, "min_shots": min_n, "shots_text": "・".join(texts) or None,
         "time_text": band_text,
         "launches": launches, "figure_url": figure, "text": "\n".join(lines),
+        "launch_day": next((p["day"] for p in parts if p["day"]), None),
+        "day_from": next((p["day_from"] for p in parts if p["day"]), None), "undated": undated,
     }

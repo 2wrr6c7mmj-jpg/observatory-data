@@ -353,11 +353,14 @@ class TestFetchMod(Case):
         got = self.fetch(self.net({D10[2]: (503, b"")}, index=index))
         self.assertEqual((got["added"], [s["url"] for s in got["skipped"]]), (D10[:2], [D10[2]]))
         out = built()
-        self.assertEqual([(e["id"], e["shots"], e["launches"]) for e in out["events"]], [("2026-12-10-a", None, [])])
+        # 続報が入るまでは、同じ回の CNS の発で行を作る
+        self.assertEqual([(e["id"], e["shots"]) for e in out["events"]], [("2026-12-10-a", 2)])
+        self.assertEqual({r["time_jst"]["basis"] for r in out["launches"]}, {"cns"})
         self.assertEqual(self.fetch(self.net(index=index))["added"], [D10[2]])
         out = built()
         self.assertEqual([(e["id"], e["shots"]) for e in out["events"]], [("2026-12-10-a", 2)])
         self.assertEqual([r["time_jst"]["v"] for r in out["launches"]], ["16:04", "16:16"])
+        self.assertEqual({r["time_jst"]["basis"] for r in out["launches"]}, {"published"})
         self.assertEqual([r["site"]["key"] for r in out["launches"]], ["chunghwa", "chunghwa"])
 
 

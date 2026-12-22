@@ -6,7 +6,8 @@
     merge_editions(parsed) -> [回の辞書]（各回の "rows" に発の行）
     append_release(path, url, body, fetched_utc) -> bool
 
-- 回は日本時間の 1 日に 1 つ（id は YYYY-MM-DD-a）。同じ日の別の時間帯の発射（初報・続報・N発目が
+- 回は日本時間の 1 日に 1 つ（id は YYYY-MM-DD-a。1 発目の発射の日）。続報だけが翌日に出た発射も、本文が書く発射の
+  日（_event_day）で 1 つの回にまとめる。同じ日の別の時間帯の発射（初報・続報・N発目が
   別々に出る）も同じ回の別の発になる。
 - 版の順は、同じ日のページの名前の末尾の英字（b < c < d …）。同じ発（同じ分の時刻）を後の版が
   書いていれば、後の版の値を採る。時刻の無い発は、詳細のある最後の版の分だけを採る。
@@ -190,6 +191,18 @@ def _next_day(day: str) -> str:
     return (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
 
 
+def _event_day(r: dict) -> str | None:
+    """発表が属する回の日。本文が日付か「昨日」で発射の日を書いていて、一覧の見出しの日がその 1〜2 日後なら本文の日
+    （見出しが公表の日になっている）。ほかは一覧の見出しの日、本文の日、公表の日の順。"""
+    import datetime
+    listed = r.get("event_date")
+    said = r.get("launch_day") if r.get("day_from") == "text" else None
+    if said and listed:
+        late = (datetime.date.fromisoformat(listed) - datetime.date.fromisoformat(said)).days
+        return said if 0 < late <= 2 else listed
+    return listed or said or r.get("date")
+
+
 def merge_editions(parsed: list[dict]) -> list[dict]:
     """parse_release の結果（各要素に "url" を足したもの）を、回ごとにまとめる。
 
@@ -200,7 +213,7 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
     by_day: dict[str, list[dict]] = {}
     # 版の順はページの名前の順（日付の道とその日の英字。発表の時刻の載らない版も同じ順に並ぶ）
     for r in sorted(parsed, key=lambda r: edition_order(r["url"])):
-        day = r.get("event_date") or r.get("date")
+        day = _event_day(r)
         if r["url"] in seen or not day:
             continue
         seen.add(r["url"])
@@ -210,8 +223,7 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
     for day in sorted(by_day):
         eds = by_day[day]
         eid = f"{day}-a"
-        listed_day = any(ed.get("event_date") for ed in eds)
-        timed: dict[str, tuple[dict, list[dict]]] = {}
+        timed: dict[tuple[str, str], tuple[dict, list[dict]]] = {}
         untimed: list[tuple[dict, dict]] = []
         for ed in eds:
             if not ed["launches"]:
@@ -219,10 +231,14 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
             untimed_here = []
             for row in ed["launches"]:
                 t = row["time_jst"]["v"]
+                # 発の日は本文が書く発射の日。書かれていない発と、この回の日（か翌日）でない発は、回の日にする
+                if row["seq"] in ed.get("undated", ()) or row["date"] not in (day, _next_day(day)):
+                    row = dict(row, date=day)
                 src = {"org": ORG, "url": ed["url"], "edition": ed["edition"]}
                 if t:
-                    prev = timed.get(t)
-                    timed[t] = (row, (prev[1] if prev else []) + [src])
+                    k = (row["date"], t)
+                    prev = timed.get(k)
+                    timed[k] = (row, (prev[1] if prev else []) + [src])
                 else:
                     untimed_here.append((row, src))
             if untimed_here:
@@ -233,9 +249,6 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
         for i, (row, srcs) in enumerate(ordered, start=1):
             r = json.loads(json.dumps(row))
             r.update({"id": f"{eid}-{i}", "event": eid, "seq": i, "sources": srcs})
-            # 一覧の見出しが発射の日を与えるときは、発表の日ではなくそれを発の日にする
-            if listed_day and r["date"] not in (day, _next_day(day)):
-                r["date"] = day
             rows.append({k: r[k] for k in _ROW_ORDER})
 
         # 同じ日の別々の発射は、初報（か N発目）から始まる別の系列の版になる。発数は系列ごとの発数の和
