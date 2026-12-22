@@ -21,19 +21,19 @@ test('母数が 5 未満なら回数だけを書く', () => {
   assert.equal(compareLine({ now: { k: 1, n: 3 }, prev: { k: 19, n: 60 }, fact: '昼', scope: TIMED }), '直近 24 か月は、時刻の分かる回が 3 回しかない。');
   assert.equal(compareLine({ now: { k: 14, n: 22 }, prev: { k: 1, n: 2 }, fact: '昼', scope: TIMED }), '直近 24 か月は、時刻の分かる 22 回のうち 14 回（64%）が昼。');
   assert.equal(monthLine([1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]), '数える範囲に 2 回しかない。');
-  assert.equal(shareLine({ scope: '時刻の分かる', n: 0, k: 0, fact: '朝' }), '数える範囲に 0 回しかない。');
+  assert.equal(shareLine({ scope: '時刻の分かる', n: 0, k: 0, fact: '朝' }), '数える範囲に、時刻の分かる回が無い。');
 });
 
 // ---- ここから下は計画の試験に足した分 ----
 test('母数がちょうど 5 なら割合を書く', () => {
   assert.equal(shareLine({ scope: '時刻の分かる', n: 5, k: 2, fact: '朝' }), '時刻の分かる 5 回のうち 2 回（40%）が朝。');
   assert.equal(compareLine({ now: { k: 5, n: 5 }, prev: { k: 0, n: 5 }, fact: '夜', scope: TIMED }), '直近 24 か月は、時刻の分かる 5 回のうち 5 回（100%）が夜。その前は 5 回のうち 0 回（0%）。');
-  assert.equal(compareLine({ now: { k: 0, n: 0 }, prev: { k: 0, n: 0 }, fact: '', scope: TIMED }), '直近 24 か月は、時刻の分かる回が 0 回しかない。');
+  assert.equal(compareLine({ now: { k: 0, n: 0 }, prev: { k: 0, n: 0 }, fact: '', scope: TIMED }), '直近 24 か月は、時刻の分かる回が無い。');
   // 母数の名を渡さないときは、名を抜いた文になる（文に undefined を混ぜない）
   assert.equal(compareLine({ now: { k: 14, n: 22 }, prev: { k: 19, n: 60 }, fact: '昼' }), '直近 24 か月は 22 回のうち 14 回（64%）が昼。その前は 60 回のうち 19 回（32%）。');
   assert.equal(compareLine({ now: { k: 1, n: 3 }, prev: { k: 19, n: 60 }, fact: '昼' }), '直近 24 か月は 3 回しかない。');
   assert.equal(monthLine([1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]), '5 回のうち最多は 1 月・3 月・4 月・5 月・6 月（1 回）、0 回の月が 7。');
-  assert.equal(monthLine(new Array(12).fill(0)), '数える範囲に 0 回しかない。');
+  assert.equal(monthLine(new Array(12).fill(0)), '数える範囲に発射が無い。');
 });
 
 test('0 回の月が 4 つ以上なら、月の名前を並べずに数を書く（3 つまでは並べる）。数に助数詞を付けない', () => {

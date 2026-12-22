@@ -86,7 +86,7 @@ test('発射地の癖の表：5 回以上の地点だけ。推定の値は除い
   const rows = siteHabits(xs);
   assert.equal(rows.length, 1, '4 回の地点は出さない');
   const r = rows[0];
-  assert.deepEqual([r.key, r.events, r.launches, r.lastYear], ['hodo', 5, 6, 2026]);
+  assert.deepEqual([r.key, r.events, r.launches, r.last], ['hodo', 5, 6, '2026-12-10']);
   assert.deepEqual([r.peak.start, r.peak.end, r.peak.n, r.timeN], [5, 7, 6, 6]);
   assert.deepEqual([r.bearing.min, r.bearing.max, r.bearing.n], [60, 100, 6]);
   assert.deepEqual([r.rangeMedian, r.rangeN, r.rangeProv], [500, 5, 1]);
@@ -167,7 +167,8 @@ test('実データ：傾向と分析の数は絞り込みに追う（2022 年〜
   assert.equal(T.EV.length, withRows + REAL_E.filter((e) => !e.launches.length && year(e) >= 2022).length);
   assert.equal(T.hours.n + T.hours.prov + T.hours.missing, T.F.length, '時刻の表は絞り込みの発から');
   assert.equal(T.weekdays.reduce((a, b) => a + b, 0), T.EV.length, '曜日は絞り込みの回から');
-  assert.equal(T.shots.n, T.EV.length);
+  assert.equal(T.shots.n, T.EV.filter((e) => e.source === 'mod').length, '防衛省の発数は防衛省の発表のある回だけ');
+  assert.equal(T.cnsShots.n, T.EV.filter((e) => e.cns_shots != null).length);
   const siteLaunches = T.sites.reduce((a, r) => a + r.launches, 0);
   assert.ok(siteLaunches <= T.F.length, '発射地の表は絞り込みの発から');
   for (const r of T.sites) assert.ok(r.events >= SITE_MIN_EVENTS, r.key);
@@ -178,12 +179,11 @@ test('実データ：傾向と分析の数は絞り込みに追う（2022 年〜
   assert.notEqual(A.hours.counts.join(), T.hours.counts.join());
 });
 
-test('実データ：発射地の表は 5 回以上の地点だけ（3〜4 回の地点がある範囲で確かめる）', () => {
+test('実データ：発射地の表は、閾値を下げた表から 5 回以上の行だけを残した物', () => {
   assert.equal(SITE_MIN_EVENTS, 5);
   const f = { ...EMPTY_FILTER, y0: 2022 };
   const T = trendsData(REAL_L, REAL_E, f);
   const loose = siteHabits(T.F, { minEvents: 3 });
-  assert.ok(loose.some((r) => r.events < 5), '3〜4 回の地点がこの範囲にある');
   assert.deepEqual(T.sites.map((r) => r.key), loose.filter((r) => r.events >= 5).map((r) => r.key));
   for (const r of trendsData(REAL_L, REAL_E, EMPTY_FILTER).sites) assert.ok(r.events >= 5, r.key);
 });

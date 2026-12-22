@@ -36,9 +36,12 @@ export const yearOf = (l) => +String(l.date).slice(0, 4);
 export const outcomeOf = (l) => (l.outcome === 'success' || l.outcome === 'failure' ? l.outcome : 'unknown');
 export const OUTCOME_LABEL = { success: '成功', failure: '失敗', unknown: '記載なし' };
 
+// 数える時の発射地の鍵。近い地点のまとまり（place）が付いていればそれ、無ければ地点の鍵
+export const placeKey = (l) => l.place ?? l.site?.key ?? null;
+
 export const EMPTY_FILTER = Object.freeze({ y0: null, y1: null, d0: null, missile: '', site: '', outcome: '', est: true });
 
-// f = {y0, y1, d0（この日付から、YYYY-MM-DD）, missile（'' すべて・'_none' 不明・key）, site（'' すべて・key）, outcome（'' すべて・success・failure・unknown）}
+// f = {y0, y1, d0（この日付から、YYYY-MM-DD）, missile（'' すべて・'_none' 不明・key）, site（'' すべて・発射地のまとまりの key）, outcome（'' すべて・success・failure・unknown）}
 export function matches(l, f, { ignoreYear = false } = {}) {
   const y = yearOf(l);
   if (!ignoreYear && f.y0 != null && y < f.y0) return false;
@@ -46,7 +49,7 @@ export function matches(l, f, { ignoreYear = false } = {}) {
   if (!ignoreYear && f.d0 && String(l.date) < f.d0) return false;
   const mk = l.missile?.key ?? null;
   if (f.missile === '_none' ? mk !== null : f.missile && mk !== f.missile) return false;
-  if (f.site && (l.site?.key ?? null) !== f.site) return false;
+  if (f.site && placeKey(l) !== f.site) return false;
   if (f.outcome && outcomeOf(l) !== f.outcome) return false;
   return true;
 }

@@ -12,7 +12,7 @@
 
 書くもの（docs/data/nk/）：
 - launches.json：発 1 つに 1 行（nk.schema.validate_launch の形）
-- events.json：回 1 件に 1 行（nk.schema.validate_event の形）
+- events.json：回 1 件に 1 行（nk.schema.validate_event の形）。cns_shots は CNS の記録で同じ回に入る発の数
 - crosscheck.json：防衛省の発表と CNS の記録の突き合わせ（回ごと）
 - stats.json：癖の集計（母数つき）
 - status.json：件数と範囲、表に無い鍵（unknown_keys）
@@ -473,6 +473,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
         rows = add_cns_rows(e, rows, [c for c in cs if id(c) not in used], sites, known, unknown)
         cross.append(_compare(said, [r for r in rows if id(r) in own], cday, cs))   # 防衛省の値だけを CNS と比べる
         e.pop("said_kind")
+        e["cns_shots"] = len(cs) or None
         e["source"] = "mod"
         events.append(e)
         launches.extend(rows)
@@ -485,7 +486,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
         eid = f"{day}-a"
         rows = [cns_row(c, eid, i, sites, known, unknown) for i, c in enumerate(cs, start=1)]
         events.append({"id": eid, "date": day, "shots": len(rows), "min_shots": len(rows), "shots_text": None,
-                       "launches": [r["id"] for r in rows],
+                       "cns_shots": len(rows), "launches": [r["id"] for r in rows],
                        "editions": [{"url": CNS_URL, "edition": None, "published_jst": None}], "source": "cns"})
         launches.extend(rows)
         if day >= first_mod_day:

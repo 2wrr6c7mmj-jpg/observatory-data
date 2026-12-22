@@ -298,6 +298,7 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
         events.append({
             "id": eid, "date": day, "shots": shots, "min_shots": min_shots,
             "shots_text": "・".join(texts) or None,
+            "cns_shots": None,      # CNS の記録と組んだ後に nk.build が入れる
             "launches": [r["id"] for r in rows],
             "editions": [{"url": ed["url"], "edition": ed["edition"], "published_jst": ed.get("published_jst")}
                          for ed in eds],

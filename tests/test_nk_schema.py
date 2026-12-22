@@ -34,7 +34,7 @@ def launch():
 def event():
     return {
         "id": "2026-12-10-a", "date": "2026-12-10",
-        "shots": 2, "min_shots": 2, "shots_text": "少なくとも2発",
+        "shots": 2, "min_shots": 2, "shots_text": "少なくとも2発", "cns_shots": 2,
         "launches": ["2026-12-10-a-1", "2026-12-10-a-2"],
         "editions": [{"url": "https://www.mod.go.jp/j/press/news/2026/12/10d.html",
                       "edition": "初報", "published_jst": None}],
@@ -373,6 +373,12 @@ class TestEvent(unittest.TestCase):
             ev = event()
             del ev["editions"][0][key]
             self.bad(ev, f"editions[0].{key}：欄が無い")
+
+    def test_cns_shots(self):
+        for good in (None, 1, 18):
+            self.assertEqual(schema.validate_event(dict(event(), cns_shots=good)), [])
+        for wrong in (0, -1, 2.0, "2", True):
+            self.bad(dict(event(), cns_shots=wrong), "cns_shots")
 
     def test_sample_has_every_field(self):
         ev = event()
