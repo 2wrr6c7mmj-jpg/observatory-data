@@ -40,6 +40,7 @@
 - 「nk-update unknown key」の失敗は、公開が済んだ後の知らせ。弾種の鍵は `nk/specs.json`、地点の鍵は `nk/sites.json` と `nksite/geo/sites.json` に足す。次の回で埋まる。
 - 出来事との突き合わせ（`nk/signs.py` → `docs/data/nk/signs.json`）の材料は `nk/source/signs/`。演習・党の会議・最高人民会議・閲兵式が終わったら、始まりと終わりの日がそろった物を行に足し、そろわない物は `missing.json` に書く。窓・期間・判定の決まりは結果を見て動かさない。「差が無い」のうち、発射が 2 倍でも見つかる割合（`power`）が 0.5 未満の期間は「件数が足りず判断できない」（`weak`）にする。材料の確かめは `tests/test_nk_signs_source.py`（取り込みの前段には入れない）。
 - 止めるときはリポジトリの変数 `NK_UPDATE` を `off` にする。
+- 画面の公開（`nk-site.yml`）は、`nk/tools/site_pack.mjs` が `js/`・`css/` を中身で決まる名前に写し、公開中の版のファイルを抱えて 2 段で出す（切り替えの途中で版が混ざると画面が止まるため）。段の間の待ちを外さない。`js-*`・`css-*` に長いキャッシュを付けない（無いパスは `index.html` が 200 で返る）。公開中の版が読めずに組み立てで止まったら、`nk-site.yml` を手動で起動し `skip_live` を入れて 1 段で出す。`nk/tools/site_pack.mjs` だけの変更では公開が動かないので、手動で起動する。戻す時は画面の PR だけを戻す（この仕組みごと戻すと、切り替えの間に画面が止まる）。
 - 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・欄が変わった・行か値が 8 割未満に減った（防衛省の分は公開済み）、`nk-update unread`＝一覧に見出しの形が読めない発表がある（公開済み。同じく `nk/mod_collect.py`）、`nk-update signs`＝出来事の表の形が悪い（公開済み。`signs.json` だけ前のまま）。どれも今の写しは変わらない。
 
 ## 見積もり（`estimates/`）
