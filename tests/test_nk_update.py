@@ -1,7 +1,7 @@
 """nk.update（定期の取り込み：防衛省の発表と、nk-missile-tests の整理）の試験。
 
 ネットに出ない。取得は差し替え（robots.txt の応答も差し替えの中で返す）。入力は tests/fixtures/nk/ の写しか、
-手で作ったもの。毎日書き換わる公開データ・写し（nk/source/）は読まない。
+手で作ったもの。取り込みが書き換える公開データ（docs/data/nk/）と写し（nk/source/ の releases.jsonl・cns.json）は読まない。
 """
 import contextlib
 import datetime
@@ -565,6 +565,289 @@ class TestRunMod(Case):
         code, lines = self.run_mod(self.net())
         self.assertEqual(code, 1)
         self.assertTrue(lines and lines[0].startswith("::error title=nk-update::"), lines)
+
+
+# ------------------------------------------------------------------ nk-missile-tests の整理（cns.json）
+A = "a" * 40
+B40 = "b" * 40
+WHEN_A = "2026-12-10T19:30:11+09:00"
+WHEN_B = "2026-12-20T08:00:00+09:00"
+ROW_KEYS = ["date", "time_jst", "series", "missile", "missile_name", "missile_type", "maneuver", "facility",
+            "landing", "apogee_km", "range_km", "bearing_deg", "outcome"]
+
+
+def src_row(day=1, **k):
+    """元の整理（data/test.ja.json）の 1 行の見本。"""
+    row = {"date": f"2026-12-{day:02d}", "time": "16:04 (JST)", "series": 1, "missile": "kn-25",
+           "facility": "chunghwa", "landing": "sea-of-japan", "apogee": "70", "distance": 560, "bearing": 72,
+           "outcome": "unknown", "description": "説明の文ＸＹＺは写さない"}
+    row.update(k)
+    return row
+
+
+def write_src(d: Path, rows, missiles=None) -> Path:
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "test.ja.json").write_text(json.dumps({"timeBins": [{"year": 2026, "data": rows}]}, ensure_ascii=False),
+                                    encoding="utf-8")
+    table = {"kn-25": {"name": "KN-25", "type": "SRBM", "description": "弾種の説明ＸＹＺ"}} if missiles is None else missiles
+    (d / "missile.ja.json").write_text(json.dumps(table, ensure_ascii=False), encoding="utf-8")
+    return d
+
+
+class CnsCase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.data = Path(self.tmp.name) / "data"
+        self.out = Path(self.tmp.name) / "source" / "cns.json"
+
+    def ten(self, n=10):
+        return [src_row(day) for day in range(1, n + 1)]
+
+    def doc(self):
+        return json.loads(self.out.read_text(encoding="utf-8"))
+
+
+class TestRefreshCns(CnsCase):
+    def test_first_copy_is_written(self):
+        write_src(self.data, self.ten())
+        self.assertTrue(U.refresh_cns(self.data, self.out, A, WHEN_A))
+        doc = self.doc()
+        self.assertEqual(len(doc["rows"]), 10)
+        self.assertEqual((doc["source"]["commit"], doc["source"]["committed"]), (A, WHEN_A))
+        self.assertEqual(doc["rows"][0], {"date": "2026-12-01", "time_jst": "16:04", "series": 1, "missile": "kn-25",
+                                          "missile_name": "KN-25", "missile_type": "SRBM", "maneuver": None,
+                                          "facility": "chunghwa", "landing": "sea-of-japan", "apogee_km": 70,
+                                          "range_km": 560, "bearing_deg": 72, "outcome": None})
+
+    def test_same_rows_same_commit_writes_nothing(self):
+        write_src(self.data, self.ten())
+        self.assertTrue(U.refresh_cns(self.data, self.out, A, WHEN_A))
+        text = self.out.read_text(encoding="utf-8")
+        self.out.write_text(text + " ", encoding="utf-8")              # 書き直せば消える印
+        self.assertFalse(U.refresh_cns(self.data, self.out, A, WHEN_A))
+        self.assertEqual(self.out.read_text(encoding="utf-8"), text + " ")
+
+    def test_changed_rows_are_written(self):
+        rows = self.ten()
+        write_src(self.data, rows)
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        rows[3]["distance"] = 570                                      # 暫定の値が後で直る
+        rows[3]["missile"] = "hwasong-11a"
+        write_src(self.data, rows, {"kn-25": {"name": "KN-25", "type": "SRBM"},
+                                    "hwasong-11a": {"name": "火星11A", "type": "SRBM", "maneuver": "pullup"}})
+        self.assertTrue(U.refresh_cns(self.data, self.out, B40, WHEN_B))
+        doc = self.doc()
+        self.assertEqual((doc["rows"][3]["range_km"], doc["rows"][3]["missile"], doc["rows"][3]["maneuver"]),
+                         (570, "hwasong-11a", "pullup"))
+        self.assertEqual((doc["source"]["commit"], doc["source"]["committed"]), (B40, WHEN_B))
+
+    def test_changed_rows_with_the_same_commit_are_written(self):
+        """元のコミットが同じでも、行が違えば書く（写し方を直した時）。"""
+        rows = self.ten()
+        write_src(self.data, rows)
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        rows[0]["bearing"] = 80
+        write_src(self.data, rows)
+        self.assertTrue(U.refresh_cns(self.data, self.out, A, WHEN_A))
+        self.assertEqual(self.doc()["rows"][0]["bearing_deg"], 80)
+
+    def test_commit_only_change_is_written(self):
+        write_src(self.data, self.ten())
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        rows = self.doc()["rows"]
+        self.assertTrue(U.refresh_cns(self.data, self.out, B40, WHEN_B))
+        doc = self.doc()
+        self.assertEqual(doc["rows"], rows)
+        self.assertEqual((doc["source"]["commit"], doc["source"]["committed"]), (B40, WHEN_B))
+
+    def broken(self, why):
+        """今の写し（10 行）を置いた後で取り直し、SourceBroken になって写しが変わらないことを見る。"""
+        text = self.out.read_text(encoding="utf-8")
+        with self.assertRaises(U.SourceBroken, msg=why):
+            U.refresh_cns(self.data, self.out, B40, WHEN_B)
+        self.assertEqual(self.out.read_text(encoding="utf-8"), text, why)
+
+    def test_missing_file_keeps_the_copy(self):
+        write_src(self.data, self.ten())
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        (self.data / "test.ja.json").unlink()
+        self.broken("test.ja.json が無い")
+        write_src(self.data, self.ten())
+        (self.data / "missile.ja.json").unlink()
+        self.broken("missile.ja.json が無い")
+        shutil.rmtree(self.data)
+        self.broken("data が無い")
+
+    def test_broken_json_keeps_the_copy(self):
+        write_src(self.data, self.ten())
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        for why, text in (("JSON でない", "{broken"), ("空", ""), ("形が違う", "[]"), ("timeBins が無い", "{}"),
+                          ("行に date が無い", json.dumps({"timeBins": [{"data": [{"time": "16:04 (JST)"}] * 10}]})),
+                          ("git の衝突の印", "<<<<<<< HEAD\n{}")):
+            (self.data / "test.ja.json").write_text(text, encoding="utf-8")
+            self.broken(why)
+        write_src(self.data, self.ten())
+        (self.data / "missile.ja.json").write_text("[1, 2", encoding="utf-8")
+        self.broken("missile.ja.json が JSON でない")
+
+    def test_big_drop_keeps_the_copy(self):
+        write_src(self.data, self.ten())
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        write_src(self.data, self.ten(7))
+        self.broken("10 行 → 7 行")
+        write_src(self.data, [])
+        self.broken("10 行 → 0 行")
+        write_src(self.data, self.ten(8))                              # 8 割ちょうどは書く
+        self.assertTrue(U.refresh_cns(self.data, self.out, B40, WHEN_B))
+        self.assertEqual(len(self.doc()["rows"]), 8)
+
+    def test_empty_source_is_never_written(self):
+        write_src(self.data, [])
+        with self.assertRaises(U.SourceBroken):
+            U.refresh_cns(self.data, self.out, A, WHEN_A)
+        self.assertFalse(self.out.exists())
+
+    def test_values_the_record_cannot_hold_keep_the_copy(self):
+        """組み立ての形の検査を通らない値（実在しない日・時刻、負の距離、数でない方位）は、写しに入れない。"""
+        write_src(self.data, self.ten())
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        for why, change in (("日付の形", {"date": "2026/12/01"}), ("実在しない日", {"date": "2026-02-30"}),
+                            ("実在しない月", {"date": "2026-13"}), ("時刻", {"time": "25:61 (JST)"}),
+                            ("負の距離", {"distance": -5}), ("数でない高度", {"apogee": "nan"}),
+                            ("無限の方位", {"bearing": "inf"}), ("連番", {"series": 0}),
+                            ("弾種の鍵が文字列でない", {"missile": 7}), ("地点の鍵が文字列でない", {"facility": ["x"]})):
+            rows = self.ten()
+            rows[4].update(change)
+            write_src(self.data, rows)
+            self.broken(why)
+        rows = self.ten()                                              # 月までの日付・不明の値は今もある形
+        rows[4].update({"date": "1984-09", "time": "unknown", "apogee": "unknown", "distance": "unknown",
+                        "missile": "unknown", "facility": "unknown", "landing": "unknown"})
+        write_src(self.data, rows)
+        self.assertTrue(U.refresh_cns(self.data, self.out, B40, WHEN_B))
+        self.assertEqual(self.doc()["rows"][0]["date"], "1984-09")
+
+    def test_descriptions_are_not_copied(self):
+        write_src(self.data, self.ten())
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        text = self.out.read_text(encoding="utf-8")
+        self.assertNotIn("ＸＹＺ", text)
+        self.assertNotIn("description", text)
+        self.assertEqual({k for r in self.doc()["rows"] for k in r}, set(ROW_KEYS))
+
+    def test_file_is_written_as_cns_import_writes_it(self):
+        from nk import cns_import
+        write_src(self.data, self.ten(3))
+        U.refresh_cns(self.data, self.out, A, WHEN_A)
+        doc = cns_import.convert(self.data, A, WHEN_A)
+        self.assertEqual(self.out.read_text(encoding="utf-8"), json.dumps(doc, ensure_ascii=False, indent=0) + "\n")
+        self.assertEqual([p.name for p in self.out.parent.iterdir()], ["cns.json"])   # 書きかけを残さない
+
+    def test_commit_must_be_a_full_hash(self):
+        write_src(self.data, self.ten())
+        for commit, when in (("b2ecaca", WHEN_A), ("z" * 40, WHEN_A), (A.upper(), WHEN_A), (A, "12-10"), (A, "")):
+            with self.assertRaises(ValueError, msg=(commit, when)):
+                U.refresh_cns(self.data, self.out, commit, when)
+        self.assertFalse(self.out.exists())
+
+    def test_without_commit_the_fields_are_not_written(self):
+        write_src(self.data, self.ten())
+        self.assertTrue(U.refresh_cns(self.data, self.out, None, None))
+        self.assertEqual(list(self.doc()["source"]), TestConvert.SOURCE_KEYS)
+        self.assertFalse(U.refresh_cns(self.data, self.out, None, None))
+        self.assertTrue(U.refresh_cns(self.data, self.out, A, WHEN_A))   # コミットが付けば書き直す
+
+
+class TestConvert(CnsCase):
+    SOURCE_KEYS = ["name", "maker", "url", "via", "via_url"]
+
+    def test_convert_without_commit_is_unchanged(self):
+        from nk import cns_import
+        write_src(self.data, self.ten(2))
+        doc = cns_import.convert(self.data)
+        self.assertEqual(list(doc), ["source", "rows"])
+        self.assertEqual(list(doc["source"]), self.SOURCE_KEYS)       # commit・committed の欄を書かない
+        self.assertEqual([list(r) for r in doc["rows"]], [ROW_KEYS] * 2)
+
+    def test_convert_with_commit(self):
+        from nk import cns_import
+        write_src(self.data, self.ten(2))
+        doc = cns_import.convert(self.data, A, WHEN_A)
+        self.assertEqual(list(doc["source"]), self.SOURCE_KEYS + ["commit", "committed"])
+        self.assertEqual((doc["source"]["commit"], doc["source"]["committed"]), (A, WHEN_A))
+        self.assertEqual(doc["rows"], cns_import.convert(self.data)["rows"])
+        self.assertEqual(list(cns_import.SOURCE), self.SOURCE_KEYS)   # 元の表は書き換えない
+
+    def test_command_of_cns_import_still_writes_the_copy(self):
+        """手元のコマンド python -m nk.cns_import <data の場所>（コミット無し）は今まで通り。"""
+        from unittest import mock
+        from nk import cns_import
+        write_src(self.data, self.ten(2))
+        with mock.patch.object(cns_import, "OUT", self.out), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cns_import.main([str(self.data)]), 0)
+            self.assertEqual(cns_import.main([]), 2)
+        self.assertEqual(self.out.read_text(encoding="utf-8"), cns_import.dump(cns_import.convert(self.data)))
+
+
+class TestRunCns(CnsCase):
+    """コマンド python -m nk.update cns・cns-commit の出力と終了コード。"""
+
+    def run_cns(self, *args):
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(io.StringIO()):
+            code = U.main([*args])
+        return code, said.getvalue()
+
+    def test_cns_then_cns_commit(self):
+        write_src(self.data, self.ten())
+        self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, "\n"))     # 写しが無ければ空行
+        code, said = self.run_cns("cns", str(self.data), "--commit", A, "--committed", WHEN_A, "--out", str(self.out))
+        self.assertEqual(code, 0)
+        self.assertEqual(said.splitlines(), [f"::notice title=nk-update cns::整理を作り直した（10 行、元のコミット {A[:7]}・{WHEN_A}）"])
+        self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, A + "\n"))
+        code, said = self.run_cns("cns", str(self.data), "--commit", A, "--committed", WHEN_A, "--out", str(self.out))
+        self.assertEqual((code, said.splitlines()), (0, [f"::notice title=nk-update cns::整理は変わっていない（10 行、元のコミット {A[:7]}・{WHEN_A}）"]))
+
+    def test_copy_without_commit_gives_an_empty_line(self):
+        self.out.parent.mkdir(parents=True)
+        self.out.write_text(json.dumps({"source": {"name": "x"}, "rows": []}), encoding="utf-8")
+        self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, "\n"))
+
+    def test_broken_source_is_an_error_annotation_and_exit_1(self):
+        write_src(self.data, self.ten())
+        self.run_cns("cns", str(self.data), "--commit", A, "--committed", WHEN_A, "--out", str(self.out))
+        text = self.out.read_text(encoding="utf-8")
+        (self.data / "test.ja.json").write_text("{broken", encoding="utf-8")
+        code, said = self.run_cns("cns", str(self.data), "--commit", B40, "--committed", WHEN_B, "--out", str(self.out))
+        self.assertEqual(code, 1)
+        line, = said.splitlines()
+        self.assertTrue(line.startswith("::error title=nk-update cns::"), line)
+        self.assertIn("今の写しは変えていない", line)
+        self.assertEqual(self.out.read_text(encoding="utf-8"), text)
+        self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, A + "\n"))
+
+
+class TestNotice(unittest.TestCase):
+    """写しの置き場（nk/source/）に、出典と利用条件の文書がある。"""
+
+    SRC = Path(__file__).resolve().parents[1] / "nk" / "source"
+
+    def test_notice_names_the_sources_and_the_license(self):
+        text = (self.SRC / "NOTICE.md").read_text(encoding="utf-8")
+        for word in ("CNS North Korea Missile Test Database", "James Martin Center for Nonproliferation Studies",
+                     "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
+                     "https://github.com/nagix/nk-missile-tests", "Apache License 2.0", "LICENSE.nk-missile-tests.txt",
+                     "写した欄", "変えた所", "説明の文"):
+            self.assertIn(word, text)
+        self.assertNotIn("@", text)                                    # 連絡先を書かない
+
+    def test_license_text_is_kept(self):
+        text = (self.SRC / "LICENSE.nk-missile-tests.txt").read_text(encoding="utf-8")
+        self.assertIn("Apache License", text.splitlines()[0])
+        self.assertIn("Version 2.0, January 2004", text)
+        self.assertIn("END OF TERMS AND CONDITIONS", text)
+        self.assertGreater(len(text), 10000)                           # 全文
 
 
 if __name__ == "__main__":

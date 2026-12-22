@@ -1,6 +1,9 @@
 """北朝鮮の発射記録の写し（nk/source/）を新しくする。定期の取り込み（.github/workflows/nk-update.yml）が回す。
 
     python -m nk.update mod        防衛省の一覧を読み、まだ無い発表だけを取って nk/source/releases.jsonl に足す
+    python -m nk.update cns <data の場所> --commit <コミット> --committed <日時>
+                                   nk-missile-tests の整理から nk/source/cns.json を作り直す
+    python -m nk.update cns-commit 今の cns.json の元のコミットを 1 行で出す（無ければ空行）
 
 防衛省の発表（mod）
 - 読みに行くのは、防衛省「北朝鮮のミサイル等関連情報」の一覧（https://www.mod.go.jp/j/surround/northKorea/index.html。
@@ -17,6 +20,12 @@
 - 一覧が読めない（200 以外・通信の失敗）、200 で返ったが発表を 1 本も拾えない（その年の取り済みの発表がある、または
   発表のページへのリンクはある）時は IndexUnreadable。発表 1 本が取れない時は飛ばして続け、次の回に取り直す。
 - pdf の発表は、今ある 9 行と同じ取り出し方（pdf_to_text）で本文を取る。pdftotext が無ければ取らずに飛ばす。
+
+nk-missile-tests の整理（cns）
+- 発射地・方位・弾種の元。https://github.com/nagix/nk-missile-tests（Apache License 2.0）を git で取った写しの data を
+  渡す。出典と利用条件は nk/source/NOTICE.md。写すのは数値と名前だけで、説明の文は写さない（nk.cns_import）。
+- 行か元のコミットが今の写しと違う時だけ書く。元が壊れている（ファイルが無い・JSON でない・形が違う・発射記録が
+  持てない値がある）、空、行が今の 8 割未満の時は SourceBroken で、今の写しを変えない。
 標準ライブラリだけで動く（pdf の本文の取り出しだけ、poppler の pdftotext を呼ぶ）。
 """
 from __future__ import annotations
@@ -27,6 +36,7 @@ import datetime
 import hashlib
 import http.client
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -38,12 +48,15 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from collectors import polite
+from nk import cns_import
 from nk import mod_collect as C
 from nk.mod_parse import parse_release
 from nk.probe_fetch import SLEEP_SECONDS, fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASES = ROOT / "nk" / "source" / "releases.jsonl"
+CNS = ROOT / "nk" / "source" / "cns.json"
+KEEP_RATIO = (4, 5)             # 整理の行が今の 8 割未満に減ったら、取り先が壊れたと見て写しを変えない
 LISTS = "https://www.mod.go.jp/j/surround/northKorea/"
 INDEX = LISTS + "index.html"
 LIMIT = 12                      # 1 回の実行で取る発表の数の上限
@@ -56,6 +69,10 @@ _NEWS_YEAR = re.compile(r"^/j/press/news/(\d{4})/")
 
 class IndexUnreadable(RuntimeError):
     """一覧のページが読めない、または読めたが発表を拾えない（ページの作りが変わった）。"""
+
+
+class SourceBroken(RuntimeError):
+    """nk-missile-tests の整理が壊れている・空・行が大きく減った。今の写し（cns.json）は変えない。"""
 
 
 # ------------------------------------------------------------------ 防衛省の発表
@@ -241,6 +258,52 @@ def fetch_mod(path: Path, today: datetime.date, getter=None, sleep=time.sleep, n
             "left": len(todo) - len(added) - len(skipped), "unread": unread, "pages": pages}
 
 
+# ------------------------------------------------------------------ nk-missile-tests の整理
+_COMMIT = re.compile(r"[0-9a-f]{40}")
+
+
+def refresh_cns(data_dir: Path, out: Path, commit: str | None, committed: str | None) -> bool:
+    """整理（data_dir）から写し out（cns.json）を作り直す。行か元のコミットが今の写しと違えば書いて True、
+    同じなら書かずに False。commit は元のコミット（40 桁）、committed はその日時（ISO 8601）。
+    元が読めない・形が違う・発射記録が持てない値がある・空・行が今の 8 割未満の時は SourceBroken で、out は変えない。"""
+    if commit is not None and not (isinstance(commit, str) and _COMMIT.fullmatch(commit)):
+        raise ValueError(f"commit は 40 桁の 16 進（{commit!r}）")
+    if committed is not None:
+        try:
+            datetime.datetime.fromisoformat(committed)
+        except (TypeError, ValueError):
+            raise ValueError(f"committed は ISO 8601 の日時（{committed!r}）") from None
+    try:
+        new = cns_import.convert(Path(data_dir), commit, committed)
+    except Exception as e:  # noqa: BLE001 - ファイルが無い・JSON でない・形が違う、のどれでも今の写しを残す
+        raise SourceBroken(f"整理を読めない（{type(e).__name__}: {e}）") from e
+    rows = new["rows"]
+    if not rows:
+        raise SourceBroken("整理に行が 1 つも無い")
+    bad = cns_import.row_problems(rows)
+    if bad:
+        raise SourceBroken(f"発射記録が持てない値が {len(bad)} 行にある（{bad[0]}）")
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+    if old is not None:
+        n = len(old["rows"])
+        if len(rows) * KEEP_RATIO[1] < n * KEEP_RATIO[0]:
+            raise SourceBroken(f"行が {n} から {len(rows)} に減った（今の 8 割未満）")
+        if old["rows"] == rows and (old.get("source") or {}).get("commit") == commit:
+            return False
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    tmp.write_text(cns_import.dump(new), encoding="utf-8")
+    os.replace(tmp, out)
+    return True
+
+
+def cns_commit(out: Path = CNS) -> str:
+    """今の写しの元のコミット（source.commit）。写しが無い・欄が無ければ空の文字列。"""
+    if not out.exists():
+        return ""
+    return (json.loads(out.read_text(encoding="utf-8")).get("source") or {}).get("commit") or ""
+
+
 # ------------------------------------------------------------------ コマンド
 def note(kind: str, title: str, msg: str) -> None:
     """GitHub Actions の注釈を 1 行で出す（Actions のログ本文は外から読めないので、結果も失敗の理由も注釈に出す）。"""
@@ -281,14 +344,43 @@ def run_mod(path: Path = RELEASES, today: datetime.date | None = None, getter=No
     return 0
 
 
+def run_cns(data_dir: Path, out: Path = CNS, commit: str | None = None, committed: str | None = None) -> int:
+    """refresh_cns を回して結果を注釈に出す。終了コードを返す（SourceBroken などは ::error を出して 1）。"""
+    try:
+        changed = refresh_cns(data_dir, out, commit, committed)
+        n = len(json.loads(out.read_text(encoding="utf-8"))["rows"])
+    except SourceBroken as e:
+        note("error", "nk-update cns", f"nk-missile-tests の整理が壊れている：{e}（今の写しは変えていない）")
+        return 1
+    except Exception as e:  # noqa: BLE001 - 理由を注釈に出してから失敗にする
+        traceback.print_exc()
+        note("error", "nk-update cns", f"整理の作り直しが止まった：{type(e).__name__}: {e}")
+        return 1
+    origin = f"{commit[:7]}・{committed}" if commit else "なし"
+    note("notice", "nk-update cns", f"整理{'を作り直した' if changed else 'は変わっていない'}（{n} 行、元のコミット {origin}）")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m nk.update", description="北朝鮮の発射記録の写し（nk/source/）を新しくする")
     sub = ap.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("mod", help="防衛省の一覧を読み、まだ無い発表だけを取って releases.jsonl に足す")
     m.add_argument("--limit", type=int, default=LIMIT, help=f"1 回に取る発表の数の上限（既定 {LIMIT}）")
+    c = sub.add_parser("cns", help="nk-missile-tests の整理（data の場所）から cns.json を作り直す")
+    c.add_argument("data_dir", help="nk-missile-tests を git で取った写しの data の場所")
+    c.add_argument("--commit", help="元のコミット（40 桁）")
+    c.add_argument("--committed", help="そのコミットの日時（ISO 8601）")
+    c.add_argument("--out", default=str(CNS), help="書く先（既定 nk/source/cns.json）")
+    k = sub.add_parser("cns-commit", help="今の cns.json の元のコミットを 1 行で出す（無ければ空行）")
+    k.add_argument("--out", default=str(CNS), help="読む写し（既定 nk/source/cns.json）")
     a = ap.parse_args(argv)
     if a.cmd == "mod":
         return run_mod(limit=a.limit)
+    if a.cmd == "cns":
+        return run_cns(Path(a.data_dir), Path(a.out), a.commit, a.committed)
+    if a.cmd == "cns-commit":
+        print(cns_commit(Path(a.out)))
+        return 0
     return 2
 
 
