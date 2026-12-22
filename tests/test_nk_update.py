@@ -930,6 +930,27 @@ class TestRunCns(CnsCase):
         self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, A + "\n"))
 
 
+class TestSignsCommand(unittest.TestCase):
+    """コマンド python -m nk.update signs：status.json の signs_errors を見て、signs.json を作れなかった理由を知らせる。"""
+
+    def run_signs(self, text):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "status.json"
+            path.write_text(text, encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = U.main(["signs", "--status", str(path)])
+        return code, out.getvalue().splitlines()
+
+    def test_notice_error_and_unreadable(self):
+        for ok in ({"signs_errors": []}, {}):
+            self.assertEqual(self.run_signs(json.dumps(ok)), (0, ["::notice title=nk-update signs::出来事との突き合わせは作り直した"]))
+        code, lines = self.run_signs(json.dumps({"signs_errors": ["missing.json を読めない"]}))
+        self.assertEqual((code, len(lines)), (1, 1))
+        self.assertTrue(lines[0].startswith("::error title=nk-update signs::") and "missing.json を読めない" in lines[0], lines)
+        self.assertEqual(self.run_signs("{")[0], 1)
+
+
 class TestRunUnknown(unittest.TestCase):
     """コマンド python -m nk.update unknown：組み立ての後の status.json の unknown_keys を見て、表に無い鍵を知らせる。"""
 

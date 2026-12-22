@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL('../../nksite/' + p, import.meta.url), 
 const html = read('index.html');
 const app = read('js/app.mjs');
 const all = [html, app, read('js/charts.mjs'), read('js/habits.mjs'), read('js/data.mjs'), read('js/stats.mjs'), read('js/route.mjs'),
-  read('js/sun.mjs'), read('js/rhythm.mjs'), read('js/shift.mjs'), read('js/findings.mjs'), read('js/where.mjs')].join('\n');
+  read('js/sun.mjs'), read('js/rhythm.mjs'), read('js/shift.mjs'), read('js/findings.mjs'), read('js/where.mjs'), read('js/signs.mjs')].join('\n');
 
 test('古い #check は地図へ送る', () => {
   assert.deepEqual(parseHash('#check'), { view: 'map', redirect: '#map' });
@@ -53,7 +53,7 @@ test('絞り込みは地図の上から開け、年の札・中身の 1 行・�
 
 test('傾向と分析は癖を先に、次の発射の予想を後に置く', () => {
   const t = app.slice(app.indexOf('function renderTrends'));
-  const pos = ['NOW //', 'SUNRISE //', 'HOUR //', 'WEEKDAY //', 'MONTH //', 'SALVO //', 'SITES //', 'TYPES //', 'YEARS //', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
+  const pos = ['NOW //', 'SUNRISE //', 'HOUR //', 'WEEKDAY //', 'MONTH //', 'SALVO //', 'SITES //', 'TYPES //', 'YEARS //', 'signsHtml()', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
   assert.ok(pos.every((p) => p > 0), String(pos));
   assert.deepEqual([...pos].sort((a, b) => a - b), pos);
   assert.ok(!t.includes('CROSSCHECK'));
@@ -204,4 +204,14 @@ test('一部だけ期間に入る年は、棒の行と表の行の両方に始�
 
 test('0 の時の文は「無い」の形にする', () => {
   assert.ok(!/がない[。<]/.test(app + read('js/findings.mjs')));
+});
+
+test('出来事との突き合わせ：読めなければ節と欄を出さず、WATCH の演習の行だけに数を添える', () => {
+  assert.ok(app.includes("getJson(BASE + 'signs.json').catch(() => null)"));
+  assert.ok(app.includes("if (!doc) return '';") && app.includes('S.signs ? eventsBefore('));
+  const w = app.slice(app.indexOf('const WATCH = ['), app.indexOf('// 見るものの 1 行'));
+  assert.equal((w.match(/sign:/g) || []).length, 1);
+  const t = app.slice(app.indexOf('function signRow'), app.indexOf('const WATCH = ['));
+  assert.ok(t.includes('BEFORE // 発射の前後にあった出来事'));
+  for (const x of ['反発', '対抗', '牽制', '狙い', 'とみられる', '可能性', 'とは限']) assert.ok(!(t + read('js/signs.mjs')).includes(x), x);
 });

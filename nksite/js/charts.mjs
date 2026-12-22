@@ -41,6 +41,22 @@ export function stackBars(rows, cats, { label = '', unit = '' } = {}) {
 }
 export const stackLegend = (cats) => `<ul class="stack-key">${cats.map((c) => `<li><i class="c-${esc(c.key)}"></i>${esc(c.label)}</li>`).join('')}</ul>`;
 
+// 並んだ字が重ならないように、中心をずらす。labels = [{x: 中心, w: 幅}]、0〜W に収める。元の順の中心を返す
+export function spreadLabels(labels, W) {
+  const s = labels.map((l, i) => ({ ...l, i })).sort((a, b) => a.x - b.x || a.i - b.i);
+  // 近い 2 つは、重なる分を半分ずつ離す
+  for (let pass = 0; pass < 20; pass++) {
+    for (let k = 1; k < s.length; k++) {
+      const gap = (s[k - 1].w + s[k].w) / 2 - (s[k].x - s[k - 1].x);
+      if (gap > 0) { s[k - 1].x -= gap / 2; s[k].x += gap / 2; }
+    }
+    for (const l of s) l.x = Math.min(W - l.w / 2, Math.max(l.w / 2, l.x));
+  }
+  const out = [];
+  for (const l of s) out[l.i] = l.x;
+  return out;
+}
+
 // 次の発射の窓の物差し（前回からの日数）
 export function windowRuler(w, { W = 820, fs = 13 } = {}) {
   const span = Math.max(w.q3 + 10, w.elapsed + 6, 21), days = Math.ceil(span / 7) * 7;
@@ -51,10 +67,11 @@ export function windowRuler(w, { W = 820, fs = 13 } = {}) {
   s += `<path d="M${x0} ${y}H${x1}" stroke="${CYAN}" stroke-opacity="0.8"/>`;
   for (let d = 0; d <= days; d++) s += `<path d="M${f1(X(d))} ${y}V${y + (d % 7 === 0 ? 12 : 5)}" stroke="${CYAN}" stroke-opacity="0.7"/>`;
   const marks = [[0, md(w.last), '前回', CYAN], [w.q2, md(w.mid), '中央値', PINK], [w.elapsed, md(w.today), '今日', WHITE]];
-  for (const [d, t, n, col] of marks) {
-    const over = d > days;
-    s += `<path d="M${f1(X(d))} ${y - 56}V${y + 4}" stroke="${col}" stroke-width="${n === '今日' ? 2 : 1.2}"/><text x="${f1(X(d))}" y="${y - 62}" fill="${col}" font-size="${fs + 1}" text-anchor="middle">${n}${over ? ' →' : ''}</text>`;
-    s += `<text x="${f1(X(d))}" y="${y + 30}" fill="${n === '今日' ? WHITE : '#b9e8ee'}" font-size="${fs}" ${MONO} text-anchor="middle">${t}</text>`;
+  const at = spreadLabels(marks.map(([d, t, n]) => ({ x: X(d), w: Math.max((n.length + (d > days ? 1.2 : 0)) * (fs + 1), t.length * fs * 0.62) + 6 })), W);
+  for (const [i, [d, t, n, col]] of marks.entries()) {
+    const over = d > days, tx = f1(at[i]);
+    s += `<path d="M${f1(X(d))} ${y - 56}V${y + 4}" stroke="${col}" stroke-width="${n === '今日' ? 2 : 1.2}"/><text x="${tx}" y="${y - 62}" fill="${col}" font-size="${fs + 1}" text-anchor="middle">${n}${over ? ' →' : ''}</text>`;
+    s += `<text x="${tx}" y="${y + 30}" fill="${n === '今日' ? WHITE : '#b9e8ee'}" font-size="${fs}" ${MONO} text-anchor="middle">${t}</text>`;
   }
   s += `<circle cx="${f1(X(w.elapsed))}" cy="${y}" r="5" fill="${WHITE}" filter="url(#wr-g)"/>`;
   s += `<text x="${f1((X(w.q1) + X(w.q3)) / 2)}" y="${y + 56}" fill="#ff8fbd" font-size="${fs - 1}" text-anchor="middle">間隔の中ほど半分 ${w.q1}〜${w.q3} 日</text>`;

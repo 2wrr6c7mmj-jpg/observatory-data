@@ -17,6 +17,9 @@ import { DAYPART_LABEL, dominantPart } from './rhythm.mjs';
 import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 import { fewLine, compareLine, monthLine, partText, bundleText, placeLine, classLine, typesLine, modShotsText } from './findings.mjs';
 import { CLASSES, CLASS_LABEL, NO_CLASS, classOf, placeIndex, resolvePlace, withPlaces, GONE_MIN, BIG_SALVO, TYPES_FROM, PROPELLANTS, NEW_FROM } from './where.mjs';
+import {
+  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, verdictTotals, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, CARD_BEFORE,
+} from './signs.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
 export const DATA_BASE = 'https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/';
@@ -30,7 +33,7 @@ const $ = (id) => document.getElementById(id);
 const nf = (n) => (n == null ? '—' : Math.round(n).toLocaleString('ja-JP'));
 const pad = (n) => String(n).padStart(2, '0');
 
-const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null };
+const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), signs: null, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null };
 const TODAY = todayJst();
 let map;
 
@@ -42,14 +45,17 @@ async function getJson(url) {
 
 async function main() {
   const names = ['launches', 'events', 'stats', 'status', 'specs'];
-  const [data, land, sites, places] = await Promise.all([
+  const [data, land, sites, places, signs] = await Promise.all([
     Promise.all(names.map((n) => getJson(BASE + n + '.json'))),
     getJson('geo/land.json'), getJson('geo/sites.json'),
     // 発射地のまとまりが読めなければ、地点の鍵のまま数える
     getJson(BASE + 'places.json').catch(() => null),
+    // 出来事との突き合わせが読めなければ、BEFORE の節と札の欄を出さない
+    getJson(BASE + 'signs.json').catch(() => null),
   ]);
   [S.L, S.E, S.stats, S.status, S.specs] = data;
   S.places = placeIndex(places);
+  S.signs = readSigns(signs);
   S.L = withPlaces(S.L, S.places).sort((a, b) => (a.id < b.id ? -1 : 1));
   S.sites = Object.fromEntries(sites.sites.map((s) => [s.key, s]));
   S.missiles = Object.fromEntries(S.specs.missiles.map((m) => [m.key, m]));
@@ -255,6 +261,9 @@ function renderCard(l) {
       <div><b>${pk}</b><span>${pkl}</span></div>
       <div><b>${bm}</b><span>方位の中央値</span></div></div>${parts.length ? `<p>${parts.join('')}</p>` : ''}</div>`;
   }
+  // 発射の前 14 日〜当日に掛かる出来事
+  const near = S.signs ? eventsBefore(S.signs, l.date) : [];
+  const nearHtml = near.length ? `<div class="box"><div class="bh">発射の前 ${CARD_BEFORE} 日〜当日にあった出来事</div><ul class="near">${near.map((e) => `<li><span class="num">${esc(spanText(e))}</span> <a href="${esc(e.source_url)}" rel="noopener">${esc(e.name)}</a></li>`).join('')}</ul></div>` : '';
   el.innerHTML = `
     <div class="top-row"><span class="tid">TARGET ${esc(l.id.toUpperCase())}</span>
       <span class="nav"><button type="button" id="c-prev" aria-label="同じ回の前の発" ${idx <= 0 ? 'disabled' : ''}>‹</button>${idx + 1} / ${sibs.length} 発<button type="button" id="c-next" aria-label="同じ回の次の発" ${idx >= sibs.length - 1 ? 'disabled' : ''}>›</button></span></div>
@@ -276,6 +285,7 @@ function renderCard(l) {
     ${src ? `<details class="srcbox"><summary>出典と確度</summary><div class="src">${src}</div></details>` : ''}
     ${prof ? `<div class="box profile"><div class="bh">高度×距離の断面${others.length ? `（薄い線は同じ弾種の ${others.length} 発）` : ''}</div>${prof}</div>` : ''}
     ${habit}
+    ${nearHtml}
     ${mk ? `<div class="links"><a class="pri" href="#specs=${esc(mk)}">弾種の諸元</a></div>` : ''}`;
   const go = (d) => select(S.byId[sibs[idx + d]]);
   if ($('c-prev')) $('c-prev').onclick = () => go(-1);
@@ -309,12 +319,44 @@ function renderTimeline() {
 }
 
 // ---- 傾向と分析 ----
+// 出来事 1 系列の行。開くと、窓・ずらした通りとの比べ・区分ごとの数・出来事の一覧
+function signRow(s, dates) {
+  const doc = S.signs, first = s.periods[0], accompany = s.mode !== 'full';
+  const cell = (p) => {
+    const c = countText(p);
+    const head = accompany ? '' : `${p.ratio == null ? '' : `<b class="r-${esc(p.verdict)}">${ratioText(p.ratio)}</b> `}<span class="vd v-${esc(p.verdict)}">${esc(verdictText(p))}</span>`;
+    return `<span class="sp"><span class="per">${esc(periodLabel(p))}</span>${head ? `<span class="hd">${head}</span>` : ''}<small>伴った ${c.with}</small>${c.hit ? `<small>当たった ${c.hit}</small>` : ''}</span>`;
+  };
+  const cls = CLASSES.filter((c) => s.classes?.[c.key]).map((c) => { const x = s.classes[c.key], t = partText(x.with, x.launch_days); return [`<span class="nb">${esc(c.label)}</span>`, `${t.share ? `<b>${t.share}</b>` : ''}${t.count}`]; });
+  const evs = eventsOf(doc, s, dates);
+  const shifts = s.periods.map((p) => [p, shiftText(p, doc.rule)]).filter(([, t]) => t).map(([p, t]) => `<p class="note">${esc(periodLabel(p))}：${esc(t)}。</p>`).join('');
+  return `<details class="sign"><summary><span class="nm">${esc(s.name)}</span>${s.periods.map(cell).join('')}</summary><div class="body">
+      <p class="note">窓は、${esc(windowText(s))}。${accompany ? '発射を受けて組まれた訓練が混ざるので、当たった数・倍率・判定は出さない。' : ''}</p>${shifts}
+      ${cls.length ? `<h3>区分ごとの、窓に入った発射日（${esc(periodLabel(first))}）</h3>${listTable(['区分', '伴った'], cls)}` : ''}
+      <h3>出来事（${evs.length} 件）</h3>${listTable(['日付', '出来事', '窓の中の発射日'], evs.map((e) => [esc(spanText(e)).split(/(?<=〜)/).map((x) => `<span class="num nb">${x}</span>`).join('<wbr>'), `<a href="${esc(e.source_url)}" rel="noopener">${esc(e.name)}</a>`, e.launches.length ? e.launches.map(dateCell).join('・') : '<span class="muted">無い</span>']))}
+    </div></details>`;
+}
+function signsHtml() {
+  const doc = S.signs;
+  if (!doc) return '';
+  const dates = S.E.map((e) => e.date), first = doc.series[0].periods[0], vt = verdictTotals(doc);
+  return `<section class="sec pk t-before"><div class="sh">BEFORE // 発射の前後にあった出来事</div>
+    ${signLeads(doc).map((x) => `<p class="lead">${esc(x)}</p>`).join('')}
+    <div class="signs">${doc.series.map((s) => signRow(s, dates)).join('')}</div>
+    <p class="note">${esc(first.from)}〜${esc(doc.asof)} の全部の発射日で数え、期間・弾種・発射地・成否の絞り込みは当てない。窓は、演習が始まりの 3 日前〜終わりの 3 日後、ほかは始まりの 3 日前〜終わりの日。「伴った」は、窓に入った発射日の割合。「当たった」は、窓に発射日があった出来事の割合で、キー・リゾルブとフォール・イーグルのように窓の重なる演習は、それぞれ数える。倍率は、窓の中の日に発射があった割合が、窓の外の日の何倍か。</p>
+    <p class="note">判定は、出来事の日付を前後 ${doc.rule.shifts / 2} 日まで 1 日ずつずらした ${doc.rule.shifts} 通りと比べる。伴った発射日が今の数以上になるのが ${doc.rule.limit} 通り以下なら「ふだんより多い」、今の数以下になるのが ${doc.rule.limit} 通り以下なら「ふだんより少ない」、ほかは「差が無い」。${vt.n} の判定のうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${vt.moved}。${esc(missingLine(doc))}</p></section>`;
+}
 const WATCH = [
   '北朝鮮が出す航行警報・衛星打上げの予告の期間',
-  '米韓・日米韓の演習の日程と、それに向けた北朝鮮の声明',
+  { text: '米韓・日米韓の演習の日程と、それに向けた北朝鮮の声明', sign: 'exercise-command' },
   '米軍の弾道ミサイル観測機の日本海への展開の報道',
   '西海・新浦などの試験場の衛星画像の変化',
 ];
+// 見るものの 1 行。突き合わせの数がある行には、その文を添える
+function watchRow(w) {
+  const s = w.sign && S.signs?.series.find((x) => x.key === w.sign);
+  return `<li><span>${esc(w.text ?? w)}${s ? `<small>${esc(signLine(s, { newest: true }))}</small>` : ''}</span></li>`;
+}
 const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
 // 朝・昼・夜と日の出からの差に数える回の名（頭の文・表の小さい字・年ごとの表の見出しで同じ名を使う）
 const TIMED = '時刻の分かる';
@@ -481,13 +523,14 @@ function renderTrends() {
   <section class="sec t-years"><div class="sh">YEARS // 年ごとの発射数</div>
     <div class="ybars" role="img" aria-label="年ごとの発射数">${ys.map((y) => `<span class="${yearClass(y)}" title="${yearLabel(y)}"><span class="c">${y.shots || ''}</span>${yearBar(y, ymax, 64)}<span class="y">${String(y.year).slice(2)}</span></span>`).join('')}</div>
     <p class="note">地図の画面の年ごとの数と同じ数え方（発の数）。弾種・発射地・成否の絞り込みを当て、期間の外の年は薄く描く。${part ? `一部だけ期間に入る ${part.year} 年は、${S.f.d0.slice(5).replace('-', '/')} から後の発だけを濃く描く。` : ''}</p></section>
+  ${signsHtml()}
   <section class="sec t-next"><div class="sh-row"><span class="sh">NEXT LAUNCH // 次の発射の予想</span>
       <span class="muted">前回 ${esc(last.date)} ${esc(v(lastL?.time_jst) || '')} ${esc(lastL ? siteName(lastL) : '')} ／ 経過 ${w.elapsed} 日</span></div>
     <div class="big"><span class="glow-n">${w.from.slice(5)} → ${w.to.slice(5)}</span><span>発射の間隔の中ほど半分（${w.q1}〜${w.q3} 日、${st.days_between_events?.n ?? iv.n} 回の間隔）。中央値なら ${w.mid.slice(5)}</span></div>
     ${windowRuler(w, matchMedia('(max-width: 760px)').matches ? { W: 400, fs: 16 } : { W: 820 })}
     <div class="state">今日は<b>${stateText}</b>。間隔は ${S.years[0]}〜${S.years[1]} 年のすべての回から数える。</div>
     <div class="sh" style="margin-top:14px">WATCH // 見るもの</div>
-    <ul class="watch">${WATCH.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+    <ul class="watch">${WATCH.map(watchRow).join('')}</ul></section>`;
   el.querySelector('.habits')?.addEventListener('click', (e) => {
     const r = e.target.closest('[data-site]'); if (!r) return;
     S.f = { ...S.f, site: r.dataset.site }; syncFilterInputs();

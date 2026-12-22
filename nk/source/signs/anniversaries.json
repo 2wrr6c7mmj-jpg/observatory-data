@@ -1,0 +1,20 @@
+{
+ "source_url": "https://en.wikipedia.org/wiki/Public_holidays_in_North_Korea",
+ "basis": "二次資料（祝日表）。日付は毎年固定。from は行を作り始める年（表の始まりは 2012 年）",
+ "days": [
+  {"series": "anniversary-other", "day": "01-01", "from": 2012, "name": "新年"},
+  {"series": "anniversary-core", "day": "02-08", "from": 2015, "name": "建軍節（朝鮮人民軍創建日）"},
+  {"series": "anniversary-core", "day": "02-16", "from": 2012, "name": "光明星節（金正日の誕生日）"},
+  {"series": "anniversary-core", "day": "04-15", "from": 2012, "name": "太陽節（金日成の誕生日）"},
+  {"series": "anniversary-core", "day": "04-25", "from": 2012, "name": "朝鮮人民革命軍の創建日（旧・建軍節）"},
+  {"series": "anniversary-other", "day": "07-03", "from": 2017, "name": "戦略軍節"},
+  {"series": "anniversary-core", "day": "07-27", "from": 2012, "name": "祖国解放戦争勝利記念日（停戦の日）"},
+  {"series": "anniversary-other", "day": "08-15", "from": 2012, "name": "祖国解放記念日"},
+  {"series": "anniversary-other", "day": "08-25", "from": 2013, "name": "先軍節"},
+  {"series": "anniversary-core", "day": "09-09", "from": 2012, "name": "共和国創建記念日"},
+  {"series": "anniversary-core", "day": "10-10", "from": 2012, "name": "朝鮮労働党創建記念日"},
+  {"series": "anniversary-other", "day": "11-18", "from": 2023, "name": "ミサイル工業節"},
+  {"series": "anniversary-other", "day": "12-24", "from": 2012, "name": "金正淑の誕生日"},
+  {"series": "anniversary-other", "day": "12-27", "from": 2012, "name": "憲法節"}
+ ]
+}

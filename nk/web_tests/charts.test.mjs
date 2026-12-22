@@ -60,3 +60,15 @@ test('積み棒：並びは区分の順、数は幅の足りる区切りだけ�
   const part = stackBars([{ label: '2025', sub: '12/22〜', by: { A: 1, B: 0, C: 0 }, n: 1 }], cats);
   assert.ok(part.includes('<span class="k">2025<small>12/22〜</small></span>') && part.includes('title="2025 12/22〜 甲&lt; 1"'));
 });
+
+test('物差しの字：近い 2 つは離し、離れている物は動かさず、端からはみ出さない', async () => {
+  const { spreadLabels } = await import('../../nksite/js/charts.mjs');
+  assert.deepEqual(spreadLabels([{ x: 50, w: 40 }, { x: 200, w: 40 }], 400), [50, 200]);
+  for (const xs of [[30, 200, 190], [30, 200, 200], [30, 35, 40], [360, 365, 370]]) {
+    const at = spreadLabels(xs.map((x) => ({ x, w: 54 })), 400);
+    const s = [...at].sort((a, b) => a - b);
+    for (let i = 1; i < 3; i++) assert.ok(s[i] - s[i - 1] >= 53.5, `${xs} → ${at}`);
+    assert.ok(s[0] >= 26.9 && s[2] <= 373.1, String(at));
+  }
+  assert.ok(spreadLabels([{ x: 200, w: 54 }, { x: 190, w: 54 }], 400)[0] > spreadLabels([{ x: 200, w: 54 }, { x: 190, w: 54 }], 400)[1], '左右の順は変えない');
+});

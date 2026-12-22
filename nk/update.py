@@ -5,6 +5,7 @@
                                    nk-missile-tests の整理から nk/source/cns.json を作り直す
     python -m nk.update cns-commit 今の cns.json の元のコミットを 1 行で出す（無ければ空行）
     python -m nk.update unknown    組み立ての後の status.json を見て、表に無い鍵を知らせる（あれば終了コード 1）
+    python -m nk.update signs      同じ status.json を見て、signs.json を作れなかった理由を知らせる（あれば終了コード 1）
 
 防衛省の発表（mod）
 - 読みに行くのは、防衛省「北朝鮮のミサイル等関連情報」の一覧（https://www.mod.go.jp/j/surround/northKorea/index.html。
@@ -34,6 +35,10 @@ nk-missile-tests の整理（cns）
 - 整理に、弾種の表（nk/specs.json）・地点の表（nk/sites.json）に無い鍵が来ても、取り込みと公開は止めない
   （その発は弾種不明・発射地なしで載る。nk.build）。公開の後にこのコマンドが鍵ごとに ::error を出し、実行を失敗に
   して人に知らせる。表（nk/specs.json、または nk/sites.json と画面の nksite/geo/sites.json）に足せば、次の回で埋まる。
+
+出来事との突き合わせ（signs）
+- 材料（nk/source/signs/）の形が悪い時も、発射の記録は公開する（signs.json は前のまま。nk.build）。公開の後に
+  このコマンドが理由ごとに ::error を出し、実行を失敗にする。
 標準ライブラリだけで動く（pdf の本文の取り出しだけ、poppler の pdftotext を呼ぶ）。
 """
 from __future__ import annotations
@@ -416,6 +421,23 @@ def run_unknown(status: Path = STATUS) -> int:
     return 1
 
 
+def run_signs(status: Path = STATUS) -> int:
+    """組み立ての出力 status.json の signs_errors を見る。signs.json を作れなかった理由があれば ::error を出して 1、無ければ 0。"""
+    try:
+        errs = json.loads(status.read_text(encoding="utf-8")).get("signs_errors") or []
+    except Exception as e:  # noqa: BLE001 - 理由を注釈に出してから失敗にする
+        note("error", "nk-update signs", f"{status.name} を読めない（{type(e).__name__}: {e}）")
+        return 1
+    if not errs:
+        note("notice", "nk-update signs", "出来事との突き合わせは作り直した")
+        return 0
+    for x in errs[:UNKNOWN_LINES]:
+        note("error", "nk-update signs", f"signs.json は前のまま（nk/source/signs/ を直す）：{x}")
+    if len(errs) > UNKNOWN_LINES:
+        note("error", "nk-update signs", f"ほかに {len(errs) - UNKNOWN_LINES} 件（docs/data/nk/status.json の signs_errors）")
+    return 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m nk.update", description="北朝鮮の発射記録の写し（nk/source/）を新しくする")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -430,6 +452,8 @@ def main(argv=None) -> int:
     k.add_argument("--out", default=str(CNS), help="読む写し（既定 nk/source/cns.json）")
     u = sub.add_parser("unknown", help="組み立ての後の status.json を見て、表に無い鍵を知らせる（あれば終了コード 1）")
     u.add_argument("--status", default=str(STATUS), help="読む status.json（既定 docs/data/nk/status.json）")
+    g = sub.add_parser("signs", help="組み立ての後の status.json を見て、signs.json を作れなかった理由を知らせる（あれば終了コード 1）")
+    g.add_argument("--status", default=str(STATUS), help="読む status.json（既定 docs/data/nk/status.json）")
     a = ap.parse_args(argv)
     if a.cmd == "mod":
         return run_mod(limit=a.limit)
@@ -444,6 +468,8 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "unknown":
         return run_unknown(Path(a.status))
+    if a.cmd == "signs":
+        return run_signs(Path(a.status))
     return 2
 
 
