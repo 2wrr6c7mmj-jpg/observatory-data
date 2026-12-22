@@ -6,7 +6,8 @@ import { parseHash } from '../../nksite/js/route.mjs';
 const read = (p) => readFileSync(new URL('../../nksite/' + p, import.meta.url), 'utf8');
 const html = read('index.html');
 const app = read('js/app.mjs');
-const all = [html, app, read('js/charts.mjs'), read('js/habits.mjs'), read('js/data.mjs'), read('js/stats.mjs'), read('js/route.mjs')].join('\n');
+const all = [html, app, read('js/charts.mjs'), read('js/habits.mjs'), read('js/data.mjs'), read('js/stats.mjs'), read('js/route.mjs'),
+  read('js/sun.mjs'), read('js/rhythm.mjs'), read('js/shift.mjs'), read('js/findings.mjs')].join('\n');
 
 test('古い #check は地図へ送る', () => {
   assert.deepEqual(parseHash('#check'), { view: 'map', redirect: '#map' });
@@ -52,7 +53,7 @@ test('絞り込みは地図の上から開け、年の札・中身の 1 行・�
 
 test('傾向と分析は癖を先に、次の発射の予想を後に置く', () => {
   const t = app.slice(app.indexOf('function renderTrends'));
-  const pos = ['HOUR //', 'WEEKDAY //', 'SALVO //', 'SITES //', 'YEARS //', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
+  const pos = ['NOW //', 'SUNRISE //', 'HOUR //', 'WEEKDAY //', 'MONTH //', 'SALVO //', 'SITES //', 'YEARS //', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
   assert.ok(pos.every((p) => p > 0), String(pos));
   assert.deepEqual([...pos].sort((a, b) => a - b), pos);
   assert.ok(!t.includes('CROSSCHECK'));
@@ -64,8 +65,9 @@ test('画面の文に保身の言い回しと裏方の名前を書かない', ()
 
 test('傾向と分析の数は絞り込みを当てて数える（trendsData に S.f を渡す）', () => {
   const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
-  assert.ok(t.includes('trendsData(S.L, S.E, S.f)'));
-  for (const fn of ['hourStats(', 'siteHabits(', 'salvoGaps(', 'shotsPerEvent(', 'weekdayCounts(', 'eventsFor(']) assert.ok(!t.includes(fn), fn);
+  assert.ok(t.includes('trendsData(S.L, S.E, S.f, TODAY)'));
+  for (const fn of ['hourStats(', 'siteHabits(', 'salvoGaps(', 'shotsPerEvent(', 'weekdayCounts(', 'eventsFor(',
+    'sunOffset(', 'daypartCounts(', 'sunriseBins(', 'clusters(', 'nowAndBefore(', 'yearRows(']) assert.ok(!t.includes(fn), fn);
   assert.ok(!/minEvents:\s*\d/.test(t), '閾値は SITE_MIN_EVENTS だけで決める');
   assert.ok(t.includes('<th>最後の年</th>') && !t.includes('<th>最近</th>'));
 });
@@ -83,4 +85,90 @@ test('上の帯にほかの 3 サイトへのリンクがある', () => {
   for (const u of ['https://notam-watch.pages.dev/', 'https://observatory-watch.pages.dev/', 'https://eastasia-forces.pages.dev/']) {
     assert.match(head, new RegExp(`<a href="${u.replace(/[.\/]/g, '\\$&')}" target="_blank" rel="noopener"`), u);
   }
+});
+
+test('所見と新しい節に、評価の語と保身の言い回しを書かない', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元')) + read('js/findings.mjs');
+  for (const w of ['狙い', 'とみられる', '可能性', '注意', 'とは限ら', 'おそらく']) assert.ok(!t.includes(w), w);
+  assert.ok(t.includes('年ごとに見る') && t.includes('日の出') && t.includes('日没'));
+});
+
+// ---- ここから下は計画の試験に足した分 ----
+test('新しい表は、発射地の表の仕掛け（行を押して絞る・横送りの添え書き）より前に同じ class を置かない', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const sites = t.indexOf('SITES //');
+  for (const c of ['class="habits"', 'class="tscroll"']) {
+    assert.equal(t.split(c).length - 1, 1, c);
+    assert.ok(t.indexOf(c) > sites, c);
+  }
+  assert.ok(t.includes('<table class="cmp"') && t.includes('<details class="yearbox"><summary>年ごとに見る</summary>'));
+});
+
+test('NOW と SUNRISE の見た目：今の分は棒の左端から重ね、狭い幅では 1 列にし、スマホでは表の余白を詰める', () => {
+  const css = read('css/nk.css');
+  assert.match(css, /\.hbars \.b\.now i \{ position: absolute; left: 0;[^}]*width: calc\(100% \* var\(--p\)\);[^}]*background: var\(--pink\);/);
+  const mid = css.slice(css.indexOf('@media (max-width: 1180px)'), css.indexOf('@media (max-width: 1300px)'));
+  assert.match(mid, /\.t-top \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  const mob = css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mob, /table\.cmp th, table\.cmp td \{ padding: 8px 6px; \}/);
+  assert.match(mob, /\.yearbox summary \{ min-height: 44px; \}/);
+  // 日の出の行は札の字で示し、棒の差し色は今の分だけに使う
+  assert.match(css, /\.t-sun \.hbars li\.hot \.b:not\(\.now\) \{ background: var\(--cyan\);/);
+  assert.match(css, /\.hbars li \.b\.now \{ position: relative; opacity: 1;/);
+  assert.ok(css.indexOf('.hbars li .b.now {') > css.indexOf('.hbars li.hot .b {'), '今の分を重ねる棒の地は、差し色の行の決まりより後に書く');
+});
+
+test('0 回の範囲では、曜日の行も「数える範囲に 0 回しかない。」と書く', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const week = t.slice(t.indexOf('WEEKDAY //'), t.indexOf('MONTH //'));
+  assert.match(week, /<p class="lead">\$\{EV\.length \? `[^`]*最多は[^`]*` : esc\(fewLine\(0\)\)\}<\/p>/);
+});
+
+test('SUNRISE の注：期間で絞っているときは、どの行が絞り込みに追わないかを行の書き出しで示す', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const sun = t.slice(t.indexOf('SUNRISE //'), t.indexOf('HOUR //'));
+  assert.ok(sun.includes('periodOn ? `「直近 ${NOW_MONTHS} か月は…」の行は期間の絞り込みを当てない。` : \'\''));
+  assert.ok(!t.includes('上の 1 行'), '「上の 1 行」は、すぐ上の今日の日の出の行と取り違える');
+});
+
+test('年ごとの表：時刻の分かる回が無い年の印は、画面と見た目の両方にある', () => {
+  const css = read('css/nk.css');
+  assert.ok(app.includes(' class="nt"') && css.includes('table.cmp.years tr.nt td:nth-child(n+4)'));
+  assert.ok(app.includes(' class="zero"') && css.includes('table.cmp.years tr.zero td'));
+});
+
+// ---- ここから下は審査の後の直しで足した分 ----
+test('NOW と SUNRISE の頭の文は、母数の名（時刻の分かる）を渡して組み、表の小さい字も同じ名にする', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const calls = t.match(/compareLine\(\{[^;]*\}\);/g) || [];
+  assert.equal(calls.length, 2);
+  for (const c of calls) assert.ok(c.includes('scope: TIMED'), c.slice(0, 60));
+  assert.ok(app.includes("const TIMED = '時刻の分かる';"));
+  assert.ok(t.includes('<small>${TIMED}回 ${r.parts.n}</small>') && t.includes('<th scope="col">${TIMED}回</th>'));
+  assert.ok(!t.includes('時刻の分かる回'), '名は 1 か所の定数から作る');
+});
+
+test('朝・昼・夜の欄と束の行は、文を findings で組み、画面は印を付けるだけにする', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  assert.ok(t.includes('partText(') && t.includes('bundleText(T.clusters)'));
+  assert.ok(!t.includes('/${p.n}') && !t.includes('cl.max') && !t.includes('toFixed('), '文の組み立てを画面に残さない');
+  assert.ok(t.includes('7 日以内に続いた発射日は無い'));
+});
+
+test('NOW の注：座標の無い回も朝・昼・夜に数えないことと、発の数え方を言い切る', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const now = t.slice(t.indexOf('NOW //'), t.indexOf('SUNRISE //'));
+  assert.ok(now.includes('回の 1 発目の時刻で数え、時刻の記載が無い回・推定の時刻の回・発射地の座標が無い回は朝・昼・夜に数えない。'));
+  assert.ok(now.includes('発の数は、発ごとの記録がある発だけで、記録の無い回の発は入らない。'));
+  assert.ok(now.includes('期間の絞り込みは当てない。'));
+});
+
+test('棒の今の分は、色だけでなく数字でも読める（値の後ろに差し色の小さい数字）', () => {
+  const css = read('css/nk.css');
+  assert.match(css, /\.hbars \.nw \{[^}]*font-size: 11px;[^}]*color: var\(--pink2\);/);
+  // 数字 2 つ分の場所を棒の右に空ける（日の出からの差の棒だけ。行ごとに棒の縮尺を変えない）
+  assert.match(css, /\.t-sun \.hbars \.b \{ width: calc\(\(100% - 64px\) \* var\(--w\)\); \}/);
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const sun = t.slice(t.indexOf('SUNRISE //'), t.indexOf('HOUR //'));
+  assert.ok(sun.includes('棒の差し色と、値の後ろの差し色の数字は、直近 ${NOW_MONTHS} か月の分。'));
 });
