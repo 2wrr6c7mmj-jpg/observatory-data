@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { readSigns, signLine, signLeads, verdictText, countText, shiftText, launchesIn, eventsOf, eventsBefore, spanText, missingLine, windowText } from '../../nksite/js/signs.mjs';
+
+const P = (from, o = {}) => ({ from, launch_days: 143, with: 24, events: 20, hit: 11, window_days: 423, ratio: 1.7, shift_ge: 17, shift_le: 352, verdict: 'more', ...o });
+const S = (key, name, window, periods, mode = 'full') => ({ key, name, window, mode, periods, classes: {} });
+const none = (r) => ({ ratio: r, verdict: 'none', shift_ge: 150, shift_le: 250 });
+const EX = S('exercise-command', '米韓の大きな指揮所演習', [3, 3], [P('2016-01-01'), P('2022-01-01', none(1.09))]);
+const ANN = S('anniversary-core', '主な記念日', [3, 0], [P('2016-01-01', none(0.62)), P('2022-01-01', none(0.55))]);
+const PAR = S('politics-parade', '閲兵式', [3, 0], [P('2016-01-01', none(0.5)), P('2022-01-01', none(0.62))]);
+const ev = (series, start, end = start) => ({ series, start, end, name: `${series} ${start}`, source_url: 'https://example.org/' });
+const doc = (series, events = [], missing = []) => ({ asof: '2026-12-10', from: ['2016-01-01', '2022-01-01'], rule: { shifts: 364, limit: 18, min_events: 5 }, series, events, missing });
+
+test('形が違えば null（節も欄も出さない）', () => {
+  for (const bad of [null, undefined, {}, [], { asof: 'x', series: [], events: [] }, { asof: 'x', series: [{ key: 'a' }], events: [] }, { asof: 'x', series: [EX] }]) assert.equal(readSigns(bad), null);
+  assert.equal(readSigns(doc([EX])).series.length, 1);
+});
+
+test('頭の文：差の出た系列は 1 つずつ、どの期間も差の無い系列はまとめる', () => {
+  assert.deepEqual(signLeads(doc([EX, ANN, PAR])), [
+    '米韓の大きな指揮所演習の前後は、ふだんの 1.7 倍で、ふだんより多い（2016 年〜）。2022 年〜は 1.1 倍で差が無い。',
+    '主な記念日、閲兵式の前は、どの期間も差が無い。',
+  ]);
+  const less = S('a', '甲', [3, 0], [P('2016-01-01', { ratio: 0.3, verdict: 'less' }), P('2022-01-01', { ratio: null, verdict: 'few', events: 3 })]);
+  assert.equal(signLine(less), '甲の前は、ふだんの 0.3 倍で、ふだんより少ない（2016 年〜）。2022 年〜は出来事が 3 で足りない。');
+  const few = S('a', '甲', [3, 0], [P('2016-01-01', { ratio: null, verdict: 'few', events: 3 })]);
+  assert.equal(signLine(few), '甲の前は、出来事が 3 で足りない（2016 年〜）。');
+  // 伴った数だけの系列は、頭の文に入れない
+  assert.deepEqual(signLeads(doc([S('exercise-trilateral', '日米韓の訓練', [3, 3], [P('2016-01-01', { ratio: null, verdict: null, hit: null })], 'accompany')])), []);
+});
+
+test('期間の数と、ずらした通りの文', () => {
+  assert.deepEqual(countText(P('2016-01-01')), { with: '17%（24/143）', hit: '55%（11/20）' });
+  assert.deepEqual(countText(P('2016-01-01', { hit: null, launch_days: 4, with: 1 })), { with: '1/4', hit: '' });
+  assert.equal(shiftText(P('2016-01-01'), { shifts: 364 }), '伴った発射日は 24 日。日付をずらした 364 通りのうち、24 日以上は 17 通り、24 日以下は 352 通り');
+  assert.equal(shiftText(P('2016-01-01', { shift_ge: null }), { shifts: 364 }), '');
+  assert.equal(verdictText({ verdict: null }), '');
+  assert.equal(windowText(EX), '出来事の始まりの 3 日前から、終わりの 3 日後まで');
+  assert.equal(windowText(ANN), '出来事の始まりの 3 日前から、終わりの日まで');
+});
+
+test('窓の中の発射日：両端を含み、期間で切り、同じ日は 1 つ', () => {
+  const e = ev('x', '2016-01-02', '2016-01-05');
+  assert.deepEqual(launchesIn(e, [3, 3], ['2016-01-08', '2016-01-09', '2015-12-31', '2016-01-08', '2016-01-01'], '2016-01-01', '2026-12-10'), ['2016-01-01', '2016-01-08']);
+  const d = doc([ANN], [ev('anniversary-core', '2015-12-31'), ev('anniversary-core', '2016-02-16'), ev('anniversary-core', '2026-10-10'), ev('politics-parade', '2026-10-10')]);
+  assert.deepEqual(eventsOf(d, ANN, ['2026-10-07', '2026-10-06']).map((x) => [x.start, x.launches]), [['2026-10-10', ['2026-10-07']], ['2016-02-16', []]]);
+});
+
+test('札：前 14 日〜当日に掛かる出来事を始まりの順に。表が始まる前の発射には出さない', () => {
+  const d = doc([EX], [ev('a', '2022-03-20'), ev('b', '2022-03-06'), ev('c', '2022-03-05'), ev('d', '2022-02-01', '2022-03-06'), ev('e', '2022-03-21')]);
+  assert.deepEqual(eventsBefore(d, '2022-03-20').map((e) => e.series), ['d', 'b', 'a']);
+  assert.deepEqual(eventsBefore(doc([EX], [ev('a', '2015-12-30')]), '2015-12-31'), []);
+  assert.deepEqual(eventsBefore(null, '2022-03-20'), []);
+  assert.deepEqual([spanText(ev('a', '2022-03-20')), spanText(ev('a', '2022-03-20', '2022-04-02')), spanText(ev('a', '2022-12-26', '2023-01-02'))], ['2022-03-20', '2022-03-20〜04-02', '2022-12-26〜2023-01-02']);
+});
+
+test('数えていない出来事の数', () => {
+  assert.equal(missingLine(doc([EX, ANN], [], [{ series: 'exercise-command' }, { series: 'exercise-command' }])), '日付がそろわず数えていない出来事が 2 件ある（米韓の大きな指揮所演習 2）。');
+  assert.equal(missingLine(doc([EX])), '');
+});
+
+test('実データ：画面で数え直した窓の中の発射日が、signs.json の数と合う', () => {
+  const rd = (f) => JSON.parse(readFileSync(new URL('../../docs/data/nk/' + f, import.meta.url)));
+  const d = readSigns(rd('signs.json')), dates = rd('events.json').map((e) => e.date);
+  assert.ok(d);
+  for (const s of d.series) {
+    const xs = eventsOf(d, s, dates.filter((x) => x <= d.asof)), p = s.periods[0];
+    assert.equal(xs.length, p.events, s.key);
+    if (p.hit != null) assert.equal(xs.filter((e) => e.launches.length).length, p.hit, s.key);
+    assert.equal(new Set(xs.flatMap((e) => e.launches)).size, p.with, s.key);
+  }
+});

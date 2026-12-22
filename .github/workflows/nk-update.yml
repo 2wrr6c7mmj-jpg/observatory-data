@@ -42,7 +42,7 @@ jobs:
       - name: Tests (the NK record only)
         # Actions のログ本文は外から読めないので、落ちた試験の名前を注釈に出す
         run: |
-          python -m unittest tests.test_nk_schema tests.test_nk_mod_parse tests.test_nk_collect tests.test_nk_build tests.test_nk_specs tests.test_nk_sites tests.test_nk_update 2> "$RUNNER_TEMP/err.log" && exit 0
+          python -m unittest tests.test_nk_schema tests.test_nk_mod_parse tests.test_nk_collect tests.test_nk_build tests.test_nk_specs tests.test_nk_sites tests.test_nk_update tests.test_nk_signs 2> "$RUNNER_TEMP/err.log" && exit 0
           cat "$RUNNER_TEMP/err.log"
           { grep -E '^(FAIL|ERROR): ' "$RUNNER_TEMP/err.log" | head -12; tail -n 1 "$RUNNER_TEMP/err.log"; } | tr '\n' ' ' | head -c 1500 | sed 's/^/::error title=nk-update tests::/'
           echo
@@ -107,7 +107,7 @@ jobs:
           # rebase onto main; a failed rebase is aborted and tried again (tools/push_retry.sh)
           bash tools/push_retry.sh --tries 3 --title nk-update
       - name: What a person has to look at (after publishing)
-        # 公開の後に置く：記録は公開し、その後で人に知らせる物があれば実行を失敗にする（表に無い鍵・壊れた整理・
+        # 公開の後に置く：記録は公開し、その後で人に知らせる物があれば実行を失敗にする（表に無い鍵・形の悪い出来事の表・壊れた整理・
         # 一覧にあるのに読めなかった発表のリンク）
         env:
           CNS: ${{ steps.cns.outcome }}
@@ -115,6 +115,7 @@ jobs:
         run: |
           code=0
           python -m nk.update unknown || code=1
+          python -m nk.update signs || code=1
           if [ "$CNS" = failure ]; then
             echo "::error title=nk-update cns::整理の取り直しが失敗した（理由は整理の段の注釈）。整理は今の写しのまま、防衛省の分は公開した"
             code=1

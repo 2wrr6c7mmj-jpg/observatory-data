@@ -111,7 +111,7 @@ nodes:
     writes: [nk/source/, docs/data/nk/]
     code: [nk/**]
     gate: [tests.test_nk_build, tests.test_nk_collect, tests.test_nk_mod_parse, tests.test_nk_schema,
-           tests.test_nk_sites, tests.test_nk_specs, tests.test_nk_update]
+           tests.test_nk_sites, tests.test_nk_specs, tests.test_nk_update, tests.test_nk_signs]
     note: 北朝鮮の発射記録の取り込み。防衛省の一覧を 1 回読み、まだ無い発表だけを取る。nk-missile-tests は先頭のコミットを 1 回見て、変わった時だけ取り直す。表に無い鍵が来た回は、公開の後に失敗で知らせる。止めるときはリポジトリの変数 NK_UPDATE を off にする。
     monitor:
       health: {label: 北朝鮮の発射記録の取り込み, event: [workflow_dispatch, schedule], sources: [], heartbeat_h: {warn: 6, alert: 30}}

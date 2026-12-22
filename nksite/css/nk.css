@@ -274,6 +274,24 @@ table.cmp.list td:first-child, table.cmp.list th:first-child { padding-left: 0; 
 .stack .sg { width: calc((100% - 48px) * var(--w)); min-width: 2px; height: 18px; line-height: 18px; text-align: center; font-family: var(--mono); font-size: 11px; color: #000; overflow: hidden; flex-shrink: 0; }
 .stack .n { font-family: var(--mono); font-size: 12px; color: #b9d3d7; margin-left: 4px; }
 
+/* 発射の前後にあった出来事 */
+.signs { margin-top: 12px; border-top: 1px solid var(--line2); }
+.sign { border-bottom: 1px solid var(--line); }
+.sign summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, 1fr)); gap: 4px 20px; padding: 10px 0; min-height: 44px; }
+.sign summary::-webkit-details-marker { display: none; }
+.sign summary:hover { background: #071c22; }
+.sign .nm { color: var(--pink3); font-size: 13px; font-weight: 600; }
+.sign .nm::before { content: "▸"; display: inline-block; width: 1.2em; color: var(--cyan); }
+.sign[open] .nm::before { content: "▾"; }
+.sign .sp { display: flex; flex-direction: column; font-size: 13px; min-width: 0; }
+.sign .per, .sign small { font-size: 11px; color: var(--muted); }
+.sign b { color: #fff; font-family: var(--mono); font-weight: 500; }
+.sign .vd { white-space: nowrap; }
+.sign .v-more, .sign .v-less { color: var(--yellow); }
+.sign .body { padding: 0 0 16px 1.2em; }
+.near { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.watch small { display: block; font-size: 11px; color: var(--muted); }
+
 .note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
 
 /* 諸元 */
@@ -399,6 +417,9 @@ table.cmp.list td:first-child, table.cmp.list th:first-child { padding-left: 0; 
   table.cmp.years th, table.cmp.years td { padding: 6px 8px; }
   .yearbox summary { min-height: 44px; }
   .t-swap { grid-template-columns: minmax(0, 1fr); }
+  .sign summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sign .nm { grid-column: 1 / -1; font-size: 14px; }
+  .sign .body { padding-left: 0; }
   /* 発射地の表は、1 か所ずつの札にして縦に並べる（欄の名は data-l から） */
   table.habits, table.habits tbody { display: block; min-width: 0; }
   table.habits thead { display: none; }

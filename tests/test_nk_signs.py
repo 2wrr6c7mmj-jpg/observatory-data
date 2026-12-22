@@ -1,0 +1,166 @@
+"""出来事との突き合わせ（nk/signs.py）。手で数えた小さな例だけで確かめる（取り込みの前段で回るので、本物の材料は見ない）。"""
+import contextlib
+import copy
+import io
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from nk import build as B
+from nk import signs as SG
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = "https://example.org/a"
+
+
+def n(day):
+    return SG._day(day)
+
+
+def spans(*xs):
+    return [(n(a), n(b)) for a, b in xs]
+
+
+def source():
+    """どの系列にも 1 件ずつある、形の正しい材料。"""
+    row = lambda s, a, b: {"series": s, "start": a, "end": b, "name": s, "source_url": URL, "basis": "例"}   # noqa: E731
+    return {
+        "anniversaries": {"source_url": URL, "days": [{"series": "anniversary-core", "day": "02-16", "from": 2015, "name": "甲"},
+                                                      {"series": "anniversary-other", "day": "12-27", "from": 2023, "name": "乙"}]},
+        "rows": [row("exercise-command", "2023-03-13", "2023-03-23"), row("politics-party", "2022-12-26", "2022-12-31"),
+                 row("politics-assembly", "2023-01-17", "2023-01-18"), row("politics-parade", "2023-02-08", "2023-02-08"),
+                 row("exercise-trilateral", "2023-02-22", "2023-02-22")],
+        "missing": [{"series": "exercise-command", "year": 2022, "name": "丙", "status": "date-incomplete", "start_known": "2022-04-18",
+                     "end_known": None, "reason": "終わりが無い", "source_url": URL},
+                    {"series": "exercise-command", "year": 2018, "name": "丁", "status": "cancelled", "start_known": None,
+                     "end_known": None, "reason": "取りやめ", "source_url": URL}],
+    }
+
+
+class TestCount(unittest.TestCase):
+    # 期間は 2016-01-01〜2016-01-31 の 31 日。窓は 3 日前〜3 日後
+    DAYS = {n(d) for d in ("2016-01-02", "2016-01-10", "2016-01-12", "2016-01-25", "2016-01-31", "2015-12-31")}
+    FIVE = (("2015-12-28", "2015-12-30"),    # 窓 12-25〜01-02 → 期間の中は 01-01〜01-02（2 日。01-02 の発射）
+            ("2016-01-09", "2016-01-10"),    # 窓 01-06〜01-13（8 日。01-10・01-12）
+            ("2016-01-12", "2016-01-12"),    # 窓 01-09〜01-15（前の窓と重なり、足すのは 14・15 の 2 日。01-10・01-12）
+            ("2016-01-20", "2016-01-20"),    # 窓 01-17〜01-23（7 日。発射なし）
+            ("2016-02-03", "2016-02-05"),    # 窓 01-31〜02-08 → 01-31 の 1 日（01-31 の発射）
+            ("2016-02-10", "2016-02-10"))    # 窓は期間に掛からない
+
+    def test_overlap_and_edges(self):
+        p = SG.period(spans(*self.FIVE), (3, 3), "full", self.DAYS, "2016-01-01", "2016-01-31")
+        # 発射日 5 のうち 4 が窓の中。窓の日は 2+8+2+7+1＝20、窓の外は 11 日で発射 1。(4/20)÷(1/11)＝2.2
+        self.assertEqual((p["launch_days"], p["with"], p["events"], p["hit"], p["window_days"], p["ratio"]), (5, 4, 5, 4, 20, 2.2))
+
+    def test_shifts(self):
+        # 発射 1 日・出来事 5 つ（窓は当日だけ）。ずらして発射日に重なるのは 1〜5 日の 5 通り、今は重ならない
+        p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (10, 11, 12, 13, 14)]), (0, 0), "full", {n("2016-06-15")},
+                      "2016-01-01", "2016-12-31")
+        self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (0, 364, 359, 0.0, "none"))
+        # 今重なる時：ほかに重なるのは −3・−2・−1・+1 日の 4 通り
+        p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (14, 15, 16, 17, 18)]), (0, 0), "full", {n("2016-06-15")},
+                      "2016-01-01", "2016-12-31")
+        self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (1, 4, 364, None, "more"))
+
+    def test_verdict_at_the_limit(self):
+        self.assertEqual([SG.verdict(18, 364), SG.verdict(19, 364), SG.verdict(364, 18), SG.verdict(364, 19)], ["more", "none", "less", "none"])
+
+    def test_too_few_events(self):
+        p = SG.period(spans(*self.FIVE[:4]), (3, 3), "full", self.DAYS, "2016-01-01", "2016-01-31")
+        self.assertEqual((p["events"], p["with"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
+                         (4, 3, 3, None, None, None, "few"))
+
+    def test_accompany_gives_only_the_count(self):
+        p = SG.period(spans(*self.FIVE), (3, 3), "accompany", self.DAYS, "2016-01-01", "2016-01-31")
+        self.assertEqual((p["with"], p["events"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
+                         (4, 5, None, None, None, None, None))
+
+    def test_document(self):
+        days = ["2022-12-28", "2022-12-28", "2023-02-14", "2023-02-20", "2023-05-01"]          # 同じ日の 2 回は 1 日
+        d = SG.count(source(), days, {"SRBM": {"2022-12-28", "2023-02-14"}, "_none": {"2023-05-01"}, "SLV": {"2012-04-13"}})
+        self.assertEqual((d["asof"], d["from"]), ("2023-05-01", ["2016-01-01", "2022-01-01"]))
+        by = {s["key"]: s for s in d["series"]}
+        self.assertEqual([s["key"] for s in d["series"]], [s["key"] for s in SG.SERIES])
+        core = by["anniversary-core"]["periods"]
+        self.assertEqual([(p["launch_days"], p["with"], p["events"], p["verdict"]) for p in core], [(4, 1, 8, "more"), (4, 1, 2, "few")])
+        # 窓は 4 日なので、4 つの発射日のどれかに重なる通りは 4×4＝16、うち 1 つはずらさない今
+        self.assertEqual(core[0]["shift_ge"], 15)
+        self.assertEqual(by["politics-party"]["periods"][0]["with"], 1)
+        self.assertEqual(by["exercise-trilateral"]["periods"][0]["with"], 1)
+        # 期間の中に発射日の無い区分（2012 年の SLV）は出さない
+        self.assertEqual(by["anniversary-core"]["classes"], {"SRBM": {"with": 1, "launch_days": 2}, "_none": {"with": 0, "launch_days": 1}})
+        # 出来事は asof まで。毎年の日は始まりの年から
+        self.assertEqual([r["start"] for r in d["events"] if r["series"] == "anniversary-core"][:1], ["2016-02-16"])
+        self.assertFalse([r for r in d["events"] if r["start"] > d["asof"]])
+        self.assertEqual([r["name"] for r in d["missing"]], ["丙"])                              # 取りやめは入れない
+        # 発射が増えなければ、何度作っても同じ
+        self.assertEqual(SG.count(source(), days[::-1], {"SRBM": {"2022-12-28", "2023-02-14"}, "_none": {"2023-05-01"}}), d)
+
+    def test_yearly_rows(self):
+        rows = [r["start"] for r in SG.rows_until(source(), 2024) if r["series"] == "anniversary-other"]
+        self.assertEqual(rows, ["2023-12-27", "2024-12-27"])
+
+
+class TestSource(unittest.TestCase):
+    def test_sample_passes(self):
+        self.assertEqual(SG.check(source()), [])
+
+    def test_bad_shapes(self):
+        def bad(change, part):
+            s = copy.deepcopy(source())
+            change(s)
+            errs = SG.check(s)
+            self.assertTrue(any(part in e for e in errs), (part, errs))
+        bad(lambda s: s["rows"][0].update(start="2023-02-30"), "実在する日")
+        bad(lambda s: s["rows"][0].update(end="2023-03-01"), "end より後")
+        bad(lambda s: s["rows"][0].update(source_url="ftp://a/b"), "source_url")
+        bad(lambda s: s["rows"][0].update(source_url="javascript:alert(1)"), "source_url")
+        bad(lambda s: s["rows"][0].update(series="zz"), "系列が表に無い")
+        bad(lambda s: s["rows"][0].update(name=" "), "name")
+        bad(lambda s: s["rows"].append(dict(s["rows"][0], name="別の名")), "2 度")
+        bad(lambda s: s["rows"].pop(0), "exercise-command：出来事が 1 つも無い")
+        bad(lambda s: s["anniversaries"]["days"][0].update(day="02-29"), "MM-DD")
+        bad(lambda s: s["anniversaries"]["days"][0].update({"from": "2015"}), "from")
+        bad(lambda s: s["anniversaries"]["days"].append(dict(s["anniversaries"]["days"][0])), "2 度")
+        bad(lambda s: s["missing"][0].update(status="maybe"), "status")
+        bad(lambda s: s["missing"][0].update(start_known="4/18"), "start_known")
+
+
+class TestBuildKeepsGoing(unittest.TestCase):
+    """材料が壊れていても発射の記録は公開し、signs.json は前のまま、理由を status.json に残す。"""
+
+    def build(self, broken):
+        with tempfile.TemporaryDirectory() as d:
+            src, out = Path(d) / "source", Path(d) / "out"
+            src.mkdir()
+            out.mkdir()
+            for f in ("releases.jsonl", "cns.json", "mod_types.json"):
+                shutil.copy(ROOT / "nk" / "source" / f, src / f)
+            s = source()
+            (src / "signs").mkdir()
+            for f, doc in (("anniversaries.json", s["anniversaries"]), ("exercises.json", {"rows": s["rows"][:1] + s["rows"][4:]}),
+                           ("politics.json", {"rows": s["rows"][1:4]}), ("missing.json", {"rows": s["missing"]})):
+                (src / "signs" / f).write_text(json.dumps(doc), encoding="utf-8")
+            (out / "signs.json").write_text("前のまま", encoding="utf-8")
+            broken(src / "signs")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(B.main(src=src, out=out), 0)
+            self.assertTrue((out / "launches.json").is_file())
+            return (out / "signs.json").read_text(encoding="utf-8"), json.loads((out / "status.json").read_text(encoding="utf-8"))["signs_errors"]
+
+    def test_good(self):
+        text, errs = self.build(lambda p: None)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(json.loads(text)["series"]), len(SG.SERIES))
+
+    def test_broken_missing_and_wrong(self):
+        for change in (lambda p: (p / "missing.json").unlink(), lambda p: (p / "politics.json").write_text("{", encoding="utf-8"),
+                       lambda p: (p / "exercises.json").write_text('{"rows": [1]}', encoding="utf-8"), shutil.rmtree):
+            text, errs = self.build(change)
+            self.assertEqual((text, len(errs)), ("前のまま", 1), errs)
+
+
+if __name__ == "__main__":
+    unittest.main()

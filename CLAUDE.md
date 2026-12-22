@@ -38,8 +38,9 @@
 - 取り込みは `nk-update.yml`。時計（`tools/site_clock.sh`）が 1 時間ごとに起動し、cron は予備（10:41・18:41・02:41 JST）。流れ：`python -m nk.update mod`（防衛省の新しい発表だけ → `nk/source/releases.jsonl`）→ `python -m nk.update cns`（nk-missile-tests の先頭のコミットが変わった時だけ → `nk/source/cns.json`）→ `python -m nk.build`（`docs/data/nk/`）→ 公開。
 - 前段の門は `tests.test_nk_*` だけ。この試験に、取り込みで変わる中身への完全一致や、`cns.json` の鍵が表にあることの確かめを書かない。
 - 「nk-update unknown key」の失敗は、公開が済んだ後の知らせ。弾種の鍵は `nk/specs.json`、地点の鍵は `nk/sites.json` と `nksite/geo/sites.json` に足す。次の回で埋まる。
+- 出来事との突き合わせ（`nk/signs.py` → `docs/data/nk/signs.json`）の材料は `nk/source/signs/`。演習・党の会議・最高人民会議・閲兵式が終わったら、始まりと終わりの日がそろった物を行に足し、そろわない物は `missing.json` に書く。窓・期間・判定の決まりは結果を見て動かさない。材料の確かめは `tests/test_nk_signs_source.py`（取り込みの前段には入れない）。
 - 止めるときはリポジトリの変数 `NK_UPDATE` を `off` にする。
-- 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・欄が変わった・行か値が 8 割未満に減った（防衛省の分は公開済み）、`nk-update unread`＝一覧に見出しの形が読めない発表がある（公開済み。同じく `nk/mod_collect.py`）。どれも今の写しは変わらない。
+- 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・欄が変わった・行か値が 8 割未満に減った（防衛省の分は公開済み）、`nk-update unread`＝一覧に見出しの形が読めない発表がある（公開済み。同じく `nk/mod_collect.py`）、`nk-update signs`＝出来事の表の形が悪い（公開済み。`signs.json` だけ前のまま）。どれも今の写しは変わらない。
 
 ## 見積もり（`estimates/`）
 - 艦の群ごとに 1 件、`estimates/items/<id>.json` を第 2 版（`schema: 2`）で書く。欄と判定の規則は `docs/data/estimates/meta.json`。形は `python -m estimates.judge check --base origin/main` が確かめる。

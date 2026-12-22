@@ -48,6 +48,32 @@ class TestListUrls(unittest.TestCase):
         self.assertEqual(C.list_release_urls("<p>なし</p>", BASE), [])
 
 
+class TestEditionOrder(unittest.TestCase):
+    """ページの英字が発表の順に付かない日は、発表の時刻の順に版をまとめる（2026-04-08 は b が続報、c が初報）。"""
+
+    def merged(self, *eds):
+        from nk.mod_parse import parse_release
+        out = []
+        for name, published, label, text in eds:
+            r = parse_release(f"<html><body><h1>北朝鮮のミサイル等関連情報（{label}）</h1><p>令和８年４月８日</p><p>{text}</p></body></html>",
+                              BASE + f"2026/04/08{name}.html")
+            r.update(url=BASE + f"2026/04/08{name}.html", published_jst=published, edition=label, event_date="2026-04-08")
+            out.append(r)
+        return C.merge_editions(out)[0]
+
+    LATER = "北朝鮮は、本日、少なくとも１発の弾道ミサイルを発射しました。"
+    FIRST = "北朝鮮から弾道ミサイルの可能性があるものが発射されました。"
+
+    def test_by_published_time_when_every_edition_has_it(self):
+        e = self.merged(("b", "2026-04-08T16:00", "続報", self.LATER), ("c", "2026-04-08T14:23", "初報", self.FIRST))
+        self.assertEqual((e["shots"], e["min_shots"], e["shots_text"]), (1, 1, "少なくとも1発"))
+        self.assertEqual([x["edition"] for x in e["editions"]], ["初報", "続報"])
+
+    def test_by_page_name_when_a_time_is_missing(self):
+        e = self.merged(("b", None, "続報", self.LATER), ("c", "2026-04-08T14:23", "初報", self.FIRST))
+        self.assertEqual([x["edition"] for x in e["editions"]], ["続報", "初報"])
+
+
 class TestMerge(unittest.TestCase):
     def check_valid(self, events):
         for ev in events:

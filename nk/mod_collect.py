@@ -218,7 +218,7 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
     """
     seen: set[str] = set()
     by_day: dict[str, list[dict]] = {}
-    # 版の順はページの名前の順（日付の道とその日の英字。発表の時刻の載らない版も同じ順に並ぶ）
+    # まずページの名前の順（日付の道とその日の英字）に並べる。発表の時刻の載らない版のある日は、この順のまま
     for r in sorted(parsed, key=lambda r: edition_order(r["url"])):
         day = _event_day(r)
         if r["url"] in seen or not day:
@@ -228,7 +228,10 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
 
     events = []
     for day in sorted(by_day):
+        # ページの英字は発表の順に付かないことがある（2026-04-08 は b が続報、c が初報）。その日の版の時刻が全部あれば、時刻の順
         eds = by_day[day]
+        if all(ed.get("published_jst") for ed in eds):
+            eds = sorted(eds, key=lambda ed: ed["published_jst"])
         eid = f"{day}-a"
         timed: dict[tuple[str, str, int], tuple[dict, list[dict]]] = {}
         untimed: list[tuple[dict, dict]] = []

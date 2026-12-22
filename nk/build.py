@@ -17,6 +17,8 @@
 - stats.json：癖の集計（母数つき）
 - status.json：件数と範囲、表に無い鍵（unknown_keys）
 - specs.json：諸元の表（公開用）
+- signs.json：発射の前後にあった出来事との突き合わせ（nk.signs）。材料（nk/source/signs/）の形が悪い時は書かず、
+  理由を status.json の signs_errors に残す（ほかのファイルは作り直す）
 - places.json：近い地点（5 km 以内）を 1 つにまとめた発射地。数える時に使う
 
 決まり（所有者の決定、2026-12-16）：
@@ -46,6 +48,7 @@ from pathlib import Path
 
 from nk.mod_collect import ORG as MOD_ORG, merge_editions
 from nk.mod_parse import parse_release
+from nk import signs as SG
 from nk import specs as SP
 from nk.schema import validate_event, validate_launch
 
@@ -602,6 +605,21 @@ def unknown_text(unknown_keys: dict) -> str:
     return "・".join(parts)
 
 
+def signs(src: Path, events: list[dict], launches: list[dict]) -> tuple[dict | None, list[str]]:
+    """signs.json の中身と、作れなかった理由。材料が悪くても例外を出さない（発射の記録の公開を止めない）。"""
+    try:
+        source = SG.load(src / "signs")
+        day = {e["id"]: e["date"] for e in events}
+        classes = collections.defaultdict(set)
+        for r in launches:
+            classes[r["missile"]["class"] or "_none"].add(day[r["event"]])
+        return SG.count(source, list(day.values()), classes), []
+    except SG.BadSource as e:
+        return None, e.errors
+    except Exception as e:  # noqa: BLE001 - 出来事の数えの失敗で、発射の記録の公開を止めない
+        return None, [f"{type(e).__name__}: {e}"]
+
+
 def main(src: Path | None = None, out: Path | None = None) -> int:
     """公開データを作り直す。src（写しの置き場）と out（出力先）は試験用で、省けば nk/source と docs/data/nk。
     cns.json に弾種の表・地点の表に無い鍵があっても止まらない（その発は弾種不明・発射地なしで載り、
@@ -630,6 +648,9 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
     write("stats.json", stats(data["events"], data["launches"]))
     write("specs.json", SP.public(spec_doc, images))
     write("places.json", {"places": data["places"]})
+    sign_doc, sign_errs = signs(src, data["events"], data["launches"])
+    if sign_doc:
+        write("signs.json", sign_doc)
     st = collections.Counter(x["status"] for x in data["crosscheck"])
     write("status.json", {
         "events": len(data["events"]), "launches": len(data["launches"]),
@@ -648,11 +669,14 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
         },
         "unknown_keys": data["unknown_keys"],
         "mod_types_unmatched": data["mod_types_unmatched"],
+        "signs_errors": sign_errs,
     })
     print(f"回 {len(data['events'])}・発 {len(data['launches'])}・突き合わせ {dict(st)}")
     said = unknown_text(data["unknown_keys"])
     if said:
         print(f"表に無い鍵：{said}")
+    if sign_errs:
+        print(f"signs.json は前のまま：{sign_errs[0]}")
     return 0
 
 

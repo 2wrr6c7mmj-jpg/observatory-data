@@ -1,0 +1,33 @@
+"""出来事の表（nk/source/signs/）の本物の材料。取り込みの前段には入れない（材料の誤りで発射の取り込みを止めない）。"""
+import json
+import unittest
+from pathlib import Path
+
+from nk import signs as SG
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TestRealSource(unittest.TestCase):
+    def test_shape(self):
+        SG.load(ROOT / "nk" / "source" / "signs")         # 形が悪ければ BadSource に理由が全部載る
+
+    def test_fixed_days(self):
+        rows = SG.rows_until(SG.load(ROOT / "nk" / "source" / "signs"), 2026)
+        have = {(r["series"], r["start"]) for r in rows}
+        self.assertLessEqual({("anniversary-core", "2012-04-15"), ("anniversary-core", "2015-02-08"), ("anniversary-core", "2026-10-10")}, have)
+        self.assertNotIn(("anniversary-core", "2014-02-08"), have)
+        self.assertNotIn(("anniversary-other", "2022-11-18"), have)
+
+    def test_published(self):
+        d = json.loads((ROOT / "docs" / "data" / "nk" / "signs.json").read_text(encoding="utf-8"))
+        self.assertEqual([s["key"] for s in d["series"]], [s["key"] for s in SG.SERIES])
+        for s in d["series"]:
+            for p in s["periods"]:
+                self.assertLessEqual(p["with"], min(p["launch_days"], p["window_days"]), s["key"])
+                if p["verdict"] not in (None, "few"):
+                    self.assertGreaterEqual(p["shift_ge"] + p["shift_le"], SG.SHIFT * 2, s["key"])
+
+
+if __name__ == "__main__":
+    unittest.main()
