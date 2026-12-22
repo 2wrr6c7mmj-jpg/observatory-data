@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22T10:50:40Z",
+ "generated_utc": "2026-12-22T12:50:15Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -41,6 +41,49 @@
    },
    "notice_state": "matched",
    "notices": [
+    {
+     "key": "maritime:琼航警287/2026",
+     "id": "琼航警287/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-24T14:00:00Z",
+     "end_utc": "2026-12-24T15:00:00Z",
+     "slot_start_utc": "2026-12-24T14:00:00Z",
+     "slot_end_utc": "2026-12-24T15:00:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "also": [
+      "HN279/2026"
+     ],
+     "place": "track",
+     "polygons": [
+      [
+       [
+        18.4483,
+        111.0348
+       ],
+       [
+        18.8818,
+        111.6373
+       ],
+       [
+        18.3287,
+        112.1228
+       ],
+       [
+        17.8757,
+        111.4983
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "琼航警287/26，南海，12月24日2200时至2300时，在18-26.90N/111-02.09E、18-52.91N/111-38.24E、18-19.72N/112-07.37E和17-52.54N/111-29.90E 诸点连线水域范围内有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/d9f4881a6f1d4905972c8fa49104b845.html",
+     "location": "南海"
+    },
     {
      "key": "aviation:A6577/26",
      "id": "A6577/26",
