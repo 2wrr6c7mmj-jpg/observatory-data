@@ -3,7 +3,8 @@ name: Collect NK launches
 # 防衛省「北朝鮮のミサイル等関連情報」の一覧（https://www.mod.go.jp/j/surround/northKorea/index.html。1 月 1〜14 日は前年の
 # 一覧も）を 1 回読み、まだ無い発表のページだけを取って nk/source/releases.jsonl に足す。robots.txt を確かめ、ボット対策の
 # ページが出たら止める。発射地・方位・弾種の元の整理（https://github.com/nagix/nk-missile-tests、Apache License 2.0）は、
-# 先頭のコミットを 1 回見て、変わった時だけ取り直して nk/source/cns.json を作り直す（壊れた元・行の大きな減りでは今の写しを残す）。
+# 先頭のコミットを 1 回見て、変わった時だけ取り直して nk/source/cns.json を作り直す（壊れた元・行や値の大きな減りでは今の写しを残し、
+# 防衛省の分は公開してから実行を失敗にする）。
 # その後 docs/data/nk を作り直し、nk/source と docs/data/nk だけを公開する（ほかの収集とは書き込み先が別）。
 # 整理に、弾種の表（nk/specs.json）・地点の表（nk/sites.json）に無い鍵が来ても公開は止めない。その発は弾種不明・発射地なしで
 # 載り、公開の後の最後の段が失敗で知らせる。表（nk/specs.json、または nk/sites.json と nksite/geo/sites.json）に足せば、次の回で埋まる。
@@ -47,9 +48,13 @@ jobs:
           echo
           exit 1
       - name: New releases of the Ministry of Defense
+        id: mod
         # 結果も失敗の理由も、このコマンドが注釈に出す（::notice・::warning・::error title=nk-update …）
         run: python -m nk.update mod
       - name: The arrangement of the CNS records (nk-missile-tests), when its newest commit has changed
+        id: cns
+        # 整理が壊れている回も、防衛省の新しい発表は公開する。この段の失敗は、公開の後の最後の段が実行の失敗にする
+        continue-on-error: true
         env:
           SRC: https://github.com/nagix/nk-missile-tests
           GIT_TERMINAL_PROMPT: '0'
@@ -101,6 +106,21 @@ jobs:
           git commit -q -m "データ更新: 北朝鮮の発射記録 ($(date -u +%Y-%m-%d))"
           # rebase onto main; a failed rebase is aborted and tried again (tools/push_retry.sh)
           bash tools/push_retry.sh --tries 3 --title nk-update
-      - name: Keys that are not in the tables
-        # 公開の後に置く：表に無い鍵があっても記録は公開し、その後でこの段が鍵ごとに ::error を出して失敗で知らせる
-        run: python -m nk.update unknown
+      - name: What a person has to look at (after publishing)
+        # 公開の後に置く：記録は公開し、その後で人に知らせる物があれば実行を失敗にする（表に無い鍵・壊れた整理・
+        # 一覧にあるのに読めなかった発表のリンク）
+        env:
+          CNS: ${{ steps.cns.outcome }}
+          UNREAD: ${{ steps.mod.outputs.unread }}
+        run: |
+          code=0
+          python -m nk.update unknown || code=1
+          if [ "$CNS" = failure ]; then
+            echo "::error title=nk-update cns::整理の取り直しが失敗した（理由は整理の段の注釈）。整理は今の写しのまま、防衛省の分は公開した"
+            code=1
+          fi
+          if [ "${UNREAD:-0}" != 0 ]; then
+            echo "::error title=nk-update unread::一覧に、見出しの形が読めない発表のリンクが $UNREAD 本ある（nk/mod_collect.py の見出しの形を直す。リンクは取り込みの段の注釈）"
+            code=1
+          fi
+          exit $code

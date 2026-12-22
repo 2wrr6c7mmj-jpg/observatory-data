@@ -34,6 +34,13 @@
 - 艦種の重み（`ship_classes.json`）を見直すときは、版名（例：est-1b-YYYYMM）を付けて別の PR にする。
 - 生データ（npz）は main に入れない。Esri の画像は目で見るだけで、保存・公開しない。
 
+## 北朝鮮の発射記録（`nk/`）
+- 取り込みは `nk-update.yml`。時計（`tools/site_clock.sh`）が 1 時間ごとに起動し、cron は予備（10:41・18:41・02:41 JST）。流れ：`python -m nk.update mod`（防衛省の新しい発表だけ → `nk/source/releases.jsonl`）→ `python -m nk.update cns`（nk-missile-tests の先頭のコミットが変わった時だけ → `nk/source/cns.json`）→ `python -m nk.build`（`docs/data/nk/`）→ 公開。
+- 前段の門は `tests.test_nk_*` だけ。この試験に、取り込みで変わる中身への完全一致や、`cns.json` の鍵が表にあることの確かめを書かない。
+- 「nk-update unknown key」の失敗は、公開が済んだ後の知らせ。弾種の鍵は `nk/specs.json`、地点の鍵は `nk/sites.json` と `nksite/geo/sites.json` に足す。次の回で埋まる。
+- 止めるときはリポジトリの変数 `NK_UPDATE` を `off` にする。
+- 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・欄が変わった・行か値が 8 割未満に減った（防衛省の分は公開済み）、`nk-update unread`＝一覧に見出しの形が読めない発表がある（公開済み。同じく `nk/mod_collect.py`）。どれも今の写しは変わらない。
+
 ## 見積もり（`estimates/`）
 - 艦の群ごとに 1 件、`estimates/items/<id>.json` を第 2 版（`schema: 2`）で書く。欄と判定の規則は `docs/data/estimates/meta.json`。形は `python -m estimates.judge check --base origin/main` が確かめる。
 - 中身は 3 段：最も可能性の高い行動（`likely`）、最も危険な行動（`dangerous`）、見るもの（`indicators`）。

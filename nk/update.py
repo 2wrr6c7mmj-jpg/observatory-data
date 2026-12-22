@@ -13,12 +13,13 @@
   取らない（所有者の決定、2026-12-16）。
 - 取得は nk.probe_fetch.fetch（collectors.polite 経由）。robots.txt を確かめ、同じ名乗りで、要求と要求の間は 5 秒あける。
   robots.txt で拒まれた・確かめられなかった・ボット対策のページが返った時は、その回は 1 行も足さずに止まる（回り込まない）。
-- 一覧は 1 回の実行で 1 回だけ読む。発表は、取り済みの URL に無いものだけを、発射の日・版の古い順に、1 回の実行で
-  LIMIT 本まで取る。残りは次の回。同じ URL は、中身が変わっていても 2 度足さない（防衛省のページは取るたびに
+- 一覧は 1 回の実行で 1 回だけ読む。発表は、取り済みの URL に無いものだけを、1 回の実行で LIMIT 本まで取る。新しい
+  NEWEST_FIRST 本を先に、残りは古い順（取れない古い発表がたまっても、新しい発表に届く）。残りは次の回。403・503 が
+  BLOCKED_RUN 本続いたら、その回は残りを取らない。同じ URL は、中身が変わっていても 2 度足さない（防衛省のページは取るたびに
   計測スクリプトの値が変わり、同じページでも sha256 が変わる）。
 - 足す行の鍵は今ある行と同じ：url・fetched_utc・sha256・format・event_date・published_jst・label・html（pdf は text）。
   今ある行は書き換えない・消さない。
-- 一覧が読めない（200 以外・通信の失敗）、200 で返ったが発表を 1 本も拾えない（その年の取り済みの発表がある、または
+- 一覧が読めない（200 以外・通信の失敗）、題が「北朝鮮のミサイル等…」でない（メンテナンスの案内など）、200 で返ったが発表を 1 本も拾えない（その年の取り済みの発表がある、または
   発表のページへのリンクはある）時は IndexUnreadable。発表 1 本が取れない時は飛ばして続け、次の回に取り直す。
 - pdf の発表は、今ある 9 行と同じ取り出し方（pdf_to_text）で本文を取る。pdftotext が無ければ取らずに飛ばす。
 
@@ -26,7 +27,8 @@ nk-missile-tests の整理（cns）
 - 発射地・方位・弾種の元。https://github.com/nagix/nk-missile-tests（Apache License 2.0）を git で取った写しの data を
   渡す。出典と利用条件は nk/source/NOTICE.md。写すのは数値と名前だけで、説明の文は写さない（nk.cns_import）。
 - 行か元のコミットが今の写しと違う時だけ書く。元が壊れている（ファイルが無い・JSON でない・形が違う・発射記録が
-  持てない値がある）、空、行が今の 8 割未満の時は SourceBroken で、今の写しを変えない。
+  持てない値がある）、空、行が今の 8 割未満、値のある行が今の 8 割未満の欄がある（欄の名前や書き方が変わると、値が
+  黙って消える）時は SourceBroken で、今の写しを変えない。
 
 表に無い鍵（unknown）
 - 整理に、弾種の表（nk/specs.json）・地点の表（nk/sites.json）に無い鍵が来ても、取り込みと公開は止めない
@@ -70,11 +72,15 @@ UNKNOWN_LINES = 8               # 鍵ごとの注釈の数の上限（GitHub は
 KEEP_RATIO = (4, 5)             # 整理の行が今の 8 割未満に減ったら、取り先が壊れたと見て写しを変えない
 LISTS = "https://www.mod.go.jp/j/surround/northKorea/"
 INDEX = LISTS + "index.html"
+NEWEST_FIRST = 4                # そのうち、先に取る新しい発表の数
+BLOCKED_RUN = 3                 # 403・503 がこの数だけ続いたら、その回は残りを取らない
+INDEX_TITLE = "北朝鮮のミサイル等"   # 一覧の題（index.html は「…関連情報」、年別は「…発射事案｜令和7（2025）年」）
 LIMIT = 12                      # 1 回の実行で取る発表の数の上限
 JST = datetime.timezone(datetime.timedelta(hours=9))
 MARK = "北朝鮮"                 # 発表の本文に必ずある語（2026-12-22 に、取り済みの 218 本すべてにあることを確かめた）
 NOTE_MAX = 1500                 # 注釈 1 行の長さの上限
 _YEAR_PAGE = re.compile(r"/(\d{4})\.html$")
+_HEADS = re.compile(r"<(title|h1)\b[^>]*>(.*?)</\1>", re.S | re.I)
 _NEWS_YEAR = re.compile(r"^/j/press/news/(\d{4})/")
 
 
@@ -196,6 +202,8 @@ def fetch_mod(path: Path, today: datetime.date, getter=None, sleep=time.sleep, n
         if resp.status != 200:
             raise IndexUnreadable(f"{url}: HTTP {resp.status}")
         html = resp.body.decode("utf-8", errors="replace")
+        if not any(INDEX_TITLE in re.sub(r"<[^>]+>", "", m.group(2)) for m in _HEADS.finditer(html)):
+            raise IndexUnreadable(f"{url}: 200 で返ったが題が「{INDEX_TITLE}…」でない（一覧でないページ）")
         found = C.list_releases(html, url)
         picked = {r["url"] for r in found}
         odd = [u for u in C.release_links(html, url) if u not in picked and u not in have]
@@ -217,9 +225,10 @@ def fetch_mod(path: Path, today: datetime.date, getter=None, sleep=time.sleep, n
     else:
         extract = pdf or None
     todo = new_releases(listed, have)
-    rows, added, skipped = [], [], []
-    tried = 0
-    for rel in todo:
+    rows, skipped = [], []
+    tried = blocked = 0
+    head = min(NEWEST_FIRST, max(1, limit // 3), len(todo))
+    for rel in todo[len(todo) - head:][::-1] + todo[:len(todo) - head]:
         url = rel["url"]
         if tried >= limit:
             break
@@ -236,9 +245,11 @@ def fetch_mod(path: Path, today: datetime.date, getter=None, sleep=time.sleep, n
             continue
         if resp.status != 200:
             skipped.append({"url": url, "why": f"HTTP {resp.status}"})
-            if resp.status == 429:
+            blocked = blocked + 1 if resp.status in (403, 503) else 0
+            if resp.status == 429 or blocked >= BLOCKED_RUN:
                 break       # 取りすぎと言われたら、この回は残りを取りに行かない
             continue
+        blocked = 0
         if not same_page(url, resp.url):
             skipped.append({"url": url, "why": f"別のページへ送られた（{resp.url}）"})
             continue
@@ -263,20 +274,26 @@ def fetch_mod(path: Path, today: datetime.date, getter=None, sleep=time.sleep, n
                 continue
             rec["html"] = html
         rows.append(rec)
-        added.append(url)
+    order = {r["url"]: i for i, r in enumerate(todo)}
+    rows.sort(key=lambda r: order[r["url"]])          # 写しには古い順に足す
+    skipped.sort(key=lambda s: order[s["url"]])
+    added = [r["url"] for r in rows]
     append_rows(path, rows)
     return {"listed": len(listed), "added": added, "skipped": skipped,
             "left": len(todo) - len(added) - len(skipped), "unread": unread, "pages": pages}
 
 
 # ------------------------------------------------------------------ nk-missile-tests の整理
+# 値のある行の数を今の写しと比べる欄
+KEPT_FIELDS = ("time_jst", "missile", "missile_name", "missile_type", "facility", "bearing_deg", "apogee_km",
+               "range_km", "outcome")
 _COMMIT = re.compile(r"[0-9a-f]{40}")
 
 
 def refresh_cns(data_dir: Path, out: Path, commit: str | None, committed: str | None) -> bool:
     """整理（data_dir）から写し out（cns.json）を作り直す。行か元のコミットが今の写しと違えば書いて True、
     同じなら書かずに False。commit は元のコミット（40 桁）、committed はその日時（ISO 8601）。
-    元が読めない・形が違う・発射記録が持てない値がある・空・行が今の 8 割未満の時は SourceBroken で、out は変えない。"""
+    元が読めない・欄が欠けている・発射記録が持てない値がある・空・行か、値のある行が今の 8 割未満の時は SourceBroken で、out は変えない。"""
     if commit is not None and not (isinstance(commit, str) and _COMMIT.fullmatch(commit)):
         raise ValueError(f"commit は 40 桁の 16 進（{commit!r}）")
     if committed is not None:
@@ -299,6 +316,10 @@ def refresh_cns(data_dir: Path, out: Path, commit: str | None, committed: str | 
         n = len(old["rows"])
         if len(rows) * KEEP_RATIO[1] < n * KEEP_RATIO[0]:
             raise SourceBroken(f"行が {n} から {len(rows)} に減った（今の 8 割未満）")
+        for f in KEPT_FIELDS:
+            was, now = (sum(1 for r in x if r.get(f) is not None) for x in (old["rows"], rows))
+            if now * KEEP_RATIO[1] < was * KEEP_RATIO[0]:
+                raise SourceBroken(f"{f} のある行が {was} から {now} に減った（今の 8 割未満。元の欄の名前か書き方が変わった）")
         if old["rows"] == rows and (old.get("source") or {}).get("commit") == commit:
             return False
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -346,6 +367,10 @@ def run_mod(path: Path = RELEASES, today: datetime.date | None = None, getter=No
     for p in absent:
         msg += f"・{p['url'].rsplit('/', 1)[1]} はまだ無い（HTTP {p['status']}）"
     note("notice", "nk-update", msg)
+    # 公開の後の段（nk-update.yml の最後）が、読めなかったリンクのある回を失敗にする
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"unread={len(got['unread'])}\n")
     for s in got["skipped"]:
         note("warning", "nk-update skipped", f"{s['url']}: {s['why']}（次の回に取り直す）")
     if got["unread"]:
