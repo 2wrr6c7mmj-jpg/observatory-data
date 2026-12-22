@@ -67,10 +67,20 @@ class TestCount(unittest.TestCase):
         p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (10, 11, 12, 13, 14)]), (0, 0), "full", {n("2016-06-15")},
                       "2016-01-01", "2016-12-31")
         self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (0, 364, 359, 0.0, "weak"))
+        self.assertEqual(p["shift_mean"], 0.0)          # 5 ÷ 364
         # 今重なる時：ほかに重なるのは −3・−2・−1・+1 日の 4 通り
         p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (14, 15, 16, 17, 18)]), (0, 0), "full", {n("2016-06-15")},
                       "2016-01-01", "2016-12-31")
         self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (1, 4, 364, None, "more"))
+
+    def test_shift_mean(self):
+        # 窓 5 日×5 つ（つながって 25 日）と、続く 100 日の発射。−182〜182 日の「伴った」を足して 364 で割る
+        days = set(range(n("2016-06-01"), n("2016-06-01") + 100))
+        sp = spans(*[(f"2016-07-{d:02d}", f"2016-07-{d + 4:02d}") for d in (1, 6, 11, 16, 21)])
+        p = SG.period(sp, (0, 0), "full", days, "2016-01-01", "2016-12-31")
+        first = n("2016-07-01")
+        want = sum(len(days & set(range(first + s, first + s + 25))) for s in range(-182, 183) if s) / 364
+        self.assertEqual((p["with"], p["shift_mean"]), (25, round(want, 1)))
 
     def test_verdict_at_the_limit(self):
         self.assertEqual([SG.verdict(18, 364), SG.verdict(19, 364), SG.verdict(364, 18), SG.verdict(364, 19)], ["more", "none", "less", "none"])
@@ -130,12 +140,14 @@ class TestCount(unittest.TestCase):
         self.assertEqual((p["events"], p["with"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
                          (4, 3, 3, None, None, None, "few"))
         self.assertIsNone(p["power"])
+        self.assertIsNone(p["shift_mean"])
 
     def test_accompany_gives_only_the_count(self):
         p = SG.period(spans(*self.FIVE), (3, 3), "accompany", self.DAYS, "2016-01-01", "2016-01-31")
         self.assertEqual((p["with"], p["events"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
                          (4, 5, None, None, None, None, None))
         self.assertIsNone(p["power"])
+        self.assertIsNone(p["shift_mean"])
 
     def test_document(self):
         days = ["2022-12-28", "2022-12-28", "2023-02-14", "2023-02-20", "2023-05-01"]          # 同じ日の 2 回は 1 日

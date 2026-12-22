@@ -18,7 +18,7 @@ import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 import { fewLine, compareLine, monthLine, partText, bundleText, placeLine, classLine, typesLine, modShotsText } from './findings.mjs';
 import { CLASSES, CLASS_LABEL, NO_CLASS, classOf, placeIndex, resolvePlace, withPlaces, GONE_MIN, BIG_SALVO, TYPES_FROM, PROPELLANTS, NEW_FROM } from './where.mjs';
 import {
-  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, totalsText, powerRule, powerText, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, isImagery, imageryLine, eventLabel, CARD_BEFORE,
+  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, totalsText, powerRule, powerText, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, isImagery, imageryLine, eventLabel, imageryUntil, IMAGERY_KIND, CARD_BEFORE,
 } from './signs.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
@@ -328,10 +328,10 @@ function signRow(s, dates) {
     return `<span class="sp"><span class="per">${esc(periodLabel(p))}</span>${head ? `<span class="hd">${head}</span>` : ''}<small>伴った ${c.with}</small>${c.hit ? `<small>当たった ${c.hit}</small>` : ''}</span>`;
   };
   const cls = CLASSES.filter((c) => s.classes?.[c.key]).map((c) => { const x = s.classes[c.key], t = partText(x.with, x.launch_days); return [`<span class="nb">${esc(c.label)}</span>`, `${t.share ? `<b>${t.share}</b>` : ''}${t.count}`]; });
-  const evs = eventsOf(doc, s, dates);
+  const evs = eventsOf(doc, s, dates), until = isImagery(s) ? imageryUntil(doc, TODAY) : '';
   const shifts = s.periods.map((p) => [p, shiftText(p, doc.rule)]).filter(([, t]) => t).map(([p, t]) => `<p class="note">${esc(periodLabel(p))}：${esc([t, powerText(p, doc.rule)].filter(Boolean).join('。'))}。</p>`).join('');
-  return `<details class="sign"><summary><span class="nm">${esc(s.name)}</span>${s.periods.map(cell).join('')}</summary><div class="body">
-      <p class="note">窓は、${esc(windowText(s))}。${accompany ? '発射を受けて組まれた訓練が混ざるので、当たった数・倍率・判定は出さない。' : ''}</p>${isImagery(s) && doc.imagery ? `<p class="note">出典は <a href="${esc(doc.imagery.source_url)}" rel="noopener">${esc(doc.imagery.source_name)}</a>。日付は記事の公開日。${esc(imageryLine(doc))}</p>` : ''}${shifts}
+  return `<details class="sign"><summary><span class="nm">${esc(s.name)}${until ? `<small>${esc(until)}</small>` : ''}</span>${s.periods.map(cell).join('')}</summary><div class="body">
+      <p class="note">窓は、${esc(windowText(s))}。${accompany ? '発射を受けて組まれた訓練が混ざるので、当たった数・倍率・判定は出さない。' : ''}</p>${isImagery(s) && doc.imagery ? `<p class="note">出典は <a href="${esc(doc.imagery.source_url)}" rel="noopener">${esc(doc.imagery.source_name)}</a>。日付は記事の公開日。${esc(imageryLine(doc))}</p><p class="note">${esc(IMAGERY_KIND)}</p>` : ''}${shifts}
       ${cls.length ? `<h3>区分ごとの、窓に入った発射日（${esc(periodLabel(first))}）</h3>${listTable(['区分', '伴った'], cls)}` : ''}
       <h3>出来事（${evs.length} 件）</h3>${listTable(['日付', isImagery(s) ? '場所' : '出来事', '窓の中の発射日'], evs.map((e) => [esc(spanText(e)).split(/(?<=〜)/).map((x) => `<span class="num nb">${x}</span>`).join('<wbr>'), `<a href="${esc(e.source_url)}" rel="noopener">${esc(eventLabel(s, e))}</a>`, e.launches.length ? e.launches.map(dateCell).join('・') : '<span class="muted">無い</span>']))}
     </div></details>`;

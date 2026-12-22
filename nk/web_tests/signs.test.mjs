@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readSigns, signLine, ratioLine, signLeads, verdictTotals, totalsText, powerRule, powerText, verdictText, countText, shiftText, launchesIn, eventsOf, eventsBefore, spanText, missingLine, windowText, periodLabel, imageryLine, eventLabel } from '../../nksite/js/signs.mjs';
+import { readSigns, signLine, ratioLine, signLeads, verdictTotals, totalsText, powerRule, powerText, verdictText, countText, shiftText, launchesIn, eventsOf, eventsBefore, spanText, missingLine, windowText, periodLabel, imageryLine, eventLabel, imageryUntil, exactRatio } from '../../nksite/js/signs.mjs';
 
 const P = (from, o = {}) => ({ from, launch_days: 143, with: 24, events: 20, hit: 11, window_days: 423, ratio: 1.7, shift_ge: 17, shift_le: 352, verdict: 'more', ...o });
 const S = (key, name, window, periods, mode = 'full') => ({ key, name, window, mode, periods, classes: {} });
@@ -67,7 +67,7 @@ test('件数が足りず判断できない（weak）は、「差は見えない�
 });
 
 test('見つかる割合の文。割合の無い古い signs.json では何も足さない', () => {
-  assert.equal(powerRule(RULE), '「差は見えない」のうち、窓の中の発射がふだんの 2 倍だった時に「ふだんより多い」と見つかる割合が 50% に届かない物は、「件数が足りず判断できない」に分ける。');
+  assert.equal(powerRule(RULE), '「差は見えない」のうち、窓の中の発射がふだんの 2 倍だった時に「ふだんより多い」と見つかる割合が 50% に届かない物は、「件数が足りず判断できない」に分ける。この割合は、発射が期間の中に均等に散るとした時の値。');
   assert.equal(powerText(weak(1, 0.29), RULE), 'ふだんの 2 倍だった時に見つかる割合は 29%');
   const old = doc([FLAT, ANN]);
   assert.deepEqual([powerRule(old.rule), powerText(old.series[0].periods[0], old.rule), powerRule({})], ['', '', '']);
@@ -138,6 +138,25 @@ test('系列の表の中では、画像の報告は場所だけを出す', () =>
   assert.equal(eventLabel(EX, { name: 'キー・リゾルブ 2016' }), 'キー・リゾルブ 2016');
 });
 
+test('ずらした通りの平均は、あれば添える（古い signs.json と、出来事の足りない期間では書かない）', () => {
+  assert.equal(shiftText(P('2018-04-23', { with: 21, shift_ge: 83, shift_le: 300, shift_mean: 17 }), { shifts: 364 }),
+    '伴った発射日は 21 日。日付をずらした 364 通りのうち、21 日以上は 83 通り、21 日以下は 300 通りで、日付をずらしても平均 17.0 日は重なる');
+  assert.equal(shiftText(P('2018-04-23', { shift_ge: null, shift_mean: null }), { shifts: 364 }), '');
+});
+
+test('倍率は数から出し直して 1 度だけ丸める：1.953 は 2.0 倍', () => {
+  const p = P('2018-04-23', { launch_days: 113, with: 21, window_days: 330, ratio: 1.95 });
+  assert.ok(Math.abs(exactRatio(p, '2026-12-10') - 1.953) < 0.001);
+  const d = readSigns(doc([S('imagery-change', '甲', [-1, 14], [p])]));
+  assert.match(signLine(d.series[0]), /ふだんの 2\.0 倍/);
+  assert.equal(exactRatio({ ...p, ratio: null }, '2026-12-10'), null);
+});
+
+test('報告がいつまであるか：最後の報告が今の年なら書かない。古い signs.json でも空', () => {
+  const d = { imagery: { last: '2025-10-03' } };
+  assert.deepEqual([imageryUntil(d, '2026-12-23'), imageryUntil(d, '2025-12-31'), imageryUntil({}, '2026-12-23')], ['報告は 2025 年 10 月まで', '', '']);
+});
+
 test('画像の報告の出どころ：最後の報告の日と、その後に報告の無い年を書く。古い signs.json では空', () => {
   const im = (last, checked) => imageryLine({ imagery: { counted: 47, excluded: 15, last, checked } });
   assert.equal(im('2025-10-03', '2026-12-22'), '数えた報告は、変化ありと動きなしを合わせて 47 本で、最後は 2025-10-03。2026 年の報告は無い（2026-12-22 まで）。発射の後を受けた記事と解説・検証の記事の 15 本は数えない。');
@@ -150,6 +169,8 @@ test('実データ：画面で数え直した窓の中の発射日が、signs.js
   const rd = (f) => JSON.parse(readFileSync(new URL('../../docs/data/nk/' + f, import.meta.url)));
   const d = readSigns(rd('signs.json')), dates = rd('events.json').map((e) => e.date);
   assert.ok(d);
+  // 数から出し直した倍率は、signs.json の値（小数 2 桁）と同じ物
+  for (const [i, s] of rd('signs.json').series.entries()) s.periods.forEach((p, j) => p.ratio != null && assert.ok(Math.abs(d.series[i].periods[j].ratio - p.ratio) <= 0.00501, s.key));
   for (const s of d.series) {
     const xs = eventsOf(d, s, dates.filter((x) => x <= d.asof)), p = s.periods[0];
     assert.equal(xs.length, p.events, s.key);

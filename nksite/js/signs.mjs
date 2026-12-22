@@ -1,5 +1,5 @@
 // 発射の前後にあった出来事（signs.json）の読み方と文（画面に依らない純粋な計算）
-import { addDays } from './stats.mjs';
+import { addDays, daysBetween } from './stats.mjs';
 import { partText } from './findings.mjs';
 
 // 札に出す出来事の幅（発射の何日前から当日まで）
@@ -9,7 +9,12 @@ export const CARD_BEFORE = 14;
 export function readSigns(doc) {
   const ok = doc && doc.asof && Array.isArray(doc.series) && doc.series.length && Array.isArray(doc.events)
     && doc.series.every((s) => s.key && s.name && Array.isArray(s.window) && Array.isArray(s.periods) && s.periods.length);
-  return ok ? { missing: [], rule: {}, ...doc } : null;
+  return ok ? { missing: [], rule: {}, ...doc, series: doc.series.map((s) => ({ ...s, periods: s.periods.map((p) => ({ ...p, ratio: exactRatio(p, doc.asof) })) })) } : null;
+}
+// 倍率を数から出し直す。signs.json の ratio は小数 2 桁に丸めてあり、画面でもう一度丸めると 1.953 が 1.9 になる
+export function exactRatio(p, asof) {
+  const rest = daysBetween(p.from, asof) + 1 - p.window_days, away = p.launch_days - p.with;
+  return p.ratio != null && p.window_days > 0 && rest > 0 && away > 0 ? (p.with / p.window_days) / (away / rest) : p.ratio;
 }
 
 // 年の初めから始まる期間は年だけ、途中からの期間は月まで書く
@@ -60,7 +65,7 @@ export function totalsText(doc) {
 }
 // 「差は見えない」と「件数が足りず判断できない」の分け方。割合の無い古い signs.json では空
 export const powerRule = (rule) => (rule.power_min == null ? ''
-  : `「差は見えない」のうち、窓の中の発射がふだんの ${rule.power_factor} 倍だった時に「ふだんより多い」と見つかる割合が ${Math.round(rule.power_min * 100)}% に届かない物は、「件数が足りず判断できない」に分ける。`);
+  : `「差は見えない」のうち、窓の中の発射がふだんの ${rule.power_factor} 倍だった時に「ふだんより多い」と見つかる割合が ${Math.round(rule.power_min * 100)}% に届かない物は、「件数が足りず判断できない」に分ける。この割合は、発射が期間の中に均等に散るとした時の値。`);
 export const powerText = (p, rule) => (p.power == null || rule.power_factor == null ? '' : `ふだんの ${rule.power_factor} 倍だった時に見つかる割合は ${Math.round(p.power * 100)}%`);
 
 // 節の頭の文。「多い」「少ない」の出た系列と出来事の足りない系列は 1 つずつ書き、差の無い系列と、
@@ -89,7 +94,7 @@ export function countText(p) {
 
 // ずらした通りとの比べ
 export const shiftText = (p, rule) => (p.shift_ge == null ? ''
-  : `伴った発射日は ${p.with} 日。日付をずらした ${rule.shifts} 通りのうち、${p.with} 日以上は ${p.shift_ge} 通り、${p.with} 日以下は ${p.shift_le} 通り`);
+  : `伴った発射日は ${p.with} 日。日付をずらした ${rule.shifts} 通りのうち、${p.with} 日以上は ${p.shift_ge} 通り、${p.with} 日以下は ${p.shift_le} 通り${p.shift_mean == null ? '' : `で、日付をずらしても平均 ${p.shift_mean.toFixed(1)} 日は重なる`}`);
 
 // 出来事の窓に入った発射日。dates は発射日の並び、窓は期間（from〜asof）で切る
 export function launchesIn(ev, window, dates, from, asof) {
@@ -115,6 +120,12 @@ export const spanText = (e) => (e.start === e.end ? e.start : `${e.start}〜${e.
 export const isImagery = (s) => s.key.startsWith('imagery-');
 // 系列の表の中では、画像の報告は場所だけを出す（区分は系列の名にある）
 export const eventLabel = (s, e) => (isImagery(s) ? e.name.replace(/の画像の報告：[^：]*$/, '') : e.name);
+// 行の名前の下に出す短い文：最後の報告が今の年より前なら、いつまで報告があるか
+export function imageryUntil(doc, today) {
+  const last = doc.imagery?.last;
+  return last && last.slice(0, 4) < today.slice(0, 4) ? `報告は ${last.slice(0, 4)} 年 ${Number(last.slice(5, 7))} 月まで` : '';
+}
+export const IMAGERY_KIND = '「変化あり」と「動きなし」は、記事の題と結論からこのサイトが付けた区分。「変化あり」には、工事が続いていることの報告も入る。';
 // 画像の報告の出どころの文。最後の報告より後で、記事の一覧を見た日までに報告の無い年も書く。古い signs.json では空
 export function imageryLine(doc) {
   const m = doc.imagery;

@@ -18,11 +18,12 @@
 - 伴った（with）＝窓に入った発射日の数。当たった（hit）＝窓に発射日があった出来事の数。
   倍率（ratio）＝窓の中の日に発射があった割合 ÷ 窓の外の日の割合。
 - 偶然との比べ：出来事の日付を −SHIFT〜+SHIFT 日（0 を除く）ずらして「伴った」を数え直し、今の数以上になる通り（shift_ge）と
-  以下になる通り（shift_le）を数える。LIMIT 通り以下なら「ふだんより多い」（more）・「ふだんより少ない」（less）、
+  以下になる通り（shift_le）を数える。ずらした通りの「伴った」の平均（shift_mean、小数 1 桁）も出す。LIMIT 通り以下なら「ふだんより多い」（more）・「ふだんより少ない」（less）、
   どちらでもなければ「差は見えない」（none）。
 - 見つけられる割合（power）：窓の中の発射が POWER_FACTOR 倍だった時に、上の決まりで more と出る割合（0〜1、小数 2 桁）。
   発射日を期間の各日に、窓の外は p・窓の中は POWER_FACTOR × p（上限 1）で置いた組を POWER_SETS 組作り、組ごとに上の決まりを
-  当てる。p は発射日の数 ÷ 期間の日数。乱数の種は系列と期間で決まり、同じ入力なら同じ値になる。
+  当てる。p は発射日の数 ÷ 期間の日数。
+  発射が期間の中に均等に散るとした時の値になる。乱数の種は系列と期間で決まり、同じ入力なら同じ値になる。
   none で power が POWER_MIN 未満なら「件数が足りず判断できない」（weak）に替える。more・less・few は替えない。
 - 出来事が MIN_EVENTS 未満の期間は、倍率も判定も出さない（few）。
 - mode が accompany の系列は、伴った数だけを出す（発射を受けて組まれた訓練が混ざる）。
@@ -294,7 +295,7 @@ def period(spans: list[tuple[int, int]], window: tuple[int, int], mode: str, day
     wins = windows(spans, window, lo, hi)
     k, n = with_count(wins, inside)
     out = {"from": start, "launch_days": len(inside), "with": k, "events": len(wins), "hit": None, "window_days": n,
-           "ratio": None, "shift_ge": None, "shift_le": None, "power": None, "verdict": None}
+           "ratio": None, "shift_mean": None, "shift_ge": None, "shift_le": None, "power": None, "verdict": None}
     if mode != "full":
         return out
     out["hit"] = sum(any(d in inside for d in r) for r in wins)
@@ -305,6 +306,7 @@ def period(spans: list[tuple[int, int]], window: tuple[int, int], mode: str, day
     if n and rest and away:
         out["ratio"] = round((k / n) / (away / rest), 2)
     moved = [with_count(windows(spans, window, lo, hi, s), inside)[0] for s in range(-SHIFT, SHIFT + 1) if s]
+    out["shift_mean"] = round(sum(moved) / len(moved), 1)
     out["shift_ge"], out["shift_le"] = sum(m >= k for m in moved), sum(m <= k for m in moved)
     out["power"] = power(spans, window, lo, hi, len(inside), f"{seed} {start}")
     out["verdict"] = settle(verdict(out["shift_ge"], out["shift_le"]), out["power"])
