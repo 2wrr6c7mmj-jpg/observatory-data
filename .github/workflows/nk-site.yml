@@ -8,6 +8,11 @@ on:
     branches: [main]
     paths: ['nksite/**', 'nk/web_tests/**', '.github/workflows/nk-site.yml']
   workflow_dispatch:
+    inputs:
+      skip_live:
+        description: 公開中の版を読まずに 1 段で出す（公開中の版が壊れていて組み立てが止まる時だけ。切り替えの間に開いた人の画面は止まることがある）
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -79,12 +84,21 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           LIVE: ${{ steps.project.outputs.created != 'true' && format('https://{0}.pages.dev', env.PAGES_PROJECT) || '' }}
+          SKIP_LIVE: ${{ inputs.skip_live }}
           SETTLE_SECONDS: '120'
+          RETRY_SECONDS: '5 10 20 40'
         run: |
           out="$RUNNER_TEMP/nk-site"
+          if [ "$SKIP_LIVE" = "true" ]; then
+            LIVE=''
+            echo "::notice::公開中の版を読まずに 1 段で出す"
+          fi
           if ! node nk/tools/site_pack.mjs --src nksite --out "$out" ${LIVE:+--live "$LIVE"} > dirs.txt 2> pack.log; then
             cat pack.log
             grep -m 1 '^[A-Za-z]*Error' pack.log | sed 's/^/::error::組み立て：/'
+            if [ -n "$LIVE" ]; then
+              echo "::error::公開中の版を読めない時は、この NK site publish を手動で起動し、skip_live を入れると 1 段で出せる"
+            fi
             exit 1
           fi
           total=$(wc -l < dirs.txt)

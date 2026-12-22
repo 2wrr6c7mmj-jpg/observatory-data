@@ -1,5 +1,6 @@
 // 北朝鮮の発射記録の画面（nksite/）を公開の形に組み立てる（.github/workflows/nk-site.yml が呼ぶ）。
 //   node nk/tools/site_pack.mjs --src nksite --out <空の置き場> [--live https://…]
+//   --live が無ければ 1 段で出す。読み直しの間（秒）は環境変数 RETRY_SECONDS（例：'5 10 20 40'）で変えられる。
 // 出す順に、公開するディレクトリを 1 行ずつ書き出す。
 //
 // 公開が行き渡るまでの間、ブラウザは index.html・js・css を別々の版から受け取る。版が混ざると画面が止まるので、
@@ -12,6 +13,8 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+const WAITS = [5, 10, 20, 40];
 
 function nameOf(src, dir) {
   const h = createHash('sha256');
@@ -51,29 +54,33 @@ export function pack(from, out) {
   return n;
 }
 
-/** 公開中の版を dir に控える。extra は一緒に控えるファイル（公開中の版に無ければ飛ばす） */
-export async function readLive(base, dir, extra = [], get = fetch) {
-  const load = async (p) => {
-    for (let i = 1; ; i++) {
+/**
+ * 公開中の版を dir に控える。extra は一緒に控えるファイル（公開中の版に無ければ飛ばす）。
+ * 前の公開が行き渡る途中では、js の代わりに HTML が返ることがある。waits（秒）の間を置いて読み直し、尽きたら止める。
+ */
+export async function readLive(base, dir, extra = [], { get = fetch, waits = WAITS } = {}) {
+  const load = async (p, check) => {
+    for (let i = 0; ; i++) {
       try {
-        const r = await get(new URL(p, `${base}/`).href, { cache: 'no-store' });
+        const r = await get(new URL(p, `${base}/`).href, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
         if (!r.ok) throw new Error(`公開中の ${p || 'index.html'} が HTTP ${r.status}`);
-        return { body: Buffer.from(await r.arrayBuffer()), html: (r.headers.get('content-type') || '').startsWith('text/html') };
+        const f = { body: Buffer.from(await r.arrayBuffer()), html: (r.headers.get('content-type') || '').startsWith('text/html') };
+        check?.(f);
+        return f;
       } catch (e) {
-        if (i >= 3) throw e;
-        await new Promise((ok) => setTimeout(ok, 2000 * i));
+        if (i >= waits.length) throw e;
+        await new Promise((ok) => setTimeout(ok, waits[i] * 1000));
       }
     }
   };
   const save = (p, body) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), body); };
-  const index = (await load('')).body;
+  const index = (await load('', (f) => refsOf(f.body.toString('utf8')))).body;
   save('index.html', index);
   const { js, css } = refsOf(index.toString('utf8')), seen = [css, js];
   for (let i = 0; i < seen.length; i++) {
-    const f = await load(seen[i]);
-    if (f.html) throw new Error(`公開中の ${seen[i]} が無い`);
-    save(seen[i], f.body);
-    if (i > 0) for (const p of importsOf(f.body.toString('utf8'), seen[i])) if (!seen.includes(p)) seen.push(p);
+    const { body } = await load(seen[i], (f) => { if (f.html) throw new Error(`公開中の ${seen[i]} が無い`); });
+    save(seen[i], body);
+    if (i > 0) for (const p of importsOf(body.toString('utf8'), seen[i])) if (!seen.includes(p)) seen.push(p);
   }
   for (const p of extra) {
     const f = await load(p);
@@ -102,5 +109,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
   const src = opt('--src'), out = opt('--out'), url = opt('--live');
   if (!src || !out) throw new Error('--src と --out が要る');
   const geo = readdirSync(join(src, 'geo')).map((f) => `geo/${f}`);
-  for (const d of stages(src, url ? await readLive(url, join(out, 'live'), geo) : null, out)) console.log(d);
+  const waits = process.env.RETRY_SECONDS ? process.env.RETRY_SECONDS.trim().split(/\s+/).map(Number) : WAITS;
+  for (const d of stages(src, url ? await readLive(url, join(out, 'live'), geo, { waits }) : null, out)) console.log(d);
 }

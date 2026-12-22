@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, appendFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, appendFileSync } from 'node:fs';
+import { execFile, execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +19,7 @@ const serve = (dir) => async (url) => {
   const f = ok ? p : 'index.html';
   return new Response(readFileSync(join(dir, f)), { headers: { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain' } });
 };
-const live = (t, dir) => readLive('https://example.test', join(tmp(t), 'live'), ['geo/land.json', 'geo/sites.json'], serve(dir));
+const live = (t, dir) => readLive('https://example.test', join(tmp(t), 'live'), ['geo/land.json', 'geo/sites.json'], { get: serve(dir), waits: [0, 0] });
 
 // 隣り合う 2 つの公開のどちらの index.html を受け取り、残りをどちらから受け取っても、同じ版のファイルがそろう
 function mixes(a, b) {
@@ -101,4 +102,63 @@ test('記号リンクの先から呼んでも、組み立てて場所を書き�
   const got = execFileSync(process.execPath, [join(d, 'tools/site_pack.mjs'), '--src', join(d, 'nksite'), '--out', join(d, 'o')], { encoding: 'utf8' });
   assert.equal(got, `${join(d, 'o', 'last')}\n`);
   assert.deepEqual(readdirSync(site), before);
+});
+
+test('1 回目に HTML、2 回目に js が返れば通る（前の公開が行き渡る途中）', async (t) => {
+  const n = {}, ok = serve(SRC);
+  const get = (url) => { const p = new URL(url).pathname; n[p] = (n[p] || 0) + 1; return ok(p === '/js/signs.mjs' && n[p] === 1 ? 'https://example.test/none.mjs' : url); };
+  const dir = await readLive('https://example.test', join(tmp(t), 'live'), [], { get, waits: [0] });
+  assert.equal(n['/js/signs.mjs'], 2);
+  assert.equal(text(dir, 'js/signs.mjs'), text(SRC, 'js/signs.mjs'));
+});
+
+// ワークフローの「公開」の段の中身を取り出し、アップロードだけを代役に替えて流す
+function publishStep() {
+  const yml = readFileSync(new URL('../../.github/workflows/nk-site.yml', import.meta.url), 'utf8');
+  const step = yml.slice(yml.indexOf('      - name: 公開\n')), run = step.slice(step.indexOf('        run: |\n') + 15);
+  return run.split('\n').map((l) => l.replace(/^ {10}/, '')).join('\n');
+}
+async function publish(t, dir, env) {
+  const d = tmp(t), get = serve(dir);
+  const s = createServer(async (q, r) => { const f = await get(`http://x${q.url}`); r.writeHead(200, Object.fromEntries(f.headers)); r.end(Buffer.from(await f.arrayBuffer())); });
+  await new Promise((ok) => s.listen(0, '127.0.0.1', ok));
+  t.after(() => s.close());
+  for (const n of ['nk', 'nksite']) symlinkSync(fileURLToPath(new URL(`../../${n}`, import.meta.url)), join(d, n));
+  mkdirSync(join(d, 'bin'));
+  writeFileSync(join(d, 'bin/npx'), '#!/bin/sh\necho "$5" >> uploaded.txt\necho https://abc.example.pages.dev\n');
+  chmodSync(join(d, 'bin/npx'), 0o755);
+  const vars = { ...process.env, PATH: `${join(d, 'bin')}:${process.env.PATH}`, RUNNER_TEMP: d, WRANGLER: 'w', PAGES_PROJECT: 'p',
+    LIVE: `http://127.0.0.1:${s.address().port}`, SKIP_LIVE: '', SETTLE_SECONDS: '0', RETRY_SECONDS: '0', ...env };
+  const { code, out } = await new Promise((ok) => execFile('bash', ['-e', '-c', publishStep()], { cwd: d, env: vars }, (e, o) => ok({ code: e ? e.code : 0, out: o })));
+  const up = existsSync(join(d, 'uploaded.txt')) ? text(d, 'uploaded.txt').trim().split('\n').map((p) => p.split('/').pop()) : [];
+  return { code, out, up };
+}
+
+test('公開の段：公開中の版が壊れていれば止まって出し方を注釈に書き、skip_live なら 1 段で出る', async (t) => {
+  const noJs = copy(t, (d) => rmSync(join(d, 'js/sun.mjs')));
+  const noRef = copy(t, (d) => writeFileSync(join(d, 'index.html'), '<title>error</title>'));
+  for (const dir of [noJs, noRef]) {
+    const a = await publish(t, dir, { SKIP_LIVE: 'false' });
+    assert.equal(a.code, 1);
+    assert.deepEqual(a.up, []);
+    assert.match(a.out, /::error::組み立て：Error: /);
+    assert.match(a.out, /::error::.*skip_live/);
+    const b = await publish(t, dir, { SKIP_LIVE: 'true' });
+    assert.equal(b.code, 0, b.out);
+    assert.deepEqual(b.up, ['last']);
+  }
+});
+
+test('公開の段：公開中の版が読めれば、push の起動（入力なし）で 2 段で出る', async (t) => {
+  const old = copy(t, (d) => appendFileSync(join(d, 'js/app.mjs'), '\n// 前'));
+  const a = await publish(t, old, {});
+  assert.equal(a.code, 0, a.out);
+  assert.deepEqual(a.up, ['first', 'last']);
+});
+
+test('手動の起動の入力は既定で切、値は env で渡し、shell に直に埋め込まない', () => {
+  const yml = readFileSync(new URL('../../.github/workflows/nk-site.yml', import.meta.url), 'utf8');
+  assert.match(yml, /skip_live:\n(?: {8}.*\n)*? {8}default: false\n/);
+  assert.match(yml, /SKIP_LIVE: \$\{\{ inputs\.skip_live \}\}/);
+  assert.ok(!publishStep().includes('${{'));
 });
