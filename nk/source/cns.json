@@ -4,9 +4,7 @@
 "maker": "James Martin Center for Nonproliferation Studies（Nuclear Threat Initiative のために作成）",
 "url": "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/",
 "via": "nk-missile-tests（Apache License 2.0）の整理（日本時間の時刻・方位・日本語の名前）",
-"via_url": "https://github.com/nagix/nk-missile-tests",
-"commit": "b2ecacabf2b8ab1851e3d74dd293cf2f4fd927fa",
-"committed": "2026-12-10T19:30:11+09:00"
+"via_url": "https://github.com/nagix/nk-missile-tests"
 },
 "rows": [
 {
