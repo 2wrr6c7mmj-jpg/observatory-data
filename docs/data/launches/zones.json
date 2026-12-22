@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22T12:50:15Z",
+ "generated_utc": "2026-12-22T14:48:28Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,6 +9,70 @@
  },
  "launch_horizon_days": 7,
  "launches": [
+  {
+   "id": "notice:2026-12-23T05:50Z:unknown:A6669/26",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-23T05:50:00Z",
+   "window_end_utc": "2026-12-23T08:30:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "vehicle_candidates": [],
+   "estimated_window": {
+    "start_utc": "2026-12-23T05:50:00Z",
+    "end_utc": "2026-12-23T08:30:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6669/26",
+     "id": "A6669/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZLHW）",
+     "country": "CN",
+     "start_utc": "2026-12-23T05:50:00Z",
+     "end_utc": "2026-12-23T08:30:00Z",
+     "slot_start_utc": "2026-12-23T05:50:00Z",
+     "slot_end_utc": "2026-12-23T08:30:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        38.0083,
+        95.0422
+       ],
+       [
+        37.9356,
+        93.7103
+       ],
+       [
+        37.7747,
+        93.7244
+       ],
+       [
+        37.8467,
+        95.0422
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6669/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3753N09422E032\r\nA)ZLHW B)2612230550 C)2612230830 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN380030E0950232-N375608E0934237-N374629E0934328-N375048E0950232,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nALL ACFT FLW LOCAL ATC INSTRUCTION.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZLHW"
+    }
+   ]
+  },
   {
    "id": "ll2:113d7d42-1e9d-4431-87a7-ccdf61580f4e",
    "basis": "ll2",
