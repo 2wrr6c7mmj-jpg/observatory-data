@@ -14,7 +14,7 @@
 - events.json：回 1 件に 1 行（nk.schema.validate_event の形）
 - crosscheck.json：防衛省の発表と CNS の記録の突き合わせ（回ごと）
 - stats.json：癖の集計（母数つき）
-- status.json：件数と範囲
+- status.json：件数と範囲、表に無い鍵（unknown_keys）
 - specs.json：諸元の表（公開用）
 
 決まり（所有者の決定、2026-12-16）：
@@ -22,6 +22,11 @@
   CNS の値で補い、出どころを cns にする。
 - 防衛省の発表が手元に無い回（2019 年以前など）は CNS の記録から作り、出典を CNS と明記する。
 - 防衛省と CNS の値が食い違えば、どちらが正しいかは決めず、両方を crosscheck.json に並べる。
+
+表に無い鍵（2026-12-22）：CNS の記録に、弾種の表（nk/specs.json）・地点の表（nk/sites.json）に無い鍵が来ても
+止まらない。その発は弾種不明（missile.key が null）・発射地なし（site の key・座標が null）で載り、鍵と発の数を
+status.json の unknown_keys（{"missiles": {鍵: 発の数}, "sites": {鍵: 発の数}}、鍵の名前順）に書く。表に足せば次の
+組み立てで埋まる。定期の取り込み（nk-update.yml）は、公開の後にこの欄を見て失敗で知らせる。
 """
 from __future__ import annotations
 
@@ -143,12 +148,40 @@ def match_rows(rows: list[dict], cns: list[dict]) -> list[tuple[dict, dict | Non
     return out
 
 
-def fill_from_cns(row: dict, c: dict, sites: dict) -> None:
-    """防衛省の発に無い欄（弾種・発射地点・方位・最高高度・飛距離・成否）だけを CNS で補う（出どころ cns）。"""
+def new_unknown() -> dict:
+    """表に無い鍵を数える入れ物：{"missiles": {鍵: 発の数}, "sites": {鍵: 発の数}}。"""
+    return {"missiles": collections.Counter(), "sites": collections.Counter()}
+
+
+def known_missile(c: dict, known: set | None, unknown: dict | None) -> str | None:
+    """CNS の行の弾種の鍵。弾種の表（nk/specs.json、known）に無い鍵は採らずに数え、None を返す。
+    known が None なら、どの鍵も通す。"""
+    key = c.get("missile") or None
+    if key and known is not None and key not in known:
+        if unknown is not None:
+            unknown["missiles"][key] += 1
+        return None
+    return key
+
+
+def known_site(c: dict, sites: dict, unknown: dict | None) -> dict | None:
+    """CNS の行の発射地点。地点の表（nk/sites.json）に無い鍵は数え、None を返す（その発の発射地は空になる）。"""
+    key = c.get("facility") or None
+    site = sites.get(key or "")
+    if key and site is None and unknown is not None:
+        unknown["sites"][key] += 1
+    return site
+
+
+def fill_from_cns(row: dict, c: dict, sites: dict, known: set | None = None, unknown: dict | None = None) -> None:
+    """防衛省の発に無い欄（弾種・発射地点・方位・最高高度・飛距離・成否）だけを CNS で補う（出どころ cns）。
+    表に無い弾種・地点の鍵は補わず、unknown に数える。"""
     if c.get("missile") and row["missile"]["key"] is None:
-        row["missile"] = {"key": c["missile"], "id_basis": "cns"}
-    site = sites.get(c.get("facility") or "")
-    if site and row["site"]["lat"] is None:
+        key = known_missile(c, known, unknown)
+        if key:
+            row["missile"] = {"key": key, "id_basis": "cns"}
+    site = known_site(c, sites, unknown) if row["site"]["lat"] is None else None
+    if site:
         row["site"].update({"key": site["key"], "lat": site["lat"], "lon": site["lon"], "basis": "cns"})
     if c.get("bearing_deg") is not None and row["bearing_deg"]["v"] is None:
         row["bearing_deg"] = {"v": c["bearing_deg"] % 360, "basis": "cns"}
@@ -236,15 +269,17 @@ def estimate(row: dict, rules: dict) -> str | None:
     return used
 
 
-def cns_row(c: dict, eid: str, seq: int, sites: dict) -> dict:
-    site = sites.get(c.get("facility") or "")
+def cns_row(c: dict, eid: str, seq: int, sites: dict, known: set | None = None, unknown: dict | None = None) -> dict:
+    """CNS の記録から発の行を作る。表に無い弾種・地点の鍵は採らず（弾種不明・発射地なし）、unknown に数える。"""
+    site = known_site(c, sites, unknown)
+    missile = known_missile(c, known, unknown)
     row = {
         "id": f"{eid}-{seq}", "event": eid, "seq": seq, "date": c["date"],
         "time_jst": {"v": c["time_jst"], "basis": "cns" if c["time_jst"] else None},
         "time_text": None,
         "kind": "slv" if c.get("missile_type") == "SLV" else "ballistic",
         "kind_certain": True, "kind_text": c.get("missile_name"),
-        "missile": {"key": c.get("missile"), "id_basis": "cns" if c.get("missile") else None},
+        "missile": {"key": missile, "id_basis": "cns" if missile else None},
         "site": {"key": site["key"] if site else None, "lat": site["lat"] if site else None,
                  "lon": site["lon"] if site else None, "basis": "cns" if site else None,
                  "text": site["name_ja"] if site else None},
@@ -277,6 +312,9 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
     mod_days = [e["date"] for e in mod_events]
     pairs = pair_days(mod_days, sorted(cns_by_day))
     first_mod_day = min(mod_days) if mod_days else "9999"
+    # 弾種の表（specs）を渡された時だけ、表に無い弾種の鍵を落とす。表に無い鍵は止めずに数えて返す
+    known = None if specs is None else {m["key"] for m in specs.get("missiles") or []}
+    unknown = new_unknown()
 
     events, launches, cross = [], [], []
     for e in mod_events:
@@ -285,7 +323,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
         cs = cns_by_day.get(cday, []) if cday else []
         for r, c in match_rows(rows, cs):
             if c:
-                fill_from_cns(r, c, sites)
+                fill_from_cns(r, c, sites, known, unknown)
             add_impact(r)
         e["source"] = "mod"
         events.append(e)
@@ -298,7 +336,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
             continue
         cs = sorted(cns_by_day[day], key=lambda c: (c["time_jst"] or "", c["series"]))
         eid = f"{day}-a"
-        rows = [cns_row(c, eid, i, sites) for i, c in enumerate(cs, start=1)]
+        rows = [cns_row(c, eid, i, sites, known, unknown) for i, c in enumerate(cs, start=1)]
         events.append({"id": eid, "date": day, "shots": len(rows), "min_shots": len(rows), "shots_text": None,
                        "launches": [r["id"] for r in rows],
                        "editions": [{"url": CNS_URL, "edition": None, "published_jst": None}], "source": "cns"})
@@ -319,6 +357,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
     launches.sort(key=lambda r: (r["event"], r["seq"]))
     cross.sort(key=lambda x: x["date"])
     return {"events": events, "launches": launches, "crosscheck": cross, "month_only": month_only,
+            "unknown_keys": {k: dict(sorted(unknown[k].items())) for k in ("missiles", "sites")},
             "range_by_rule": {k: by_rule.get(k, 0) for k in ("missile_median", "spec_flown", "spec_low", "apogee_ratio")},
             "rules": {"range_by_missile": {k: {"median_km": v[0], "n": v[1]} for k, v in rules["range_by_missile"].items()},
                       "range_by_spec": {k: {"km": v[0], "from": v[1]} for k, v in sorted(rules["range_by_spec"].items())},
@@ -395,10 +434,23 @@ def stats(events: list[dict], launches: list[dict]) -> dict:
     }
 
 
-def main() -> int:
+def unknown_text(unknown_keys: dict) -> str:
+    """表に無い鍵を 1 行で言う（「弾種 zz-new（2 発）・地点 zz-site（1 発）」）。無ければ空の文字列。"""
+    parts = []
+    for group, name in (("missiles", "弾種"), ("sites", "地点")):
+        for key, n in (unknown_keys.get(group) or {}).items():
+            parts.append(f"{name} {key}（{n} 発）")
+    return "・".join(parts)
+
+
+def main(src: Path | None = None, out: Path | None = None) -> int:
+    """公開データを作り直す。src（写しの置き場）と out（出力先）は試験用で、省けば nk/source と docs/data/nk。
+    cns.json に弾種の表・地点の表に無い鍵があっても止まらない（その発は弾種不明・発射地なしで載り、
+    鍵と発の数を status.json の unknown_keys に書く）。"""
+    src, out = src or SRC, out or OUT
     spec_doc, images = SP.load(), SP.load_images()
-    errs = [f"nk/specs.json: {x}" for x in SP.validate(spec_doc, images, SP.cns_missile_keys())]
-    data = build(load_releases(), load_cns(), load_sites(), spec_doc)
+    errs = [f"nk/specs.json: {x}" for x in SP.validate(spec_doc, images)]
+    data = build(load_releases(src / "releases.jsonl"), load_cns(src / "cns.json"), load_sites(), spec_doc)
     for e in data["events"]:
         errs += [f"{e['id']}: {x}" for x in validate_event({k: v for k, v in e.items() if k != "source"})]
     for r in data["launches"]:
@@ -407,10 +459,10 @@ def main() -> int:
         for x in errs[:20]:
             print(f"::error title=nk.build::{x}")
         return 1
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
 
     def write(name, obj):
-        (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        (out / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
     write("events.json", data["events"])
     write("launches.json", data["launches"])
@@ -433,8 +485,12 @@ def main() -> int:
             "impact": dict(collections.Counter(r["impact"]["basis"] or "なし" for r in data["launches"])),
             "rules": data["rules"],
         },
+        "unknown_keys": data["unknown_keys"],
     })
     print(f"回 {len(data['events'])}・発 {len(data['launches'])}・突き合わせ {dict(st)}")
+    said = unknown_text(data["unknown_keys"])
+    if said:
+        print(f"表に無い鍵：{said}")
     return 0
 
 

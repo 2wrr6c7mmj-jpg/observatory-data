@@ -1,4 +1,6 @@
 """nk.build（公開データの作り直し）の試験。公開データの中身に完全一致は求めない。"""
+import contextlib
+import io
 import json
 import unittest
 from pathlib import Path
@@ -105,6 +107,129 @@ class TestBuildSmall(unittest.TestCase):
         st = B.stats(self.out["events"], self.out["launches"])
         for key in ("hour_jst", "weekday", "shots_per_event", "days_between_events", "sites"):
             self.assertIn("n", st[key], key)
+
+
+def dec10():
+    """2026-12-10 の発表の写し（初報・落下推定・続報。発は 16:04 と 16:16 の 2 つ）。"""
+    from nk.mod_parse import parse_release
+    fix = ROOT / "tests" / "fixtures" / "nk" / "releases"
+    index = json.loads((fix / "index.json").read_text(encoding="utf-8"))
+    out = []
+    for name, v in index.items():
+        if "2026_12_10" in name:
+            r = parse_release((fix / name).read_text(encoding="utf-8"), v["url"])
+            r["url"] = v["url"]
+            out.append(r)
+    return out
+
+
+def table(*keys):
+    """弾種の表（nk/specs.json）の見本。鍵だけを持つ。"""
+    return {"missiles": [{"key": k} for k in keys], "launchers": []}
+
+
+class TestUnknownKeys(unittest.TestCase):
+    """表に無い弾種・地点の鍵が CNS の記録に来た時：その発は弾種不明・発射地なしで載り、鍵と発の数が残る。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sites = B.load_sites()
+
+    def check_valid(self, out):
+        for e in out["events"]:
+            self.assertEqual(validate_event({k: v for k, v in e.items() if k != "source"}), [], e["id"])
+        for r in out["launches"]:
+            self.assertEqual(validate_launch(r), [], r["id"])
+
+    def test_unknown_missile_key_is_dropped_and_listed(self):
+        # 防衛省の回を補う側（fill_from_cns）
+        cs = [cns("2026-12-10", "16:04", "chunghwa", 72, 70, 560, "zz-new"),
+              cns("2026-12-10", "16:16", "chunghwa", 72, 70, 590, "zz-new", series=2)]
+        out = B.build(dec10(), cs, self.sites, table("kn-25"))
+        self.assertEqual([r["missile"] for r in out["launches"]], [{"key": None, "id_basis": None}] * 2)
+        self.assertEqual(out["unknown_keys"], {"missiles": {"zz-new": 2}, "sites": {}})
+        self.assertEqual([r["site"]["key"] for r in out["launches"]], ["chunghwa", "chunghwa"])  # ほかの欄は補う
+        self.check_valid(out)
+        # CNS だけの回（cns_row）
+        cs = [cns("2016-02-07", "09:31", "sohae", 180, None, None, "zz-new"),
+              cns("2016-02-07", "09:40", "sohae", 180, None, None, "zz-new", series=2)]
+        out = B.build([], cs, self.sites, table("kn-25"))
+        self.assertEqual([r["missile"] for r in out["launches"]], [{"key": None, "id_basis": None}] * 2)
+        self.assertEqual(out["unknown_keys"], {"missiles": {"zz-new": 2}, "sites": {}})
+        self.check_valid(out)
+
+    def test_unknown_missile_key_is_kept_out_of_the_estimate_rules(self):
+        cs = [cns(f"2016-02-0{d}", "09:31", "sohae", 180, 100, 500, "zz-new") for d in (1, 3, 5)]
+        self.assertIn("zz-new", B.build([], cs, self.sites)["rules"]["range_by_missile"])  # 表を渡さなければ通す
+        out = B.build([], cs, self.sites, table("kn-25"))
+        self.assertNotIn("zz-new", out["rules"]["range_by_missile"])
+        self.assertEqual(out["unknown_keys"]["missiles"], {"zz-new": 3})
+
+    def test_unknown_site_key_is_listed(self):
+        # CNS だけの回
+        out = B.build([], [cns("2016-02-07", "09:31", "zz-site", 180, None, None, "kn-25")], self.sites, table("kn-25"))
+        site = out["launches"][0]["site"]
+        self.assertEqual((site["key"], site["lat"], site["lon"], site["basis"]), (None, None, None, None))
+        self.assertEqual(out["unknown_keys"], {"missiles": {}, "sites": {"zz-site": 1}})
+        self.assertEqual(out["launches"][0]["missile"], {"key": "kn-25", "id_basis": "cns"})
+        self.check_valid(out)
+        # 防衛省の回を補う側：発射地は発表の言い回しだけが残る
+        cs = [cns("2026-12-10", "16:04", "zz-site", 72, 70, 560, "kn-25"),
+              cns("2026-12-10", "16:16", "chunghwa", 72, 70, 590, "kn-25", series=2)]
+        out = B.build(dec10(), cs, self.sites, table("kn-25"))
+        first, second = out["launches"]
+        self.assertEqual((first["site"]["key"], first["site"]["lat"], first["site"]["lon"], first["site"]["basis"]),
+                         (None, None, None, None))
+        self.assertEqual(second["site"]["key"], "chunghwa")
+        self.assertEqual(out["unknown_keys"], {"missiles": {}, "sites": {"zz-site": 1}})
+        self.check_valid(out)
+
+    def test_keys_are_listed_in_name_order(self):
+        cs = [cns("2016-02-07", "09:31", "zz-site", 180, None, None, "zz-b"),
+              cns("2016-02-08", "09:31", "aa-site", 180, None, None, "zz-a"),
+              cns("2016-02-09", "09:31", "zz-site", 180, None, None, "zz-b")]
+        out = B.build([], cs, self.sites, table("kn-25"))
+        self.assertEqual(list(out["unknown_keys"]["missiles"].items()), [("zz-a", 1), ("zz-b", 2)])
+        self.assertEqual(list(out["unknown_keys"]["sites"].items()), [("aa-site", 1), ("zz-site", 2)])
+
+    def test_no_unknown_keys(self):
+        cs = [cns("2026-12-10", "16:04", "chunghwa", 72, 70, 560, "kn-25"),
+              cns("2026-12-10", "16:16", "chunghwa", 72, 70, 590, series=2),
+              cns("2016-02-07", "09:31", "sohae", 180, None, None, "unha-3"),
+              cns("2016-02-08", "09:31", None, 180, None, None, None)]
+        out = B.build(dec10(), cs, self.sites, table("kn-25", "unha-3"))
+        self.assertEqual(out["unknown_keys"], {"missiles": {}, "sites": {}})
+        # 表を渡さない呼び方では、弾種の鍵をすべて通す
+        out = B.build([], [cns("2016-02-07", "09:31", "sohae", 180, None, None, "zz-new")], self.sites)
+        self.assertEqual(out["launches"][0]["missile"], {"key": "zz-new", "id_basis": "cns"})
+        self.assertEqual(out["unknown_keys"], {"missiles": {}, "sites": {}})
+
+    def test_status_carries_unknown_keys(self):
+        """表に無い鍵のある写しでも main は止まらず、status.json に鍵と発の数を書く（一時の出力先で）。"""
+        import tempfile
+        fix = ROOT / "tests" / "fixtures" / "nk" / "releases"
+        index = json.loads((fix / "index.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            src, out = Path(d) / "source", Path(d) / "out"
+            src.mkdir()
+            lines = [json.dumps({"url": v["url"], "fetched_utc": v["fetched_utc"], "sha256": v["sha256"],
+                                 "format": "html", "event_date": "2026-12-10", "published_jst": None, "label": None,
+                                 "html": (fix / name).read_text(encoding="utf-8")}, ensure_ascii=False)
+                     for name, v in index.items() if "2026_12_10" in name]
+            (src / "releases.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            rows = [cns("2026-12-10", "16:04", "chunghwa", 72, 70, 560, "zz-new"),
+                    cns("2026-12-10", "16:16", "zz-site", 72, 70, 590, "zz-new", series=2),
+                    cns("2016-02-07", "09:31", "sohae", 180, None, None, "unha-3")]
+            (src / "cns.json").write_text(json.dumps({"source": {}, "rows": rows}, ensure_ascii=False), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                self.assertEqual(B.main(src=src, out=out), 0)
+            self.assertIn("回 2・発 3", said.getvalue())
+            self.assertIn("表に無い鍵：弾種 zz-new（2 発）・地点 zz-site（1 発）", said.getvalue())
+            st = json.loads((out / "status.json").read_text(encoding="utf-8"))
+            self.assertEqual(st["unknown_keys"], {"missiles": {"zz-new": 2}, "sites": {"zz-site": 1}})
+            self.assertEqual(st["launches"], 3)
+            launches = json.loads((out / "launches.json").read_text(encoding="utf-8"))
+            self.assertEqual([r["missile"]["key"] for r in launches], ["unha-3", None, None])
 
 
 class TestPublished(unittest.TestCase):

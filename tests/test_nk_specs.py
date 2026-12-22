@@ -150,7 +150,11 @@ class TestRepoTable(unittest.TestCase):
     """リポジトリの表の形（中身の数には完全一致を求めない）。"""
 
     def test_table_is_valid(self):
-        self.assertEqual(SP.validate(SP.load(), SP.load_images(), SP.cns_missile_keys(), SP.IMG_DIR), [])
+        # cns.json の弾種の鍵とは照らさない。cns.json は定期の取り込みが書き換えるので、表に無い鍵が来た日に
+        # この試験（取り込みの前段の門）が落ちると、取り込みと公開が止まる。表に無い鍵は組み立てが
+        # docs/data/nk/status.json の unknown_keys に出し、取り込みの実行が公開の後に失敗で知らせる。
+        # 手元で照らすのは python -m nk.specs。
+        self.assertEqual(SP.validate(SP.load(), SP.load_images(), None, SP.IMG_DIR), [])
 
     def test_image_files(self):
         """画像は幅 960px 以下・合計 30 MB 以内で、記録の無いファイルを置かない。"""
