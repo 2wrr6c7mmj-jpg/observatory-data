@@ -7,24 +7,28 @@
 - missing.json：日付がそろわず数えに入れていない出来事と、取りやめ・未開催
 
     load(dir)                       -> 材料（形が悪ければ BadSource）
-    count(source, days, classes)    -> docs/data/nk/signs.json の中身
+    count(source, days, classes, before) -> docs/data/nk/signs2.json の中身
 
-決まり（2026-12-22 に決めた。結果を見て動かさない。動かす時は版を分け、前の結果を残す）：
+決まり（第 2 版。2026-12-23 に、実際の発射日に当てる前に決めた。結果を見て動かさない。動かす時は版を分け、前の結果を残す。
+第 1 版の最後の結果は docs/data/nk/signs.json にあり、もう作り直さない）：
 - 数えるのは発射日（回の日付。同じ日の回は 1 日）。期間は PERIODS の始まりの日〜記録の最後の発射日（asof）。
   系列に from があれば、1 つ目の期間はその日から（材料がその日より前に無い系列。発射の側も同じ期間だけ）。
 - 窓は、始まりの before 日前〜終わりの after 日後。before が −1 なら始まりの翌日から（画像の報告は、公開の日の
   記事と発射の前後が決まらないので、翌日〜14 日後）。同じ系列の窓が重なる日は 1 日。期間の外へ出る分は切り、
   窓が期間に 1 日も掛からない出来事は数えない。
 - 伴った（with）＝窓に入った発射日の数。当たった（hit）＝窓に発射日があった出来事の数。
-  倍率（ratio）＝窓の中の日に発射があった割合 ÷ 窓の外の日の割合。
-- 偶然との比べ：出来事の日付を −SHIFT〜+SHIFT 日（0 を除く）ずらして「伴った」を数え直し、今の数以上になる通り（shift_ge）と
-  以下になる通り（shift_le）を数える。ずらした通りの「伴った」の平均（shift_mean、小数 1 桁）も出す。LIMIT 通り以下なら「ふだんより多い」（more）・「ふだんより少ない」（less）、
-  どちらでもなければ「差は見えない」（none）。
-- 見つけられる割合（power）：窓の中の発射が POWER_FACTOR 倍だった時に、上の決まりで more と出る割合（0〜1、小数 2 桁）。
-  発射日を期間の各日に、窓の外は p・窓の中は POWER_FACTOR × p（上限 1）で置いた組を POWER_SETS 組作り、組ごとに上の決まりを
-  当てる。p は発射日の数 ÷ 期間の日数。
-  発射が期間の中に均等に散るとした時の値になる。乱数の種は系列と期間で決まり、同じ入力なら同じ値になる。
-  none で power が POWER_MIN 未満なら「件数が足りず判断できない」（weak）に替える。more・less・few は替えない。
+- 束（clusters）：期間の中の発射日を、隣まで GAP 日以内でつないだ物。形を変えずに束ごとに −MOVE〜+MOVE 日の各日へ
+  同じ確率で動かし（期間の外へ出る動かし方は除く）、窓に入る日数の分布を畳み込みで正確に出す。乱数は使わない。
+- ふだん（moved_mean）＝その分布の平均。倍率（ratio）＝伴った ÷ ふだん。
+- p_more＝今の数より多い確率＋同じ確率の半分。p_less＝今の数より少ない確率＋同じ確率の半分。
+- 判定：p_more が MORE の線以下なら more-strong・more-weak、p_less が LESS の線以下なら less-strong・less-weak。
+  どちらでもなければ、2 倍の増えを POWER_MIN 以上見つけられる時 no-double（2 倍の増えは見えない）、3 倍なら no-triple、
+  どちらも届かなければ unknown（件数が足りず判断できない）。
+- 見つける力（power）：窓に掛かる束が 2 倍（x2）・3 倍（x3）の時に「多い」、全部消えた時（x0）に「少ない」と出る割合
+  （線はどれも「弱い」の方）。発射日は、年ごとの率で束の始まりを置いて作る（draw）。POWER_SETS 組。乱数の種は系列と期間で決まる。
+  2 倍・3 倍は、同じ作り方の別の組から、窓に掛かる束を 1 組分・2 組分足す。
+- 見つける力は重いので、発射日・出来事の日付・決まりから作った印（stamp）が前の signs2.json と同じなら、前の値を使う。
+  計算の仕方を変えた時は VERSION を上げる（印が変わる）。
 - 出来事が MIN_EVENTS 未満の期間は、倍率も判定も出さない（few）。
 - mode が accompany の系列は、伴った数だけを出す（発射を受けて組まれた訓練が混ざる）。
 標準ライブラリだけで動く。
@@ -32,16 +36,22 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
+import math
 import random
+from itertools import accumulate
 from pathlib import Path
 from urllib.parse import urlsplit
 
 # 出来事 1 つの長さの上限（日）。日付の打ち間違いを拾う（一番長い物は 2 か月のフォール・イーグル）
 MAX_DAYS = 100
 PERIODS = ("2016-01-01", "2022-01-01")
-SHIFT, LIMIT, MIN_EVENTS = 182, 18, 5
-POWER_FACTOR, POWER_SETS, POWER_MIN = 2, 1000, 0.5
+VERSION = 2
+GAP, MOVE, MIN_EVENTS = 7, 30, 5
+MORE, LESS = (0.005, 0.05), (0.005, 0.025)      # 強い・弱い の線
+POWER_SETS, POWER_MIN = 4000, 0.5
+POWER_LONG = 0.08                    # 作り物の束のうち、2 日以上の束の形を引く割合（設計 2 章「束」）
 # 出来事の一覧は、地図の札（発射の前 14 日〜当日）が要る所から出す
 LIST_BEFORE = 14
 IMAGERY_FROM = "2018-04-23"          # 画像の報告の最初の記事の日
@@ -229,11 +239,11 @@ def rows_until(source: dict, last_year: int) -> list[dict]:
 
 
 # ------------------------------------------------------------------ 数える
-def windows(spans: list[tuple[int, int]], window: tuple[int, int], lo: int, hi: int, shift: int = 0) -> list[range]:
+def windows(spans: list[tuple[int, int]], window: tuple[int, int], lo: int, hi: int) -> list[range]:
     """出来事（始まり・終わりの通し番号）ごとの窓。期間 lo〜hi（両端を含む）の外は切り、残らない窓は出さない。"""
     out = []
     for a, b in spans:
-        r = range(max(lo, a + shift - window[0]), min(hi, b + shift + window[1]) + 1)
+        r = range(max(lo, a - window[0]), min(hi, b + window[1]) + 1)
         if r:
             out.append(r)
     return out
@@ -247,69 +257,174 @@ def with_count(wins: list[range], days: set[int]) -> tuple[int, int]:
     return len(cover & days), len(cover)
 
 
-def verdict(ge: int, le: int) -> str:
-    """ずらした通りのうち、今の数以上（ge）と以下（le）の通りの数から判定を決める。"""
-    return "more" if ge <= LIMIT else "less" if le <= LIMIT else "none"
-
-
-def settle(found: str, share: float) -> str:
-    """判定に、見つけられる割合（power）を当てる。替えるのは none だけ。"""
-    return "weak" if found == "none" and share < POWER_MIN else found
-
-
-def sprinkle(rng: random.Random, n: int, a: int, b: int) -> int:
-    """n 桁の整数。どの桁も、ほかの桁と関わりなく a ÷ b の割合で 1（割合の 2 進の 24 桁までを、and と or で重ねる）。"""
-    if a >= b:
-        return (1 << n) - 1
-    share, out = (a << 24) // b, 0
-    for i in range(24):
-        bits = rng.getrandbits(n)
-        out = out | bits if share >> i & 1 else out & bits
+def clusters(days) -> list[list[int]]:
+    """発射日を、隣まで GAP 日以内でつないだ束。"""
+    out = []
+    for d in sorted(days):
+        if out and d - out[-1][-1] <= GAP:
+            out[-1].append(d)
+        else:
+            out.append([d])
     return out
 
 
-def power(spans: list[tuple[int, int]], window: tuple[int, int], lo: int, hi: int, launches: int, seed: str) -> float:
-    """窓の中の発射が POWER_FACTOR 倍だった時に more と出る割合。日の並びは、期間の始まりを 0 桁目とする整数で持つ。"""
-    def mask(shift):
-        m = 0
-        for r in windows(spans, window, lo, hi, shift):
-            m |= ((1 << len(r)) - 1) << (r.start - lo)
-        return m
-    n, now, moved = hi - lo + 1, mask(0), [mask(s) for s in range(-SHIFT, SHIFT + 1) if s]
-    rng, found = random.Random(seed), 0
-    for _ in range(POWER_SETS):
-        days = (sprinkle(rng, n, launches, n) & ~now) | (sprinkle(rng, n, POWER_FACTOR * launches, n) & now)
-        k, ge = (days & now).bit_count(), 0
-        for m in moved:
-            ge += (days & m).bit_count() >= k
-            if ge > LIMIT:              # もう more にはならない
+class Field:
+    """1 つの系列・期間の窓。日は、期間の始まりを 0 とする番号。"""
+
+    def __init__(self, wins: list[range], lo: int, hi: int):
+        self.n = hi - lo + 1
+        self.cover = [0] * self.n
+        for r in wins:
+            for d in r:
+                self.cover[d - lo] = 1
+        self.upto = [0, *accumulate(self.cover)]        # upto[i]＝0〜i−1 日目の窓の日の数
+        self.known: dict[tuple, list[float]] = {}
+        self.wide = int.from_bytes(bytes(self.cover), "little")        # 1 日を 1 バイトに置いた cover
+        self.shapes: dict[tuple, bytes] = {}
+
+    def by_start(self, c: list[int]) -> bytes:
+        """束の形ごとに、先頭の日（0〜）を 1 日ずつ変えた時に窓へ入る日数の並び。同じ形なら使い回す。"""
+        shape = tuple(d - c[0] for d in c)
+        if shape not in self.shapes:
+            self.shapes[shape] = sum(self.wide >> 8 * x for x in shape).to_bytes(self.n + 1, "little")
+        return self.shapes[shape]
+
+    def spread(self, c: list[int]) -> list[float]:
+        """束 1 つを動かした時に、窓へ 0・1・2… 日入る確率。"""
+        key = tuple(c)
+        if key not in self.known:
+            a, b = max(0, c[0] - MOVE), min(self.n - 1 - (c[-1] - c[0]), c[0] + MOVE)
+            if len(c) == 1:
+                ways = [0, self.upto[b + 1] - self.upto[a]]
+                ways[0] = b - a + 1 - ways[1]
+            else:
+                part = self.by_start(c)[a:b + 1]
+                ways = [part.count(i) for i in range(max(part) + 1)]
+            while len(ways) > 1 and not ways[-1]:
+                ways.pop()
+            self.known[key] = [w / (b - a + 1) for w in ways]
+        return self.known[key]
+
+    def compare(self, cs: list[list[int]]) -> tuple[int, float, float, float]:
+        """今の数、動かした時の平均、今の数より多い確率、少ない確率（どちらも、同じ確率の半分を足す）。"""
+        now, mean, dist = sum(self.cover[d] for c in cs for d in c), 0.0, [1.0]
+        for c in cs:
+            f = self.spread(c)
+            if len(f) == 1:
+                continue
+            mean += sum(i * x for i, x in enumerate(f))
+            # 今の数までの確率だけを持つ（それより多い方は、1 から引く）
+            size = min(len(dist) + len(f) - 1, now + 1)
+            if len(f) == 2:
+                stay, go = f
+                dist = [x * stay + y * go for x, y in zip([*dist, 0.0], [0.0, *dist])][:size]
+            else:
+                new = [0.0] * size
+                for i, x in enumerate(f):
+                    for j, y in enumerate(dist[:max(0, size - i)]):
+                        new[i + j] += x * y
+                dist = new
+        same = dist[now] / 2 if now < len(dist) else 0.0
+        less = sum(dist[:now]) + same
+        return now, mean, max(0.0, 1 - less), less
+
+    def touched(self, c: list[int]) -> bool:
+        return any(self.cover[d] for d in c)
+
+
+def draw(rng: random.Random, years: list[tuple[int, int, float]], shapes: list[tuple[int, ...]], n: int) -> set[int]:
+    """作り物の発射日。years は（始まり, 終わり, 1 日に束が始まる率）。束は 1 日だけの物と、POWER_LONG の割合で shapes の形。"""
+    out = set()
+    for a, b, rate in years:
+        if rate <= 0:
+            continue
+        gap, d = math.log(1 - min(rate, 0.99)), a - 1
+        while True:
+            d += 1 + int(math.log(1 - rng.random()) / gap)       # 次の束までの日数
+            if d > b:
                 break
-        else:
-            found += 1
-    return round(found / POWER_SETS, 2)
+            shape = shapes[int(rng.random() * len(shapes))] if shapes and rng.random() < POWER_LONG else (0,)
+            out.update(d + x for x in shape if d + x < n)
+    return out
 
 
-def period(spans: list[tuple[int, int]], window: tuple[int, int], mode: str, days: set[int], start: str, asof: str, seed: str = "") -> dict:
+def power(field: Field, cs: list[list[int]], start: int, seed: str) -> dict[str, float]:
+    """窓に掛かる束が 2 倍・3 倍の時に「多い」、全部消えた時に「少ない」と出る割合。start は期間の始まりの通し番号。"""
+    rng, days = random.Random(seed), [d for c in cs for d in c]
+    shapes = [tuple(d - c[0] for d in c) for c in cs if len(c) > 1]
+    size = 1 + (POWER_LONG * (sum(map(len, shapes)) / len(shapes) - 1) if shapes else 0)       # 束 1 つの平均の日数
+    years, a = [], 0
+    while a < field.n:
+        b = min(field.n, datetime.date(datetime.date.fromordinal(start + a).year + 1, 1, 1).toordinal() - start) - 1
+        years.append((a, b, sum(a <= d <= b for d in days) / (b - a + 1) / size))
+        a = b + 1
+
+    def made():
+        return clusters(draw(rng, years, shapes, field.n))
+
+    def more(days):
+        return field.compare(clusters(days))[2] <= MORE[1]
+    found = {"x2": 0, "x3": 0, "x0": 0}
+    for _ in range(POWER_SETS):
+        base, two, three = made(), made(), made()
+        days = {d for c in base for d in c} | {d for c in two if field.touched(c) for d in c}
+        found["x2"] += more(days)
+        found["x3"] += more(days | {d for c in three if field.touched(c) for d in c})
+        found["x0"] += field.compare([c for c in base if not field.touched(c)])[3] <= LESS[1]
+    return {k: round(v / POWER_SETS, 5) for k, v in found.items()}
+
+
+def judge(p_more: float, p_less: float, can: dict[str, float]) -> str:
+    """判定。can は見つける力（power）。"""
+    for name, p, (strong, weak) in (("more", p_more, MORE), ("less", p_less, LESS)):
+        if p <= weak:
+            return f"{name}-strong" if p <= strong else f"{name}-weak"
+    return "no-double" if can["x2"] >= POWER_MIN else "no-triple" if can["x3"] >= POWER_MIN else "unknown"
+
+
+def period(spans: list[tuple[int, int]], window: tuple[int, int], mode: str, days: set[int], start: str, asof: str, seed: str = "",
+           known: dict | None = None) -> dict:
+    """期間 1 つの数と判定。known は、印が同じ時に使う前の見つける力。"""
     lo, hi = _day(start), _day(asof)
     inside = {d for d in days if lo <= d <= hi}
     wins = windows(spans, window, lo, hi)
     k, n = with_count(wins, inside)
-    out = {"from": start, "launch_days": len(inside), "with": k, "events": len(wins), "hit": None, "window_days": n,
-           "ratio": None, "shift_mean": None, "shift_ge": None, "shift_le": None, "power": None, "verdict": None}
+    cs = clusters(d - lo for d in inside)
+    out = {"from": start, "launch_days": len(inside), "with": k, "events": len(wins), "hit": None, "window_days": n, "clusters": len(cs),
+           "moved_mean": None, "ratio": None, "p_more": None, "p_less": None, "power": None, "verdict": None}
     if mode != "full":
         return out
     out["hit"] = sum(any(d in inside for d in r) for r in wins)
     if len(wins) < MIN_EVENTS:
         out["verdict"] = "few"
         return out
-    rest, away = hi - lo + 1 - n, len(inside) - k
-    if n and rest and away:
-        out["ratio"] = round((k / n) / (away / rest), 2)
-    moved = [with_count(windows(spans, window, lo, hi, s), inside)[0] for s in range(-SHIFT, SHIFT + 1) if s]
-    out["shift_mean"] = round(sum(moved) / len(moved), 1)
-    out["shift_ge"], out["shift_le"] = sum(m >= k for m in moved), sum(m <= k for m in moved)
-    out["power"] = power(spans, window, lo, hi, len(inside), f"{seed} {start}")
-    out["verdict"] = settle(verdict(out["shift_ge"], out["shift_le"]), out["power"])
+    field = Field(wins, lo, hi)
+    _, mean, p_more, p_less = field.compare(cs)
+    out["power"] = known or power(field, cs, lo, f"{seed} {start}")
+    out.update(moved_mean=round(mean, 4), ratio=round(k / mean, 4) if mean else None, p_more=round(p_more, 5), p_less=round(p_less, 5),
+               verdict=judge(p_more, p_less, out["power"]))
+    return out
+
+
+def stamp(rows: list[dict], days: set[int]) -> str:
+    """見つける力を決める物（発射日・出来事の日付・決まり）の印。"""
+    rule = [VERSION, GAP, MOVE, MIN_EVENTS, MORE, LESS, POWER_SETS, POWER_LONG, PERIODS, [[s["key"], s["window"], s["mode"], s.get("from")] for s in SERIES]]
+    what = [rule, sorted(days), sorted([r["series"], r["start"], r["end"]] for r in rows)]
+    return hashlib.sha256(json.dumps(what, separators=(",", ":")).encode()).hexdigest()[:16]
+
+
+def known_power(before, mark: str) -> dict[tuple[str, str], dict]:
+    """前の signs2.json の見つける力（{(系列, 期間の始まり): 値}）。印が違う・形が違う時は空か、その期間だけ無い。"""
+    out = {}
+    try:
+        if before["stamp"] == mark:
+            for s in before["series"]:
+                for p in s["periods"]:
+                    w = p.get("power")
+                    if isinstance(w, dict) and set(w) == {"x2", "x3", "x0"} and all(type(v) in (int, float) and 0 <= v <= 1 for v in w.values()):
+                        out[s["key"], p["from"]] = w
+    except (KeyError, TypeError, AttributeError):
+        return {}
     return out
 
 
@@ -320,14 +435,18 @@ def imagery_note(doc: dict) -> dict:
             "last": max(used), "checked": doc["checked"]}
 
 
-def count(source: dict, launch_days: list[str], classes: dict[str, set[str]]) -> dict:
-    """signs.json の中身。launch_days は回の日付（重なってよい）、classes は {区分: その区分の発があった回の日付}。
+def count(source: dict, launch_days: list[str], classes: dict[str, set[str]], before: dict | None = None) -> dict:
+    """signs2.json の中身。launch_days は回の日付（重なってよい）、classes は {区分: その区分の発があった回の日付}、
+    before は前の signs2.json（印が同じなら見つける力を引き継ぐ）。
     asof は記録の最後の発射日（組み立てた日を書かないので、発射が増えなければ中身は動かない）。"""
     asof = max(launch_days)
     days = {_day(d) for d in launch_days}
-    # 日付をずらして数えるので、毎年の日は期間の終わりの次の年まで作る
+    # 窓は出来事の前から始まるので、毎年の日は期間の終わりの次の年まで作る（年末の発射と、年の初めの記念日）
     rows = rows_until(source, int(asof[:4]) + 1)
     lo, hi = _day(PERIODS[0]), _day(asof)
+    mark = stamp(rows, days)
+    known = known_power(before, mark)
+    ahead = {s["key"]: s["window"][0] for s in SERIES}
     series = []
     for s in SERIES:
         spans = [(_day(r["start"]), _day(r["end"])) for r in rows if r["series"] == s["key"]]
@@ -340,12 +459,15 @@ def count(source: dict, launch_days: list[str], classes: dict[str, set[str]]) ->
             if ds:
                 by[c] = {"with": with_count(wins, ds)[0], "launch_days": len(ds)}
         series.append({"key": s["key"], "name": s["name"], "window": list(s["window"]), "mode": s["mode"],
-                       "periods": [period(spans, s["window"], s["mode"], days, p, asof, s["key"]) for p in starts], "classes": by})
+                       "periods": [period(spans, s["window"], s["mode"], days, p, asof, s["key"], known.get((s["key"], p))) for p in starts],
+                       "classes": by})
     return {
-        "asof": asof, "from": list(PERIODS), "rule": {"shifts": 2 * SHIFT, "limit": LIMIT, "min_events": MIN_EVENTS,
-                                                         "power_factor": POWER_FACTOR, "power_sets": POWER_SETS, "power_min": POWER_MIN},
+        "version": VERSION, "asof": asof, "from": list(PERIODS), "stamp": mark,
+        "rule": {"gap": GAP, "move": MOVE, "min_events": MIN_EVENTS, "more": list(MORE), "less": list(LESS),
+                 "power_sets": POWER_SETS, "power_min": POWER_MIN},
         "series": series,
-        "events": [r for r in rows if _day(r["end"]) >= lo - LIST_BEFORE and _day(r["start"]) <= hi],
+        # 窓の始まりが asof までの出来事（始まりが asof の後でも、窓が掛かれば数えている）。窓が翌日からの系列は、当日の報告も札に要る
+        "events": [r for r in rows if _day(r["end"]) >= lo - LIST_BEFORE and _day(r["start"]) - max(0, ahead[r["series"]]) <= hi],
         "missing": [{k: r.get(k) for k in ("series", "name", "year", "start_known", "end_known", "reason", "source_url")}
                     for r in source["missing"] if r["status"] in MISSING_DATES],
         "imagery": imagery_note(source["imagery"]),

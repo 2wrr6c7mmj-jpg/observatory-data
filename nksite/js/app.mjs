@@ -18,7 +18,7 @@ import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 import { fewLine, compareLine, monthLine, partText, bundleText, placeLine, classLine, typesLine, modShotsText } from './findings.mjs';
 import { CLASSES, CLASS_LABEL, NO_CLASS, classOf, placeIndex, resolvePlace, withPlaces, GONE_MIN, BIG_SALVO, TYPES_FROM, PROPELLANTS, NEW_FROM } from './where.mjs';
 import {
-  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, totalsText, powerRule, powerText, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, isImagery, imageryLine, eventLabel, imageryUntil, IMAGERY_KIND, CARD_BEFORE,
+  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, countText, detailRows, detailText, eventsOf, eventsBefore, spanText, missingLine, isImagery, imageryLine, eventLabel, imageryUntil, IMAGERY_KIND, CARD_BEFORE,
 } from './signs.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
@@ -51,7 +51,7 @@ async function main() {
     // 発射地のまとまりが読めなければ、地点の鍵のまま数える
     getJson(BASE + 'places.json').catch(() => null),
     // 出来事との突き合わせが読めなければ、BEFORE の節と札の欄を出さない
-    getJson(BASE + 'signs.json').catch(() => null),
+    getJson(BASE + 'signs2.json').catch(() => null),
   ]);
   [S.L, S.E, S.stats, S.status, S.specs] = data;
   S.places = placeIndex(places);
@@ -319,19 +319,19 @@ function renderTimeline() {
 }
 
 // ---- 傾向と分析 ----
-// 出来事 1 系列の行。開くと、窓・ずらした通りとの比べ・区分ごとの数・出来事の一覧
+// 出来事 1 系列の行。開くと、窓・期間ごとの比べ・区分ごとの数・出来事の一覧
 function signRow(s, dates) {
   const doc = S.signs, first = s.periods[0], accompany = s.mode !== 'full';
   const cell = (p) => {
-    const c = countText(p);
-    const head = accompany ? '' : `${p.ratio == null ? '' : `<b class="r-${esc(p.verdict)}">${ratioText(p.ratio)}</b> `}<span class="vd v-${esc(p.verdict)}">${esc(verdictText(p))}</span>`;
-    return `<span class="sp"><span class="per">${esc(periodLabel(p))}</span>${head ? `<span class="hd">${head}</span>` : ''}<small>伴った ${c.with}</small>${c.hit ? `<small>当たった ${c.hit}</small>` : ''}</span>`;
+    const head = accompany ? `伴った ${countText(p).with}` : `${p.ratio == null ? '' : `<b class="r-${esc(p.verdict)}">${ratioText(p.ratio)}</b> `}<span class="vd v-${esc(p.verdict)}">${esc(verdictText(p))}</span>`;
+    return `<span class="sp"><span class="per">${esc(periodLabel(p))}</span><span class="hd">${head}</span></span>`;
   };
   const cls = CLASSES.filter((c) => s.classes?.[c.key]).map((c) => { const x = s.classes[c.key], t = partText(x.with, x.launch_days); return [`<span class="nb">${esc(c.label)}</span>`, `${t.share ? `<b>${t.share}</b>` : ''}${t.count}`]; });
   const evs = eventsOf(doc, s, dates), until = isImagery(s) ? imageryUntil(doc, TODAY) : '';
-  const shifts = s.periods.map((p) => [p, shiftText(p, doc.rule)]).filter(([, t]) => t).map(([p, t]) => `<p class="note">${esc(periodLabel(p))}：${esc([t, powerText(p, doc.rule)].filter(Boolean).join('。'))}。</p>`).join('');
+  const said = s.periods.map((p) => [p, detailText(p)]).filter(([, t]) => t).map(([p, t]) => `<p class="note">${esc(periodLabel(p))}：${esc(t)}</p>`).join('');
+  const nums = listTable(['', ...s.periods.map((p) => esc(periodLabel(p)))], detailRows(s).map(([k, xs]) => [esc(k), ...xs.map((x) => `<span class="num">${esc(x)}</span>`)]));
   return `<details class="sign"><summary><span class="nm">${esc(s.name)}${until ? `<small>${esc(until)}</small>` : ''}</span>${s.periods.map(cell).join('')}</summary><div class="body">
-      <p class="note">窓は、${esc(windowText(s))}。${accompany ? '発射を受けて組まれた訓練が混ざるので、当たった数・倍率・判定は出さない。' : ''}</p>${isImagery(s) && doc.imagery ? `<p class="note">出典は <a href="${esc(doc.imagery.source_url)}" rel="noopener">${esc(doc.imagery.source_name)}</a>。日付は記事の公開日。${esc(imageryLine(doc))}</p><p class="note">${esc(IMAGERY_KIND)}</p>` : ''}${shifts}
+      <p class="note">窓は、${esc(windowText(s))}。${accompany ? '発射を受けて組まれた訓練が混ざるので、当たった数・倍率・判定は出さない。' : ''}</p>${isImagery(s) && doc.imagery ? `<p class="note">出典は <a href="${esc(doc.imagery.source_url)}" rel="noopener">${esc(doc.imagery.source_name)}</a>。日付は記事の公開日。${esc(imageryLine(doc))}</p><p class="note">${esc(IMAGERY_KIND)}</p>` : ''}${nums}${said}
       ${cls.length ? `<h3>区分ごとの、窓に入った発射日（${esc(periodLabel(first))}）</h3>${listTable(['区分', '伴った'], cls)}` : ''}
       <h3>出来事（${evs.length} 件）</h3>${listTable(['日付', isImagery(s) ? '場所' : '出来事', '窓の中の発射日'], evs.map((e) => [esc(spanText(e)).split(/(?<=〜)/).map((x) => `<span class="num nb">${x}</span>`).join('<wbr>'), `<a href="${esc(e.source_url)}" rel="noopener">${esc(eventLabel(s, e))}</a>`, e.launches.length ? e.launches.map(dateCell).join('・') : '<span class="muted">無い</span>']))}
     </div></details>`;
@@ -343,8 +343,9 @@ function signsHtml() {
   return `<section class="sec pk t-before"><div class="sh">BEFORE // 発射の前後にあった出来事</div>
     ${signLeads(doc).map((x) => `<p class="lead">${esc(x)}</p>`).join('')}
     <div class="signs">${doc.series.map((s) => signRow(s, dates)).join('')}</div>
-    <p class="note">${esc(first.from)}〜${esc(doc.asof)} の全部の発射日で数え、期間・弾種・発射地・成否の絞り込みは当てない。窓は、演習が始まりの 3 日前〜終わりの 3 日後、記念日・党の会議・最高人民会議・閲兵式が始まりの 3 日前〜終わりの日${doc.imagery ? '、試験場の画像の報告が報告の翌日〜14 日後。画像の報告は、最初の記事が出た 2018 年 4 月から数える' : ''}。「伴った」は、窓に入った発射日の割合。「当たった」は、窓に発射日があった出来事の割合で、キー・リゾルブとフォール・イーグルのように窓の重なる演習は、それぞれ数える。倍率は、窓の中の日に発射があった割合が、窓の外の日の何倍か。</p>
-    <p class="note">判定は、出来事の日付を前後 ${doc.rule.shifts / 2} 日まで 1 日ずつずらした ${doc.rule.shifts} 通りと比べる。伴った発射日が今の数以上になるのが ${doc.rule.limit} 通り以下なら「ふだんより多い」、今の数以下になるのが ${doc.rule.limit} 通り以下なら「ふだんより少ない」、ほかは「差は見えない」。${esc(powerRule(doc.rule))}${esc(totalsText(doc))}${esc(missingLine(doc))}</p></section>`;
+    <p class="note">${esc(first.from)}〜${esc(doc.asof)} の全部の発射日で数え、期間・弾種・発射地・成否の絞り込みは当てない。窓は、演習が始まりの 3 日前〜終わりの 3 日後、記念日・党の会議・最高人民会議・閲兵式が始まりの 3 日前〜終わりの日${doc.imagery ? '、試験場の画像の報告が報告の翌日〜14 日後。画像の報告は、最初の記事が出た 2018 年 4 月から数える' : ''}。「伴った」は、窓に入った発射日。「当たった」は、窓に発射日があった出来事で、キー・リゾルブとフォール・イーグルのように窓の重なる演習は、それぞれ数える。</p>
+    <p class="note">発射は数日のうちに続くことがあり、年によって多さも違うので、続いた発射をひとまとまりのまま前後 ${doc.rule.move} 日の中で動かし、出来事の前後に今と同じくらい集まることがどれだけあるかを数えた。偶然ではめったに起きない集まり方（20 回に 1 回以下）なら「ふだんより多い」とし、件数が少なくて差を見つけられない出来事は「判断できない」とした。</p>
+    <p class="note">「ふだん」は、同じ時期の前後 ${doc.rule.move} 日。倍率は、窓に入った発射日の数が、動かした時の平均の何倍か。「ふだんより多い」は 20 回に 1 回以下を弱い、200 回に 1 回以下を強いとし、「ふだんより少ない」は 40 回に 1 回以下を弱い、200 回に 1 回以下を強いとする。どちらでもない時は、発射が 2 倍なら半分以上の割合で「多い」と見つかる物を「2 倍の増えは見えない」、3 倍なら見つかる物を「3 倍の増えは見えない」、3 倍でも見つからない物を「件数が足りず判断できない」に分ける。${esc(missingLine(doc))}</p></section>`;
 }
 const WATCH = [
   '北朝鮮が出す航行警報・衛星打上げの予告の期間',
