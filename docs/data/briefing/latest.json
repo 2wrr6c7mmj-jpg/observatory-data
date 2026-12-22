@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1797888528628,
+ "createdAt": 1797971495913,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,187 +14,76 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 89.76,
-  "bytes": 718464
+  "seconds": 100.53,
+  "bytes": 804672
  },
  "counts": {
-  "records": 781,
-  "sources": 71,
-  "clusters": 647,
-  "multiSource": 36
+  "records": 896,
+  "sources": 76,
+  "clusters": 703,
+  "multiSource": 52
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 84.83,
+  "start": 95.6,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 13.92,
+   "end": 17.13,
    "category": "military",
-   "label": "軍事 · 中国",
-   "country": "CN",
+   "label": "軍事 · 台湾周辺",
+   "country": "TW",
    "countries": [
+    "TW",
     "CN"
    ],
-   "place": {
-    "name": "青島",
-    "lon": 120.38,
-    "lat": 36.07
-   },
+   "place": null,
    "anim": {
-    "kind": "ship"
+    "kind": "aircraft"
    },
-   "headline": "空母「遼寧」が青島に帰港",
+   "headline": "中国軍機11機が中間線越え",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "中国海軍は、空母「遼寧」が遠海での訓練を終え、母港の青島に戻ったと発表しました。"
+     "text": "台湾国防部は、中国軍機14機が台湾の周辺に出て、うち11機が中間線を越えたと発表しました。"
     },
     {
-     "start": 9.2,
+     "start": 10.37,
      "sub": "",
-     "text": "訓練は2か月余りに及び、海上展開としては最も長いとしています。"
+     "text": "国防部によると、軍機は中国の艦艇と合わせて戦備警戒の巡航を行い、台湾軍が監視しました。"
     }
    ],
    "sources": {
     "count": 2,
-    "countries": 2,
+    "countries": 1,
     "names": [
-     "gCaptain",
-     "ストレーツ・タイムズ アジア"
+     "中央広播電台",
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "gcaptain",
-      "title": "China’s ‘Liaoning’ Carrier Returns After Record Two-month Combat Training Mission",
-      "url": "https://gcaptain.com/chinas-liaoning-carrier-returns-after-record-two-month-combat-training-mission/"
+      "source": "rti",
+      "title": "[政治] 11架次共機越中線配合共艦擾台 國軍嚴密監控應處",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059025"
      },
      {
-      "source": "straitstimes",
-      "title": "China's Liaoning carrier returns after record two-month combat training mission",
-      "url": "https://www.straitstimes.com/asia/chinas-liaoning-carrier-returns-after-record-two-month-combat-training-mission"
+      "source": "cna",
+      "title": "11架次共機越中線配合共艦擾台 國軍嚴密監控應處",
+      "url": "https://www.cna.com.tw/news/aipl/202612220193.aspx"
      }
     ]
    },
    "debug": {
     "rank": 1,
     "families": [
-     "gcaptain",
-     "straitstimes"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 14.82,
-   "end": 24.43,
-   "category": "military",
-   "label": "軍事 · 中国",
-   "country": "CN",
-   "countries": [
-    "CN"
-   ],
-   "place": {
-    "name": "大連",
-    "lon": 121.61,
-    "lat": 38.93
-   },
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "中国の新空母、4基目のカタパルト",
-   "lines": [
-    {
-     "start": 14.82,
-     "sub": "",
-     "text": "中国が大連で建造している004型空母に、4基目の電磁カタパルトが付くことが、新しい衛星画像で分かりました。"
-    },
-    {
-     "start": 22.5,
-     "sub": "",
-     "text": "空母「福建」より1基多くなります。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "19FortyFive"
-    ],
-    "items": [
-     {
-      "source": "19fortyfive",
-      "title": "New Satellite Image Suggests China’s Type 004 Aircraft Carrier Will Match the USS Gerald R. Ford’s 4-Catapult Layout",
-      "url": "https://www.19fortyfive.com/2026/12/new-satellite-image-suggests-chinas-type-004-aircraft-carrier-will-match-the-uss-gerald-r-fords-4-catapult-layout/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "19fortyfive"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 25.33,
-   "end": 35.87,
-   "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
-   "countries": [
-    "TW"
-   ],
-   "place": {
-    "name": "台東",
-    "lon": 121.18,
-    "lat": 22.79
-   },
-   "anim": {
-    "kind": "aircraft"
-   },
-   "headline": "台湾にF-16Vの二人乗りが初到着",
-   "lines": [
-    {
-     "start": 25.33,
-     "sub": "",
-     "text": "台湾がアメリカから購入した戦闘機F-16のV型3機が、台東の志航基地に到着しました。"
-    },
-    {
-     "start": 32.27,
-     "sub": "",
-     "text": "発注した機体のうち、二人乗りが届くのは初めてです。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "ユーラシアン・タイムズ"
-    ],
-    "items": [
-     {
-      "source": "eurasiantimes",
-      "title": "U.S. F-16s Gave Taiwan a Decisive Edge Over China in 1992. Here’s Why Trump’s Vipers Can’t Match It",
-      "url": "https://www.eurasiantimes.com/bushs-f-16s-gave-taiwan-a-decisive-edge/"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "eurasiantimes"
+     "cna-tw",
+     "rti"
     ],
     "notes": [],
     "tries": [],
@@ -202,12 +91,13 @@
      {
       "class": "aircraft",
       "values": {
-       "66": [
-        "cna-tw"
-       ],
-       "70": [
+       "11": [
         "cna-tw",
-        "eurasiantimes"
+        "rti"
+       ],
+       "14": [
+        "cna-tw",
+        "rti"
        ]
       }
      }
@@ -215,59 +105,60 @@
    }
   },
   {
-   "start": 36.77,
-   "end": 48.12,
+   "start": 18.03,
+   "end": 30.68,
    "category": "military",
-   "label": "軍事 · 台湾",
-   "country": "TW",
+   "label": "軍事 · 中国",
+   "country": "CN",
    "countries": [
+    "CN",
     "TW"
    ],
    "place": {
-    "name": "淡水",
-    "lon": 121.44,
-    "lat": 25.17
+    "name": "酒泉衛星発射センター",
+    "lon": 100.29,
+    "lat": 40.96
    },
    "anim": {
-    "kind": "none"
+    "kind": "launch"
    },
-   "headline": "台湾の海巡署、52隻を沿岸部隊へ",
+   "headline": "中国のロケットが台湾の識別圏通過",
    "lines": [
     {
-     "start": 36.77,
+     "start": 18.03,
      "sub": "",
-     "text": "台湾の海巡署は、沿岸用の多機能艇52隻を、海上の部隊から各地の岸巡隊へ移しました。"
+     "text": "台湾国防部は、中国が甘粛省の酒泉衛星発射センターから、衛星を載せたロケットを打ち上げたと発表しました。"
     },
     {
-     "start": 43.47,
+     "start": 25.43,
      "sub": "",
-     "text": "岸と海の警備を一つの指揮にまとめ、不審な船への対応を速めるとしています。"
+     "text": "ロケットは台湾の防空識別圏の南西部を通り、西太平洋へ向かったとしています。"
     }
    ],
    "sources": {
     "count": 2,
     "countries": 1,
     "names": [
-     "新頭殼",
-     "中央広播電台"
+     "中央広播電台",
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "newtalk",
-      "title": "海巡多功能艇移撥成軍 明年起啟動「岸海聯防」模式",
-      "url": "https://newtalk.tw/news/view/2026-12-21/1078035"
+      "source": "rti",
+      "title": "[兩岸] 中共凌晨發射運載火箭 經台灣防空識別區",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1058899"
      },
      {
-      "source": "rti",
-      "title": "[政治] 多功能艇移撥岸巡隊 海巡署：強化岸際執法效能",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1058702"
+      "source": "cna",
+      "title": "國防部：中共凌晨發射運載火箭 經台灣防空識別區",
+      "url": "https://www.cna.com.tw/news/aipl/202612220037.aspx"
      }
     ]
    },
    "debug": {
-    "rank": 4,
+    "rank": 2,
     "families": [
-     "newtalk",
+     "cna-tw",
      "rti"
     ],
     "notes": [],
@@ -276,69 +167,173 @@
    }
   },
   {
-   "start": 49.02,
-   "end": 59.72,
-   "category": "diplomacy",
-   "label": "外交 · セルビア",
-   "country": "RS",
+   "start": 31.58,
+   "end": 41.39,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
    "countries": [
-    "RS",
-    "RU"
+    "TW"
    ],
-   "place": {
-    "name": "ベオグラード",
-    "lon": 20.46,
-    "lat": 44.82
-   },
+   "place": null,
    "anim": {
-    "kind": "strike"
+    "kind": "none"
    },
-   "headline": "セルビア工場爆発にロシア関与の見方",
+   "headline": "台湾艦に国産の垂直発射装置",
    "lines": [
     {
-     "start": 49.02,
+     "start": 31.58,
      "sub": "",
-     "text": "セルビアの爆薬工場で起きた爆発について、アメリカの情報機関がロシア軍の情報機関の関与を指摘したと報じられました。"
+     "text": "台湾海軍は、国産の垂直発射装置をフリゲートに初めて搭載しました。"
     },
     {
-     "start": 56.58,
+     "start": 36.62,
      "sub": "",
-     "text": "ロシア側は、客観的な調査を求めています。"
+     "text": "改修の後、軍のカレンダーの写真で、搭載した姿が公開されました。"
     }
    ],
    "sources": {
-    "count": 5,
-    "countries": 5,
+    "count": 1,
+    "countries": 1,
     "names": [
-     "アルジャジーラ",
-     "メドゥーザ 英語版",
-     "モスクワ・タイムズ"
+     "USNI News"
     ],
     "items": [
      {
+      "source": "usni",
+      "title": "Taiwanese Frigate Displays New Domestic Vertical Launching System",
+      "url": "https://news.usni.org/2026/12/22/taiwanese-frigate-displays-new-domestic-vertical-launching-system"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "usni"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 42.29,
+   "end": 52.99,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "headline": "台湾、沿岸防衛の指揮を再編",
+   "lines": [
+    {
+     "start": 42.29,
+     "sub": "",
+     "text": "台湾は、高速巡視艇52隻を地域の指揮の下に置き、沿岸防衛の態勢を作り替えています。"
+    },
+    {
+     "start": 48.99,
+     "sub": "",
+     "text": "中国人民解放軍のグレーゾーンの脅威に対処するためとしています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "サウスチャイナ・モーニング・ポスト 中国"
+    ],
+    "items": [
+     {
+      "source": "scmp-china",
+      "title": "Taiwan overhauls coastal defence to counter PLA grey-zone strategy",
+      "url": "https://www.scmp.com/news/china/military/article/3378978/taiwan-overhauls-coastal-defence-counter-pla-grey-zone-strategy"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "scmp"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 53.89,
+   "end": 65.59,
+   "category": "military",
+   "label": "軍事 · 北朝鮮",
+   "country": "KP",
+   "countries": [
+    "KP"
+   ],
+   "place": {
+    "name": "平壌",
+    "lon": 125.75,
+    "lat": 39.02
+   },
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "金正恩氏、核戦力の拡大を表明",
+   "lines": [
+    {
+     "start": 53.89,
+     "sub": "",
+     "text": "朝鮮中央通信によると、金正恩氏は労働党の会議で、核態勢を強める新たな措置を決めたと述べました。"
+    },
+    {
+     "start": 61.1,
+     "sub": "",
+     "text": "金正恩氏は、北朝鮮の核戦力をさらに拡大するとも表明しました。"
+    }
+   ],
+   "sources": {
+    "count": 7,
+    "countries": 7,
+    "names": [
+     "毎日新聞 英語版",
+     "中央通訊社",
+     "ザ・ヒンドゥー 国際"
+    ],
+    "items": [
+     {
+      "source": "mainichi",
+      "title": "Kim says N. Korea has taken additional steps to intensify nuclear posture",
+      "url": "https://mainichi.jp/english/articles/20261222/p2g/00m/0in/012000c"
+     },
+     {
+      "source": "cna-intl",
+      "title": "北韓勞動黨年終會議平壤落幕 金正恩矢言強化核武力量",
+      "url": "https://www.cna.com.tw/news/aopl/202612220047.aspx"
+     },
+     {
+      "source": "thehindu",
+      "title": "North Korean leader Kim calls for further expansion of nuclear forces in 2027",
+      "url": "https://www.thehindu.com/news/international/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027/article71843639.ece"
+     },
+     {
       "source": "aj",
-      "title": "Russia accused of involvement in deadly Serbia factory blasts",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/russia-accused-of-involvement-in-deadly-serbia-factory-blasts?traffic_source=rss"
+      "title": "North Korea adopts new measures to strengthen nuclear arsenal",
+      "url": "https://www.aljazeera.com/news/2026/12/21/north-korea-adopts-new-measures-to-strengthen-nuclear-arsenal?traffic_source=rss"
      },
      {
-      "source": "meduza",
-      "title": "Moscow calls U.S. intelligence claims of Russian involvement in Serbian explosives plant blasts an ‘information attack on Russia-Serbia relations’",
-      "url": "https://meduza.io/en/news/2026/12/21/moscow-calls-u-s-intelligence-claims-of-russian-involvement-in-serbian-explosives-plant-blasts-an-information-attack-on-russia-serbia-relations"
+      "source": "straitstimes",
+      "title": "North Korean leader Kim Jong Un vows to bolster nuclear forces at year-end party meeting",
+      "url": "https://www.straitstimes.com/asia/east-asia/north-korean-leader-kim-jong-un-vows-to-bolster-nuclear-forces"
      },
      {
-      "source": "moscowtimes",
-      "title": "Russia Demands Role in Investigation Into Serbia Plant Blast",
-      "url": "https://www.themoscowtimes.com/2026/12/21/russia-demands-role-in-investigation-into-serbia-plant-blast-a812586"
-     },
-     {
-      "source": "guardian-russia",
-      "title": "EU sends experts to Serbia to help investigate explosives factory blasts",
-      "url": "https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts"
-     },
-     {
-      "source": "tass",
-      "title": "Serbia calls for EU to be excluded from probe into blast at defense plant",
-      "url": "https://tass.com/world/2239037"
+      "source": "yonhap-nk",
+      "title": "(URGENT) N. Korea's Kim vows to strengthen nuclear posture in key party meeting",
+      "url": "https://en.yna.co.kr/view/AEN20261222000300315"
      }
     ]
    },
@@ -346,8 +341,87 @@
     "rank": 5,
     "families": [
      "aj",
-     "guardian",
-     "meduza",
+     "cna-tw",
+     "mainichi",
+     "ru-state",
+     "straitstimes",
+     "thehindu",
+     "yonhap"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 66.49,
+   "end": 74.52,
+   "category": "diplomacy",
+   "label": "外交 · セルビア",
+   "country": "RS",
+   "countries": [
+    "RS",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "headline": "セルビアの爆発、死者20人に",
+   "lines": [
+    {
+     "start": 66.49,
+     "sub": "",
+     "text": "セルビアの首都の近くで起きた爆発の死者が、20人に増えました。"
+    },
+    {
+     "start": 70.56,
+     "sub": "",
+     "text": "ロシア大統領府は、ロシアの関与を「根拠がない」として否定しました。"
+    }
+   ],
+   "sources": {
+    "count": 5,
+    "countries": 5,
+    "names": [
+     "アルジャジーラ",
+     "英国公共放送 国際",
+     "モスクワ・タイムズ"
+    ],
+    "items": [
+     {
+      "source": "aj",
+      "title": "Death toll in Serbia blasts rises to 20 as Russia denies involvement",
+      "url": "https://www.aljazeera.com/news/2026/12/22/death-toll-in-serbia-blasts-rises-to-20-as-russia-denies-involvement?traffic_source=rss"
+     },
+     {
+      "source": "bbc",
+      "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
+      "url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o"
+     },
+     {
+      "source": "moscowtimes",
+      "title": "Kremlin Denies Role in Serbia Explosives Blast as Death Toll Rises to 20",
+      "url": "https://www.themoscowtimes.com/2026/12/22/kremlin-denies-role-in-serbia-explosives-blast-as-death-toll-rises-to-20-a812595"
+     },
+     {
+      "source": "jiji",
+      "title": "セルビア爆発の関与否定 「責任押し付け」と反発―ロシア",
+      "url": "https://www.jiji.com/jc/article?k=2026122201148&g=int&m=rss"
+     },
+     {
+      "source": "tass",
+      "title": "Death toll from Serbian defense plant explosion climbs to 20",
+      "url": "https://tass.com/world/2239315"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "aj",
+     "bbc",
+     "jiji",
      "moscowtimes",
      "ru-state"
     ],
@@ -357,196 +431,171 @@
    }
   },
   {
-   "start": 60.62,
-   "end": 67.43,
-   "category": "conflict",
-   "label": "紛争 · リビア",
-   "country": "LY",
-   "countries": [
-    "LY",
-    "RU"
-   ],
-   "place": {
-    "name": "ベンガジ",
-    "lon": 20.07,
-    "lat": 32.12
-   },
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "ロシアの貨物船2隻がインド洋に",
-   "lines": [
-    {
-     "start": 60.62,
-     "sub": "",
-     "text": "海事専門メディアによると、リビアのベンガジ港を離れたロシアの貨物船2隻が、インド洋を航行しています。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "マリタイム・エグゼクティブ"
-    ],
-    "items": [
-     {
-      "source": "maritimeexec",
-      "title": "Russian Med Cargo Fleet Now Cruising the Indian Ocean",
-      "url": "https://maritime-executive.com/article/russian-med-cargo-fleet-now-cruising-the-indian-ocean"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "maritimeexec"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 68.33,
-   "end": 74.22,
+   "start": 75.42,
+   "end": 83.16,
    "category": "military",
-   "label": "軍事 · レバノン",
-   "country": "LB",
+   "label": "軍事 · ウクライナ",
+   "country": "UA",
    "countries": [
-    "LB",
-    "FR"
+    "UA",
+    "RU"
    ],
    "place": null,
    "anim": {
-    "kind": "none"
+    "kind": "missile"
    },
-   "headline": "マクロン大統領がレバノン訪問",
+   "headline": "ウクライナ、国産弾道ミサイルで攻撃",
    "lines": [
     {
-     "start": 68.33,
+     "start": 75.42,
      "sub": "",
-     "text": "フランスのマクロン大統領がレバノンで、国連の平和維持活動に加わるフランス軍の部隊を訪ねました。"
+     "text": "ウクライナのゼレンスキー大統領は、国産の弾道ミサイル「FP-7」で、ロシアの軍事目標への攻撃に初めて成功したと述べました。"
     }
    ],
    "sources": {
-    "count": 5,
+    "count": 9,
     "countries": 5,
     "names": [
-     "フランス24",
-     "アルモニター",
-     "アルジャジーラ"
+     "ザ・ウォー・ゾーン",
+     "中央通訊社",
+     "ザ・ヒンドゥー 国際"
     ],
     "items": [
      {
-      "source": "f24",
-      "title": "Lebanon: Macron visits French peacekeepers",
-      "url": "https://www.france24.com/en/video/20261221-lebanon-macron-visits-french-peacekeepers"
+      "source": "twz",
+      "title": "Home-Grown Ukrainian FP-7 Ballistic Missile Gets New Vote Of Confidence",
+      "url": "https://www.twz.com/land/home-grown-ukrainian-fp-7-ballistic-missile-gets-new-vote-of-confidence"
      },
      {
-      "source": "almonitor",
-      "title": "Macron in Lebanon to celebrate Christmas with French peacekeepers",
-      "url": "https://www.al-monitor.com/originals/2026/12/macron-lebanon-celebrate-christmas-french-peacekeepers"
+      "source": "cna-intl",
+      "title": "烏克蘭：FP-7彈道飛彈首度成功打擊俄羅斯目標",
+      "url": "https://www.cna.com.tw/news/aopl/202612230004.aspx"
      },
      {
-      "source": "aj",
-      "title": "France’s Macron to visit peacekeepers as tension rises in Lebanon",
-      "url": "https://www.aljazeera.com/news/2026/12/21/frances-macron-to-visit-peacekeepers-as-tension-rises-in-lebanon?traffic_source=rss"
+      "source": "thehindu",
+      "title": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
+      "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece"
      },
      {
       "source": "rti",
-      "title": "[國際] 聯合國維和部隊將撤出黎巴嫩 傳馬克宏將赴當地探視法軍",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1058815"
+      "title": "[國際] 澤倫斯基：烏國產FP-7彈道飛彈 首度成功打擊俄目標",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059099"
      },
      {
-      "source": "tass",
-      "title": "Macron says wants to create military mission in Lebanon to replace UN peacekeepers",
-      "url": "https://tass.com/world/2239049"
+      "source": "eurasiantimes",
+      "title": "Modelled on Russian S-400 Missile, Ukraine’s FP-7 Scores First ‘100% Successful’ Strike Against Russia",
+      "url": "https://www.eurasiantimes.com/kraines-fp-7-scores-first-100-successful/"
+     },
+     {
+      "source": "newtalk",
+      "title": "（影）澤連斯基：FP-7彈道飛彈首次完全成功打擊俄軍",
+      "url": "https://newtalk.tw/news/view/2026-12-22/1078283"
      }
     ]
    },
    "debug": {
     "rank": 7,
     "families": [
-     "aj",
-     "almonitor",
-     "france24",
+     "cna-tw",
+     "eurasiantimes",
+     "kyivindependent",
+     "meduza",
+     "newtalk",
      "rti",
-     "ru-state"
+     "thehindu",
+     "twz",
+     "ua-state"
     ],
-    "notes": [],
+    "notes": [
+     "読みの表に無い英字: FP-"
+    ],
     "tries": [],
     "numberConflicts": []
    }
   },
   {
-   "start": 75.12,
-   "end": 83.93,
+   "start": 84.06,
+   "end": 94.7,
    "category": "conflict",
-   "label": "紛争 · ガザ",
-   "country": "PS",
+   "label": "紛争 · イラク",
+   "country": "IQ",
    "countries": [
-    "PS",
-    "IL"
+    "IQ",
+    "IR",
+    "US"
    ],
-   "place": {
-    "name": "ガザ",
-    "lon": 34.45,
-    "lat": 31.5
-   },
+   "place": null,
    "anim": {
-    "kind": "none"
+    "kind": "strike"
    },
-   "headline": "フランス外相がガザに入る",
+   "headline": "イラクでドローン攻撃、イランが米を非難",
    "lines": [
     {
-     "start": 75.12,
+     "start": 84.06,
      "sub": "",
-     "text": "フランスのバロ外相は、支援物資を届けるため、ガザに短時間入ったと述べました。"
+     "text": "イランは、イラク南部で車がドローンに攻撃され、イラン人3人が死亡したことについて、アメリカの攻撃だと非難しました。"
     },
     {
-     "start": 80.44,
+     "start": 91.75,
      "sub": "",
-     "text": "イスラエル側は、ガザの封鎖は破られていないとしています。"
+     "text": "アメリカは、攻撃への関与を表明していません。"
     }
    ],
    "sources": {
-    "count": 4,
-    "countries": 4,
+    "count": 11,
+    "countries": 9,
     "names": [
-     "アルジャジーラ",
-     "フランス24",
-     "ミドル・イースト・アイ"
+     "ミドル・イースト・アイ",
+     "ザ・ヒンドゥー 国際",
+     "アルジャジーラ"
     ],
     "items": [
      {
+      "source": "mee",
+      "title": "Yemen condemns Iranian attacks on US air bases in Kuwait",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemen-condemns-iranian-attacks-us-air-bases-kuwait"
+     },
+     {
+      "source": "thehindu",
+      "title": "Iran blames U.S. for a rare drone strike in Iraq that killed 3 Iranians and an Iraqi",
+      "url": "https://www.thehindu.com/news/international/iran-blames-us-for-a-rare-drone-strike-in-iraq-that-killed-3-iranians-and-an-iraqi/article71846462.ece"
+     },
+     {
       "source": "aj",
-      "title": "France’s foreign minister briefly visits Gaza",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/frances-foreign-minister-briefly-visits-gaza?traffic_source=rss"
+      "title": "Mystery drone attack kills one Iraqi and three Iranians: What do we know?",
+      "url": "https://www.aljazeera.com/news/2026/12/22/mystery-drone-attack-kills-one-iraqi-and-three-iranians-what-do-we-know?traffic_source=rss"
      },
      {
       "source": "f24",
-      "title": "France's Barrot steps into Gaza to deliver aid in first for a foreign minister since war",
-      "url": "https://www.france24.com/en/middle-east/20261221-france-barrot-steps-into-gaza-to-deliver-aid-in-first-for-foreign-minister-since-war"
+      "title": "Knesset to probe claims of Iran strike",
+      "url": "https://www.france24.com/en/knesset-to-probe-claims-of-iran-strike"
      },
      {
-      "source": "mee",
-      "title": "Israel denies Gaza blockade breached after French foreign minister visits crossing",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-denies-gaza-blockade-breached-after-french-foreign-minister"
+      "source": "africanews",
+      "title": "Iran's Guards claim missile strike on US military base in Kuwait",
+      "url": "http://www.africanews.com/2026/12/22/irans-guards-claim-missile-strike-on-us-military-base-in-kuwait/"
      },
      {
-      "source": "almonitor",
-      "title": "France's Barrot enters Gaza briefly, first foreign minister since war",
-      "url": "https://www.al-monitor.com/originals/2026/12/frances-barrot-enters-gaza-briefly-first-foreign-minister-war"
+      "source": "bbc",
+      "title": "Iran blames US for deadly drone strike in Iraq",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o"
      }
     ]
    },
    "debug": {
     "rank": 8,
     "families": [
+     "africanews",
      "aj",
      "almonitor",
+     "asahi",
+     "bbc",
+     "cn-state",
      "france24",
-     "mee"
+     "mee",
+     "rti",
+     "ru-state",
+     "thehindu"
     ],
     "notes": [],
     "tries": [],
@@ -562,26 +611,27 @@
   "timing": {
    "clusterSec": 0.07,
    "scriptSec": 0.1,
-   "audioSec": 29.2,
-   "totalSec": 30.7
+   "audioSec": 32.6,
+   "totalSec": 34.6
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "チュウゴ_クカ'イグンワ、ク'ウボリョオニンガ/エンカイデノ'/ク'ンレンオ/オエ'、ボ'コオノ/チ'ンタオニ/モド'ッタト/ハッピョオ'/シマ'_シタ",
-   "0.1": "ク'ンレンワ/ニカゲツアマリ'ニ/オヨビ'、カイジョオテ'ンカイト/_シテワ'/モット'モ/ナガ'イト/_シテ'/イマ'_ス",
-   "1.0": "チュ'ウゴクガ/タ'イレンデ/ケンゾオ'/_シテ'/イル'/ゼロゼ'ロ/ヨンガタ'/ク'ウボニ、ヨンキ'メノ/デンジカタパ'ルトガ/ツ'_ク/コト'ガ、アタラシ'イ/エエセエガ'ゾオデ/ワカリマ'_シタ",
-   "1.1": "ク'ウボ/フッケンヨリ'/イッ'キ/オオクナリマ'_ス",
-   "2.0": "タイワ'ンガ/アメリカカラ'/コオニュウ'/_シタ'/セントオ'キ/エ'フ、イチロ'クノ/ブイガタ'/サン'キガ、タイトオノ'/_シコウキ'チニ/トオチャ_ク'/シマ'_シタ",
-   "2.1": "ハッチュウ'/_シタ'/_キタイノ'/ウチ'、_フタリ'ノリガ/トド'ク/ノワ'/ハジ'メテデ_ス",
-   "3.0": "タイワ'ンノ/カイジュンショ'ワ、エンガン'ヨオノ/タキノオテエ'/ゴジュウ'/ニ'セキオ、カイジョオノ'/ブ'タイカラ/カ'_クチノ/ガンジュンタイエ'/ウ_ツシマ'_シタ",
-   "3.1": "_キシ'ト/ウ'ミノ/ケ'エビオ/_ヒト'ツノ/_シキ'ニ/マトメ'、_フシンナ'/フ'ネエノ/タイオオオ'/ハヤメ'ルト/_シテ'/イマ'_ス",
-   "4.0": "セルビアノ'/バクヤ_クコオジョ'オデ/オキ'タ/バ_クハツニ'/ツ'イテ、アメリカノ'/ジョオホオキ'カンガ/ロシア'グンノ/ジョオホオキ'カンノ/カ'ンヨオ/_シテキ'/_シタ'ト/ホオジラレマ'_シタ",
-   "4.1": "ロシアガワワ'、キャッカン'テキナ/チョ'オサオ/モトメ'テ/イマ'_ス",
-   "5.0": "カイジセンモンメ'ディアニ/ヨルト'、リ'ビアノ/ベンガジコ'オオ/ハ'ナレタ/ロ'シアノ/カモ_ツセン'/ニ'セキガ、インド'ヨオオ/コ'オコオ/_シテ'/イマ'_ス",
-   "6.0": "フランスノ'/マクロンダイト'オリョオガ/レ'バノンデ、コクレンノ'/ヘエワ'/イジカ'ツドオニ/クワワル'/フランス'グンノ/ブ'タイオ/タズネマ'_シタ",
-   "7.0": "フランスノ'/バロガ'イショオワ、シエンブ'ッシオ/トドケ'ル/タメ'、ガ'ザニ/タンジ'カン/ハ'イッタト/ノベマ'_シタ",
-   "7.1": "イスラエルガワワ'、ガ'ザノ/フウサワ'/ヤブ'ラレテ/イナイト'/_シテ'/イマ'_ス",
+   "0.0": "タイワンコクボ'オブワ、チュウゴクグ'ンキ/ジュウヨ'ンキガ/タイワ'ンノ/シュウヘンニ'/デ'テ、ウチジュウイッ'キガ/チュウカンセンオ'/コエタ'ト/ハッピョオ'/シマ'_シタ",
+   "0.1": "コクボ'オブニ/ヨルト'、グ'ンキワ/チュ'ウゴクノ/カンテエト'/アワセ'テ/センビケ'エカイノ/ジュンコオオ'/オコナイ'、タイワン'グンガ/カン_シ'/シマ'_シタ",
+   "1.0": "タイワンコクボ'オブワ、チュ'ウゴクガ/カン_シュク'ショオノ/_シュセンエエセエハッシャセ'ンタアカラ、エエセエオ'/ノセタ'/ロケ'ットオ/ウチアゲタ'ト/ハッピョオ'/シマ'_シタ",
+   "1.1": "ロケ'ットワ/タイワ'ンノ/ボオクウ_シキベツ'ケンノ/ナンセエ'ブオ/トオリ'、ニ_シタイヘ'エヨオエ/ムカッタ'ト/_シテ'/イマ'_ス",
+   "2.0": "タイワンカ'イグンワ、コ_クサンノ'/スイチョ_クハッシャソ'オチオ/フリゲ'エトニ/ハジ'メテ/トオサイ'/シマ'_シタ",
+   "2.1": "カイシュウノ'/ア'ト、グ'ンノ/カレ'ンダアノ/シャシンデ'、トオサイ_シタ'/ス'ガタガ/コオカイ'/サレマ'_シタ",
+   "3.0": "タイワ'ンワ、コオソクジュン_シテエ'/ゴジュウニ'セキオ/チ'イキノ/_シキ'ノ/_シタニ'/オキ'、エンガンボ'オエエノ/タイセエオ'/_ツクリカエ'テ/イマ'_ス",
+   "3.1": "チュウゴクジンミンカイホ'オグンノ/グレエゾ'オンノ/キョ'オイニ/タ'イショスル/タメ'ト/_シテ'/イマ'_ス",
+   "4.0": "チョオセンチュウオオツ'ウシンニ/ヨルト'、キムジョ'ンウンシワ/ロオドオトオノ'/カ'イギデ、カ_クタ'イセエオ/ツヨメ'ル/ア'ラタナ/ソ'チオ/キメタ'ト/ノベマ'_シタ",
+   "4.1": "キムジョ'ンウンシワ、_キタチョオセ'ンノ/カ_クセ'ンリョクオ/サ'ラニ/カクダイスルトモ'/ヒョオメエ'/シマ'_シタ",
+   "5.0": "セルビアノ'/シュ'トノ/チ'カクデ/オキ'タ/バ_クハツノ'/シ'シャガ、ニジュウ'ニンニ/フエマ'_シタ",
+   "5.1": "ロシアダイトオリョオ'フワ、ロ'シアノ/カ'ンヨオ/コ'ンキョガ/ナ'イト/_シテ'/_ヒテエ'/シマ'_シタ",
+   "6.0": "ウクラ'イナノ/ゼレン_スキイダイト'オリョオワ、コ_クサンノ'/ダンドオミ'サイル/エ_フピイナ'ナデ、ロ'シアノ/グンジモ'_クヒョオエノ/コオゲキニ'/ハジ'メテ/セエコオ_シタ'ト/ノベマ'_シタ",
+   "7.0": "イ'ランワ、イラクナ'ンブデ/クルマガ'/ドロ'オンニ/コオゲ_キサレ'、イラン'ジン/サン'ニンガ/シボオ_シタ'/コト'ニ/ツ'イテ、アメリカノ'/コオゲキダト'/ヒ'ナン/シマ'_シタ",
+   "7.1": "アメリカワ'、コオゲキエノ'/カ'ンヨオ/ヒョオメエ'/_シテ'/イマセ'ン",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
