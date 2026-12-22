@@ -6,6 +6,7 @@
 - nk/source/releases.jsonl：防衛省・内閣官房「北朝鮮のミサイル等関連情報」の発表（取ったままの本文、
   一覧の発射の日・発表時刻）
 - nk/source/cns.json：CNS North Korea Missile Test Database の記録（nk.cns_import が写したもの）
+- nk/source/mod_types.json：防衛省の表「北朝鮮による核実験・弾道ミサイル等発射事案」の弾種の書き写し（2019 年〜）
 - nk/sites.json：発射地点の表
 - nk/specs.json・nk/images.json：弾種と発射台の諸元、参考画像の掲載元（nk.specs）
 
@@ -16,10 +17,15 @@
 - stats.json：癖の集計（母数つき）
 - status.json：件数と範囲、表に無い鍵（unknown_keys）
 - specs.json：諸元の表（公開用）
+- places.json：近い地点（5 km 以内）を 1 つにまとめた発射地。数える時に使う
 
 決まり（所有者の決定、2026-12-16）：
 - 防衛省の発表がある回は、その値を採る。発表に無い欄（発射地点の座標・方位・弾種）だけを、同じ発射の
   CNS の値で補い、出どころを cns にする。
+- 弾種は防衛省の表が先、無ければ CNS。区分（class）は防衛省の表 → 決まった弾種の区分。防衛省の区分と CNS の弾種の
+  区分が食い違う発は、弾種を null にして区分だけを防衛省の値にする。
+- 防衛省の発表から発が 1 つも読めない回と、発表の発数より行が少ない回は、同じ回の残りの CNS の発で行を足す
+  （発数は防衛省の値が先。防衛省の表の発数が発表と違う回は、表の値）。
 - 防衛省の発表が手元に無い回（2019 年以前など）は CNS の記録から作り、出典を CNS と明記する。
 - 防衛省と CNS の値が食い違えば、どちらが正しいかは決めず、両方を crosscheck.json に並べる。
 
@@ -34,10 +40,11 @@ import collections
 import datetime
 import json
 import math
+import re
 import statistics
 from pathlib import Path
 
-from nk.mod_collect import merge_editions
+from nk.mod_collect import ORG as MOD_ORG, merge_editions
 from nk.mod_parse import parse_release
 from nk import specs as SP
 from nk.schema import validate_event, validate_launch
@@ -50,6 +57,7 @@ CNS_ORG = "CNS North Korea Missile Test Database"
 CNS_URL = "https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/"
 LANDING_JA = {"sea-of-japan": "日本海", "yellow-sea": "黄海", "pacific-ocean": "太平洋", "north-korea": "北朝鮮の領内"}
 MATCH_MINUTES = 30
+PLACE_KM = 5.0
 WEEKDAYS = "月火水木金土日"
 
 
@@ -82,7 +90,7 @@ def load_releases(path: Path = SRC / "releases.jsonl") -> list[dict]:
             continue
         rec = json.loads(line)
         if rec.get("format") == "pdf":
-            html = "<html><body>" + "".join(f"<p>{ln}</p>" for ln in rec.get("text", "").splitlines()) + "</body></html>"
+            html = "<html><body>" + "".join(f"<p>{ln}</p>" for ln in pdf_paragraphs(rec.get("text", ""))) + "</body></html>"
         else:
             html = rec.get("html", "")
         r = parse_release(html, rec["url"])
@@ -96,6 +104,36 @@ def load_releases(path: Path = SRC / "releases.jsonl") -> list[dict]:
 
 def load_cns(path: Path = SRC / "cns.json") -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))["rows"]
+
+
+def load_types(path: Path = SRC / "mod_types.json") -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["rows"] if path.exists() else []
+
+
+def load_shots(path: Path = SRC / "mod_types.json") -> dict[str, int]:
+    """防衛省の表の発数のうち、発表の本文と違うもの（発射の日 → 発数）。"""
+    if not path.exists():
+        return {}
+    return {r["date"]: r["shots"] for r in json.loads(path.read_text(encoding="utf-8")).get("shots") or []}
+
+
+_PARA = re.compile(r"^(?:[0-9０-９]+[．.]|[①-⑳]|（お知らせ）|(?:令和|平成)\S+年)")
+
+
+def pdf_paragraphs(text: str) -> list[str]:
+    """PDF から取り出した本文の行を、段落につなぐ（紙の幅で折られた文は、折り目で数や語が切れている）。
+    空の行と、番号（１．・①）で始まる行で段落を分ける。"""
+    out, open_ = [], False
+    for ln in text.replace("\x0c", "\n").splitlines():
+        ln = " ".join(ln.split())
+        if not ln:
+            open_ = False
+        elif open_ and not _PARA.match(ln):
+            out[-1] += ln
+        else:
+            out.append(ln)
+            open_ = bool(re.match(r"^(?:[0-9０-９]+[．.]|[①-⑳])", ln))
+    return out
 
 
 def load_sites(path: Path = ROOT / "nk" / "sites.json") -> dict:
@@ -179,7 +217,7 @@ def fill_from_cns(row: dict, c: dict, sites: dict, known: set | None = None, unk
     if c.get("missile") and row["missile"]["key"] is None:
         key = known_missile(c, known, unknown)
         if key:
-            row["missile"] = {"key": key, "id_basis": "cns"}
+            row["missile"].update({"key": key, "id_basis": "cns"})
     site = known_site(c, sites, unknown) if row["site"]["lat"] is None else None
     if site:
         row["site"].update({"key": site["key"], "lat": site["lat"], "lon": site["lon"], "basis": "cns"})
@@ -279,7 +317,8 @@ def cns_row(c: dict, eid: str, seq: int, sites: dict, known: set | None = None, 
         "time_text": None,
         "kind": "slv" if c.get("missile_type") == "SLV" else "ballistic",
         "kind_certain": True, "kind_text": c.get("missile_name"),
-        "missile": {"key": missile, "id_basis": "cns" if missile else None},
+        "missile": {"key": missile, "id_basis": "cns" if missile else None, "class": None, "class_basis": None,
+                    "text": None},
         "site": {"key": site["key"] if site else None, "lat": site["lat"] if site else None,
                  "lon": site["lon"] if site else None, "basis": "cns" if site else None,
                  "text": site["name_ja"] if site else None},
@@ -298,8 +337,108 @@ def cns_row(c: dict, eid: str, seq: int, sites: dict, known: set | None = None, 
     return row
 
 
+def table_shots(e: dict, rows: list[dict], shots: int) -> list[dict]:
+    """防衛省の表の発数（後の分析で確定した数）を回の発数にする。発表の言い方は shots_text に残る。
+    行の方が多ければ、値（時刻・最高高度・飛距離）の少ない行から落とす。"""
+    e["shots"] = e["min_shots"] = shots
+    def known(r):
+        return sum(r[f]["v"] is not None for f in ("time_jst", "apogee_km", "range_km"))
+    keep = sorted(sorted(rows, key=lambda r: (-known(r), r["seq"]))[:shots], key=lambda r: r["seq"])
+    return keep
+
+
+def add_cns_rows(e: dict, rows: list[dict], left: list[dict], sites: dict, known: set | None, unknown: dict) -> list[dict]:
+    """防衛省の発表から読めた行（rows）が足りない回に、同じ回の残りの CNS の発（left）で行を足す（出典は両方）。
+    - 行が 1 つも無い回：発数は防衛省の値が先で、数の値があればそれを超えて作らない。発数の記載が無ければ行の数。
+    - 行がある回：発数が数で分かっている時だけ、その数まで足す。「少なくとも N 発」で残りの方が多い時は足さない。
+    種別の言い方（kind_certain・kind_text）は発表に合わせる。行は時刻の順に番号を付け直す。"""
+    if rows and e["shots"] is None:
+        room = 0
+    else:
+        room = None if e["shots"] is None else max(0, e["shots"] - len(rows))
+        at_least = (e["shots_text"] or "").split("・")[-1].startswith("少なくとも")
+        if rows and at_least and len(left) > room:
+            room = 0                   # どの発がその数に入るかを発表が決めていない
+    left = sorted(left, key=lambda c: (c["time_jst"] or "", c["series"]))[:room]
+    mod = [{"org": MOD_ORG, "url": x["url"], "edition": x["edition"]} for x in e["editions"]]
+    empty = not rows
+    for c in left:
+        r = cns_row(dict(c, date=e["date"]), e["id"], len(rows) + 1, sites, known, unknown)
+        r["sources"] = mod + r["sources"]
+        if e["said_kind"] and r["kind"] == "ballistic":
+            r.update(e["said_kind"])
+        rows = rows + [r]
+    rows = sorted(rows, key=lambda r: (r["time_jst"]["v"] is None, r["date"], r["time_jst"]["v"] or "", r["seq"]))
+    for i, r in enumerate(rows, start=1):
+        r.update({"seq": i, "id": f"{e['id']}-{i}"})
+    e["launches"] = [r["id"] for r in rows]
+    if empty and rows and e["shots"] is None:
+        e["min_shots"] = max(len(rows), e["min_shots"])
+        if e["shots_text"] is None:
+            e["shots"] = e["min_shots"]
+    return rows
+
+
+# ------------------------------------------------------------------ 弾種と区分
+def apply_types(launches: list[dict], types: list[dict], specs: dict | None) -> tuple[list[dict], dict]:
+    """防衛省の弾種の表（types）を発に当て、弾種と区分を決める。時刻のある行はその日・その時刻の発、無い行はその日の
+    全発。返すのは（どの発にも当たらなかった行, {発の id: 防衛省の値で退けた CNS の弾種の鍵}）。"""
+    cls = {m["key"]: m.get("class") for m in (specs or {}).get("missiles") or []}
+    by_day = collections.defaultdict(list)
+    for r in launches:
+        by_day[r["date"]].append(r)
+    unmatched, dropped = [], {}
+    for t in types:
+        hit = [r for r in by_day.get(t["date"], []) if t["time"] is None or r["time_jst"]["v"] == t["time"]]
+        if not hit:
+            unmatched.append({k: t[k] for k in ("date", "time", "text")})
+        for r in hit:
+            m = r["missile"]
+            was = m["key"]
+            m["text"] = t["text"]
+            if t["class"]:
+                m.update({"class": t["class"], "class_basis": "official"})
+            if t["key"]:
+                m.update({"key": t["key"], "id_basis": "official"})
+            elif was and t["class"] and cls.get(was) and cls[was] != t["class"]:
+                m.update({"key": None, "id_basis": None})
+            if was and m["key"] != was:
+                dropped[r["id"]] = was
+    for r in launches:
+        m = r["missile"]
+        if m["class"] is None and cls.get(m["key"]):
+            m.update({"class": cls[m["key"]], "class_basis": "cns"})
+    return unmatched, dropped
+
+
+# ------------------------------------------------------------------ 発射地のまとまり
+def distance_km(a: dict, b: dict) -> float:
+    la, lb = math.radians(a["lat"]), math.radians(b["lat"])
+    h = (math.sin((lb - la) / 2) ** 2
+         + math.cos(la) * math.cos(lb) * math.sin(math.radians(b["lon"] - a["lon"]) / 2) ** 2)
+    return 2 * R_EARTH * math.asin(math.sqrt(h))
+
+
+def places(launches: list[dict], sites: dict) -> list[dict]:
+    """発射に使われた地点どうしで、5 km 以内でつながる物を 1 つにまとめる。発の無い地点は 1 つで 1 まとまり。
+    鍵・名前・座標は、発の数が一番多い地点の物（同数なら鍵の順）。"""
+    shots = collections.Counter(r["site"]["key"] for r in launches if r["site"]["key"])
+    left = sorted(sites)
+    out = []
+    while left:
+        group = [left.pop(0)]
+        for k in group:                       # つながる地点を足しながら回す
+            near = [x for x in left if shots[k] and shots[x] and distance_km(sites[k], sites[x]) <= PLACE_KM]
+            group += near
+            left = [x for x in left if x not in near]
+        top = sites[min(group, key=lambda k: (-shots[k], k))]
+        out.append({"key": top["key"], "name": top["name_ja"], "lat": top["lat"], "lon": top["lon"], "sites": sorted(group)})
+    return sorted(out, key=lambda p: p["key"])
+
+
 # ------------------------------------------------------------------ 作る
-def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None = None) -> dict:
+def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None = None,
+          types: list[dict] | None = None, shots: dict[str, int] | None = None) -> dict:
     mod_events = merge_editions(parsed)
     cns_by_day = collections.defaultdict(list)
     month_only = []
@@ -319,16 +458,24 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
     events, launches, cross = [], [], []
     for e in mod_events:
         rows = e.pop("rows")
+        if e["date"] in (shots or {}):
+            rows = table_shots(e, rows, shots[e["date"]])
         cday = pairs.get(e["date"])
         cs = cns_by_day.get(cday, []) if cday else []
-        for r, c in match_rows(rows, cs):
+        said = {k: e[k] for k in ("id", "date", "shots", "min_shots", "editions")}
+        pairs_here = match_rows(rows, cs)
+        for r, c in pairs_here:
             if c:
                 fill_from_cns(r, c, sites, known, unknown)
             add_impact(r)
+        used = [id(c) for _, c in pairs_here if c]
+        own = {id(r) for r in rows}
+        rows = add_cns_rows(e, rows, [c for c in cs if id(c) not in used], sites, known, unknown)
+        cross.append(_compare(said, [r for r in rows if id(r) in own], cday, cs))   # 防衛省の値だけを CNS と比べる
+        e.pop("said_kind")
         e["source"] = "mod"
         events.append(e)
         launches.extend(rows)
-        cross.append(_compare(e, rows, cday, cs))
 
     paired_cns_days = set(pairs.values())
     for day in sorted(cns_by_day):
@@ -345,6 +492,16 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
             cross.append({"date": day, "status": "CNS のみ", "mod": None,
                           "cns": {"date": day, "shots": len(cs)}, "diffs": []})
 
+    unmatched, dropped = apply_types(launches, types or [], specs)
+    for r in launches:
+        if r["id"] in dropped:
+            x = next((x for x in cross if x["mod"] and x["mod"]["event"] == r["event"]), None)
+            if x:
+                x["diffs"].append({"field": "missile", "seq": r["seq"], "mod": r["missile"]["key"] or r["missile"]["class"],
+                                   "cns": dropped[r["id"]]})
+                if x["status"] == "一致":
+                    x["status"] = "値の差"
+
     rules = estimate_rules(launches, specs)
     by_rule = collections.Counter()
     for r in launches:
@@ -357,6 +514,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
     launches.sort(key=lambda r: (r["event"], r["seq"]))
     cross.sort(key=lambda x: x["date"])
     return {"events": events, "launches": launches, "crosscheck": cross, "month_only": month_only,
+            "mod_types_unmatched": unmatched, "places": places(launches, sites),
             "unknown_keys": {k: dict(sorted(unknown[k].items())) for k in ("missiles", "sites")},
             "range_by_rule": {k: by_rule.get(k, 0) for k in ("missile_median", "spec_flown", "spec_low", "apogee_ratio")},
             "rules": {"range_by_missile": {k: {"median_km": v[0], "n": v[1]} for k, v in rules["range_by_missile"].items()},
@@ -450,7 +608,8 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
     src, out = src or SRC, out or OUT
     spec_doc, images = SP.load(), SP.load_images()
     errs = [f"nk/specs.json: {x}" for x in SP.validate(spec_doc, images)]
-    data = build(load_releases(src / "releases.jsonl"), load_cns(src / "cns.json"), load_sites(), spec_doc)
+    data = build(load_releases(src / "releases.jsonl"), load_cns(src / "cns.json"), load_sites(), spec_doc,
+                 load_types(src / "mod_types.json"), load_shots(src / "mod_types.json"))
     for e in data["events"]:
         errs += [f"{e['id']}: {x}" for x in validate_event({k: v for k, v in e.items() if k != "source"})]
     for r in data["launches"]:
@@ -469,6 +628,7 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
     write("crosscheck.json", data["crosscheck"])
     write("stats.json", stats(data["events"], data["launches"]))
     write("specs.json", SP.public(spec_doc, images))
+    write("places.json", {"places": data["places"]})
     st = collections.Counter(x["status"] for x in data["crosscheck"])
     write("status.json", {
         "events": len(data["events"]), "launches": len(data["launches"]),
@@ -486,6 +646,7 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
             "rules": data["rules"],
         },
         "unknown_keys": data["unknown_keys"],
+        "mod_types_unmatched": data["mod_types_unmatched"],
     })
     print(f"回 {len(data['events'])}・発 {len(data['launches'])}・突き合わせ {dict(st)}")
     said = unknown_text(data["unknown_keys"])

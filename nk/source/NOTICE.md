@@ -21,3 +21,8 @@
 
 - 防衛省・内閣官房「北朝鮮のミサイル等関連情報」の発表の写し。1 行に 1 本（html は取ったままの本文、pdf は取り出した本文）。出典は各行の `url`。
   https://www.mod.go.jp/j/surround/northKorea/index.html
+
+## mod_types.json
+
+- 防衛省「北朝鮮による核実験・弾道ミサイル等発射事案」（令和8年12月）の、2019 年以降の弾種の欄の書き写し。`text` が原文、`class`・`key` はこのリポジトリの区分と弾種の鍵。
+  https://www.mod.go.jp/j/surround/pdf/dprk_bm_a.pdf

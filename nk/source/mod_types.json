@@ -1,0 +1,654 @@
+{
+ "source": {
+  "org": "防衛省",
+  "title": "北朝鮮による核実験・弾道ミサイル等発射事案",
+  "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_a.pdf",
+  "fetched_utc": "2026-12-22T01:34Z",
+  "sha256": "69f0d7e79d4e2b2be64310a892cf7de829add64b34b01208c9257ec56747f4fd"
+ },
+ "rows": [
+  {
+   "date": "2019-05-04",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2019-05-09",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2019-07-25",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2019-07-31",
+   "time": null,
+   "text": "短距離弾道ミサイル（可能性）",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2019-08-02",
+   "time": null,
+   "text": "短距離弾道ミサイル（可能性）",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2019-08-06",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2019-08-10",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｂ）",
+   "class": "SRBM",
+   "key": "hwasong-11b"
+  },
+  {
+   "date": "2019-08-16",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｂ）",
+   "class": "SRBM",
+   "key": "hwasong-11b"
+  },
+  {
+   "date": "2019-08-24",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2019-09-10",
+   "time": "06:53",
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2019-09-10",
+   "time": "07:12",
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2019-10-02",
+   "time": null,
+   "text": "ＳＬＢＭ「北極星３」",
+   "class": "SLBM",
+   "key": "pukguksong-3"
+  },
+  {
+   "date": "2019-10-31",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2019-11-28",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2020-03-02",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2020-03-09",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2020-03-21",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｂ）",
+   "class": "SRBM",
+   "key": "hwasong-11b"
+  },
+  {
+   "date": "2020-03-29",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2021-03-25",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｄ）",
+   "class": "SRBM",
+   "key": "hwasong-11c"
+  },
+  {
+   "date": "2021-09-15",
+   "time": null,
+   "text": "短距離弾道ミサイル（鉄道発射型）",
+   "class": "SRBM",
+   "key": "rail-mobile-kn-23"
+  },
+  {
+   "date": "2021-10-19",
+   "time": null,
+   "text": "新型の潜水艦発射弾道ミサイル",
+   "class": "SLBM",
+   "key": "hwasong-11s"
+  },
+  {
+   "date": "2022-01-05",
+   "time": null,
+   "text": "新型弾道ミサイル",
+   "class": null,
+   "key": null
+  },
+  {
+   "date": "2022-01-14",
+   "time": null,
+   "text": "短距離弾道ミサイル（鉄道発射型）",
+   "class": "SRBM",
+   "key": "rail-mobile-kn-23"
+  },
+  {
+   "date": "2022-01-17",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｂ）",
+   "class": "SRBM",
+   "key": "hwasong-11b"
+  },
+  {
+   "date": "2022-01-27",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2022-01-30",
+   "time": null,
+   "text": "IRBM級の弾道ミサイル「火星12」",
+   "class": "IRBM",
+   "key": "hwasong-12"
+  },
+  {
+   "date": "2022-02-27",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2022-03-05",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2022-03-24",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2022-05-04",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2022-05-07",
+   "time": null,
+   "text": "新型の潜水艦発射弾道ミサイル",
+   "class": "SLBM",
+   "key": "hwasong-11s"
+  },
+  {
+   "date": "2022-05-12",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2022-05-25",
+   "time": "05:59",
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2022-05-25",
+   "time": "06:42",
+   "text": "短距離弾道ミサイル（ＡまたはＤの可能性）",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2022-06-05",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ、Ｂ、Ｃを含む）",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2022-09-25",
+   "time": null,
+   "text": "新型の潜水艦発射弾道ミサイル",
+   "class": "SLBM",
+   "key": "hwasong-11s"
+  },
+  {
+   "date": "2022-09-28",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｄ）",
+   "class": "SRBM",
+   "key": "hwasong-11c"
+  },
+  {
+   "date": "2022-09-29",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2022-10-01",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2022-10-04",
+   "time": null,
+   "text": "IRBM以上の射程を有する弾道ミサイル（新型のIRBM級弾道ミサイルの可能性も否定できず）",
+   "class": null,
+   "key": null
+  },
+  {
+   "date": "2022-10-06",
+   "time": "06:00",
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2022-10-06",
+   "time": "06:15",
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2022-10-09",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2022-10-14",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2022-11-03",
+   "time": "07:39",
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2022-11-03",
+   "time": "08:39",
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2022-11-03",
+   "time": "08:48",
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2022-11-03",
+   "time": "21:34",
+   "text": "スカッドＣ",
+   "class": "SRBM",
+   "key": "scud-c"
+  },
+  {
+   "date": "2022-11-03",
+   "time": "21:39",
+   "text": "スカッドＣ",
+   "class": "SRBM",
+   "key": "scud-c"
+  },
+  {
+   "date": "2022-11-03",
+   "time": "21:42",
+   "text": "スカッドＣ",
+   "class": "SRBM",
+   "key": "scud-c"
+  },
+  {
+   "date": "2022-11-09",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ又はＤの可能性）",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2022-11-17",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2022-11-18",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2022-12-18",
+   "time": null,
+   "text": "弾道ミサイル（スカッドＥＲベースの可能性）",
+   "class": null,
+   "key": null
+  },
+  {
+   "date": "2022-12-23",
+   "time": null,
+   "text": "弾道ミサイル（「極超音速ミサイル」と称する弾道ミサイルであった可能性）",
+   "class": null,
+   "key": null
+  },
+  {
+   "date": "2022-12-31",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2023-01-01",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2023-02-18",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星15」",
+   "class": "ICBM",
+   "key": "hwasong-15"
+  },
+  {
+   "date": "2023-02-20",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2023-03-16",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星17」",
+   "class": "ICBM",
+   "key": "hwasong-17"
+  },
+  {
+   "date": "2023-03-19",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2023-03-27",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2023-04-13",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星18」",
+   "class": "ICBM",
+   "key": "hwasong-18"
+  },
+  {
+   "date": "2023-06-15",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2023-07-12",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星18」",
+   "class": "ICBM",
+   "key": "hwasong-18"
+  },
+  {
+   "date": "2023-07-24",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2023-08-30",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｂ）",
+   "class": "SRBM",
+   "key": "hwasong-11b"
+  },
+  {
+   "date": "2023-09-13",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2023-12-17",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2023-12-18",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星18」",
+   "class": "ICBM",
+   "key": "hwasong-18"
+  },
+  {
+   "date": "2024-01-14",
+   "time": null,
+   "text": "IRBM級の弾道ミサイル",
+   "class": "IRBM",
+   "key": null
+  },
+  {
+   "date": "2024-03-18",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2024-04-02",
+   "time": null,
+   "text": "IRBM級の弾道ミサイル「火星16ナ」",
+   "class": "IRBM",
+   "key": "hwasong-16b"
+  },
+  {
+   "date": "2024-04-22",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2024-05-30",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2024-06-26",
+   "time": null,
+   "text": "IRBM級の弾道ミサイル",
+   "class": "IRBM",
+   "key": null
+  },
+  {
+   "date": "2024-09-12",
+   "time": null,
+   "text": "短距離弾道ミサイル（Ｃ）",
+   "class": "SRBM",
+   "key": "kn-25"
+  },
+  {
+   "date": "2024-09-18",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2024-10-31",
+   "time": null,
+   "text": "ICBM級の弾道ミサイル「火星19」",
+   "class": "ICBM",
+   "key": "hwasong-19"
+  },
+  {
+   "date": "2024-11-05",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2025-01-06",
+   "time": null,
+   "text": "IRBM級の弾道ミサイル「火星16ナ」またはその改良型",
+   "class": "IRBM",
+   "key": null
+  },
+  {
+   "date": "2025-05-08",
+   "time": "09:20",
+   "text": "短距離弾道ミサイル（Ａ）",
+   "class": "SRBM",
+   "key": "hwasong-11a"
+  },
+  {
+   "date": "2026-01-27",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2026-04-08",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2026-04-19",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2026-08-06",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2026-08-20",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  },
+  {
+   "date": "2026-12-09",
+   "time": null,
+   "text": "短距離弾道ミサイル",
+   "class": "SRBM",
+   "key": null
+  }
+ ],
+ "shots": [
+  {
+   "date": "2020-03-09",
+   "shots": 2,
+   "text": "弾道ミサイル2発を発射"
+  },
+  {
+   "date": "2021-10-19",
+   "shots": 1,
+   "text": "弾道ミサイル1発を発射"
+  },
+  {
+   "date": "2022-01-05",
+   "shots": 1,
+   "text": "弾道ミサイル1発を発射"
+  },
+  {
+   "date": "2022-05-25",
+   "shots": 2,
+   "text": "弾道ミサイル2発を発射"
+  },
+  {
+   "date": "2022-06-05",
+   "shots": 8,
+   "text": "弾道ミサイル8発を発射"
+  }
+ ]
+}

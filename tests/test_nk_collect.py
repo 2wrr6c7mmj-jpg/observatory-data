@@ -52,7 +52,7 @@ class TestMerge(unittest.TestCase):
     def check_valid(self, events):
         for ev in events:
             rows = ev.pop("rows")
-            self.assertEqual(validate_event(ev), [], ev["id"])
+            self.assertEqual(validate_event({k: v for k, v in ev.items() if k != "said_kind"}), [], ev["id"])
             for r in rows:
                 self.assertEqual(validate_launch(r), [], r["id"])
             ev["rows"] = rows
