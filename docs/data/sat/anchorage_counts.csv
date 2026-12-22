@@ -179,3 +179,7 @@ QDH,2026-12-20T09:55:40Z,sentinel-1d,ascending,171,QDH-land-v2,win-1,4,A1:1;B:3,
 QGZ,2026-12-20T09:55:40Z,sentinel-1d,ascending,171,QGZ-land-v3,win-1,16,A1:1;A2:2;A3:5;B:8,12,4
 QJG,2026-12-20T09:55:40Z,sentinel-1d,ascending,171,QJG-land-v1,win-1,8,A1:1;B:7,3,5
 LSN,2026-12-20T09:56:30Z,sentinel-1d,ascending,171,LSN-land-v1,win-1,5,A1:0;A2:0;B:5,4,1
+HKG,2026-12-21T10:32:45Z,sentinel-1d,ascending,11,HKG-land-v1,win-1,4,A1:0;B:4,3,1
+JMN,2026-12-21T10:32:45Z,sentinel-1d,ascending,11,JMN-land-v1,win-1,4,A1:0;B:4,2,2
+XCD,2026-12-21T10:32:45Z,sentinel-1d,ascending,11,XCD-land-v1,win-1,2,A1:2;B:0,2,0
+HPU,2026-12-21T10:33:14Z,sentinel-1d,ascending,11,HPU-land-v2,win-1,10,A1:0;A2:2;B:8,5,5

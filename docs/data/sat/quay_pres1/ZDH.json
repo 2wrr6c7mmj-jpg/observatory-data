@@ -530,7 +530,7 @@
   },
   {
    "acquired_utc": "2026-12-20T09:54:00Z",
-   "relative_orbit": 171,
+   "relative_orbit": "171",
    "present_pres1": 5,
    "present_current": 5,
    "change_flags": 4,
