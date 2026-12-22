@@ -212,7 +212,8 @@ def _event_day(r: dict) -> str | None:
 def merge_editions(parsed: list[dict]) -> list[dict]:
     """parse_release の結果（各要素に "url" を足したもの）を、回ごとにまとめる。
 
-    返す回の辞書は nk.schema.validate_event の欄に "rows"（発の行の一覧、validate_launch の欄）を足したもの。
+    返す回の辞書は nk.schema.validate_event の欄に "rows"（発の行の一覧、validate_launch の欄）と
+    "said_kind"（発表の種別の言い方）を足したもの。
     同じ URL が 2 度あれば 1 度だけ使う。
     """
     seen: set[str] = set()
@@ -229,12 +230,13 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
     for day in sorted(by_day):
         eds = by_day[day]
         eid = f"{day}-a"
-        timed: dict[tuple[str, str], tuple[dict, list[dict]]] = {}
+        timed: dict[tuple[str, str, int], tuple[dict, list[dict]]] = {}
         untimed: list[tuple[dict, dict]] = []
         for ed in eds:
             if not ed["launches"]:
                 continue
             untimed_here = []
+            same: dict[tuple[str, str], int] = {}
             for row in ed["launches"]:
                 t = row["time_jst"]["v"]
                 # 発の日は本文が書く発射の日。書かれていない発と、この回の日（か翌日）でない発は、回の日にする
@@ -242,7 +244,9 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
                     row = dict(row, date=day)
                 src = {"org": ORG, "url": ed["url"], "edition": ed["edition"]}
                 if t:
-                    k = (row["date"], t)
+                    # 1 つの版が同じ分の発を 2 つ書いていれば、別の発（何番目かで後の版と組む）
+                    n = same[(row["date"], t)] = same.get((row["date"], t), 0) + 1
+                    k = (row["date"], t, n)
                     prev = timed.get(k)
                     timed[k] = (row, (prev[1] if prev else []) + [src])
                 else:
@@ -269,7 +273,15 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
         for se in series:
             stated = [x["shots"] for x in se if x["shots"] is not None]
             mins = [x["min_shots"] or 0 for x in se]
-            counted = len({r["time_jst"]["v"] or f"_{i}" for x in se for i, r in enumerate(x["launches"])})
+            per: dict[str, int] = {}
+            for x in se:
+                here: dict[str, int] = {}
+                for i, r in enumerate(x["launches"]):
+                    k = r["time_jst"]["v"] or f"_{i}"
+                    here[k] = here.get(k, 0) + 1
+                for k, v in here.items():
+                    per[k] = max(per.get(k, 0), v)
+            counted = sum(per.values())
             if stated:
                 # 系列の中では後の版の発数を採る（続報で発数が直ることがある）
                 total += stated[-1]
@@ -278,6 +290,7 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
             total_min += max(mins + [counted, 0])
         shots = max(total, n) if numeric and total else None
         min_shots = shots if shots is not None else max(total_min, n, 1)
+        said = [ed["said_kind"] for ed in reversed(eds) if ed.get("said_kind")]
         texts = []
         for ed in eds:
             if ed["shots_text"] and ed["shots_text"] not in texts:
@@ -289,6 +302,8 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
             "editions": [{"url": ed["url"], "edition": ed["edition"], "published_jst": ed.get("published_jst")}
                          for ed in eds],
             "rows": rows,
+            # 発表の種別の言い方（CNS の発で行を作る時に合わせる）。言い切った版があればそれ、無ければ最後の版
+            "said_kind": next((k for k in said if k["kind_certain"]), said[0] if said else None),
         })
     return events
 

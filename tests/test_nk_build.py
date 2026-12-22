@@ -288,6 +288,79 @@ class TestEmptyEvents(unittest.TestCase):
         self.assertEqual((e["shots"], e["min_shots"], e["shots_text"], len(e["launches"])), (None, 5, "複数発", 5))
 
 
+class TestRowsAndShots(unittest.TestCase):
+    """行の足りない回・発数の直し・発表の種別の言い方。"""
+
+    def build(self, parsed, cs, **k):
+        return TestEmptyEvents.build(self, parsed, cs, **k)
+
+    def test_missing_rows_are_added_from_the_remaining_cns_rows(self):
+        said = release(NEWS + "2022/01/16a.html", "令和４年１月１６日", "北朝鮮は、１４日１４時５０分頃までに、弾道ミサイルを２発発射しました。約４００ｋｍ程度飛翔しました。")
+        cs = [cns("2022-01-14", "14:41", series=1), cns("2022-01-14", "14:52", series=2)]
+        out = self.build([said], cs)
+        rows = out["launches"]
+        self.assertEqual([(r["seq"], r["time_jst"]["v"], r["time_jst"]["basis"], len(r["sources"])) for r in rows],
+                         [(1, "14:41", "cns", 2), (2, "14:50", "published", 1)])
+        self.assertEqual(out["events"][0]["launches"], [r["id"] for r in rows])
+        self.assertEqual(self.build([said], cs[1:])["events"][0]["launches"], ["2022-01-14-a-1"])   # 残りが無ければそのまま
+
+    def test_at_least_n_does_not_pick_from_more_cns_rows(self):
+        """発表が「少なくとも」で、残りの CNS の発が足りない数より多い時は、どれかを選んで足さない。"""
+        said = release(NEWS + "2022/11/02b.html", "令和４年１１月２日", "北朝鮮は、本日８時５１分頃、少なくとも２発の弾道ミサイルを発射しました。")
+        cs = [cns("2022-11-02", t, series=i) for i, t in enumerate(("06:51", "06:51", "08:51"), start=1)]
+        self.assertEqual(len(self.build([said], cs)["launches"]), 1)
+        self.assertEqual(len(self.build([said], cs[1:])["launches"]), 2)          # 数がちょうどなら足す
+
+    def test_certain_wording_wins_over_a_flash_listed_later(self):
+        a = release(NEWS + "2026/04/19b.html", "令和８年４月１９日", "北朝鮮は、本日、複数の弾道ミサイルを発射しました。")
+        b = release(NEWS + "2026/04/19c.html", "令和８年４月１９日", "先ほど発射された弾道ミサイルの可能性があるものは、すでに落下したと推定されます。")
+        out = self.build([a, b], [cns("2026-04-19", "06:10")])
+        self.assertEqual([(r["kind_certain"], r["kind_text"]) for r in out["launches"]], [(True, "弾道ミサイル")])
+
+    def test_zone_wording_is_not_a_landing_area(self):
+        for said, want in (("落下したのは、我が国の排他的経済水域（ＥＥＺ）外と推定されます。", None),
+                           ("落下したのは、北朝鮮東岸の日本海であり、我が国の排他的経済水域（ＥＥＺ）外と推定されます。", "北朝鮮東岸の日本海")):
+            r = release(NEWS + "2021/03/25c.html", "令和３年３月２５日", "北朝鮮は、本日７時４分頃、１発の弾道ミサイルを発射しました。" + said)
+            self.assertEqual((r["launches"][0]["impact"]["area_text"], r["launches"][0]["impact"]["eez"]), (want, "外"))
+
+    def test_two_launches_in_the_same_minute_stay_two(self):
+        said = release(NEWS + "2024/03/18b.html", "令和６年３月１８日", "北朝鮮は本日７時台から８時台、３発の弾道ミサイルを発射しました。",
+                       "① ７時４４分頃発射し、約３５０ｋｍ程度飛翔。", "② ７時４４分頃発射し、約３５０ｋｍ程度飛翔。", "③ ８時２１分頃発射し、約３５０ｋｍ程度飛翔。")
+        again = dict(said, url=NEWS + "2024/03/18c.html")
+        out = self.build([said, again], [])
+        self.assertEqual([r["time_jst"]["v"] for r in out["launches"]], ["07:44", "07:44", "08:21"])
+        self.assertEqual({len(r["sources"]) for r in out["launches"]}, {2})      # 続報の同じ発は 1 つにまとめる
+
+    def test_shots_of_the_table(self):
+        said = release(NEWS + "2021/10/19d.html", "令和３年１０月１９日", "北朝鮮は、本日１０時１５分頃、２発の弾道ミサイルを発射しました。うち１発は、約６００ｋｍ程度飛翔しました。")
+        cs = [cns("2021-10-19", "10:17", rng=590)]
+        out = self.build([said], cs, shots={"2021-10-19": 1})
+        e, r = out["events"][0], out["launches"][0]
+        self.assertEqual((e["shots"], e["min_shots"], e["shots_text"], len(out["launches"])), (1, 1, "2発", 1))
+        self.assertEqual((r["range_km"]["v"], r["range_km"]["basis"], r["bearing_deg"]["basis"]), (600, "published", "cns"))
+        self.assertEqual(self.build([said], cs + cs, shots={"2021-10-19": 3})["events"][0]["shots"], 3)
+
+    def test_rows_without_values_are_dropped_first_when_the_table_has_fewer(self):
+        said = release(NEWS + "2021/10/19d.html", "令和３年１０月１９日", "北朝鮮は、本日、２発の弾道ミサイルを発射しました。",
+                       "① １０時１５分頃発射。", "② 約６００ｋｍ程度飛翔。")
+        said["launches"][0]["time_jst"] = {"v": None, "basis": None}
+        out = self.build([said], [], shots={"2021-10-19": 1})
+        self.assertEqual([(r["id"], r["range_km"]["v"]) for r in out["launches"]], [("2021-10-19-a-1", 600)])
+
+    def test_kind_follows_the_release(self):
+        for said, want in (("昨日（４月１６日）、北朝鮮は、何らかのミサイルを発射したと考えられます。", (False, "何らかのミサイル")),
+                           ("昨日（４月１６日）、北朝鮮から弾道ミサイルの可能性があるものが発射されました。", (False, "弾道ミサイルの可能性があるもの")),
+                           ("昨日（４月１６日）、北朝鮮は弾道ミサイルを発射しました。", (True, "弾道ミサイル"))):
+            out = self.build([release(NEWS + "2022/04/17a.html", "令和４年４月１７日", said)], [cns("2022-04-16", "18:00")])
+            self.assertEqual([(r["kind_certain"], r["kind_text"]) for r in out["launches"]], [want], said)
+
+    def test_pdf_lines_are_joined_into_paragraphs(self):
+        text = "（お知らせ）\n\n     令和２年３月２９日\n     防   衛   省\n\n\n１．本日６時１０分頃、北朝鮮の東岸より、２発の弾道ミサイルとみ\n られるものが発射され、最大約２５\n ０ｋｍ程度飛翔した。\n\n２．総理には、\n ① 情報収集\n   を行う\n\x0c"
+        self.assertEqual(B.pdf_paragraphs(text), ["（お知らせ）", "令和２年３月２９日", "防 衛 省",
+                         "１．本日６時１０分頃、北朝鮮の東岸より、２発の弾道ミサイルとみられるものが発射され、最大約２５０ｋｍ程度飛翔した。",
+                         "２．総理には、", "① 情報収集を行う"])
+
+
 class TestOfficialTypes(unittest.TestCase):
     """防衛省の弾種の表（nk/source/mod_types.json）。"""
 
@@ -364,6 +437,21 @@ class TestPastDates(unittest.TestCase):
                 self.assertEqual(e["rows"][0]["date"], e["date"], e["id"])
 
 
+class TestPastShots(unittest.TestCase):
+    """過去の回の発数（変わらない事実）。"""
+
+    def test_shots_of_past_events(self):
+        out = B.build(B.load_releases(), [], B.load_sites(), None, None, B.load_shots())
+        ev = {e["date"]: e for e in out["events"]}
+        for day, shots in (("2020-03-09", 2), ("2020-03-21", 2), ("2020-03-29", 2), ("2021-09-15", 2), ("2021-10-19", 1),
+                           ("2022-06-05", 8), ("2024-03-18", 3)):
+            self.assertEqual(ev[day]["shots"], shots, day)
+        self.assertIn("2発", ev["2021-10-19"]["shots_text"])
+        r, = [r for r in out["launches"] if r["date"] == "2021-10-19"]
+        self.assertEqual(r["range_km"]["v"], 600)
+        self.assertEqual(sum(r["date"] == "2024-03-18" for r in out["launches"]), 3)
+
+
 class TestLaunchDay(unittest.TestCase):
     def days(self, *releases):
         from nk.mod_collect import merge_editions
@@ -385,6 +473,17 @@ class TestLaunchDay(unittest.TestCase):
     def test_no_day_in_the_text_takes_the_event_day(self):
         r = release(NEWS + "2022/01/18a.html", "令和４年１月１８日", "北朝鮮は、８時４９分頃、１発の弾道ミサイルを発射しました。", event_date="2022-01-17")
         self.assertEqual(self.days(r), [("2022-01-17-a", [("2022-01-17", "08:49")])])
+
+    def test_earlier_launch_named_first_is_not_taken(self):
+        """前の発射に触れてから当日の発射を述べる文：日も時刻も、当日の発射の物を採る。"""
+        for said in ("北朝鮮は、昨日に引き続き、本日７時１０分頃、１発の弾道ミサイルを発射しました。",
+                     "北朝鮮は、１２月９日１６時２７分頃の発射に続き、本日７時１０分頃、１発の弾道ミサイルを発射しました。",
+                     "昨日の２発の弾道ミサイルの発射に続いて、北朝鮮は、本日７時１０分頃、１発の弾道ミサイルを発射しました。",
+                     "北朝鮮は、昨日１６時２７分頃の発射に加え、１０日７時１０分頃、１発の弾道ミサイルを発射しました。",
+                     "昨日も発射がありましたが、北朝鮮は、本日７時１０分頃、１発の弾道ミサイルを発射しました。"):
+            r = release(NEWS + "2026/12/10a.html", "令和８年１２月１０日", said)
+            self.assertEqual(self.days(r), [("2026-12-10-a", [("2026-12-10", "07:10")])], said)
+            self.assertEqual(r["shots"], 1, said)
 
     def test_event_over_midnight(self):
         r = release(NEWS + "2027/01/06a.html", "令和９年１月６日", "北朝鮮は、１月５日２３時５０分頃から、２発の弾道ミサイルを発射しました。",
