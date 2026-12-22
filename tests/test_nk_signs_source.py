@@ -25,6 +25,9 @@ class TestRealSource(unittest.TestCase):
         for s in d["series"]:
             for p in s["periods"]:
                 self.assertLessEqual(p["with"], min(p["launch_days"], p["window_days"]), s["key"])
+                self.assertEqual(p["power"] is None, p["verdict"] in (None, "few"), s["key"])
+                if p["verdict"] in ("none", "weak"):
+                    self.assertEqual(p["verdict"] == "weak", p["power"] < SG.POWER_MIN, s["key"])
                 if p["verdict"] not in (None, "few"):
                     self.assertGreaterEqual(p["shift_ge"] + p["shift_le"], SG.SHIFT * 2, s["key"])
 
