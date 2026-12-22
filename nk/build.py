@@ -24,7 +24,8 @@
   CNS の値で補い、出どころを cns にする。
 - 弾種は防衛省の表が先、無ければ CNS。区分（class）は防衛省の表 → 決まった弾種の区分。防衛省の区分と CNS の弾種の
   区分が食い違う発は、弾種を null にして区分だけを防衛省の値にする。
-- 防衛省の発表から発が 1 つも読めない回は、同じ回の CNS の発で行を作る（発数は防衛省の値が先）。
+- 防衛省の発表から発が 1 つも読めない回と、発表の発数より行が少ない回は、同じ回の残りの CNS の発で行を足す
+  （発数は防衛省の値が先。防衛省の表の発数が発表と違う回は、表の値）。
 - 防衛省の発表が手元に無い回（2019 年以前など）は CNS の記録から作り、出典を CNS と明記する。
 - 防衛省と CNS の値が食い違えば、どちらが正しいかは決めず、両方を crosscheck.json に並べる。
 
@@ -39,6 +40,7 @@ import collections
 import datetime
 import json
 import math
+import re
 import statistics
 from pathlib import Path
 
@@ -88,7 +90,7 @@ def load_releases(path: Path = SRC / "releases.jsonl") -> list[dict]:
             continue
         rec = json.loads(line)
         if rec.get("format") == "pdf":
-            html = "<html><body>" + "".join(f"<p>{ln}</p>" for ln in rec.get("text", "").splitlines()) + "</body></html>"
+            html = "<html><body>" + "".join(f"<p>{ln}</p>" for ln in pdf_paragraphs(rec.get("text", ""))) + "</body></html>"
         else:
             html = rec.get("html", "")
         r = parse_release(html, rec["url"])
@@ -106,6 +108,32 @@ def load_cns(path: Path = SRC / "cns.json") -> list[dict]:
 
 def load_types(path: Path = SRC / "mod_types.json") -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))["rows"] if path.exists() else []
+
+
+def load_shots(path: Path = SRC / "mod_types.json") -> dict[str, int]:
+    """防衛省の表の発数のうち、発表の本文と違うもの（発射の日 → 発数）。"""
+    if not path.exists():
+        return {}
+    return {r["date"]: r["shots"] for r in json.loads(path.read_text(encoding="utf-8")).get("shots") or []}
+
+
+_PARA = re.compile(r"^(?:[0-9０-９]+[．.]|[①-⑳]|（お知らせ）|(?:令和|平成)\S+年)")
+
+
+def pdf_paragraphs(text: str) -> list[str]:
+    """PDF から取り出した本文の行を、段落につなぐ（紙の幅で折られた文は、折り目で数や語が切れている）。
+    空の行と、番号（１．・①）で始まる行で段落を分ける。"""
+    out, open_ = [], False
+    for ln in text.replace("\x0c", "\n").splitlines():
+        ln = " ".join(ln.split())
+        if not ln:
+            open_ = False
+        elif open_ and not _PARA.match(ln):
+            out[-1] += ln
+        else:
+            out.append(ln)
+            open_ = bool(re.match(r"^(?:[0-9０-９]+[．.]|[①-⑳])", ln))
+    return out
 
 
 def load_sites(path: Path = ROOT / "nk" / "sites.json") -> dict:
@@ -309,22 +337,45 @@ def cns_row(c: dict, eid: str, seq: int, sites: dict, known: set | None = None, 
     return row
 
 
-def rows_from_cns(e: dict, cs: list[dict], sites: dict, known: set | None, unknown: dict) -> list[dict]:
-    """防衛省の発表から発が読めない回 e の行を、同じ回の CNS の発で作る（出典は両方）。e の発の並びと発数も直す：
-    発数は防衛省の値が先で、数の値があればそれを超えて行を作らない。発数の記載が無ければ行の数。"""
-    cs = sorted(cs, key=lambda c: (c["time_jst"] or "", c["series"]))[:e["shots"]]
+def table_shots(e: dict, rows: list[dict], shots: int) -> list[dict]:
+    """防衛省の表の発数（後の分析で確定した数）を回の発数にする。発表の言い方は shots_text に残る。
+    行の方が多ければ、値（時刻・最高高度・飛距離）の少ない行から落とす。"""
+    e["shots"] = e["min_shots"] = shots
+    def known(r):
+        return sum(r[f]["v"] is not None for f in ("time_jst", "apogee_km", "range_km"))
+    keep = sorted(sorted(rows, key=lambda r: (-known(r), r["seq"]))[:shots], key=lambda r: r["seq"])
+    return keep
+
+
+def add_cns_rows(e: dict, rows: list[dict], left: list[dict], sites: dict, known: set | None, unknown: dict) -> list[dict]:
+    """防衛省の発表から読めた行（rows）が足りない回に、同じ回の残りの CNS の発（left）で行を足す（出典は両方）。
+    - 行が 1 つも無い回：発数は防衛省の値が先で、数の値があればそれを超えて作らない。発数の記載が無ければ行の数。
+    - 行がある回：発数が数で分かっている時だけ、その数まで足す。「少なくとも N 発」で残りの方が多い時は足さない。
+    種別の言い方（kind_certain・kind_text）は発表に合わせる。行は時刻の順に番号を付け直す。"""
+    if rows and e["shots"] is None:
+        room = 0
+    else:
+        room = None if e["shots"] is None else max(0, e["shots"] - len(rows))
+        at_least = (e["shots_text"] or "").split("・")[-1].startswith("少なくとも")
+        if rows and at_least and len(left) > room:
+            room = 0                   # どの発がその数に入るかを発表が決めていない
+    left = sorted(left, key=lambda c: (c["time_jst"] or "", c["series"]))[:room]
     mod = [{"org": MOD_ORG, "url": x["url"], "edition": x["edition"]} for x in e["editions"]]
-    rows = []
-    for i, c in enumerate(cs, start=1):
-        r = cns_row(dict(c, date=e["date"]), e["id"], i, sites, known, unknown)
+    empty = not rows
+    for c in left:
+        r = cns_row(dict(c, date=e["date"]), e["id"], len(rows) + 1, sites, known, unknown)
         r["sources"] = mod + r["sources"]
-        rows.append(r)
+        if e["said_kind"] and r["kind"] == "ballistic":
+            r.update(e["said_kind"])
+        rows = rows + [r]
+    rows = sorted(rows, key=lambda r: (r["time_jst"]["v"] is None, r["date"], r["time_jst"]["v"] or "", r["seq"]))
+    for i, r in enumerate(rows, start=1):
+        r.update({"seq": i, "id": f"{e['id']}-{i}"})
     e["launches"] = [r["id"] for r in rows]
-    if e["shots"] is None:
+    if empty and rows and e["shots"] is None:
+        e["min_shots"] = max(len(rows), e["min_shots"])
         if e["shots_text"] is None:
-            e["shots"] = e["min_shots"] = max(len(rows), e["min_shots"])
-        else:
-            e["min_shots"] = max(len(rows), e["min_shots"])
+            e["shots"] = e["min_shots"]
     return rows
 
 
@@ -387,7 +438,7 @@ def places(launches: list[dict], sites: dict) -> list[dict]:
 
 # ------------------------------------------------------------------ 作る
 def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None = None,
-          types: list[dict] | None = None) -> dict:
+          types: list[dict] | None = None, shots: dict[str, int] | None = None) -> dict:
     mod_events = merge_editions(parsed)
     cns_by_day = collections.defaultdict(list)
     month_only = []
@@ -407,16 +458,22 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
     events, launches, cross = [], [], []
     for e in mod_events:
         rows = e.pop("rows")
+        if e["date"] in (shots or {}):
+            rows = table_shots(e, rows, shots[e["date"]])
         cday = pairs.get(e["date"])
         cs = cns_by_day.get(cday, []) if cday else []
-        for r, c in match_rows(rows, cs):
+        said = {k: e[k] for k in ("id", "date", "shots", "min_shots", "editions")}
+        pairs_here = match_rows(rows, cs)
+        for r, c in pairs_here:
             if c:
                 fill_from_cns(r, c, sites, known, unknown)
             add_impact(r)
-        cross.append(_compare(e, rows, cday, cs))
+        used = [id(c) for _, c in pairs_here if c]
+        own = {id(r) for r in rows}
+        rows = add_cns_rows(e, rows, [c for c in cs if id(c) not in used], sites, known, unknown)
+        cross.append(_compare(said, [r for r in rows if id(r) in own], cday, cs))   # 防衛省の値だけを CNS と比べる
+        e.pop("said_kind")
         e["cns_shots"] = len(cs) or None
-        if not rows and cs:
-            rows = rows_from_cns(e, cs, sites, known, unknown)
         e["source"] = "mod"
         events.append(e)
         launches.extend(rows)
@@ -553,7 +610,7 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
     spec_doc, images = SP.load(), SP.load_images()
     errs = [f"nk/specs.json: {x}" for x in SP.validate(spec_doc, images)]
     data = build(load_releases(src / "releases.jsonl"), load_cns(src / "cns.json"), load_sites(), spec_doc,
-                 load_types(src / "mod_types.json"))
+                 load_types(src / "mod_types.json"), load_shots(src / "mod_types.json"))
     for e in data["events"]:
         errs += [f"{e['id']}: {x}" for x in validate_event({k: v for k, v in e.items() if k != "source"})]
     for r in data["launches"]:

@@ -379,7 +379,8 @@ class MadeUpText(unittest.TestCase):
     def test_input_is_not_changed_and_no_extra_keys(self):
         r = text_release(self.LEAD)
         self.assertEqual(set(r), {"date", "title", "edition", "shots", "min_shots", "shots_text",
-                                  "time_text", "launches", "figure_url", "text", "launch_day", "day_from", "undated"})
+                                  "time_text", "launches", "figure_url", "text", "launch_day", "day_from", "undated",
+                                  "said_kind"})
 
 
 if __name__ == "__main__":
