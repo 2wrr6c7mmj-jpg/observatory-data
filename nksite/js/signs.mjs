@@ -27,23 +27,41 @@ export function verdictText(p) {
 const side = (s) => (s.window[1] ? '前後' : '前');
 export const windowText = (s) => `出来事の始まりの ${s.window[0]} 日前から、${s.window[1] ? `終わりの ${s.window[1]} 日後` : '終わりの日'}まで`;
 
-// 系列 1 つの文：「〈系列〉の前後は、ふだんの 1.7 倍でふだんより多い（2016 年〜）。2022 年〜は 1.1 倍で差が無い。」
-export function signLine(s) {
-  const say = (p) => (p.verdict === 'few' ? verdictText(p) : p.ratio == null ? verdictText(p) : `${ratioText(p.ratio)}で${p.verdict === 'none' ? '' : '、'}${verdictText(p)}`);
-  const [a, ...rest] = s.periods;
-  return `${s.name}の${side(s)}は、${a.ratio == null ? '' : 'ふだんの '}${say(a)}（${periodLabel(a)}）。${rest.map((p) => `${periodLabel(p)}は${p.verdict === 'few' ? '' : ' '}${say(p)}。`).join('')}`;
+// 期間 1 つの言い方：「1.7 倍で、ふだんより多い」「1.1 倍で差が無い」「出来事が 3 で足りない」
+const say = (p) => (p.verdict === 'few' || p.ratio == null ? verdictText(p) : `ふだんの ${ratioText(p.ratio)}で${p.verdict === 'none' ? '' : '、'}${verdictText(p)}`);
+// 新しい期間から並べる
+const latest = (s) => [...s.periods].sort((a, b) => (a.from < b.from ? 1 : -1));
+const moved = (s) => s.periods.some((p) => p.verdict === 'more' || p.verdict === 'less');
+
+// 系列 1 つの文：「〈系列〉の前後：2022 年〜はふだんの 1.1 倍で差が無い。2016 年〜は…。」。newest なら一番新しい期間だけ
+export function signLine(s, { newest = false } = {}) {
+  if (newest) { const p = latest(s)[0]; return `${s.name}の${side(s)}は、${say(p)}（${periodLabel(p)}）。`; }
+  return `${s.name}の${side(s)}：${latest(s).map((p) => `${periodLabel(p)}は${say(p)}。`).join('')}`;
+}
+// 倍率だけを期間ごとに並べる：「〈系列〉の前後は、2022 年〜がふだんの 1.1 倍、2016 年〜が 1.7 倍。」倍率の無い期間は書かない
+export function ratioLine(s) {
+  const ps = latest(s).filter((p) => p.ratio != null);
+  return ps.length ? `${s.name}の${side(s)}は、${ps.map((p, i) => `${periodLabel(p)}が${i ? ' ' : 'ふだんの '}${ratioText(p.ratio)}`).join('、')}。` : '';
 }
 
-// 節の頭の文。差の出た系列と出来事の足りない系列は 1 つずつ、どの期間も差の無い系列は 1 行にまとめる
+// 出した判定の数と、そのうち「ふだんより多い」「ふだんより少ない」の数（出来事の足りない期間は判定に数えない）
+export function verdictTotals(doc) {
+  const vs = doc.series.flatMap((s) => s.periods.map((p) => p.verdict)).filter((x) => x && x !== 'few');
+  return { n: vs.length, moved: vs.filter((x) => x !== 'none').length };
+}
+
+// 節の頭の文。「多い」「少ない」の出た系列と出来事の足りない系列は 1 つずつ書き、差の無い系列は 1 行にまとめる。
+// 演習は、差が無くても倍率を期間ごとに書く
+export const RATIO_OF = 'exercise-command';
 export function signLeads(doc) {
-  const full = doc.series.filter((s) => s.mode === 'full');
+  const full = doc.series.filter((s) => s.mode === 'full'), hit = full.filter(moved);
   const flat = full.filter((s) => s.periods.every((p) => p.verdict === 'none'));
-  const out = full.filter((s) => !flat.includes(s)).map(signLine);
-  for (const w of ['前後', '前']) {
-    const xs = flat.filter((s) => side(s) === w);
-    if (xs.length) out.push(`${xs.map((s) => s.name).join('、')}の${w}は、どの期間も差が無い。`);
-  }
-  return out;
+  const out = hit.map((s) => signLine(s));
+  if (flat.length) out.push(`${hit.length ? 'ほかの' : '数えた'} ${flat.length} 種類の出来事は、${flat[0].periods.map(periodLabel).join('も ')}も、前後の発射がふだんより多いとも少ないとも言えない。`);
+  out.push(...full.filter((s) => !hit.includes(s) && !flat.includes(s)).map((s) => signLine(s)));
+  const ex = flat.find((s) => s.key === RATIO_OF);
+  if (ex) out.push(ratioLine(ex));
+  return out.filter(Boolean);
 }
 
 // 期間 1 つの数：伴った（発射日のうち）と、当たった（出来事のうち）

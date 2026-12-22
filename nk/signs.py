@@ -28,6 +28,8 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
+# 出来事 1 つの長さの上限（日）。日付の打ち間違いを拾う（一番長い物は 2 か月のフォール・イーグル）
+MAX_DAYS = 100
 PERIODS = ("2016-01-01", "2022-01-01")
 SHIFT, LIMIT, MIN_EVENTS = 182, 18, 5
 # 出来事の一覧は、地図の札（発射の前 14 日〜当日）が要る所から出す
@@ -112,6 +114,8 @@ def check(source: dict) -> list[str]:
             errs.append(f"{at}：start・end は実在する日（{r.get('start')!r}〜{r.get('end')!r}）")
         elif a > b:
             errs.append(f"{at}：start が end より後（{r['end']}）")
+        elif b - a + 1 > MAX_DAYS:
+            errs.append(f"{at}：期間が {b - a + 1} 日ある（{MAX_DAYS} 日まで。end は {r['end']}）")
         if not _is_text(r.get("name")):
             errs.append(f"{at}：name が無い")
         if not _is_url(r.get("source_url")):

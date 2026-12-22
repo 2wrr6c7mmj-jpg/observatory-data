@@ -286,6 +286,7 @@ table.cmp.list td:first-child, table.cmp.list th:first-child { padding-left: 0; 
 .sign .sp { display: flex; flex-direction: column; font-size: 13px; min-width: 0; }
 .sign .per, .sign small { font-size: 11px; color: var(--muted); }
 .sign b { color: #fff; font-family: var(--mono); font-weight: 500; }
+.sign b.r-none { color: var(--muted); }
 .sign .vd { white-space: nowrap; }
 .sign .v-more, .sign .v-less { color: var(--yellow); }
 .sign .body { padding: 0 0 16px 1.2em; }

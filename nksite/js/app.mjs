@@ -18,7 +18,7 @@ import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 import { fewLine, compareLine, monthLine, partText, bundleText, placeLine, classLine, typesLine, modShotsText } from './findings.mjs';
 import { CLASSES, CLASS_LABEL, NO_CLASS, classOf, placeIndex, resolvePlace, withPlaces, GONE_MIN, BIG_SALVO, TYPES_FROM, PROPELLANTS, NEW_FROM } from './where.mjs';
 import {
-  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, CARD_BEFORE,
+  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, verdictTotals, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, CARD_BEFORE,
 } from './signs.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
@@ -324,7 +324,7 @@ function signRow(s, dates) {
   const doc = S.signs, first = s.periods[0], accompany = s.mode !== 'full';
   const cell = (p) => {
     const c = countText(p);
-    const head = accompany ? '' : `${p.ratio == null ? '' : `<b>${ratioText(p.ratio)}</b> `}<span class="vd v-${esc(p.verdict)}">${esc(verdictText(p))}</span>`;
+    const head = accompany ? '' : `${p.ratio == null ? '' : `<b class="r-${esc(p.verdict)}">${ratioText(p.ratio)}</b> `}<span class="vd v-${esc(p.verdict)}">${esc(verdictText(p))}</span>`;
     return `<span class="sp"><span class="per">${esc(periodLabel(p))}</span>${head ? `<span class="hd">${head}</span>` : ''}<small>伴った ${c.with}</small>${c.hit ? `<small>当たった ${c.hit}</small>` : ''}</span>`;
   };
   const cls = CLASSES.filter((c) => s.classes?.[c.key]).map((c) => { const x = s.classes[c.key], t = partText(x.with, x.launch_days); return [`<span class="nb">${esc(c.label)}</span>`, `${t.share ? `<b>${t.share}</b>` : ''}${t.count}`]; });
@@ -339,12 +339,12 @@ function signRow(s, dates) {
 function signsHtml() {
   const doc = S.signs;
   if (!doc) return '';
-  const dates = S.E.map((e) => e.date), first = doc.series[0].periods[0];
+  const dates = S.E.map((e) => e.date), first = doc.series[0].periods[0], vt = verdictTotals(doc);
   return `<section class="sec pk t-before"><div class="sh">BEFORE // 発射の前後にあった出来事</div>
     ${signLeads(doc).map((x) => `<p class="lead">${esc(x)}</p>`).join('')}
     <div class="signs">${doc.series.map((s) => signRow(s, dates)).join('')}</div>
-    <p class="note">${esc(first.from)}〜${esc(doc.asof)} の全部の発射日で数え、期間・弾種・発射地・成否の絞り込みは当てない。窓は、演習が始まりの 3 日前〜終わりの 3 日後、ほかは始まりの 3 日前〜終わりの日。「伴った」は、窓に入った発射日の割合。「当たった」は、窓に発射日があった出来事の割合。倍率は、窓の中の日に発射があった割合が、窓の外の日の何倍か。</p>
-    <p class="note">判定は、出来事の日付を前後 ${doc.rule.shifts / 2} 日まで 1 日ずつずらした ${doc.rule.shifts} 通りと比べる。伴った発射日が今の数以上になるのが ${doc.rule.limit} 通り以下なら「ふだんより多い」、今の数以下になるのが ${doc.rule.limit} 通り以下なら「ふだんより少ない」、ほかは「差が無い」。${esc(missingLine(doc))}</p></section>`;
+    <p class="note">${esc(first.from)}〜${esc(doc.asof)} の全部の発射日で数え、期間・弾種・発射地・成否の絞り込みは当てない。窓は、演習が始まりの 3 日前〜終わりの 3 日後、ほかは始まりの 3 日前〜終わりの日。「伴った」は、窓に入った発射日の割合。「当たった」は、窓に発射日があった出来事の割合で、キー・リゾルブとフォール・イーグルのように窓の重なる演習は、それぞれ数える。倍率は、窓の中の日に発射があった割合が、窓の外の日の何倍か。</p>
+    <p class="note">判定は、出来事の日付を前後 ${doc.rule.shifts / 2} 日まで 1 日ずつずらした ${doc.rule.shifts} 通りと比べる。伴った発射日が今の数以上になるのが ${doc.rule.limit} 通り以下なら「ふだんより多い」、今の数以下になるのが ${doc.rule.limit} 通り以下なら「ふだんより少ない」、ほかは「差が無い」。${vt.n} の判定のうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${vt.moved}。${esc(missingLine(doc))}</p></section>`;
 }
 const WATCH = [
   '北朝鮮が出す航行警報・衛星打上げの予告の期間',
@@ -355,7 +355,7 @@ const WATCH = [
 // 見るものの 1 行。突き合わせの数がある行には、その文を添える
 function watchRow(w) {
   const s = w.sign && S.signs?.series.find((x) => x.key === w.sign);
-  return `<li><span>${esc(w.text ?? w)}${s ? `<small>${esc(signLine(s))}</small>` : ''}</span></li>`;
+  return `<li><span>${esc(w.text ?? w)}${s ? `<small>${esc(signLine(s, { newest: true }))}</small>` : ''}</span></li>`;
 }
 const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
 // 朝・昼・夜と日の出からの差に数える回の名（頭の文・表の小さい字・年ごとの表の見出しで同じ名を使う）

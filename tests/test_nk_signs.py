@@ -107,6 +107,11 @@ class TestSource(unittest.TestCase):
     def test_sample_passes(self):
         self.assertEqual(SG.check(source()), [])
 
+    def test_length_at_the_limit(self):
+        s = source()
+        s["rows"][0].update(end="2023-06-20")          # 2023-03-13 から 100 日
+        self.assertEqual(SG.check(s), [])
+
     def test_bad_shapes(self):
         def bad(change, part):
             s = copy.deepcopy(source())
@@ -115,6 +120,7 @@ class TestSource(unittest.TestCase):
             self.assertTrue(any(part in e for e in errs), (part, errs))
         bad(lambda s: s["rows"][0].update(start="2023-02-30"), "実在する日")
         bad(lambda s: s["rows"][0].update(end="2023-03-01"), "end より後")
+        bad(lambda s: s["rows"][0].update(end="2023-06-21"), "期間が 101 日")
         bad(lambda s: s["rows"][0].update(source_url="ftp://a/b"), "source_url")
         bad(lambda s: s["rows"][0].update(source_url="javascript:alert(1)"), "source_url")
         bad(lambda s: s["rows"][0].update(series="zz"), "系列が表に無い")
