@@ -96,7 +96,7 @@ test('開いた所の表：伴った・当たった・動かした時の平均�
 test('開いた所の文：3 倍までしか言えない時の断りと、減った側', () => {
   const at = (verdict, x0) => detailText(P('2016-01-01', { verdict, power: { ...POWER, x0 } }));
   assert.equal(at('no-double', 0.5), '発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
-  assert.equal(at('no-triple', 0.9), '3 倍の増えは見えない。2 倍は見分けられない。発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
+  assert.equal(at('no-triple', 0.9), '2 倍の増えは見分けられない。発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
   assert.equal(at('unknown', 0.499), '減ったかどうかは判断できない。');
   assert.equal(at('less-weak', 0.9), '');
   assert.equal(detailText(P('2016-01-01', FEW)), '');

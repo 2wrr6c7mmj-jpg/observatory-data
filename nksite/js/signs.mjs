@@ -114,11 +114,11 @@ export function detailRows(s) {
   for (const [k, label] of [['x2', '発射が 2 倍なら「多い」と見つかる割合'], ['x3', '発射が 3 倍なら「多い」と見つかる割合'], ['x0', '発射が止まれば「少ない」と見つかる割合']]) out.push(row(label, (p) => (p.power ? canText(p.power[k]) : '')));
   return out;
 }
-// 行を開いた所の文：3 倍までしか言えない時の断りと、減った側。比べの無い期間は空
+// 行を開いた所の文：3 倍までしか言えない時の断り（3 倍の判定は行にある）と、減った側。比べの無い期間は空
 export function detailText(p) {
   if (!p.power) return '';
   const less = isLess(p) ? '' : p.power.x0 >= 0.5 ? '発射が止まるほどの減りは見えない。半分の減りは見分けられない。' : '減ったかどうかは判断できない。';
-  return (p.verdict === 'no-triple' ? '3 倍の増えは見えない。2 倍は見分けられない。' : '') + less;
+  return (p.verdict === 'no-triple' ? '2 倍の増えは見分けられない。' : '') + less;
 }
 
 // 出来事の窓に入った発射日。dates は発射日の並び、窓は期間（from〜asof）で切る
