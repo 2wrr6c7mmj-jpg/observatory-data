@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-22T06:27:42Z",
+ "generated_utc": "2026-12-22T07:46:28Z",
  "today": "2026-12-22",
  "days": 31,
  "counts": {
   "event": 0,
-  "notice": 8,
+  "notice": 7,
   "forecast": 0
  },
  "rules": {
@@ -466,85 +466,6 @@
      ],
      "text": "粤航警923/26，南海，12月23日1000时至1400时，在以下四点连线海域内进行实弹射击： （1）21-53.80N 114-12.20E； （2）21-55.12N 114-13.92E； （3）21-53.80N 114-15.50E； （4）21-52.48N 114-13.75E。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c02be54fd54d41f5986f3f41f6d596d3.html",
-     "location": null
-    }
-   ]
-  },
-  {
-   "id": "notice:maritime:GX111/2026",
-   "kind": "notice",
-   "name": "演習（北海海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-22",
-   "end": "2026-12-22",
-   "lat": 21.18,
-   "lon": 108.88,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:GX111/2026",
-     "id": "GX111/2026",
-     "issuer": "北海海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-22T00:00:00Z",
-     "end_utc": "2026-12-22T05:00:00Z",
-     "polygons": [
-      [
-       [
-        21.3333,
-        108.75
-       ],
-       [
-        21.3333,
-        109
-       ],
-       [
-        21.0167,
-        109
-       ],
-       [
-        21.0167,
-        108.75
-       ]
-      ]
-     ],
-     "text": "GX111/26 BEIBU BAY ，MILITARY TRAINING IN AREA BOUNDED BY THE LINES JOINING 21-20.00N 108-45.00E；21-20.00N 109-00.00E；21-01.00N 109-00.00E；21-01.00N 108-45.00E FROM 220000UTC TO 220500UTC DEC. ENTERING PROHIBITED．GUANGXI MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8c3ede4a2693cbb0.html",
-     "location": null
-    },
-    {
-     "key": "maritime:桂航警241/2026",
-     "id": "桂航警241/2026",
-     "issuer": "北海海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-22T00:00:00Z",
-     "end_utc": "2026-12-22T05:00:00Z",
-     "polygons": [
-      [
-       [
-        21.3333,
-        108.75
-       ],
-       [
-        21.3333,
-        109
-       ],
-       [
-        21.0167,
-        109
-       ],
-       [
-        21.0167,
-        108.75
-       ]
-      ]
-     ],
-     "text": "桂航警241/26，北部湾，12月22日0800时至1300时，在21-20.00N 108-45.00E；21-20.00N 109-00.00E；21-01.00N 109-00.00E；21-01.00N 108-45.00E连线海域范围内进行军事训练，禁止船舶驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8c90ac06dc47439bb5c06bd1cf9329f2.html",
      "location": null
     }
    ]
