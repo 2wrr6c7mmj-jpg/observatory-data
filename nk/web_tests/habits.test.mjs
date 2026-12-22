@@ -154,19 +154,27 @@ test('実データ：続けて撃つ傾向に 0 分は入らず、同じ時刻�
   assert.ok(g.q1 <= g.median && g.median <= g.q3 && g.q3 < 771);
 });
 
-test('実データ：傾向と分析の数は絞り込みに追う（2022 年〜は 92 回・131 発）', () => {
+// 記録に新しい発射が入っても落ちないように、回と発の数そのもの（2026-12 は 92 回・131 発）は確かめず、
+// 記録からじかに数えた数との一致と、作りから必ず成り立つ関係だけを確かめる
+test('実データ：傾向と分析の数は絞り込みに追う（2022 年〜の発と回だけを数える）', () => {
   const f = { ...EMPTY_FILTER, y0: 2022 };
   const T = trendsData(REAL_L, REAL_E, f);
-  assert.deepEqual([T.EV.length, T.F.length], [92, 131]);
-  assert.equal(T.hours.n + T.hours.prov + T.hours.missing, 131, '時刻の表は絞り込みの発から');
-  assert.equal(T.weekdays.reduce((a, b) => a + b, 0), 92, '曜日は絞り込みの回から');
-  assert.equal(T.shots.n, 92);
+  const year = (x) => +x.date.slice(0, 4);
+  // 数える発は 2022 年からの発のすべて。数える回は、その発を持つ回と、発の記録が無い 2022 年からの回
+  assert.ok(T.F.length > 0 && T.F.every((l) => year(l) >= 2022));
+  assert.equal(T.F.length, REAL_L.filter((l) => year(l) >= 2022).length);
+  const withRows = new Set(T.F.map((l) => l.event)).size;
+  assert.equal(T.EV.length, withRows + REAL_E.filter((e) => !e.launches.length && year(e) >= 2022).length);
+  assert.equal(T.hours.n + T.hours.prov + T.hours.missing, T.F.length, '時刻の表は絞り込みの発から');
+  assert.equal(T.weekdays.reduce((a, b) => a + b, 0), T.EV.length, '曜日は絞り込みの回から');
+  assert.equal(T.shots.n, T.EV.length);
   const siteLaunches = T.sites.reduce((a, r) => a + r.launches, 0);
-  assert.ok(siteLaunches <= 131, '発射地の表は絞り込みの発から');
+  assert.ok(siteLaunches <= T.F.length, '発射地の表は絞り込みの発から');
   for (const r of T.sites) assert.ok(r.events >= SITE_MIN_EVENTS, r.key);
-  // 全期間とは違う数になる
+  // 全期間とは違う数になる（2021 年までの記録は減らない）
   const A = trendsData(REAL_L, REAL_E, EMPTY_FILTER);
   assert.equal(A.F.length, REAL_L.length);
+  assert.ok(T.F.length < A.F.length && T.EV.length < A.EV.length);
   assert.notEqual(A.hours.counts.join(), T.hours.counts.join());
 });
 
@@ -259,4 +267,26 @@ test('実データ：日の出の差に数える回・数えない回・発の�
     assert.ok(T.clusters.inBundle <= T.clusters.days && T.clusters.days <= T.EV.length);
     assert.ok(T.shift.now.parts.n <= T.shift.now.launches && T.shift.prev.parts.n <= T.shift.prev.launches, '朝昼夜に数える回は、その期間の発の数を超えない');
   }
+});
+
+// ---- ここから下は審査の後の直しで足した分 ----
+test('傾向の数：期間を「直近 1 年」（d0）で絞っても、今とその前・年ごとの表は期間を外して数える', () => {
+  const A = { key: 'pyongyang', lat: 39.2002, lon: 125.6733 };
+  const today = '2026-12-22';
+  const xs = [
+    L({ event: 'a', date: '2026-06-01', time_jst: P('16:00'), site: A }),   // 直近 1 年の中
+    L({ event: 'b', date: '2025-06-01', time_jst: P('06:00'), site: A }),   // 直近 24 か月の中で、直近 1 年の外
+    L({ event: 'c', date: '2022-06-01', time_jst: P('06:00'), site: A }),   // その前の 60 か月
+  ];
+  const E = xs.map((l) => ({ id: l.event, date: l.date, launches: [l.id], shots: 1 }));
+  const f = applyYearPreset(EMPTY_FILTER, 'last1', today);
+  assert.deepEqual([f.d0, f.y0, f.y1], ['2025-12-22', null, null]);
+  const T = trendsData(xs, E, f, today), N = trendsData(xs, E, EMPTY_FILTER, today);
+  assert.deepEqual([T.EV.length, T.F.length, T.sun.parts.n, T.months.reduce((a, b) => a + b, 0), T.clusters.days], [1, 1, 1, 1, 1], '棒・月・束は期間に追う');
+  assert.deepEqual([T.shift.now.events, T.shift.now.launches, T.shift.now.parts.n, T.shift.now.parts.morning, T.shift.prev.events, T.shift.prev.parts.morning], [2, 2, 2, 1, 1, 1]);
+  assert.deepEqual(T.shift, N.shift, '今とその前は期間を外す');
+  assert.deepEqual(T.years, N.years, '年ごとの表も期間を外す');
+  // 弾種の絞り込みは、期間を外した数にも当てる
+  const M = trendsData(xs, E, { ...f, missile: 'scud-c' }, today);
+  assert.deepEqual([M.shift.now.events, M.shift.prev.events], [0, 0]);
 });
