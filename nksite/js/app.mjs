@@ -15,7 +15,7 @@ import {
 import { hhmm } from './sun.mjs';
 import { DAYPART_LABEL, dominantPart } from './rhythm.mjs';
 import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
-import { MIN_N, pct as shareOf, fewLine, compareLine, monthLine } from './findings.mjs';
+import { fewLine, compareLine, monthLine, partText, bundleText } from './findings.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
 export const DATA_BASE = 'https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/';
@@ -330,8 +330,8 @@ function renderTrends() {
   const nowLead = compareLine({ now: { k: dp ? nw.parts[dp] : 0, n: nw.parts.n }, prev: { k: dp ? pv.parts[dp] : 0, n: pv.parts.n }, fact: dp ? DAYPART_LABEL[dp] : '', scope: TIMED });
   const spanCell = (r) => `<small><span>${esc(r.from)}</span>〜<span>${esc(r.to)}</span></small>`;
   const countCell = (r) => `<td><b>${r.events}</b> 回・<b>${r.launches}</b> 発<small>${TIMED}回 ${r.parts.n}</small></td>`;
-  // 朝・昼・夜の欄。母数が足りなければ割合を書かず、数だけ
-  const partCell = (p, k) => `<td>${p.n >= MIN_N ? `<b>${shareOf(p[k], p.n)}</b>（${p[k]}/${p.n}）` : `${p[k]}/${p.n}`}</td>`;
+  // 朝・昼・夜の欄。文は partText が組む（母数が足りなければ数だけ、0 なら「—」）
+  const partCell = (p, k) => { const s = partText(p[k], p.n); return `<td>${s.share ? `<b>${s.share}</b>` : ''}${s.count}</td>`; };
   const partRows = Object.keys(DAYPART_LABEL).map((k) => `<tr><th scope="row">${DAYPART_LABEL[k]}</th>${partCell(nw.parts, k)}${partCell(pv.parts, k)}</tr>`).join('');
   // 年ごとの行。0 回の年は行ごと、朝・昼・夜に数える回が無い年は朝・昼・夜の欄を薄く描く
   const yearTr = (y) => `<tr${y.events ? (y.parts.n ? '' : ' class="nt"') : ' class="zero"'}><th scope="row">${y.year}</th><td>${y.events}</td><td>${y.launches}</td><td>${y.parts.morning}</td><td>${y.parts.day}</td><td>${y.parts.night}</td><td>${y.parts.n}</td></tr>`;
@@ -340,13 +340,11 @@ function renderTrends() {
   const sunLead = compareLine({ now: { k: nw.parts.core, n: nw.parts.n }, prev: { k: pv.parts.core, n: pv.parts.n }, fact: '日の出の 30 分前〜60 分後', scope: TIMED });
   const sunOut = [sun.skipped ? `時刻の記載が無い回・推定の時刻の回・発射地の座標が無い回（${sun.skipped} 回）` : '', sun.noRows ? `発ごとの記録が無い回（${sun.noRows} 回）` : ''].filter(Boolean).join('と');
   const periodOn = S.f.y0 != null || S.f.y1 != null || !!S.f.d0;
-  // 月と、7 日以内に続く束
+  // 月と、7 日以内に続く束。束の行の文は bundleText が組む
   const mo = T.months, mmax = Math.max(...mo);
-  const cl = T.clusters, gap = cl.between;
-  // 束の発射日数の中央値は 2 と 3 の間（2.5）がありうるので、丸めずに書く
-  const half = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
-  const bundleHtml = cl.bundles
-    ? `発射日 ${cl.days} のうち <b>${cl.inBundle}${cl.days >= MIN_N ? `（${shareOf(cl.inBundle, cl.days)}）` : ' '}</b>が束の中<small>束は ${cl.bundles}・発射日数の中央値 ${half(cl.medianDays)}</small><small>最大は ${esc(cl.max.from)}〜${esc(cl.max.to)} の ${cl.max.days} 日</small>${gap.n ? `<small>発射日の間が 8 日以上あいたのは ${gap.n} 回・中央値 ${nf(gap.median)} 日（中ほど半分は ${nf(gap.q1)}〜${nf(gap.q3)} 日）</small>` : ''}`
+  const bt = bundleText(T.clusters);
+  const bundleHtml = bt
+    ? `${esc(bt.head[0])}<b>${esc(bt.head[1])}</b>${esc(bt.head[2])}${bt.lines.map((s) => `<small>${esc(s)}</small>`).join('')}`
     : '<span class="muted">7 日以内に続いた発射日は無い</span>';
   // 年ごと（地図の年ごとの数と同じ数え方）
   const ys = yearBars(S.L, S.f, S.years[0], S.years[1]);

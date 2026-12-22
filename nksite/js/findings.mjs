@@ -24,6 +24,30 @@ export function compareLine({ now, prev, fact, scope = '' }) {
   return prev.n < MIN_N ? first : `${first}その前は ${share(prev.n, prev.k)}。`;
 }
 
+// 朝・昼・夜の欄の文。母数が足りれば割合（share）と数、足りなければ数だけ、母数が 0 なら「—」
+export function partText(k, n) {
+  if (!n) return { share: '', count: '—' };
+  return n >= MIN_N ? { share: pct(k, n), count: `（${k}/${n}）` } : { share: '', count: `${k}/${n}` };
+}
+
+const whole = (x) => Math.round(x).toLocaleString('ja-JP');
+// 2 と 3 の間（2.5）がありうる中央値は、丸めずに書く
+const half = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+
+// 続けて撃つ束の行の文。c は束の数え（gap 日以内でつないだもの）。束が無ければ null。
+// head は [前、強める所、後]、lines は下に添える行。割合・中央値・四分位は、それぞれの数が足りるときだけ書く
+export function bundleText(c, gap = 7) {
+  if (!c.bundles) return null;
+  const share = c.days >= MIN_N ? `（${pct(c.inBundle, c.days)}）` : '';
+  const g = c.between;
+  const lines = [
+    `束は ${c.bundles}${c.bundles >= MIN_N ? `・発射日数の中央値 ${half(c.medianDays)}` : ''}`,
+    `最大は発射日 ${c.max.days}（${c.max.from}〜${c.max.to}）`,
+  ];
+  if (g.n) lines.push(`発射日の間が ${gap + 1} 日以上あいたのは ${g.n} 回${g.n >= MIN_N ? `・中央値 ${whole(g.median)} 日（中ほど半分は ${whole(g.q1)}〜${whole(g.q3)} 日）` : ''}`);
+  return { head: [`発射日 ${c.days} のうち `, `${c.inBundle}${share}`, `${share ? '' : ' '}が束の中`], lines };
+}
+
 // 0 回の月は、この数までは名前を並べ、超えたら数だけを書く
 const ZERO_MONTHS_NAMED = 3;
 
@@ -34,6 +58,6 @@ export function monthLine(counts) {
   const max = Math.max(...counts), min = Math.min(...counts);
   const at = (x) => counts.map((c, i) => (c === x ? `${i + 1} 月` : null)).filter(Boolean);
   const lows = at(min);
-  const low = min === 0 && lows.length > ZERO_MONTHS_NAMED ? `0 回の月が ${lows.length} つ` : `最少は ${lows.join('・')}（${min} 回）`;
+  const low = min === 0 && lows.length > ZERO_MONTHS_NAMED ? `0 回の月が ${lows.length}` : `最少は ${lows.join('・')}（${min} 回）`;
   return `${n} 回のうち最多は ${at(max).join('・')}（${max} 回）、${low}。`;
 }

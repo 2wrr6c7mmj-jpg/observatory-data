@@ -147,3 +147,10 @@ test('NOW と SUNRISE の頭の文は、母数の名（時刻の分かる）を�
   assert.ok(t.includes('<small>${TIMED}回 ${r.parts.n}</small>') && t.includes('<th scope="col">${TIMED}回</th>'));
   assert.ok(!t.includes('時刻の分かる回'), '名は 1 か所の定数から作る');
 });
+
+test('朝・昼・夜の欄と束の行は、文を findings で組み、画面は印を付けるだけにする', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  assert.ok(t.includes('partText(') && t.includes('bundleText(T.clusters)'));
+  assert.ok(!t.includes('/${p.n}') && !t.includes('cl.max') && !t.includes('toFixed('), '文の組み立てを画面に残さない');
+  assert.ok(t.includes('7 日以内に続いた発射日は無い'));
+});
