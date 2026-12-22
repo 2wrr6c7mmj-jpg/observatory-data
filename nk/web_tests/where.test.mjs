@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   CLASSES, NO_CLASS, classOf, classCounts, placeIndex, resolvePlace, withPlaces, placeCounts, placeShift, classPlaces, multiPlaceEvents,
-  salvoCompare, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
+  salvoCompare, statedShots, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
 } from '../../nksite/js/where.mjs';
 import { placeLine, classLine, typesLine, modShotsText } from '../../nksite/js/findings.mjs';
 import { EMPTY_FILTER, filterLaunches } from '../../nksite/js/data.mjs';
@@ -79,6 +79,14 @@ test('発数の比べ：防衛省の数字と CNS の両方がある回だけ', 
   assert.equal(modShotsText({ shots: null, shots_text: '複数発', source: 'mod' }), '複数発');
   assert.equal(modShotsText({ shots: null, shots_text: null, source: 'mod' }), '発数の記載なし');
   assert.equal(modShotsText(e(7, 7, 'cns')), '発表なし');
+});
+
+test('防衛省の発数：発表に記載が無く CNS の発で埋めた回だけ、無しに戻す', () => {
+  const src = (...o) => o.map((org) => ({ org }));
+  const xs = [L('2022-01-27', 'a', null, { event: 'f', sources: src('防衛省・内閣官房', 'CNS North Korea') }), L('2022-01-05', 'a', null, { event: 'm', sources: src('防衛省・内閣官房') }),
+    L('2022-10-28', 'a', null, { event: 't', sources: src('防衛省・内閣官房', 'CNS North Korea') }), L('2017-01-01', 'a', null, { event: 'c', sources: src('CNS North Korea') })];
+  const e = (id, shots_text, source = 'mod') => ({ id, shots: 2, shots_text, source });
+  assert.deepEqual(statedShots([e('f', null), e('m', null), e('t', '2発'), e('c', null, 'cns')], xs).map((x) => x.shots), [null, 2, 2, 2]);
 });
 
 test('年ごとの区分：2012 年から。期間の外の年は行にしない', () => {

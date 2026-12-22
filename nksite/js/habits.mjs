@@ -5,7 +5,7 @@ import { sunTimesJst } from './sun.mjs';
 import { firstShots, offsets, daypartCounts, sunriseBins, monthCounts, clusters } from './rhythm.mjs';
 import { periodWindows, nowAndBefore, yearRows } from './shift.mjs';
 import {
-  classCounts, placeShift, classPlaces, multiPlaceEvents, isMod, salvoCompare, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
+  classCounts, placeShift, classPlaces, multiPlaceEvents, isMod, statedShots, salvoCompare, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
 } from './where.mjs';
 
 // ---- 絞り込みの年の札 ----
@@ -214,6 +214,7 @@ export const YEARS_FROM = 2012;
 export function trendsData(L, E, f, today = todayJst(), missiles = {}) {
   const F = L.filter((l) => matches(l, f));
   const EV = eventsFor(E, L, f);
+  const ES = statedShots(EV, L);
   // 日の出からの差は回の 1 発目で数える。今の分は「今」の窓の始まりの日から
   const first = firstShots(F), offs = offsets(F);
   const win = periodWindows(today), nowFrom = win.now.from, thisYear = +today.slice(0, 4);
@@ -227,10 +228,10 @@ export function trendsData(L, E, f, today = todayJst(), missiles = {}) {
     sites: siteHabits(F, { minEvents: SITE_MIN_EVENTS }),
     salvo: salvoGaps(F),
     // 1 回の発数は、防衛省の発表のある回と、CNS の記録のある回を別に数える
-    shots: shotsPerEvent(EV.filter(isMod)),
+    shots: shotsPerEvent(ES.filter(isMod)),
     cnsShots: shotsPerEvent(EV.filter((e) => e.cns_shots != null).map((e) => ({ shots: e.cns_shots }))),
-    shotsBoth: salvoCompare(EV),
-    big: bigSalvos(EV, L),
+    shotsBoth: salvoCompare(ES),
+    big: bigSalvos(ES, L),
     follow: followUps(EV, 3),
     sun: {
       offs, parts: daypartCounts(offs), bins: sunriseBins(offs, (o) => o.date >= nowFrom),

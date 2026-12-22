@@ -67,7 +67,7 @@ test('傾向と分析の数は絞り込みを当てて数える（trendsData に
   const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
   assert.ok(t.includes('trendsData(S.L, S.E, S.f, TODAY, S.missiles)'));
   for (const fn of ['hourStats(', 'siteHabits(', 'salvoGaps(', 'shotsPerEvent(', 'weekdayCounts(', 'eventsFor(',
-    'sunOffset(', 'daypartCounts(', 'sunriseBins(', 'clusters(', 'nowAndBefore(', 'yearRows(', 'placeShift(', 'classPlaces(', 'typeYears(', 'bigSalvos(']) assert.ok(!t.includes(fn), fn);
+    'sunOffset(', 'daypartCounts(', 'sunriseBins(', 'clusters(', 'nowAndBefore(', 'yearRows(', 'statedShots(', 'placeShift(', 'classPlaces(', 'typeYears(', 'bigSalvos(']) assert.ok(!t.includes(fn), fn);
   assert.ok(!/minEvents:\s*\d/.test(t), '閾値は SITE_MIN_EVENTS だけで決める');
   assert.ok(t.includes('<th>最後に使った日</th>') && !t.includes('<th>最近</th>'));
 });

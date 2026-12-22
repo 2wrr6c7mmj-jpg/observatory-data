@@ -112,6 +112,13 @@ export function multiPlaceEvents(EV, L) {
 // ---- 1 回の発数：防衛省の発表と CNS の記録 ----
 export const BIG_SALVO = 10;
 export const isMod = (e) => e.source !== 'cns';
+// 防衛省の発表に発数の記載が無く、CNS の発の数で埋めた回（発数の言い方が無く、発がどれも CNS の記録から）は、
+// 防衛省の発数を無しに戻す。ほかの回はそのまま
+export function statedShots(EV, L) {
+  const byCns = {};
+  for (const l of L) byCns[l.event] = (byCns[l.event] ?? true) && (l.sources || []).some((s) => String(s.org).startsWith('CNS'));
+  return EV.map((e) => (isMod(e) && e.shots != null && !e.shots_text && byCns[e.id] ? { ...e, shots: null } : e));
+}
 // 両方に発数のある回で、CNS の記録の方が多い・同じ・少ない回の数
 export function salvoCompare(EV) {
   const c = { n: 0, more: 0, same: 0, less: 0 };
