@@ -18,7 +18,7 @@ import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 import { fewLine, compareLine, monthLine, partText, bundleText, placeLine, classLine, typesLine, modShotsText } from './findings.mjs';
 import { CLASSES, CLASS_LABEL, NO_CLASS, classOf, placeIndex, resolvePlace, withPlaces, GONE_MIN, BIG_SALVO, TYPES_FROM, PROPELLANTS, NEW_FROM } from './where.mjs';
 import {
-  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, totalsText, powerRule, powerText, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, CARD_BEFORE,
+  readSigns, periodLabel, ratioText, verdictText, windowText, signLine, signLeads, totalsText, powerRule, powerText, countText, shiftText, eventsOf, eventsBefore, spanText, missingLine, isImagery, imageryLine, eventLabel, CARD_BEFORE,
 } from './signs.mjs';
 
 // データの配信元（1 か所の定数）。手元の確かめでは ?data=<URL> で差し替える
@@ -331,9 +331,9 @@ function signRow(s, dates) {
   const evs = eventsOf(doc, s, dates);
   const shifts = s.periods.map((p) => [p, shiftText(p, doc.rule)]).filter(([, t]) => t).map(([p, t]) => `<p class="note">${esc(periodLabel(p))}：${esc([t, powerText(p, doc.rule)].filter(Boolean).join('。'))}。</p>`).join('');
   return `<details class="sign"><summary><span class="nm">${esc(s.name)}</span>${s.periods.map(cell).join('')}</summary><div class="body">
-      <p class="note">窓は、${esc(windowText(s))}。${accompany ? '発射を受けて組まれた訓練が混ざるので、当たった数・倍率・判定は出さない。' : ''}</p>${shifts}
+      <p class="note">窓は、${esc(windowText(s))}。${accompany ? '発射を受けて組まれた訓練が混ざるので、当たった数・倍率・判定は出さない。' : ''}</p>${isImagery(s) && doc.imagery ? `<p class="note">出典は <a href="${esc(doc.imagery.source_url)}" rel="noopener">${esc(doc.imagery.source_name)}</a>。日付は記事の公開日。${esc(imageryLine(doc))}</p>` : ''}${shifts}
       ${cls.length ? `<h3>区分ごとの、窓に入った発射日（${esc(periodLabel(first))}）</h3>${listTable(['区分', '伴った'], cls)}` : ''}
-      <h3>出来事（${evs.length} 件）</h3>${listTable(['日付', '出来事', '窓の中の発射日'], evs.map((e) => [esc(spanText(e)).split(/(?<=〜)/).map((x) => `<span class="num nb">${x}</span>`).join('<wbr>'), `<a href="${esc(e.source_url)}" rel="noopener">${esc(e.name)}</a>`, e.launches.length ? e.launches.map(dateCell).join('・') : '<span class="muted">無い</span>']))}
+      <h3>出来事（${evs.length} 件）</h3>${listTable(['日付', isImagery(s) ? '場所' : '出来事', '窓の中の発射日'], evs.map((e) => [esc(spanText(e)).split(/(?<=〜)/).map((x) => `<span class="num nb">${x}</span>`).join('<wbr>'), `<a href="${esc(e.source_url)}" rel="noopener">${esc(eventLabel(s, e))}</a>`, e.launches.length ? e.launches.map(dateCell).join('・') : '<span class="muted">無い</span>']))}
     </div></details>`;
 }
 function signsHtml() {
@@ -343,8 +343,8 @@ function signsHtml() {
   return `<section class="sec pk t-before"><div class="sh">BEFORE // 発射の前後にあった出来事</div>
     ${signLeads(doc).map((x) => `<p class="lead">${esc(x)}</p>`).join('')}
     <div class="signs">${doc.series.map((s) => signRow(s, dates)).join('')}</div>
-    <p class="note">${esc(first.from)}〜${esc(doc.asof)} の全部の発射日で数え、期間・弾種・発射地・成否の絞り込みは当てない。窓は、演習が始まりの 3 日前〜終わりの 3 日後、ほかは始まりの 3 日前〜終わりの日。「伴った」は、窓に入った発射日の割合。「当たった」は、窓に発射日があった出来事の割合で、キー・リゾルブとフォール・イーグルのように窓の重なる演習は、それぞれ数える。倍率は、窓の中の日に発射があった割合が、窓の外の日の何倍か。</p>
-    <p class="note">判定は、出来事の日付を前後 ${doc.rule.shifts / 2} 日まで 1 日ずつずらした ${doc.rule.shifts} 通りと比べる。伴った発射日が今の数以上になるのが ${doc.rule.limit} 通り以下なら「ふだんより多い」、今の数以下になるのが ${doc.rule.limit} 通り以下なら「ふだんより少ない」、ほかは「差が無い」。${esc(powerRule(doc.rule))}${esc(totalsText(doc))}${esc(missingLine(doc))}</p></section>`;
+    <p class="note">${esc(first.from)}〜${esc(doc.asof)} の全部の発射日で数え、期間・弾種・発射地・成否の絞り込みは当てない。窓は、演習が始まりの 3 日前〜終わりの 3 日後、記念日・党の会議・最高人民会議・閲兵式が始まりの 3 日前〜終わりの日${doc.imagery ? '、試験場の画像の報告が報告の翌日〜14 日後。画像の報告は、最初の記事が出た 2018 年 4 月から数える' : ''}。「伴った」は、窓に入った発射日の割合。「当たった」は、窓に発射日があった出来事の割合で、キー・リゾルブとフォール・イーグルのように窓の重なる演習は、それぞれ数える。倍率は、窓の中の日に発射があった割合が、窓の外の日の何倍か。</p>
+    <p class="note">判定は、出来事の日付を前後 ${doc.rule.shifts / 2} 日まで 1 日ずつずらした ${doc.rule.shifts} 通りと比べる。伴った発射日が今の数以上になるのが ${doc.rule.limit} 通り以下なら「ふだんより多い」、今の数以下になるのが ${doc.rule.limit} 通り以下なら「ふだんより少ない」、ほかは「差は見えない」。${esc(powerRule(doc.rule))}${esc(totalsText(doc))}${esc(missingLine(doc))}</p></section>`;
 }
 const WATCH = [
   '北朝鮮が出す航行警報・衛星打上げの予告の期間',

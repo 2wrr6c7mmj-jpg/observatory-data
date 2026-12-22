@@ -19,6 +19,13 @@ class TestRealSource(unittest.TestCase):
         self.assertNotIn(("anniversary-core", "2014-02-08"), have)
         self.assertNotIn(("anniversary-other", "2022-11-18"), have)
 
+    def test_imagery(self):
+        im = SG.load(ROOT / "nk" / "source" / "signs")["imagery"]
+        self.assertGreaterEqual(min(r["published"] for r in im["rows"]), SG.IMAGERY_FROM)
+        self.assertLessEqual(max(r["published"] for r in im["rows"]), im["checked"])
+        self.assertTrue(all(r["source_url"].startswith(im["source_url"]) for r in im["rows"]))
+        self.assertNotIn("2025-07-18", {r["start"] for r in SG.imagery_rows(im)})          # 解説として数えない（2026-12-22 に決めた）
+
     def test_published(self):
         d = json.loads((ROOT / "docs" / "data" / "nk" / "signs.json").read_text(encoding="utf-8"))
         self.assertEqual([s["key"] for s in d["series"]], [s["key"] for s in SG.SERIES])

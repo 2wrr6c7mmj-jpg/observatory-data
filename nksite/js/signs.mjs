@@ -12,9 +12,9 @@ export function readSigns(doc) {
   return ok ? { missing: [], rule: {}, ...doc } : null;
 }
 
-const year = (p) => p.from.slice(0, 4);
-export const periodLabel = (p) => `${year(p)} 年〜`;
-export const VERDICT_LABEL = { more: 'ふだんより多い', less: 'ふだんより少ない', none: '差が無い', weak: '件数が足りず判断できない' };
+// 年の初めから始まる期間は年だけ、途中からの期間は月まで書く
+export const periodLabel = (p) => `${p.from.slice(0, 4)} 年${p.from.slice(5) === '01-01' ? '' : ` ${Number(p.from.slice(5, 7))} 月`}〜`;
+export const VERDICT_LABEL = { more: 'ふだんより多い', less: 'ふだんより少ない', none: '差は見えない', weak: '件数が足りず判断できない' };
 export const ratioText = (r) => (r == null ? '' : `${r.toFixed(1)} 倍`);
 
 // 期間 1 つの判定。出来事が足りなければその数、伴った数だけの系列は空
@@ -24,17 +24,19 @@ export function verdictText(p) {
 }
 
 // 窓の定義と、文の中での呼び方
-const side = (s) => (s.window[1] ? '前後' : '前');
-export const windowText = (s) => `出来事の始まりの ${s.window[0]} 日前から、${s.window[1] ? `終わりの ${s.window[1]} 日後` : '終わりの日'}まで`;
+// （前が負の窓は、報告の翌日から始まる）
+const later = (s) => s.window[0] < 0;
+const side = (s) => (later(s) ? '後' : s.window[1] ? '前後' : '前');
+export const windowText = (s) => (later(s) ? `報告の${s.window[0] === -1 ? '翌日' : ` ${-s.window[0]} 日後`}から、${s.window[1]} 日後まで` : `出来事の始まりの ${s.window[0]} 日前から、${s.window[1] ? `終わりの ${s.window[1]} 日後` : '終わりの日'}まで`);
 
-// 期間 1 つの言い方：「1.7 倍で、ふだんより多い」「1.1 倍で差が無い」「1.5 倍だが、件数が足りず判断できない」「出来事が 3 で足りない」
-const JOIN = { none: 'で', weak: 'だが、' };
+// 期間 1 つの言い方：「1.7 倍で、ふだんより多い」「1.1 倍で、差は見えない」「1.5 倍だが、件数が足りず判断できない」「出来事が 3 で足りない」
+const JOIN = { weak: 'だが、' };
 const say = (p) => (p.verdict === 'few' || p.ratio == null ? verdictText(p) : `ふだんの ${ratioText(p.ratio)}${JOIN[p.verdict] || 'で、'}${verdictText(p)}`);
 // 新しい期間から並べる
 const latest = (s) => [...s.periods].sort((a, b) => (a.from < b.from ? 1 : -1));
 const moved = (s) => s.periods.some((p) => p.verdict === 'more' || p.verdict === 'less');
 
-// 系列 1 つの文：「〈系列〉の前後：2022 年〜はふだんの 1.1 倍で差が無い。2016 年〜は…。」。newest なら一番新しい期間だけ
+// 系列 1 つの文：「〈系列〉の前後：2022 年〜はふだんの 1.1 倍で、差は見えない。2016 年〜は…。」。newest なら一番新しい期間だけ
 export function signLine(s, { newest = false } = {}) {
   if (newest) { const p = latest(s)[0]; return `${s.name}の${side(s)}は、${say(p)}（${periodLabel(p)}）。`; }
   return `${s.name}の${side(s)}：${latest(s).map((p) => `${periodLabel(p)}は${say(p)}。`).join('')}`;
@@ -45,7 +47,7 @@ export function ratioLine(s) {
   return ps.length ? `${s.name}の${side(s)}は、${ps.map((p, i) => `${periodLabel(p)}が${i ? ' ' : 'ふだんの '}${ratioText(p.ratio)}`).join('、')}。` : '';
 }
 
-// 判定の内訳：全部の数 n、「多い」「少ない」の数 moved、「差が無い」の数 none、「件数が足りず判断できない」の数 weak
+// 判定の内訳：全部の数 n、「多い」「少ない」の数 moved、「差は見えない」の数 none、「件数が足りず判断できない」の数 weak
 // （出来事の足りない期間は判定に数えない）
 export function verdictTotals(doc) {
   const vs = doc.series.flatMap((s) => s.periods.map((p) => p.verdict)).filter((x) => x && x !== 'few');
@@ -54,11 +56,11 @@ export function verdictTotals(doc) {
 }
 export function totalsText(doc) {
   const t = verdictTotals(doc);
-  return `${t.n} の判定のうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${t.moved}、「差が無い」は ${t.none}${t.weak ? `、「件数が足りず判断できない」は ${t.weak}` : ''}。`;
+  return `${t.n} の判定のうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${t.moved}、「差は見えない」は ${t.none}${t.weak ? `、「件数が足りず判断できない」は ${t.weak}` : ''}。`;
 }
-// 「差が無い」と「件数が足りず判断できない」の分け方。割合の無い古い signs.json では空
+// 「差は見えない」と「件数が足りず判断できない」の分け方。割合の無い古い signs.json では空
 export const powerRule = (rule) => (rule.power_min == null ? ''
-  : `「差が無い」のうち、窓の中の発射がふだんの ${rule.power_factor} 倍だった時に「ふだんより多い」と見つかる割合が ${Math.round(rule.power_min * 100)}% に届かない物は、「件数が足りず判断できない」に分ける。`);
+  : `「差は見えない」のうち、窓の中の発射がふだんの ${rule.power_factor} 倍だった時に「ふだんより多い」と見つかる割合が ${Math.round(rule.power_min * 100)}% に届かない物は、「件数が足りず判断できない」に分ける。`);
 export const powerText = (p, rule) => (p.power == null || rule.power_factor == null ? '' : `ふだんの ${rule.power_factor} 倍だった時に見つかる割合は ${Math.round(p.power * 100)}%`);
 
 // 節の頭の文。「多い」「少ない」の出た系列と出来事の足りない系列は 1 つずつ書き、差の無い系列と、
@@ -69,8 +71,10 @@ export function signLeads(doc) {
   const flat = full.filter((s) => s.periods.every((p) => p.verdict === 'none'));
   const thin = full.filter((s) => s.periods.every((p) => p.verdict === 'weak'));
   const out = hit.map((s) => signLine(s)), names = (xs) => xs.map((s) => s.name).join('、') + (xs.length > 1 ? `の ${xs.length} 種類` : ''), spans = (s) => `${s.periods.map(periodLabel).join('も ')}も`;
-  if (flat.length) out.push(`${names(flat)}は、${spans(flat[0])}、前後の発射がふだんより多いとも少ないとも言えない。`);
-  if (thin.length) out.push(`${names(thin)}は、${spans(thin[0])}、件数が足りず判断できない。`);
+  // 期間か窓の向きの違う系列は、文を分ける
+  const groups = (xs) => [...new Set(xs.map((s) => `${later(s)} ${spans(s)}`))].map((k) => xs.filter((s) => `${later(s)} ${spans(s)}` === k));
+  for (const g of groups(flat)) out.push(`${names(g)}は、${spans(g[0])}、${later(g[0]) ? `翌日〜${g[0].window[1]} 日後` : '前後'}の発射がふだんより多いとも少ないとも言えない。`);
+  for (const g of groups(thin)) out.push(`${names(g)}は、${spans(g[0])}、件数が足りず判断できない。`);
   out.push(...full.filter((s) => ![hit, flat, thin].some((xs) => xs.includes(s))).map((s) => signLine(s)));
   const ex = [...flat, ...thin].find((s) => s.key === RATIO_OF);
   if (ex) out.push(ratioLine(ex));
@@ -107,6 +111,18 @@ export function eventsBefore(doc, date) {
   return doc.events.filter((e) => e.end >= a && e.start <= date).sort((x, y) => (x.start < y.start ? -1 : x.start > y.start ? 1 : x.end < y.end ? -1 : 1));
 }
 export const spanText = (e) => (e.start === e.end ? e.start : `${e.start}〜${e.end.slice(0, 4) === e.start.slice(0, 4) ? e.end.slice(5) : e.end}`);
+
+export const isImagery = (s) => s.key.startsWith('imagery-');
+// 系列の表の中では、画像の報告は場所だけを出す（区分は系列の名にある）
+export const eventLabel = (s, e) => (isImagery(s) ? e.name.replace(/の画像の報告：[^：]*$/, '') : e.name);
+// 画像の報告の出どころの文。最後の報告より後で、記事の一覧を見た日までに報告の無い年も書く。古い signs.json では空
+export function imageryLine(doc) {
+  const m = doc.imagery;
+  if (!m) return '';
+  const y0 = Number(m.last.slice(0, 4)) + 1, y1 = Number(m.checked.slice(0, 4));
+  const none = y1 < y0 ? '' : `${y1 === y0 ? `${y0} 年` : `${y0}〜${y1} 年`}の報告は無い（${m.checked} まで）。`;
+  return `数えた報告は、変化ありと動きなしを合わせて ${m.counted} 本で、最後は ${m.last}。${none}発射の後を受けた記事と解説・検証の記事の ${m.excluded} 本は数えない。`;
+}
 
 // 日付がそろわず数えていない出来事の文。系列ごとの数を添える。無ければ空
 export function missingLine(doc) {
