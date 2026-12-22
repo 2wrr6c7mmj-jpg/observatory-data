@@ -931,7 +931,7 @@ class TestRunCns(CnsCase):
 
 
 class TestSignsCommand(unittest.TestCase):
-    """コマンド python -m nk.update signs：status.json の signs_errors を見て、signs.json を作れなかった理由を知らせる。"""
+    """コマンド python -m nk.update signs：status.json の signs_errors を見て、signs2.json を作れなかった理由を知らせる。"""
 
     def run_signs(self, text):
         with tempfile.TemporaryDirectory() as d:

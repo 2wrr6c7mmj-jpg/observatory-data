@@ -2,11 +2,14 @@
 import contextlib
 import copy
 import io
+import itertools
 import json
+import random
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from nk import build as B
 from nk import signs as SG
@@ -59,106 +62,122 @@ class TestCount(unittest.TestCase):
 
     def test_overlap_and_edges(self):
         p = SG.period(spans(*self.FIVE), (3, 3), "full", self.DAYS, "2016-01-01", "2016-01-31")
-        # 発射日 5 のうち 4 が窓の中。窓の日は 2+8+2+7+1＝20、窓の外は 11 日で発射 1。(4/20)÷(1/11)＝2.2
-        self.assertEqual((p["launch_days"], p["with"], p["events"], p["hit"], p["window_days"], p["ratio"]), (5, 4, 5, 4, 20, 2.2))
+        # 発射日 5 のうち 4 が窓の中。窓の日は 2+8+2+7+1＝20。束は 01-02、01-10・01-12、01-25・01-31 の 3 つ（01-02 と 01-10 は 8 日空く）
+        self.assertEqual((p["launch_days"], p["with"], p["events"], p["hit"], p["window_days"], p["clusters"]), (5, 4, 5, 4, 20, 3))
 
-    def test_shifts(self):
-        # 発射 1 日・出来事 5 つ（窓は当日だけ）。ずらして発射日に重なるのは 1〜5 日の 5 通り、今は重ならない
-        p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (10, 11, 12, 13, 14)]), (0, 0), "full", {n("2016-06-15")},
-                      "2016-01-01", "2016-12-31")
-        self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (0, 364, 359, 0.0, "weak"))
-        self.assertEqual(p["shift_mean"], 0.0)          # 5 ÷ 364
-        # 今重なる時：ほかに重なるのは −3・−2・−1・+1 日の 4 通り
-        p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (14, 15, 16, 17, 18)]), (0, 0), "full", {n("2016-06-15")},
-                      "2016-01-01", "2016-12-31")
-        self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (1, 4, 364, None, "more"))
+    def test_clusters(self):
+        # 隣まで 7 日以内はつながる。8 日空けば切れる
+        self.assertEqual(SG.clusters([20, 1, 8, 16, 24]), [[1, 8], [16, 20, 24]])
+        self.assertEqual(SG.clusters([]), [])
 
-    def test_shift_mean(self):
-        # 窓 5 日×5 つ（つながって 25 日）と、続く 100 日の発射。−182〜182 日の「伴った」を足して 364 で割る
-        days = set(range(n("2016-06-01"), n("2016-06-01") + 100))
-        sp = spans(*[(f"2016-07-{d:02d}", f"2016-07-{d + 4:02d}") for d in (1, 6, 11, 16, 21)])
-        p = SG.period(sp, (0, 0), "full", days, "2016-01-01", "2016-12-31")
-        first = n("2016-07-01")
-        want = sum(len(days & set(range(first + s, first + s + 25))) for s in range(-182, 183) if s) / 364
-        self.assertEqual((p["with"], p["shift_mean"]), (25, round(want, 1)))
+    def plain(self, wins, days, lo, hi):
+        """束の動かし方を全部並べて数える、別の数え方。戻り値は（今の数, 平均, 多い側の p, 少ない側の p）。"""
+        cover = {d for r in wins for d in r}
+        bundles = []
+        for d in sorted(days):
+            if bundles and d - bundles[-1][-1] <= 7:
+                bundles[-1].append(d)
+            else:
+                bundles.append([d])
+        moves = [[sum(d + s in cover for d in c) for s in range(-30, 31) if lo <= c[0] + s and c[-1] + s <= hi] for c in bundles]
+        now, all_ways = sum(d in cover for d in days), [sum(x) for x in itertools.product(*moves)]
+        same = sum(x == now for x in all_ways) / 2
+        return (now, sum(all_ways) / len(all_ways), (sum(x > now for x in all_ways) + same) / len(all_ways),
+                (sum(x < now for x in all_ways) + same) / len(all_ways))
 
-    def test_verdict_at_the_limit(self):
-        self.assertEqual([SG.verdict(18, 364), SG.verdict(19, 364), SG.verdict(364, 18), SG.verdict(364, 19)], ["more", "none", "less", "none"])
+    def test_matches_the_plain_count(self):
+        """畳み込みの確率が、全部の動かし方を並べた数えと合う（期間の端・つながった束・重なる窓を含む）。"""
+        lo, hi = n("2016-01-01"), n("2016-06-30")
+        wins = SG.windows(spans(("2016-01-05", "2016-01-05"), ("2016-03-01", "2016-03-04"), ("2016-03-06", "2016-03-06"), ("2016-06-28", "2016-07-02")), (3, 3), lo, hi)
+        for ds in (("2016-01-02", "2016-03-01", "2016-06-30"), ("2016-01-01", "2016-01-08", "2016-03-03", "2016-03-10", "2016-03-12"),
+                   ("2016-02-20", "2016-02-21", "2016-02-22", "2016-06-25"), ("2016-04-10",)):
+            days = {n(d) for d in ds}
+            got = SG.Field(wins, lo, hi).compare(SG.clusters(d - lo for d in days))
+            for x, y in zip(got, self.plain(wins, days, lo, hi)):
+                self.assertAlmostEqual(x, y, places=9, msg=ds)
 
-    # 2016〜2025 年の毎年 4 回（各 11 日の窓）と、発射日 730（5 日に 1 日）。窓の外と同じ割合なので差は無い
+    def test_verdict_lines(self):
+        say = lambda more, less, **p: SG.judge(more, less, {"x2": 0.0, "x3": 0.0, "x0": 0.0, **p})   # noqa: E731
+        self.assertEqual([say(p, 1 - p) for p in (0.005, 0.00501, 0.05)], ["more-strong", "more-weak", "more-weak"])
+        self.assertEqual([say(1 - p, p) for p in (0.005, 0.00501, 0.025)], ["less-strong", "less-weak", "less-weak"])
+        # 少ない側の線は 2.5%。どちらでもない時は、多い側の見つける力で分ける
+        self.assertEqual([say(0.0501, 0.9499, x2=x2, x3=x3) for x2, x3 in ((0.5, 0.9), (0.499, 0.5), (0.499, 0.499))], ["no-double", "no-triple", "unknown"])
+        self.assertEqual(say(0.97, 0.03, x2=0.6, x3=0.9), "no-double")
+        # 「多い」「少ない」は、見つける力に関係なくそのまま
+        self.assertEqual([say(0.01, 0.99, x2=1.0, x3=1.0), say(0.99, 0.01, x2=1.0, x3=1.0)], ["more-weak", "less-weak"])
+
+    # 2016〜2025 年の毎年 4 回（各 11 日の窓）
     MANY = [(f"{y}-{m}-10", f"{y}-{m}-17") for y in range(2016, 2026) for m in ("02", "05", "08", "11")]
-    EVERY5 = set(range(n("2016-01-01"), n("2025-12-31") + 1, 5))
+    EVERY20 = set(range(n("2016-01-01"), n("2025-12-31") + 1, 20))
 
-    def test_power_high_with_many_events(self):
-        p = SG.period(spans(*self.MANY), (3, 0), "full", self.EVERY5, "2016-01-01", "2025-12-31")
-        self.assertGreater(p["power"], 0.9)
-        self.assertEqual(p["verdict"], "none")
+    def test_period_values(self):
+        with mock.patch.object(SG, "POWER_SETS", 60):
+            p = SG.period(spans(*self.MANY), (3, 0), "full", self.EVERY20, "2016-01-01", "2025-12-31", "x")
+        self.assertEqual((p["events"], p["clusters"], p["launch_days"]), (40, 183, 183))
+        self.assertAlmostEqual(p["ratio"], p["with"] / p["moved_mean"], places=3)
+        self.assertAlmostEqual(p["p_more"] + p["p_less"], 1, places=4)
+        # 件数の多い系列は、2 倍・3 倍の増えも、窓が空になる減りも見つかる
+        self.assertGreater(p["power"]["x2"], 0.8)
+        self.assertGreaterEqual(p["power"]["x3"], p["power"]["x2"])
+        self.assertGreater(p["power"]["x0"], 0.9)
+
+    def test_gathered_launches_are_more(self):
+        # 毎年 4 回の窓の中にだけ発射がある
+        days = {n(a) for a, _ in self.MANY}
+        with mock.patch.object(SG, "POWER_SETS", 5):
+            p = SG.period(spans(*self.MANY), (3, 0), "full", days, "2016-01-01", "2025-12-31", "x")
+            self.assertEqual((p["with"], p["verdict"]), (40, "more-strong"))
+            # 窓のすぐ外にだけある
+            p = SG.period(spans(*self.MANY), (3, 0), "full", {d - 5 for d in days}, "2016-01-01", "2025-12-31", "x")
+            self.assertEqual((p["with"], p["ratio"], p["verdict"]), (0, 0, "less-strong"))
 
     def test_power_low_with_few_events(self):
-        for k in (5, 6):
-            few = spans(*[(f"{2016 + i}-06-10", f"{2016 + i}-06-10") for i in range(k)])
-            p = SG.period(few, (3, 0), "full", {d for d in self.EVERY5 if d % 25 == 0}, "2016-01-01", "2025-12-31")
-            self.assertLess(p["power"], 0.3)
-            self.assertIn(p["verdict"], ("weak", "more", "less"))
-        # 3〜4 件の時の割合は、欄には出さないが同じ計算で低い
-        for k in (3, 4):
-            few = spans(*[(f"{2016 + i}-06-10", f"{2016 + i}-06-10") for i in range(k)])
-            self.assertLess(SG.power(few, (3, 0), n("2016-01-01"), n("2025-12-31"), 143, "t"), 0.3)
+        few = spans(*[(f"{y}-06-10", f"{y}-06-10") for y in range(2016, 2021)])
+        with mock.patch.object(SG, "POWER_SETS", 200):
+            p = SG.period(few, (3, 0), "full", {d for d in self.EVERY20 if d % 3 == 0}, "2016-01-01", "2025-12-31", "x")
+        self.assertLess(p["power"]["x3"], 0.5)
+        self.assertEqual(p["power"]["x0"], 0)
+        self.assertEqual(p["verdict"], "unknown")
 
     def test_power_is_the_same_every_time(self):
-        a, b = (SG.period(spans(*self.MANY[:12]), (3, 0), "full", self.EVERY5, "2016-01-01", "2025-12-31", "x") for _ in range(2))
+        with mock.patch.object(SG, "POWER_SETS", 30):
+            a, b, c = (SG.period(spans(*self.MANY[:12]), (3, 0), "full", self.EVERY20, "2016-01-01", "2025-12-31", s) for s in ("x", "x", "y"))
         self.assertEqual(a, b)
-        self.assertEqual(round(a["power"], 2), a["power"])
+        self.assertNotEqual(a["power"], c["power"])
 
-    def test_power_matches_the_plain_count(self):
-        """ビット演算の速い数え方が、定義どおりに period の決まりで数えた割合と近い。"""
-        import random
-        lo, hi, sp = n("2016-01-01"), n("2017-12-31"), spans(*[(f"2016-{m:02d}-10", f"2016-{m:02d}-14") for m in range(1, 13)])
-        cover = {d for r in SG.windows(sp, (3, 0), lo, hi) for d in r}
-        rng, p, hits = random.Random(1), 70 / (hi - lo + 1), 0
-        for _ in range(150):
-            days = {d for d in range(lo, hi + 1) if rng.random() < (2 * p if d in cover else p)}
-            k = SG.with_count(SG.windows(sp, (3, 0), lo, hi), days)[0]
-            ge = sum(SG.with_count(SG.windows(sp, (3, 0), lo, hi, s), days)[0] >= k for s in range(-SG.SHIFT, SG.SHIFT + 1) if s)
-            hits += ge <= SG.LIMIT
-        self.assertAlmostEqual(SG.power(sp, (3, 0), lo, hi, 70, "t"), hits / 150, delta=0.13)
-
-    def test_bernoulli_rate(self):
-        import random
-        rng = random.Random(1)
-        for a, b in ((0, 7), (7, 7), (1, 3), (1, 25)):
-            got = sum(SG.sprinkle(rng, 1000, a, b).bit_count() for _ in range(200)) / 200000
-            self.assertAlmostEqual(got, a / b, delta=0.01)
-
-    def test_weak_only_replaces_none(self):
-        # 件数の足りない系列でも、多い・少ない はそのまま
-        self.assertEqual([SG.settle(v, 0.49) for v in ("more", "less", "none")], ["more", "less", "weak"])
-        self.assertEqual([SG.settle(v, 0.5) for v in ("more", "less", "none")], ["more", "less", "none"])
+    def test_made_up_launches_keep_the_rate_and_the_shapes(self):
+        """力の土台：年ごとの率と、2 日以上の束の割合。率 0 の年には束が始まらない。"""
+        rng, years, got = random.Random(1), [(0, 364, 0.05), (365, 729, 0.0), (730, 1094, 0.1)], [0, 0, 0]
+        for _ in range(300):
+            for d in SG.draw(rng, years, [(0, 2)], 1095):
+                got[d // 365] += 1
+        size = 1 + SG.POWER_LONG                       # 1 つの束の平均の日数（2 日の束だけの時）
+        self.assertAlmostEqual(got[0] / 300, 365 * 0.05 * size, delta=1)
+        self.assertAlmostEqual(got[2] / 300, 365 * 0.1 * size, delta=2)
+        self.assertLess(got[1], 5)                      # 前の年の終わりの束の残りだけ
 
     def test_too_few_events(self):
         p = SG.period(spans(*self.FIVE[:4]), (3, 3), "full", self.DAYS, "2016-01-01", "2016-01-31")
-        self.assertEqual((p["events"], p["with"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
-                         (4, 3, 3, None, None, None, "few"))
-        self.assertIsNone(p["power"])
-        self.assertIsNone(p["shift_mean"])
+        self.assertEqual((p["events"], p["with"], p["hit"], p["clusters"], p["verdict"]), (4, 3, 3, 3, "few"))
+        self.assertEqual([p[k] for k in ("ratio", "moved_mean", "p_more", "p_less", "power")], [None] * 5)
 
     def test_accompany_gives_only_the_count(self):
         p = SG.period(spans(*self.FIVE), (3, 3), "accompany", self.DAYS, "2016-01-01", "2016-01-31")
-        self.assertEqual((p["with"], p["events"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
-                         (4, 5, None, None, None, None, None))
-        self.assertIsNone(p["power"])
-        self.assertIsNone(p["shift_mean"])
+        self.assertEqual((p["with"], p["events"]), (4, 5))
+        self.assertEqual([p[k] for k in ("hit", "ratio", "moved_mean", "p_more", "p_less", "power", "verdict")], [None] * 7)
 
     def test_document(self):
         days = ["2022-12-28", "2022-12-28", "2023-02-14", "2023-02-20", "2023-05-01"]          # 同じ日の 2 回は 1 日
+        self.enterContext(mock.patch.object(SG, "POWER_SETS", 5))
         d = SG.count(source(), days, {"SRBM": {"2022-12-28", "2023-02-14"}, "_none": {"2023-05-01"}, "SLV": {"2012-04-13"}})
         self.assertEqual((d["asof"], d["from"]), ("2023-05-01", ["2016-01-01", "2022-01-01"]))
         by = {s["key"]: s for s in d["series"]}
         self.assertEqual([s["key"] for s in d["series"]], [s["key"] for s in SG.SERIES])
         core = by["anniversary-core"]["periods"]
-        self.assertEqual([(p["launch_days"], p["with"], p["events"], p["verdict"]) for p in core], [(4, 1, 8, "more"), (4, 1, 2, "few")])
-        # 窓は 4 日なので、4 つの発射日のどれかに重なる通りは 4×4＝16、うち 1 つはずらさない今
-        self.assertEqual(core[0]["shift_ge"], 15)
+        self.assertEqual([(p["launch_days"], p["with"], p["events"], p["verdict"]) for p in core], [(4, 1, 8, core[0]["verdict"]), (4, 1, 2, "few")])
+        # 窓は 02-13〜02-16 の 4 日。02-14・02-20 の束は 61 通りのうち、−4〜+2 日と −7〜−4 日で窓に掛かり、どちらも 1 日だけ入る。
+        # 12-28 の束（+30 日で 01-27）と 05-01 の束（−30 日で 04-01）は窓に届かない。02-14 が窓に入るのは −1〜+2 日、02-20 は −7〜−4 日
+        self.assertEqual((core[0]["moved_mean"], core[0]["p_more"], core[0]["p_less"]), (round(8 / 61, 4), round(4 / 61, 5), round(57 / 61, 5)))
         self.assertEqual(by["politics-party"]["periods"][0]["with"], 1)
         self.assertEqual(by["exercise-trilateral"]["periods"][0]["with"], 1)
         # 期間の中に発射日の無い区分（2012 年の SLV）は出さない
@@ -181,6 +200,7 @@ class TestCount(unittest.TestCase):
 
     def test_imagery_series(self):
         days = ["2016-05-01", "2018-04-22", "2018-04-23", "2023-02-14", "2023-02-27", "2023-02-28", "2023-05-01"]
+        self.enterContext(mock.patch.object(SG, "POWER_SETS", 5))
         d = SG.count(source(), days, {"SRBM": set(days)})
         by = {s["key"]: s for s in d["series"]}
         ch, qu = by["imagery-change"], by["imagery-quiet"]
@@ -200,6 +220,36 @@ class TestCount(unittest.TestCase):
     def test_yearly_rows(self):
         rows = [r["start"] for r in SG.rows_until(source(), 2024) if r["series"] == "anniversary-other"]
         self.assertEqual(rows, ["2023-12-27", "2024-12-27"])
+
+
+class TestKeepsPower(unittest.TestCase):
+    """見つける力は、発射日・出来事の日付・決まりが同じなら前の値を使い、変わった時だけ計算する。"""
+    DAYS = ["2022-12-28", "2023-02-14", "2023-02-20", "2023-05-01"]
+
+    def count(self, src, days, prev):
+        with mock.patch.object(SG, "power", return_value={"x2": 0.1, "x3": 0.2, "x0": 0.3}) as made:
+            return SG.count(src, days, {}, prev), made.call_count
+
+    def test_same_input_uses_the_old_values(self):
+        first, made = self.count(source(), self.DAYS, None)
+        self.assertGreater(made, 0)
+        again, more = self.count(source(), self.DAYS[::-1], json.loads(json.dumps(first)))
+        self.assertEqual((again, more), (first, 0))
+        # 名前や出典の直しでは計算しない
+        s = source()
+        s["rows"][0]["name"] = "別の名"
+        self.assertEqual(self.count(s, self.DAYS, first)[1], 0)
+
+    def test_changed_or_broken_input_recounts(self):
+        first, made = self.count(source(), self.DAYS, None)
+        moved = source()
+        moved["rows"][0]["end"] = "2023-03-24"
+        self.assertEqual(self.count(moved, self.DAYS, first)[1], made)
+        self.assertEqual(self.count(source(), self.DAYS + ["2023-05-02"], first)[1], made)
+        with mock.patch.object(SG, "MORE", (0.005, 0.04)):
+            self.assertEqual(self.count(source(), self.DAYS, first)[1], made)
+        for bad in ({}, [], "x", {"stamp": first["stamp"]}, {**first, "series": [1]}, {**first, "series": [{"key": "anniversary-core", "periods": [{}]}]}):
+            self.assertEqual(self.count(source(), self.DAYS, bad)[1], made, bad)
 
 
 class TestSource(unittest.TestCase):
@@ -248,7 +298,7 @@ class TestSource(unittest.TestCase):
 
 
 class TestBuildKeepsGoing(unittest.TestCase):
-    """材料が壊れていても発射の記録は公開し、signs.json は前のまま、理由を status.json に残す。"""
+    """材料が壊れていても発射の記録は公開し、signs2.json は前のまま、理由を status.json に残す。"""
 
     def build(self, broken):
         with tempfile.TemporaryDirectory() as d:
@@ -262,12 +312,13 @@ class TestBuildKeepsGoing(unittest.TestCase):
             for f, doc in (("anniversaries.json", s["anniversaries"]), ("exercises.json", {"rows": s["rows"][:1] + s["rows"][4:]}),
                            ("politics.json", {"rows": s["rows"][1:4]}), ("missing.json", {"rows": s["missing"]}), ("imagery.json", s["imagery"])):
                 (src / "signs" / f).write_text(json.dumps(doc), encoding="utf-8")
-            (out / "signs.json").write_text("前のまま", encoding="utf-8")
+            (out / "signs2.json").write_text("前のまま", encoding="utf-8")
             broken(src / "signs")
-            with contextlib.redirect_stdout(io.StringIO()):
+            with contextlib.redirect_stdout(io.StringIO()), mock.patch.object(SG, "POWER_SETS", 2):
                 self.assertEqual(B.main(src=src, out=out), 0)
             self.assertTrue((out / "launches.json").is_file())
-            return (out / "signs.json").read_text(encoding="utf-8"), json.loads((out / "status.json").read_text(encoding="utf-8"))["signs_errors"]
+            self.assertFalse((out / "signs.json").exists())          # 第 1 版は、もう書かない
+            return (out / "signs2.json").read_text(encoding="utf-8"), json.loads((out / "status.json").read_text(encoding="utf-8"))["signs_errors"]
 
     def test_good(self):
         text, errs = self.build(lambda p: None)

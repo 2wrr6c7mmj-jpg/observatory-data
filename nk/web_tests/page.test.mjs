@@ -207,11 +207,11 @@ test('0 の時の文は「無い」の形にする', () => {
 });
 
 test('出来事との突き合わせ：読めなければ節と欄を出さず、WATCH の演習の行だけに数を添える', () => {
-  assert.ok(app.includes("getJson(BASE + 'signs.json').catch(() => null)"));
+  assert.ok(app.includes("getJson(BASE + 'signs2.json').catch(() => null)"));
   assert.ok(app.includes("if (!doc) return '';") && app.includes('S.signs ? eventsBefore('));
   const w = app.slice(app.indexOf('const WATCH = ['), app.indexOf('// 見るものの 1 行'));
   assert.equal((w.match(/sign:/g) || []).length, 1);
   const t = app.slice(app.indexOf('function signRow'), app.indexOf('const WATCH = ['));
   assert.ok(t.includes('BEFORE // 発射の前後にあった出来事'));
-  for (const x of ['反発', '対抗', '牽制', '狙い', 'とみられる', '可能性', 'とは限']) assert.ok(!(t + read('js/signs.mjs')).includes(x), x);
+  for (const x of ['反発', '対抗', '牽制', '狙い', 'とみられる', '可能性', 'とは限', '前触れ']) assert.ok(!(t + read('js/signs.mjs')).includes(x), x);
 });

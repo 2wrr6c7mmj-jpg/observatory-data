@@ -27,17 +27,22 @@ class TestRealSource(unittest.TestCase):
         self.assertNotIn("2025-07-18", {r["start"] for r in SG.imagery_rows(im)})          # 解説として数えない（2026-12-22 に決めた）
 
     def test_published(self):
-        d = json.loads((ROOT / "docs" / "data" / "nk" / "signs.json").read_text(encoding="utf-8"))
+        d = json.loads((ROOT / "docs" / "data" / "nk" / "signs2.json").read_text(encoding="utf-8"))
         self.assertEqual([s["key"] for s in d["series"]], [s["key"] for s in SG.SERIES])
         for s in d["series"]:
             for p in s["periods"]:
                 self.assertLessEqual(p["with"], min(p["launch_days"], p["window_days"]), s["key"])
-                self.assertEqual(p["power"] is None, p["verdict"] in (None, "few"), s["key"])
-                self.assertEqual(p["shift_mean"] is None, p["verdict"] in (None, "few"), s["key"])
-                if p["verdict"] in ("none", "weak"):
-                    self.assertEqual(p["verdict"] == "weak", p["power"] < SG.POWER_MIN, s["key"])
-                if p["verdict"] not in (None, "few"):
-                    self.assertGreaterEqual(p["shift_ge"] + p["shift_le"], SG.SHIFT * 2, s["key"])
+                self.assertLessEqual(p["clusters"], p["launch_days"], s["key"])
+                for k in ("moved_mean", "p_more", "p_less", "power"):
+                    self.assertEqual(p[k] is None, p["verdict"] in (None, "few"), s["key"])
+                if p["power"]:
+                    self.assertAlmostEqual(p["p_more"] + p["p_less"], 1, places=4, msg=s["key"])
+                    self.assertEqual(p["verdict"], SG.judge(p["p_more"], p["p_less"], p["power"]), s["key"])
+
+    def test_first_version_is_kept(self):
+        """第 1 版の最後の結果。もう作り直さない。"""
+        d = json.loads((ROOT / "docs" / "data" / "nk" / "signs.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["rule"]["shifts"], 364)
 
 
 if __name__ == "__main__":
