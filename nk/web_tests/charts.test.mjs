@@ -49,3 +49,12 @@ test('横の棒：今の分のある行だけ、行に title・棒に now の印
   assert.equal(li[1], '<li class=""><span class="k">b</span><span class="t"><span class="b" style="--w:1.0000"></span><span class="n">8</span></span></li>');
   assert.equal(li[2], '<li class=""><span class="k">c</span><span class="t"><span class="b" style="--w:0.2500"></span><span class="n">2</span></span></li>');
 });
+
+test('積み棒：並びは区分の順、数は幅の足りる区切りだけに書き、title には全部書く。0 の区切りは描かない', async () => {
+  const { stackBars, stackLegend } = await import('../../nksite/js/charts.mjs');
+  const cats = [{ key: 'A', label: '甲<' }, { key: 'B', label: '乙' }, { key: 'C', label: '丙' }];
+  const li = stackBars([{ label: '2025', by: { A: 90, B: 1, C: 9 }, n: 100 }, { label: '2026', by: { A: 0, B: 0, C: 0 }, n: 0 }], cats, { unit: ' 発' }).match(/<li>.*?<\/li>/g);
+  assert.match(li[0], /c-A" style="--w:0\.9000" title="2025 甲&lt; 90 発">90<\/span><span class="sg c-B" style="--w:0\.0100" title="2025 乙 1 発"><\/span><span class="sg c-C"[^>]*>9<\/span><span class="n">100</);
+  assert.ok(!li[1].includes('class="sg') && li[1].includes('<span class="n">0</span>'));
+  assert.equal((stackLegend(cats).match(/<li>/g) || []).length, 3);
+});

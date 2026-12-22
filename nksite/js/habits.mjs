@@ -1,9 +1,12 @@
 // 発射の癖と絞り込みの札（画面に依らない純粋な計算）
-import { v, isProv, yearOf, median, bearingMedian, peakHours, PEAK_WIDTH, matches, EMPTY_FILTER } from './data.mjs';
+import { v, isProv, yearOf, median, bearingMedian, peakHours, PEAK_WIDTH, matches, placeKey, EMPTY_FILTER } from './data.mjs';
 import { addDays, daysBetween, quantile, todayJst } from './stats.mjs';
 import { sunTimesJst } from './sun.mjs';
 import { firstShots, offsets, daypartCounts, sunriseBins, monthCounts, clusters } from './rhythm.mjs';
 import { periodWindows, nowAndBefore, yearRows } from './shift.mjs';
+import {
+  classCounts, placeShift, classPlaces, multiPlaceEvents, isMod, salvoCompare, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
+} from './where.mjs';
 
 // ---- 絞り込みの年の札 ----
 export const YEAR_PRESETS = [
@@ -96,12 +99,12 @@ export function bearingSpan(degs) {
 }
 
 // ---- 発射地ごとの癖 ----
-// L は絞り込み済みの発。回が minEvents 以上の地点だけを、回の多い順に返す
+// L は絞り込み済みの発。近い地点のまとまりで数え、回が minEvents 以上の発射地だけを、回の多い順に返す
 // 推定（provisional）の時刻・方位・飛距離は数えず、除いた数を添える
 export function siteHabits(L, { minEvents = 5 } = {}) {
   const by = new Map();
   for (const l of L) {
-    const k = l.site?.key;
+    const k = placeKey(l);
     if (!k) continue;
     if (!by.has(k)) by.set(k, []);
     by.get(k).push(l);
@@ -121,7 +124,9 @@ export function siteHabits(L, { minEvents = 5 } = {}) {
       .map(([k, n]) => ({ key: k, n, share: n / xs.length }));
     rows.push({
       key, events, launches: xs.length,
-      lastYear: Math.max(...xs.map(yearOf)),
+      last: xs.reduce((d, l) => (l.date > d ? l.date : d), ''),
+      classes: classCounts(xs).by,
+      parts: daypartCounts(offsets(xs)),
       peak: hs.n ? { start: hs.peak.start, end: hs.peak.end, n: hs.peak.n, share: hs.peak.share } : null,
       timeN: hs.n, timeProv: hs.prov,
       bearing: bearingSpan(brg), bearingProv: brgProv,
@@ -185,17 +190,18 @@ export function followUps(events, within = 3) {
 }
 
 // ---- 今日の日の出と日没を出す地点 ----
-// 発射地で絞っていればその地点（座標は、その鍵を持つ発から）。絞っていなければ、回の 1 発目（first）のうち
+// 発射地で絞っていればその発射地（座標は、まとまりの名の地点の発から。無ければまとまりの中の発から）。絞っていなければ、回の 1 発目（first）のうち
 // 座標つきの発で回数が最も多い地点、同数は鍵の昇順。座標が取れなければ null
 function sunToday(L, first, f, today) {
-  const sited = (l) => l.site?.key && l.site.lat != null && l.site.lon != null;
+  const sited = (l) => placeKey(l) && l.site.lat != null && l.site.lon != null;
   let key = f.site || null;
   if (!key) {
     const c = {};
-    for (const l of first) if (sited(l)) c[l.site.key] = (c[l.site.key] || 0) + 1;
+    for (const l of first) if (sited(l)) c[placeKey(l)] = (c[placeKey(l)] || 0) + 1;
     key = Object.keys(c).sort((a, b) => c[b] - c[a] || (a < b ? -1 : 1))[0] ?? null;
   }
-  const s = key ? L.find((l) => sited(l) && l.site.key === key)?.site : null;
+  const at = key ? L.filter((l) => sited(l) && placeKey(l) === key) : [];
+  const s = (at.find((l) => l.site.key === key) ?? at[0])?.site;
   const t = s ? sunTimesJst(today, s.lat, s.lon) : null;
   return t ? { key, rise: t.rise, set: t.set } : null;
 }
@@ -204,12 +210,13 @@ function sunToday(L, first, f, today) {
 export const SITE_MIN_EVENTS = 5;
 // 年ごとの表の始まりの年
 export const YEARS_FROM = 2012;
-export function trendsData(L, E, f, today = todayJst()) {
+// missiles は弾種の諸元（鍵 → 行）。推進方式を引くのに使う
+export function trendsData(L, E, f, today = todayJst(), missiles = {}) {
   const F = L.filter((l) => matches(l, f));
   const EV = eventsFor(E, L, f);
   // 日の出からの差は回の 1 発目で数える。今の分は「今」の窓の始まりの日から
   const first = firstShots(F), offs = offsets(F);
-  const nowFrom = periodWindows(today).now.from;
+  const win = periodWindows(today), nowFrom = win.now.from, thisYear = +today.slice(0, 4);
   // 今とその前・年ごとの表は、期間の絞り込みを外し、弾種・発射地・成否の絞り込みだけを当てる
   const fp = { ...f, y0: null, y1: null, d0: null };
   const Lp = L.filter((l) => matches(l, fp)), Ep = eventsFor(E, L, fp);
@@ -219,7 +226,11 @@ export function trendsData(L, E, f, today = todayJst()) {
     weekdays: weekdayCounts(EV),
     sites: siteHabits(F, { minEvents: SITE_MIN_EVENTS }),
     salvo: salvoGaps(F),
-    shots: shotsPerEvent(EV),
+    // 1 回の発数は、防衛省の発表のある回と、CNS の記録のある回を別に数える
+    shots: shotsPerEvent(EV.filter(isMod)),
+    cnsShots: shotsPerEvent(EV.filter((e) => e.cns_shots != null).map((e) => ({ shots: e.cns_shots }))),
+    shotsBoth: salvoCompare(EV),
+    big: bigSalvos(EV, L),
     follow: followUps(EV, 3),
     sun: {
       offs, parts: daypartCounts(offs), bins: sunriseBins(offs, (o) => o.date >= nowFrom),
@@ -231,7 +242,14 @@ export function trendsData(L, E, f, today = todayJst()) {
     months: monthCounts(EV),
     clusters: clusters(EV),
     shift: nowAndBefore(Lp, Ep, today),
-    years: yearRows(Lp, Ep, YEARS_FROM, +today.slice(0, 4)),
+    years: yearRows(Lp, Ep, YEARS_FROM, thisYear),
+    places: placeShift(L, Lp, win.now, win.prev),
+    classPlaces: classPlaces(F),
+    multi: multiPlaceEvents(EV, L),
+    types: typeYears(F, f, thisYear),
+    propellants: Object.fromEntries(['now', 'prev'].map((k) => [k, propellantCounts(Lp.filter((l) => l.date >= win[k].from && l.date <= win[k].to), missiles)])),
+    firsts: firstOfMissiles(L, f),
+    idBasis: idBasisCounts(F),
   };
 }
 

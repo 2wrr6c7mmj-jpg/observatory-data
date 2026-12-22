@@ -92,6 +92,16 @@ class TestBuildSmall(unittest.TestCase):
         self.assertEqual(r["site"]["basis"], "cns")
         self.assertIsNone(r["apogee_km"]["v"])
 
+    def test_cns_shots_of_each_event(self):
+        got = {e["date"]: e["cns_shots"] for e in self.out["events"]}
+        self.assertEqual(got, {"2026-12-10": 2, "2016-02-07": 1})
+        # CNS に同じ回が無ければ null。CNS の方が多くても、防衛省の発数は動かない
+        only = B.build(self.parsed, [], self.sites)["events"][0]
+        self.assertEqual((only["shots"], only["cns_shots"]), (2, None))
+        many = B.build(self.parsed, [cns("2026-12-10", f"16:{m:02}", "chunghwa", 72, 70, 560, series=m) for m in range(4, 16)],
+                       self.sites)["events"][0]
+        self.assertEqual((many["shots"], many["cns_shots"]), (2, 12))
+
     def test_month_only_dates_are_kept_aside(self):
         self.assertEqual(self.out["month_only"], ["1984-09"])
         self.assertFalse(any(e["date"].startswith("1984-09") for e in self.out["events"]))
@@ -423,6 +433,9 @@ class TestPublished(unittest.TestCase):
             self.assertIn(r["event"], ids)
         for e in events:
             self.assertIn(e["source"], ("mod", "cns"))
+            self.assertEqual(validate_event({k: v for k, v in e.items() if k != "source"}), [], e["id"])
+            if e["source"] == "cns":
+                self.assertEqual(e["cns_shots"], e["shots"], e["id"])
 
     def test_specs_published(self):
         d = ROOT / "docs" / "data" / "nk"

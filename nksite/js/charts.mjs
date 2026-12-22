@@ -25,6 +25,22 @@ export function hBars(rows, { hot = () => false, label = '', unit = '' } = {}) {
   return `<ol class="hbars" aria-label="${esc(label)}">${li}</ol>`;
 }
 
+// 横の積み棒（HTML）。rows = [{label, by: {鍵: 数}, n}]、cats = [{key, label}]（並びと色は鍵で決まり、絞り込みで変わらない）
+// 色の見分けに頼らずに読めるように、幅の足りる区切りには数を書き、区切りの title に名前と数を入れる
+const SEG_NUM = 0.07;
+export function stackBars(rows, cats, { label = '', unit = '' } = {}) {
+  const max = Math.max(1, ...rows.map((r) => r.n));
+  const li = rows.map((r) => {
+    const segs = cats.filter((c) => r.by[c.key]).map((c) => {
+      const n = r.by[c.key], w = n / max;
+      return `<span class="sg c-${esc(c.key)}" style="--w:${w.toFixed(4)}" title="${esc(`${r.label} ${c.label} ${n}${unit}`)}">${w >= SEG_NUM ? n : ''}</span>`;
+    }).join('');
+    return `<li><span class="k">${esc(r.label)}</span><span class="t">${segs}<span class="n">${r.n}</span></span></li>`;
+  }).join('');
+  return `<ol class="stack" aria-label="${esc(label)}">${li}</ol>`;
+}
+export const stackLegend = (cats) => `<ul class="stack-key">${cats.map((c) => `<li><i class="c-${esc(c.key)}"></i>${esc(c.label)}</li>`).join('')}</ul>`;
+
 // 次の発射の窓の物差し（前回からの日数）
 export function windowRuler(w, { W = 820, fs = 13 } = {}) {
   const span = Math.max(w.q3 + 10, w.elapsed + 6, 21), days = Math.ceil(span / 7) * 7;

@@ -1,6 +1,7 @@
 // 今とその前・年ごとの数（画面に依らない純粋な計算）
 import { addDays } from './stats.mjs';
 import { offsets, daypartCounts } from './rhythm.mjs';
+import { classCounts } from './where.mjs';
 
 // 「今」は今日から遡る 24 か月（両端を含む）、「その前」はその前の 60 か月
 export const NOW_MONTHS = 24, PREV_MONTHS = 60;
@@ -20,12 +21,12 @@ export function periodWindows(today) {
   return { now: { from, to: today }, prev: { from: monthsBack(today, NOW_MONTHS + PREV_MONTHS), to: addDays(from, -1) } };
 }
 
-// from〜to（両端を含む）の回・発の数と、回の 1 発目の朝・昼・夜。
+// from〜to（両端を含む）の回・発の数と、回の 1 発目の朝・昼・夜、区分ごとの発数。
 // Lp・Ep は、期間以外の絞り込み（弾種・発射地・成否）を当てた発と回
 export function periodRow(Lp, Ep, from, to) {
   const hit = (x) => x.date >= from && x.date <= to;
   const Ls = Lp.filter(hit);
-  return { from, to, events: Ep.filter(hit).length, launches: Ls.length, parts: daypartCounts(offsets(Ls)) };
+  return { from, to, events: Ep.filter(hit).length, launches: Ls.length, parts: daypartCounts(offsets(Ls)), classes: classCounts(Ls) };
 }
 
 export function nowAndBefore(Lp, Ep, today) {

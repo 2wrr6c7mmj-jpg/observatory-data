@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL('../../nksite/' + p, import.meta.url), 
 const html = read('index.html');
 const app = read('js/app.mjs');
 const all = [html, app, read('js/charts.mjs'), read('js/habits.mjs'), read('js/data.mjs'), read('js/stats.mjs'), read('js/route.mjs'),
-  read('js/sun.mjs'), read('js/rhythm.mjs'), read('js/shift.mjs'), read('js/findings.mjs')].join('\n');
+  read('js/sun.mjs'), read('js/rhythm.mjs'), read('js/shift.mjs'), read('js/findings.mjs'), read('js/where.mjs')].join('\n');
 
 test('古い #check は地図へ送る', () => {
   assert.deepEqual(parseHash('#check'), { view: 'map', redirect: '#map' });
@@ -53,7 +53,7 @@ test('絞り込みは地図の上から開け、年の札・中身の 1 行・�
 
 test('傾向と分析は癖を先に、次の発射の予想を後に置く', () => {
   const t = app.slice(app.indexOf('function renderTrends'));
-  const pos = ['NOW //', 'SUNRISE //', 'HOUR //', 'WEEKDAY //', 'MONTH //', 'SALVO //', 'SITES //', 'YEARS //', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
+  const pos = ['NOW //', 'SUNRISE //', 'HOUR //', 'WEEKDAY //', 'MONTH //', 'SALVO //', 'SITES //', 'TYPES //', 'YEARS //', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
   assert.ok(pos.every((p) => p > 0), String(pos));
   assert.deepEqual([...pos].sort((a, b) => a - b), pos);
   assert.ok(!t.includes('CROSSCHECK'));
@@ -65,11 +65,11 @@ test('画面の文に保身の言い回しと裏方の名前を書かない', ()
 
 test('傾向と分析の数は絞り込みを当てて数える（trendsData に S.f を渡す）', () => {
   const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
-  assert.ok(t.includes('trendsData(S.L, S.E, S.f, TODAY)'));
+  assert.ok(t.includes('trendsData(S.L, S.E, S.f, TODAY, S.missiles)'));
   for (const fn of ['hourStats(', 'siteHabits(', 'salvoGaps(', 'shotsPerEvent(', 'weekdayCounts(', 'eventsFor(',
-    'sunOffset(', 'daypartCounts(', 'sunriseBins(', 'clusters(', 'nowAndBefore(', 'yearRows(']) assert.ok(!t.includes(fn), fn);
+    'sunOffset(', 'daypartCounts(', 'sunriseBins(', 'clusters(', 'nowAndBefore(', 'yearRows(', 'placeShift(', 'classPlaces(', 'typeYears(', 'bigSalvos(']) assert.ok(!t.includes(fn), fn);
   assert.ok(!/minEvents:\s*\d/.test(t), '閾値は SITE_MIN_EVENTS だけで決める');
-  assert.ok(t.includes('<th>最後の年</th>') && !t.includes('<th>最近</th>'));
+  assert.ok(t.includes('<th>最後に使った日</th>') && !t.includes('<th>最近</th>'));
 });
 
 test('スマホの絞り込み：欄の下に「地図を見る」、表の横送りの添え書きは送れる幅のときだけ', () => {
@@ -171,4 +171,29 @@ test('棒の今の分は、色だけでなく数字でも読める（値の後�
   const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
   const sun = t.slice(t.indexOf('SUNRISE //'), t.indexOf('HOUR //'));
   assert.ok(sun.includes('棒の差し色と、値の後ろの差し色の数字は、直近 ${NOW_MONTHS} か月の分。'));
+});
+
+// ---- どこから何を撃つか（癖 2） ----
+test('発射地のまとまり：読めなければ空で進み、絞り込みと表は同じ数え方にする', () => {
+  assert.ok(app.includes("getJson(BASE + 'places.json').catch(() => null)"));
+  assert.ok(app.includes('site: resolvePlace(S.places, f.site)'), '地点の鍵は、そのまとまりとして開く');
+  assert.ok(!/sc\[l\.site\.key\]/.test(app), '発射地の選択もまとまりで数える');
+});
+
+test('出典の欄：日の出・日没は計算値で、弾種の防衛省の表への URL がある', () => {
+  const foot = html.slice(html.indexOf('<footer'));
+  assert.ok(foot.includes('https://www.mod.go.jp/j/surround/pdf/dprk_bm_a.pdf'));
+  assert.match(foot, /日の出・日没は、[^。]*計算値。/);
+});
+
+test('スマホの発射地の表：欄の名を data-l から出して札にする', () => {
+  const css = read('css/nk.css'), mob = css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mob, /table\.habits tbody td::before \{ content: attr\(data-l\);/);
+  assert.ok(app.includes('<td data-l="${label}">'));
+});
+
+test('区分の色は、積み棒に出る全部の区分にある', async () => {
+  const { CLASSES } = await import('../../nksite/js/where.mjs');
+  const css = read('css/nk.css');
+  for (const c of CLASSES) assert.ok(css.includes(`.c-${c.key} {`), c.key);
 });

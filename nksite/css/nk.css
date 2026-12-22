@@ -224,7 +224,7 @@ table.cmp.years tr.zero th, table.cmp.years tr.zero td, table.cmp.years tr.nt td
 .kv b, .habits b { color: #fff; font-family: var(--mono); font-weight: 500; }
 .kv small, .habits small { display: block; font-size: 11px; color: var(--muted); }
 .tscroll { overflow-x: auto; margin-top: 10px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
-table.habits { border-collapse: collapse; font-size: 13px; min-width: 860px; width: 100%; }
+table.habits { border-collapse: collapse; font-size: 13px; min-width: 1160px; width: 100%; }
 table.habits th, table.habits td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 table.habits thead th { font-weight: 500; color: var(--muted); font-size: 12px; border-bottom-color: var(--line2); white-space: nowrap; }
 table.habits tbody tr { cursor: pointer; }
@@ -240,6 +240,35 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
 .ybars .y { font-family: var(--mono); font-size: 10px; color: var(--muted); }
 .ybars .off .b { background: #3a1323; }
 .ybars .off .c { color: var(--muted); }
+
+/* 発射地と区分（癖 2） */
+.nb { white-space: nowrap; }
+.lead + .lead { margin-top: 6px; }
+table.cmp tr.sub th, table.cmp tr.sub td { border-top: 1px solid var(--line2); }
+.sec h3 { margin: 16px 0 0; font-size: 13px; font-weight: 600; color: var(--text); }
+table.habits th[scope="row"] button small { color: var(--muted); font-weight: 400; }
+table.habits td:nth-child(2) { white-space: nowrap; }
+table.cmp.list { width: auto; min-width: min(100%, 420px); }
+table.cmp.list td { vertical-align: baseline; }
+.t-swap, .t-types2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+.t-types2 { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.t-types2 > div:last-child h3 { margin-top: 8px; }
+table.cmp.list td:first-child, table.cmp.list th:first-child { padding-left: 0; }
+.xscroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+.xscroll thead th { white-space: nowrap; }
+.kv table.cmp { margin-top: 0; }
+/* 年ごとの区分の積み棒。色は区分で決まる */
+.c-SRBM { background: #d9488a; } .c-MRBM { background: #3aa5d8; } .c-IRBM { background: #c98500; } .c-ICBM { background: #9085e9; }
+.c-SLBM { background: #1f9e6e; } .c-HGV { background: #d95926; } .c-SLV { background: #5b7fd0; } .c-_none { background: #6f8185; }
+.stack-key { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
+.stack-key li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.stack-key i { width: 12px; height: 12px; }
+.stack { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.stack li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 20px; }
+.stack .k { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; }
+.stack .t { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.stack .sg { width: calc((100% - 48px) * var(--w)); min-width: 2px; height: 18px; line-height: 18px; text-align: center; font-family: var(--mono); font-size: 11px; color: #000; overflow: hidden; flex-shrink: 0; }
+.stack .n { font-family: var(--mono); font-size: 12px; color: #b9d3d7; margin-left: 4px; }
 
 .note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
 
@@ -302,6 +331,7 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
   .v-map { grid-template-columns: 250px minmax(0, 1fr) 310px; }
   .t-habits { grid-template-columns: minmax(0, 1fr); }
   .t-top { grid-template-columns: minmax(0, 1fr); }
+  .t-types2 { grid-template-columns: minmax(0, 1fr); }
   .v-specs { grid-template-columns: minmax(0, 1fr); }
   .counts { display: none; }
   .sisters { margin-left: auto; }
@@ -364,6 +394,15 @@ table.habits th[scope="row"] button:hover { border-color: var(--pink); }
   table.cmp th, table.cmp td { padding: 8px 6px; }
   table.cmp.years th, table.cmp.years td { padding: 6px 8px; }
   .yearbox summary { min-height: 44px; }
+  .t-swap { grid-template-columns: minmax(0, 1fr); }
+  /* 発射地の表は、1 か所ずつの札にして縦に並べる（欄の名は data-l から） */
+  table.habits, table.habits tbody { display: block; min-width: 0; }
+  table.habits thead { display: none; }
+  table.habits tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; padding: 4px 0 12px; border-bottom: 1px solid var(--line2); }
+  table.habits tbody th[scope="row"] { grid-column: 1 / -1; position: static; min-width: 0; padding: 0; border: 0; background: transparent; }
+  table.habits tbody th[scope="row"] button { padding: 0; font-size: 14px; }
+  table.habits tbody td { border: 0; padding: 0; min-width: 0; }
+  table.habits tbody td::before { content: attr(data-l); display: block; font-size: 11px; color: var(--muted); }
   .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .kv dd { margin-bottom: 8px; }
   .t-filter { flex-direction: column; align-items: stretch; }
