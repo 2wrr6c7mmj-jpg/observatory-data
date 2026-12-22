@@ -41,6 +41,19 @@
   }
  },
  {
+  "file": "nk-update.yml",
+  "label": "北朝鮮の発射記録の取り込み",
+  "event": [
+   "workflow_dispatch",
+   "schedule"
+  ],
+  "sources": [],
+  "heartbeat_h": {
+   "warn": 6,
+   "alert": 30
+  }
+ },
+ {
   "file": "notam-military.yml",
   "label": "NOTAM・航行警報（軍事・発射）",
   "event": [

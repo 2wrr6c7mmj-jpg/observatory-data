@@ -814,6 +814,18 @@ class TestRunCns(CnsCase):
         self.out.write_text(json.dumps({"source": {"name": "x"}, "rows": []}), encoding="utf-8")
         self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, "\n"))
 
+    def test_copy_that_cannot_be_read_gives_an_empty_line_and_the_refresh_says_why(self):
+        """今の写しが読めない時：cns-commit は空行（取り直しに進ませる）。取り直しが理由を注釈に出して失敗にする。"""
+        write_src(self.data, self.ten())
+        self.out.parent.mkdir(parents=True)
+        self.out.write_text("{broken", encoding="utf-8")
+        self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, "\n"))
+        code, said = self.run_cns("cns", str(self.data), "--commit", A, "--committed", WHEN_A, "--out", str(self.out))
+        self.assertEqual(code, 1)
+        line, = said.splitlines()
+        self.assertTrue(line.startswith("::error title=nk-update cns::"), line)
+        self.assertEqual(self.out.read_text(encoding="utf-8"), "{broken")
+
     def test_broken_source_is_an_error_annotation_and_exit_1(self):
         write_src(self.data, self.ten())
         self.run_cns("cns", str(self.data), "--commit", A, "--committed", WHEN_A, "--out", str(self.out))
@@ -826,6 +838,46 @@ class TestRunCns(CnsCase):
         self.assertIn("今の写しは変えていない", line)
         self.assertEqual(self.out.read_text(encoding="utf-8"), text)
         self.assertEqual(self.run_cns("cns-commit", "--out", str(self.out)), (0, A + "\n"))
+
+
+class TestRunUnknown(unittest.TestCase):
+    """コマンド python -m nk.update unknown：組み立ての後の status.json の unknown_keys を見て、表に無い鍵を知らせる。"""
+
+    def run_unknown(self, status):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "status.json"
+            if status is not None:
+                path.write_text(status if isinstance(status, str) else json.dumps(status, ensure_ascii=False),
+                                encoding="utf-8")
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said), contextlib.redirect_stderr(io.StringIO()):
+                code = U.main(["unknown", "--status", str(path)])
+            return code, said.getvalue().splitlines()
+
+    def test_no_unknown_keys_is_a_notice(self):
+        for status in ({"events": 174, "unknown_keys": {"missiles": {}, "sites": {}}}, {"events": 174}):
+            self.assertEqual(self.run_unknown(status), (0, ["::notice title=nk-update unknown key::表に無い鍵は無い"]))
+
+    def test_each_key_is_an_error_and_exit_1(self):
+        code, lines = self.run_unknown({"unknown_keys": {"missiles": {"zz-new": 2}, "sites": {"zz-site": 1}}})
+        self.assertEqual(code, 1)
+        self.assertEqual(lines, [
+            "::error title=nk-update unknown key::弾種の鍵 zz-new が表に無い：2 発が弾種不明で載っている（nk/specs.json に足す）",
+            "::error title=nk-update unknown key::地点の鍵 zz-site が表に無い：1 発が発射地なしで載っている"
+            "（nk/sites.json・nksite/geo/sites.json に足す）"])
+
+    def test_many_keys_are_cut_with_a_count(self):
+        code, lines = self.run_unknown({"unknown_keys": {"missiles": {f"zz-{i:02d}": 1 for i in range(11)}, "sites": {}}})
+        self.assertEqual(code, 1)
+        self.assertEqual(len(lines), 9)                                # 注釈は 1 段に 10 本までしか出ない
+        self.assertIn("zz-07", lines[7])
+        self.assertTrue(lines[8].startswith("::error title=nk-update unknown key::ほかに 3 個"), lines[8])
+
+    def test_status_that_cannot_be_read_is_an_error(self):
+        for status in (None, "{broken"):
+            code, lines = self.run_unknown(status)
+            self.assertEqual(code, 1)
+            self.assertTrue(len(lines) == 1 and lines[0].startswith("::error title=nk-update unknown key::"), lines)
 
 
 class TestNotice(unittest.TestCase):

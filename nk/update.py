@@ -4,6 +4,7 @@
     python -m nk.update cns <data の場所> --commit <コミット> --committed <日時>
                                    nk-missile-tests の整理から nk/source/cns.json を作り直す
     python -m nk.update cns-commit 今の cns.json の元のコミットを 1 行で出す（無ければ空行）
+    python -m nk.update unknown    組み立ての後の status.json を見て、表に無い鍵を知らせる（あれば終了コード 1）
 
 防衛省の発表（mod）
 - 読みに行くのは、防衛省「北朝鮮のミサイル等関連情報」の一覧（https://www.mod.go.jp/j/surround/northKorea/index.html。
@@ -26,6 +27,11 @@ nk-missile-tests の整理（cns）
   渡す。出典と利用条件は nk/source/NOTICE.md。写すのは数値と名前だけで、説明の文は写さない（nk.cns_import）。
 - 行か元のコミットが今の写しと違う時だけ書く。元が壊れている（ファイルが無い・JSON でない・形が違う・発射記録が
   持てない値がある）、空、行が今の 8 割未満の時は SourceBroken で、今の写しを変えない。
+
+表に無い鍵（unknown）
+- 整理に、弾種の表（nk/specs.json）・地点の表（nk/sites.json）に無い鍵が来ても、取り込みと公開は止めない
+  （その発は弾種不明・発射地なしで載る。nk.build）。公開の後にこのコマンドが鍵ごとに ::error を出し、実行を失敗に
+  して人に知らせる。表（nk/specs.json、または nk/sites.json と画面の nksite/geo/sites.json）に足せば、次の回で埋まる。
 標準ライブラリだけで動く（pdf の本文の取り出しだけ、poppler の pdftotext を呼ぶ）。
 """
 from __future__ import annotations
@@ -56,6 +62,11 @@ from nk.probe_fetch import SLEEP_SECONDS, fetch
 ROOT = Path(__file__).resolve().parents[1]
 RELEASES = ROOT / "nk" / "source" / "releases.jsonl"
 CNS = ROOT / "nk" / "source" / "cns.json"
+STATUS = ROOT / "docs" / "data" / "nk" / "status.json"
+# 表に無い鍵の知らせ：(status.json の unknown_keys の欄, 呼び名, その発の載り方, 足す表)
+UNKNOWN_TABLES = (("missiles", "弾種", "弾種不明", "nk/specs.json"),
+                  ("sites", "地点", "発射地なし", "nk/sites.json・nksite/geo/sites.json"))
+UNKNOWN_LINES = 8               # 鍵ごとの注釈の数の上限（GitHub は 1 つの段の注釈を 10 本までしか出さない）
 KEEP_RATIO = (4, 5)             # 整理の行が今の 8 割未満に減ったら、取り先が壊れたと見て写しを変えない
 LISTS = "https://www.mod.go.jp/j/surround/northKorea/"
 INDEX = LISTS + "index.html"
@@ -361,6 +372,25 @@ def run_cns(data_dir: Path, out: Path = CNS, commit: str | None = None, committe
     return 0
 
 
+def run_unknown(status: Path = STATUS) -> int:
+    """組み立ての出力 status.json の unknown_keys を見る。表に無い鍵があれば鍵ごとに ::error を出して 1、無ければ 0。"""
+    try:
+        unknown = json.loads(status.read_text(encoding="utf-8")).get("unknown_keys") or {}
+    except Exception as e:  # noqa: BLE001 - 理由を注釈に出してから失敗にする
+        note("error", "nk-update unknown key", f"{status.name} を読めない（{type(e).__name__}: {e}）")
+        return 1
+    lines = [f"{name}の鍵 {key} が表に無い：{n} 発が{effect}で載っている（{where} に足す）"
+             for group, name, effect, where in UNKNOWN_TABLES for key, n in (unknown.get(group) or {}).items()]
+    if not lines:
+        note("notice", "nk-update unknown key", "表に無い鍵は無い")
+        return 0
+    for line in lines[:UNKNOWN_LINES]:
+        note("error", "nk-update unknown key", line)
+    if len(lines) > UNKNOWN_LINES:
+        note("error", "nk-update unknown key", f"ほかに {len(lines) - UNKNOWN_LINES} 個（docs/data/nk/status.json の unknown_keys）")
+    return 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m nk.update", description="北朝鮮の発射記録の写し（nk/source/）を新しくする")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -373,14 +403,22 @@ def main(argv=None) -> int:
     c.add_argument("--out", default=str(CNS), help="書く先（既定 nk/source/cns.json）")
     k = sub.add_parser("cns-commit", help="今の cns.json の元のコミットを 1 行で出す（無ければ空行）")
     k.add_argument("--out", default=str(CNS), help="読む写し（既定 nk/source/cns.json）")
+    u = sub.add_parser("unknown", help="組み立ての後の status.json を見て、表に無い鍵を知らせる（あれば終了コード 1）")
+    u.add_argument("--status", default=str(STATUS), help="読む status.json（既定 docs/data/nk/status.json）")
     a = ap.parse_args(argv)
     if a.cmd == "mod":
         return run_mod(limit=a.limit)
     if a.cmd == "cns":
         return run_cns(Path(a.data_dir), Path(a.out), a.commit, a.committed)
     if a.cmd == "cns-commit":
-        print(cns_commit(Path(a.out)))
+        try:
+            print(cns_commit(Path(a.out)))
+        except Exception as e:  # noqa: BLE001 - 写しが読めない時は空行にして、取り直し（cns）に理由を出させる
+            print(f"{a.out} を読めない（{type(e).__name__}: {e}）", file=sys.stderr)
+            print("")
         return 0
+    if a.cmd == "unknown":
+        return run_unknown(Path(a.status))
     return 2
 
 
