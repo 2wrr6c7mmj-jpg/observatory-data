@@ -17,6 +17,10 @@
 - 偶然との比べ：出来事の日付を −SHIFT〜+SHIFT 日（0 を除く）ずらして「伴った」を数え直し、今の数以上になる通り（shift_ge）と
   以下になる通り（shift_le）を数える。LIMIT 通り以下なら「ふだんより多い」（more）・「ふだんより少ない」（less）、
   どちらでもなければ「差が無い」（none）。
+- 見つけられる割合（power）：窓の中の発射が POWER_FACTOR 倍だった時に、上の決まりで more と出る割合（0〜1、小数 2 桁）。
+  発射日を期間の各日に、窓の外は p・窓の中は POWER_FACTOR × p（上限 1）で置いた組を POWER_SETS 組作り、組ごとに上の決まりを
+  当てる。p は発射日の数 ÷ 期間の日数。乱数の種は系列と期間で決まり、同じ入力なら同じ値になる。
+  none で power が POWER_MIN 未満なら「件数が足りず判断できない」（weak）に替える。more・less・few は替えない。
 - 出来事が MIN_EVENTS 未満の期間は、倍率も判定も出さない（few）。
 - mode が accompany の系列は、伴った数だけを出す（発射を受けて組まれた訓練が混ざる）。
 標準ライブラリだけで動く。
@@ -25,6 +29,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import random
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -32,6 +37,7 @@ from urllib.parse import urlsplit
 MAX_DAYS = 100
 PERIODS = ("2016-01-01", "2022-01-01")
 SHIFT, LIMIT, MIN_EVENTS = 182, 18, 5
+POWER_FACTOR, POWER_SETS, POWER_MIN = 2, 1000, 0.5
 # 出来事の一覧は、地図の札（発射の前 14 日〜当日）が要る所から出す
 LIST_BEFORE = 14
 SERIES = (
@@ -194,13 +200,50 @@ def verdict(ge: int, le: int) -> str:
     return "more" if ge <= LIMIT else "less" if le <= LIMIT else "none"
 
 
-def period(spans: list[tuple[int, int]], window: tuple[int, int], mode: str, days: set[int], start: str, asof: str) -> dict:
+def settle(found: str, share: float) -> str:
+    """判定に、見つけられる割合（power）を当てる。替えるのは none だけ。"""
+    return "weak" if found == "none" and share < POWER_MIN else found
+
+
+def sprinkle(rng: random.Random, n: int, a: int, b: int) -> int:
+    """n 桁の整数。どの桁も、ほかの桁と関わりなく a ÷ b の割合で 1（割合の 2 進の 24 桁までを、and と or で重ねる）。"""
+    if a >= b:
+        return (1 << n) - 1
+    share, out = (a << 24) // b, 0
+    for i in range(24):
+        bits = rng.getrandbits(n)
+        out = out | bits if share >> i & 1 else out & bits
+    return out
+
+
+def power(spans: list[tuple[int, int]], window: tuple[int, int], lo: int, hi: int, launches: int, seed: str) -> float:
+    """窓の中の発射が POWER_FACTOR 倍だった時に more と出る割合。日の並びは、期間の始まりを 0 桁目とする整数で持つ。"""
+    def mask(shift):
+        m = 0
+        for r in windows(spans, window, lo, hi, shift):
+            m |= ((1 << len(r)) - 1) << (r.start - lo)
+        return m
+    n, now, moved = hi - lo + 1, mask(0), [mask(s) for s in range(-SHIFT, SHIFT + 1) if s]
+    rng, found = random.Random(seed), 0
+    for _ in range(POWER_SETS):
+        days = (sprinkle(rng, n, launches, n) & ~now) | (sprinkle(rng, n, POWER_FACTOR * launches, n) & now)
+        k, ge = (days & now).bit_count(), 0
+        for m in moved:
+            ge += (days & m).bit_count() >= k
+            if ge > LIMIT:              # もう more にはならない
+                break
+        else:
+            found += 1
+    return round(found / POWER_SETS, 2)
+
+
+def period(spans: list[tuple[int, int]], window: tuple[int, int], mode: str, days: set[int], start: str, asof: str, seed: str = "") -> dict:
     lo, hi = _day(start), _day(asof)
     inside = {d for d in days if lo <= d <= hi}
     wins = windows(spans, window, lo, hi)
     k, n = with_count(wins, inside)
     out = {"from": start, "launch_days": len(inside), "with": k, "events": len(wins), "hit": None, "window_days": n,
-           "ratio": None, "shift_ge": None, "shift_le": None, "verdict": None}
+           "ratio": None, "shift_ge": None, "shift_le": None, "power": None, "verdict": None}
     if mode != "full":
         return out
     out["hit"] = sum(any(d in inside for d in r) for r in wins)
@@ -212,7 +255,8 @@ def period(spans: list[tuple[int, int]], window: tuple[int, int], mode: str, day
         out["ratio"] = round((k / n) / (away / rest), 2)
     moved = [with_count(windows(spans, window, lo, hi, s), inside)[0] for s in range(-SHIFT, SHIFT + 1) if s]
     out["shift_ge"], out["shift_le"] = sum(m >= k for m in moved), sum(m <= k for m in moved)
-    out["verdict"] = verdict(out["shift_ge"], out["shift_le"])
+    out["power"] = power(spans, window, lo, hi, len(inside), f"{seed} {start}")
+    out["verdict"] = settle(verdict(out["shift_ge"], out["shift_le"]), out["power"])
     return out
 
 
@@ -234,9 +278,10 @@ def count(source: dict, launch_days: list[str], classes: dict[str, set[str]]) ->
             if ds:
                 by[c] = {"with": with_count(wins, ds)[0], "launch_days": len(ds)}
         series.append({"key": s["key"], "name": s["name"], "window": list(s["window"]), "mode": s["mode"],
-                       "periods": [period(spans, s["window"], s["mode"], days, p, asof) for p in PERIODS], "classes": by})
+                       "periods": [period(spans, s["window"], s["mode"], days, p, asof, s["key"]) for p in PERIODS], "classes": by})
     return {
-        "asof": asof, "from": list(PERIODS), "rule": {"shifts": 2 * SHIFT, "limit": LIMIT, "min_events": MIN_EVENTS},
+        "asof": asof, "from": list(PERIODS), "rule": {"shifts": 2 * SHIFT, "limit": LIMIT, "min_events": MIN_EVENTS,
+                                                         "power_factor": POWER_FACTOR, "power_sets": POWER_SETS, "power_min": POWER_MIN},
         "series": series,
         "events": [r for r in rows if _day(r["end"]) >= lo - LIST_BEFORE and _day(r["start"]) <= hi],
         "missing": [{k: r.get(k) for k in ("series", "name", "year", "start_known", "end_known", "reason", "source_url")}

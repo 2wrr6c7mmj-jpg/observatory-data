@@ -14,7 +14,7 @@ export function readSigns(doc) {
 
 const year = (p) => p.from.slice(0, 4);
 export const periodLabel = (p) => `${year(p)} 年〜`;
-export const VERDICT_LABEL = { more: 'ふだんより多い', less: 'ふだんより少ない', none: '差が無い' };
+export const VERDICT_LABEL = { more: 'ふだんより多い', less: 'ふだんより少ない', none: '差が無い', weak: '件数が足りず判断できない' };
 export const ratioText = (r) => (r == null ? '' : `${r.toFixed(1)} 倍`);
 
 // 期間 1 つの判定。出来事が足りなければその数、伴った数だけの系列は空
@@ -27,8 +27,9 @@ export function verdictText(p) {
 const side = (s) => (s.window[1] ? '前後' : '前');
 export const windowText = (s) => `出来事の始まりの ${s.window[0]} 日前から、${s.window[1] ? `終わりの ${s.window[1]} 日後` : '終わりの日'}まで`;
 
-// 期間 1 つの言い方：「1.7 倍で、ふだんより多い」「1.1 倍で差が無い」「出来事が 3 で足りない」
-const say = (p) => (p.verdict === 'few' || p.ratio == null ? verdictText(p) : `ふだんの ${ratioText(p.ratio)}で${p.verdict === 'none' ? '' : '、'}${verdictText(p)}`);
+// 期間 1 つの言い方：「1.7 倍で、ふだんより多い」「1.1 倍で差が無い」「1.5 倍だが、件数が足りず判断できない」「出来事が 3 で足りない」
+const JOIN = { none: 'で', weak: 'だが、' };
+const say = (p) => (p.verdict === 'few' || p.ratio == null ? verdictText(p) : `ふだんの ${ratioText(p.ratio)}${JOIN[p.verdict] || 'で、'}${verdictText(p)}`);
 // 新しい期間から並べる
 const latest = (s) => [...s.periods].sort((a, b) => (a.from < b.from ? 1 : -1));
 const moved = (s) => s.periods.some((p) => p.verdict === 'more' || p.verdict === 'less');
@@ -44,22 +45,34 @@ export function ratioLine(s) {
   return ps.length ? `${s.name}の${side(s)}は、${ps.map((p, i) => `${periodLabel(p)}が${i ? ' ' : 'ふだんの '}${ratioText(p.ratio)}`).join('、')}。` : '';
 }
 
-// 出した判定の数と、そのうち「ふだんより多い」「ふだんより少ない」の数（出来事の足りない期間は判定に数えない）
+// 判定の内訳：全部の数 n、「多い」「少ない」の数 moved、「差が無い」の数 none、「件数が足りず判断できない」の数 weak
+// （出来事の足りない期間は判定に数えない）
 export function verdictTotals(doc) {
   const vs = doc.series.flatMap((s) => s.periods.map((p) => p.verdict)).filter((x) => x && x !== 'few');
-  return { n: vs.length, moved: vs.filter((x) => x !== 'none').length };
+  const of = (...ks) => vs.filter((x) => ks.includes(x)).length;
+  return { n: vs.length, moved: of('more', 'less'), none: of('none'), weak: of('weak') };
 }
+export function totalsText(doc) {
+  const t = verdictTotals(doc);
+  return `${t.n} の判定のうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${t.moved}、「差が無い」は ${t.none}${t.weak ? `、「件数が足りず判断できない」は ${t.weak}` : ''}。`;
+}
+// 「差が無い」と「件数が足りず判断できない」の分け方。割合の無い古い signs.json では空
+export const powerRule = (rule) => (rule.power_min == null ? ''
+  : `「差が無い」のうち、窓の中の発射がふだんの ${rule.power_factor} 倍だった時に「ふだんより多い」と見つかる割合が ${Math.round(rule.power_min * 100)}% に届かない物は、「件数が足りず判断できない」に分ける。`);
+export const powerText = (p, rule) => (p.power == null || rule.power_factor == null ? '' : `ふだんの ${rule.power_factor} 倍だった時に見つかる割合は ${Math.round(p.power * 100)}%`);
 
-// 節の頭の文。「多い」「少ない」の出た系列と出来事の足りない系列は 1 つずつ書き、差の無い系列は 1 行にまとめる。
-// 演習は、差が無くても倍率を期間ごとに書く
+// 節の頭の文。「多い」「少ない」の出た系列と出来事の足りない系列は 1 つずつ書き、差の無い系列と、
+// 件数が足りず判断できない系列は、それぞれ 1 行にまとめる。演習は、差が無くても倍率を期間ごとに書く
 export const RATIO_OF = 'exercise-command';
 export function signLeads(doc) {
   const full = doc.series.filter((s) => s.mode === 'full'), hit = full.filter(moved);
   const flat = full.filter((s) => s.periods.every((p) => p.verdict === 'none'));
-  const out = hit.map((s) => signLine(s));
-  if (flat.length) out.push(`${hit.length ? 'ほかの' : '数えた'} ${flat.length} 種類の出来事は、${flat[0].periods.map(periodLabel).join('も ')}も、前後の発射がふだんより多いとも少ないとも言えない。`);
-  out.push(...full.filter((s) => !hit.includes(s) && !flat.includes(s)).map((s) => signLine(s)));
-  const ex = flat.find((s) => s.key === RATIO_OF);
+  const thin = full.filter((s) => s.periods.every((p) => p.verdict === 'weak'));
+  const out = hit.map((s) => signLine(s)), names = (xs) => xs.map((s) => s.name).join('、') + (xs.length > 1 ? `の ${xs.length} 種類` : ''), spans = (s) => `${s.periods.map(periodLabel).join('も ')}も`;
+  if (flat.length) out.push(`${names(flat)}は、${spans(flat[0])}、前後の発射がふだんより多いとも少ないとも言えない。`);
+  if (thin.length) out.push(`${names(thin)}は、${spans(thin[0])}、件数が足りず判断できない。`);
+  out.push(...full.filter((s) => ![hit, flat, thin].some((xs) => xs.includes(s))).map((s) => signLine(s)));
+  const ex = [...flat, ...thin].find((s) => s.key === RATIO_OF);
   if (ex) out.push(ratioLine(ex));
   return out.filter(Boolean);
 }

@@ -58,7 +58,7 @@ class TestCount(unittest.TestCase):
         # 発射 1 日・出来事 5 つ（窓は当日だけ）。ずらして発射日に重なるのは 1〜5 日の 5 通り、今は重ならない
         p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (10, 11, 12, 13, 14)]), (0, 0), "full", {n("2016-06-15")},
                       "2016-01-01", "2016-12-31")
-        self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (0, 364, 359, 0.0, "none"))
+        self.assertEqual((p["with"], p["shift_ge"], p["shift_le"], p["ratio"], p["verdict"]), (0, 364, 359, 0.0, "weak"))
         # 今重なる時：ほかに重なるのは −3・−2・−1・+1 日の 4 通り
         p = SG.period(spans(*[(f"2016-06-{d}", f"2016-06-{d}") for d in (14, 15, 16, 17, 18)]), (0, 0), "full", {n("2016-06-15")},
                       "2016-01-01", "2016-12-31")
@@ -67,15 +67,67 @@ class TestCount(unittest.TestCase):
     def test_verdict_at_the_limit(self):
         self.assertEqual([SG.verdict(18, 364), SG.verdict(19, 364), SG.verdict(364, 18), SG.verdict(364, 19)], ["more", "none", "less", "none"])
 
+    # 2016〜2025 年の毎年 4 回（各 11 日の窓）と、発射日 730（5 日に 1 日）。窓の外と同じ割合なので差は無い
+    MANY = [(f"{y}-{m}-10", f"{y}-{m}-17") for y in range(2016, 2026) for m in ("02", "05", "08", "11")]
+    EVERY5 = set(range(n("2016-01-01"), n("2025-12-31") + 1, 5))
+
+    def test_power_high_with_many_events(self):
+        p = SG.period(spans(*self.MANY), (3, 0), "full", self.EVERY5, "2016-01-01", "2025-12-31")
+        self.assertGreater(p["power"], 0.9)
+        self.assertEqual(p["verdict"], "none")
+
+    def test_power_low_with_few_events(self):
+        for k in (5, 6):
+            few = spans(*[(f"{2016 + i}-06-10", f"{2016 + i}-06-10") for i in range(k)])
+            p = SG.period(few, (3, 0), "full", {d for d in self.EVERY5 if d % 25 == 0}, "2016-01-01", "2025-12-31")
+            self.assertLess(p["power"], 0.3)
+            self.assertIn(p["verdict"], ("weak", "more", "less"))
+        # 3〜4 件の時の割合は、欄には出さないが同じ計算で低い
+        for k in (3, 4):
+            few = spans(*[(f"{2016 + i}-06-10", f"{2016 + i}-06-10") for i in range(k)])
+            self.assertLess(SG.power(few, (3, 0), n("2016-01-01"), n("2025-12-31"), 143, "t"), 0.3)
+
+    def test_power_is_the_same_every_time(self):
+        a, b = (SG.period(spans(*self.MANY[:12]), (3, 0), "full", self.EVERY5, "2016-01-01", "2025-12-31", "x") for _ in range(2))
+        self.assertEqual(a, b)
+        self.assertEqual(round(a["power"], 2), a["power"])
+
+    def test_power_matches_the_plain_count(self):
+        """ビット演算の速い数え方が、定義どおりに period の決まりで数えた割合と近い。"""
+        import random
+        lo, hi, sp = n("2016-01-01"), n("2017-12-31"), spans(*[(f"2016-{m:02d}-10", f"2016-{m:02d}-14") for m in range(1, 13)])
+        cover = {d for r in SG.windows(sp, (3, 0), lo, hi) for d in r}
+        rng, p, hits = random.Random(1), 70 / (hi - lo + 1), 0
+        for _ in range(150):
+            days = {d for d in range(lo, hi + 1) if rng.random() < (2 * p if d in cover else p)}
+            k = SG.with_count(SG.windows(sp, (3, 0), lo, hi), days)[0]
+            ge = sum(SG.with_count(SG.windows(sp, (3, 0), lo, hi, s), days)[0] >= k for s in range(-SG.SHIFT, SG.SHIFT + 1) if s)
+            hits += ge <= SG.LIMIT
+        self.assertAlmostEqual(SG.power(sp, (3, 0), lo, hi, 70, "t"), hits / 150, delta=0.13)
+
+    def test_bernoulli_rate(self):
+        import random
+        rng = random.Random(1)
+        for a, b in ((0, 7), (7, 7), (1, 3), (1, 25)):
+            got = sum(SG.sprinkle(rng, 1000, a, b).bit_count() for _ in range(200)) / 200000
+            self.assertAlmostEqual(got, a / b, delta=0.01)
+
+    def test_weak_only_replaces_none(self):
+        # 件数の足りない系列でも、多い・少ない はそのまま
+        self.assertEqual([SG.settle(v, 0.49) for v in ("more", "less", "none")], ["more", "less", "weak"])
+        self.assertEqual([SG.settle(v, 0.5) for v in ("more", "less", "none")], ["more", "less", "none"])
+
     def test_too_few_events(self):
         p = SG.period(spans(*self.FIVE[:4]), (3, 3), "full", self.DAYS, "2016-01-01", "2016-01-31")
         self.assertEqual((p["events"], p["with"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
                          (4, 3, 3, None, None, None, "few"))
+        self.assertIsNone(p["power"])
 
     def test_accompany_gives_only_the_count(self):
         p = SG.period(spans(*self.FIVE), (3, 3), "accompany", self.DAYS, "2016-01-01", "2016-01-31")
         self.assertEqual((p["with"], p["events"], p["hit"], p["ratio"], p["shift_ge"], p["shift_le"], p["verdict"]),
                          (4, 5, None, None, None, None, None))
+        self.assertIsNone(p["power"])
 
     def test_document(self):
         days = ["2022-12-28", "2022-12-28", "2023-02-14", "2023-02-20", "2023-05-01"]          # 同じ日の 2 回は 1 日
