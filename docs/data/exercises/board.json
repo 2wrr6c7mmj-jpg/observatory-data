@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-22T07:46:28Z",
+ "generated_utc": "2026-12-22T10:35:54Z",
  "today": "2026-12-22",
  "days": 31,
  "counts": {
   "event": 0,
-  "notice": 7,
+  "notice": 6,
   "forecast": 0
  },
  "rules": {
@@ -22,8 +22,8 @@
    ],
    "start": "2026-12-14",
    "end": "2026-12-27",
-   "lat": 38.59,
-   "lon": 121.83,
+   "lat": 38.7,
+   "lon": 121.41,
    "region": null,
    "notices": [
     {
@@ -88,221 +88,6 @@
      ],
      "text": "辽航警521/26，渤海海峡黄海北部，自12月14日1000时至27日1600时在38-51.7N121-38.2E、38-34.2N121-38.2E、38-33.9N121-07.9E、38-48.2N121-14.1E诸点连线范围内执行军事任务。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/48512854f408439e95ff92bd5ddace1d.html",
-     "location": null
-    },
-    {
-     "key": "maritime:LN466/2026",
-     "id": "LN466/2026",
-     "issuer": "大連海事局",
-     "country": "CN",
-     "category": "military",
-     "start_utc": "2026-12-21T22:00:00Z",
-     "end_utc": "2026-12-22T08:00:00Z",
-     "polygons": [
-      [
-       [
-        38.5167,
-        122.2017
-       ],
-       [
-        38.5167,
-        122.3083
-       ],
-       [
-        38.4333,
-        122.3083
-       ],
-       [
-        38.4333,
-        122.2017
-       ]
-      ]
-     ],
-     "text": "LN466/26 NORTH YELLOW SEA MILITARY MISSION IN AREA BOUNDED BY THE LINES JOINING 38-31.0N122-12.1E,38-31.0N122-18.5E,38-26.0N122-18.5E,38-26.0N122-12.1E FROM 212200UTC TO 220800UTC DEC.ENTERING PROHIBITED. LIAONING MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/0ad62557fb1bb167.html",
-     "location": null
-    },
-    {
-     "key": "maritime:辽航警536/2026",
-     "id": "辽航警536/2026",
-     "issuer": "大連海事局",
-     "country": "CN",
-     "category": "military",
-     "start_utc": "2026-12-21T22:00:00Z",
-     "end_utc": "2026-12-22T08:00:00Z",
-     "polygons": [
-      [
-       [
-        38.5167,
-        122.2017
-       ],
-       [
-        38.5167,
-        122.3083
-       ],
-       [
-        38.4333,
-        122.3083
-       ],
-       [
-        38.4333,
-        122.2017
-       ]
-      ]
-     ],
-     "text": "辽航警536/26，黄海北部，自12月22日0600时至1600时在38-31.0N122-12.1E、38-31.0N122-18.5E、38-26.0N122-18.5E、38-26.0N122-12.1E诸点连线范围内执行军事任务。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/5b99e8717cda4120ae8274d2471e8fea.html",
-     "location": null
-    }
-   ]
-  },
-  {
-   "id": "notice:maritime:LN467/2026",
-   "kind": "notice",
-   "name": "演習（葫芦島海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-21",
-   "end": "2026-12-22",
-   "lat": 39.67,
-   "lon": 120.24,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:LN467/2026",
-     "id": "LN467/2026",
-     "issuer": "葫芦島海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-21T21:00:00Z",
-     "end_utc": "2026-12-22T08:00:00Z",
-     "polygons": [
-      [
-       [
-        40.6788,
-        121.0738
-       ],
-       [
-        40.5713,
-        120.9728
-       ],
-       [
-        40.507,
-        121.0853
-       ],
-       [
-        40.6138,
-        121.19
-       ]
-      ],
-      [
-       [
-        40.035,
-        120.32
-       ],
-       [
-        39.6003,
-        119.9058
-       ],
-       [
-        39.4162,
-        120.2217
-       ],
-       [
-        39.8512,
-        120.6378
-       ]
-      ],
-      [
-       [
-        38.975,
-        119.2728
-       ],
-       [
-        38.75,
-        119.7305
-       ],
-       [
-        38.4153,
-        119.4305
-       ],
-       [
-        38.68,
-        118.9797
-       ]
-      ]
-     ],
-     "text": "LN467/26 BOHAI SEA MILITARY EXERCISES IN AREA BOUNDED BY THE LINES JOINING 40-40.73N 121-04.43E，40-34.28N 120-58.37E，40-30.42N 121-05.12E，40-36.83N 121-11.40E AND AREA BOUNDED BY THE LINES JOINING 40-02.10N 120-19.20E，39-36.02N 119-54.35E，39-24.97N 120-13.30E，39-51.07N 120-38.27E AND AREA BOUNDED BY THE LINES JOINING 38-58.50N 119-16.37E，38-45.00N 119-43.83E，38-24.92N 119-25.83E，38-40.80N 118-58.78E FROM 212100UTC TO 220800UTC DEC.ENTERING PROHIBITED.LIAONING MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/77d2fc277321a9d4.html",
-     "location": null
-    },
-    {
-     "key": "maritime:辽航警537/2026",
-     "id": "辽航警537/2026",
-     "issuer": "葫芦島海事局",
-     "country": "CN",
-     "category": "exercise",
-     "start_utc": "2026-12-21T21:00:00Z",
-     "end_utc": "2026-12-22T08:00:00Z",
-     "polygons": [
-      [
-       [
-        40.6788,
-        121.0738
-       ],
-       [
-        40.5713,
-        120.9728
-       ],
-       [
-        40.507,
-        121.0853
-       ],
-       [
-        40.6138,
-        121.19
-       ]
-      ],
-      [
-       [
-        40.035,
-        120.32
-       ],
-       [
-        39.6003,
-        119.9058
-       ],
-       [
-        39.4162,
-        120.2217
-       ],
-       [
-        39.8512,
-        120.6378
-       ]
-      ],
-      [
-       [
-        38.975,
-        119.2728
-       ],
-       [
-        38.75,
-        119.7305
-       ],
-       [
-        38.4153,
-        119.4305
-       ],
-       [
-        38.68,
-        118.9797
-       ]
-      ]
-     ],
-     "text": "辽航警537/26，渤海，自12月22日0500时至1600时在40-40.73N 121-04.43E、40-34.28N 120-58.37E、40-30.42N 121-05.12E、40-36.83N 121-11.40E诸点连线范围内和40-02.10N 120-19.20E、39-36.02N 119-54.35E、39-24.97N 120-13.30E、39-51.07N 120-38.27E诸点连线范围内和38-58.50N 119-16.37E、38-45.00N 119-43.83E、38-24.92N 119-25.83E、38-40.80N 118-58.78E诸点连线范围内进行军事演习。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/55eec4ae14284cc69fe1dfbf57302bbd.html",
      "location": null
     }
    ]
@@ -557,9 +342,9 @@
     "中国"
    ],
    "start": "2026-12-24",
-   "end": "2026-12-26",
-   "lat": 19.92,
-   "lon": 108.72,
+   "end": "2026-12-30",
+   "lat": 20.23,
+   "lon": 109.1,
    "region": null,
    "notices": [
     {
@@ -602,6 +387,70 @@
      ],
      "text": "HN240/26 BEIBU BAY GUNFIRING IN AREA BOUNDED BY THE LINES JOINING 19-50N 108-54E、20-00N 108-54E、20-00N 108-33E AND 19-50N 108-33E FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC. ENTERING PROHIBITED.HAINAN MSA CHINA.",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/5e04dad98e406941.html",
+     "location": null
+    },
+    {
+     "key": "maritime:HN278/2026",
+     "id": "HN278/2026",
+     "issuer": "洋浦海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-27T22:00:00Z",
+     "end_utc": "2026-12-30T08:00:00Z",
+     "polygons": [
+      [
+       [
+        20.4333,
+        109.25
+       ],
+       [
+        20.4333,
+        109.3333
+       ],
+       [
+        20.35,
+        109.3333
+       ],
+       [
+        20.35,
+        109.25
+       ]
+      ]
+     ],
+     "text": "HN278/26 BEIBU BAY GUN FIRING IN AREA BOUNDED BY THE LINES JOINING 20-26.00N 109-15.00E、20-26.00N 109-20.00E、20-21.00N 109-20.00E AND 20-21.00N 109-15.00E FROM 272200 UTC TO 300800 UTC DEC. ENTERING PROHIBITED.HAINAN MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/f36b9a038f2c8909.html",
+     "location": null
+    },
+    {
+     "key": "maritime:琼航警286/2026",
+     "id": "琼航警286/2026",
+     "issuer": "洋浦海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-27T22:00:00Z",
+     "end_utc": "2026-12-30T08:00:00Z",
+     "polygons": [
+      [
+       [
+        20.4333,
+        109.25
+       ],
+       [
+        20.4333,
+        109.3333
+       ],
+       [
+        20.35,
+        109.3333
+       ],
+       [
+        20.35,
+        109.25
+       ]
+      ]
+     ],
+     "text": "琼航警286/26，北部湾，12月28日0600时至30日1600时将在20-26.00N 109-15.00E、20-26.00N 109-20.00E、20-21.00N 109-20.00E及20-21.00N 109-15.00E诸点连线水域范围内进行实弹射击训练。禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1ad640cdb07e478ea9db29ac490a198d.html",
      "location": null
     }
    ]
