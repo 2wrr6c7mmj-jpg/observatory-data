@@ -118,7 +118,7 @@ test('NOW と SUNRISE の見た目：今の分は棒の左端から重ね、狭�
   assert.ok(css.indexOf('.hbars li .b.now {') > css.indexOf('.hbars li.hot .b {'), '今の分を重ねる棒の地は、差し色の行の決まりより後に書く');
 });
 
-test('0 回の範囲では、曜日の行も「数える範囲に 0 回しかない。」と書く', () => {
+test('0 回の範囲では、曜日の行も「数える範囲に発射が無い。」と書く', () => {
   const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
   const week = t.slice(t.indexOf('WEEKDAY //'), t.indexOf('MONTH //'));
   assert.match(week, /<p class="lead">\$\{EV\.length \? `[^`]*最多は[^`]*` : esc\(fewLine\(0\)\)\}<\/p>/);
@@ -196,4 +196,12 @@ test('区分の色は、積み棒に出る全部の区分にある', async () =>
   const { CLASSES } = await import('../../nksite/js/where.mjs');
   const css = read('css/nk.css');
   for (const c of CLASSES) assert.ok(css.includes(`.c-${c.key} {`), c.key);
+});
+
+test('一部だけ期間に入る年は、棒の行と表の行の両方に始まりの日を付ける', () => {
+  assert.ok(app.includes('sub: partDay(y)') && app.includes('<small>${partDay(y)}</small>'));
+});
+
+test('0 の時の文は「無い」の形にする', () => {
+  assert.ok(!/がない[。<]/.test(app + read('js/findings.mjs')));
 });

@@ -79,6 +79,9 @@ test('発数の比べ：防衛省の数字と CNS の両方がある回だけ', 
   assert.equal(modShotsText({ shots: null, shots_text: '複数発', source: 'mod' }), '複数発');
   assert.equal(modShotsText({ shots: null, shots_text: null, source: 'mod' }), '発数の記載なし');
   assert.equal(modShotsText(e(7, 7, 'cns')), '発表なし');
+  // 「少なくとも」は落とさない。後の発表が数を言い切った回には付けない
+  const t = (shots, shots_text, min_shots = shots) => modShotsText({ shots, min_shots, shots_text, source: 'mod' });
+  assert.deepEqual([t(2, '少なくとも2発'), t(3, '少なくとも2発・少なくとも1発'), t(1, '少なくとも1発・1発'), t(null, '少なくとも1発', 2)], ['少なくとも 2 発', '少なくとも 3 発', '1 発', '少なくとも 2 発']);
 });
 
 test('防衛省の発数：発表に記載が無く CNS の発で埋めた回だけ、無しに戻す', () => {
@@ -95,6 +98,11 @@ test('年ごとの区分：2012 年から。期間の外の年は行にしない
   assert.deepEqual(ys({ y0: 2022, y1: 2023 }), [2022, 2023]);
   assert.deepEqual(ys({ d0: '2025-12-22' }), [2025, 2026]);
   assert.deepEqual(ys({ y1: 2009 }), []);
+  // 一部だけ入る年に、始まりの日を付ける。1 月 1 日からなら丸ごとの年
+  const from = (f) => typeYears(xs, { ...EMPTY_FILTER, ...f }, 2026).map((y) => y.from);
+  assert.deepEqual(from({ d0: '2025-12-22' }), ['2025-12-22', undefined]);
+  assert.deepEqual(from({ d0: '2025-01-01' }), [undefined, undefined]);
+  assert.ok(from({}).every((x) => x === undefined));
 });
 
 test('推進方式・新しい弾種・同定の出どころ', () => {
@@ -120,18 +128,22 @@ test('発射地の文：今の最多とその前の回数、その前の最多�
   assert.equal(placeLine({ now: pc({ w: 2, p: 2, c: 2, d: 2 }), prev: pc({}), name }), '直近 24 か月は、発射地の分かる 8 回のうち最多が 2 回で、4 か所が並ぶ。');
   assert.equal(placeLine({ now: pc({ w: 4 }), prev: pc({ w: 9 }), name }), '直近 24 か月は、発射地の分かる回が 4 回しかない。');
   assert.equal(placeLine({ now: pc({ w: 5 }), prev: pc({ w: 4 }), name }), '直近 24 か月は、発射地の分かる 5 回のうち 5 回（100%）が元山で最多。');
-  assert.equal(placeLine({ now: pc({}), prev: pc({ p: 24 }), name, only: 'p' }), '直近 24 か月、平壌からは 0 回。その前は 24 回。');
+  assert.equal(placeLine({ now: pc({}), prev: pc({ p: 24 }), name, only: 'p' }), '直近 24 か月、平壌からの発射は無い。その前は 24 回。');
+  assert.equal(placeLine({ now: pc({ p: 3 }), prev: pc({}), name, only: 'p' }), '直近 24 か月、平壌からは 3 回。その前は無い。');
+  assert.equal(placeLine({ now: pc({}), prev: pc({}), name, only: 'p' }), '直近 24 か月、平壌からの発射は無い。その前も無い。');
+  assert.equal(placeLine({ now: pc({}), prev: pc({ p: 9 }), name }), '直近 24 か月は、発射地の分かる回が無い。');
 });
 
 const cc = (o) => { const by = Object.fromEntries(CLASSES.map((c) => [c.key, o[c.key] || 0])); const t = Object.values(by).reduce((a, b) => a + b, 0); return { by, n: t, known: t - by[NO_CLASS] }; };
 test('区分の文：割合の差が一番大きい区分。母数は区分の分かる発で、不明は比べない', () => {
   assert.equal(classLine({ now: cc({ SRBM: 17, MRBM: 2, IRBM: 1, _none: 19 }), prev: cc({ SRBM: 76, MRBM: 2, IRBM: 5, ICBM: 14, SLBM: 4, HGV: 1, SLV: 3, _none: 11 }) }),
-    '直近 24 か月は、区分の分かる 20 発のうち ICBM 級が 0 発（0%）。その前は 105 発のうち 14 発（13%）。');
+    '直近 24 か月は、区分の分かる 20 発のうち ICBM 級が 0 発（0%）。区分が不明の発は 19 発。その前は、区分の分かる 105 発のうち 14 発（13%）。');
   // 2 つの区分だけなら差は同じ大きさになるので、両方を書く
   assert.equal(classLine({ now: cc({ SRBM: 10 }), prev: cc({ SRBM: 5, ICBM: 5 }) }),
-    '直近 24 か月は、区分の分かる 10 発のうち 短距離が 10 発（100%）、ICBM 級が 0 発（0%）。その前は 10 発のうち 短距離が 5 発（50%）、ICBM 級が 5 発（50%）。');
-  assert.equal(classLine({ now: cc({ SRBM: 10 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる 10 発のうち 短距離が 10 発（100%）。その前は 30 発のうち 30 発（100%）。');
-  assert.equal(classLine({ now: cc({ SRBM: 4, _none: 9 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる発が 4 発しかない。');
+    '直近 24 か月は、区分の分かる 10 発のうち 短距離が 10 発（100%）、ICBM 級が 0 発（0%）。その前は、区分の分かる 10 発のうち 短距離が 5 発（50%）、ICBM 級が 5 発（50%）。');
+  assert.equal(classLine({ now: cc({ SRBM: 10 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる 10 発のうち 短距離が 10 発（100%）。その前は、区分の分かる 30 発のうち 30 発（100%）。');
+  assert.equal(classLine({ now: cc({ SRBM: 4, _none: 9 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる発が 4 発しかない。区分が不明の発は 9 発。');
+  assert.equal(classLine({ now: cc({ _none: 3 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる発が無い。区分が不明の発は 3 発。');
   assert.equal(classLine({ now: cc({ SRBM: 5 }), prev: cc({ ICBM: 4 }) }), '直近 24 か月は、区分の分かる 5 発のうち 短距離が 5 発（100%）。');
 });
 
@@ -140,6 +152,12 @@ test('年ごとの区分の文', () => {
   assert.equal(typesLine([{ year: 2026, ...cc({ SRBM: 4 }) }]), '2026 年は 4 発しかない。');
   assert.equal(typesLine([{ year: 2026, ...cc({ _none: 6 }) }]), '2026 年の 6 発は、どれも区分が不明。');
   assert.equal(typesLine([]), '');
+  // 年の途中から入る範囲は、始まりの日で書く
+  const part = (o) => [{ year: 2025, from: '2025-12-22', ...cc({}) }, { year: 2026, ...cc(o) }];
+  assert.equal(typesLine(part({ SRBM: 16, MRBM: 2, _none: 12 })), '2025-12-22 からの 30 発のうち最多は短距離の 16 発（53%）。区分が不明の発は 12 発。');
+  assert.equal(typesLine(part({ SRBM: 2 })), '2025-12-22 からは 2 発しかない。');
+  assert.equal(typesLine(part({})), '2025-12-22 からは発射が無い。');
+  assert.equal(typesLine(part({ _none: 6 })), '2025-12-22 からの 6 発は、どれも区分が不明。');
 });
 
 test('傾向の数：期間の絞り込みは今とその前に当てず、ほかの表には当てる。発の数の欄（cns_shots）が無くても止まらない', () => {

@@ -256,6 +256,9 @@ table.cmp.list td { vertical-align: baseline; }
 table.cmp.list td:first-child, table.cmp.list th:first-child { padding-left: 0; }
 .xscroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
 .xscroll thead th { white-space: nowrap; }
+.xscroll.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.xscroll tr > :first-child { position: sticky; left: 0; background: #0b0812; z-index: 1; }
+.xhint { color: var(--cyan); }
 .kv table.cmp { margin-top: 0; }
 /* 年ごとの区分の積み棒。色は区分で決まる */
 .c-SRBM { background: #d9488a; } .c-MRBM { background: #3aa5d8; } .c-IRBM { background: #c98500; } .c-ICBM { background: #9085e9; }
@@ -264,8 +267,9 @@ table.cmp.list td:first-child, table.cmp.list th:first-child { padding-left: 0; 
 .stack-key li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .stack-key i { width: 12px; height: 12px; }
 .stack { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.stack li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 20px; }
+.stack li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 20px; }
 .stack .k { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; }
+.stack .k small { display: block; font-size: 10px; line-height: 1.1; white-space: nowrap; }
 .stack .t { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .stack .sg { width: calc((100% - 48px) * var(--w)); min-width: 2px; height: 18px; line-height: 18px; text-align: center; font-family: var(--mono); font-size: 11px; color: #000; overflow: hidden; flex-shrink: 0; }
 .stack .n { font-family: var(--mono); font-size: 12px; color: #b9d3d7; margin-left: 4px; }

@@ -57,4 +57,6 @@ test('積み棒：並びは区分の順、数は幅の足りる区切りだけ�
   assert.match(li[0], /c-A" style="--w:0\.9000" title="2025 甲&lt; 90 発">90<\/span><span class="sg c-B" style="--w:0\.0100" title="2025 乙 1 発"><\/span><span class="sg c-C"[^>]*>9<\/span><span class="n">100</);
   assert.ok(!li[1].includes('class="sg') && li[1].includes('<span class="n">0</span>'));
   assert.equal((stackLegend(cats).match(/<li>/g) || []).length, 3);
+  const part = stackBars([{ label: '2025', sub: '12/22〜', by: { A: 1, B: 0, C: 0 }, n: 1 }], cats);
+  assert.ok(part.includes('<span class="k">2025<small>12/22〜</small></span>') && part.includes('title="2025 12/22〜 甲&lt; 1"'));
 });

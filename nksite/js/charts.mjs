@@ -25,7 +25,7 @@ export function hBars(rows, { hot = () => false, label = '', unit = '' } = {}) {
   return `<ol class="hbars" aria-label="${esc(label)}">${li}</ol>`;
 }
 
-// 横の積み棒（HTML）。rows = [{label, by: {鍵: 数}, n}]、cats = [{key, label}]（並びと色は鍵で決まり、絞り込みで変わらない）
+// 横の積み棒（HTML）。rows = [{label, sub?, by: {鍵: 数}, n}]。sub は札の下に添える小さい字。、cats = [{key, label}]（並びと色は鍵で決まり、絞り込みで変わらない）
 // 色の見分けに頼らずに読めるように、幅の足りる区切りには数を書き、区切りの title に名前と数を入れる
 const SEG_NUM = 0.07;
 export function stackBars(rows, cats, { label = '', unit = '' } = {}) {
@@ -33,9 +33,9 @@ export function stackBars(rows, cats, { label = '', unit = '' } = {}) {
   const li = rows.map((r) => {
     const segs = cats.filter((c) => r.by[c.key]).map((c) => {
       const n = r.by[c.key], w = n / max;
-      return `<span class="sg c-${esc(c.key)}" style="--w:${w.toFixed(4)}" title="${esc(`${r.label} ${c.label} ${n}${unit}`)}">${w >= SEG_NUM ? n : ''}</span>`;
+      return `<span class="sg c-${esc(c.key)}" style="--w:${w.toFixed(4)}" title="${esc(`${r.label}${r.sub ? ` ${r.sub}` : ''} ${c.label} ${n}${unit}`)}">${w >= SEG_NUM ? n : ''}</span>`;
     }).join('');
-    return `<li><span class="k">${esc(r.label)}</span><span class="t">${segs}<span class="n">${r.n}</span></span></li>`;
+    return `<li><span class="k">${esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span><span class="t">${segs}<span class="n">${r.n}</span></span></li>`;
   }).join('');
   return `<ol class="stack" aria-label="${esc(label)}">${li}</ol>`;
 }

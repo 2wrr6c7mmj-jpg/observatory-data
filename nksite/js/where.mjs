@@ -137,11 +137,12 @@ export function bigSalvos(EV, L) {
 
 // ---- 何を撃つか ----
 export const TYPES_FROM = 2012;
-// 年ごとの区分の発数。期間の絞り込みの外の年は行にしない
+// 年ごとの区分の発数。期間の絞り込みの外の年は行にしない。
+// 年の途中から期間に入る年（「直近 1 年」の始まりの年）は、from にその始まりの日を入れる
 export function typeYears(F, f, lastYear) {
   const from = Math.max(TYPES_FROM, f.y0 ?? 0, f.d0 ? +f.d0.slice(0, 4) : 0), to = Math.min(lastYear, f.y1 ?? lastYear);
   const out = [];
-  for (let year = from; year <= to; year++) out.push({ year, ...classCounts(F.filter((l) => yearOf(l) === year)) });
+  for (let year = from; year <= to; year++) out.push({ year, ...(f.d0 && +f.d0.slice(0, 4) === year && f.d0.slice(5) !== '01-01' ? { from: f.d0 } : {}), ...classCounts(F.filter((l) => yearOf(l) === year)) });
   return out;
 }
 
