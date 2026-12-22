@@ -110,14 +110,14 @@ export function detailRows(s) {
   if (!has((p) => p.moved_mean)) return out;
   out.push(row('動かした時の平均', (p) => (p.moved_mean == null ? '' : `${p.moved_mean.toFixed(1)} 日`)));
   out.push(row('無関係でもこのくらい集まる割合', (p) => (p.p_more == null ? '' : chanceText(p.p_more))));
-  if (ps.some(isLess)) out.push(row('無関係でもこのくらい少なくなる割合', (p) => (p.p_less == null ? '' : chanceText(p.p_less))));
+  if (ps.some((p) => isLess(p) || (p.ratio != null && p.ratio < 1))) out.push(row('無関係でもこのくらい少なくなる割合', (p) => (p.p_less == null ? '' : chanceText(p.p_less))));
   for (const [k, label] of [['x2', '発射が 2 倍なら「多い」と見つかる割合'], ['x3', '発射が 3 倍なら「多い」と見つかる割合'], ['x0', '発射が止まれば「少ない」と見つかる割合']]) out.push(row(label, (p) => (p.power ? canText(p.power[k]) : '')));
   return out;
 }
-// 行を開いた所の文：3 倍までしか言えない時の断り（3 倍の判定は行にある）と、減った側。比べの無い期間は空
+// 行を開いた所の文：3 倍までしか言えない時の断り（3 倍の判定は行にある）と、減った側（「多い」「少ない」が出た時は書かない）。比べの無い期間は空
 export function detailText(p) {
   if (!p.power) return '';
-  const less = isLess(p) ? '' : p.power.x0 >= 0.5 ? '発射が止まるほどの減りは見えない。半分の減りは見分けられない。' : '減ったかどうかは判断できない。';
+  const less = isLess(p) || isMore(p) ? '' : p.power.x0 >= 0.5 ? '発射が止まるほどの減りは見えない。半分の減りは見分けられない。' : '減ったかどうかは判断できない。';
   return (p.verdict === 'no-triple' ? '2 倍の増えは見分けられない。' : '') + less;
 }
 

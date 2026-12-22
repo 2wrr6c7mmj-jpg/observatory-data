@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { readSigns, signLine, ratioLine, signLeads, verdictTotals, totalsText, verdictText, countText, chanceText, detailRows, detailText, launchesIn, eventsOf, eventsBefore, spanText, missingLine, windowText, periodLabel, imageryLine, eventLabel, imageryUntil } from '../../nksite/js/signs.mjs';
 
 const POWER = { x2: 0.55, x3: 0.9, x0: 0.98 };
@@ -78,7 +80,7 @@ test('偶然の割合：判定の線の近くは 2 桁まで出し、線の内�
   assert.deepEqual([0.4, 0.0812, 0.0312, 0.0504, 0.0496, 0.0253, 0.0004, 0.996].map(chanceText), ['40%', '8.1%', '3.1%', '5.04%', '4.96%', '2.53%', '0.1% 未満', '100%']);
 });
 
-test('開いた所の表：伴った・当たった・動かした時の平均・無関係の割合・見つける力。「少ない」の時だけ少ない側の割合を足す', () => {
+test('開いた所の表：伴った・当たった・動かした時の平均・無関係の割合・見つける力。「少ない」か、倍率が 1 未満の期間がある時だけ少ない側の割合を足す', () => {
   assert.deepEqual(detailRows(S('a', '甲', [3, 0], [P('2016-01-01', { power: { x2: 0.29, x3: 0.498, x0: 1 } }), P('2022-01-01', FEW)])), [
     ['伴った発射日', ['24 日・17%（24/143）', '24 日・17%（24/143）']],
     ['当たった出来事', ['55%（11/20）', '1/3']],
@@ -90,6 +92,8 @@ test('開いた所の表：伴った・当たった・動かした時の平均�
   ]);
   const less = detailRows(S('a', '甲', [3, 0], [P('2016-01-01', { verdict: 'less-weak', p_more: 0.98, p_less: 0.02 })]));
   assert.deepEqual(less.find(([k]) => k.includes('少なくなる')), ['無関係でもこのくらい少なくなる割合', ['2.0%']]);
+  const low = detailRows(S('a', '甲', [3, 0], [P('2016-01-01', even(0.9)), P('2022-01-01', FEW)]));
+  assert.deepEqual(low.find(([k]) => k.includes('少なくなる')), ['無関係でもこのくらい少なくなる割合', ['60%', '—']]);
   assert.deepEqual(detailRows(S('t', '丁', [3, 3], [P('2016-01-01', { ...FEW, verdict: null, hit: null })], 'accompany')).map(([k]) => k), ['伴った発射日']);
 });
 
@@ -98,7 +102,7 @@ test('開いた所の文：3 倍までしか言えない時の断りと、減っ
   assert.equal(at('no-double', 0.5), '発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
   assert.equal(at('no-triple', 0.9), '2 倍の増えは見分けられない。発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
   assert.equal(at('unknown', 0.499), '減ったかどうかは判断できない。');
-  assert.equal(at('less-weak', 0.9), '');
+  assert.deepEqual([at('less-weak', 0.9), at('more-weak', 0.9), at('more-strong', 0.1)], ['', '', '']);
   assert.equal(detailText(P('2016-01-01', FEW)), '');
 });
 
@@ -161,15 +165,34 @@ test('画像の報告の出どころ：最後の報告の日と、その後に�
   assert.equal(imageryLine(doc([EX])), '');
 });
 
-test('実データ：画面で数え直した窓の中の発射日が、signs2.json の数と合う', () => {
-  const rd = (f) => JSON.parse(readFileSync(new URL('../../docs/data/nk/' + f, import.meta.url)));
-  const d = readSigns(rd('signs2.json')), dates = rd('events.json').map((e) => e.date);
-  assert.ok(d);
+const rd = (f) => JSON.parse(readFileSync(new URL('../../docs/data/nk/' + f, import.meta.url)));
+// 画面で数え直した出来事と窓の中の発射日が、doc の数と合う
+function sameCounts(d, dates) {
   for (const s of d.series) {
     const xs = eventsOf(d, s, dates.filter((x) => x <= d.asof)), p = s.periods[0];
     assert.equal(xs.length, p.events, s.key);
     if (p.hit != null) assert.equal(xs.filter((e) => e.launches.length).length, p.hit, s.key);
     assert.equal(new Set(xs.flatMap((e) => e.launches)).size, p.with, s.key);
   }
+}
+test('実データ：画面で数え直した窓の中の発射日が、signs2.json の数と合う', () => {
+  const d = readSigns(rd('signs2.json')), dates = rd('events.json').map((e) => e.date);
+  assert.ok(d);
+  sameCounts(d, dates);
   assert.ok(!JSON.stringify([signLeads(d), d.series.map((s) => [signLine(s), detailRows(s), s.periods.map(detailText)])]).match(/undefined|NaN|null/));
+});
+
+test('実データに発射を足した写し：記念日の直前の発射でも数が合い、まだ来ていない出来事を札に出さない', () => {
+  const have = rd('events.json').map((e) => e.date);
+  const py = 'import json,sys\nfrom pathlib import Path\nfrom nk import signs as S\nS.POWER_SETS=1\nprint(json.dumps(S.count(S.load(Path("nk/source/signs")),json.load(sys.stdin),{})))';
+  for (const day of ['2026-12-24', '2027-01-05', '2027-02-14']) {
+    const dates = [...have, day], cwd = fileURLToPath(new URL('../../', import.meta.url));
+    const d = readSigns(JSON.parse(execFileSync('python3', ['-c', py], { cwd, input: JSON.stringify(dates), maxBuffer: 1 << 26 })));
+    sameCounts(d, dates);
+    for (const x of dates) assert.ok(eventsBefore(d, x).every((e) => e.start <= x), x);
+    // 3 日以内に来る記念日が、一覧にはあり、札には無い（1 月 5 日の後の 3 日には記念日が無い）
+    const next = d.events.filter((e) => e.start > day);
+    if (day !== '2027-01-05' && day === d.asof) assert.ok(next.some((e) => e.series.startsWith('anniversary-')), day);
+    assert.ok(!eventsBefore(d, day).some((e) => next.includes(e)), day);
+  }
 });

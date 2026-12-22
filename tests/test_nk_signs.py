@@ -96,6 +96,35 @@ class TestCount(unittest.TestCase):
             for x, y in zip(got, self.plain(wins, days, lo, hi)):
                 self.assertAlmostEqual(x, y, places=9, msg=ds)
 
+    def test_fast_spread_is_the_plain_spread(self):
+        """形ごとに覚える速い数え方が、1 日ずつ動かして数えた物と同じ値になり、同じ乱数から同じ見つける力が出る。"""
+        def slow(field, c):
+            a, b = max(0, c[0] - SG.MOVE), min(field.n - 1 - (c[-1] - c[0]), c[0] + SG.MOVE)
+            ways = [0] * (len(c) + 1)
+            for t in range(a - c[0], b - c[0] + 1):
+                ways[sum(field.cover[d + t] for d in c)] += 1
+            while len(ways) > 1 and not ways[-1]:
+                ways.pop()
+            return [w / (b - a + 1) for w in ways]
+        lo, hi, rng = n("2016-01-01"), n("2017-12-31"), random.Random(4)
+        field = SG.Field(SG.windows(spans(*[(f"2016-{m:02d}-10", f"2016-{m:02d}-14") for m in range(1, 13)], ("2016-01-01", "2016-01-02"), ("2017-12-30", "2018-01-03")), (3, 3), lo, hi), lo, hi)
+        for _ in range(60):
+            cs = SG.clusters({rng.randrange(field.n) for _ in range(120)} | {0, field.n - 1})
+            for c in cs:
+                self.assertEqual(field.spread(c), slow(field, c))
+        with mock.patch.object(SG, "POWER_SETS", 40):
+            fast = SG.power(field, cs[:12], lo, "x")
+            with mock.patch.object(SG.Field, "spread", slow):
+                self.assertEqual(SG.power(field, cs[:12], lo, "x"), fast)
+
+    def test_events_listed_when_their_window_has_begun(self):
+        """始まりの 1〜3 日前の発射は窓に入るので、その出来事も一覧に載せる。4 日前なら載せない。画像の報告は当日まで。"""
+        self.enterContext(mock.patch.object(SG, "POWER_SETS", 1))
+        starts = lambda day, key: [r["start"] for r in SG.count(source(), ["2022-05-01", day], {})["events"] if r["series"] == key]   # noqa: E731
+        for day, there in (("2023-02-12", False), ("2023-02-13", True), ("2023-02-15", True), ("2023-02-16", True)):
+            self.assertEqual("2023-02-16" in starts(day, "anniversary-core"), there, day)
+        self.assertEqual([starts(d, "imagery-quiet") for d in ("2023-02-12", "2023-02-13")], [[], ["2023-02-13"]])
+
     def test_verdict_lines(self):
         say = lambda more, less, **p: SG.judge(more, less, {"x2": 0.0, "x3": 0.0, "x0": 0.0, **p})   # noqa: E731
         self.assertEqual([say(p, 1 - p) for p in (0.005, 0.00501, 0.05)], ["more-strong", "more-weak", "more-weak"])
@@ -248,7 +277,13 @@ class TestKeepsPower(unittest.TestCase):
         self.assertEqual(self.count(source(), self.DAYS + ["2023-05-02"], first)[1], made)
         with mock.patch.object(SG, "MORE", (0.005, 0.04)):
             self.assertEqual(self.count(source(), self.DAYS, first)[1], made)
-        for bad in ({}, [], "x", {"stamp": first["stamp"]}, {**first, "series": [1]}, {**first, "series": [{"key": "anniversary-core", "periods": [{}]}]}):
+        broken = [json.loads(json.dumps(first)) for _ in range(5)]
+        for doc, v in zip(broken, (1.5, -0.1, float("nan"), True, "0.5")):
+            for s in doc["series"]:
+                for p in s["periods"]:
+                    if p["power"]:
+                        p["power"]["x2"] = v
+        for bad in (*broken, {}, [], "x", {"stamp": first["stamp"]}, {**first, "series": [1]}, {**first, "series": [{"key": "anniversary-core", "periods": [{}]}]}):
             self.assertEqual(self.count(source(), self.DAYS, bad)[1], made, bad)
 
 

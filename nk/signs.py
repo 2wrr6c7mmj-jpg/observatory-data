@@ -50,7 +50,7 @@ PERIODS = ("2016-01-01", "2022-01-01")
 VERSION = 2
 GAP, MOVE, MIN_EVENTS = 7, 30, 5
 MORE, LESS = (0.005, 0.05), (0.005, 0.025)      # 強い・弱い の線
-POWER_SETS, POWER_MIN = 500, 0.5
+POWER_SETS, POWER_MIN = 4000, 0.5
 POWER_LONG = 0.08                    # 作り物の束のうち、2 日以上の束の形を引く割合（設計 2 章「束」）
 # 出来事の一覧は、地図の札（発射の前 14 日〜当日）が要る所から出す
 LIST_BEFORE = 14
@@ -279,6 +279,15 @@ class Field:
                 self.cover[d - lo] = 1
         self.upto = [0, *accumulate(self.cover)]        # upto[i]＝0〜i−1 日目の窓の日の数
         self.known: dict[tuple, list[float]] = {}
+        self.wide = int.from_bytes(bytes(self.cover), "little")        # 1 日を 1 バイトに置いた cover
+        self.shapes: dict[tuple, bytes] = {}
+
+    def by_start(self, c: list[int]) -> bytes:
+        """束の形ごとに、先頭の日（0〜）を 1 日ずつ変えた時に窓へ入る日数の並び。同じ形なら使い回す。"""
+        shape = tuple(d - c[0] for d in c)
+        if shape not in self.shapes:
+            self.shapes[shape] = sum(self.wide >> 8 * x for x in shape).to_bytes(self.n + 1, "little")
+        return self.shapes[shape]
 
     def spread(self, c: list[int]) -> list[float]:
         """束 1 つを動かした時に、窓へ 0・1・2… 日入る確率。"""
@@ -289,9 +298,8 @@ class Field:
                 ways = [0, self.upto[b + 1] - self.upto[a]]
                 ways[0] = b - a + 1 - ways[1]
             else:
-                ways = [0] * (len(c) + 1)
-                for t in range(a - c[0], b - c[0] + 1):
-                    ways[sum(self.cover[d + t] for d in c)] += 1
+                part = self.by_start(c)[a:b + 1]
+                ways = [part.count(i) for i in range(max(part) + 1)]
             while len(ways) > 1 and not ways[-1]:
                 ways.pop()
             self.known[key] = [w / (b - a + 1) for w in ways]
@@ -363,7 +371,7 @@ def power(field: Field, cs: list[list[int]], start: int, seed: str) -> dict[str,
         found["x2"] += more(days)
         found["x3"] += more(days | {d for c in three if field.touched(c) for d in c})
         found["x0"] += field.compare([c for c in base if not field.touched(c)])[3] <= LESS[1]
-    return {k: round(v / POWER_SETS, 3) for k, v in found.items()}
+    return {k: round(v / POWER_SETS, 5) for k, v in found.items()}
 
 
 def judge(p_more: float, p_less: float, can: dict[str, float]) -> str:
@@ -413,7 +421,7 @@ def known_power(before, mark: str) -> dict[tuple[str, str], dict]:
             for s in before["series"]:
                 for p in s["periods"]:
                     w = p.get("power")
-                    if isinstance(w, dict) and set(w) == {"x2", "x3", "x0"} and all(type(v) in (int, float) for v in w.values()):
+                    if isinstance(w, dict) and set(w) == {"x2", "x3", "x0"} and all(type(v) in (int, float) and 0 <= v <= 1 for v in w.values()):
                         out[s["key"], p["from"]] = w
     except (KeyError, TypeError, AttributeError):
         return {}
@@ -438,6 +446,7 @@ def count(source: dict, launch_days: list[str], classes: dict[str, set[str]], be
     lo, hi = _day(PERIODS[0]), _day(asof)
     mark = stamp(rows, days)
     known = known_power(before, mark)
+    ahead = {s["key"]: s["window"][0] for s in SERIES}
     series = []
     for s in SERIES:
         spans = [(_day(r["start"]), _day(r["end"])) for r in rows if r["series"] == s["key"]]
@@ -457,7 +466,8 @@ def count(source: dict, launch_days: list[str], classes: dict[str, set[str]], be
         "rule": {"gap": GAP, "move": MOVE, "min_events": MIN_EVENTS, "more": list(MORE), "less": list(LESS),
                  "power_sets": POWER_SETS, "power_min": POWER_MIN},
         "series": series,
-        "events": [r for r in rows if _day(r["end"]) >= lo - LIST_BEFORE and _day(r["start"]) <= hi],
+        # 窓の始まりが asof までの出来事（始まりが asof の後でも、窓が掛かれば数えている）。窓が翌日からの系列は、当日の報告も札に要る
+        "events": [r for r in rows if _day(r["end"]) >= lo - LIST_BEFORE and _day(r["start"]) - max(0, ahead[r["series"]]) <= hi],
         "missing": [{k: r.get(k) for k in ("series", "name", "year", "start_known", "end_known", "reason", "source_url")}
                     for r in source["missing"] if r["status"] in MISSING_DATES],
         "imagery": imagery_note(source["imagery"]),
