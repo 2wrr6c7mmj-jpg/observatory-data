@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22T06:35:12Z",
+ "generated_utc": "2026-12-22T08:22:29Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1553,11 +1553,11 @@
    "recorded_launches": [
     {
      "ll2_id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
-     "name": "Kuaizhou 11 | Unknown Payload",
-     "status": "Go",
-     "net_utc": "2026-12-21T18:35:00Z",
-     "rocket": "Kuaizhou 11",
-     "orbit": "N/A",
+     "name": "Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02",
+     "status": "Success",
+     "net_utc": "2026-12-21T18:37:00Z",
+     "rocket": "Kuaizhou 1A",
+     "orbit": "LEO",
      "pad": "Launch Area 95A"
     }
    ]
@@ -1655,39 +1655,6 @@
    ]
   },
   {
-   "window_start_utc": "2026-12-27T00:00Z",
-   "window_end_utc": "2026-12-27T04:00Z",
-   "areas": [
-    [
-     26.875,
-     132.204
-    ]
-   ],
-   "notices": [
-    "aviation:P6410/26"
-   ],
-   "method": "schedule",
-   "site": "海陽（海上発射）",
-   "country": "CN",
-   "site_latlon": [
-    35.391667,
-    119.598667
-   ],
-   "azimuth_deg": 124.9,
-   "inclination_deg": 48.0,
-   "recorded_launches": [
-    {
-     "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
-     "name": "Smart Dragon 3 | Unknown Payload",
-     "status": "TBC",
-     "net_utc": "2026-12-27T00:00:00Z",
-     "rocket": "Smart Dragon 3",
-     "orbit": "N/A",
-     "pad": "Rizhao offshore launch location"
-    }
-   ]
-  },
-  {
    "window_start_utc": "2026-12-28T20:00Z",
    "window_end_utc": "2026-12-28T23:00Z",
    "areas": [
@@ -1717,6 +1684,39 @@
      "rocket": "Long March 12",
      "orbit": "LEO",
      "pad": "Commercial LC-2"
+    }
+   ]
+  },
+  {
+   "window_start_utc": "2026-12-31T00:00Z",
+   "window_end_utc": "2026-12-31T04:00Z",
+   "areas": [
+    [
+     26.875,
+     132.204
+    ]
+   ],
+   "notices": [
+    "aviation:P6410/26"
+   ],
+   "method": "schedule",
+   "site": "酒泉",
+   "country": "CN",
+   "site_latlon": [
+    40.891596,
+    100.217289
+   ],
+   "azimuth_deg": 108.0,
+   "inclination_deg": 44.0,
+   "recorded_launches": [
+    {
+     "ll2_id": "dc570565-4dcf-4ab9-8174-bf88efef477f",
+     "name": "Long March 12A | Flight 2",
+     "status": "TBD",
+     "net_utc": "2026-12-31T00:00:00Z",
+     "rocket": "Long March 12A",
+     "orbit": "LEO",
+     "pad": "Long March 12 series Pad"
     }
    ]
   }
@@ -2228,20 +2228,20 @@
   },
   {
    "ll2_id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
-   "name": "Kuaizhou 11 | Unknown Payload",
-   "status": "Go",
-   "net_utc": "2026-12-21T18:35:00Z",
-   "rocket": "Kuaizhou 11",
+   "name": "Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02",
+   "status": "Success",
+   "net_utc": "2026-12-21T18:37:00Z",
+   "rocket": "Kuaizhou 1A",
    "provider": "ExPace",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
+   "orbit": "LEO",
+   "mission_type": "Navigation",
    "pad": "Launch Area 95A",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
-   "slug": "kuaizhou-11-unknown-payload",
+   "slug": "kuaizhou-1a-centispace-1-group-07-01-02",
    "event_index": 57
   },
   {
@@ -2282,21 +2282,21 @@
   },
   {
    "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
-   "name": "Smart Dragon 3 | Unknown Payload",
-   "status": "TBC",
-   "net_utc": "2026-12-27T00:00:00Z",
+   "name": "Smart Dragon 3 | Geely Constellation Group 07?",
+   "status": "Go",
+   "net_utc": "2026-12-27T00:50:00Z",
    "rocket": "Smart Dragon 3",
    "provider": "China Rocket Co. Ltd.",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
-   "pad": "Rizhao offshore launch location",
+   "orbit": "LEO",
+   "mission_type": "Communications",
+   "pad": "Haiyang offshore launch location",
    "location": "Haiyang Oriental Spaceport",
    "country": "CHN",
-   "lat": 35.391667,
-   "lon": 119.598667,
+   "lat": 36.631333,
+   "lon": 121.198361,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
-   "slug": "smart-dragon-3-unknown-payload",
-   "event_index": 61
+   "slug": "smart-dragon-3-geely-constellation-group-07",
+   "event_index": null
   },
   {
    "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
@@ -2314,7 +2314,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 62
+   "event_index": 61
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -2422,7 +2422,7 @@
    "lon": 100.217289,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/dc570565-4dcf-4ab9-8174-bf88efef477f/",
    "slug": "long-march-12a-flight-2",
-   "event_index": null
+   "event_index": 62
   },
   {
    "ll2_id": "21561fba-dc41-41b3-9d18-e13339fc3396",
@@ -2481,8 +2481,8 @@
   {
    "ll2_id": "2cbdca30-7ede-47c3-bc09-61edc815dfb8",
    "name": "H3-22 | JSDF SDA satellite",
-   "status": "TBD",
-   "net_utc": "2027-03-31T00:00:00Z",
+   "status": "Go",
+   "net_utc": "2027-02-27T06:50:00Z",
    "rocket": "H3-22",
    "provider": "Mitsubishi Heavy Industries",
    "orbit": "GTO",
@@ -2515,24 +2515,6 @@
    "event_index": null
   },
   {
-   "ll2_id": "ac02da00-6e8b-45a0-b829-09d614891e6a",
-   "name": "H3-22 | ETS-9",
-   "status": "TBD",
-   "net_utc": "2027-06-30T00:00:00Z",
-   "rocket": "H3-22",
-   "provider": "Mitsubishi Heavy Industries",
-   "orbit": "GTO",
-   "mission_type": "Communications",
-   "pad": "Yoshinobu Launch Complex LP-2",
-   "location": "Tanegashima Space Center, Japan",
-   "country": "JPN",
-   "lat": 30.400938,
-   "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
-   "slug": "h3-22-ets-9",
-   "event_index": null
-  },
-  {
    "ll2_id": "cb926da0-0247-4534-845f-76c1d3e093f4",
    "name": "H3-30 | IGS Optical 9",
    "status": "TBD",
@@ -2548,6 +2530,24 @@
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/cb926da0-0247-4534-845f-76c1d3e093f4/",
    "slug": "h3-30-igs-optical-9",
+   "event_index": null
+  },
+  {
+   "ll2_id": "ac02da00-6e8b-45a0-b829-09d614891e6a",
+   "name": "H3-22 | ETS-9",
+   "status": "TBD",
+   "net_utc": "2027-09-30T00:00:00Z",
+   "rocket": "H3-22",
+   "provider": "Mitsubishi Heavy Industries",
+   "orbit": "GTO",
+   "mission_type": "Communications",
+   "pad": "Yoshinobu Launch Complex LP-2",
+   "location": "Tanegashima Space Center, Japan",
+   "country": "JPN",
+   "lat": 30.400938,
+   "lon": 130.97564,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
+   "slug": "h3-22-ets-9",
    "event_index": null
   }
  ]
