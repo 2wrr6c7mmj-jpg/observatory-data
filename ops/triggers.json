@@ -49,6 +49,11 @@
      "token": "GITHUB_TOKEN"
     },
     {
+     "to": "od/nk-update",
+     "via": "tools/site_clock.sh",
+     "token": "GITHUB_TOKEN"
+    },
+    {
      "to": "od/notam-military",
      "via": "tools/site_clock.sh",
      "token": "GITHUB_TOKEN"
@@ -88,7 +93,7 @@
    "gate": [
     "tests.test_translate_headlines"
    ],
-   "note": "5 時間半の 1 本の実行。終わりに自分を dispatch する。背景更新（10 分ごと）のたびに新しい見出しを訳してサイトへ直接渡し（/api/maintenance/translations）、翻訳ファイルのコミットは 1 時間ごと。jso-update は JST 8〜24 時 30 分ごと・夜 2 時間ごと、notam-military は前回から 105 分超、exercises は 150 分超（force=false）。",
+   "note": "5 時間半の 1 本の実行。終わりに自分を dispatch する。背景更新（10 分ごと）のたびに新しい見出しを訳してサイトへ直接渡し（/api/maintenance/translations）、翻訳ファイルのコミットは 1 時間ごと。jso-update は JST 8〜24 時 30 分ごと・夜 2 時間ごと、nk-update は 1 時間ごと、notam-military は前回から 105 分超、exercises は 150 分超（force=false）。",
    "monitor": {
     "health": {
      "label": "時計（背景更新・翻訳・起動の鎖）",
@@ -207,6 +212,68 @@
      ],
      "heartbeat_h": {
       "warn": 4,
+      "alert": 30
+     }
+    }
+   },
+   "started_by": [
+    "od/site-clock"
+   ]
+  },
+  "od/nk-update": {
+   "repo": "observatory-data",
+   "file": "nk-update.yml",
+   "name": "Collect NK launches",
+   "concurrency": "nk-update",
+   "timeout_min": 15,
+   "starts": [
+    {
+     "push": {
+      "branches": [
+       "probe/nk-update"
+      ]
+     }
+    },
+    {
+     "schedule": "41 1,9,17 * * *",
+     "role": "fallback"
+    },
+    {
+     "dispatch": true,
+     "role": "main"
+    }
+   ],
+   "reads": [
+    "https://www.mod.go.jp/j/",
+    "https://github.com/nagix/nk-missile-tests"
+   ],
+   "writes": [
+    "nk/source/",
+    "docs/data/nk/"
+   ],
+   "code": [
+    "nk/**"
+   ],
+   "gate": [
+    "tests.test_nk_build",
+    "tests.test_nk_collect",
+    "tests.test_nk_mod_parse",
+    "tests.test_nk_schema",
+    "tests.test_nk_sites",
+    "tests.test_nk_specs",
+    "tests.test_nk_update"
+   ],
+   "note": "北朝鮮の発射記録の取り込み。防衛省の一覧を 1 回読み、まだ無い発表だけを取る。nk-missile-tests は先頭のコミットを 1 回見て、変わった時だけ取り直す。表に無い鍵が来た回は、公開の後に失敗で知らせる。止めるときはリポジトリの変数 NK_UPDATE を off にする。",
+   "monitor": {
+    "health": {
+     "label": "北朝鮮の発射記録の取り込み",
+     "event": [
+      "workflow_dispatch",
+      "schedule"
+     ],
+     "sources": [],
+     "heartbeat_h": {
+      "warn": 6,
       "alert": 30
      }
     }
@@ -2285,6 +2352,13 @@
   },
   {
    "from": "od/site-clock",
+   "to": "od/nk-update",
+   "kind": "dispatch",
+   "token": "GITHUB_TOKEN",
+   "via": "tools/site_clock.sh"
+  },
+  {
+   "from": "od/site-clock",
    "to": "od/notam-military",
    "kind": "dispatch",
    "token": "GITHUB_TOKEN",
@@ -2920,6 +2994,19 @@
    ],
    "heartbeat_h": {
     "warn": 4,
+    "alert": 30
+   }
+  },
+  {
+   "file": "nk-update.yml",
+   "label": "北朝鮮の発射記録の取り込み",
+   "event": [
+    "workflow_dispatch",
+    "schedule"
+   ],
+   "sources": [],
+   "heartbeat_h": {
+    "warn": 6,
     "alert": 30
    }
   },

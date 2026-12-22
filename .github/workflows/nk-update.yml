@@ -1,0 +1,126 @@
+name: Collect NK launches
+# 北朝鮮の発射記録（nk/・docs/data/nk/。画面は dprk-bm-log）に、新しい発射を取り込む（nk/update.py・nk/build.py）。
+# 防衛省「北朝鮮のミサイル等関連情報」の一覧（https://www.mod.go.jp/j/surround/northKorea/index.html。1 月 1〜14 日は前年の
+# 一覧も）を 1 回読み、まだ無い発表のページだけを取って nk/source/releases.jsonl に足す。robots.txt を確かめ、ボット対策の
+# ページが出たら止める。発射地・方位・弾種の元の整理（https://github.com/nagix/nk-missile-tests、Apache License 2.0）は、
+# 先頭のコミットを 1 回見て、変わった時だけ取り直して nk/source/cns.json を作り直す（壊れた元・行や値の大きな減りでは今の写しを残し、
+# 防衛省の分は公開してから実行を失敗にする）。
+# その後 docs/data/nk を作り直し、nk/source と docs/data/nk だけを公開する（ほかの収集とは書き込み先が別）。
+# 整理に、弾種の表（nk/specs.json）・地点の表（nk/sites.json）に無い鍵が来ても公開は止めない。その発は弾種不明・発射地なしで
+# 載り、公開の後の最後の段が失敗で知らせる。表（nk/specs.json、または nk/sites.json と nksite/geo/sites.json）に足せば、次の回で埋まる。
+# 起動は主に時計（site-clock.yml の tools/site_clock.sh）から 1 時間ごと。GitHub の定期実行は数時間遅れるので、下の schedule は
+# その鎖が止まったときの予備。前段の試験は北朝鮮の試験だけ（ほかの収集の試験が落ちても、この取り込みは止まらない）。
+# 止め方：リポジトリの変数 NK_UPDATE を off にする（ジョブを飛ばす）。
+# probe/nk-update への push では取得と作り直しまでを行い、commit はしない。結果は注釈で読む。
+on:
+  push:
+    branches: ['probe/nk-update']
+  schedule:
+    - cron: '41 1,9,17 * * *'  # 10:41 / 18:41 / 02:41 JST（予備）
+  workflow_dispatch:
+permissions:
+  contents: write
+# main では 1 本ずつ（時計からの起動と予備の schedule が重なったら待つ）。probe の枝は別の group。
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'nk-update' || format('nk-update-{0}', github.ref) }}
+  cancel-in-progress: false
+jobs:
+  update:
+    if: ${{ vars.NK_UPDATE != 'off' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: PDF text tool (poppler pdftotext)
+        # 発表が PDF の時だけ使う。入れられなくても止めない（PDF の発表は取らずに飛ばして警告を出す。nk/update.py）
+        run: command -v pdftotext || { sudo apt-get update -q && sudo apt-get install -y -q poppler-utils; } || echo "::warning title=nk-update::pdftotext を入れられなかった（PDF の発表は取らずに飛ばす）"
+      - name: Tests (the NK record only)
+        # Actions のログ本文は外から読めないので、落ちた試験の名前を注釈に出す
+        run: |
+          python -m unittest tests.test_nk_schema tests.test_nk_mod_parse tests.test_nk_collect tests.test_nk_build tests.test_nk_specs tests.test_nk_sites tests.test_nk_update 2> "$RUNNER_TEMP/err.log" && exit 0
+          cat "$RUNNER_TEMP/err.log"
+          { grep -E '^(FAIL|ERROR): ' "$RUNNER_TEMP/err.log" | head -12; tail -n 1 "$RUNNER_TEMP/err.log"; } | tr '\n' ' ' | head -c 1500 | sed 's/^/::error title=nk-update tests::/'
+          echo
+          exit 1
+      - name: New releases of the Ministry of Defense
+        id: mod
+        # 結果も失敗の理由も、このコマンドが注釈に出す（::notice・::warning・::error title=nk-update …）
+        run: python -m nk.update mod
+      - name: The arrangement of the CNS records (nk-missile-tests), when its newest commit has changed
+        id: cns
+        # 整理が壊れている回も、防衛省の新しい発表は公開する。この段の失敗は、公開の後の最後の段が実行の失敗にする
+        continue-on-error: true
+        env:
+          SRC: https://github.com/nagix/nk-missile-tests
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          have=$(python -m nk.update cns-commit)
+          # よそのリポジトリを見る git は作業場の外で動かす（checkout が作業場の設定に置いた鍵を、その要求に付けない）
+          cd "$RUNNER_TEMP"
+          head=$(timeout 60 git ls-remote "$SRC" HEAD 2>/dev/null | cut -f1) || true
+          if ! printf '%s' "$head" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::warning title=nk-update cns::nk-missile-tests の先頭のコミットを読めなかった。整理は今の写しのまま、防衛省の分だけで進める"
+            exit 0
+          fi
+          if [ "$head" = "$have" ]; then
+            echo "::notice title=nk-update cns::整理の先頭のコミットは変わっていない（${head:0:7}）"
+            exit 0
+          fi
+          rm -rf nk-missile-tests
+          if ! timeout 180 git clone -q --depth 1 "$SRC" nk-missile-tests; then
+            echo "::warning title=nk-update cns::nk-missile-tests を取れなかった。整理は今の写しのまま、防衛省の分だけで進める"
+            exit 0
+          fi
+          commit=$(git -C nk-missile-tests log -1 --format=%H)
+          committed=$(git -C nk-missile-tests log -1 --format=%cI)
+          cd "$GITHUB_WORKSPACE"
+          # 壊れた元（読めない・空・行が今の 8 割未満）では、今の写しを変えずに ::error を出して失敗にする
+          python -m nk.update cns "$RUNNER_TEMP/nk-missile-tests/data" --commit "$commit" --committed "$committed"
+      - name: Rebuild docs/data/nk
+        # 形の検査を含む。回・発の数と、表に無い鍵を注釈に出す
+        run: |
+          if out=$(python -m nk.build 2> "$RUNNER_TEMP/err.log"); then
+            printf '%s' "$out" | tr '\n' ' ' | sed 's/^/::notice title=nk-build::/'
+            echo
+            exit 0
+          fi
+          printf '%s\n' "$out"
+          if [ -s "$RUNNER_TEMP/err.log" ]; then
+            cat "$RUNNER_TEMP/err.log"
+            tail -n 1 "$RUNNER_TEMP/err.log" | tr '\n' ' ' | head -c 1500 | sed 's/^/::error title=nk-build::/'
+            echo
+          fi
+          exit 1
+      - name: Publish
+        if: ${{ github.event_name != 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          git add nk/source docs/data/nk
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          export GIT_AUTHOR_NAME="observatory-data bot" GIT_COMMITTER_NAME="observatory-data bot"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "データ更新: 北朝鮮の発射記録 ($(date -u +%Y-%m-%d))"
+          # rebase onto main; a failed rebase is aborted and tried again (tools/push_retry.sh)
+          bash tools/push_retry.sh --tries 3 --title nk-update
+      - name: What a person has to look at (after publishing)
+        # 公開の後に置く：記録は公開し、その後で人に知らせる物があれば実行を失敗にする（表に無い鍵・壊れた整理・
+        # 一覧にあるのに読めなかった発表のリンク）
+        env:
+          CNS: ${{ steps.cns.outcome }}
+          UNREAD: ${{ steps.mod.outputs.unread }}
+        run: |
+          code=0
+          python -m nk.update unknown || code=1
+          if [ "$CNS" = failure ]; then
+            echo "::error title=nk-update cns::整理の取り直しが失敗した（理由は整理の段の注釈）。整理は今の写しのまま、防衛省の分は公開した"
+            code=1
+          fi
+          if [ "${UNREAD:-0}" != 0 ]; then
+            echo "::error title=nk-update unread::一覧に、見出しの形が読めない発表のリンクが $UNREAD 本ある（nk/mod_collect.py の見出しの形を直す。リンクは取り込みの段の注釈）"
+            code=1
+          fi
+          exit $code

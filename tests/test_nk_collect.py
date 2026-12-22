@@ -202,6 +202,38 @@ class TestYearLists(unittest.TestCase):
         self.assertTrue(all(d.startswith("2026-") for d in days))
         self.assertFalse(any("/2026/11/16" in r["url"] for r in rs))
 
+    def test_notice_with_two_brackets_is_listed(self):
+        """「お知らせ（続報）（２発目）｜…」のように括弧が 2 つ続く見出しも拾う（2026-09-20 の 2 発目の続報）。"""
+        rs = year_list("j_surround_northKorea_index.html")
+        by = {r["url"].split("/press/news/", 1)[1]: r for r in rs}
+        r = by["2026/09/20i.html"]
+        self.assertEqual((r["event_date"], r["published_jst"], r["label"]),
+                         ("2026-09-20", "2026-09-20T19:25", "続報（2発目）"))
+        self.assertEqual(by["2026/09/20f.html"]["label"], "速報")
+        self.assertEqual(len(rs), len({r["url"] for r in rs}))
+
+    def test_every_release_link_in_the_lists_is_listed(self):
+        """年別の一覧にある発表のページへのリンクは、見出しの形で 1 本残らず拾えている。"""
+        for f in sorted(LISTS.glob("*.html")):
+            y = f.name.rsplit("_", 1)[1]
+            base = "https://www.mod.go.jp/j/surround/northKorea/" + y
+            html = f.read_text(encoding="utf-8")
+            links = C.release_links(html, base)
+            listed = {r["url"] for r in C.list_releases(html, base)}
+            self.assertEqual([u for u in links if u not in listed], [], f.name)
+        self.assertEqual(len(C.release_links((LISTS / "j_surround_northKorea_index.html").read_text(encoding="utf-8"),
+                                             "https://www.mod.go.jp/j/surround/northKorea/index.html")), 51)
+
+    def test_release_links_only_release_pages_of_the_ministry(self):
+        html = """<a href="../../press/news/2026/12/10d.html">a</a> <a href="/j/press/news/2026/12/10d.html">again</a>
+          <a href="../../press/news/2021/09/15a.pdf">pdf</a> <a href="../../press/kisha/2026/0920b_r.html">会見</a>
+          <a href="../pdf/dprk_bm_b.pdf">資料</a> <a href="2025.html">令和７年</a> <a href="/j/press/news/2026/index.html">年</a>
+          <a href="https://warp.da.ndl.go.jp/info:ndljp/pid/1/www.mod.go.jp/j/press/news/2019/11/28e.html">保存</a>
+          <!-- <a href="../../press/news/2026/11/16a.html">見本</a> -->"""
+        self.assertEqual(C.release_links(html, "https://www.mod.go.jp/j/surround/northKorea/index.html"),
+                         ["https://www.mod.go.jp/j/press/news/2026/12/10d.html",
+                          "https://www.mod.go.jp/j/press/news/2021/09/15a.pdf"])
+
     def test_published_not_before_event_day(self):
         for f in LISTS.glob("*.html"):
             for r in year_list(f.name):

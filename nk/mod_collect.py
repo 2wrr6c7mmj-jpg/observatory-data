@@ -2,6 +2,7 @@
 
     list_releases(index_html, base) -> [発表の辞書]（年別の一覧の見出しの日付・版・発表時刻）
     list_release_urls(index_html, base) -> [url]
+    release_links(index_html, base) -> [url]（見出しの形によらない、発表のページへのリンク）
     merge_editions(parsed) -> [回の辞書]（各回の "rows" に発の行）
     append_release(path, url, body, fetched_utc) -> bool
 
@@ -21,12 +22,15 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from nk.mod_parse import TITLE
 
 ORG = "防衛省・内閣官房"
 _PAGE = re.compile(r"/j/press/news/(\d{4})/(\d{2})/(\d{2})([a-z]+)\.html$")
+# 発表のページの置き場（防衛省のサイトの /j/press/news/<年>/<月>/<日><英字>.html・pdf）
+RELEASE_HOST = "www.mod.go.jp"
+RELEASE_PATH = re.compile(r"^/j/press/news/\d{4}/\d{2}/\d{2}[a-z]+\.(?:html|pdf)$")
 
 
 class _Links(HTMLParser):
@@ -52,12 +56,22 @@ class _Links(HTMLParser):
 
 
 _FW = str.maketrans("０１２３４５６７８９", "0123456789")
-_NOTICE = re.compile(r"^お知らせ(?:（([^）]+)）)?\s*[｜|]\s*(令和|平成)(元|\d+)年(\d+)月(\d+)日（.）\s*(\d{1,2}):(\d{2})")
+# 見出し「お知らせ（速報）｜令和8年12月10日（木）16:08」。括弧の無いもの、括弧が続くもの（（続報）（２発目））も同じ形
+_NOTICE = re.compile(r"^お知らせ((?:（[^（）]+）)*)\s*[｜|]\s*(令和|平成)(元|\d+)年(\d+)月(\d+)日（.）\s*(\d{1,2}):(\d{2})")
+_BRACKET = re.compile(r"（([^（）]+)）")
 _ERA = {"令和": 2018, "平成": 1988}
 
 
 def _era_year(era: str, n: str) -> int:
     return _ERA[era] + (1 if n == "元" else int(n))
+
+
+def _label(brackets: str) -> str:
+    """見出しの括弧の中身。括弧が続くときは、2 つ目からを括弧のまま後ろに付ける（続報（2発目））。無ければ「お知らせ」。"""
+    parts = _BRACKET.findall(brackets)
+    if not parts:
+        return "お知らせ"
+    return parts[0] + "".join(f"（{x}）" for x in parts[1:])
 
 
 class _YearPage(HTMLParser):
@@ -102,11 +116,17 @@ class _YearPage(HTMLParser):
         elif tag == "a" and self._href is not None:
             n = _NOTICE.search(text)
             if n and self.year and self.month and self.day:
-                self.rows.append({"href": self._href, "label": n.group(1) or "お知らせ",
+                self.rows.append({"href": self._href, "label": _label(n.group(1)),
                                   "event_date": f"{self.year:04d}-{self.month:02d}-{self.day:02d}",
                                   "published_jst": f"{_era_year(n.group(2), n.group(3)):04d}-{int(n.group(4)):02d}-"
                                                    f"{int(n.group(5)):02d}T{int(n.group(6)):02d}:{n.group(7)}"})
             self._href = None
+
+
+def page_url(base: str, href: str) -> str:
+    """リンク先のページの URL。# と ? から後ろは落とす（同じページを別の発表と数えない）。"""
+    p = urlsplit(urljoin(base, href))
+    return urlunsplit((p.scheme, p.netloc, p.path, "", ""))
 
 
 def list_releases(index_html: str, base: str) -> list[dict]:
@@ -117,7 +137,7 @@ def list_releases(index_html: str, base: str) -> list[dict]:
     p.feed(index_html)
     out, seen = [], set()
     for r in p.rows:
-        url = urljoin(base, r.pop("href"))
+        url = page_url(base, r.pop("href"))
         if url in seen:
             continue
         seen.add(url)
@@ -142,6 +162,23 @@ def list_release_urls(index_html: str, base: str) -> list[str]:
             continue
         url = urljoin(base, href)
         if _PAGE.search(urlsplit(url).path) and url not in out:
+            out.append(url)
+    return out
+
+
+def release_links(index_html: str, base: str) -> list[str]:
+    """一覧のページにある発表のページ（防衛省のサイトの /j/press/news/<年>/<月>/<日><英字>.html・pdf）へのリンクを、
+    見出しの形によらず、出た順に重複なく返す。list_releases が見出しの形で拾えなかった発表を見つけるのに使う。"""
+    p = _Links()
+    p.feed(index_html)
+    out: list[str] = []
+    for href, _ in p.links:
+        if not href:
+            continue
+        url = page_url(base, href)
+        parts = urlsplit(url)
+        if (parts.scheme == "https" and parts.netloc == RELEASE_HOST and RELEASE_PATH.match(parts.path)
+                and url not in out):
             out.append(url)
     return out
 

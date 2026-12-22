@@ -53,6 +53,7 @@ no_model=false
 }
 start=${CLOCK_START:-$(date +%s)}   # site-clock.yml: the start of the job
 next_upkeep=$start; next_translate=$start; next_jso=$start; jso_starts=0
+next_nk=$start; nk_starts=0
 upkeeps=0; translations=0; fails=0
 upkeep_fails=0; upkeep_denied=false; last_legacy=""; translate_streak=0; worst_translate=0
 
@@ -202,6 +203,19 @@ jso_kick() {
   else echo "::warning title=site clock::jso-update.yml を起動できなかった（HTTP $code）"; fi
 }
 
+# The intake of the North Korean launch record (nk-update.yml) reads the Ministry of Defense's list once (and the
+# pages of new releases only) and asks nk-missile-tests for its newest commit. It is started from here at the start of a
+# run and then every NK_EVERY seconds; the schedule in nk-update.yml (three times a day) stays as the fallback when this
+# chain is down. A start while one is running waits (its own concurrency group).
+NK_EVERY=${NK_EVERY:-3600}                 # 60 min
+nk_kick() {
+  can_dispatch || return 0
+  local code
+  code=$(dispatch nk-update.yml '{"ref":"main"}')
+  if [ "$code" = 204 ]; then nk_starts=$((nk_starts+1))
+  else echo "::warning title=site clock::nk-update.yml を起動できなかった（HTTP $code）"; fi
+}
+
 while :; do
   now=$(date +%s)
   [ $((now - start)) -ge "$RUN_SECONDS" ] && break
@@ -244,9 +258,14 @@ while :; do
     jso_kick
     next_jso=$((now + $(jso_every)))
   fi
+  now=$(date +%s)
+  if [ "$now" -ge "$next_nk" ]; then
+    nk_kick
+    next_nk=$((now + NK_EVERY))
+  fi
   sleep "${TICK:-30}"
 done
-echo "::notice title=site clock::$([ "$model_lost" = true ] && echo "model server lost after $model_restarts restarts, " || { [ "$no_model" = true ] && echo "no model server, "; })upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, failures $fails (longest run of translation failures: $worst_translate)$([ "$model_restarts" -gt 0 ] && [ "$model_lost" = false ] && echo ", model server restarted $model_restarts")"
+echo "::notice title=site clock::$([ "$model_lost" = true ] && echo "model server lost after $model_restarts restarts, " || { [ "$no_model" = true ] && echo "no model server, "; })upkeep $upkeeps ok / $upkeep_fails failed, translation $translations (right after collection: $quick_rounds, failed $quick_fails), jso-update started $jso_starts, nk-update started $nk_starts, failures $fails (longest run of translation failures: $worst_translate)$([ "$model_restarts" -gt 0 ] && [ "$model_lost" = false ] && echo ", model server restarted $model_restarts")"
 ok=true
 [ "$upkeep_denied" = true ] && { echo "::error title=site clock::/api/maintenance がトークンを拒否した（Secret UPKEEP_TOKEN をサイト側の値と合わせる）"; ok=false; }
 [ $((upkeep_fails * 2)) -gt $((upkeeps + upkeep_fails)) ] && { echo "::error title=site clock::背景更新が $((upkeeps + upkeep_fails)) 回中 $upkeep_fails 回失敗"; ok=false; }

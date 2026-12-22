@@ -77,7 +77,7 @@ class ClockRun:
         site = site or Site(status)
         try:
             env = {k: v for k, v in os.environ.items()
-                   if not k.startswith(("UPKEEP_", "PUSH_TOKEN", "JSO_", "GITHUB_"))}
+                   if not k.startswith(("UPKEEP_", "PUSH_TOKEN", "JSO_", "NK_", "GITHUB_"))}
             env.update(SITE=site.url, RUN_SECONDS=str(seconds), UPKEEP_EVERY="2", LEGACY_EVERY="3600",
                        TICK="1", TRANSLATE_EVERY="99999", MODEL="none",
                        NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
@@ -114,11 +114,10 @@ class SiteClockPace(ClockRun, unittest.TestCase):
 
 
 
-@unittest.skipUnless(shutil.which("bash") and shutil.which("curl"), "bash and curl are needed")
-class SiteClockStartsJso(ClockRun, unittest.TestCase):
-    """jso-update.yml is started from the clock (workflow_dispatch on main), at the start and then every JSO_*_EVERY."""
+class StartsWithToken(ClockRun):
+    """Runs the clock with a push token, so that it starts workflows (workflow_dispatch on main)."""
 
-    def run_with_token(self, seconds, every, code=204, notam_due="99999999"):
+    def run_with_token(self, seconds, every=1800, code=204, notam_due="99999999", **env):
         import tempfile
         site = Site({"upkeep": 2, "lastRunAt": None})
         site.dispatch_code = code
@@ -127,23 +126,34 @@ class SiteClockStartsJso(ClockRun, unittest.TestCase):
             tok.write_text("t0ken")
             extra = dict(PUSH_TOKEN_FILE=str(tok), GITHUB_REPOSITORY="o/r", GITHUB_API_URL=site.url,
                          JSO_DAY_EVERY=str(every), JSO_NIGHT_EVERY=str(every), NOTAM_DUE=notam_due)
+            extra.update(env)
             return self.run_clock(None, seconds=seconds, extra=extra, site=site)
+
+    @staticmethod
+    def starts(site, workflow):
+        """The dispatches of one workflow: [(Authorization, body)]."""
+        path = "/repos/o/r/actions/workflows/%s/dispatches" % workflow
+        return [(a, b) for p, a, b in site.dispatches if p == path]
+
+
+@unittest.skipUnless(shutil.which("bash") and shutil.which("curl"), "bash and curl are needed")
+class SiteClockStartsJso(StartsWithToken, unittest.TestCase):
+    """jso-update.yml is started from the clock (workflow_dispatch on main), at the start and then every JSO_*_EVERY."""
 
     def test_started_at_once_and_then_at_the_interval(self):
         site, out = self.run_with_token(seconds=7, every=3)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-        paths = [p for p, _, _ in site.dispatches]
-        self.assertIn(len(paths), (2, 3), paths)      # t=0, 3, (6)
-        self.assertEqual(set(paths), {"/repos/o/r/actions/workflows/jso-update.yml/dispatches"})
+        jso = self.starts(site, "jso-update.yml")
+        self.assertIn(len(jso), (2, 3), site.dispatches)      # t=0, 3, (6)
         self.assertEqual({a for _, a, _ in site.dispatches}, {"Bearer t0ken"})
         self.assertEqual({json.loads(b)["ref"] for _, _, b in site.dispatches}, {"main"})
-        self.assertIn("jso-update started %d" % len(paths), out.stdout)
+        self.assertIn("jso-update started %d" % len(jso), out.stdout)
         self.assertNotIn("t0ken", out.stdout + out.stderr)
 
     def test_long_interval_starts_once(self):
         site, out = self.run_with_token(seconds=4, every=1800)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-        self.assertEqual(len(site.dispatches), 1)
+        self.assertEqual(len(self.starts(site, "jso-update.yml")), 1)
 
     def test_refused_start_is_a_warning_not_a_failure(self):
         site, out = self.run_with_token(seconds=3, every=1800, code=403)
@@ -162,6 +172,44 @@ class SiteClockStartsJso(ClockRun, unittest.TestCase):
         site, out = self.run_clock({"upkeep": 2, "lastRunAt": None}, seconds=3)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertEqual(site.dispatches, [])
+
+
+@unittest.skipUnless(shutil.which("bash") and shutil.which("curl"), "bash and curl are needed")
+class SiteClockStartsNk(StartsWithToken, unittest.TestCase):
+    """nk-update.yml (the intake of the North Korean launch record) is started from the clock (workflow_dispatch on
+    main), at the start and then every NK_EVERY (an hour unless set)."""
+
+    def test_started_at_once_and_then_at_the_interval(self):
+        site, out = self.run_with_token(seconds=7, NK_EVERY="3")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        nk = self.starts(site, "nk-update.yml")
+        self.assertIn(len(nk), (2, 3), site.dispatches)       # t=0, 3, (6)
+        self.assertEqual({a for a, _ in nk}, {"Bearer t0ken"})
+        self.assertEqual({json.loads(b)["ref"] for _, b in nk}, {"main"})
+        self.assertIn("nk-update started %d" % len(nk), out.stdout)
+        self.assertEqual(len(self.starts(site, "jso-update.yml")), 1)    # the other starts keep their own pace
+        self.assertNotIn("t0ken", out.stdout + out.stderr)
+
+    def test_hourly_unless_set(self):
+        site, out = self.run_with_token(seconds=4)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual(len(self.starts(site, "nk-update.yml")), 1)     # at the start, then an hour later
+        self.assertIn("nk-update started 1", out.stdout)
+        text = (ROOT / "tools/site_clock.sh").read_text(encoding="utf-8")
+        self.assertIn("NK_EVERY=${NK_EVERY:-3600}", text)
+
+    def test_refused_start_is_a_warning_not_a_failure(self):
+        site, out = self.run_with_token(seconds=3, code=403)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)   # the clock goes on (and hands over)
+        self.assertIn("::warning title=site clock::nk-update.yml を起動できなかった（HTTP 403）", out.stdout)
+        self.assertIn("nk-update started 0", out.stdout)
+        self.assertGreaterEqual(site.maintenance, 1)
+
+    def test_without_a_token_it_is_not_started(self):
+        site, out = self.run_clock({"upkeep": 2, "lastRunAt": None}, seconds=3)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual(site.dispatches, [])
+        self.assertIn("nk-update started 0", out.stdout)
 
 
 FAKE_DOCKER = """#!/usr/bin/env bash
@@ -194,7 +242,8 @@ class FakeModel:
         self.tmp.cleanup()
 
     def env(self, site, **extra):
-        env = {k: v for k, v in os.environ.items() if not k.startswith(("UPKEEP_", "PUSH_TOKEN", "JSO_", "GITHUB_", "START_"))}
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith(("UPKEEP_", "PUSH_TOKEN", "JSO_", "NK_", "GITHUB_", "START_"))}
         env.update(DOCKER=str(self.docker), CALLS=str(self.calls), UP_FILE=str(self.up), MODEL_URL=site.url,
                    MODEL_WAIT="3", MODEL_POLL="1", NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
         env.update(extra)
