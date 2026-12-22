@@ -39,7 +39,7 @@
 - 前段の門は `tests.test_nk_*` だけ。この試験に、取り込みで変わる中身への完全一致や、`cns.json` の鍵が表にあることの確かめを書かない。
 - 「nk-update unknown key」の失敗は、公開が済んだ後の知らせ。弾種の鍵は `nk/specs.json`、地点の鍵は `nk/sites.json` と `nksite/geo/sites.json` に足す。次の回で埋まる。
 - 止めるときはリポジトリの変数 `NK_UPDATE` を `off` にする。
-- 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・行が 8 割未満に減った。どれも今の写しは変わらない。
+- 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・欄が変わった・行か値が 8 割未満に減った（防衛省の分は公開済み）、`nk-update unread`＝一覧に見出しの形が読めない発表がある（公開済み。同じく `nk/mod_collect.py`）。どれも今の写しは変わらない。
 
 ## 見積もり（`estimates/`）
 - 艦の群ごとに 1 件、`estimates/items/<id>.json` を第 2 版（`schema: 2`）で書く。欄と判定の規則は `docs/data/estimates/meta.json`。形は `python -m estimates.judge check --base origin/main` が確かめる。

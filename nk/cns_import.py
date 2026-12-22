@@ -30,6 +30,10 @@ SOURCE = {
 }
 
 
+# 元の行に必ずある欄（連番 series は無い行がある）。1 つでも無ければ、元の形が変わったと見る
+SOURCE_FIELDS = ("date", "time", "missile", "facility", "landing", "apogee", "distance", "bearing", "outcome")
+
+
 def _num(v):
     try:
         f = float(v)
@@ -46,6 +50,10 @@ def convert(data_dir: Path, commit: str | None = None, committed: str | None = N
 
     tests = [r for b in load("test.ja.json")["timeBins"] for r in b["data"]]
     missiles = load("missile.ja.json")
+    for i, r in enumerate(tests, start=1):
+        lost = [k for k in SOURCE_FIELDS if k not in r]
+        if lost:
+            raise ValueError(f"元の {i} 行目に欄 {'・'.join(lost)} が無い")
     rows = []
     for r in tests:
         m = re.match(r"(\d{1,2}):(\d{2})\s*\(JST\)", str(r.get("time", "")))
