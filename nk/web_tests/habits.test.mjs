@@ -19,7 +19,7 @@ function L(o = {}) {
 }
 
 test('年の札：全期間・直近 1 年・2022 年〜・2017 年〜。ほかの絞り込みは残す', () => {
-  assert.deepEqual(YEAR_PRESETS.map((p) => p.label), ['全期間', '直近 1 年', '2022 年〜', '2017 年〜']);
+  assert.deepEqual(YEAR_PRESETS.map((p) => p.label), ['全期間', 'この 1 年', '2022 年から', '2017 年から']);
   const today = '2026-12-16';
   const f0 = { ...EMPTY_FILTER, missile: 'kn-25', y0: 2019, y1: 2020 };
   const a = applyYearPreset(f0, 'last1', today);
@@ -39,12 +39,12 @@ test('絞り込みの中身は 1 行の部品に、何も絞っていなけれ�
   assert.deepEqual(filterParts(EMPTY_FILTER, names), []);
   assert.equal(isEmptyFilter(EMPTY_FILTER), true);
   const f = { ...EMPTY_FILTER, y0: 2022, missile: 'kn-25', site: 'hodo', outcome: 'failure', est: false };
-  assert.deepEqual(filterParts(f, names), ['2022 年〜', 'KN-25', '虎島半島', '失敗', '推定の弧を隠す']);
+  assert.deepEqual(filterParts(f, names), ['2022 年〜', 'KN-25', '虎島半島', '失敗', '推定の線を隠す']);
   assert.equal(isEmptyFilter(f), false);
   assert.deepEqual(filterParts({ ...EMPTY_FILTER, y0: 2017, y1: 2017 }), ['2017 年']);
   assert.deepEqual(filterParts({ ...EMPTY_FILTER, y1: 2019 }), ['〜2019 年']);
   assert.deepEqual(filterParts({ ...EMPTY_FILTER, d0: '2025-12-16' }), ['2025-12-16 から']);
-  assert.deepEqual(filterParts({ ...EMPTY_FILTER, missile: '_none' }), ['弾種不明']);
+  assert.deepEqual(filterParts({ ...EMPTY_FILTER, missile: '_none' }), ['種類不明']);
   assert.equal(isEmptyFilter({ ...EMPTY_FILTER, est: false }), false);
 });
 

@@ -5,7 +5,7 @@ import { placeKey, matches, yearOf } from './data.mjs';
 export const NO_CLASS = '_none';
 export const CLASSES = [
   { key: 'SRBM', label: '短距離' }, { key: 'MRBM', label: '準中距離' }, { key: 'IRBM', label: '中距離' }, { key: 'ICBM', label: 'ICBM 級' },
-  { key: 'SLBM', label: '潜水艦発射' }, { key: 'HGV', label: '極超音速滑空体' }, { key: 'SLV', label: '衛星打上げ' }, { key: NO_CLASS, label: '不明' },
+  { key: 'SLBM', label: '潜水艦発射' }, { key: 'HGV', label: '極超音速滑空ミサイル' }, { key: 'SLV', label: '衛星打上げ' }, { key: NO_CLASS, label: '不明' },
 ];
 export const CLASS_LABEL = Object.fromEntries(CLASSES.map((c) => [c.key, c.label]));
 const KNOWN = CLASSES.filter((c) => c.key !== NO_CLASS).map((c) => c.key);

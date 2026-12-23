@@ -34,8 +34,7 @@ test('「見積もり」は画面に無く、「傾向と分析」にそろえ�
 test('出典は閉じた details に入れる', () => {
   assert.match(html, /<footer[^>]*>[\s\S]*<details class="srcbox"><summary>出典<\/summary>[\s\S]*<\/details>\s*<\/footer>/);
   assert.ok(!/<details[^>]*\sopen/.test(html));
-  assert.ok(app.includes('<details class="srcbox"><summary>出典と確度</summary>'));
-  assert.ok(app.includes('<details class="srcbox"><summary>出典</summary>'));
+  assert.equal(app.split('<details class="srcbox"><summary>出典</summary>').length - 1, 2, '発射の札とミサイルの画面');
   // 画像の下には作者と利用条件を出さない
   assert.ok(!/<figcaption>[^`]*license/.test(app));
 });
@@ -189,4 +188,23 @@ test('出来事との突き合わせ：読めなければ節と欄を出さず�
   const t = app.slice(app.indexOf('function signRow'), app.indexOf('const WATCH = ['));
   assert.ok(t.includes('t-before'));
   for (const x of ['反発', '対抗', '牽制', '狙い', 'とみられる', '可能性', 'とは限', '前触れ']) assert.ok(!(t + read('js/signs.mjs')).includes(x), x);
+});
+
+test('地図とミサイルの画面にも、読む人に伝わらない言葉を書かない', () => {
+  const text = [html, app, read('js/data.mjs'), read('js/habits.mjs'), read('js/map.mjs'), read('js/charts.mjs')].join('\n')
+    .replace(/^\s*\/\/.*$/gm, '').replace(/\/\/ .*$/gm, '').replace(/function estWhy[\s\S]*?\n}/, '');
+  for (const w of ['弾種', '諸元', '割れ', '同定', '方位の', '中央値', '断面', '確度', '記載なし', '推定の弧', 'TARGET', '>FILTER', "'A2 '"]) assert.ok(!text.includes(w), w);
+});
+
+test('ミサイルの説明に、作業の控えと専門の略し方を書かない', () => {
+  const doc = JSON.parse(readFileSync(new URL('../specs.json', import.meta.url), 'utf8'));
+  for (const m of [...doc.missiles, ...doc.launchers]) {
+    const t = [m.name_ja, m.notes, m.warhead].filter(Boolean).join(' ');
+    for (const w of ['.json', '鍵', '依頼', '割れ', '合参', '実績', 'コールド', 'ロフテッド', '装輪', '装軌', 'キャニスター', '出典は見つから']) assert.ok(!t.includes(w), `${m.key}: ${w}`);
+  }
+});
+
+test('札の「防衛省の発表では」は、その発に防衛省の発表がある時だけ出す', () => {
+  const c = app.slice(app.indexOf('function renderCard'), app.indexOf('// 断面'));
+  assert.ok(c.includes("(l.sources || []).some((x) => x.org.startsWith(o))") && c.includes('const said = org && '));
 });

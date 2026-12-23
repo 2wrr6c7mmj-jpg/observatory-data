@@ -11,9 +11,9 @@ import {
 // ---- 絞り込みの年の札 ----
 export const YEAR_PRESETS = [
   { key: 'all', label: '全期間' },
-  { key: 'last1', label: '直近 1 年' },
-  { key: 'since2022', label: '2022 年〜', y0: 2022 },
-  { key: 'since2017', label: '2017 年〜', y0: 2017 },
+  { key: 'last1', label: 'この 1 年' },
+  { key: 'since2022', label: '2022 年から', y0: 2022 },
+  { key: 'since2017', label: '2017 年から', y0: 2017 },
 ];
 
 // 札を押したときの絞り込み。年の範囲と日付の始まりを置き換え、ほかは残す
@@ -40,10 +40,10 @@ export function filterParts(f, names = {}) {
     if (f.y0 != null && f.y0 === f.y1) parts.push(`${f.y0} 年`);
     else parts.push(`${f.y0 ?? ''} 年〜${f.y1 != null ? `${f.y1} 年` : ''}`.replace(/^ 年/, ''));
   }
-  if (f.missile) parts.push(f.missile === '_none' ? '弾種不明' : (names.missile?.(f.missile) ?? f.missile));
+  if (f.missile) parts.push(f.missile === '_none' ? '種類不明' : (names.missile?.(f.missile) ?? f.missile));
   if (f.site) parts.push(names.site?.(f.site) ?? f.site);
-  if (f.outcome) parts.push({ success: '成功', failure: '失敗', unknown: '成否の記載なし' }[f.outcome] || f.outcome);
-  if (!f.est) parts.push('推定の弧を隠す');
+  if (f.outcome) parts.push({ success: '成功', failure: '失敗', unknown: '結果は不明' }[f.outcome] || f.outcome);
+  if (!f.est) parts.push('推定の線を隠す');
   return parts;
 }
 

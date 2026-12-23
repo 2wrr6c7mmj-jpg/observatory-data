@@ -5,7 +5,7 @@ export const v = (x) => (x == null ? null : x.v ?? null);
 export const basisOf = (x) => (x == null ? null : x.basis ?? null);
 export const isProv = (x) => basisOf(x) === 'provisional';
 
-export const BASIS_LABEL = { published: '公表', figure: '図から', computed: '計算', provisional: '推定', cns: 'CNS', jcs: '韓国軍' };
+export const BASIS_LABEL = { published: '防衛省', figure: '図から', computed: '計算', provisional: '推定', cns: 'CNS', jcs: '韓国軍' };
 
 // 推定の値を 1 つでも使う発か
 export function usesEstimate(l) {
@@ -34,7 +34,7 @@ export function launchGeom(l) {
 
 export const yearOf = (l) => +String(l.date).slice(0, 4);
 export const outcomeOf = (l) => (l.outcome === 'success' || l.outcome === 'failure' ? l.outcome : 'unknown');
-export const OUTCOME_LABEL = { success: '成功', failure: '失敗', unknown: '記載なし' };
+export const OUTCOME_LABEL = { success: '成功', failure: '失敗', unknown: '不明' };
 
 // 数える時の発射地の鍵。近い地点のまとまり（place）が付いていればそれ、無ければ地点の鍵
 export const placeKey = (l) => l.place ?? l.site?.key ?? null;
@@ -148,11 +148,12 @@ export function siteHabit(L, lat, lon, r = 30) {
 // 落下の欄の文（HTML ではない部品の並び）。推定の落下点で海域の記載が無ければ、そう書く
 export function fallText(impact) {
   const imp = impact || {};
-  const eez = imp.eez === '外' ? 'EEZ 外' : imp.eez === '内' ? 'EEZ 内' : null;
+  const said = /EEZ|排他的経済水域/.test(imp.area_text || '');
+  const eez = !said && (imp.eez === '外' || imp.eez === '内') ? `日本の EEZ（排他的経済水域）の${imp.eez}` : null;
   const parts = [imp.area_text, eez].filter(Boolean);
-  if (parts.length) return { text: parts.join(' ／ '), prov: imp.basis === 'provisional', none: false };
-  if (imp.basis === 'provisional' && imp.lat != null) return { text: '推定の落下点（海域の記載なし）', prov: false, none: false };
-  return { text: '記載なし', prov: false, none: true };
+  if (parts.length) return { text: parts.join('、'), prov: imp.basis === 'provisional', none: false };
+  if (imp.basis === 'provisional' && imp.lat != null) return { text: '不明（地図の位置は推定）', prov: false, none: false };
+  return { text: '不明', prov: false, none: true };
 }
 
 // 数値か {min, max} の諸元の値を、下と上に分ける

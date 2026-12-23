@@ -72,7 +72,7 @@ export function modShotsText(e) {
   if (e.source !== 'mod') return '発表なし';
   const n = e.mod_shots === undefined ? e.shots ?? e.min_shots : e.mod_shots, stated = e.mod_shots === undefined ? e.shots : n;
   if (n != null && (e.shots_text || '').split('・').pop().startsWith('少なくとも')) return `少なくとも ${n} 発`;
-  return stated != null ? `${stated} 発` : e.shots_text || '発数の記載なし';
+  return stated != null ? `${stated} 発` : e.shots_text || '数は不明';
 }
 // 札の高度・飛距離の断り：韓国軍の発表は、何発かの値をまとめて 1 つで出す
 export const sharedText = (e) => (e?.source === 'jcs' && e.shots > 1 ? `${e.shots} 発まとめての値` : '');

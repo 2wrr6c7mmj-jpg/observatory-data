@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DPRK BM LOG — 北朝鮮の弾道ミサイル発射の記録</title>
-<meta name="description" content="北朝鮮の弾道ミサイル・衛星打上げの発射の記録。発射地・弾種・軌道・時刻で見る地図、発射の癖の分析と次の発射の予想、弾種の諸元。">
+<meta name="description" content="北朝鮮の弾道ミサイル・衛星打上げの発射の記録。いつ、どこから、何を撃ったかが分かる地図、発射の傾向の分析と次の発射の予想、ミサイルの性能。">
 <meta name="theme-color" content="#020509">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/nk.css">
@@ -16,7 +16,7 @@
   <nav class="tabs" aria-label="表示の切り替え">
     <a href="#map" data-view="map">地図</a>
     <a href="#trends" data-view="trends">傾向と分析</a>
-    <a href="#specs" data-view="specs">諸元</a>
+    <a href="#specs" data-view="specs">ミサイル</a>
   </nav>
   <div class="counts mono" id="counts"></div>
   <nav class="sisters" aria-label="関連サイト">
@@ -33,7 +33,7 @@
   <div class="fpanel" aria-label="絞り込み">
     <div class="fbar">
       <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">絞り込み</button>
-      <div class="fsum"><span class="head">FILTER</span> <span id="f-sum"></span> <span id="f-count" class="mono"></span></div>
+      <div class="fsum"><span class="head">表示中</span> <span id="f-sum"></span> <span id="f-count" class="mono"></span></div>
       <button type="button" class="f-clear" id="f-clear" hidden>解除</button>
     </div>
     <form class="filters" id="filters" aria-label="絞り込みの条件">
@@ -45,34 +45,34 @@
           <label>年まで<select id="f-y1"></select></label>
         </div>
       </details>
-      <label>弾種<select id="f-missile"></select></label>
+      <label>ミサイル<select id="f-missile"></select></label>
       <label>発射地<select id="f-site"></select></label>
-      <div class="fl">成否</div>
-      <div class="seg" role="group" aria-label="成否" id="f-outcome">
-        <button type="button" data-v="">すべて</button><button type="button" data-v="success">成功</button><button type="button" data-v="failure">失敗</button><button type="button" data-v="unknown">記載なし</button>
+      <div class="fl">結果</div>
+      <div class="seg" role="group" aria-label="結果" id="f-outcome">
+        <button type="button" data-v="">すべて</button><button type="button" data-v="success">成功</button><button type="button" data-v="failure">失敗</button><button type="button" data-v="unknown">不明</button>
       </div>
-      <button type="button" id="f-est" aria-pressed="true" class="dashed est">推定の弧を出す</button>
+      <button type="button" id="f-est" aria-pressed="true" class="dashed est">推定の線も表示</button>
       <button type="button" id="f-go" class="f-go">地図を見る</button>
     </form>
   </div>
   <aside class="left" aria-label="発射の一覧">
     <div class="recent">
-      <div class="head">RECENT // 発射の一覧</div>
+      <div class="head">発射の一覧</div>
       <ol id="recent"></ol>
     </div>
   </aside>
 
   <div class="stage">
-    <canvas id="map" tabindex="0" aria-label="斜めに倒した東アジアの地図に、発射ごとの弾道の弧を重ねた図。ドラッグで移動、右ドラッグか Shift＋ドラッグで回転と傾き、ホイールか 2 本指で拡大縮小。弧を押すとその発を選ぶ"></canvas>
+    <canvas id="map" tabindex="0" aria-label="東アジアの地図に、ミサイルが飛んだ道すじを線で描いた図。ドラッグで移動、右ドラッグか Shift＋ドラッグで回転と傾き、ホイールか 2 本指で拡大縮小。線を押すと、その発射を選ぶ"></canvas>
     <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
-    <div class="theater">THEATER // SEA OF JAPAN</div>
+    <div class="theater">日本海とその周辺</div>
     <div class="legend" id="legend">
-      <div><span class="sw solid"></span>公表値・CNS の弾道</div>
-      <div><span class="sw dash"></span>推定を含む弾道</div>
-      <div><span class="sw tri">△</span>ミサイル運用基地</div>
-      <div><span class="sw grad"></span>落下の密度（向きは飛来の方位）</div>
-      <div><span class="sw sq">■</span>発射地（5 発以上）</div>
-      <div class="note">高さは対数で縮めて描く</div>
+      <div><span class="sw solid"></span>発表や記録にある飛び方</div>
+      <div><span class="sw dash"></span>推定が入った飛び方</div>
+      <div><span class="sw tri">△</span>ミサイル基地</div>
+      <div><span class="sw grad"></span>多く落ちた海域（線は飛んできた向き）</div>
+      <div><span class="sw sq">■</span>発射地（5発以上）</div>
+      <div class="note">高く飛んだものほど、高さを縮めて描いている</div>
     </div>
     <div class="ctrl" role="group" aria-label="地図の操作">
       <button type="button" id="m-tilt" aria-label="傾きを変える">3D</button>
@@ -87,26 +87,26 @@
   <aside class="card" id="card" aria-label="選んだ発射" aria-live="polite"></aside>
 
   <div class="timeline">
-    <div class="tl-head"><span class="head">TIMELINE // 年ごとの発射数</span><span id="tl-note" class="muted"></span></div>
+    <div class="tl-head"><span class="head">年ごとの発射数</span><span id="tl-note" class="muted"></span></div>
     <div class="bars" id="bars"></div>
   </div>
 </section>
 
 <section class="view v-trends" id="v-trends" hidden aria-label="傾向と分析"></section>
-<section class="view v-specs" id="v-specs" hidden aria-label="諸元"></section>
+<section class="view v-specs" id="v-specs" hidden aria-label="ミサイルの性能"></section>
 </main>
 
 <footer class="credits" id="credits">
-  <p class="tz">日時はすべて日本時間。「推定」と記した値は、同じ弾種の実績などから置いた値。</p>
+  <p class="tz">日時はすべて日本時間。「推定」は、同じミサイルの過去の発射などから見積もった値。「CNS」は、北朝鮮の発射を記録している米国の研究機関。「不明」は、発表にも記録にも書かれていないもの。</p>
   <details class="srcbox"><summary>出典</summary>
-  <p><a href="https://www.mod.go.jp/j/surround/northKorea/index.html" rel="noopener">防衛省・内閣官房「北朝鮮のミサイル等関連情報」</a>（2020 年以降の発表）。
-  <a href="https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/" rel="noopener">CNS North Korea Missile Test Database</a>（James Martin Center for Nonproliferation Studies が Nuclear Threat Initiative のために作成。防衛省の発表に無い回と値を補う）。
-  韓国軍だけが発表した発射は、報道が伝えた韓国軍合同参謀本部の発表による（記事は各発射の「出典と確度」に示す）。
-  地名・日本時間の整理は <a href="https://github.com/nagix/nk-missile-tests" rel="noopener">nk-missile-tests</a>（Apache License 2.0）による。
-  ミサイル運用基地と試験場の画像の報告は <a href="https://beyondparallel.csis.org/" rel="noopener">CSIS Beyond Parallel</a>。諸元は防衛省・CSIS Missile Threat・Wikipedia ほか、各弾種に出典を示す。
-  弾種と区分は、防衛省の表 <a href="https://www.mod.go.jp/j/surround/pdf/dprk_bm_a.pdf" rel="noopener">「北朝鮮による核実験・弾道ミサイル等発射事案」</a>（2019 年以降）を先に採り、無い発は CNS で補う。
+  <p><a href="https://www.mod.go.jp/j/surround/northKorea/index.html" rel="noopener">防衛省・内閣官房「北朝鮮のミサイル等関連情報」</a>（2020年以降の発表）。
+  <a href="https://www.nti.org/analysis/articles/cns-north-korea-missile-test-database/" rel="noopener">CNS North Korea Missile Test Database</a>（米国の James Martin Center for Nonproliferation Studies が Nuclear Threat Initiative のために作成。防衛省の発表にない発射や数字は、この記録で補った）。
+  韓国軍だけが発表した発射は、韓国軍の発表を伝えた報道による（記事は各発射の「出典」に載せた）。
+  地名と日本時間は <a href="https://github.com/nagix/nk-missile-tests" rel="noopener">nk-missile-tests</a>（Apache License 2.0）による。
+  ミサイル基地と、試験場の衛星画像の報告は <a href="https://beyondparallel.csis.org/" rel="noopener">CSIS Beyond Parallel</a>。性能は防衛省・CSIS Missile Threat・Wikipedia など。ミサイルごとに出典を載せた。
+  ミサイルの種類は、防衛省の表 <a href="https://www.mod.go.jp/j/surround/pdf/dprk_bm_a.pdf" rel="noopener">「北朝鮮による核実験・弾道ミサイル等発射事案」</a>（2019年以降）による。表にないものは CNS の記録で補った。
   日の出・日没は、発射地の座標と日付からの計算値。</p>
-  <p>参考画像は Wikimedia Commons ほか。作者と利用条件は諸元の画面の「出典」に示す。CC BY-SA の画像は縮めたものを同じ利用条件で配る。
+  <p>画像は Wikimedia Commons など。作者とライセンスは「ミサイル」の画面の「出典」に載せた。CC BY-SA の画像は、縮小したものを同じライセンスで公開している。
   地図の陸地は <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>（パブリックドメイン）を <a href="https://github.com/topojson/world-atlas" rel="noopener">world-atlas</a>（ISC ライセンス）から切り出したもの。</p>
   </details>
 </footer>

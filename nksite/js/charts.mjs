@@ -96,5 +96,5 @@ export function profile(sel, others = []) {
   s += `<text x="${x1}" y="${y0 + 14}" fill="#8fb3b9" font-size="10" ${MONO} text-anchor="end">${R.toLocaleString('ja-JP')} km</text><text x="${x0 + 4}" y="${y1 + 4}" fill="#8fb3b9" font-size="10">高度 km</text>`;
   for (const o of others) s += `<path d="${curve(o)}" fill="none" stroke="${PINK}" stroke-opacity="0.3"${o.estimated ? ' stroke-dasharray="3 3"' : ''}/>`;
   if (sel) s += `<path d="${curve(sel)}" fill="none" stroke="${WHITE}" stroke-width="1.8"${sel.estimated ? ' stroke-dasharray="5 4"' : ''} filter="url(#pf-g)"/>`;
-  return svg(W, H + 8, '高度と距離の断面', s, glow('pf-g', 1.6));
+  return svg(W, H + 8, '飛んだ高さと距離の図', s, glow('pf-g', 1.6));
 }
