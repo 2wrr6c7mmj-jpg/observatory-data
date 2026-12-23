@@ -5,7 +5,7 @@ export const v = (x) => (x == null ? null : x.v ?? null);
 export const basisOf = (x) => (x == null ? null : x.basis ?? null);
 export const isProv = (x) => basisOf(x) === 'provisional';
 
-export const BASIS_LABEL = { published: '公表', figure: '図から', computed: '計算', provisional: '推定', cns: 'CNS' };
+export const BASIS_LABEL = { published: '公表', figure: '図から', computed: '計算', provisional: '推定', cns: 'CNS', jcs: '韓国軍' };
 
 // 推定の値を 1 つでも使う発か
 export function usesEstimate(l) {

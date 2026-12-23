@@ -17,7 +17,7 @@ import { DAYPART_LABEL } from './rhythm.mjs';
 import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 const NOW = `この ${NOW_MONTHS / 12} 年`, PREV = `その前の ${PREV_MONTHS / 12} 年`;
 import { nextRow, whenRow, whereRow, whatRow, salvoRow, eventsRow } from './summary.mjs';
-import { tight, fewLine, compareLine, monthLine, partText, bundleText, typesLine, modShotsText } from './findings.mjs';
+import { tight, fewLine, compareLine, monthLine, partText, bundleText, typesLine, modShotsText, shotsText } from './findings.mjs';
 import { CLASSES, CLASS_LABEL, NO_CLASS, classOf, placeIndex, resolvePlace, withPlaces, GONE_MIN, BIG_SALVO, TYPES_FROM, PROPELLANTS, NEW_FROM } from './where.mjs';
 import {
   readSigns, periodLabel, ratioText, verdictText, windowText, signLine, movedSeries, totalsText, countText, detailRows, detailText, eventsOf, eventsBefore, spanText, missingLine, isImagery, imageryLine, eventLabel, imageryUntil, IMAGERY_KIND, CARD_BEFORE,
@@ -200,7 +200,7 @@ function renderMap() {
   const ev = recentEvents(F);
   $('recent').innerHTML = ev.length ? ev.map((e) => {
     const l0 = e.launches[0], cur = sel && sel.event === e.event;
-    const evn = S.evById[e.event], n = evn?.shots ?? (evn?.min_shots != null ? `${evn.min_shots}+` : e.launches.length);
+    const evn = S.evById[e.event], n = evn?.shots ?? (evn?.shots_text?.startsWith('数発') ? '数' : evn?.min_shots != null ? `${evn.min_shots}+` : e.launches.length);
     return `<li><button type="button" data-id="${esc(l0.id)}" aria-current="${cur}"><span class="d">${esc(e.date)}</span><span class="s">${esc(siteName(l0))}</span><span class="n">${esc(n)}発</span></button></li>`;
   }).join('') : '<li class="empty">当てはまる発射はありません</li>';
   $('recent').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (b) select(S.byId[b.dataset.id], 'list'); };
@@ -229,7 +229,7 @@ function renderCard(l) {
   if (!l) { el.innerHTML = '<p class="muted">発射を選んでください</p>'; return; }
   const ev = S.evById[l.event], sibs = ev ? ev.launches : [l.id], idx = sibs.indexOf(l.id);
   const t = v(l.time_jst), g = launchGeom(l);
-  const shots = ev ? (ev.shots != null ? `${ev.shots} 発` : (ev.shots_text || (ev.min_shots != null ? `${ev.min_shots} 発以上` : '—'))) : '—';
+  const shots = ev ? shotsText(ev) : '—';
   const brg = v(l.bearing_deg);
   const orbit = l.irregular === true ? '変則軌道' : l.irregular === false ? '通常の軌道' : '<span class="muted">記載なし</span>';
   const ft = fallText(l.impact);
@@ -241,7 +241,7 @@ function renderCard(l) {
   const mk = l.missile?.key;
   const idb = l.missile?.id_basis ? ID_BASIS[l.missile.id_basis] || '' : '';
   const mc = l.missile || {};
-  const classLine1 = !mk && mc.class ? `区分は${mc.class_basis === 'official' ? '防衛省の表' : 'CNS'}による` : null;
+  const classLine1 = !mk && mc.class ? `区分は${{ official: '防衛省の表', jcs: '韓国軍の発表' }[mc.class_basis] || 'CNS'}による` : null;
   const kindLine = [l.kind_text ? `発表の表記：${l.kind_text}${l.kind_certain === false ? '（可能性）' : ''}` : null, mc.text ? `防衛省の弾種の表：${mc.text}` : null, idb ? `弾種は${idb}` : classLine1].filter(Boolean).join(' ／ ');
   // 断面
   const others = mk ? S.L.filter((x) => x.missile?.key === mk && x.id !== l.id).map(launchGeom).filter(Boolean) : [];

@@ -214,7 +214,7 @@ export const YEARS_FROM = 2012;
 export function trendsData(L, E, f, today = todayJst(), missiles = {}) {
   const F = L.filter((l) => matches(l, f));
   const EV = eventsFor(E, L, f);
-  const ES = statedShots(EV, L);
+  const ES = statedShots(EV);
   // 日の出からの差は回の 1 発目で数える。今の分は「今」の窓の始まりの日から
   const first = firstShots(F), offs = offsets(F);
   const win = periodWindows(today), nowFrom = win.now.from, thisYear = +today.slice(0, 4);

@@ -39,7 +39,7 @@
    "shots": null,
    "min_shots": 2,
    "shots_text": "数発",
-   "kind_text": "短距離弾道ミサイルと推定",
+   "kind_text": "短距離弾道ミサイル",
    "kind_certain": false,
    "class": "SRBM",
    "apogee_km": null,
