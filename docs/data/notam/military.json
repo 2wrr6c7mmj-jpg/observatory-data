@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22T23:58:22Z",
+ "generated_utc": "2026-12-23T00:31:13Z",
  "snapshot": "snapshot-4934ae605b0c1ab4.json",
  "items": [
   {
@@ -47450,6 +47450,84 @@
    "launch": null
   },
   {
+   "key": "aviation:U3353/26",
+   "id": "U3353/26",
+   "dataset": "aviation",
+   "type": "航空",
+   "issuer": {
+    "code": "RCKU",
+    "name": null,
+    "country": "TW"
+   },
+   "q_code": "QWULW",
+   "category": "exercise",
+   "categories": [
+    "exercise"
+   ],
+   "basis": [
+    {
+     "by": "keyword",
+     "category": "exercise",
+     "rule": "exercise",
+     "matched": "MIL TRAINING"
+    }
+   ],
+   "valid": {
+    "start_utc": "2027-01-22T00:00:00Z",
+    "end_utc": "2027-02-10T09:00:00Z",
+    "permanent": false,
+    "status": "upcoming",
+    "basis": "item",
+    "schedule": "0000-0900"
+   },
+   "area": {
+    "basis": "shape",
+    "shapes": [
+     {
+      "kind": "polygon",
+      "points": [
+       [
+        23.4525,
+        120.3081
+       ],
+       [
+        23.4692,
+        120.4997
+       ],
+       [
+        23.3544,
+        120.5003
+       ],
+       [
+        23.3567,
+        120.3053
+       ],
+       [
+        23.4525,
+        120.3081
+       ]
+      ]
+     }
+    ]
+   },
+   "original": {
+    "text": "U3353/26 NOTAMN\r\nQ) RCAA/QWULW/IV/BO/AW/000/015/2325N12024E007\r\nA) RCKU\r\nB) 2701220000 C) 2702100900\r\nD) 0000-0900\r\nE) UNMANNED ACFT WILL BE RELEASED:\r\n1.CASE NR:AB261201001801\r\n2.LCA:HOUBI DISTRICT, TAINAN CITY\r\n3.THE AREA OVERLAPS PART OF AREA TWO MIL TRAINING AREA (WEST),\r\n  PART OF VFR CORRIDOR C13 AND C35, ACFT ARE CTN ADZ.\r\n4.COOR TEL:06-2029595, 0933-887754, 0905-527317\r\n5.AREA AS FLW:\r\n232709N 1201829E\r\n232809N 1202959E\r\n232116N 1203001E\r\n232124N 1201819E\r\n232709N 1201829E\r\nF) SFC G) 1500FT AMSL"
+   },
+   "source": {
+    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
+    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+    "via": "NOTAM Watch",
+    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
+   },
+   "notam_watch": {
+    "url": "https://notam-watch.pages.dev/",
+    "dataset": "aviation",
+    "id": "U3353/26",
+    "snapshot": "snapshot-4934ae605b0c1ab4.json"
+   },
+   "launch": null
+  },
+  {
    "key": "aviation:P6022/26",
    "id": "P6022/26",
    "dataset": "aviation",
@@ -54723,7 +54801,7 @@
     "start_utc": "2026-12-23T00:00:00Z",
     "end_utc": "2026-12-23T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000/0115 0230/0400 0500/0630"
    },
@@ -54809,7 +54887,7 @@
     "start_utc": "2026-12-23T00:00:00Z",
     "end_utc": "2026-12-23T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000/0115 0230/0400 0500/0630"
    },
@@ -54887,7 +54965,7 @@
     "start_utc": "2026-12-23T00:00:00Z",
     "end_utc": "2026-12-23T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000/0115 0230/0400 0500/0630"
    },
@@ -54965,7 +55043,7 @@
     "start_utc": "2026-12-23T00:00:00Z",
     "end_utc": "2026-12-23T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0000/0115 0230/0400 0500/0630"
    },
@@ -76401,88 +76479,6 @@
    "launch": null
   },
   {
-   "key": "aviation:Y1034/26",
-   "id": "Y1034/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-17T00:00:00Z",
-    "end_utc": "2026-12-22T23:59:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        49.1781,
-        142.0831
-       ],
-       [
-        49.1731,
-        142.0672
-       ],
-       [
-        49.1594,
-        142.0217
-       ],
-       [
-        48.9242,
-        142.1414
-       ],
-       [
-        48.9433,
-        142.2142
-       ],
-       [
-        49.1781,
-        142.0831
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "Y1034/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/010/4903N14207E008\r\nA)UHHH B)2612170000 C)2612222359\r\nE)AIRSPACE CLSD WI AREA:\r\n491041N1420459E-491023N1420402E-490934N1420118E-485527N1420829E-\r\n485636N1421251E-491041N1420459E.\r\nF)SFC  G)100M AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y1034/26",
-    "snapshot": "snapshot-4934ae605b0c1ab4.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3780/26",
    "id": "D3780/26",
    "dataset": "aviation",
@@ -76982,128 +76978,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "Y1303/26",
-    "snapshot": "snapshot-4934ae605b0c1ab4.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:Y1465/26",
-   "id": "Y1465/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-19T00:00:00Z",
-    "end_utc": "2026-12-22T23:59:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        48.1967,
-        135.0331
-       ],
-       [
-        48.4158,
-        135.0369
-       ],
-       [
-        48.4806,
-        134.9556
-       ],
-       [
-        48.5475,
-        134.9489
-       ],
-       [
-        48.5994,
-        134.9678
-       ],
-       [
-        48.6314,
-        135.0689
-       ],
-       [
-        48.6119,
-        135.3617
-       ],
-       [
-        48.5664,
-        135.4164
-       ],
-       [
-        48.5217,
-        135.3942
-       ],
-       [
-        48.4986,
-        135.3428
-       ],
-       [
-        48.4039,
-        135.3144
-       ],
-       [
-        48.3094,
-        135.2764
-       ],
-       [
-        48.2878,
-        135.1833
-       ],
-       [
-        48.2167,
-        135.1653
-       ],
-       [
-        48.1689,
-        135.0739
-       ],
-       [
-        48.1967,
-        135.0331
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "Y1465/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/070/4823N13513E016\r\nA)UHHH B)2612190000 C)2612222359\r\nE)AIRSPACE CLSD WI AREA:\r\n481148N1350159E-482457N1350213E-482850N1345720E-483251N1345656E-\r\n483558N1345804E-483753N1350408E-483643N1352142E-483359N1352459E-\r\n483118N1352339E-482955N1352034E-482414N1351852E-481834N1351635E-\r\n481716N1351100E-481300N1350955E-481008N1350426E-481148N1350159E\r\nF)GND  G)2000M AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y1465/26",
     "snapshot": "snapshot-4934ae605b0c1ab4.json"
    },
    "launch": null
@@ -87920,7 +87794,7 @@
     "start_utc": "2026-12-23T00:00:00Z",
     "end_utc": "2026-12-28T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -88002,7 +87876,7 @@
     "start_utc": "2026-12-23T00:00:00Z",
     "end_utc": "2026-12-26T23:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
@@ -88124,7 +87998,7 @@
     "start_utc": "2026-12-23T00:00:00Z",
     "end_utc": "2026-12-25T06:30:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DAILY 0000-0630"
    },

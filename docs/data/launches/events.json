@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22T23:58:23Z",
+ "generated_utc": "2026-12-23T00:31:15Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1595,6 +1595,22 @@
    "country": "CN"
   },
   {
+   "window_start_utc": "2026-12-23T12:00Z",
+   "window_end_utc": "2026-12-23T12:20Z",
+   "areas": [
+    [
+     41.546,
+     86.373
+    ]
+   ],
+   "notices": [
+    "aviation:A6674/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-12-24T14:00Z",
    "window_end_utc": "2026-12-24T15:00Z",
    "areas": [
@@ -2306,9 +2322,9 @@
    "country": "CHN",
    "lat": 28.247059,
    "lon": 102.029008,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/?format=json",
    "slug": "long-march-2c-unknown-payload",
-   "event_index": 60
+   "event_index": 61
   },
   {
    "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
@@ -2324,9 +2340,9 @@
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
    "slug": "long-march-4b-unknown-payload",
-   "event_index": 61
+   "event_index": 62
   },
   {
    "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
@@ -2344,7 +2360,7 @@
    "lon": 121.198361,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
    "slug": "smart-dragon-3-geely-constellation-group-07",
-   "event_index": 62
+   "event_index": 63
   },
   {
    "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
@@ -2362,7 +2378,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 63
+   "event_index": 64
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -2470,7 +2486,7 @@
    "lon": 100.217289,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/dc570565-4dcf-4ab9-8174-bf88efef477f/",
    "slug": "long-march-12a-flight-2",
-   "event_index": 64
+   "event_index": 65
   },
   {
    "ll2_id": "21561fba-dc41-41b3-9d18-e13339fc3396",
