@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23T03:44:04Z",
+ "generated_utc": "2026-12-23T05:41:27Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1579,22 +1579,6 @@
    "country": null
   },
   {
-   "window_start_utc": "2026-12-23T05:50Z",
-   "window_end_utc": "2026-12-23T08:30Z",
-   "areas": [
-    [
-     37.893,
-     94.379
-    ]
-   ],
-   "notices": [
-    "aviation:A6669/26"
-   ],
-   "method": "none",
-   "site": null,
-   "country": "CN"
-  },
-  {
    "window_start_utc": "2026-12-23T12:00Z",
    "window_end_utc": "2026-12-23T12:20Z",
    "areas": [
@@ -1605,6 +1589,23 @@
    ],
    "notices": [
     "aviation:A6674/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
+   "window_start_utc": "2026-12-24T08:20Z",
+   "window_end_utc": "2026-12-24T11:00Z",
+   "areas": [
+    [
+     37.893,
+     94.379
+    ]
+   ],
+   "notices": [
+    "aviation:A6679/26",
+    "aviation:A6678/26"
    ],
    "method": "none",
    "site": null,
@@ -1689,15 +1690,20 @@
   },
   {
    "window_start_utc": "2026-12-27T00:41Z",
-   "window_end_utc": "2026-12-27T01:02Z",
+   "window_end_utc": "2026-12-27T01:17Z",
    "areas": [
     [
      36.017,
      121.813
+    ],
+    [
+     26.875,
+     132.204
     ]
    ],
    "notices": [
-    "aviation:A6660/26"
+    "aviation:A6660/26",
+    "aviation:P6508/26"
    ],
    "method": "schedule",
    "site": "海陽（海上発射）",
@@ -1706,6 +1712,8 @@
     36.631333,
     121.198361
    ],
+   "azimuth_deg": 133.2,
+   "inclination_deg": 54.2,
    "recorded_launches": [
     {
      "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
@@ -1748,39 +1756,6 @@
      "rocket": "Long March 12",
      "orbit": "LEO",
      "pad": "Commercial LC-2"
-    }
-   ]
-  },
-  {
-   "window_start_utc": "2026-12-31T00:00Z",
-   "window_end_utc": "2026-12-31T04:00Z",
-   "areas": [
-    [
-     26.875,
-     132.204
-    ]
-   ],
-   "notices": [
-    "aviation:P6410/26"
-   ],
-   "method": "schedule",
-   "site": "酒泉",
-   "country": "CN",
-   "site_latlon": [
-    40.891596,
-    100.217289
-   ],
-   "azimuth_deg": 108.0,
-   "inclination_deg": 44.0,
-   "recorded_launches": [
-    {
-     "ll2_id": "dc570565-4dcf-4ab9-8174-bf88efef477f",
-     "name": "Long March 12A | Flight 2",
-     "status": "TBD",
-     "net_utc": "2026-12-31T00:00:00Z",
-     "rocket": "Long March 12A",
-     "orbit": "LEO",
-     "pad": "Long March 12 series Pad"
     }
    ]
   }
@@ -2486,7 +2461,7 @@
    "lon": 100.217289,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/dc570565-4dcf-4ab9-8174-bf88efef477f/",
    "slug": "long-march-12a-flight-2",
-   "event_index": 65
+   "event_index": null
   },
   {
    "ll2_id": "21561fba-dc41-41b3-9d18-e13339fc3396",
