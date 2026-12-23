@@ -8,6 +8,7 @@ results from the public data (idempotent) and writes docs/data/estimates/ for th
   summary.json     hit rate (hit / (hit + miss); void is not counted), by nation and check type
   tracks.json      ship groups with a passage in the last TRACK_DAYS days, with the same history (estimates/history.py)
   meta.json        definitions and scoring rules
+  weekly.json      the newest weekly assessment of all groups (estimates/weekly, estimates/v2.py)
   status.json      run time, counts, items skipped as invalid
 
 Check types (item["check"]):
@@ -734,6 +735,10 @@ def run(today: dt.date | None = None, out: Path = OUT, now: str | None = None) -
                        "第 2 版（schema 2）の見積もりは、判定条件のある行動ごとに <id>#<行動の key> の項目を持つ",
                "entries": ledger}, indent=1)
     from estimates import v2
+    week, week_bad = v2.load_weekly()
+    for b in week_bad:
+        print(f"::warning title=estimates::weekly/{b['file']} skipped: {'; '.join(b['errors'])[:600]}")
+    write(out / "weekly.json", {"generated_utc": now, "item": week})
     status = {"generated_utc": now, "today_jst": today.isoformat(), "items": len(items),
               "v2_items": sum(1 for i in items if v2.is_v2(i)),
               "by_status": dict(collections.Counter(r["result"]["status"] for r in scored)),
@@ -846,7 +851,9 @@ def ledger_fix_errors(base_text: str | None, now_fixes: list[dict], ledger: dict
 
 def check(base: str | None, commit: str | None = None) -> list[str]:
     items, bad = load_items()
+    from estimates import v2
     err = [f"{b['file']}: {'; '.join(b['errors'])}" for b in bad]
+    err += [f"weekly/{b['file']}: {'; '.join(b['errors'])}" for b in v2.load_weekly()[1]]
     rel = ITEMS.relative_to(ROOT).as_posix()
     on_base: dict[str, str] = {}
     if base:
@@ -882,7 +889,6 @@ def check(base: str | None, commit: str | None = None) -> list[str]:
         else:
             committed = (_git("log", "--diff-filter=A", "--format=%cI", "-1", "--", f"{rel}/{name}") or "").strip() or None
         err += [f"{name}: {e}" for e in created_errors(i, committed)]
-        from estimates import v2
         for u in ([u for _, u in v2.coa_items(i)] if v2.is_v2(i) else [i]):
             for w in soon_warnings(u, dt.datetime.now(JST).date()):
                 print(f"::warning title=estimates::{w}")
