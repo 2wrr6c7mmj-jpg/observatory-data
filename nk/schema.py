@@ -19,13 +19,13 @@ import re
 from urllib.parse import urlsplit
 
 # 値の出どころ
-BASIS = ("published", "figure", "computed", "provisional", "cns")
+BASIS = ("published", "figure", "computed", "provisional", "cns", "jcs")
 # 弾種の同定の出どころ
 ID_BASIS = ("official", "dprk", "hq", "cns")
 
-# 弾種の区分と、その出どころ（official＝防衛省の弾種の表、cns＝CNS の同定した弾種の区分）
+# 弾種の区分と、その出どころ（official＝防衛省の弾種の表、cns＝CNS の同定した弾種の区分、jcs＝韓国軍の発表）
 CLASSES = ("SRBM", "MRBM", "IRBM", "ICBM", "SLBM", "HGV", "SLV")
-CLASS_BASIS = ("official", "cns")
+CLASS_BASIS = ("official", "cns", "jcs")
 
 KINDS = ("ballistic", "slv")
 EEZ = ("内", "外", "不明", None)
@@ -38,7 +38,7 @@ LAUNCH_FIELDS = (
     "irregular", "outcome", "sources",
 )
 EVENT_FIELDS = (
-    "id", "date", "shots", "min_shots", "shots_text", "cns_shots", "launches", "editions",
+    "id", "date", "shots", "min_shots", "mod_shots", "shots_text", "cns_shots", "launches", "editions",
 )
 # 入れ子の欄。sources・editions は並びの 1 件ごとの欄
 NESTED_FIELDS = {
@@ -336,6 +336,9 @@ def validate_event(ev: dict) -> list[str]:
     cns_shots = ev.get("cns_shots")
     if cns_shots is not None and not (_is_int(cns_shots) and cns_shots >= 1):
         errs.append(f"cns_shots：1 以上の整数か null（{cns_shots!r}）")
+    mod_shots = ev.get("mod_shots")
+    if mod_shots is not None and not (_is_int(mod_shots) and mod_shots >= 1):
+        errs.append(f"mod_shots：1 以上の整数か null（{mod_shots!r}）")
     if "shots" in ev and shots is None:
         # 発数が数字でない発表（「複数発」など）
         if "min_shots" in ev and min_shots is None:

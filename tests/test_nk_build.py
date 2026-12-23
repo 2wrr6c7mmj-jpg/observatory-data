@@ -317,9 +317,41 @@ class TestRowsAndShots(unittest.TestCase):
     def test_at_least_n_does_not_pick_from_more_cns_rows(self):
         """発表が「少なくとも」で、残りの CNS の発が足りない数より多い時は、どれかを選んで足さない。"""
         said = release(NEWS + "2022/11/02b.html", "令和４年１１月２日", "北朝鮮は、本日８時５１分頃、少なくとも２発の弾道ミサイルを発射しました。")
-        cs = [cns("2022-11-02", t, series=i) for i, t in enumerate(("06:51", "06:51", "08:51"), start=1)]
+        cs = [cns("2022-11-02", t, series=i) for i, t in enumerate(("08:40", "08:51", "08:51"), start=1)]
         self.assertEqual(len(self.build([said], cs)["launches"]), 1)
         self.assertEqual(len(self.build([said], cs[1:])["launches"]), 2)          # 数がちょうどなら足す
+
+    def apart(self, count, times=("08:21", "08:22", "06:51", "08:51"), shots=None, types=None):
+        said = release(NEWS + "2022/11/02b.html", "令和４年１１月２日", f"北朝鮮は、本日８時５１分頃、{count}の弾道ミサイルを発射しました。")
+        cs = [cns("2022-11-02", t, series=i) for i, t in enumerate(times, start=1)]
+        out = B.build([said], cs, B.load_sites(), types=types, shots=shots)
+        for e in out["events"]:
+            self.assertEqual(validate_event({k: v for k, v in e.items() if k != "source"}), [])
+        return out["events"][0], out["launches"]
+
+    def test_lower_bound_keeps_salvos_at_another_time(self):
+        """下限しか分からない回は、時刻が 30 分以上違う CNS の発を残す（29 分は残さない）。防衛省の数は mod_shots に残る。"""
+        for count, stated, shots_min in (("少なくとも１発", 1, 3), ("複数発", None, 3)):
+            e, rows = self.apart(count)
+            self.assertEqual([r["time_jst"]["v"] for r in rows], ["06:51", "08:21", "08:51"], count)
+            self.assertEqual((e["shots"], e["min_shots"], e["mod_shots"]), (None, shots_min, stated))
+            self.assertEqual([[s["org"][:3] for s in r["sources"]] for r in rows], [["CNS"], ["CNS"], ["防衛省"]])
+
+    def test_stated_number_is_not_changed(self):
+        e, rows = self.apart("１発")
+        self.assertEqual((e["shots"], e["mod_shots"], len(rows)), (1, 1, 1))
+        e, rows = self.apart("少なくとも１発", shots={"2022-11-02": 1})             # 防衛省の表が 1 発と言い切った回
+        self.assertEqual((e["shots"], e["mod_shots"], len(rows)), (1, 1, 1))
+
+    def test_hour_wording_is_not_paired_with_another_salvo(self):
+        """「16時台」の発に、朝の斉射の発射地を入れない。"""
+        said = release(NEWS + "2022/11/02e.html", "令和４年１１月２日", "北朝鮮は、本日１６時台、少なくとも１発の弾道ミサイルを発射しました。最高高度約５０ｋｍ程度で飛翔しました。")
+        rows = B.build([said], [cns("2022-11-02", "06:51")], B.load_sites())["launches"]
+        self.assertEqual([(r["time_jst"]["v"], r["time_text"], r["site"]["key"]) for r in rows], [("06:51", None, "sohae"), (None, "16時台", None)])
+
+    def test_type_of_the_day_is_for_the_rows_of_the_ministry(self):
+        t = {"date": "2022-11-02", "time": None, "text": "短距離弾道ミサイル", "class": "SRBM", "key": None}
+        self.assertEqual([r["missile"]["text"] for r in self.apart("複数発", types=[t])[1]], [None, None, "短距離弾道ミサイル"])
 
     def test_certain_wording_wins_over_a_flash_listed_later(self):
         a = release(NEWS + "2026/04/19b.html", "令和８年４月１９日", "北朝鮮は、本日、複数の弾道ミサイルを発射しました。")
@@ -531,7 +563,7 @@ class TestPublished(unittest.TestCase):
             self.assertEqual(validate_launch(r), [], r["id"])
             self.assertIn(r["event"], ids)
         for e in events:
-            self.assertIn(e["source"], ("mod", "cns"))
+            self.assertIn(e["source"], ("mod", "cns", "jcs"))
             self.assertEqual(validate_event({k: v for k, v in e.items() if k != "source"}), [], e["id"])
             if e["source"] == "cns":
                 self.assertEqual(e["cns_shots"], e["shots"], e["id"])

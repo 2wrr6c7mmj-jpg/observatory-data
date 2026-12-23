@@ -299,7 +299,7 @@ def merge_editions(parsed: list[dict]) -> list[dict]:
             if ed["shots_text"] and ed["shots_text"] not in texts:
                 texts.append(ed["shots_text"])
         events.append({
-            "id": eid, "date": day, "shots": shots, "min_shots": min_shots,
+            "id": eid, "date": day, "shots": shots, "min_shots": min_shots, "mod_shots": shots,
             "shots_text": "・".join(texts) or None,
             "cns_shots": None,      # CNS の記録と組んだ後に nk.build が入れる
             "launches": [r["id"] for r in rows],
