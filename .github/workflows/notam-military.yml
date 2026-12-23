@@ -38,6 +38,7 @@ jobs:
         run: node notam/military.mjs docs/data/notam
       # 2 時間ごとの回のうち、保存した記録が 5.5 時間より古い回だけ取る（1 回 2 リクエスト、1 日 4 回）。取れなければ警告を出し、前の記録のまま続ける
       - name: Launch Library 2 records (every 6 hours)
+        continue-on-error: true
         run: python -m collectors.ll2 --max-age-hours 5.5
       - name: Launch notices, events and zones
         run: |

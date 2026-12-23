@@ -141,18 +141,17 @@ def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
 D_TEXT = re.compile(r"\bD\)([\s\S]*?)\bE\)")
 D_DATED = re.compile(r"\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:\(NEXT DAY\)\s*)?ON\s+"
                      r"((?:[A-Z]{3}\s+)?\d{1,2}(?!\d)(?:\s*(?:,|AND|-)\s*(?:[A-Z]{3}\s+)?\d{1,2}(?!\d))*)")
-D_TIMES = re.compile(r"\b\d{4}\s*[-/]\s*\d{4}\b")
 
 
 def dated_slots(text: str, start: datetime | None, end: datetime | None) -> list[tuple[datetime, datetime]]:
     """The slots of a NOTAM whose field D gives each day its own hours ("D)1300-1518 ON 17, 0220-0438 ON 18": two
-    slots; "0300-0700 ON DEC 10-13": four). None when a pair of times has no day, or the period is too long for the days
-    of the month to be told apart."""
+    slots; "0300-0700 ON DEC 10-13": four). None when anything in the field is left unread ("ON 17 TO 19", "EXC 18", "H24",
+    a pair of times with no day), or the period is too long for the days of the month to be told apart."""
     d = D_TEXT.search(text or "")
     if not d or not start or not end or end - start > timedelta(days=27):
         return []
     found = list(D_DATED.finditer(d.group(1)))
-    if not found or len(found) != len(D_TIMES.findall(d.group(1))):
+    if not found or not re.fullmatch(r"(?:\s|,|AND\b)*", D_DATED.sub(" ", d.group(1))):
         return []
     days = [start.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=k) for k in range((end - start).days + 2)]
     out = []

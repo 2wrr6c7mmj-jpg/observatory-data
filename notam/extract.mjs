@@ -62,9 +62,13 @@ export function cnClosure(item) {
   if (!CN_CLOSURE.test(text) || !Number.isFinite(span) || span <= 0) return false;
   if (span <= CLOSURE_HOURS * HOUR) return true;
   // a closure with a reserve day runs from the first slot to the last ("D)1300-1518 ON 17, 0220-0438 ON 18", A6547/26):
-  // each of its slots has to be that short
-  const slots = [...(/\bD\)([\s\S]*?)\bE\)/.exec(text)?.[1] ?? '').matchAll(/\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\b/g)]
-    .map(m => (((+m[3] * 60 + +m[4]) - (+m[1] * 60 + +m[2]) + 1440) % 1440) || 1440);
+  // each of its slots has to be that short. "0100-0200(NEXT DAY)" is 25 hours; a day given without hours (H24, SR-SS) is not short
+  const field = /\bD\)([\s\S]*?)\bE\)/.exec(text)?.[1] ?? '';
+  if (/\bH24\b|\bS[RS]\b/.test(field)) return false;
+  const slots = [...field.matchAll(/\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\b(\s*\(?NEXT DAY)?/g)].map(m => {
+    const from = +m[1] * 60 + +m[2], to = +m[3] * 60 + +m[4];
+    return to - from + (m[5] || to <= from ? 1440 : 0);
+  });
   return slots.length > 0 && span <= CLOSURE_DAYS * 24 * HOUR && slots.every(min => min <= CLOSURE_HOURS * 60);
 }
 

@@ -87,6 +87,10 @@ class Periods(unittest.TestCase):
         ds = Z.dated_slots("D)2300-0100 ON 30-01\nE) A", utc(2026, 11, 30, 23), utc(2026, 12, 2, 1))
         self.assertEqual([(a.month, a.day, b.day) for a, b in ds], [(11, 30, 1), (12, 1, 2)])
         self.assertEqual(Z.dated_slots("D)1300-1518 ON 17, 0220-0438\nE) A", utc(2026, 12, 17, 13), utc(2026, 12, 18, 4, 38)), [])   # a pair with no day
+        # anything it cannot read: the notice stays one period, no day is dropped or added
+        for days in ("ON 17 TO 19", "ON 17 THRU 19", "ON 17/18", "ON 17 18 19", "ON 17 & 19", "ON 17-19 EXC 18", "ON 17 AND SR-SS ON 18", "ON 17, H24 ON 18"):
+            with self.subTest(days=days):
+                self.assertEqual(Z.dated_slots(f"D)0100-0200 {days}\nE) A", utc(2026, 12, 17, 1), utc(2026, 12, 20, 2)), [])
         self.assertEqual(Z.dated_slots("D)0700-1000\nE) A", utc(2026, 12, 17, 7), utc(2026, 12, 18, 10)), [])
 
     def test_navarea_cancellation(self):

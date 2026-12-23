@@ -59,6 +59,8 @@ test('keeps a closure given as prohibited, and one whose reserve day makes the p
     item('A6674/26', 'QRTLP', t(23, 12), t(23, 12, 20), 'E) THE AREA WITHIN A CIRCLE CENTERED AT N413245E0862222 WITH RADIUS OF 55KM CLSD.'),
     item('A6547/26', 'QRDCA', t(17, 13), t(18, 4, 38), 'D)1300-1518 ON 17, 0220-0438 ON 18\r\nE) A TEMPORARY DANGER AREA ESTABLISHED'),
     item('NIGHT', 'QRDCA', t(17, 23), t(20, 1), 'D)2300-0100 DLY\r\nE) A TEMPORARY DANGER AREA'),
+    item('NEXTDAY', 'QRDCA', t(17, 1), t(18, 2), 'D)0100-0200(NEXT DAY) ON 17\r\nE) A TEMPORARY DANGER AREA'),
+    item('MIXED', 'QRDCA', t(17, 1), t(18, 23), 'D)0100-0200 ON 17, H24 ON 18\r\nE) A TEMPORARY DANGER AREA'),
     item('CNL', 'QRDXX', t(22, 2), t(22, 3), 'E) CNL NTM.'),
     item('ALLDAY', 'QRDCA', t(17, 0), t(19, 12), 'D)0000-1200 DLY\r\nE) A TEMPORARY DANGER AREA'),
     item('NODFIELD', 'QRDCA', t(17, 0), t(18, 12), 'E) A TEMPORARY DANGER AREA 1300-1400'),
