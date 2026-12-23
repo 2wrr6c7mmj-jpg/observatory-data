@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23T06:36:10Z",
+ "generated_utc": "2026-12-23T07:34:07Z",
  "today": "2026-12-23",
  "days": 31,
  "counts": {
@@ -229,8 +229,8 @@
    ],
    "start": "2026-12-22",
    "end": "2026-12-24",
-   "lat": 21.83,
-   "lon": 113.94,
+   "lat": 21.76,
+   "lon": 113.66,
    "region": null,
    "notices": [
     {
@@ -315,70 +315,6 @@
      ],
      "text": "粤航警925/26，南海，12月22日和24日每天0800时至1700时，在以下四点连线海域内进行实弹射击： （1）21-47.00N 113-38.00E； （2）21-47.00N 113-41.00E； （3）21-44.00N 113-41.00E； （4）21-44.00N 113-38.00E。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/ab2029c88609423aa9fcbabb492b9dc7.html",
-     "location": null
-    },
-    {
-     "key": "maritime:GD795/2026",
-     "id": "GD795/2026",
-     "issuer": "珠海海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-23T02:00:00Z",
-     "end_utc": "2026-12-23T06:00:00Z",
-     "polygons": [
-      [
-       [
-        21.8967,
-        114.2033
-       ],
-       [
-        21.9187,
-        114.232
-       ],
-       [
-        21.8967,
-        114.2583
-       ],
-       [
-        21.8747,
-        114.2292
-       ]
-      ]
-     ],
-     "text": "GD795/26 SOUTH CHINA SEA GUN FIRING IN AREA BOUNDED BY 21-53.80N 114-12.20E，21-55.12N 114-13.92E，21-53.80N 114-15.50E AND 21-52.48N 114-13.75E. FROM 230200 UTC TO 230600 UTC DEC. ENTERING PROHIBITED. GUANGDONG MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/3d4195f2fa3e9da4.html",
-     "location": null
-    },
-    {
-     "key": "maritime:粤航警923/2026",
-     "id": "粤航警923/2026",
-     "issuer": "珠海海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-23T02:00:00Z",
-     "end_utc": "2026-12-23T06:00:00Z",
-     "polygons": [
-      [
-       [
-        21.8967,
-        114.2033
-       ],
-       [
-        21.9187,
-        114.232
-       ],
-       [
-        21.8967,
-        114.2583
-       ],
-       [
-        21.8747,
-        114.2292
-       ]
-      ]
-     ],
-     "text": "粤航警923/26，南海，12月23日1000时至1400时，在以下四点连线海域内进行实弹射击： （1）21-53.80N 114-12.20E； （2）21-55.12N 114-13.92E； （3）21-53.80N 114-15.50E； （4）21-52.48N 114-13.75E。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c02be54fd54d41f5986f3f41f6d596d3.html",
      "location": null
     }
    ]
