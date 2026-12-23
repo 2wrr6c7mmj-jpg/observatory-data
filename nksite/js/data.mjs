@@ -152,7 +152,7 @@ export function fallText(impact) {
   const eez = !said && (imp.eez === '外' || imp.eez === '内') ? `日本の EEZ（排他的経済水域）の${imp.eez}` : null;
   const parts = [imp.area_text, eez].filter(Boolean);
   if (parts.length) return { text: parts.join('、'), prov: imp.basis === 'provisional', none: false };
-  if (imp.basis === 'provisional' && imp.lat != null) return { text: '発表なし（地図の位置は推定）', prov: false, none: false };
+  if (imp.basis === 'provisional' && imp.lat != null) return { text: '不明（地図の位置は推定）', prov: false, none: false };
   return { text: '不明', prov: false, none: true };
 }
 

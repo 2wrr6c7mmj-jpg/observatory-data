@@ -109,7 +109,7 @@ test('地点の癖：推定の飛距離は幅・中央値に入れず、数だ�
 
 test('落下の欄：推定の落下点で海域の記載が無ければ「記載なし［推定］」にしない', () => {
   const f = fallText({ lat: 40.8, lon: 132.0, basis: 'provisional', area_text: null, eez: null });
-  assert.equal(f.text, '発表なし（地図の位置は推定）'); assert.equal(f.none, false); assert.equal(f.prov, false);
+  assert.equal(f.text, '不明（地図の位置は推定）'); assert.equal(f.none, false); assert.equal(f.prov, false);
   assert.deepEqual(fallText({ basis: 'provisional', area_text: '日本海', eez: '外', lat: 1, lon: 1 }), { text: '日本海、日本の EEZ（排他的経済水域）の外', prov: true, none: false });
   assert.deepEqual(fallText({ basis: null, area_text: null, eez: null }), { text: '不明', prov: false, none: true });
   assert.equal(fallText(undefined).none, true);

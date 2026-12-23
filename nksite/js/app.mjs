@@ -82,7 +82,7 @@ function missileLabel(l) {
   if (k) return S.missiles[k]?.name_ja || k;
   if (l.kind === 'slv') return '衛星の打ち上げ（ロケットの種類は不明）';
   const c = classOf(l);
-  if (c !== NO_CLASS) return `${CLASS_FULL[c]}（種類は不明）`;
+  if (c !== NO_CLASS) return `${CLASS_FULL[c]}（名前は不明）`;
   return l.missile?.text || '種類不明';
 }
 function siteName(l) {
@@ -96,7 +96,7 @@ const placeOthers = (k) => [...new Set((S.places.byKey[k]?.sites || []).filter((
 const placeFull = (k) => { const o = placeOthers(k); return placeName(k) + (o.length ? `（${o.join('・')}を含む）` : ''); };
 const ID_BASIS = { official: '防衛省の表', dprk: '北朝鮮の発表', hq: 'このサイトの推定', cns: 'CNS の記録' };
 
-const CLASS_FULL = { SRBM: '短距離弾道ミサイル', MRBM: '準中距離弾道ミサイル', IRBM: '中距離弾道ミサイル', ICBM: '大陸間弾道ミサイル（ICBM）', SLBM: '潜水艦発射弾道ミサイル', HGV: '極超音速ミサイル', SLV: '衛星打ち上げロケット' };
+const CLASS_FULL = { SRBM: '短距離弾道ミサイル', MRBM: '準中距離弾道ミサイル', IRBM: '中距離弾道ミサイル', ICBM: '大陸間弾道ミサイル（ICBM）', SLBM: '潜水艦発射弾道ミサイル', HGV: '極超音速滑空ミサイル', SLV: '衛星打ち上げロケット' };
 const FLIGHT = { 通常: '山なりに飛ぶ', '変則（引き起こし）': '落ちる途中で再び上昇する', 滑空: '滑空して飛ぶ' };
 const KIND_JA = { 装輪の発射台付き車両: 'タイヤ式の車両', 装軌の発射台付き車両: 'キャタピラ式の車両', 固定の発射台: '地上に固定した発射台', サイロ: '地下の発射施設', 水中の発射台: '水中の設備' };
 const EDITION = { 初報: '第 1 報', 続報: '続報', 落下推定: '落下したとみられるとの発表' };
@@ -210,7 +210,7 @@ function renderMap() {
   const sel = S.sel;
   map.setData(F, sel, S.f);
   const hidden = F.filter((l) => !drawable(l, S.f)).length;
-  $('f-count').textContent = `${F.length === S.L.length ? '' : `${S.L.length}発のうち `}${F.length}発${hidden ? `（うち ${hidden}発は推定の線なので隠した）` : ''}`;
+  $('f-count').textContent = `${F.length === S.L.length ? '' : `${S.L.length}発のうち `}${F.length}発${hidden ? `（うち ${hidden}発は推定の線なので、地図では隠した）` : ''}`;
   // 一覧
   const ev = recentEvents(F);
   $('recent').innerHTML = ev.length ? ev.map((e) => {
@@ -259,7 +259,7 @@ function renderCard(l) {
   const by = idb || (!mk && mc.class ? { official: '防衛省の表', jcs: '韓国軍の発表' }[mc.class_basis] || 'CNS の記録' : '');
   // 発表の言葉は、その発に防衛省か韓国軍の発表がある時だけ出す（CNS で足した発の言葉は CNS の呼び名）
   const org = ['防衛省', '韓国軍'].find((o) => (l.sources || []).some((x) => x.org.startsWith(o)));
-  const said = org && l.kind_text && l.kind_text !== '弾道ミサイル' ? `${org}の発表では「${l.kind_text}」` : null;
+  const said = org && l.kind_text && l.kind_text !== '弾道ミサイル' ? `${org}の発表では「${l.kind_text}」${l.kind_certain === false && !/可能性|何らか/.test(l.kind_text) ? 'と推定' : ''}` : null;
   const listed = mc.text && mc.text !== missileLabel(l) ? `防衛省の表では「${mc.text}」` : null;
   const shown = (by === '防衛省の表' && listed) || (by === '韓国軍の発表' && said);
   const kindLine = [said, listed, by && !shown ? `ミサイルの種類は${by.startsWith('CNS') ? ' ' : ''}${by}による` : null].filter(Boolean).join('。');
@@ -281,7 +281,7 @@ function renderCard(l) {
     habit = `<div class="box"><div class="bh">この付近からの発射（30 km 以内）</div><div class="habit">
       <div><b>${h.events}</b><span>回（${h.firstYear} 年から）</span></div>
       <div><b>${pk}</b><span>${h.peak ? `${pkl}に撃った` : pkl}</span></div>
-      <div><b>${bm}</b><span>主に飛んだ方向</span></div></div>${parts.length ? `<p>${parts.join('')}</p>` : ''}</div>`;
+      <div><b>${bm}</b><span>飛んだ方向（真ん中の値）</span></div></div>${parts.length ? `<p>${parts.join('')}</p>` : ''}</div>`;
   }
   // 発射の前 14 日〜当日に掛かる出来事
   const near = S.signs ? eventsBefore(S.signs, l.date) : [];
@@ -620,7 +620,7 @@ function renderSpecs() {
   const srcs = (m.sources || []).map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.org)}</a> <span>${esc((s.field || []).map(fieldName).join('・'))}</span></li>`).join('');
   el.innerHTML = tight(`
   <section class="sec pk">
-    <div class="sh-row"><span class="sh">射程の比較</span><span class="muted" style="font-size:11px">帯の幅は、資料による数字の違い。薄い線は、上限が分からないもの。目盛りは右へ行くほど大きく刻んでいる</span></div>
+    <div class="sh-row"><span class="sh">射程の比較</span><span class="muted" style="font-size:11px">帯の幅は、資料による数字の違い。薄い線は、上限が分からないもの。目盛りは、右へ行くほど同じ幅が長い距離を表す</span></div>
     <div class="rwrap"><div class="grid-lines">${ticks.map((t) => `<i style="left:${pct(t)}"></i>`).join('')}</div>
     <ol class="ranges">${rangeRows}</ol></div>
     <div class="axis">${ticks.map((t) => `<span style="left:${pct(t)}">${t.toLocaleString('ja-JP')}</span>`).join('')}</div>
