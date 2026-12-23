@@ -119,9 +119,9 @@ class LogTest(unittest.TestCase):
 
     def test_since_scores_only_after_the_freeze(self):
         log = [self.row("2026-12-22T10:00:00Z", "A"), self.row("2026-12-24T10:00:00Z", "A+B"), self.row("2027-01-10T10:00:00Z", "A")]
-        ans = {"TST": {"A": {"2026-12-22": 0, "2026-12-26": 1, "2027-01-13": 0}, "B": {"2026-12-24": 0}}}
+        ans = {"TST": {"A": {"2026-12-22": 0, "2026-12-23": 0, "2026-12-26": 1, "2027-01-09": 0, "2027-01-13": 0}, "B": {"2026-12-24": 0}}}
         s = rf.since(log, ans)
-        self.assertEqual((s["scenes"], s["held"], s["answered"], s["absent"], s["present"]), (2, 3, 2, 1, 1))   # a tie: present wins
+        self.assertEqual((s["scenes"], s["held"], s["answered"], s["absent"], s["present"]), (2, 3, 2, 1, 1))   # an earlier day never scores
         self.assertFalse(s["adopt_met"])
 
     def test_adopt_line(self):

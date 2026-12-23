@@ -38,7 +38,7 @@ VERSION = "rf-1"
 MIN_FALSE = 2
 THRESHOLD = 0.5
 FREEZE_UTC = "2026-12-23T00:00:00Z"     # the rule was fixed before any scene from here on was judged
-NEAR_DAYS = 2                          # an answer scores a held detection when its day is within this of the scene's day
+NEAR_DAYS = 2                          # an answer scores a held detection when its day is the scene's or at most this many days later (see since)
 ADOPT = {"held_answered_min": 10, "sites_min": 3, "absent_share_min": 0.8}
 EXCLUDED_SITES = ("ZJG",)              # Zhanjiang: its own calibration, its published output is not touched
 JSON_FILE = "repeat_false.json"
@@ -164,8 +164,9 @@ def merge_log(old: list[dict], new: list[dict]) -> list[dict]:
 
 
 def since(log: list[dict], ans_by_site: dict) -> dict:
-    """The held detections of the scenes from FREEZE_UTC on, scored by the owner's answer nearest in days (within NEAR_DAYS;
-    two answers as near as each other: present when either is)."""
+    """The held detections of the scenes from FREEZE_UTC on, scored by the owner's first answer from the scene's day to NEAR_DAYS
+    later. An answer of an earlier day never scores: the rule holds only sections without an earlier "present", so it would be
+    "absent" by construction and flatter the rule."""
     held = absent = present = 0
     by: dict[str, list[int]] = {}
     scenes = 0
@@ -176,10 +177,11 @@ def since(log: list[dict], ans_by_site: dict) -> dict:
         day = date.fromisoformat(r["acquired_utc"][:10])
         for sec in [x for x in (r.get("held_sections") or "").split("+") if x]:
             held += 1
-            near = sorted((abs((date.fromisoformat(d) - day).days), -y) for d, y in ans_by_site.get(r["site_id"], {}).get(sec, {}).items())
-            if not near or near[0][0] > NEAR_DAYS:
+            near = [(n, y) for n, y in (((date.fromisoformat(d) - day).days, y) for d, y in ans_by_site.get(r["site_id"], {}).get(sec, {}).items())
+                    if 0 <= n <= NEAR_DAYS]
+            if not near:
                 continue
-            y = -near[0][1]
+            y = min(near)[1]
             present += y
             absent += 1 - y
             by.setdefault(r["site_id"], []).append(y)
@@ -207,14 +209,16 @@ def build(out: Path, sites: list[dict], res: dict, now: datetime | None = None) 
                     for sec in sorted(alarms[sid]) if is_repeat(sec, today, alarms[sid], ans[sid])} for sid in sorted(alarms)}
     doc = {"version": VERSION, "generated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "status": "試行（並行系列）。地図の札・評価票の数は変えない",
            "rule": (f"撮影の日より前に、判定が在（p ≥ {THRESHOLD:g}）で所有者の答えが不在の撮影が {MIN_FALSE} 回以上あり、所有者の在の答えが 1 件も無い区間＝誤検出の常習。"
-                    "その区間の在は数えず、要確認として held_sections に残す。撮影の日以後の答えは使わない"),
+                    "その区間の在は数えず、要確認として held_sections に残す。撮影の日以後の答えは使わない。"
+                    "誤検出の回数は評価票の升（S2 の日と S1 の撮影の答え）から数え、確認回しの答えは「在なら外す」ことにだけ使う"),
            "files": {LOG_FILE: ("撮影ごとの記録（足すだけで、書いた行は直さない）：warship_50＝地図の札の数（quay_naval50）、warship_50_rf＝常習の区間の片を除いた数、"
                                 "held_sections＝除いた区間（+ 区切り）。常習でない区間にもかかる片は除かない")},
            "sections": {k: v for k, v in listed.items() if v},
            "past": {"note": ("過去の答えでの成績（rf は撮影の日より前の答えだけを使う）。current＝今の判定（計数と常在の岸壁、p_blind1）、rf＝規則を当てた判定。"
-                             "arrivals＝前の答えが不在で今回が在の升（入港）と、そのうち在と判定した数。規則は同じ答えを見て選んだので標本外ではない。湛江を含まない"),
+                             "arrivals＝前の答えが不在で今回が在の升（入港）と、そのうち在と判定した数。規則は同じ答えを見て選んだので標本外ではない。s1 と s2 の升は同じ撮影・区間を含み、独立の裏付けではない。"
+                             "区間ごとに除く（記録は、片にかかる区間が全部常習の時だけ除く）。湛江を含まない"),
                     **{t: past(r, alarms, ans) for t, r in sorted(rows.items())}},
-           "since": {"note": (f"規則を固定した日（{FREEZE_UTC[:10]}）以後の撮影だけの成績。除いた在を、前後 {NEAR_DAYS} 日の所有者の答えと比べる。absent＝除いて正しかった数、"
+           "since": {"note": (f"規則を固定した日（{FREEZE_UTC[:10]}）以後の撮影だけの成績。除いた在を、撮影の当日から {NEAR_DAYS} 日後までの所有者の答えと比べる（前の日の答えは、規則の作りで必ず不在になるので使わない）。absent＝除いて正しかった数、"
                               "present＝艦がいた数。adopt＝札の数に入れるか決める線（先に固定）：答えの付いた件数・港の数・不在の割合"),
                      **since(log, ans)},
            "credit": "Contains modified Copernicus Sentinel data 2024, 2025, 2026", "attribution": "岸壁の線・区間：(c) OpenStreetMap contributors（ODbL 1.0）"}
@@ -243,8 +247,9 @@ def meta_ref() -> dict:
     return {"version": VERSION, "status": "試行（並行系列）。公開の数・画面は変えない", "files": [JSON_FILE, LOG_FILE], "code": "sat/repeat_false.py",
             "definition": f"定義・過去の答えでの成績・{FREEZE_UTC[:10]} 以後の撮影だけの成績は {JSON_FILE}。湛江は対象外",
             "limits": ["規則は 2026-12-01 までの答えを見て選んだ。past の成績は標本外ではなく、since だけが標本外",
-                       "ふだん空の岸壁に艦が初めて入ったとき、その在を除く。除いた区間は held_sections に残る",
-                       "所有者の答えが無い港には常習の区間が無い"]}
+                       "ふだん空の岸壁に艦が初めて入ったとき、その在を除く。除いた区間は held_sections に残る（例：古鎮口 582517902:L:01 の 2026-11-19 の撮影。11-21 の答えは在）",
+                       "所有者の答えが無い港には常習の区間が無い。評価票の答え（S2・S1）が増えないと、常習の区間も増えない",
+                       "warship_50_rf には、除いた片と同じまとまりで数えた短い片（naval50-4）が残る"]}
 
 
 def main(argv=None) -> int:
