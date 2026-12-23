@@ -323,6 +323,7 @@
    "gate": [
     "notam/*.test.mjs",
     "tests.test_launch_zones",
+    "tests.test_falls",
     "tests.test_launches",
     "tests.test_ll2"
    ],

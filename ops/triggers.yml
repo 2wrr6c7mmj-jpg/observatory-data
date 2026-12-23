@@ -131,7 +131,7 @@ nodes:
     writes: [docs/data/notam/, docs/data/launches/notices.json, docs/data/launches/events.json,
              docs/data/launches/zones.json, docs/data/launches/ll2.json]
     code: [notam/**, collectors/ll2.py]
-    gate: [notam/*.test.mjs, tests.test_launch_zones, tests.test_launches, tests.test_ll2]
+    gate: [notam/*.test.mjs, tests.test_launch_zones, tests.test_falls, tests.test_launches, tests.test_ll2]
     monitor:
       health: {label: NOTAM・航行警報（軍事・発射）, event: [workflow_dispatch, schedule], sources: [launches], heartbeat_h: {warn: 6, alert: 24}}
 

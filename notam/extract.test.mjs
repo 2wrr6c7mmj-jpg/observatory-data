@@ -70,6 +70,23 @@ test('keeps a closure given as prohibited, and one whose reserve day makes the p
   assert.deepEqual(launchNotices(data).map(n => n.id), ['A6674/26', 'A6547/26', 'NIGHT']);
 });
 
+test('keeps the falling areas of HYDROPAC, whose text is only facts, and joins the corners given as points', async () => {
+  const {joinCorners} = await import('./extract.mjs');
+  const point = (lat, lon) => ({kind: 'point', points: [[lat, lon]]});
+  const corners = [point(30, 178), point(31, -178), point(29, -178), point(28, 178)];
+  const data = {aviation: {items: []}, maritime: {items: [
+    {id: 'HYDROPAC 3711/2026', text: 'HYDROPAC 3711/2026\n海域：NORTH PACIFIC\n内容：宇宙物体の落下・危険な作業・活動', shapes: corners},
+    {id: 'HYDROPAC 3490/2026', text: 'HYDROPAC 3490/2026\n海域：NORTH PACIFIC\n内容：射撃訓練', shapes: corners},
+  ]}};
+  const out = launchNotices(data);
+  assert.deepEqual(out.map(n => [n.id, n.evidence.at(-1), n.shapes.length, n.shapes[0].kind, n.shapes[0].points.length]), [['HYDROPAC 3711/2026', 'hydropac-fall', 1, 'polygon', 4]]);
+  const bow = [point(30, 178), point(29, -178), point(31, -178), point(28, 178)];
+  assert.equal(joinCorners(bow), bow);   // sides that cross: not an area in this order
+  assert.equal(joinCorners(corners.slice(0, 2)).length, 2);
+  const mixed = [...corners, {kind: 'circle', points: [[30, 178]], radius: 1000}];
+  assert.equal(joinCorners(mixed), mixed);
+});
+
 // The transport cases below build manifests with NOTAM Watch's own (vendored) writer.
 import {fetchSnapshot} from './extract.mjs';
 import {makeSnapshotTransport, snapshotHash} from './vendor/snapshot-transport.mjs';
