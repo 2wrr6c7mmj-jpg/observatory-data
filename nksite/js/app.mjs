@@ -335,7 +335,7 @@ function signRow(s, dates) {
   const nums = listTable(['', ...s.periods.map((p) => esc(periodLabel(p)))], detailRows(s).map(([k, xs]) => [esc(k), ...xs.map((x) => `<span class="num">${esc(x)}</span>`)]));
   return `<details class="sign"><summary><span class="nm">${esc(s.name)}${until ? `<small>${esc(until)}</small>` : ''}</span>${s.periods.map(cell).join('')}</summary><div class="body">
       <p class="note">${esc(windowText(s))}の発射を数えた。${accompany ? '発射を受けて行われた訓練も含まれるので、倍率は出していない。' : ''}</p>${isImagery(s) && doc.imagery ? `<p class="note">出典は <a href="${esc(doc.imagery.source_url)}" rel="noopener">${esc(doc.imagery.source_name)}</a>。日付は記事の公開日。${esc(imageryLine(doc))}</p><p class="note">${esc(IMAGERY_KIND)}</p>` : ''}${nums}${said}
-      ${cls.length ? `<h3>撃ったミサイルの種類（${esc(periodLabel(first))}）</h3>${listTable(['種類', 'その期間に撃った日'], cls)}` : ''}
+      ${cls.length ? `<h3>撃ったミサイルの種類（${esc(periodLabel(first))}）</h3>${listTable(['種類', '撃った日のうち、出来事と重なった割合'], cls)}` : ''}
       <h3>出来事（${evs.length} 件）</h3>${listTable(['日付', isImagery(s) ? '場所' : '出来事', '前後の発射'], evs.map((e) => [esc(spanText(e)).split(/(?<=〜)/).map((x) => `<span class="num nb">${x}</span>`).join('<wbr>'), `<a href="${esc(e.source_url)}" rel="noopener">${esc(eventLabel(s, e))}</a>`, e.launches.length ? e.launches.map(dateCell).join('・') : '<span class="muted">なし</span>']))}
     </div></details>`;
 }
@@ -347,7 +347,7 @@ function signsHtml() {
     ${movedSeries(doc).map((s) => `<p class="lead">${esc(signLine(s))}</p>`).join('')}
     <div class="signs">${doc.series.map((s) => signRow(s, dates)).join('')}</div>
     ${how(`<p class="note">${esc(first.from)}〜${esc(doc.asof)} の発射で計算した。地図の絞り込みは反映しない。演習は始まる 3 日前から終わった 3 日後まで、記念日・会議・閲兵式は 3 日前から当日（最終日）まで${doc.imagery ? '、衛星画像の報告は翌日から 14 日後まで' : ''}の発射を数えた。</p>
-    <p class="note">「ふだん」は、その前後 ${doc.rule.move} 日の発射の多さ。北朝鮮は数日続けて撃つことがあるので、続いた発射は 1 つのまとまりとして扱い、偶然でも起きる程度の差かどうかを確かめた。20 回に 1 回も起きない多さなら「ふだんより多い」、40 回に 1 回も起きない少なさなら「ふだんより少ない」とした。</p>
+    <p class="note">「ふだん」は、その前後 ${doc.rule.move} 日の発射の多さ。北朝鮮は数日続けて撃つことがあるので、続いた発射は 1 つのまとまりとして扱い、偶然でも起きる程度の差かどうかを確かめた。多い方は 20 回に 1 回、少ない方は 40 回に 1 回も起きない差なら「やや多い」「やや少ない」、200 回に 1 回も起きない差なら「多い」「少ない」とした。</p>
     <p class="note">${esc(totalsText(doc))}${esc(missingLine(doc))}</p>`)}</section>`;
 }
 const WATCH = [
@@ -366,16 +366,16 @@ const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
 const TIMED = '時刻が分かる';
 const deg3 = (d) => String(Math.round(d)).padStart(3, '0') + '°';
 function siteRowHtml(r) {
-  const pk = r.peak ? `${pad(r.peak.start)}〜${pad(r.peak.end)} 時台 <b>${pct(r.peak.share)}</b><small>n=${r.timeN}${r.timeProv ? `・<span class="nb">推定 ${r.timeProv} を除く</span>` : ''}</small>` : '<span class="muted nb">時刻の記載なし</span>';
-  const bg = r.bearing ? `${deg3(r.bearing.min)}〜${deg3(r.bearing.max)}<small>中央値 ${deg3(r.bearing.median)}・<span class="nb">n=${r.bearing.n}</span>${r.bearingProv ? `・<span class="nb">推定 ${r.bearingProv} を除く</span>` : ''}</small>` : '<span class="muted">—</span>';
-  const ms = r.missiles.length ? r.missiles.map((m) => `${esc(shortName(m.key))} <b>${pct(m.share)}</b>`).join('<br>') + `<small>n=${r.launches} 発</small>` : '<span class="muted">弾種不明</span>';
-  const rg = r.rangeMedian != null ? `<b>${nf(r.rangeMedian)} km</b><small>n=${r.rangeN}${r.rangeProv ? `・<span class="nb">推定 ${r.rangeProv} を除く</span>` : ''}</small>` : `<span class="muted">—</span>${r.rangeProv ? `<small class="nb">推定 ${r.rangeProv} を除く</small>` : ''}`;
+  const pk = r.peak ? `${pad(r.peak.start)}〜${pad(r.peak.end)} 時台 <b>${pct(r.peak.share)}</b><small>${r.timeN} 発で計算${r.timeProv ? `・<span class="nb">推定 ${r.timeProv} を除く</span>` : ''}</small>` : '<span class="muted nb">時刻の記載なし</span>';
+  const bg = r.bearing ? `${deg3(r.bearing.min)}〜${deg3(r.bearing.max)}<small>中央値 ${deg3(r.bearing.median)}・<span class="nb">${r.bearing.n} 発で計算</span>${r.bearingProv ? `・<span class="nb">推定 ${r.bearingProv} を除く</span>` : ''}</small>` : '<span class="muted">—</span>';
+  const ms = r.missiles.length ? r.missiles.map((m) => `${esc(shortName(m.key))} <b>${pct(m.share)}</b>`).join('<br>') + `<small>${r.launches} 発で計算</small>` : '<span class="muted">弾種不明</span>';
+  const rg = r.rangeMedian != null ? `<b>${nf(r.rangeMedian)} km</b><small>${r.rangeN} 発で計算${r.rangeProv ? `・<span class="nb">推定 ${r.rangeProv} を除く</span>` : ''}</small>` : `<span class="muted">—</span>${r.rangeProv ? `<small class="nb">推定 ${r.rangeProv} を除く</small>` : ''}`;
   const others = placeOthers(r.key);
   const cs = CLASSES.filter((c) => r.classes[c.key] || c.key === NO_CLASS).map((c) => `<span class="nb">${esc(c.label)} <b>${r.classes[c.key]}</b></span>`).join('・');
   const dp = r.parts.n ? Object.keys(DAYPART_LABEL).map((k) => `<span class="nb">${DAYPART_LABEL[k]} <b>${r.parts[k]}</b></span>`).join('・') + `<small>${TIMED}回 ${r.parts.n}</small>` : '<span class="muted nb">時刻の記載なし</span>';
   const td = (label, html) => `<td data-l="${label}">${html}</td>`;
   return `<tr data-site="${esc(r.key)}"><th scope="row"><button type="button" data-site="${esc(r.key)}">${esc(placeName(r.key))}${others.length ? `<small>${esc(others.join('・'))}を含む</small>` : ''}</button></th>
-    ${td('回数', `<b>${r.events}</b> 回<small>${r.launches} 発</small>`)}${td('最後に使った日', `<span class="num nb">${esc(r.last)}</span>`)}${td('種類ごとの発数', cs)}${td('朝・昼・夜の回数', dp)}${td('多い時間帯', pk)}${td('多い弾種', ms)}${td('方位の範囲', bg)}${td('飛距離（中央値）', rg)}</tr>`;
+    ${td('回数', `<b>${r.events}</b> 回<small>${r.launches} 発</small>`)}${td('最後に使った日', `<span class="num nb">${esc(r.last)}</span>`)}${td('種類ごとの発数', cs)}${td('朝・昼・夜の回数', dp)}${td('多い時間帯', pk)}${td('多い弾種', ms)}${td('撃った方向（北0°・東90°）', bg)}${td('飛距離（中央値）', rg)}</tr>`;
 }
 // 日付・名前・数を並べる小さい表。rows は欄の HTML の並び
 const listTable = (heads, rows) => `<table class="cmp list"><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -423,7 +423,7 @@ function renderTrends() {
   const sm = T.shots, sc = T.cnsShots, sb = T.shotsBoth;
   const shotRow = (label, k) => `<tr><th scope="row">${label}</th>${[sm, sc].map((x) => { const p = partText(x[k], x.n); return `<td>${p.share ? `<b>${p.share}</b>` : ''}${p.count}</td>`; }).join('')}</tr>`;
   const shotTable = `<table class="cmp"><thead><tr><td></td><th scope="col">防衛省の発表<small>${sm.n} 回</small></th><th scope="col">CNS の記録<small>${sc.n} 回</small></th></tr></thead>
-        <tbody>${shotRow('1 発', 'one')}${shotRow('2 発', 'two')}${shotRow('3 発以上', 'more')}${sm.open ? shotRow('発表なし', 'open') : ''}</tbody></table>
+        <tbody>${shotRow('1 発', 'one')}${shotRow('2 発', 'two')}${shotRow('3 発以上', 'more')}${sm.open ? shotRow('数は不明（「複数発」など）', 'open') : ''}</tbody></table>
         ${sb.more ? `<small>${sb.more} 回は、CNS の方が防衛省より多く数えている。</small>` : ''}`;
   // 何を撃つか
   const ty = T.types, seen = CLASSES.filter((c) => c.key === NO_CLASS || ty.some((y) => y.by[c.key])), ib = T.idBasis;
@@ -464,10 +464,10 @@ function renderTrends() {
   const toLastYear = () => { const yb = el.querySelector('.ybars'); if (yb) yb.scrollLeft = yb.scrollWidth; };
   const open = renderTrends.open ??= new Set();
   const row = (key, label, r, body) => `<details class="fold" data-k="${key}"${open.has(key) ? ' open' : ''}><summary><span class="fk">${esc(label)}</span><span class="fh">${esc(r.head)}</span><span class="fs">${esc(r.sub)}</span></summary><div class="fbody">${body}</div></details>`;
-  const filterHtml = `<div class="t-filter"><span><b>${esc(parts.length ? parts.join('・') : `${S.years[0]} 年から`)}</b>の ${EV.length} 回・${F.length} 発を集計${periodOn ? `。「${NOW}」との比較と「次はいつ？」「演習や記念日」は、期間を絞っても変わらない` : ''}</span>
-    <span class="t-fbtn"><a href="#map" id="t-tomap">条件を選ぶ</a>${isEmptyFilter(S.f) ? '' : '<button type="button" id="t-clear">解除</button>'}</span></div>`;
   const filtered = !isEmptyFilter(S.f);
-  el.innerHTML = tight(`${filtered ? filterHtml : ''}<div class="folds">${[
+  const filterHtml = `<div class="t-filter"><span><b>${esc(parts.length ? parts.join('・') : `${S.years[0]} 年から`)}</b>の ${EV.length} 回・${F.length} 発を集計${filtered ? `。「次はいつ？」と「演習や記念日」は、全部の発射での答え${periodOn ? `。「${NOW}」の数も、期間を絞っても変わらない` : ''}` : ''}</span>
+    <span class="t-fbtn"><a href="#map" id="t-tomap">条件を選ぶ</a>${isEmptyFilter(S.f) ? '' : '<button type="button" id="t-clear">解除</button>'}</span></div>`;
+    el.innerHTML = tight(`${filtered ? filterHtml : ''}<div class="folds">${[
     row('next', '次はいつ？', nextRow(w, last.date), `<section class="sec t-next"><div class="sh-row"><span class="sh">次の発射の予想</span>
       <span class="muted">前回 ${esc(last.date)} ${esc([v(lastL?.time_jst), lastL && `${siteName(lastL)}から`].filter(Boolean).join('、'))}、${w.elapsed} 日前</span></div>
     <div class="big"><span class="glow-n">${w.from.slice(5)} → ${w.to.slice(5)}</span><span>これまでの発射の半分は、前回から ${w.q1}〜${w.q3} 日後だった。ちょうど真ん中は ${w.mid.slice(5)}。</span></div>
@@ -504,20 +504,20 @@ function renderTrends() {
     </div>
   </div>`),
     row('where', 'どこから撃つ？', whereRow(pw, placeName, S.f.site), `<section class="sec pk t-sites"><div class="sh-row"><span class="sh">主な発射地</span><span class="muted">押すと、その発射地だけを地図に表示<span class="t-scrollhint" hidden>。表は横に動かせる</span></span></div>
-    ${rows.length ? `<div class="tscroll"><table class="habits"><thead><tr><th>発射地</th><th>回数</th><th>最後に使った日</th><th>種類ごとの発数</th><th>朝・昼・夜の回数</th><th>多い時間帯</th><th>多い弾種</th><th>方位の範囲</th><th>飛距離（中央値）</th></tr></thead><tbody>${rows.map(siteRowHtml).join('')}</tbody></table></div>` : `<p class="note">${SITE_MIN_EVENTS} 回以上撃った発射地はない。</p>`}
+    ${rows.length ? `<div class="tscroll"><table class="habits"><thead><tr><th>発射地</th><th>回数</th><th>最後に使った日</th><th>種類ごとの発数</th><th>朝・昼・夜の回数</th><th>多い時間帯</th><th>多い弾種</th><th>撃った方向（北0°・東90°）</th><th>飛距離（中央値）</th></tr></thead><tbody>${rows.map(siteRowHtml).join('')}</tbody></table></div>` : `<p class="note">${SITE_MIN_EVENTS} 回以上撃った発射地はない。</p>`}
     <table class="cmp"><thead><tr><td></td><th scope="col">${NOW}</th><th scope="col">${PREV}</th></tr></thead><tbody>${placeRows}</tbody></table>
     <div class="t-swap"><div><h3>${NOW}に初めて使った発射地</h3>${swapNew}</div>
       <div><h3>${NOW}は使っていない発射地（以前は ${GONE_MIN} 回以上）</h3>${swapGone}</div></div>
     ${foldBox('種類ごとの主な発射地', classPlaceRows.length ? listTable(['種類', '発射地と発数'], classPlaceRows) : '<p class="note">なし</p>')}
     ${foldBox(`2 か所以上から同時に撃った日（${T.multi.length} 回）`, T.multi.length ? listTable(['日付', '発射地'], T.multi.map((x) => [dateCell(x.event.date), placesCell(x.places)])) : '<p class="note">なし</p>')}
-    ${how(`<p class="note">${SITE_MIN_EVENTS} 回以上撃った ${rows.length} か所を載せた。${grouped}n は計算に使った数。時刻・方位・飛距離が推定の値のものは、計算から除いた。</p>`)}</section>`),
+    ${how(`<p class="note">${rows.length ? `${SITE_MIN_EVENTS} 回以上撃った ${rows.length} か所を載せた。` : ''}${grouped}時刻・方位・飛距離が推定の値のものは、計算から除いた。</p>`)}</section>`),
     row('what', '何を撃つ？', whatRow(T.shift), `<section class="sec t-types"><div class="sh">ミサイルの種類</div>
     <table class="cmp"><thead><tr><td></td><th scope="col">${NOW}</th><th scope="col">${PREV}</th></tr></thead><tbody>${classRows}</tbody></table>
     <div class="t-types2"><div>
       ${ty.length ? `<p class="lead">${esc(typesLine(ty))}</p>${stackLegend(seen)}
       ${stackBars(ty.map((y) => ({ label: String(y.year), sub: partDay(y), by: y.by, n: y.n })), seen, { label: `年ごとの種類別の発数（${TYPES_FROM} 年から）`, unit: ' 発' })}
       ${foldBox('年ごとの数を表で見る', typeTable)}` : `<p class="lead">${TYPES_FROM} 年から後の発射はない。</p>`}
-      ${how(`<p class="note">上の表の割合は、種類が分かる発射の中での割合。ミサイルの名前は、${ib.official ? `${ib.official} 発を防衛省、` : ''}${ib.cns} 発を米国の研究機関 CNS の記録で確かめた。${ib.none} 発は分からない。</p>`)}
+      ${how(`<p class="note">上の表の割合は、種類が分かる発射の中での割合。${ib.official || ib.cns ? 'ミサイルの名前は、' : ''}${ib.official ? `${ib.official} 発を防衛省${ib.cns ? '、' : 'の表で確かめた。'}` : ''}${ib.cns ? `${ib.cns} 発を米国の研究機関 CNS の記録で確かめた。` : ''}${ib.none ? `${ib.none} 発は分からない。` : ''}</p>`)}
     </div><div>
       <h3>固体燃料と液体燃料</h3>
       <table class="cmp"><thead><tr><td></td><th scope="col">${NOW}<small>${pp.now.n} 発</small></th><th scope="col">${PREV}<small>${pp.prev.n} 発</small></th></tr></thead><tbody>${propRows}</tbody></table>
@@ -527,9 +527,9 @@ function renderTrends() {
   <section class="sec t-years"><div class="sh">年ごとの発射数</div>
     <div class="ybars" role="img" aria-label="年ごとの発射数">${ys.map((y) => `<span class="${yearClass(y)}" title="${yearLabel(y)}"><span class="c">${y.shots || ''}</span>${yearBar(y, ymax, 64)}<span class="y">${String(y.year).slice(2)}</span></span>`).join('')}</div>
     ${how(`<p class="note">撃った数（発）。${part ? `${part.year} 年は、${S.f.d0.slice(5).replace('-', '/')} より後の発射だけを濃く描いた。` : ''}</p>`)}</section>`),
-    row('salvo', '続けて撃つ？', salvoRow(T.follow, T.clusters), `<section class="sec t-salvo"><div class="sh">続けて撃つとき</div>
+    row('salvo', '続けて撃つ？', salvoRow(T.follow, T.clusters, !!(S.f.missile || S.f.site || S.f.outcome)), `<section class="sec t-salvo"><div class="sh">続けて撃つとき</div>
     <dl class="kv">
-      <dt>2 発目を撃つまで</dt><dd>${sg.n ? `約 <b>${nf(sg.median)} 分</b><small>半分は ${nf(sg.q1)}〜${nf(sg.q3)} 分（2 発の時刻が分かる ${sg.n} 回）</small>` : `<span class="muted">2 発の時刻が分かる発射はない</span>`}</dd>
+      <dt>2 発目を撃つまで</dt><dd>${sg.n ? `約 <b>${nf(sg.median)} 分</b><small>${sg.n === 1 ? '1 回だけの記録' : `半分は ${nf(sg.q1)}〜${nf(sg.q3)} 分（2 発の時刻が分かる ${sg.n} 回）`}</small>` : `<span class="muted">2 発の時刻が分かる発射はない</span>`}</dd>
       <dt>1 回に撃つ数</dt><dd>${shotTable}</dd>
       <dt>1 週間以内にまた撃った</dt><dd><b>${pct(fu.share)}</b><small>${fu.n} 回のうち ${fu.near} 回</small></dd>
       <dt>発射が続いた時期</dt><dd>${bundleHtml}</dd>

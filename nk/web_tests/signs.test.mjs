@@ -22,7 +22,7 @@ test('形が違えば null（節も欄も出さない）', () => {
 });
 
 const FLAT = S('exercise-command', '米韓の大きな指揮所演習', [3, 3], [P('2016-01-01', even(1.68)), P('2022-01-01', even(1.1))]);
-const chance = (n, k) => `${n} 通りを比べて、ふだんと違う差が出たのは ${k} 個。出来事と発射に関係がなくても、平均 0.5〜0.6 個は出る計算になる。`;
+const chance = (n, k) => `出来事の種類と時期を組み合わせた ${n} 通りを比べ、ふだんとの差が出たのは ${k} 通り。関係がなくても、3 回に 1 回ほどは、どれかに偶然の差が出る。`;
 test('比べの数と偶然の当たり。出来事の足りない期間と、伴った数だけの系列は数えない', () => {
   assert.equal(totalsText(doc([FLAT, ANN, PAR])), chance(6, 0));
   assert.equal(totalsText(doc([EX, ANN, PAR])), chance(6, 1));
@@ -50,13 +50,13 @@ test('期間の数と窓の文', () => {
 
 test('開いた所の表と文', () => {
   assert.deepEqual(detailRows(S('a', '甲', [3, 0], [P('2016-01-01'), P('2022-01-01', FEW)])), [
-    ['前後に撃った日', ['24 日', '24 日']], ['ふだんなら', ['14.1 日', '—']], ['前後に発射があったのは', ['20 件のうち 11 件', '3 件のうち 1 件']],
+    ['数えた期間に撃った日', ['24 日', '24 日']], ['ふだんなら', ['14.1 日', '—']], ['発射と重なったのは', ['20 件のうち 11 件', '3 件のうち 1 件']],
   ]);
-  assert.deepEqual(detailRows(S('t', '丁', [3, 3], [P('2016-01-01', { ...FEW, verdict: null, hit: null })], 'accompany')), [['前後に撃った日', ['24 日']]]);
+  assert.deepEqual(detailRows(S('t', '丁', [3, 3], [P('2016-01-01', { ...FEW, verdict: null, hit: null })], 'accompany')), [['数えた期間に撃った日', ['24 日']]]);
   const at = (verdict) => detailText(P('2016-01-01', { verdict }));
-  assert.match(at('no-double'), /^2 倍に増えていれば/);
-  assert.match(at('no-triple'), /^3 倍に増えていれば.*2 倍では見落としやすい/);
-  assert.match(at('unknown'), /^3 倍に増えていても/);
+  assert.match(at('no-double'), /^発射がふだんの 2 倍に増えていれば/);
+  assert.match(at('no-triple'), /^発射がふだんの 3 倍に増えていれば.*2 倍だと見落としやすい/);
+  assert.match(at('unknown'), /^発射がふだんの 3 倍に増えていても/);
   assert.deepEqual([at('less-weak'), at('more-weak'), at('few'), at(null)], ['', '', '', '']);
 });
 

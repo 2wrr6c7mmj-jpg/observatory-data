@@ -30,7 +30,7 @@ const day = (d) => `${d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月 ${+d.slice(8, 10)
 export function bundleText(c) {
   if (!c.bundles) return null;
   const g = c.between, lines = [`そのうち最も多かったのは、${day(c.max.from)}〜${day(c.max.to)}で、${c.max.days} 日撃った`];
-  if (g.n >= MIN_N) lines.push(`時期と時期の間は、だいたい ${whole(g.median)} 日空く（半分は ${whole(g.q1)}〜${whole(g.q3)} 日）`);
+  if (g.n >= MIN_N) lines.push(`発射が 1 週間以上途切れた時は、次の発射まで、だいたい ${whole(g.median)} 日（半分は ${whole(g.q1)}〜${whole(g.q3)} 日）`);
   return { head: ['1 週間以内の間隔で続いた時期が ', `${c.bundles} 回`, 'あった'], lines };
 }
 

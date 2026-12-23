@@ -50,11 +50,9 @@ export function verdictTotals(doc) {
   const ps = doc.series.flatMap((s) => s.periods).filter((p) => p.verdict && p.verdict !== 'few');
   return { n: ps.length, moved: ps.filter((p) => isMore(p) || isLess(p)).length };
 }
-// 発射と無関係な出来事でも出る「多い」「少ない」の数の平均（作り物の発射で確かめた値）
-export const CHANCE = '0.5〜0.6';
 export function totalsText(doc) {
   const t = verdictTotals(doc);
-  return `${t.n} 通りを比べて、ふだんと違う差が出たのは ${t.moved} 個。出来事と発射に関係がなくても、平均 ${CHANCE} 個は出る計算になる。`;
+  return `出来事の種類と時期を組み合わせた ${t.n} 通りを比べ、ふだんとの差が出たのは ${t.moved} 通り。関係がなくても、3 回に 1 回ほどは、どれかに偶然の差が出る。`;
 }
 
 // 「多い」「少ない」の出た系列（伴った数だけの系列は入れない）
@@ -69,14 +67,14 @@ export function countText(p) {
 // 行を開いた所の表：[見出し, 期間ごとの値]。比べを出した期間が無ければ撃った日だけ
 export function detailRows(s) {
   const ps = s.periods, row = (label, f) => [label, ps.map((p) => f(p) || '—')], has = (f) => ps.some((p) => f(p) != null);
-  const out = [row('前後に撃った日', (p) => `${p.with} 日`)];
+  const out = [row('数えた期間に撃った日', (p) => `${p.with} 日`)];
   if (has((p) => p.moved_mean)) out.push(row('ふだんなら', (p) => (p.moved_mean == null ? '' : `${p.moved_mean.toFixed(1)} 日`)));
-  if (has((p) => p.hit)) out.push(row('前後に発射があったのは', (p) => `${p.events} 件のうち ${p.hit} 件`));
+  if (has((p) => p.hit)) out.push(row('発射と重なったのは', (p) => `${p.events} 件のうち ${p.hit} 件`));
   return out;
 }
 // 行を開いた所の文：どのくらいの増え方なら見つけられるか。「多い」「少ない」が出た時と、比べの無い期間は空
 export function detailText(p) {
-  return { 'no-double': '2 倍に増えていれば、半分以上の確率で見つけられる。', 'no-triple': '3 倍に増えていれば半分以上の確率で見つけられるが、2 倍では見落としやすい。', unknown: '3 倍に増えていても、見落とすことの方が多い。' }[p.verdict] || '';
+  return { 'no-double': '発射がふだんの 2 倍に増えていれば、この調べ方で気づける見込みは半分以上。', 'no-triple': '発射がふだんの 3 倍に増えていれば、この調べ方で気づける見込みは半分以上。2 倍だと見落としやすい。', unknown: '発射がふだんの 3 倍に増えていても、この調べ方では見落としやすい。' }[p.verdict] || '';
 }
 
 // 出来事の窓に入った発射日。dates は発射日の並び、窓は期間（from〜asof）で切る

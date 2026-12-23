@@ -40,7 +40,7 @@ test('発射が続いた時期の文：間の日数は 5 つ以上ある時だ�
   const ev = (...ds) => ds.map((date) => ({ date }));
   const all = { days: 174, bundles: 37, inBundle: 95, max: { from: '2022-09-25', to: '2022-10-14', days: 8 }, between: { n: 115, q1: 14.5, median: 24, q3: 51.5 } };
   assert.deepEqual(bundleText(all), { head: ['1 週間以内の間隔で続いた時期が ', '37 回', 'あった'],
-    lines: ['そのうち最も多かったのは、2022 年 9 月 25 日〜2022 年 10 月 14 日で、8 日撃った', '時期と時期の間は、だいたい 24 日空く（半分は 15〜52 日）'] });
+    lines: ['そのうち最も多かったのは、2022 年 9 月 25 日〜2022 年 10 月 14 日で、8 日撃った', '発射が 1 週間以上途切れた時は、次の発射まで、だいたい 24 日（半分は 15〜52 日）'] });
   assert.equal(bundleText(clusters(ev('2022-01-01', '2022-01-03'))).lines.length, 1);
   assert.equal(bundleText(clusters(ev('2022-01-01', '2022-03-01'))), null);
   assert.equal(bundleText(clusters([])), null);
