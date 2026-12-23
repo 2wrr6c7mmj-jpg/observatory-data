@@ -56,6 +56,20 @@ class Falls(unittest.TestCase):
                     lons = [p[1] for p in ring]
                     self.assertTrue(100 <= min(lons) and max(lons) <= 240 and max(lons) - min(lons) < 90)
 
+    def test_an_area_cut_at_the_date_line_is_one_ring_again(self):
+        # HYDROPAC 3738/2026, its corners shortened: west of the line, then east of it
+        west = [[9.15, 153.77], [20.63, 174.52], [22.72, 179.25], [23.13, 180], [19.92, 180], [19.35, 178.2], [8.8, 154.1]]
+        east = [[23.13, -180], [24.85, -176.22], [30.55, -150.27], [29.38, -150.25], [20.2, -179.12], [19.92, -180]]
+        whole = [[9.15, 153.77], [20.63, 174.52], [22.72, 179.25], [24.85, 183.78], [30.55, 209.73], [29.38, 209.75], [20.2, 180.88], [19.35, 178.2], [8.8, 154.1]]
+        for b in (east, east[::-1]):
+            out = F.shift_east({"polygons": [west, b], "circles": []})["polygons"]
+            self.assertEqual(len(out), 1)
+            ring = out[0]
+            turns = [x[k:] + x[:k] for x in (whole, whole[::-1]) for k in range(len(whole))]
+            self.assertIn(ring, turns)
+        apart = [[r[0] + 5, r[1]] for r in east]     # another area on the line stays apart
+        self.assertEqual(len(F.shift_east({"polygons": [west, apart], "circles": []})["polygons"]), 2)
+
     def test_the_days_after_the_first_range_are_read(self):
         jan = built(datetime(2027, 1, 1, tzinfo=timezone.utc))["falls"]
         self.assertEqual([(x["window_start_utc"], x["notices"][0]["id"]) for x in jan], [("2027-01-04T23:45:00Z", "NAVAREA XI 26-0553"), ("2027-01-05T20:32:00Z", "NAVAREA XI 26-0554")])

@@ -86,7 +86,36 @@ def attempt(notices: list[dict], now: datetime) -> tuple[datetime, datetime] | N
     return (short or slots or [None])[0]
 
 
+def _over_the_date_line(rings: list[list]) -> list[list]:
+    """Two rings that a publisher's area was cut into at the date line, made one again: each has one side on it (longitude
+    180) between the same two latitudes."""
+    def side(r):
+        at = [i for i in range(len(r)) if r[i][1] == 180 and r[(i + 1) % len(r)][1] == 180]
+        return at[0] if len(at) == 1 and sum(p[1] == 180 for p in r) == 2 else None
+    rings = [r[:-1] if len(r) > 3 and r[0] == r[-1] else r for r in rings]
+    out: list[list] = []
+    for r in rings:
+        i = side(r)
+        for k, q in enumerate(out):
+            j = side(q)
+            if i is None or j is None:
+                continue
+            a, b, c, d = r[i], r[(i + 1) % len(r)], q[j], q[(j + 1) % len(q)]
+            same = abs(a[0] - d[0]) < 0.02 and abs(b[0] - c[0]) < 0.02
+            flipped = abs(a[0] - c[0]) < 0.02 and abs(b[0] - d[0]) < 0.02
+            if not same and not flipped:
+                continue
+            mine = r[(i + 2) % len(r):] + r[:(i + 2) % len(r)]      # from the point after the side round to its end
+            rest = [p for p in mine if p[1] != 180]
+            other = [p for p in q[(j + 2) % len(q):] + q[:(j + 2) % len(q)] if p[1] != 180]
+            out[k] = other + (rest if same else rest[::-1])
+            break
+        else:
+            out.append(r)
+    return out
+
+
 def shift_east(n: dict) -> dict:
     """The polygons and circles of a written notice with longitudes 0-360: the Pacific in one piece."""
     move = lambda pts: [[p[0], round(_east(p[1]), 4)] for p in pts]
-    return {**n, "polygons": [move(r) for r in n["polygons"]], "circles": [{**c, "points": move(c["points"])} for c in n["circles"]]}
+    return {**n, "polygons": _over_the_date_line([move(r) for r in n["polygons"]]), "circles": [{**c, "points": move(c["points"])} for c in n["circles"]]}
