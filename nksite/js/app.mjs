@@ -469,7 +469,7 @@ function renderTrends() {
   const filtered = !isEmptyFilter(S.f);
   el.innerHTML = tight(`${filtered ? filterHtml : ''}<div class="folds">${[
     row('next', '次はいつ？', nextRow(w, last.date), `<section class="sec t-next"><div class="sh-row"><span class="sh">次の発射の予想</span>
-      <span class="muted">前回 ${esc(last.date)} ${esc(v(lastL?.time_jst) || '')} ${esc(lastL ? `${siteName(lastL)}から` : '')}、${w.elapsed} 日前</span></div>
+      <span class="muted">前回 ${esc(last.date)} ${esc([v(lastL?.time_jst), lastL && `${siteName(lastL)}から`].filter(Boolean).join('、'))}、${w.elapsed} 日前</span></div>
     <div class="big"><span class="glow-n">${w.from.slice(5)} → ${w.to.slice(5)}</span><span>これまでの発射の半分は、前回から ${w.q1}〜${w.q3} 日後だった。ちょうど真ん中は ${w.mid.slice(5)}。</span></div>
     ${windowRuler(w, matchMedia('(max-width: 760px)').matches ? { W: 400, fs: 16 } : { W: 820 })}
     <div class="state">いまは<b>${stateText}</b>。${S.years[0]}〜${S.years[1]} 年の全部の発射から計算した。</div>
@@ -560,7 +560,7 @@ function renderTrends() {
     renderTrends.xro?.disconnect(); renderTrends.xro = new ResizeObserver(upd); renderTrends.xro.observe(xs);
   }
   toLastYear();
-  if ($('t-clear')) $('t-clear').onclick = () => { S.f = { ...EMPTY_FILTER }; syncFilterInputs(); renderTrends(); };
+  if ($('t-clear')) $('t-clear').onclick = () => { S.f = { ...EMPTY_FILTER }; syncFilterInputs(); renderTrends(); $('t-tomap').focus({ preventScroll: true }); };
 }
 
 // ---- 諸元 ----
