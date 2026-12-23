@@ -127,11 +127,11 @@ nodes:
       - {dispatch: true}
     dispatches:
       - {to: od/proto, via: .github/workflows/notam-military.yml, token: GITHUB_TOKEN}
-    reads: [https://notam-watch.pages.dev/data/manifest.json]
+    reads: [https://notam-watch.pages.dev/data/manifest.json, https://ll.thespacedevs.com/]
     writes: [docs/data/notam/, docs/data/launches/notices.json, docs/data/launches/events.json,
-             docs/data/launches/zones.json]
-    code: [notam/**]
-    gate: [notam/*.test.mjs, tests.test_launch_zones, tests.test_launches]
+             docs/data/launches/zones.json, docs/data/launches/ll2.json]
+    code: [notam/**, collectors/ll2.py]
+    gate: [notam/*.test.mjs, tests.test_launch_zones, tests.test_launches, tests.test_ll2]
     monitor:
       health: {label: NOTAM・航行警報（軍事・発射）, event: [workflow_dispatch, schedule], sources: [launches], heartbeat_h: {warn: 6, alert: 24}}
 
@@ -144,12 +144,12 @@ nodes:
     starts:
       - {schedule: '23 1 * * *'}
       - {dispatch: true}
-    reads: [https://www.mnd.gov.tw/, https://ll.thespacedevs.com/]
-    writes: [docs/data/taiwan-mnd/, docs/data/launches/ll2.json, docs/data/jso/]
-    code: [collectors/taiwan_mnd.py, collectors/mnd_parse.py, collectors/ll2.py, jso/build.py]
+    reads: [https://www.mnd.gov.tw/]
+    writes: [docs/data/taiwan-mnd/, docs/data/jso/]
+    code: [collectors/taiwan_mnd.py, collectors/mnd_parse.py, jso/build.py]
     gate: [notam/*.test.mjs, unittest discover]
     monitor:
-      health: {label: 台湾国防部・発射・統幕の再構築, event: [schedule], sources: [taiwan-mnd, launches, jso]}
+      health: {label: 台湾国防部・統幕の再構築, event: [schedule], sources: [taiwan-mnd, jso]}
 
   od/jcg-senkaku:
     repo: observatory-data
@@ -837,7 +837,7 @@ known:
   - {rule: W1, node: od/translate, reason: 'K6。unittest discover を収集の前に回す。門を絞る PR は別', until: 2027-01-31}
   - {rule: W1, node: nc/collect, reason: 'K5。npm test を収集の前に回す。PR の CI（nc/check、T3）を足した後に門を絞る', until: 2027-01-31}
   # ---- W5（K9）：他のノードの出力を含む親を git add する
-  - {rule: W5, node: od/collect, reason: 'K9。git add docs/data（ディレクトリ全体）。T7 で taiwan-mnd・launches/ll2.json・jso に絞る', until: 2027-01-31}
+  - {rule: W5, node: od/collect, reason: 'K9。git add docs/data（ディレクトリ全体）。T7 で taiwan-mnd・jso に絞る', until: 2027-01-31}
   - {rule: W5, node: od/sat-ships, reason: 'sat/publish.sh が git add -A -- docs/data/sat（sat-confirm の confirm/・ocean-monitor の chips/ocean/ を含む）。絞る PR は別', until: 2027-01-31}
   # ---- E4（K1）：bot が起こした上流の回の後に workflow_run が起きない
   - {rule: E4, node: od/ew, match: od/jso-update, reason: 'K1。統幕の公開の後、警戒の指標が次の collect・pla・jcg・ew2 の後まで作り直されない。T7 で jso-update から ew を dispatch', until: 2027-01-31}

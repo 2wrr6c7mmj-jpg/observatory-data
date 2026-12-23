@@ -306,21 +306,25 @@
     }
    ],
    "reads": [
-    "https://notam-watch.pages.dev/data/manifest.json"
+    "https://notam-watch.pages.dev/data/manifest.json",
+    "https://ll.thespacedevs.com/"
    ],
    "writes": [
     "docs/data/notam/",
     "docs/data/launches/notices.json",
     "docs/data/launches/events.json",
-    "docs/data/launches/zones.json"
+    "docs/data/launches/zones.json",
+    "docs/data/launches/ll2.json"
    ],
    "code": [
-    "notam/**"
+    "notam/**",
+    "collectors/ll2.py"
    ],
    "gate": [
     "notam/*.test.mjs",
     "tests.test_launch_zones",
-    "tests.test_launches"
+    "tests.test_launches",
+    "tests.test_ll2"
    ],
    "monitor": {
     "health": {
@@ -357,18 +361,15 @@
     }
    ],
    "reads": [
-    "https://www.mnd.gov.tw/",
-    "https://ll.thespacedevs.com/"
+    "https://www.mnd.gov.tw/"
    ],
    "writes": [
     "docs/data/taiwan-mnd/",
-    "docs/data/launches/ll2.json",
     "docs/data/jso/"
    ],
    "code": [
     "collectors/taiwan_mnd.py",
     "collectors/mnd_parse.py",
-    "collectors/ll2.py",
     "jso/build.py"
    ],
    "gate": [
@@ -377,13 +378,12 @@
    ],
    "monitor": {
     "health": {
-     "label": "台湾国防部・発射・統幕の再構築",
+     "label": "台湾国防部・統幕の再構築",
      "event": [
       "schedule"
      ],
      "sources": [
       "taiwan-mnd",
-      "launches",
       "jso"
      ]
     }
@@ -2457,6 +2457,7 @@
    "kind": "push",
    "paths": [
     "docs/data/launches/events.json",
+    "docs/data/launches/ll2.json",
     "docs/data/launches/notices.json",
     "docs/data/launches/zones.json"
    ],
@@ -2467,8 +2468,7 @@
    "to": "od/proto",
    "kind": "push",
    "paths": [
-    "docs/data/jso/",
-    "docs/data/launches/ll2.json"
+    "docs/data/jso/"
    ],
    "fires_for": "human_only"
   },
@@ -2925,7 +2925,7 @@
   {
    "rule": "W5",
    "node": "od/collect",
-   "reason": "K9。git add docs/data（ディレクトリ全体）。T7 で taiwan-mnd・launches/ll2.json・jso に絞る",
+   "reason": "K9。git add docs/data（ディレクトリ全体）。T7 で taiwan-mnd・jso に絞る",
    "until": "2027-01-31"
   },
   {
@@ -3028,13 +3028,12 @@
   },
   {
    "file": "collect.yml",
-   "label": "台湾国防部・発射・統幕の再構築",
+   "label": "台湾国防部・統幕の再構築",
    "event": [
     "schedule"
    ],
    "sources": [
     "taiwan-mnd",
-    "launches",
     "jso"
    ]
   },

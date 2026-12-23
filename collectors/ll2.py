@@ -14,6 +14,7 @@ written atomically (a killed run never leaves half a file).
 """
 from __future__ import annotations
 
+import argparse
 import http.client
 import json
 import os
@@ -102,11 +103,27 @@ def merge(store: dict, rows: list[dict], now: str) -> dict:
     return store
 
 
-def main() -> int:
+def fresh(store: dict, now: datetime, hours: float) -> bool:
+    """Whether the stored records were read less than `hours` ago (an unreadable or future time counts as old)."""
+    try:
+        t = datetime.strptime(str(store.get("last_retrieved_utc")), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    return timedelta(0) <= now - t < timedelta(hours=hours)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Launch Library 2 records")
+    ap.add_argument("--max-age-hours", type=float, default=0,
+                    help="ask only when the stored records are at least this old (0: always)")
+    args = ap.parse_args(argv or [])
     now = datetime.now(timezone.utc)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     path = OUT / "ll2.json"
     store = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if args.max_age_hours and fresh(store, now, args.max_age_hours):
+        print(f"::notice::Launch Library 2: records of {store['last_retrieved_utc']} kept (younger than {args.max_age_hours:g} h)")
+        return 0
     rows, errors = fetch_all(now)
     if rows:
         store = merge(store, rows, stamp)
@@ -119,4 +136,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

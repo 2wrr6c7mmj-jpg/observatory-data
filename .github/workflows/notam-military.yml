@@ -3,8 +3,8 @@ name: NOTAM military notices (East Asia)
 # 東アジアの軍事演習・射撃・発射・危険区域の告知を docs/data/notam/ に公開する（notam/military.mjs）。
 # 取得は2時間に1回（UTC の奇数時 50 分）。NOTAM Watch の公開（偶数時 13 分から）と重ならない。
 # 同じ回で発射関連の告知（NOTAM と航行警報）を蓄積し、発射ごとの区域・推定発射地点・機種を docs/data/launches/ に出す
-# （notam/extract.mjs → notam/launches.py。打上げ記録 ll2.json は collect.yml が毎日更新）。
-# main に書くのは docs/data/notam/ と docs/data/launches/ だけ（ll2.json は除く）。テストが通ったときだけ公開する。
+# （notam/extract.mjs → notam/launches.py。打上げ記録 ll2.json もここで 6 時間ごとに取り直す）。
+# main に書くのは docs/data/notam/ と docs/data/launches/ だけ。テストが通ったときだけ公開する。
 on:
   schedule:
     - cron: '50 1-23/2 * * *'
@@ -30,12 +30,15 @@ jobs:
       - name: Tests
         run: |
           node --test notam/*.test.mjs
-          python -m unittest tests.test_launches tests.test_launch_zones
+          python -m unittest tests.test_launches tests.test_launch_zones tests.test_ll2
       - name: robots.txt (collectors/polite.py; skipped when disallowed or unverifiable)
         run: |
           python -c "from collectors.polite import require_allowed; print('::notice title=robots::', require_allowed('https://notam-watch.pages.dev/data/manifest.json', 'observatory-data/1').reason)"
       - name: Build docs/data/notam
         run: node notam/military.mjs docs/data/notam
+      # 2 時間ごとの回のうち、保存した記録が 5.5 時間より古い回だけ取る（1 回 2 リクエスト、1 日 4 回）。取れなければ警告を出し、前の記録のまま続ける
+      - name: Launch Library 2 records (every 6 hours)
+        run: python -m collectors.ll2 --max-age-hours 5.5
       - name: Launch notices, events and zones
         run: |
           node notam/extract.mjs /tmp/launch-extract.json
@@ -43,7 +46,7 @@ jobs:
       - name: Publish changed data (docs/data/notam and docs/data/launches only)
         id: publish
         run: |
-          git add docs/data/notam docs/data/launches/notices.json docs/data/launches/events.json docs/data/launches/zones.json
+          git add docs/data/notam docs/data/launches/notices.json docs/data/launches/events.json docs/data/launches/zones.json docs/data/launches/ll2.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           # exported, not git -c: the rebase in tools/push_retry.sh makes new commits too
           export GIT_AUTHOR_NAME="observatory-data bot" GIT_COMMITTER_NAME="observatory-data bot"

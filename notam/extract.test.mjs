@@ -52,6 +52,22 @@ test("keeps China's short surface-to-unlimited closures, which name no launch", 
   assert.deepEqual(out[0].evidence, ['cn-closure']);
 });
 
+test('keeps a closure given as prohibited, and one whose reserve day makes the period long', () => {
+  const t = (d, h, m = 0) => Date.UTC(2026, 11, d, h, m);
+  const item = (id, q, start, end, rest, alt = '000/999') => ({id, start, end, shapes: [], text: `${id} NOTAMN\r\nQ)ZLHW/${q}/IV/BO/W/${alt}/3951N10132E027\r\nA)ZLHW B)x C)y\r\n${rest}`});
+  const data = {aviation: {items: [
+    item('A6674/26', 'QRTLP', t(23, 12), t(23, 12, 20), 'E) THE AREA WITHIN A CIRCLE CENTERED AT N413245E0862222 WITH RADIUS OF 55KM CLSD.'),
+    item('A6547/26', 'QRDCA', t(17, 13), t(18, 4, 38), 'D)1300-1518 ON 17, 0220-0438 ON 18\r\nE) A TEMPORARY DANGER AREA ESTABLISHED'),
+    item('NIGHT', 'QRDCA', t(17, 23), t(20, 1), 'D)2300-0100 DLY\r\nE) A TEMPORARY DANGER AREA'),
+    item('CNL', 'QRDXX', t(22, 2), t(22, 3), 'E) CNL NTM.'),
+    item('ALLDAY', 'QRDCA', t(17, 0), t(19, 12), 'D)0000-1200 DLY\r\nE) A TEMPORARY DANGER AREA'),
+    item('NODFIELD', 'QRDCA', t(17, 0), t(18, 12), 'E) A TEMPORARY DANGER AREA 1300-1400'),
+    item('WEEKS', 'QRDCA', t(1, 1), t(20, 2), 'D)0100-0200 DLY\r\nE) A TEMPORARY DANGER AREA'),
+    item('AIRSHOW', 'QRTCA', t(7, 2, 20), t(13, 7), 'D)0220-0620 ON DEC 07\r\nE) AIRSHOW', '000/187'),
+  ]}, maritime: {items: []}};
+  assert.deepEqual(launchNotices(data).map(n => n.id), ['A6674/26', 'A6547/26', 'NIGHT']);
+});
+
 // The transport cases below build manifests with NOTAM Watch's own (vendored) writer.
 import {fetchSnapshot} from './extract.mjs';
 import {makeSnapshotTransport, snapshotHash} from './vendor/snapshot-transport.mjs';

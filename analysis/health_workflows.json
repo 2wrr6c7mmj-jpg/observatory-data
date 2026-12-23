@@ -70,13 +70,12 @@
  },
  {
   "file": "collect.yml",
-  "label": "台湾国防部・発射・統幕の再構築",
+  "label": "台湾国防部・統幕の再構築",
   "event": [
    "schedule"
   ],
   "sources": [
    "taiwan-mnd",
-   "launches",
    "jso"
   ]
  },
