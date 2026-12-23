@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   CLASSES, NO_CLASS, classOf, classCounts, placeIndex, resolvePlace, withPlaces, placeCounts, placeShift, classPlaces, multiPlaceEvents,
-  salvoCompare, statedShots, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
+  salvoCompare, isMod, statedShots, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
 } from '../../nksite/js/where.mjs';
-import { typesLine, modShotsText } from '../../nksite/js/findings.mjs';
+import { typesLine, modShotsText, shotsText, sharedText } from '../../nksite/js/findings.mjs';
 import { EMPTY_FILTER, filterLaunches } from '../../nksite/js/data.mjs';
 import { siteHabits, trendsData } from '../../nksite/js/habits.mjs';
 
@@ -84,12 +84,18 @@ test('発数の比べ：防衛省の数字と CNS の両方がある回だけ', 
   assert.deepEqual([t(2, '少なくとも2発'), t(3, '少なくとも2発・少なくとも1発'), t(1, '少なくとも1発・1発'), t(null, '少なくとも1発', 2)], ['少なくとも 2 発', '少なくとも 3 発', '1 発', '少なくとも 2 発']);
 });
 
-test('防衛省の発数：発表に記載が無く CNS の発で埋めた回だけ、無しに戻す', () => {
-  const src = (...o) => o.map((org) => ({ org }));
-  const xs = [L('2022-01-27', 'a', null, { event: 'f', sources: src('防衛省・内閣官房', 'CNS North Korea') }), L('2022-01-05', 'a', null, { event: 'm', sources: src('防衛省・内閣官房') }),
-    L('2022-10-28', 'a', null, { event: 't', sources: src('防衛省・内閣官房', 'CNS North Korea') }), L('2017-01-01', 'a', null, { event: 'c', sources: src('CNS North Korea') })];
-  const e = (id, shots_text, source = 'mod') => ({ id, shots: 2, shots_text, source });
-  assert.deepEqual(statedShots([e('f', null), e('m', null), e('t', '2発'), e('c', null, 'cns')], xs).map((x) => x.shots), [null, 2, 2, 2]);
+test('防衛省の発数：防衛省が書いた数だけを数え、CNS で足した発と韓国軍の回は混ぜない', () => {
+  const e = (shots, mod_shots, source = 'mod', o = {}) => ({ shots, mod_shots, min_shots: shots ?? 3, shots_text: null, source, ...o });
+  // 記載が無く CNS で埋めた回・「少なくとも 1 発」に斉射を足した回・CNS の回・韓国軍の回
+  const xs = [e(2, null), e(2, 2), e(null, 1, 'mod', { shots_text: '少なくとも1発' }), e(2, null, 'cns'), e(4, null, 'jcs', { shots_text: '4発' })];
+  assert.deepEqual(statedShots(xs).map((x) => x.shots), [null, 2, 1, 2, 4]);
+  assert.deepEqual(xs.map(isMod), [true, true, true, false, false]);
+  assert.deepEqual(xs.map(modShotsText), ['発数の記載なし', '2 発', '少なくとも 1 発', '発表なし', '発表なし']);
+  assert.deepEqual(xs.map(shotsText), ['2 発', '2 発', '3 発以上（防衛省の発表は少なくとも 1 発）', '2 発', '4 発']);
+  assert.equal(shotsText({ shots: null, min_shots: 3, mod_shots: null, shots_text: '複数発', source: 'mod' }), '3 発以上（防衛省の発表は複数発）');
+  assert.equal(shotsText({ shots: null, min_shots: 2, mod_shots: null, shots_text: '複数発', source: 'mod' }), '複数発');
+  assert.deepEqual([...xs, null, e(1, null, 'jcs')].map(sharedText), ['', '', '', '', '4 発まとめての値', '', '']);
+  assert.equal(shotsText({ shots: null, min_shots: 1, mod_shots: null, shots_text: '数発', source: 'jcs' }), '数発');
 });
 
 test('年ごとの区分：2012 年から。期間の外の年は行にしない', () => {

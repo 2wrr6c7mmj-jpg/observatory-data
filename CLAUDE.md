@@ -38,6 +38,7 @@
 - 取り込みは `nk-update.yml`。時計（`tools/site_clock.sh`）が 1 時間ごとに起動し、cron は予備（10:41・18:41・02:41 JST）。流れ：`python -m nk.update mod`（防衛省の新しい発表だけ → `nk/source/releases.jsonl`）→ `python -m nk.update cns`（nk-missile-tests の先頭のコミットが変わった時だけ → `nk/source/cns.json`）→ `python -m nk.build`（`docs/data/nk/`）→ 公開。
 - 前段の門は `tests.test_nk_*` だけ。この試験に、取り込みで変わる中身への完全一致や、`cns.json` の鍵が表にあることの確かめを書かない。
 - 「nk-update unknown key」の失敗は、公開が済んだ後の知らせ。弾種の鍵は `nk/specs.json`、地点の鍵は `nk/sites.json` と `nksite/geo/sites.json` に足す。次の回で埋まる。
+- 韓国軍だけが発表した弾道ミサイルの発射は `nk/source/jcs.json` に 1 行足す（出典 2 つ以上、「数発」は `shots` を null、弾種の名前は書かない。巡航ミサイルと放射砲は入れない）。足したら `python -m nk.build`。防衛省か CNS に同じ発射が載れば自動でそちらを使い、使わなかった行は `status.json` の `jcs_unused` に出る（消してよい）。`nk-update jcs` の警告は同じ日に別の回がある知らせ（同じ発射なら手の行を消す）、失敗は表の誤り（公開済み。その行だけ飛ばした）。
 - 出来事との突き合わせ（`nk/signs.py` → `docs/data/nk/signs2.json`）の材料は `nk/source/signs/`。演習・党の会議・最高人民会議・閲兵式が終わったら、始まりと終わりの日がそろった物を行に足し、そろわない物は `missing.json` に書く。試験場の画像の報告（`imagery.json`）は CSIS Beyond Parallel の記事で、発射日を見ずに区分（change・quiet・other）を付けて足し、`checked` を記事の一覧を見た日にする。発射の後を受けた記事と解説は `counted: false`。窓・期間・判定の決まりは結果を見て動かさない。比べ方は第 2 版（発射の束を前後 30 日で動かす。定義は `docs/data/nk/meta.json` の `signs`）。`signs.json` は第 1 版の最後の結果で、書き換えない。見つける力（`power`）は、発射日・出来事の日付・決まりの印（`stamp`）が変わった時だけ計算する。計算の仕方を変えたら `VERSION` を上げる。材料の確かめは `tests/test_nk_signs_source.py`（取り込みの前段には入れない）。
 - 止めるときはリポジトリの変数 `NK_UPDATE` を `off` にする。
 - 「傾向と分析」の画面は、問いと答えの行だけを見せ、図・表・数え方はその下に畳む。文はニュースの記事のような普通の日本語で書く（「窓」「束」「母数」「差は見えない」のような、作る側の言葉を出さない）。

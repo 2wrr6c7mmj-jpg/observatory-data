@@ -422,15 +422,22 @@ def run_unknown(status: Path = STATUS) -> int:
 
 
 def run_signs(status: Path = STATUS) -> int:
-    """組み立ての出力 status.json の signs_errors を見る。signs2.json を作れなかった理由があれば ::error を出して 1、無ければ 0。"""
+    """組み立ての出力 status.json の signs_errors と jcs_errors を見る。signs2.json を作れなかった理由か、韓国軍の表
+    （nk/source/jcs.json）の飛ばした行があれば ::error を出して 1、無ければ 0。韓国軍の回と同じ日に別の回があれば ::warning。"""
     try:
-        errs = json.loads(status.read_text(encoding="utf-8")).get("signs_errors") or []
+        doc = json.loads(status.read_text(encoding="utf-8"))
+        errs, hand, near = doc.get("signs_errors") or [], doc.get("jcs_errors") or [], doc.get("jcs_same_day") or []
+        near = [f"{x['event']} と {'・'.join(x['others'])}" for x in near]
     except Exception as e:  # noqa: BLE001 - 理由を注釈に出してから失敗にする
         note("error", "nk-update signs", f"{status.name} を読めない（{type(e).__name__}: {e}）")
         return 1
+    for x in near[:UNKNOWN_LINES]:
+        note("warning", "nk-update jcs", f"韓国軍の表の回と同じ日に別の回がある。同じ発射なら nk/source/jcs.json の行を消す：{x}")
+    for x in hand[:UNKNOWN_LINES]:
+        note("error", "nk-update jcs", f"韓国軍の表の行を飛ばした（nk/source/jcs.json を直す）：{x}")
     if not errs:
         note("notice", "nk-update signs", "出来事との突き合わせは作り直した")
-        return 0
+        return 1 if hand else 0
     for x in errs[:UNKNOWN_LINES]:
         note("error", "nk-update signs", f"signs2.json は前のまま（nk/source/signs/ を直す）：{x}")
     if len(errs) > UNKNOWN_LINES:

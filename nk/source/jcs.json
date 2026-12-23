@@ -1,0 +1,93 @@
+{
+ "about": "韓国軍だけが発表した弾道ミサイルの発射。足し方と決まりは nk/jcs.py",
+ "rows": [
+  {
+   "date": "2022-11-05",
+   "time_jst": "11:32",
+   "time_text": "11時32分頃から11時59分頃",
+   "site": null,
+   "site_text": "平安北道 東林一帯",
+   "area_text": "黄海",
+   "shots": 4,
+   "min_shots": 4,
+   "shots_text": "4発",
+   "kind_text": "短距離弾道ミサイル",
+   "kind_certain": true,
+   "class": "SRBM",
+   "apogee_km": 20,
+   "range_km": 130,
+   "announced_by": "韓国軍合同参謀本部",
+   "checked": "2026-12-23",
+   "sources": [
+    {
+     "name": "NEWSIS",
+     "url": "https://www.newsis.com/view/NISX20221105_0002074881"
+    },
+    {
+     "name": "Dawn",
+     "url": "https://dawn.com/news/1719257"
+    }
+   ]
+  },
+  {
+   "date": "2024-05-17",
+   "time_jst": "15:10",
+   "time_text": "15時10分頃",
+   "site": null,
+   "site_text": "江原道 元山一帯",
+   "area_text": "日本海",
+   "shots": null,
+   "min_shots": 2,
+   "shots_text": "数発",
+   "kind_text": "短距離弾道ミサイル",
+   "kind_certain": false,
+   "class": "SRBM",
+   "apogee_km": null,
+   "range_km": 300,
+   "announced_by": "韓国軍合同参謀本部",
+   "checked": "2026-12-23",
+   "sources": [
+    {
+     "name": "NEWSIS",
+     "url": "https://www.newsis.com/view/NISX20240517_0002738862"
+    },
+    {
+     "name": "マネートゥデイ",
+     "url": "https://www.mt.co.kr/politics/2024/05/17/2024051717071175509"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "time_jst": "16:20",
+   "time_text": "16時20分頃",
+   "site": "chongju",
+   "site_text": "平安北道 定州郡一帯",
+   "area_text": "黄海",
+   "shots": null,
+   "min_shots": 1,
+   "shots_text": "数発（近距離弾道ミサイルを含む）",
+   "kind_text": "近距離弾道ミサイル",
+   "kind_certain": true,
+   "class": "SRBM",
+   "apogee_km": null,
+   "range_km": null,
+   "announced_by": "韓国軍合同参謀本部",
+   "checked": "2026-12-23",
+   "sources": [
+    {
+     "name": "聯合ニュース",
+     "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1455214"
+    },
+    {
+     "name": "ニュースピム",
+     "url": "https://www.newspim.com/news/view/20261216001158"
+    },
+    {
+     "name": "Korea JoongAng Daily",
+     "url": "https://www.koreajoongangdaily.com/korea/north-korea-fires-ballistic-missiles-after-trump-xi-discuss-korean-peninsula/13027100"
+    }
+   ]
+  }
+ ]
+}

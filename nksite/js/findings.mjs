@@ -69,9 +69,18 @@ export function typesLine(rows) {
 
 // 防衛省の発数の文。最後の発表が「少なくとも」なら、それを落とさない。防衛省の発表が無い回は「発表なし」
 export function modShotsText(e) {
-  if (e.source === 'cns') return '発表なし';
-  if ((e.shots_text || '').split('・').pop().startsWith('少なくとも')) return `少なくとも ${e.shots ?? e.min_shots} 発`;
-  return e.shots != null ? `${e.shots} 発` : e.shots_text || '発数の記載なし';
+  if (e.source !== 'mod') return '発表なし';
+  const n = e.mod_shots === undefined ? e.shots ?? e.min_shots : e.mod_shots, stated = e.mod_shots === undefined ? e.shots : n;
+  if (n != null && (e.shots_text || '').split('・').pop().startsWith('少なくとも')) return `少なくとも ${n} 発`;
+  return stated != null ? `${stated} 発` : e.shots_text || '発数の記載なし';
+}
+// 札の高度・飛距離の断り：韓国軍の発表は、何発かの値をまとめて 1 つで出す
+export const sharedText = (e) => (e?.source === 'jcs' && e.shots > 1 ? `${e.shots} 発まとめての値` : '');
+// 札の発数。防衛省の数より多くの発がほかの記録で分かる回は、分かっている数を先に書く
+export function shotsText(e) {
+  if (e.shots != null) return `${e.shots} 発`;
+  if (e.source === 'mod' && e.min_shots > Math.max(2, e.mod_shots ?? 0)) return `${e.min_shots} 発以上${e.shots_text ? `（防衛省の発表は${modShotsText(e)}）` : ''}`;
+  return e.shots_text || (e.min_shots != null ? `${e.min_shots} 発以上` : '—');
 }
 
 // 数字と日本語の間の空白を詰める（「12 月 15 日」→「12月15日」）。名前と数を並べる欄（「短距離 23」）の空白は残す

@@ -34,7 +34,7 @@ def launch():
 def event():
     return {
         "id": "2026-12-10-a", "date": "2026-12-10",
-        "shots": 2, "min_shots": 2, "shots_text": "少なくとも2発", "cns_shots": 2,
+        "shots": 2, "min_shots": 2, "mod_shots": 2, "shots_text": "少なくとも2発", "cns_shots": 2,
         "launches": ["2026-12-10-a-1", "2026-12-10-a-2"],
         "editions": [{"url": "https://www.mod.go.jp/j/press/news/2026/12/10d.html",
                       "edition": "初報", "published_jst": None}],
@@ -44,7 +44,7 @@ def event():
 class TestConstants(unittest.TestCase):
     def test_words(self):
         self.assertEqual(set(schema.BASIS),
-                         {"published", "figure", "computed", "provisional", "cns"})
+                         {"published", "figure", "computed", "provisional", "cns", "jcs"})
         self.assertEqual(set(schema.ID_BASIS), {"official", "dprk", "hq", "cns"})
 
 
@@ -481,6 +481,8 @@ class TestEvent(unittest.TestCase):
         self.bad(ev, "min_shots")
         ev = event()
         ev.update(shots=None, min_shots=2, shots_text=None)
+        self.assertEqual(schema.validate_event(ev), [])          # 発の行が 2 つあるので、言い回しは無くてよい
+        ev["launches"] = ["2026-12-10-a-1"]
         self.bad(ev, "shots_text")
         ev = copy.deepcopy(ev)
         ev.update(shots=None, min_shots=1, shots_text=None, launches=[])
