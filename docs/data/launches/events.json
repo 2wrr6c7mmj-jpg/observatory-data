@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23T05:41:27Z",
+ "generated_utc": "2026-12-23T07:26:53Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2297,7 +2297,7 @@
    "country": "CHN",
    "lat": 28.247059,
    "lon": 102.029008,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
    "slug": "long-march-2c-unknown-payload",
    "event_index": 61
   },
@@ -2315,7 +2315,7 @@
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
    "slug": "long-march-4b-unknown-payload",
    "event_index": 62
   },
@@ -2333,7 +2333,7 @@
    "country": "CHN",
    "lat": 36.631333,
    "lon": 121.198361,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/?format=api",
    "slug": "smart-dragon-3-geely-constellation-group-07",
    "event_index": 63
   },
@@ -2531,7 +2531,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/?format=api",
    "slug": "h3-22-jsdf-sda-satellite",
    "event_index": null
   },
