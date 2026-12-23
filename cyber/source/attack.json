@@ -1,5 +1,5 @@
 {
-"version":"20.1",
+"version":"20.2",
 "groups":{
 "G0001":{"name":"Axiom","aliases":["Group 72"],"tools":["S0009","S0012","S0013","S0021","S0032","S0203","S0412","S0672"],"cves":["CVE-2012-1889","CVE-2012-4792","CVE-2013-3893","CVE-2014-0322"],"reports":6,"report_years":[[2013,1],[2014,2],[2015,2]]},
 "G0002":{"name":"Moafee","aliases":[],"tools":["S0012"],"cves":[],"reports":1,"report_years":[[2014,1]]},
@@ -148,6 +148,7 @@
 "G1023":{"name":"APT5","aliases":["Mulberry Typhoon","MANGANESE","BRONZE FLEETWOOD","Keyhole Panda","UNC2630"],"tools":["S0002","S0007","S0012","S0032","S0039","S0057","S0104","S1050","S1104","S1108","S1109","S1110","S1113"],"cves":["CVE-2022-27518"],"reports":8,"report_years":[[2015,1],[2021,2],[2022,1],[2023,1],[2024,1]]},
 "G1024":{"name":"Akira","aliases":["GOLD SAHARA","PUNK SPIDER","Howling Scorpius"],"tools":["S0002","S0029","S0349","S0552","S1040","S1129","S1191","S1194"],"cves":[],"reports":7,"report_years":[[2023,3],[2024,3]]},
 "G1026":{"name":"Malteiro","aliases":[],"tools":["S1122"],"cves":[],"reports":2,"report_years":[[2021,1],[2023,1]]},
+"G1027":{"name":"CyberAv3ngers","aliases":["Soldiers of Solomon","HYDRO KITTEN","UNC5691","Storm-0784","TGR-STA-1128"],"tools":[],"cves":[],"reports":10,"report_years":[[2023,2],[2024,2],[2025,1],[2026,5]]},
 "G1028":{"name":"APT-C-23","aliases":["Mantis","Arid Viper","Desert Falcon","TAG-63","Grey Karkadann","Big Bang APT","Two-tailed Scorpion"],"tools":["S0339"],"cves":[],"reports":2,"report_years":[[2020,1],[2023,1]]},
 "G1030":{"name":"Agrius","aliases":["Pink Sandstorm","AMERICIUM","Agonizing Serpens","BlackShadow"],"tools":["S0002","S0073","S0590","S1132","S1133","S1134","S1135","S1136","S1137"],"cves":["CVE-2018-13379"],"reports":4,"report_years":[[2021,1],[2023,3]]},
 "G1031":{"name":"Saint Bear","aliases":["Storm-0587","TA471","UAC-0056","Lorec53"],"tools":["S1017","S1018"],"cves":["CVE-2017-11882"],"reports":2,"report_years":[[2022,1],[2023,1]]},
@@ -178,7 +179,8 @@
 "G1056":{"name":"TeamPCP","aliases":["PCPCat","ShellForce","DeadCatx3","SHADOW-WATER-058","UNC6780"],"tools":["S9041","S9042","S9043"],"cves":["CVE-2025-55182","CVE-2026-33634"],"reports":17,"report_years":[[2026,17]]},
 "G1057":{"name":"ShinyHunters","aliases":["UNC6240","Bling Libra"],"tools":["S0183"],"cves":["CVE-2026-35273"],"reports":8,"report_years":[[2021,1],[2024,2],[2025,2],[2026,3]]},
 "G1058":{"name":"The Gentlemen","aliases":["Storm-2697","GOLD SHERWOOD"],"tools":["S0029","S0645","S9051"],"cves":[],"reports":8,"report_years":[[2025,1],[2026,7]]},
-"G1059":{"name":"NIMBUS MANTICORE","aliases":["UNC1549","TA455","COBALT SMOKEY"],"tools":["S9052","S9053","S9057","S9058","S9059","S9060","S9061","S9062","S9063","S9064","S9065","S9066","S9067"],"cves":[],"reports":5,"report_years":[[2024,1],[2025,3],[2026,1]]}
+"G1059":{"name":"NIMBUS MANTICORE","aliases":["UNC1549","TA455","COBALT SMOKEY"],"tools":["S9052","S9053","S9057","S9058","S9059","S9060","S9061","S9062","S9063","S9064","S9065","S9066","S9067"],"cves":[],"reports":5,"report_years":[[2024,1],[2025,3],[2026,1]]},
+"G1060":{"name":"VAPOR PANDA","aliases":[],"tools":["S0057","S0154"],"cves":[],"reports":2,"report_years":[[2026,2]]}
 },
 "tools":{
 "S0002":["Mimikatz",0],

@@ -1,6 +1,10 @@
 {
-"version":"2026.12.22",
+"version":"2026.12.23",
 "rows":[
+["CVE-2026-156442","Quantum","CatDV","2026-12-23",0],
+["CVE-2026-156441","Quantum","CatDV","2026-12-23",0],
+["CVE-2026-144980","Six Apart","Movable Type","2026-12-23",0],
+["CVE-2026-125615","Six Apart","Movable Type","2026-12-23",0],
 ["CVE-2026-145459","Apple","iOS and iPadOS","2026-12-22",0],
 ["CVE-2026-138442","ServiceNow","ServiceNow AI Platform","2026-12-22",0],
 ["CVE-2026-155117","Mitel","MiCollab","2026-12-18",0],
