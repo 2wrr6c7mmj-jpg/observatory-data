@@ -3,7 +3,7 @@
 台本を書く側が選び、ここで確かめる。通らない行だけを捨て、出来事は落とさない（表が欠けても、読み上げと字幕は変わらない）。
 行の形：{"k": "中間線越え", "v": "11", "unit": "機", "cue": "11機", "hot": true}
   k 項目の名前（10 字以内）／v 値（22 字以内）／unit 数の単位（v が数だけのとき、大きく出す）／
-  cue 読み上げの文に出る語（この語が読まれる時に行が出る）／hot 赤で強める（1 件に 1 行まで）
+  cue 読み上げの文に出る語（この語が読まれる時に行が出る）／hot 色で強める（1 件に 1 行まで）
 ふだんの数：{"base": "tw-aircraft"}。値は台本に書かず、ここで公開データから数える。
 """
 import csv
@@ -41,7 +41,7 @@ def base_tw_aircraft(today, path=PLA_DAILY):
     if len(vals) < BASE_DAYS * 0.8:
         return None
     m = statistics.median(vals)
-    return {'k': 'ふだん', 'v': f'1日 {m:g}機（30日の中央値）', 'note': 'ふだんの機数：台湾国防部の発表を PLA Activity Tracker（Adam Pan、CC BY 4.0）が集計した値から計算',
+    return {'k': 'ふだん', 'v': f'1日 {m:g}機（30日の中央値）', 'note': 'ふだんの機数：PLA Activity Tracker（Adam Pan、CC BY 4.0）から計算',
             'url': 'https://pla-tracker.skyfaring.net/'}
 
 
