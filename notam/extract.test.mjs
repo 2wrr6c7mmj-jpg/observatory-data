@@ -82,6 +82,8 @@ test('keeps the falling areas of HYDROPAC, whose text is only facts, and joins t
   assert.deepEqual(out.map(n => [n.id, n.evidence.at(-1), n.shapes.length, n.shapes[0].kind, n.shapes[0].points.length]), [['HYDROPAC 3711/2026', 'hydropac-fall', 1, 'polygon', 4]]);
   const bow = [point(30, 178), point(29, -178), point(31, -178), point(28, 178)];
   assert.equal(joinCorners(bow), bow);   // sides that cross: not an area in this order
+  const two = [...corners, corners[0], point(10, 160), point(11, 161), point(10, 162), point(10, 160)];
+  assert.deepEqual(joinCorners(two).map(s => [s.kind, s.points.length]), [['polygon', 4], ['polygon', 3]]);
   assert.equal(joinCorners(corners.slice(0, 2)).length, 2);
   const mixed = [...corners, {kind: 'circle', points: [[30, 178]], radius: 1000}];
   assert.equal(joinCorners(mixed), mixed);

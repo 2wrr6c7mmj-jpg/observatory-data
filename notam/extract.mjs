@@ -84,6 +84,14 @@ const crosses = (a, b, c, d) => {
 export function joinCorners(list) {
   const pts = (list ?? []).filter(s => s?.kind === 'point' && s.points?.length === 1).map(s => s.points[0]);
   if (pts.length < 3 || pts.length > 60 || pts.length !== list.length) return list;
+  // a corner given again closes an area: what follows it is another one
+  const back = pts.findIndex((p, i) => i >= 3 && p[0] === pts[0][0] && p[1] === pts[0][1]);
+  if (back > 0) {
+    const first = joinCorners(list.slice(0, back)), rest = list.slice(back + 1);
+    if (!rest.length) return first;
+    const others = joinCorners(rest);
+    return first[0].kind === 'polygon' && others[0].kind === 'polygon' ? [...first, ...others] : list;
+  }
   const ring = pts.map(([lat, lon]) => [lat, (lon + 360) % 360]), n = ring.length;
   for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++)
     if (!(i === 0 && j === n - 1) && crosses(ring[i], ring[i + 1], ring[j], ring[(j + 1) % n])) return list;

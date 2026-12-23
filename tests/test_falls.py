@@ -89,6 +89,24 @@ class Falls(unittest.TestCase):
         self.assertNotIn("P7000/26", [m["id"] for x in out["falls"] for m in x["notices"]])
         self.assertIn("P7000/26", [m["id"] for x in Z.build(ns, L.SITES, NOW, [])["falls"] + Z.build(ns, L.SITES, NOW, [])["launches"] for m in x["notices"]])   # and never lost
 
+    def test_a_group_that_reaches_west_stays_with_the_launches_and_is_listed_once(self):
+        two = [n(f"P710{i}/26", [[24.5, lon - .5], [25.5, lon - .5], [25.5, lon + .5], [24.5, lon + .5]], f"P710{i}/26 NOTAMN\nQ)RJJJ/QXXXX/\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY",
+                 "2026-12-22T10:00:00Z", "2026-12-22T11:00:00Z", "aviation") for i, lon in enumerate((143, 147))]
+        out = built(more=two)
+        self.assertEqual([sorted(m["id"] for m in x["notices"]) for x in out["launches"]], [["P7100/26", "P7101/26"]])
+        self.assertNotIn("P7101/26", [m["id"] for x in out["falls"] for m in x["notices"]])
+
+    def test_the_days_left_are_counted(self):
+        left = lambda now: next(m["reserve_slots"] for x in built(now)["falls"] for m in x["notices"] if m["id"] == "NAVAREA XI 26-0553")
+        self.assertEqual((left(NOW), left(datetime(2026, 12, 22, 12, tzinfo=timezone.utc))), (6, 4))
+
+    def test_the_ways_a_warning_lists_its_days(self):
+        ref = datetime(2026, 12, 17, tzinfo=timezone.utc)
+        for days, want in {"20 TO 22 DEC AND 04 TO 05 JAN 2027. AREA": [20, 21, 22, 4, 5], "20 TO 22 DEC AND 04 JAN. AREA": [20, 21, 22, 4],
+                           "20 TO 21 AND 24 TO 26 DEC. AREA": [20, 21, 24, 25, 26], "14 TO 15 DEC.\nAREA": [14, 15], "20 TO 22. AREA": []}.items():
+            with self.subTest(days=days):
+                self.assertEqual([a.day for a, _ in Z.text_periods("SPACE DEBRIS. 2032Z TO 2358Z DAILY " + days, ref)], want)
+
     def test_the_sulu_sea_and_other_oceans_are_not_the_pacific(self):
         at = lambda lat, lon: {"areas": [{"centre": (lat, lon)}]}
         self.assertEqual([F.is_pacific(at(*p)) for p in ((9, 119), (30, 130), (-11.6, 138.8), (30, -178), (15, 160), (-30, 80), (30, -60))],

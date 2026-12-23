@@ -92,10 +92,11 @@ EN_PERIOD = re.compile(r"(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*(?:([A-Z]{3})\.?\s*
 CN_PERIOD = re.compile(r"(?:(\d{1,2})月)?(\d{1,2})日(\d{2})(\d{2})时至(?:(?:(\d{1,2})月)?(\d{1,2})日)?(\d{2})(\d{2})时")
 # one slot a day: China's maritime English "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC", NAVAREA XI "0130Z TO 0501Z
 # DAILY 14 TO 20 NOV" and "2217Z TO 0144Z COMMENCING DAILY 14 TO 20 NOV"
-EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*(?:UTC|Z)\s*TO\s*(\d{2})(\d{2})\s*(?:UTC|Z)\s*(?:COMMENCING\s+)?DAILY\s*(?:FROM\s*)?(\d{1,2})\s*TO\s*(\d{1,2})\s*([A-Z]{3})\b"
-                      # "DAILY 20 TO 22 DEC AND 04 TO 07 JAN 2027": the later days of the same warning
-                      r"((?:(?:\s*\d{4})?\s*(?:,|AND)\s*\d{1,2}\s*TO\s*\d{1,2}\s*[A-Z]{3}\b)*)")
-MORE_DAYS = re.compile(r"(\d{1,2})\s*TO\s*(\d{1,2})\s*([A-Z]{3})\b")
+_MON = r"(?!AND)[A-Z]{3}\b"
+EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*(?:UTC|Z)\s*TO\s*(\d{2})(\d{2})\s*(?:UTC|Z)\s*(?:COMMENCING\s+)?DAILY\s*(?:FROM\s*)?"
+                      # "20 TO 22 DEC AND 04 TO 07 JAN 2027", "20 TO 22 AND 24 TO 26 DEC", "20 TO 22 DEC AND 04 JAN"
+                      rf"(\d{{1,2}}\s*TO\s*\d{{1,2}}\s*(?:{_MON})?(?:(?:\s*\d{{4}}\b)?\s*(?:,|AND)\s*\d{{1,2}}\b(?:\s*TO\s*\d{{1,2}}\b)?\s*(?:{_MON})?)*)")
+EN_DAYS = re.compile(rf"\b(\d{{1,2}})\b(?:\s*TO\s*(\d{{1,2}})\b)?\s*({_MON})?")
 D_FIELD = re.compile(r"\bD\)\s*(?:DAILY|DLY)?\s*(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DAILY|DLY)?\s*(?=E\))")
 E_DAILY = re.compile(r"\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DLY|DAILY)\b")   # in the text: "NOV 14-20 2026, 0130-0501 DLY"
 CANCEL_SELF = re.compile(r"CANCEL THIS MSG\s+(\d{2})(\d{2})(\d{2})Z\s+([A-Z]{3})")
@@ -118,8 +119,12 @@ def _near_year(month: int, day: int, h: int, m: int, ref: datetime, shift=timede
 def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
     out = []
     for m in EN_DAILY.finditer(re.sub(r"\s+", " ", text)):   # one slot a day (the warning may break the line anywhere)
-        h1, n1, h2, n2, *first, more = m.groups()
-        for d1, d2, mon in [tuple(first), *MORE_DAYS.findall(more)]:
+        h1, n1, h2, n2, listed = m.groups()
+        mon, days = None, []
+        for d1, d2, own in reversed(EN_DAYS.findall(listed)):   # days without a month are of the month named after them
+            mon = own or mon
+            days.append((d1, d2 or d1, mon))
+        for d1, d2, mon in reversed(days):
             if mon not in MON or not int(d1) <= int(d2) <= 31:
                 continue
             for d in range(int(d1), int(d2) + 1):
@@ -646,7 +651,9 @@ def build_falls(notices: dict[str, dict], now: datetime, att: dict) -> list[dict
     """The falling areas over the Pacific in force or beginning within LAUNCH_HORIZON_DAYS (notam/falls.py), in the shape of
     a launch with no site: what no launch, and no launch point, took."""
     horizon = now + timedelta(days=LAUNCH_HORIZON_DAYS)
-    taken = {k for row in att["rows"] for k in row["notices"]} | {k for g in att["groups"] if g["pad"] is not None for k in g["notices"]}
+    # a group with no launch point stays with the launches unless all of it lies over the Pacific
+    taken = {k for row in att["rows"] for k in row["notices"]} | \
+        {k for g in att["groups"] if g["pad"] is not None or not all(F.is_pacific(notices[k]) for k in g["notices"]) for k in g["notices"]}
     pool = {k: n for k, n in notices.items() if k not in taken and n.get("kind") in A.LAUNCH_KINDS and F.is_pacific(n) and slots_of(n)
             and max(s[1] for s in slots_of(n)) >= now}
     out = []
@@ -659,7 +666,8 @@ def build_falls(notices: dict[str, dict], now: datetime, att: dict) -> list[dict
             x = F.shift_east(_notice_out(k, pool[k], None, False, None))
             mine = [p for p in slots_of(pool[k]) if p[0] <= slot[1] and slot[0] <= p[1]]
             if mine and mine[0][1] - mine[0][0] <= DAY_SLOT:
-                x.update(slot_start_utc=fmt(mine[0][0]), slot_end_utc=fmt(mine[0][1]), role="main", reserve_slots=max(0, len(slots_of(pool[k])) - 1))
+                x.update(slot_start_utc=fmt(mine[0][0]), slot_end_utc=fmt(mine[0][1]), role="main",
+                         reserve_slots=sum(p[1] >= now for p in slots_of(pool[k])) - 1)   # the days still ahead after this one
             elif not mine:
                 x["role"] = "other_day"
             ns.append(x)
