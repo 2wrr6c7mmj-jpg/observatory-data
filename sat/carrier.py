@@ -33,6 +33,8 @@ OFFSETS_M = (25.0, 35.0, 45.0)  # off the section line = about 40-60 m off the q
 VV_DB = -8.0
 PRESENT_M = 140.0
 ABSENT_M = 60.0
+BLACK = 16                     # a pixel with no channel above this was not imaged (color.py paints it black; water keeps its blue)
+MISSING_MAX = 0.2              # more of the face than this not imaged: no answer
 # the ends of each face on the section line (the middle points of the end sections, OSM), and the way out to the water
 FACES = {
     "QGZ": ({"id": "west", "name": "西側", "ways": "527583619:R:05-07", "line": [[120.005823, 35.716479], [120.006364, 35.719242]], "out": [-1, 0]},
@@ -43,7 +45,7 @@ FACES = {
 NOTE = ("空母の桟橋の面ごとに、空母級の船がいるかを Sentinel-1 の VV から判定する。岸壁から約 40〜60 m 沖の 3 本の線の VV の平均が "
         f"{VV_DB:g} dB を超えて続く長さ（run_m）が {PRESENT_M:g} m 以上なら present、{ABSENT_M:g} m 以下なら absent、その間は unclear。"
         "日付を伏せた光学画像の目視（AI、前後 2 日以内）のある 15 面で、present は 140〜250 m、absent は 0〜30 m。"
-        "艦名は読まない。隻数の札には足さない。楡林の南側は確かめが済んでいない（unverified）")
+        "面が画像の外か、2 割を超えて写っていない撮影は outside。艦名は読まない。隻数の札には足さない。楡林の南側は確かめが済んでいない（unverified）")
 
 
 def samples(face: dict, bbox, width: int, height: int):
@@ -81,7 +83,7 @@ def run_m(values) -> float:
 
 
 def measure(vv, bbox, face: dict) -> float | None:
-    """``vv``: rows of dB (any 2-D indexable of the chip). None when the face is not wholly inside the chip."""
+    """``vv``: rows of dB (any 2-D indexable of the chip). None when the face is not wholly inside the chip or not imaged."""
     height, width = len(vv), len(vv[0])
     lines = samples(face, bbox, width, height)
     if any(not (0 <= c < width and 0 <= r < height) for line in lines for c, r in line):
@@ -91,6 +93,8 @@ def measure(vv, bbox, face: dict) -> float | None:
         v = [float(vv[r][c]) for c, r in pts]
         v = [x for x in v if x == x]
         vals.append(sum(v) / len(v) if v else None)
+    if sum(v is None for v in vals) > MISSING_MAX * len(vals):
+        return None
     return run_m(vals)
 
 
@@ -108,8 +112,8 @@ def read_vv(path: Path, chip_px):
     from . import color
     lo, hi = color.VV_RANGE
     with Image.open(path) as im:
-        a = np.asarray(im.convert("RGB").crop((0, 0, chip_px[0], chip_px[1])), dtype=float)[..., 0]
-    return a / 255.0 * (hi - lo) + lo
+        a = np.asarray(im.convert("RGB").crop((0, 0, chip_px[0], chip_px[1])), dtype=float)
+    return np.where(a.max(axis=2) > BLACK, a[..., 0] / 255.0 * (hi - lo) + lo, np.nan)
 
 
 def scenes(out: Path, site: str) -> dict:

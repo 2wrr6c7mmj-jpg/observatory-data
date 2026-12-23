@@ -52,6 +52,9 @@ class CarrierTest(unittest.TestCase):
         self.assertIsNone(carrier.measure(sea(), [119.955, 35.72, 120.032, 35.745], FACE["west"]))
         self.assertEqual(carrier.state(None), "outside")
 
+    def test_face_not_imaged(self):
+        self.assertIsNone(carrier.measure([[float("nan")] * W for _ in range(H)], BBOX, FACE["west"]))
+
     def test_no_data_breaks_a_run(self):
         self.assertEqual(carrier.run_m([0, 0, None, 0]), 20.0)
 
@@ -76,12 +79,16 @@ class CarrierTest(unittest.TestCase):
             vv = np.array(ship(sea(), FACE["east"], 240))
             red = np.clip((vv + 22) / 22 * 255, 0, 255).astype("uint8")
             (out / "chips" / "QGZ").mkdir(parents=True)
-            Image.fromarray(np.dstack([red, red, red])).save(out / "x.webp", quality=90)
+            blue = np.full_like(red, 120)
+            Image.fromarray(np.dstack([red, red, blue])).save(out / "x.webp", quality=90)
             chip = {"acquired_utc": "2026-12-20T09:55:40Z", "bbox": BBOX, "chip_px": [W, H], "image": "x.webp"}
             (out / "chips" / "QGZ" / "a.json").write_text(json.dumps(chip))
             doc = carrier.write(out)
             got = doc["sites"]["QGZ"]["scenes"]["2026-12-20T09:55:40Z"]
             self.assertEqual({k: v["state"] for k, v in got.items()}, {"west": "absent", "east": "present"})
+            Image.new("RGB", (W, H + 20)).save(out / "x.webp", quality=90)      # the edge of the pass: nothing imaged
+            got = carrier.build(out)["sites"]["QGZ"]["scenes"]["2026-12-20T09:55:40Z"]
+            self.assertEqual({v["state"] for v in got.values()}, {"outside"})
             self.assertEqual(json.loads((out / carrier.FILE).read_text(encoding="utf-8")), doc)
 
 
