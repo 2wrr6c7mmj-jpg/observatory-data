@@ -70,6 +70,45 @@ test('keeps a closure given as prohibited, and one whose reserve day makes the p
   assert.deepEqual(launchNotices(data).map(n => n.id), ['A6674/26', 'A6547/26', 'NIGHT']);
 });
 
+test('keeps the falling areas of HYDROPAC, whose text is only facts, and joins the corners given as points', async () => {
+  const {joinCorners} = await import('./extract.mjs');
+  const point = (lat, lon) => ({kind: 'point', points: [[lat, lon]]});
+  const corners = [point(30, 178), point(31, -178), point(29, -178), point(28, 178)];
+  const data = {aviation: {items: []}, maritime: {items: [
+    {id: 'HYDROPAC 3711/2026', text: 'HYDROPAC 3711/2026\n海域：NORTH PACIFIC\n内容：宇宙物体の落下・危険な作業・活動', shapes: corners},
+    {id: 'HYDROPAC 3490/2026', text: 'HYDROPAC 3490/2026\n海域：NORTH PACIFIC\n内容：射撃訓練', shapes: corners},
+  ]}};
+  const out = launchNotices(data);
+  assert.deepEqual(out.map(n => [n.id, n.evidence.at(-1), n.shapes.length, n.shapes[0].kind, n.shapes[0].points.length]), [['HYDROPAC 3711/2026', 'hydropac-fall', 1, 'polygon', 4]]);
+  const bow = [point(30, 178), point(29, -178), point(31, -178), point(28, 178)];
+  assert.equal(joinCorners(bow), bow);   // sides that cross: not an area in this order
+  const two = [...corners, corners[0], point(10, 160), point(11, 161), point(10, 162), point(10, 160)];
+  assert.deepEqual(joinCorners(two).map(s => [s.kind, s.points.length]), [['polygon', 4], ['polygon', 3]]);
+  assert.equal(joinCorners(corners.slice(0, 2)).length, 2);
+  const mixed = [...corners, {kind: 'circle', points: [[30, 178]], radius: 1000}];
+  assert.equal(joinCorners(mixed), mixed);
+});
+
+test('the Pacific: reservations for launches and re-entries, under keys of their own', async () => {
+  const {pacificNotices, pacificReplaced, pacificMissing, readPacific} = await import('./extract.mjs');
+  const area = [{kind: 'polygon', points: [[22, -170], [23, -160], [21, -160], [20, -170]]}];
+  const it = (id, body, shapes = area, type = 'NOTAMN') => ({id, location: 'KZAK', start: Date.UTC(2026, 11, 22, 20), end: Date.UTC(2026, 11, 23), shapes, text: `${id} ${type}\nQ) KZAK/QRAXX/IV/NBO/W/000/999/\nA) KZAK E) ${body}`});
+  const payload = {items: [
+    it('A6119/26', 'ZAK AIRSPACE DCC STARSHIP FLT 16 STLK 31-3 STNR ALT RESERVATION REENTRY WI AN AREA DEFINED AS ...'),
+    it('A6151/26', 'SPACEX HAS PLANNED A ROCKET LAUNCH. DEBRIS FM THIS LAUNCH WILL FALL WI AN AREA ...'),
+    it('A6131/26', 'ZAK AIRSPACE DCC BRAVO THREE STNR ALT RESERVATION WI AN AREA DEFINED AS ...'),
+    it('A6179/26', '(TDM TRK A ... FOR STARSHIP REENTRY)'),
+    it('A6192/26', 'AIRSPACE W237J ACT', [{kind: 'point', points: [[47, -125]]}]),
+    it('A6148/26', 'ZAK AIRSPACE SPACEX HAS PLANNED A ROCKET LAUNCH. CANCELED', [], 'NOTAMC A6120/26'),
+  ], statuses: [{code: 'KZAK', fetchedAt: 1e12}, {code: 'PGZU', fetchedAt: null}]};
+  assert.deepEqual(pacificNotices(payload).map(n => n.key), ['aviation:KZAK:A6119/26', 'aviation:KZAK:A6151/26']);
+  assert.deepEqual(Object.keys(pacificReplaced(payload)), ['aviation:KZAK:A6120/26']);
+  assert.deepEqual([pacificMissing(payload, 1e12 + 3600000), pacificMissing(payload, 1e12 + 7 * 3600000)], [['PGZU'], ['KZAK', 'PGZU']]);
+  assert.equal(pacificNotices({items: [it('A1/26', 'DCC STLK 17-30 STNR ALT RESERVATION'), it('A2/26', 'FALCON 9 GRP 17-30')]}).length, 2);
+  for (const broken of [{items: 5}, {items: [], statuses: 5}, {items: {a: 1}}]) assert.throws(() => readPacific(broken));
+  assert.deepEqual([pacificNotices(null), pacificMissing(null)], [[], ['KZAK', 'PGZU', 'PGUM']]);
+});
+
 // The transport cases below build manifests with NOTAM Watch's own (vendored) writer.
 import {fetchSnapshot} from './extract.mjs';
 import {makeSnapshotTransport, snapshotHash} from './vendor/snapshot-transport.mjs';

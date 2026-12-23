@@ -307,7 +307,8 @@
    ],
    "reads": [
     "https://notam-watch.pages.dev/data/manifest.json",
-    "https://ll.thespacedevs.com/"
+    "https://ll.thespacedevs.com/",
+    "https://raw.githubusercontent.com/2wrr6c7mmj-jpg/notam-collector/data/public/api/nms-pacific.json"
    ],
    "writes": [
     "docs/data/notam/",
@@ -323,6 +324,7 @@
    "gate": [
     "notam/*.test.mjs",
     "tests.test_launch_zones",
+    "tests.test_falls",
     "tests.test_launches",
     "tests.test_ll2"
    ],

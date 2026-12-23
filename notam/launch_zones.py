@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from analysis.links import external  # only an outside publisher's page reaches the site
 from notam import attribution as A
+from notam import falls as F
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -30,7 +31,7 @@ DETOUR = re.compile(r"\bQARCH\b|\bALTN\s+RTE\b|\bALTERNATE\s+ROUTE|\bRTE\s+CLSD\
 GROUND_FIRING = re.compile(r"\bFRNG\b")
 RANGE_NAME = re.compile(r"MANEUVERING AREA|MANEUVER AREA|TRAINING AREA|FIRING RANGE|演習場", re.I)
 FALL = re.compile(r"\bSTAGE\s+FALLING|FALLING AREA|FALL AREA OF[\s\S]{0,60}DEBRIS|SPACE DEBRIS|ROCKET DEBRIS|DEBRIS FALL"
-                  r"|WRECKAGE (?:FROM|OF) THE ROCKET|ROCKET WRECKAGE|火箭残骸|残骸坠落|残骸落|落下物", re.I)
+                  r"|WRECKAGE (?:FROM|OF) THE ROCKET|ROCKET WRECKAGE|火箭残骸|残骸坠落|残骸落|落下物|宇宙物体の落下", re.I)
 ROCKET = re.compile(r"ROCKET LAUNCH|SPACE LAUNCH|LAUNCH VEHICLE|MISSILE LAUNCH|火箭发射|航天发射|发射火箭|ロケット打上げ|ロケット発射", re.I)
 # "ROCKET FIRING" is a launch in the English of China's maritime authorities (the Chinese of the same warning: 火箭发射);
 # elsewhere it is naval gunnery with rockets, which is not a launch.
@@ -60,7 +61,7 @@ def kind_of(text: str) -> str | None:
 
 
 # ---------- issuers ----------
-FIR_COUNTRY = {"RP": "PH", "RJ": "JP", "RO": "JP", "RK": "KR", "RC": "TW", "ZK": "KP", "UH": "RU", "VV": "VN"}
+FIR_COUNTRY = {"RP": "PH", "RJ": "JP", "RO": "JP", "RK": "KR", "RC": "TW", "ZK": "KP", "UH": "RU", "VV": "VN", "KZ": "US", "PG": "US"}
 MSA_PROVINCE = "琼浙鲁沪云冀辽闽粤桂津苏"
 COUNTRY_JA = {"JP": "日本", "PH": "フィリピン", "CN": "中国", "KR": "韓国", "KP": "北朝鮮", "TW": "台湾", "RU": "ロシア",
               "VN": "ベトナム", "US": "米国"}
@@ -78,6 +79,8 @@ def issuer_of(n: dict) -> tuple[str | None, str]:
         return "JP", "日本（海上保安庁）"
     if re.match(rf"[{MSA_PROVINCE}]航警", nid) or re.search(r"MSA\s*CHINA", text):
         return "CN", "中国（海事局）"
+    if nid.startswith("HYDROPAC"):
+        return "US", "米国（国家地理空間情報局）"
     if nid.startswith("TW-"):
         return "TW", "台湾（漁業署）"
     return None, n.get("authority") or "発出者の記載なし"
@@ -89,7 +92,11 @@ EN_PERIOD = re.compile(r"(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*(?:([A-Z]{3})\.?\s*
 CN_PERIOD = re.compile(r"(?:(\d{1,2})月)?(\d{1,2})日(\d{2})(\d{2})时至(?:(?:(\d{1,2})月)?(\d{1,2})日)?(\d{2})(\d{2})时")
 # one slot a day: China's maritime English "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC", NAVAREA XI "0130Z TO 0501Z
 # DAILY 14 TO 20 NOV" and "2217Z TO 0144Z COMMENCING DAILY 14 TO 20 NOV"
-EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*(?:UTC|Z)\s*TO\s*(\d{2})(\d{2})\s*(?:UTC|Z)\s*(?:COMMENCING\s+)?DAILY\s*(?:FROM\s*)?(\d{1,2})\s*TO\s*(\d{1,2})\s*([A-Z]{3})")
+_MON = r"(?:" + "|".join(MON) + r")[A-Z]*"   # DEC, DECEMBER
+EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*(?:UTC|Z)\s*TO\s*(\d{2})(\d{2})\s*(?:UTC|Z)\s*(?:COMMENCING\s+)?DAILY\s*(?:FROM\s*)?"
+                      # "20 TO 22 DEC AND 04 TO 07 JAN 2027", "20 TO 22 AND 24 TO 26 DEC", "20 TO 22 DEC AND 04 JAN"
+                      rf"(\d{{1,2}}\s*TO\s*\d{{1,2}}\s*(?:{_MON})?(?:(?:\s*\d{{4}}\b)?\s*(?:,|AND)\s*\d{{1,2}}\b(?:\s*TO\s*\d{{1,2}}\b)?\s*(?:{_MON})?)*)")
+EN_DAYS = re.compile(rf"\b(\d{{1,2}})\b(?:\s*TO\s*(\d{{1,2}})\b)?\s*({_MON})?")
 D_FIELD = re.compile(r"\bD\)\s*(?:DAILY|DLY)?\s*(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DAILY|DLY)?\s*(?=E\))")
 E_DAILY = re.compile(r"\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:DLY|DAILY)\b")   # in the text: "NOV 14-20 2026, 0130-0501 DLY"
 CANCEL_SELF = re.compile(r"CANCEL THIS MSG\s+(\d{2})(\d{2})(\d{2})Z\s+([A-Z]{3})")
@@ -112,8 +119,14 @@ def _near_year(month: int, day: int, h: int, m: int, ref: datetime, shift=timede
 def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
     out = []
     for m in EN_DAILY.finditer(re.sub(r"\s+", " ", text)):   # one slot a day (the warning may break the line anywhere)
-        h1, n1, h2, n2, d1, d2, mon = m.groups()
-        if mon in MON and int(d1) <= int(d2) <= 31:
+        h1, n1, h2, n2, listed = m.groups()
+        mon, days = None, []
+        for d1, d2, own in reversed(EN_DAYS.findall(listed)):   # days without a month are of the month named after them
+            mon = own[:3] or mon
+            days.append((d1, d2 or d1, mon))
+        for d1, d2, mon in reversed(days):
+            if mon not in MON or not int(d1) <= int(d2) <= 31:
+                continue
             for d in range(int(d1), int(d2) + 1):
                 a, b = _near_year(MON[mon], d, int(h1), int(n1), ref), _near_year(MON[mon], d, int(h2), int(n2), ref)
                 if a and b:
@@ -219,7 +232,8 @@ def stated_site(text: str) -> list[float] | None:
 
 
 ACTOR = [(re.compile(r"\bBY CHINA\b|CHINA(?:'S)? (?:AERO)?SPACE|\bCAAC\b", re.I), "CN"),
-         (re.compile(r"NORTH KOREA|\bDPRK\b", re.I), "KP")]
+         (re.compile(r"NORTH KOREA|\bDPRK\b", re.I), "KP"),
+         (re.compile(r"\bSTARSHIP\b|\bSPACEX\b|\bFALCON\b|\bSTARLINK\b|\bSTLK\b", re.I), "US")]
 
 
 def actor_of(text: str) -> str | None:
@@ -235,6 +249,8 @@ def normalise(n: dict) -> dict:
     kind = kind_of(text)
     if kind is None and "cn-closure" in (n.get("evidence") or []):
         kind = "closure"   # China's short surface-to-unlimited closure (notam/extract.mjs cnClosure)
+    if kind != "intercept" and "pacific-fall" in (n.get("evidence") or []):
+        kind = "fall"      # whatever words it uses: a reservation for a launch or a re-entry over the Pacific (notam/extract.mjs pacificNotices)
     out = {**n, "kind": kind, "stated_site": stated_site(text), "country": cc, "issuer": issuer, "period_basis": "notam-watch",
            "actor": actor_of(text),
            # the text speaks of the launch itself, whatever its kind: a warning that gives the launch point and the debris
@@ -455,9 +471,10 @@ def rocket_ja(name: str | None) -> str | None:
 
 # ---------- zones.json ----------
 def build(notices: dict[str, dict], sites: dict, now: datetime, ll2: list[dict] | None = None, att: dict | None = None) -> dict:
-    """zones.json: the launches of the 区域 screen at `now`."""
+    """zones.json: the launches of the 区域 screen at `now`, and the falling areas over the Pacific, which are tied to none."""
+    att = att or A.attribute(notices, ll2 or [], sites, now, DONE)
     return {"generated_utc": now.strftime(ISO), "kinds": KINDS, "launch_horizon_days": LAUNCH_HORIZON_DAYS,
-            "launches": build_launches(ll2 or [], notices, sites, now, att)}
+            "launches": build_launches(ll2 or [], notices, sites, now, att), "falls": build_falls(notices, now, att)}
 
 
 # ---------- launches first (owner, 2026-11-23) ----------
@@ -584,6 +601,8 @@ def build_launches(ll2: list[dict], notices: dict[str, dict], sites: dict, now: 
         a, b = g["window"]
         if b < now or a > horizon:
             continue
+        if g["pad"] is None and all(F.is_pacific(notices[k]) for k in g["notices"]):
+            continue   # listed with the falling areas (build_falls)
         ns = [_notice_out(k, notices[k], None, False, None) for k in g["notices"] if (_t(notices[k].get("end_utc")) or now) >= now]
         if not ns:
             continue
@@ -629,3 +648,37 @@ def build_launches(ll2: list[dict], notices: dict[str, dict], sites: dict, now: 
         })
     out.sort(key=lambda x: (x["estimated_window"] or {}).get("start_utc") or x["net_utc"] or x["window_start_utc"] or "")
     return out
+
+
+def build_falls(notices: dict[str, dict], now: datetime, att: dict) -> list[dict]:
+    """The falling areas over the Pacific in force or beginning within LAUNCH_HORIZON_DAYS (notam/falls.py), in the shape of
+    a launch with no site: what no launch, and no launch point, took."""
+    horizon = now + timedelta(days=LAUNCH_HORIZON_DAYS)
+    # a group with no launch point stays with the launches unless all of it lies over the Pacific
+    taken = {k for row in att["rows"] for k in row["notices"]} | \
+        {k for g in att["groups"] if g["pad"] is not None or not all(F.is_pacific(notices[k]) for k in g["notices"]) for k in g["notices"]}
+    pool = {k: n for k, n in notices.items() if k not in taken and n.get("kind") in A.LAUNCH_KINDS and F.is_pacific(n) and slots_of(n)
+            and max(s[1] for s in slots_of(n)) >= now}
+    out = []
+    for keys in F.groups(pool):
+        slot = F.attempt([pool[k] for k in keys], now)
+        if slot is None or slot[0] > horizon:
+            continue
+        ns = []
+        for k in keys:
+            x = F.shift_east(_notice_out(k, pool[k], None, False, None))
+            mine = [p for p in slots_of(pool[k]) if p[0] <= slot[1] and slot[0] <= p[1]]
+            if mine and mine[0][1] - mine[0][0] <= DAY_SLOT:
+                x.update(slot_start_utc=fmt(mine[0][0]), slot_end_utc=fmt(mine[0][1]), role="main",
+                         reserve_slots=sum(p[1] >= now for p in slots_of(pool[k])) - 1)   # the days still ahead after this one
+            elif not mine:
+                x["role"] = "other_day"
+            ns.append(x)
+        ns.sort(key=lambda x: {"main": 0, "other_day": 2}.get(x["role"], 1))
+        out.append({
+            "id": f"fall:{slot[0].strftime('%Y-%m-%dT%H:%MZ')}:{ns[0]['id']}", "basis": "fall", "name": None, "rocket": None, "rocket_ja": None,
+            "provider": None, "status": None, "net_utc": None, "window_start_utc": fmt(slot[0]), "window_end_utc": fmt(slot[1]),
+            "orbit": None, "mission_type": None, "url": None, "slug": None, "site": None, "region": F.region_of([pool[k] for k in keys]),
+            "estimated_window": {"start_utc": fmt(slot[0]), "end_utc": fmt(slot[1])}, "notice_state": "matched", "notices": ns,
+        })
+    return sorted(out, key=lambda x: x["window_start_utc"])

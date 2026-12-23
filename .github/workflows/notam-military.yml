@@ -30,7 +30,7 @@ jobs:
       - name: Tests
         run: |
           node --test notam/*.test.mjs
-          python -m unittest tests.test_launches tests.test_launch_zones tests.test_ll2
+          python -m unittest tests.test_launches tests.test_launch_zones tests.test_falls tests.test_ll2
       - name: robots.txt (collectors/polite.py; skipped when disallowed or unverifiable)
         run: |
           python -c "from collectors.polite import require_allowed; print('::notice title=robots::', require_allowed('https://notam-watch.pages.dev/data/manifest.json', 'observatory-data/1').reason)"

@@ -72,6 +72,54 @@ export function cnClosure(item) {
   return slots.length > 0 && span <= CLOSURE_DAYS * 24 * HOUR && slots.every(min => min <= CLOSURE_HOURS * 60);
 }
 
+// The NGA's HYDROPAC warnings come as facts, without the original text: "内容：宇宙物体の落下・…" names a falling area.
+const HYDROPAC_FALL = /^HYDROPAC [\s\S]*宇宙物体の落下/;
+export const hydropacFall = item => String(item?.id ?? '').startsWith('HYDROPAC ') && HYDROPAC_FALL.test(String(item?.text ?? ''));
+const crosses = (a, b, c, d) => {
+  const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+};
+/** One area whose corners NOTAM Watch gave as single points: the ring through them in the order given, when no two sides cross
+ * (longitudes 0-360, so that a ring over the date line is one piece). Otherwise the shapes as they are. */
+export function joinCorners(list) {
+  const pts = (list ?? []).filter(s => s?.kind === 'point' && s.points?.length === 1).map(s => s.points[0]);
+  if (pts.length < 3 || pts.length > 60 || pts.length !== list.length) return list;
+  // a corner given again closes an area: what follows it is another one
+  const back = pts.findIndex((p, i) => i >= 3 && p[0] === pts[0][0] && p[1] === pts[0][1]);
+  if (back > 0) {
+    const first = joinCorners(list.slice(0, back)), rest = list.slice(back + 1);
+    if (!rest.length) return first;
+    const others = joinCorners(rest);
+    return first[0].kind === 'polygon' && others[0].kind === 'polygon' ? [...first, ...others] : list;
+  }
+  const ring = pts.map(([lat, lon]) => [lat, (lon + 360) % 360]), n = ring.length;
+  for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++)
+    if (!(i === 0 && j === n - 1) && crosses(ring[i], ring[i + 1], ring[j], ring[(j + 1) % n])) return list;
+  return [{kind: 'polygon', points: pts}];
+}
+
+// The NOTAMs of the Pacific (KZAK, Guam: notam-collector pacific.mjs) that close an area for a launch or a re-entry: "SPACEX HAS
+// PLANNED A ROCKET LAUNCH. DEBRIS FM THIS LAUNCH WILL FALL W..." (A6151/26), "ZAK AIRSPACE DCC STARSHIP FLT 16 STLK 31-3 STNR ALT
+// RESERVATION REENTRY WI AN AREA DEFINED AS ..." (A6119/26). Not the tracks that go round it ("TDM TRK"), nor other reservations.
+const PACIFIC = 'https://raw.githubusercontent.com/2wrr6c7mmj-jpg/notam-collector/data/public/api/nms-pacific.json';
+const PACIFIC_FALL = /\bSTARSHIP\b|\bSPACEX\b|\bFALCON\b|\bSTARLINK\b|\bSTLK\b|\bROCKET\b|\bMISSILE\b|\bSPACE\s?(?:CRAFT|DEBRIS|LAUNCH|VEHICLE|FLIGHT)|\bLAUNCH VEHICLE\b|\bRE-?ENTRY\b/i;
+export function pacificNotices(payload) {
+  const out = [];
+  for (const item of payload?.items ?? []) {
+    const text = String(item?.text ?? ''), found = PACIFIC_FALL.exec(text);
+    if (!found || /\bNOTAMC\b|\bTDM TRK\b/.test(text) || !(item.shapes ?? []).some(s => s?.kind === 'polygon' || s?.kind === 'circle')) continue;
+    out.push({
+      // another state's NOTAM can have the same number (A6189/26 of KZAK and of China): the location is part of the key
+      key: `aviation:${item.location}:${item.id}`, source: 'aviation', id: item.id, authority: item.location, url: FAA_SEARCH, location: item.location,
+      start_utc: iso(item.start), end_utc: iso(item.end), evidence: ['pacific-fall', found[0]], shapes: shapes(item.shapes), text: text.slice(0, 1500),
+    });
+  }
+  return out;
+}
+/** The locations whose last reading failed or is old: their stored notices are not taken for withdrawn. */
+export const pacificMissing = (payload, now = Date.now()) => (payload?.statuses ?? [{code: 'KZAK'}, {code: 'PGZU'}, {code: 'PGUM'}])
+  .filter(s => !(s.fetchedAt && now - s.fetchedAt < 6 * 3600000)).map(s => s.code);
+
 /** The publisher's page for an item (http(s) only); for aviation FAA NOTAM Search when the item names none. */
 export function sourceUrl(item, source) {
   const url = typeof item?.sourceUrl === 'string' ? item.sourceUrl.trim() : '';
@@ -103,14 +151,26 @@ export function replacedNotams(data) {
   return out;
 }
 
+/** The same for the Pacific, by its own keys. */
+export function pacificReplaced(payload) {
+  const out = {};
+  for (const item of payload?.items ?? [])
+    for (const [key, list] of Object.entries(replacedNotams({aviation: {items: [item]}}))) (out[key.replace('aviation:', `aviation:${item.location}:`)] ??= []).push(...list);
+  return out;
+}
+
+/** All that is taken from the file of the Pacific; throws on a file of another shape, before anything is used. */
+export const readPacific = payload => ({notices: pacificNotices(payload), replaced: pacificReplaced(payload), missing: pacificMissing(payload)});
+
 export function launchNotices(data) {
   const out = [];
   for (const [source, classify] of [['aviation', classifyAviationActivity], ['maritime', classifyMaritimeActivity]]) {
     for (const item of data?.[source]?.items ?? []) {
       const activity = classify(item);
       const closure = source === 'aviation' && !activity.tags.includes('launch') && cnClosure(item);
-      if (!activity.tags.includes('launch') && !closure) continue;
-      const evidence = [...activity.evidence, ...(closure ? [{tag: 'launch', matched: 'cn-closure'}] : [])];
+      const fall = source === 'maritime' && hydropacFall(item);
+      if (!activity.tags.includes('launch') && !closure && !fall) continue;
+      const evidence = [...activity.evidence, ...(closure ? [{tag: 'launch', matched: 'cn-closure'}] : []), ...(fall ? [{tag: 'launch', matched: 'hydropac-fall'}] : [])];
       out.push({
         key: `${source}:${item.id}`, source, id: item.id,
         authority: item.location ?? item.source ?? item.sourceId ?? null,
@@ -119,7 +179,7 @@ export function launchNotices(data) {
         ...(periodsOf(item) ? {periods: periodsOf(item)} : {}),
         ...(item.cancelled === true ? {cancelled: true} : {}),
         evidence: evidence.filter(e => e.tag === 'launch').map(e => e.matched),
-        shapes: shapes(item.shapes),
+        shapes: shapes(fall ? joinCorners(item.shapes) : item.shapes),
         text: String(item.text ?? '').slice(0, 1500),
       });
     }
@@ -131,9 +191,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const [out, input] = process.argv.slice(2);
   try {
     const {data, file, builtAt, via} = await snapshot(input);
-    const notices = launchNotices(data);
+    // The Pacific is read beside the snapshot; without it the rest goes on.
+    let pacific = readPacific(null);
+    if (!input) try { pacific = readPacific(JSON.parse(new TextDecoder().decode(await download(PACIFIC, 16 * 1024 * 1024)))); }
+    catch (error) { console.log(`::warning title=nms-pacific::${String(error?.message ?? error).slice(0, 200)}`); }
+    const notices = [...launchNotices(data), ...pacific.notices];
     await writeFile(out, JSON.stringify({snapshot: file, snapshot_built: builtAt, retrieved_utc: iso(Date.now()), notices,
-      replaced: replacedNotams(data)}) + '\n');
+      replaced: {...replacedNotams(data), ...pacific.replaced}, pacific_missing: pacific.missing}) + '\n');
     console.log(`::notice::launch notices: ${notices.length} from ${file} (${via})`);
   } catch (error) {
     // Without this the runner only reports "exit code 1" and the reason stays in the log.
