@@ -1618,6 +1618,28 @@
    "added_utc":"2026-12-21T21:51:21Z",
    "area":"TSS",
    "kind":"any_orbit"
+  },
+  {
+   "lon":118.09677,
+   "lat":24.39472,
+   "platform":"sentinel-1d",
+   "relative_orbit":40,
+   "hits":4,
+   "looks":5,
+   "added_utc":"2026-12-23T10:16:48Z",
+   "area":"TSW",
+   "kind":"any_orbit"
+  },
+  {
+   "lon":118.16364,
+   "lat":24.38116,
+   "platform":"sentinel-1d",
+   "relative_orbit":40,
+   "hits":3,
+   "looks":5,
+   "added_utc":"2026-12-23T10:16:48Z",
+   "area":"TSW",
+   "kind":"any_orbit"
   }
  ]
 }
