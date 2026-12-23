@@ -36,7 +36,7 @@ const $ = (id) => document.getElementById(id);
 const nf = (n) => (n == null ? '—' : Math.round(n).toLocaleString('ja-JP'));
 const pad = (n) => String(n).padStart(2, '0');
 
-const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), signs: null, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null, specOpen: false, specTap: null, step: null, listN: 20, back: false, fKey: '', more: false };
+const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), signs: null, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null, specOpen: false, specTap: null, jumpAt: -1e9, step: null, listN: 20, back: false, fKey: '', more: false };
 const TODAY = todayJst();
 let map;
 
@@ -73,6 +73,7 @@ async function main() {
   S.sel = S.L[S.L.length - 1];
   $('loading').hidden = true;
   window.addEventListener('hashchange', route);
+  document.addEventListener('click', (e) => { if (e.target.closest?.('a[href^="#"], [data-site], #s-onmap')) S.jumpAt = performance.now(); }, true);
   route();
 }
 
@@ -127,8 +128,10 @@ function route() {
   if (view === 'map') renderMap();
   if (view === 'trends') renderTrends();
   if (view === 'specs') renderSpecs();
-  // 別の画面へ移ったら上から見せる（ミサイルを名指しで開いた時は、renderSpecs がその行を出す）
-  if (moved && !(view === 'specs' && S.specOpen && ONECOL.matches)) window.scrollTo(0, 0);
+  // 画面の中のリンクやボタンで別の画面へ移ったら上から見せる（「戻る」では、ブラウザが戻した位置のままにする。
+  // ミサイルを名指しで開いた時は、renderSpecs がその行を出す）
+  const jumped = performance.now() - S.jumpAt < 1000; S.jumpAt = -1e9;
+  if (moved && jumped && !(view === 'specs' && S.specOpen && ONECOL.matches)) window.scrollTo(0, 0);
 }
 
 // 直接開いた発が絞り込みで隠れていれば、絞り込みを戻す
@@ -696,12 +699,12 @@ function renderSpecs() {
   el.innerHTML = tight(`
   <section class="sec pk">
     <div class="sh-row"><span class="sh">射程の比較</span><span class="muted" style="font-size:11px">帯の幅は、資料による数字の違い。薄い線は、上限が分からないもの。目盛りは、右へ行くほど同じ幅が長い距離を表す</span></div>
-    ${one ? `<p class="lead">押すと説明が開く。</p><div class="axis top-ax" aria-hidden="true"><b>射程 km</b>${axis}</div>` : ''}
+    ${one ? `<p class="lead">ミサイルの名前を押すと、説明が開く。</p><div class="axis top-ax" aria-hidden="true"><b>射程 km</b>${axis}</div>` : ''}
     <div class="rwrap"><div class="grid-lines">${ticks.map((t) => `<i style="left:${pct(t)}"></i>`).join('')}</div>
     <ol class="ranges">${rangeRows}</ol></div>
     <div class="axis bottom">${axis}</div>
     <p class="note unit" style="text-align:right">射程 km</p>
-    <h3>射程を比べられないもの</h3>
+    <h3>射程を比べられないもの</h3><p class="note">衛星を打ち上げるロケットと、射程の数字が大きく分かれるか資料がないミサイル。</p>
     <ol class="ranges rest">${restRows}</ol>
   </section>
   <div class="s-main">
@@ -735,25 +738,26 @@ function renderSpecs() {
     </section>
     ${one ? '<button type="button" class="s-close" id="s-close">閉じる ↑</button>' : ''}
   </div>`);
-  const main = el.querySelector('.s-main'), row = [...el.querySelectorAll('.ranges a')].find((a) => a.dataset.spec === m.key);
+  const main = el.querySelector('.s-main'), row = [...el.querySelectorAll('a[data-spec]')].find((a) => a.dataset.spec === m.key);
   if (one) {
     // 1 列の幅では、押した行のすぐ下に説明を開く。もう一度押すと閉じる
     if (opened && row) row.after(main); else main.remove();
-    el.querySelectorAll('.ranges a').forEach((a) => {
+    el.querySelectorAll('a[data-spec]').forEach((a) => {
       a.onclick = (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // 別のタブで開く
         const k = a.dataset.spec;
         S.specTap = { k, top: a.getBoundingClientRect().top };
         if (S.specOpen && k === S.specKey) { e.preventDefault(); S.specOpen = false; history.replaceState(null, '', '#specs'); renderSpecs(); }
       };
     });
     // 押した行は指の下から動かさない。ほかの画面から名指しで開いた時は、その行まで送る
-    const at = [...el.querySelectorAll('.ranges a')].find((a) => a.dataset.spec === (S.specTap?.k ?? (opened ? m.key : null)));
+    const at = [...el.querySelectorAll('a[data-spec]')].find((a) => a.dataset.spec === (S.specTap?.k ?? (opened ? m.key : null)));
     if (at && S.specTap) { window.scrollBy(0, at.getBoundingClientRect().top - S.specTap.top); at.focus({ preventScroll: true }); }
     else if (at) at.scrollIntoView({ block: 'start' });
     S.specTap = null;
     if (!opened) return;
     // 下まで読んでから閉じた時は、その行へ戻す
-    $('s-close').onclick = () => { S.specOpen = false; history.replaceState(null, '', '#specs'); renderSpecs(); const a = [...el.querySelectorAll('.ranges a')].find((x) => x.dataset.spec === m.key); a?.scrollIntoView({ block: 'center' }); a?.focus({ preventScroll: true }); };
+    $('s-close').onclick = () => { S.specOpen = false; history.replaceState(null, '', '#specs'); renderSpecs(); const a = [...el.querySelectorAll('a[data-spec]')].find((x) => x.dataset.spec === m.key); a?.scrollIntoView({ block: 'center' }); a?.focus({ preventScroll: true }); };
   }
   $('s-pick').onchange = (e) => { location.hash = '#specs=' + e.target.value; };
   if ($('s-onmap')) $('s-onmap').onclick = (e) => { e.preventDefault(); S.f = { ...EMPTY_FILTER, est: S.f.est, missile: m.key }; syncFilterInputs(); const last = S.L.filter((l) => l.missile?.key === m.key).pop(); if (last) S.sel = last; location.hash = last ? '#launch=' + last.id : '#map'; };
