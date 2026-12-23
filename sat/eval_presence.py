@@ -1065,12 +1065,14 @@ BLIND_COLUMNS = ("site_id", "acquired_utc", "blind_version", "answers", "residen
 # opt-fill-1 (sat/opt_fill.py, trial): the radar-dark sections filled from the optical judge pres-3o, at the end. Added to no count
 
 
-def blind_counts(out: Path, sites: list[dict] | None = None, fill: dict | None = None) -> dict:
+def blind_counts(out: Path, sites: list[dict] | None = None, fill: dict | None = None, boxes: dict | None = None) -> dict:
     """blind-1 (2/3): {site_id: [row, ...]} for every stored est-2 scene of the sites that have a resident table (the owner's
     answers, sat/blind_prior): the resident sections among the eligible ones, how many of them the count saw (the judge's
     presence, as presence_table) and ``warship_blind``: the sum of the resident probability of the ones it did not see, rounded.
     One section (about 150 m) stands for one warship of 50 m or more: a lower bound, ships abreast are not counted. The number is
-    added to est-2's warship_median for the map; est-2's own files are not touched."""
+    added to est-2's warship_median for the map; est-2's own files are not touched.
+    ``boxes`` (a dict, filled when given): {site_id: {acquired_utc: [{section_id, box_lonlat, ships}]}} of the sections behind
+    ``warship_blind`` (ships = the resident probability), for the frames on the map's image."""
     sites = sites or load_sites()
     if fill is None:        # not given (by hand, the tests): the trial series as the daily run makes it (refresh gives {} on a failure)
         try:
@@ -1092,8 +1094,12 @@ def blind_counts(out: Path, sites: list[dict] | None = None, fill: dict | None =
         except Exception:                       # noqa: BLE001 (a list that does not read: no mark, the counts as always)
             dark = {}
         rows = []
+        lines = site_sections(out, site) if boxes is not None else {}
         for acq in sorted(tab):
             mine = [k for k in sorted(prior) if k in tab[acq]]
+            if boxes is not None:
+                boxes.setdefault(sid, {})[acq] = [{"section_id": k, "box_lonlat": stretch_box((lines.get(k) or {}).get("line") or []),
+                                                   "ships": round(prior[k], 2)} for k in mine if not tab[acq][k]]
             why = {k: radar_dark.is_dark(dark[k], acq) for k in sorted(tab[acq]) if k in dark}
             dk = [k for k, w in why.items() if w]
             rows.append({"site_id": sid, "acquired_utc": acq, "blind_version": bp.VERSION, "answers": bp.answers_source(out, sid),
@@ -1137,18 +1143,28 @@ def _opt_fill_only(out: Path, site: dict, ctx: dict | None) -> None:
         ctx["error"] = opt_fill.error_text(e)
 
 
+def blind_box_doc(site_id: str, rows: list[dict], scenes: dict) -> dict:
+    """quay_blind/<site>.json: where the ships of ``warship_blind`` are (the newest NAVAL50_BOX_SCENES scenes), so that the frames
+    on the image add up to the port's number (user 2026-12-23: the frames and the count did not agree)."""
+    keep = sorted(rows, key=lambda r: r["acquired_utc"])[-NAVAL50_BOX_SCENES:]
+    return {"version": bp.VERSION, "site_id": site_id,
+            "note": "常在の岸壁のうち、この撮影のレーダーでは見えず、札の隻数に足した区間（warship_blind の内訳）。box_lonlat は区間の線の範囲を 15 m 広げた四角 [西, 南, 東, 北]、ships は常在の確率",
+            "scenes": {r["acquired_utc"]: {"warship_blind": r["warship_blind"], "boxes": scenes.get(r["acquired_utc"], [])} for r in keep}}
+
+
 def write_blind(out: Path, sites: list[dict] | None = None, fill: dict | None = None) -> dict:
     """Write quay_blind/<site>.csv (all stored scenes, rewritten whole: PU 0). Returns {site_id: number of rows}.
     A site that has no row any more loses the file of an earlier run (its table lost its last resident section: the owner's
     answers replaced the AI's table, or were corrected). The map adds whatever the file says and reads a missing file as +0,
     so a file left behind would keep adding the old number (Lushun 2026-11-13: the AI's +2 after the owner's answers gave 0)."""
     sites = sites or load_sites()
-    res = blind_counts(out, sites, fill)
+    boxes: dict = {}
+    res = blind_counts(out, sites, fill, boxes)
     d = out / BLIND_DIR
     for site in sites:
-        stale = d / f"{site['id']}.csv"
-        if site["id"] not in res and stale.exists():
-            stale.unlink()
+        for stale in (d / f"{site['id']}.csv", d / f"{site['id']}.json"):
+            if site["id"] not in res and stale.exists():
+                stale.unlink()
     for sid, rows in res.items():
         d.mkdir(parents=True, exist_ok=True)
         f = io.StringIO()
@@ -1156,6 +1172,8 @@ def write_blind(out: Path, sites: list[dict] | None = None, fill: dict | None = 
         w.writeheader()
         w.writerows(rows)
         atomic.write_text(d / f"{sid}.csv", f.getvalue())
+        doc = blind_box_doc(sid, rows, boxes.get(sid, {}))
+        atomic.write_text(d / f"{sid}.json", json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
     # the map's one file of the per-port tables follows every write of quay_blind (the daily run, the run by hand, the merge of
     # answers by sat/confirm_merge.py): a table written here and not in quay_ports.json would show the old count on the map
     quay_ports.safe_write(out)
