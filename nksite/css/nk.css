@@ -165,7 +165,7 @@ svg { max-width: 100%; }
 .sec > svg { display: block; width: 100%; height: auto; margin-top: 10px; }
 .t-next { max-width: 860px; }
 .t-next svg { display: block; width: 100%; max-width: 820px; height: auto; margin-top: 6px; }
-.t-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 13px; }
+.t-filter { max-width: 1180px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 13px; }
 .t-filter b { color: #fff; font-weight: 600; }
 .t-fbtn { display: flex; gap: 8px; }
 .t-fbtn a, .t-fbtn button { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--line2); background: transparent; color: var(--cyan); text-decoration: none; font-size: 13px; }
@@ -213,6 +213,19 @@ table.cmp.years th, table.cmp.years td { text-align: right; padding: 6px 12px; }
 table.cmp.years tbody th, table.cmp.years td { font-family: var(--mono); }
 table.cmp.years td { color: #fff; }
 table.cmp.years tr.zero th, table.cmp.years tr.zero td, table.cmp.years tr.nt td:nth-child(n+4) { color: var(--muted); }
+/* 傾向と分析の頭の行：結論と根拠の数。押すと下に図と表が開く */
+.folds { max-width: 1180px; border-top: 1px solid var(--line2); }
+.fold { border-bottom: 1px solid var(--line2); }
+.fold > summary { list-style: none; cursor: pointer; position: relative; display: grid; gap: 2px; padding: 14px 36px 14px 0; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { background: #071c22; }
+.fold > summary::after { content: "＋"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 18px; }
+.fold[open] > summary::after { content: "−"; }
+.fk { font-size: 12px; color: var(--cyan); }
+.fh { font-size: 18px; font-weight: 600; color: #fff; line-height: 1.45; }
+.fs { font-size: 13px; color: var(--muted2); line-height: 1.6; }
+.fbody { display: grid; gap: 28px; padding: 10px 0 28px; }
+.fbody > * { min-width: 0; }
 .yearbox { margin-top: 4px; }
 .yearbox summary { list-style: none; cursor: pointer; min-height: 36px; display: flex; align-items: center; font-size: 13px; color: var(--cyan); }
 .yearbox summary::-webkit-details-marker { display: none; }

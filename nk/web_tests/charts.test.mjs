@@ -37,7 +37,7 @@ test('時刻の横の棒グラフ：0〜23 時を縦に並べ、棒は右へ、�
 test('横の棒：今の分は棒の中に重ね、無い行は今のまま', () => {
   const h = hBars([{ label: '日の出', n: 38, now: 2 }, { label: '+1h', n: 7 }]);
   assert.match(h, /--p:0\.0526/);
-  assert.match(h, /title="うち直近 24 か月 2"/);
+  assert.match(h, /title="うちこの2年 2"/);
   assert.equal((h.match(/<i /g) || []).length, 1);
   assert.equal(hBars([{ label: 'a', n: 3 }]), hBars([{ label: 'a', n: 3, now: undefined }]));
 });
@@ -45,7 +45,7 @@ test('横の棒：今の分は棒の中に重ね、無い行は今のまま', ()
 // ---- ここから下は計画の試験に足した分 ----
 test('横の棒：今の分のある行だけ、行に title・棒に now の印と割合・値の後ろに今の数を付ける（差し色の行でも同じ）', () => {
   const li = hBars([{ label: 'a', n: 4, now: 4 }, { label: 'b', n: 8, now: 0 }, { label: 'c', n: 2 }], { hot: (i) => i === 0 }).match(/<li[^>]*>.*?<\/li>/g);
-  assert.equal(li[0], '<li class="hot" title="うち直近 24 か月 4"><span class="k">a</span><span class="t"><span class="b now" style="--w:0.5000"><i style="--p:1.0000"></i></span><span class="n">4</span><span class="nw">4</span></span></li>');
+  assert.equal(li[0], '<li class="hot" title="うちこの2年 4"><span class="k">a</span><span class="t"><span class="b now" style="--w:0.5000"><i style="--p:1.0000"></i></span><span class="n">4</span><span class="nw">4</span></span></li>');
   assert.equal(li[1], '<li class=""><span class="k">b</span><span class="t"><span class="b" style="--w:1.0000"></span><span class="n">8</span></span></li>');
   assert.equal(li[2], '<li class=""><span class="k">c</span><span class="t"><span class="b" style="--w:0.2500"></span><span class="n">2</span></span></li>');
 });
