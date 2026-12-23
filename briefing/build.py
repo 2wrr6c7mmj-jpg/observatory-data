@@ -18,6 +18,7 @@ import time
 import urllib.request
 
 from . import audio as A
+from . import board as O
 from . import cluster as C
 from . import places as P
 from . import script as T
@@ -410,7 +411,8 @@ def scripts_from_file(records, doc, args, terms, tok, log):
             for before, after in zip(rows, script['lines']):
                 if after['text'] != before['text']:
                     after.pop('kana', None)   # 定訳の置き換えで文が変わったら、調声のカナは使わない
-        why, notes = T.verify(script, arts, conflicts, use_terms, known + [w[0] for w in extra_readings(doc)], need_attribution=need_attribution)
+        why, notes = T.verify(script, arts, conflicts, use_terms, known + [w[0] for w in extra_readings(doc)], need_attribution=need_attribution,
+                              lines_max=T.HAND_LINES_MAX, body_max=T.HAND_BODY_MAX)
         dup = None if why else next((e for e in events if same_script(e, {'script': script, 'meta': meta}, tok[0])), None)
         if dup:
             why = ['選んだ出来事と同じ（台本の語が重なる：' + dup['script']['headline'] + '）']
@@ -419,7 +421,14 @@ def scripts_from_file(records, doc, args, terms, tok, log):
             log(f'#{rank} hold: {"、".join(why)}（{head}）')
             continue
         log(f'#{rank} ok: {script["headline"]}（系列 {meta["sources"]["count"]}・国 {meta["sources"]["countries"]}・{meta["label"]}）')
-        events.append({'rank': rank, 'script': script, 'meta': meta, 'heads': [C.head(r) for r in recs], 'notes': notes, 'tries': [],
+        today = datetime.datetime.fromtimestamp((getattr(args, 'now_ms', 0) or time.time() * 1000) / 1000, JST).date()
+        table, bad_rows = O.rows_of(ev, script, arts, today)
+        extra, bad_anim = O.anim_extra(ev, script)
+        if extra and meta.get('anim'):
+            meta['anim'] = dict(meta['anim'], **extra)
+        for w in bad_rows + bad_anim:
+            log(f'  表・動き #{rank} 使わない：{w}')
+        events.append({'rank': rank, 'script': script, 'meta': meta, 'rows': table, 'heads': [C.head(r) for r in recs], 'notes': notes, 'tries': [],
                        'conflicts': conflicts, 'families': stat['families']})
         if len(events) >= args.max_events:
             break
@@ -523,7 +532,11 @@ def assemble_json(events, dropped, stats, starts, intro, outro, mp3, seconds, no
         ev = {'start': lines[0]['start'], 'end': end}
         ev.update({k: e['meta'][k] for k in ('category', 'label', 'country', 'countries', 'place')})
         if e['meta'].get('anim'):
-            ev['anim'] = e['meta']['anim']
+            ev['anim'] = {k: v for k, v in e['meta']['anim'].items() if k != 'cue'}
+            if e['meta']['anim'].get('cue'):
+                ev['anim']['at'] = O.time_of(e['meta']['anim']['cue'], lines, end)
+        if e.get('rows'):
+            ev['rows'] = O.for_screen(e['rows'], lines, end)
         ev.update({'headline': e['script']['headline'], 'lines': lines, 'sources': e['meta']['sources'],
                    'debug': {'rank': e['rank'], 'families': e['families'], 'notes': e['notes'], 'tries': e['tries'],
                              'numberConflicts': e['conflicts']}})

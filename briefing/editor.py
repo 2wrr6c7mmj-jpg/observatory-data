@@ -45,7 +45,7 @@ def cmd_candidates(a):
             'priority': p['priority'], 'priorityName': B.PRIORITY_JA[p['priority'] - 1],
             'single': p['single'],
             'focus': p['priority'] < B.OTHER,
-            'articles': [dict(T.article_payload(r), hoursAgo=round((now - (r.get('publishedAt') or now)) / 3600e3, 1)) for r in reps],
+            'articles': [dict(T.article_payload(r), url=B.safe_url(r.get('url')), hoursAgo=round((now - (r.get('publishedAt') or now)) / 3600e3, 1)) for r in reps],
             'terms': [dict({'原文': t['src'][:3], '訳': t['ja']}, **({'書かない': t['bad']} if t.get('bad') else {}))
                       for t in T.glossary_for(reps, terms)],
             'numberConflicts': T.number_conflicts(reps),
@@ -54,8 +54,8 @@ def cmd_candidates(a):
         'version': 1, 'createdAt': now,
         'counts': {'records': len(recs), 'sources': len({r.get('source') for r in recs}), 'clusters': stats['clusters'],
                    'multiSource': stats['multiSource'], 'singles': stats['singles'], 'singlesHeld': stats['singlesHeld']},
-        'limits': {'events': a.max_events, 'seconds': B.TARGET_SECONDS, 'headline': T.HEADLINE_MAX, 'lines': [T.LINES_MIN, T.LINES_MAX],
-                   'lineChars': [T.LINE_MIN, T.LINE_MAX], 'bodyChars': T.BODY_MAX},
+        'limits': {'events': a.max_events, 'seconds': B.TARGET_SECONDS, 'headline': T.HEADLINE_MAX, 'lines': [T.LINES_MIN, T.HAND_LINES_MAX],
+                   'lineChars': [T.LINE_MIN, T.LINE_MAX], 'bodyChars': T.HAND_BODY_MAX},
         'candidates': cands, 'dropped': dropped,
     }
     with open(a.out, 'w', encoding='utf-8') as f:
@@ -74,14 +74,16 @@ def cmd_check(a):
     tok = C.default_tokenizer()
     with open(a.script, encoding='utf-8') as f:
         doc = json.load(f)
-    args = SimpleNamespace(threshold=a.threshold, max_events=a.max_events)
+    args = SimpleNamespace(threshold=a.threshold, max_events=a.max_events, now_ms=a.now_ms)
     events, dropped, _ = B.scripts_from_file(recs, doc, args, B.load_terms(), tok, print)
     events, cut = B.trim_to_length(events)
     for e in cut:
         print(f'#{e["rank"]} cut: 長さの上限（{B.TARGET_SECONDS} 秒）で外れる（{e["script"]["headline"]}）')
     for e in events:
         m = e['meta']
-        print(f'  地図 #{e["rank"]} [{m["label"]}] 国 {m["countries"]} 地点 {m["place"]}')
+        print(f'  地図 #{e["rank"]} [{m["label"]}] 国 {m["countries"]} 地点 {m["place"]} 動き {m.get("anim")}')
+        for r in e.get('rows') or []:
+            print(f'    表 {r["k"]}｜{r["v"]}{r.get("unit", "")}（{r.get("cue", "")}）')
     if a.vv_root:   # 調声：読み上げのカナ（/ はアクセント句の区切り、' はアクセント核、_ は無声化）
         from . import audio as A
         extra = B.extra_readings(doc)

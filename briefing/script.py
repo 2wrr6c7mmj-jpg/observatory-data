@@ -23,6 +23,7 @@ SUB_MAX = 25
 LINE_MIN, LINE_MAX = 15, 65
 LINES_MIN, LINES_MAX = 1, 2
 BODY_MAX = 110
+HAND_LINES_MAX, HAND_BODY_MAX = 3, 165   # 人（毎朝の Claude）の台本：件数を絞り、1 件を厚くする（所有者の指示 2026-12-23「質を重視して」）
 
 SYSTEM = (
     'あなたは安全保障ニュースの原稿作成者です。与えられた複数の報道の見出しと要約から、同じ出来事についての'
@@ -266,7 +267,7 @@ def apply_fixed_terms(script, terms):
     return {'headline': fix(script['headline']), 'lines': [dict(ln, text=fix(ln['text'])) for ln in script['lines']]}
 
 
-def verify(script, articles, conflicts, terms, known_latin=(), need_attribution=False):
+def verify(script, articles, conflicts, terms, known_latin=(), need_attribution=False, lines_max=LINES_MAX, body_max=BODY_MAX):
     """確かめ。(理由の一覧, 注意の一覧)。理由が空なら使える。"""
     why, notes = [], []
     if script is None:
@@ -274,15 +275,15 @@ def verify(script, articles, conflicts, terms, known_latin=(), need_attribution=
     lines = script['lines']
     if not HEADLINE_HARD >= len(script['headline']) >= 1:
         why.append(f'見出しが 1〜{HEADLINE_HARD} 字でない')
-    if not LINES_MIN <= len(lines) <= LINES_MAX:
-        why.append(f'文の数が {LINES_MIN}〜{LINES_MAX} でない')
+    if not LINES_MIN <= len(lines) <= lines_max:
+        why.append(f'文の数が {LINES_MIN}〜{lines_max} でない')
     body = ''.join(ln['text'] for ln in lines)
     for ln in lines:
         if not LINE_MIN <= len(ln['text']) <= LINE_MAX:
             why.append(f'1 文が {LINE_MIN}〜{LINE_MAX} 字でない')
             break
-    if len(body) > BODY_MAX:
-        why.append(f'文の合計が {BODY_MAX} 字を超えている')
+    if len(body) > body_max:
+        why.append(f'文の合計が {body_max} 字を超えている')
     if any(not ln['text'].endswith('。') for ln in lines):
         why.append('文が「。」で終わっていない')
     elif any(not POLITE.search(ln['text']) for ln in lines):
