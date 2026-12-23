@@ -77,7 +77,7 @@ test('発数の比べ：防衛省の数字と CNS の両方がある回だけ', 
   assert.deepEqual(salvoCompare([e(1, 2), e(2, 2), e(2, 1), e(null, 18), e(1, null), e(3, 3, 'cns')]), { n: 3, more: 1, same: 1, less: 1 });
   assert.equal(modShotsText(e(2, 2)), '2 発');
   assert.equal(modShotsText({ shots: null, shots_text: '複数発', source: 'mod' }), '複数発');
-  assert.equal(modShotsText({ shots: null, shots_text: null, source: 'mod' }), '発数の記載なし');
+  assert.equal(modShotsText({ shots: null, shots_text: null, source: 'mod' }), '数は不明');
   assert.equal(modShotsText(e(7, 7, 'cns')), '発表なし');
   // 「少なくとも」は落とさない。後の発表が数を言い切った回には付けない
   const t = (shots, shots_text, min_shots = shots) => modShotsText({ shots, min_shots, shots_text, source: 'mod' });
@@ -90,7 +90,7 @@ test('防衛省の発数：防衛省が書いた数だけを数え、CNS で足�
   const xs = [e(2, null), e(2, 2), e(null, 1, 'mod', { shots_text: '少なくとも1発' }), e(2, null, 'cns'), e(4, null, 'jcs', { shots_text: '4発' })];
   assert.deepEqual(statedShots(xs).map((x) => x.shots), [null, 2, 1, 2, 4]);
   assert.deepEqual(xs.map(isMod), [true, true, true, false, false]);
-  assert.deepEqual(xs.map(modShotsText), ['発数の記載なし', '2 発', '少なくとも 1 発', '発表なし', '発表なし']);
+  assert.deepEqual(xs.map(modShotsText), ['数は不明', '2 発', '少なくとも 1 発', '発表なし', '発表なし']);
   assert.deepEqual(xs.map(shotsText), ['2 発', '2 発', '3 発以上（防衛省の発表は少なくとも 1 発）', '2 発', '4 発']);
   assert.equal(shotsText({ shots: null, min_shots: 3, mod_shots: null, shots_text: '複数発', source: 'mod' }), '3 発以上（防衛省の発表は複数発）');
   assert.equal(shotsText({ shots: null, min_shots: 2, mod_shots: null, shots_text: '複数発', source: 'mod' }), '複数発');
