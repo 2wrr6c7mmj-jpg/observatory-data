@@ -43,7 +43,7 @@ jobs:
       # On main the newest main, not the commit of the event: a run that waited in the queue must not build from older
       # files and publish them over a newer collection (as proto.yml and health.yml). Other branches: the event's commit.
       # No token in .git/config while the model runs; the push gets it (PUSH_TOKEN, tools/push_retry.sh).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
           persist-credentials: false
@@ -59,7 +59,7 @@ jobs:
           last=$(python3 -c "import json;print(json.load(open('docs/data/exercises/status.json')).get('generatedAt',0)//1000)" 2>/dev/null || echo 0)
           age=$(( $(date +%s) - last ))
           if [ "$age" -lt 3000 ]; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "last collection $((age/60)) min ago: not due"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         if: steps.due.outputs.go == 'true'
         with:
           python-version: '3.12'
@@ -74,7 +74,7 @@ jobs:
       - name: Probe more official sources (robots.txt, status, links; no data change)
         if: steps.due.outputs.go == 'true' && github.event_name == 'push' && !startsWith(github.ref_name, 'probe/transits')
         run: python -m exercises.probe_sources
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: steps.due.outputs.go == 'true'
         with:
           path: /home/runner/.cache/llama
