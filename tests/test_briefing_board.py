@@ -52,10 +52,15 @@ class Rows(unittest.TestCase):
         ok = lambda **r: O.rows_of({'rows': [dict({'k': '数', 'cue': '14機'}, **r)]}, script, ARTS, DAY)[0] != []   # noqa: E731
         for good in ({'v': '14', 'unit': '機'}, {'v': '4', 'unit': '隻'}, {'v': '250万', 'unit': '人'}, {'v': '軍機14機と艦艇4隻'}):
             self.assertTrue(ok(**good), good)
-        for bad in ({'v': '4', 'unit': '機'}, {'v': '4機'}, {'v': '14隻'}, {'v': '250人'}, {'v': '二十機'}, {'v': '14', 'unit': '台'}):
+        for bad in ({'v': '4', 'unit': '機'}, {'v': '4機'}, {'v': '14隻'}, {'v': '250人'}, {'v': '二十機'}, {'v': '14', 'unit': '台'}, {'v': '250'}):
             self.assertFalse(ok(**bad), bad)
         count = lambda kind, n: O.anim_extra({'map': {'anim': {'kind': kind, 'count': n}}}, script)[0].get('count')   # noqa: E731
         self.assertEqual([count('aircraft', 14), count('aircraft', 4), count('ship', 4), count('ship', 14)], [14, None, 4, None])
+
+    def test_a_large_number_is_one_number(self):
+        script = {'headline': '予算', 'lines': [{'text': '避難した人は2億5000万人に上りました。'}]}
+        ok = lambda v: O.rows_of({'rows': [{'k': '避難', 'v': v, 'unit': '人', 'cue': '避難'}]}, script, ARTS, DAY)[0] != []   # noqa: E731
+        self.assertEqual([ok('2億5000万'), ok('5000万'), ok('2億'), ok('5000')], [True, False, False, False])
 
     def test_cue_is_inside_one_sentence(self):
         self.assertEqual(rows({'k': '発表', 'v': '台湾国防部', 'cue': '発表しました。軍機'})[0], [])
@@ -97,6 +102,8 @@ class Anim(unittest.TestCase):
         self.assertEqual(self.anim(by='US')[0], {}, '国の一覧に無い国')
         self.assertEqual(len(O.anim_extra({'map': {'anim': {'kind': 'ship'}}}, SCRIPT)[1]), 1, '動いた側の国が無いと知らせる')
         self.assertEqual(O.anim_extra({}, SCRIPT), ({}, []))
+        for broken in ([], {}, 5, None):
+            O.anim_extra({'map': {'countries': broken, 'anim': {'kind': broken, 'count': broken, 'line': broken, 'zone': broken, 'cue': broken, 'by': broken}}}, SCRIPT)
 
 
 class Place(unittest.TestCase):

@@ -18,7 +18,8 @@ ROWS_MAX = 5
 KEY_MAX, VALUE_MAX = 10, 22
 UNITS = r'(?:機|隻|人|名|発|両|基|門|回|件|日間|か国|km|キロ|％)'
 UNIT = re.compile(UNITS)
-PAIR = re.compile(r'(?<![\d.,])(\d[\d,]*(?:\.\d+)?[万億]?)\s*(' + UNITS + ')')   # 数と単位の組（14機の中の「4機」は組でない）
+NUMBER = r'(?<![\d.,万億])\d[\d,]*(?:\.\d+)?(?:億(?:\d+万)?|万)?'   # 250万・2億5000万 はひとまとまりの数
+PAIR = re.compile('(' + NUMBER + r')\s*(' + UNITS + ')')   # 数と単位の組（14機の中の「4機」は組でない）
 KANJI_COUNT = re.compile(r'[〇一二三四五六七八九十百千]+\s*' + UNITS)
 NAME = re.compile(r'[ァ-ヶー]{3,}|[A-Za-z][A-Za-z0-9\-]{1,}')
 LINES = ('tw-median',)     # 画面が座標を持つ線：台湾海峡の中間線（台湾国防部の公表、2019-07-30）
@@ -71,10 +72,11 @@ def check_row(row, script, src_text):
     if any(w in re.sub(r'「[^」]*」', '', text) for w in T.QUOTED_ONLY):
         return None, '当事者の呼び方が「」の外にある'
     # 機種・兵器の名前の数（J-16、FP-7）は、下の名前の確かめで見る
-    extra = T.numbers_in(re.sub(r'[A-Za-z][A-Za-z0-9\-]*', ' ', T.fold(text))) - T.numbers_in(body)
+    whole = lambda s: {n.replace(',', '') for n in re.findall(NUMBER, re.sub(r'[A-Za-z][A-Za-z0-9\-]*', ' ', T.fold(s)))}   # noqa: E731
+    extra = whole(text) - whole(body)
     if extra:
         return None, '読み上げの文に無い数がある（' + '・'.join(sorted(extra)) + '）'
-    if unit and not (UNIT.fullmatch(unit) and re.fullmatch(r'\d[\d,.]*[万億]?', T.fold(v))):
+    if unit and not (UNIT.fullmatch(unit) and re.fullmatch(NUMBER, T.fold(v))):
         return None, '数か単位の形が違う'
     if KANJI_COUNT.search(k + v):
         return None, '数は漢数字でなくアラビア数字で書く'
@@ -127,7 +129,7 @@ def anim_extra(ev, script):
     if not isinstance(a, dict):
         return {}, []
     body = ''.join(ln['text'] for ln in script['lines'])
-    kind = {'aircraft': '機', 'ship': '隻'}.get(a.get('kind'))   # 機影の数は「機」、艦艇の数は「隻」と読まれた数だけ
+    kind = {'aircraft': '機', 'ship': '隻'}.get(a.get('kind') if isinstance(a.get('kind'), str) else '')   # 機影の数は「機」、艦艇の数は「隻」と読まれた数だけ
     said = {int(n) for n, u in pairs_in(body) if u == kind and n.isdigit()}
     out, why = {}, []
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= COUNT_MAX
@@ -152,7 +154,7 @@ def anim_extra(ev, script):
             out['by'] = a['by'].upper()
         else:
             why.append('anim.by は map.countries に書いた国だけ')
-    elif a.get('kind') in ('aircraft', 'ship', 'missile'):
+    elif isinstance(a.get('kind'), str) and a['kind'] in ('aircraft', 'ship', 'missile', 'launch'):
         why.append('anim.by（動いた側の国）が無いので、中立の色になる')
     if 'cue' in a:
         if isinstance(a['cue'], str) and a['cue'].strip() and any(a['cue'].strip() in ln['text'] for ln in script['lines']):
