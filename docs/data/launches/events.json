@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23T18:50:29Z",
+ "generated_utc": "2026-12-23T20:41:37Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1595,6 +1595,22 @@
    "country": "CN"
   },
   {
+   "window_start_utc": "2026-12-24T03:20Z",
+   "window_end_utc": "2026-12-24T03:40Z",
+   "areas": [
+    [
+     41.61,
+     86.139
+    ]
+   ],
+   "notices": [
+    "aviation:A6687/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-12-24T08:20Z",
    "window_end_utc": "2026-12-24T11:00Z",
    "areas": [
@@ -1606,6 +1622,22 @@
    "notices": [
     "aviation:A6679/26",
     "aviation:A6678/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
+   "window_start_utc": "2026-12-24T12:00Z",
+   "window_end_utc": "2026-12-24T12:20Z",
+   "areas": [
+    [
+     41.61,
+     86.139
+    ]
+   ],
+   "notices": [
+    "aviation:A6688/26"
    ],
    "method": "none",
    "site": null,
@@ -1728,7 +1760,7 @@
   },
   {
    "window_start_utc": "2027-01-16T14:00Z",
-   "window_end_utc": "2027-01-20T18:00Z",
+   "window_end_utc": "2027-01-16T18:00Z",
    "areas": [
     [
      9.108,
@@ -1738,15 +1770,26 @@
    "notices": [
     "aviation:B6779/26"
    ],
-   "method": "axis",
+   "method": "schedule",
    "site": "文昌",
    "country": "CN",
    "site_latlon": [
-    19.61,
-    110.95
+    19.59755,
+    110.936481
    ],
-   "azimuth_deg": 141.4,
-   "inclination_deg": 54.0
+   "azimuth_deg": 141.3,
+   "inclination_deg": 53.9,
+   "recorded_launches": [
+    {
+     "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
+     "name": "Long March 12 | SatNet LEO Group TBD?",
+     "status": "TBC",
+     "net_utc": "2027-01-16T14:00:00Z",
+     "rocket": "Long March 12",
+     "orbit": "LEO",
+     "pad": "Commercial LC-2"
+    }
+   ]
   }
  ],
  "recorded_launches": [
@@ -2052,7 +2095,7 @@
    "country": "CHN",
    "lat": 40.957893,
    "lon": 100.290944,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/c9605b67-8a53-4239-a8ae-577fe3b79799/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/c9605b67-8a53-4239-a8ae-577fe3b79799/",
    "slug": "long-march-2fg-shenzhou-24",
    "event_index": 32
   },
@@ -2070,7 +2113,7 @@
    "country": "CHN",
    "lat": 28.247059,
    "lon": 102.029008,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4/",
    "slug": "long-march-2d-yaogan-49-group-01",
    "event_index": 34
   },
@@ -2088,7 +2131,7 @@
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/a6421db3-7c8a-4cf7-a659-cec195140f7f/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/a6421db3-7c8a-4cf7-a659-cec195140f7f/",
    "slug": "long-march-6a-yaogan-50-04",
    "event_index": 36
   },
@@ -2106,7 +2149,7 @@
    "country": "CHN",
    "lat": 38.86913,
    "lon": 111.57956,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/",
    "slug": "long-march-6c-4-satellites",
    "event_index": 37
   },
@@ -2124,7 +2167,7 @@
    "country": "CHN",
    "lat": 21.133333,
    "lon": 112.683333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/",
    "slug": "kinetica-1-tiangang-group-01",
    "event_index": 38
   },
@@ -2142,7 +2185,7 @@
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
    "slug": "kuaizhou-11-dear-6-dear-11",
    "event_index": 41
   },
@@ -2196,7 +2239,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
    "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
@@ -2214,7 +2257,7 @@
    "country": "CHN",
    "lat": 35.15,
    "lon": 120.766667,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
    "slug": "kinetica-1-2-satellites",
    "event_index": 46
   },
@@ -2232,7 +2275,7 @@
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
    "slug": "long-march-6a-yaogan-50-05",
    "event_index": 52
   },
@@ -2288,7 +2331,7 @@
    "lon": 102.029008,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
    "slug": "long-march-2c-unknown-payload",
-   "event_index": 61
+   "event_index": 63
   },
   {
    "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
@@ -2306,7 +2349,7 @@
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
    "slug": "long-march-4b-unknown-payload",
-   "event_index": 62
+   "event_index": 64
   },
   {
    "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
@@ -2324,25 +2367,7 @@
    "lon": 121.198361,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
    "slug": "smart-dragon-3-geely-constellation-group-07",
-   "event_index": 63
-  },
-  {
-   "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
-   "name": "Long March 12 | SatNet LEO Group TBD?",
-   "status": "TBC",
-   "net_utc": "2026-12-28T20:00:00Z",
-   "rocket": "Long March 12",
-   "provider": "China Aerospace Science and Technology Corporation",
-   "orbit": "LEO",
-   "mission_type": "Communications",
-   "pad": "Commercial LC-2",
-   "location": "Wenchang Space Launch Site, People's Republic of China",
-   "country": "CHN",
-   "lat": 19.59755,
-   "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
-   "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": null
+   "event_index": 65
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -2469,6 +2494,24 @@
    "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/",
    "slug": "h3-30-igs-optical-time-diversification-1",
    "event_index": null
+  },
+  {
+   "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
+   "name": "Long March 12 | SatNet LEO Group TBD?",
+   "status": "TBC",
+   "net_utc": "2027-01-16T14:00:00Z",
+   "rocket": "Long March 12",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "orbit": "LEO",
+   "mission_type": "Communications",
+   "pad": "Commercial LC-2",
+   "location": "Wenchang Space Launch Site, People's Republic of China",
+   "country": "CHN",
+   "lat": 19.59755,
+   "lon": 110.936481,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
+   "slug": "long-march-12-satnet-leo-group-tbd",
+   "event_index": 66
   },
   {
    "ll2_id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",

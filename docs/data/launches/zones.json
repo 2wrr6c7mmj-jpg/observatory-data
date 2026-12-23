@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23T18:50:29Z",
+ "generated_utc": "2026-12-23T20:41:37Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -9,6 +9,62 @@
  },
  "launch_horizon_days": 7,
  "launches": [
+  {
+   "id": "notice:2026-12-24T03:20Z:unknown:A6687/26",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-24T03:20:00Z",
+   "window_end_utc": "2026-12-24T03:40:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "vehicle_candidates": [],
+   "estimated_window": {
+    "start_utc": "2026-12-24T03:20:00Z",
+    "end_utc": "2026-12-24T03:40:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6687/26",
+     "id": "A6687/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZWUQ）",
+     "country": "CN",
+     "start_utc": "2026-12-24T03:20:00Z",
+     "end_utc": "2026-12-24T03:40:00Z",
+     "slot_start_utc": "2026-12-24T03:20:00Z",
+     "slot_end_utc": "2026-12-24T03:40:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         41.6103,
+         86.1394
+        ]
+       ],
+       "radius": 80000
+      }
+     ],
+     "text": "A6687/26 NOTAMN\r\nQ)ZWUQ/QRTCA/IV/BO/W/000/999/4137N08608E044\r\nA)ZWUQ B)2612240320 C)2612240340 \r\nE) THE AREA WITHIN A CIRCLE CENTERED AT N413637E0860822 WITH \r\nRADIUS OF 80KM CLSD.\r\nF)GND G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZWUQ"
+    }
+   ]
+  },
   {
    "id": "notice:2026-12-24T08:20Z:unknown:A6679/26",
    "basis": "notices",
@@ -109,6 +165,62 @@
      "text": "A6678/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3754N09436E027\r\nA)ZLHW B)2612240920 C)2612241030 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN381244E0945926-N380843E0940751-N373517E0941308-N374022E0950452, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nALL ACFT FLW LOCAL ATC INSTRUCTION.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZLHW"
+    }
+   ]
+  },
+  {
+   "id": "notice:2026-12-24T12:00Z:unknown:A6688/26",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-24T12:00:00Z",
+   "window_end_utc": "2026-12-24T12:20:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "vehicle_candidates": [],
+   "estimated_window": {
+    "start_utc": "2026-12-24T12:00:00Z",
+    "end_utc": "2026-12-24T12:20:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6688/26",
+     "id": "A6688/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZWUQ）",
+     "country": "CN",
+     "start_utc": "2026-12-24T12:00:00Z",
+     "end_utc": "2026-12-24T12:20:00Z",
+     "slot_start_utc": "2026-12-24T12:00:00Z",
+     "slot_end_utc": "2026-12-24T12:20:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         41.6103,
+         86.1394
+        ]
+       ],
+       "radius": 80000
+      }
+     ],
+     "text": "A6688/26 NOTAMN\r\nQ)ZWUQ/QRTCA/IV/BO/W/000/999/4137N08608E044\r\nA)ZWUQ B)2612241200 C)2612241220 \r\nE) THE AREA WITHIN A CIRCLE CENTERED AT N413637E0860822 WITH \r\nRADIUS OF 80KM CLSD.\r\nF)GND G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZWUQ"
     }
    ]
   },
@@ -517,34 +629,6 @@
      "location": "RJJJ"
     }
    ]
-  },
-  {
-   "id": "ll2:2827cda3-4066-4607-a3f5-2baac564cafd",
-   "basis": "ll2",
-   "name": "Long March 12 | SatNet LEO Group TBD?",
-   "rocket": "Long March 12",
-   "rocket_ja": "長征12号",
-   "provider": "China Aerospace Science and Technology Corporation",
-   "status": "TBC",
-   "net_utc": "2026-12-28T20:00:00Z",
-   "window_start_utc": "2026-12-28T20:00:00Z",
-   "window_end_utc": "2026-12-28T23:00:00Z",
-   "orbit": "LEO",
-   "mission_type": "Communications",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
-   "slug": "long-march-12-satnet-leo-group-tbd",
-   "site": {
-    "name": "文昌",
-    "lat": 19.59755,
-    "lon": 110.936481,
-    "country": "CN",
-    "inland": false,
-    "pad": "Commercial LC-2",
-    "method": "schedule"
-   },
-   "estimated_window": null,
-   "notice_state": "waiting",
-   "notices": []
   }
  ],
  "falls": []
