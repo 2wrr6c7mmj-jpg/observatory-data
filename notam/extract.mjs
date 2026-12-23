@@ -102,7 +102,7 @@ export function joinCorners(list) {
 // PLANNED A ROCKET LAUNCH. DEBRIS FM THIS LAUNCH WILL FALL W..." (A6151/26), "ZAK AIRSPACE DCC STARSHIP FLT 16 STLK 31-3 STNR ALT
 // RESERVATION REENTRY WI AN AREA DEFINED AS ..." (A6119/26). Not the tracks that go round it ("TDM TRK"), nor other reservations.
 const PACIFIC = 'https://raw.githubusercontent.com/2wrr6c7mmj-jpg/notam-collector/data/public/api/nms-pacific.json';
-const PACIFIC_FALL = /\bSTARSHIP\b|\bSPACEX\b|\bROCKET\b|\bMISSILE\b|\bSPACE\s?(?:CRAFT|DEBRIS|LAUNCH|VEHICLE|FLIGHT)|\bLAUNCH VEHICLE\b|\bRE-?ENTRY\b/i;
+const PACIFIC_FALL = /\bSTARSHIP\b|\bSPACEX\b|\bFALCON\b|\bSTARLINK\b|\bSTLK\b|\bROCKET\b|\bMISSILE\b|\bSPACE\s?(?:CRAFT|DEBRIS|LAUNCH|VEHICLE|FLIGHT)|\bLAUNCH VEHICLE\b|\bRE-?ENTRY\b/i;
 export function pacificNotices(payload) {
   const out = [];
   for (const item of payload?.items ?? []) {
@@ -159,6 +159,9 @@ export function pacificReplaced(payload) {
   return out;
 }
 
+/** All that is taken from the file of the Pacific; throws on a file of another shape, before anything is used. */
+export const readPacific = payload => ({notices: pacificNotices(payload), replaced: pacificReplaced(payload), missing: pacificMissing(payload)});
+
 export function launchNotices(data) {
   const out = [];
   for (const [source, classify] of [['aviation', classifyAviationActivity], ['maritime', classifyMaritimeActivity]]) {
@@ -189,13 +192,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const {data, file, builtAt, via} = await snapshot(input);
     // The Pacific is read beside the snapshot; without it the rest goes on.
-    let pacific = null;
-    if (!input) try { pacific = JSON.parse(new TextDecoder().decode(await download(PACIFIC, 16 * 1024 * 1024))); }
+    let pacific = readPacific(null);
+    if (!input) try { pacific = readPacific(JSON.parse(new TextDecoder().decode(await download(PACIFIC, 16 * 1024 * 1024)))); }
     catch (error) { console.log(`::warning title=nms-pacific::${String(error?.message ?? error).slice(0, 200)}`); }
-    const over = pacificNotices(pacific);
-    const notices = [...launchNotices(data), ...over];
+    const notices = [...launchNotices(data), ...pacific.notices];
     await writeFile(out, JSON.stringify({snapshot: file, snapshot_built: builtAt, retrieved_utc: iso(Date.now()), notices,
-      replaced: {...replacedNotams(data), ...pacificReplaced(pacific)}, pacific_missing: pacificMissing(pacific)}) + '\n');
+      replaced: {...replacedNotams(data), ...pacific.replaced}, pacific_missing: pacific.missing}) + '\n');
     console.log(`::notice::launch notices: ${notices.length} from ${file} (${via})`);
   } catch (error) {
     // Without this the runner only reports "exit code 1" and the reason stays in the log.

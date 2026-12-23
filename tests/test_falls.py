@@ -106,15 +106,24 @@ class Falls(unittest.TestCase):
         self.assertEqual((z["kind"], z["issuer"], z["country"]), ("fall", "米国（航空当局 KZAK）", "US"))
         first = built(more=[z])["falls"][0]
         self.assertEqual(sorted(m["id"] for m in first["notices"] if m["role"] == "main"), ["A6119/26", "NAVAREA XI 26-0553", "P6288/26"])
+        # an American launch is not one from East Asia at the same hour, and its notice is a falling area in the list whatever it says
+        near = k("A6151/26", [[26, 150], [26, 160], [25, 160], [25, 150]], "SPACEX HAS PLANNED A ROCKET LAUNCH. DEBRIS FM THIS LAUNCH WILL FALL")
+        pad = L.SITES["種子島"][:2]
+        h3 = [{"ll2_id": "h3", "name": "H3 | X", "status": "Go", "net_utc": "2026-12-21T01:00:00Z", "rocket": "H3", "lat": pad[0], "lon": pad[1], "country": "JPN"}]
+        out = Z.build({near["key"]: near}, L.SITES, NOW, h3)
+        self.assertEqual([[m["id"] for m in x["notices"]] for x in out["launches"]], [[]])
+        self.assertEqual([(m["id"], m["kind_ja"]) for x in out["falls"] for m in x["notices"]], [("A6151/26", "落下区域")])
         # off California: the areas of the launches from there
         off = k("A6200/26", [[33, -125], [33, -121], [30, -121], [30, -125]], "SPACEX HAS PLANNED A ROCKET LAUNCH")
         self.assertNotIn("A6200/26", [m["id"] for x in built(more=[off])["falls"] for m in x["notices"]])
 
     def test_a_pacific_location_not_read_keeps_its_notices(self):
-        old = {"key": "aviation:KZAK:A1/26", "first_seen_utc": "a", "last_seen_utc": "2026-12-20T00:00:00Z"}
-        cn = {"key": "aviation:A1/26", "first_seen_utc": "a", "last_seen_utc": "2026-12-20T00:00:00Z"}
-        h = L.merge({"notices": {old["key"]: dict(old), cn["key"]: dict(cn)}}, {"retrieved_utc": "2026-12-20T02:00:00Z", "notices": [], "pacific_missing": ["KZAK"]})
-        self.assertEqual([h["notices"][k["key"]]["last_seen_utc"] for k in (old, cn)], ["2026-12-20T02:00:00Z", "2026-12-20T00:00:00Z"])
+        note = lambda key, seen: {"key": key, "first_seen_utc": "a", "last_seen_utc": seen}
+        last, now = "2026-12-20T00:00:00Z", "2026-12-20T02:00:00Z"
+        ns = [note("aviation:KZAK:A1/26", last), note("aviation:KZAK:A2/26", "2026-12-19T20:00:00Z"), note("aviation:A1/26", last), note("aviation:PGUM:A1/26", last)]
+        h = L.merge({"last_retrieved_utc": last, "notices": {x["key"]: x for x in ns}}, {"retrieved_utc": now, "notices": [], "pacific_missing": ["KZAK"]})
+        # what was there the time before is kept; what had gone, China's of the same number and a location that was read are not
+        self.assertEqual([h["notices"][x["key"]]["last_seen_utc"] for x in ns], [now, "2026-12-19T20:00:00Z", last, last])
 
     def test_the_days_left_are_counted(self):
         left = lambda now: next(m["reserve_slots"] for x in built(now)["falls"] for m in x["notices"] if m["id"] == "NAVAREA XI 26-0553")

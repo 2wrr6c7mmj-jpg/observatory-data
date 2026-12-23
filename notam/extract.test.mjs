@@ -90,7 +90,7 @@ test('keeps the falling areas of HYDROPAC, whose text is only facts, and joins t
 });
 
 test('the Pacific: reservations for launches and re-entries, under keys of their own', async () => {
-  const {pacificNotices, pacificReplaced, pacificMissing} = await import('./extract.mjs');
+  const {pacificNotices, pacificReplaced, pacificMissing, readPacific} = await import('./extract.mjs');
   const area = [{kind: 'polygon', points: [[22, -170], [23, -160], [21, -160], [20, -170]]}];
   const it = (id, body, shapes = area, type = 'NOTAMN') => ({id, location: 'KZAK', start: Date.UTC(2026, 11, 22, 20), end: Date.UTC(2026, 11, 23), shapes, text: `${id} ${type}\nQ) KZAK/QRAXX/IV/NBO/W/000/999/\nA) KZAK E) ${body}`});
   const payload = {items: [
@@ -104,6 +104,8 @@ test('the Pacific: reservations for launches and re-entries, under keys of their
   assert.deepEqual(pacificNotices(payload).map(n => n.key), ['aviation:KZAK:A6119/26', 'aviation:KZAK:A6151/26']);
   assert.deepEqual(Object.keys(pacificReplaced(payload)), ['aviation:KZAK:A6120/26']);
   assert.deepEqual([pacificMissing(payload, 1e12 + 3600000), pacificMissing(payload, 1e12 + 7 * 3600000)], [['PGZU'], ['KZAK', 'PGZU']]);
+  assert.equal(pacificNotices({items: [it('A1/26', 'DCC STLK 17-30 STNR ALT RESERVATION'), it('A2/26', 'FALCON 9 GRP 17-30')]}).length, 2);
+  for (const broken of [{items: 5}, {items: [], statuses: 5}, {items: {a: 1}}]) assert.throws(() => readPacific(broken));
   assert.deepEqual([pacificNotices(null), pacificMissing(null)], [[], ['KZAK', 'PGZU', 'PGUM']]);
 });
 

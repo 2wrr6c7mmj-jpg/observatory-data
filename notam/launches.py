@@ -104,14 +104,15 @@ def events(notices: dict[str, dict], ll2: list[dict] | None = None, now: datetim
 
 def merge(history: dict, extract: dict) -> dict:
     seen = history.setdefault("notices", {})
-    now = extract["retrieved_utc"]
+    now, before = extract["retrieved_utc"], history.get("last_retrieved_utc")
     for n in extract["notices"]:
         prev = seen.get(n["key"])
         seen[n["key"]] = {**n, "first_seen_utc": prev["first_seen_utc"] if prev else now, "last_seen_utc": now}
-    # a Pacific location that could not be read this time: its notices count as seen
+    # a Pacific location that could not be read this time: what the collection before saw there counts as seen (a notice
+    # already gone stays gone)
     missing = set(extract.get("pacific_missing") or [])
     for k, n in seen.items():
-        if k.count(":") == 2 and k.split(":")[1] in missing:
+        if k.count(":") == 2 and k.split(":")[1] in missing and before and n["last_seen_utc"] == before:
             n["last_seen_utc"] = now
     # NOTAMs that another NOTAM cancelled or replaced (notam/extract.mjs replacedNotams), kept for the notices stored here
     ended = history.setdefault("replaced", {})
