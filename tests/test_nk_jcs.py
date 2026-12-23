@@ -1,9 +1,15 @@
 """韓国軍だけが発表した発射の表（nk/jcs.py、nk/source/jcs.json）。"""
+import contextlib
 import copy
+import io
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from nk import build as B
 from nk import jcs as J
+from nk import update
 from nk.schema import validate_event, validate_launch
 from tests.test_nk_build import NEWS, cns, release
 
@@ -88,15 +94,50 @@ class TestJoin(unittest.TestCase):
 
 class TestTable(unittest.TestCase):
     def test_real_table(self):
-        self.assertTrue(J.load(sites=SITES))
+        rows, errs = J.load(sites=SITES)
+        self.assertEqual(errs, [])
+        self.assertTrue(rows)
 
     def test_bad_rows(self):
-        self.assertEqual(J.check([hand()], SITES), [])
+        self.assertEqual(J.check([hand()], SITES), ([hand()], []))
         for change, part in (({"sources": hand()["sources"][:1]}, "2 つ以上"), ({"sources": hand()["sources"][:1] * 2}, "2 つ以上"), ({"date": "2022-02-30"}, "実在する日"),
                              ({"time_jst": None}, "HH:MM"), ({"shots": 5}, "min_shots"), ({"shots": None, "min_shots": 0}, "min_shots"), ({"class": "CRBM"}, "class"),
-                             ({"site": "zz"}, "site"), ({"area_text": "東シナ海"}, "area_text"), ({"checked": None}, "checked"), ({"missile": "kn-23"}, "欄が違う")):
-            self.assertTrue(any(part in e for e in J.check([hand(**copy.deepcopy(change))], SITES)), change)
-        self.assertTrue(any("2 度" in e for e in J.check([hand(), hand()], SITES)))
+                             ({"site": "zz"}, "site"), ({"shots": "4"}, "min_shots"), ({"area_text": "東シナ海"}, "area_text"), ({"checked": None}, "checked"), ({"missile": "kn-23"}, "欄が違う")):
+            other = hand(date="2022-12-01")
+            rows, errs = J.check([hand(**copy.deepcopy(change)), other], SITES)
+            self.assertEqual(rows, [other])                                    # 誤りのある行だけを飛ばす
+            self.assertTrue(any(part in e for e in errs), change)
+        rows, errs = J.check([hand(), hand(), 1], SITES)
+        self.assertEqual((len(rows), len(errs)), (1, 2))
+
+    def test_unreadable_table_does_not_stop(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "jcs.json"
+            self.assertEqual(J.load(p), ([], []))
+            for text in ("{", "[]", '{"rows": 1}'):
+                p.write_text(text, encoding="utf-8")
+                rows, errs = J.load(p)
+                self.assertEqual((rows, len(errs)), ([], 1), text)
+
+    def test_build_goes_on_and_the_command_tells(self):
+        """表の書き誤りがあっても公開データを作り、nk.update signs が失敗で知らせる。"""
+        with tempfile.TemporaryDirectory() as d:
+            src, out = Path(d) / "source", Path(d) / "out"
+            src.mkdir()
+            (src / "releases.jsonl").write_text("", encoding="utf-8")
+            (src / "cns.json").write_text(json.dumps({"rows": [yellow("2022-11-05", "08:00")]}), encoding="utf-8")
+            (src / "jcs.json").write_text(json.dumps({"rows": [hand(), hand(date="2022-13-01")]}), encoding="utf-8")
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                self.assertEqual(B.main(src=src, out=out), 0)
+                st = json.loads((out / "status.json").read_text(encoding="utf-8"))
+                (out / "status.json").write_text(json.dumps({**st, "signs_errors": []}), encoding="utf-8")
+                self.assertEqual(update.main(["signs", "--status", str(out / "status.json")]), 1)
+            self.assertEqual(st["events_by_source"], {"cns": 1, "jcs": 1})
+            self.assertEqual(st["jcs_same_day"], [{"date": "2022-11-05", "event": "2022-11-05-b", "others": ["2022-11-05-a"]}])
+            self.assertEqual(len(st["jcs_errors"]), 1)
+            self.assertIn("::error title=nk-update jcs::", said.getvalue())
+            self.assertIn("::warning title=nk-update jcs::", said.getvalue())
 
 
 if __name__ == "__main__":

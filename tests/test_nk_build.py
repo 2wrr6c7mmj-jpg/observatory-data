@@ -337,6 +337,25 @@ class TestRowsAndShots(unittest.TestCase):
             self.assertEqual((e["shots"], e["min_shots"], e["mod_shots"]), (None, shots_min, stated))
             self.assertEqual([[s["org"][:3] for s in r["sources"]] for r in rows], [["CNS"], ["CNS"], ["防衛省"]])
 
+    def test_no_number_in_the_release(self):
+        """発数の記載が無い発表に、離れた時刻の CNS の発を足しても、形の検査を通る。"""
+        said = release(NEWS + "2026/10/29b.html", "令和８年１０月２９日", "北朝鮮は、本日１２時３６分頃、弾道ミサイルを発射しました。最高高度約５０ｋｍ程度で、約２５０ｋｍ程度飛翔しました。")
+        for more in (1, 2, 5):
+            out = B.build([said], [cns("2026-10-29", "12:36")] + [cns("2026-10-29", "14:00", series=i) for i in range(more)], B.load_sites())
+            e = out["events"][0]
+            self.assertEqual((e["shots"], e["shots_text"], e["min_shots"], len(e["launches"])), (None, None, more + 1, more + 1))
+            self.assertEqual(validate_event({k: v for k, v in e.items() if k != "source"}), [])
+
+    def test_added_salvo_cites_the_release_that_tells_it(self):
+        """本文が述べた時刻（「７時２３分頃」「８時台」）の斉射は防衛省の発表も出典に入れ、述べていなければ CNS だけ。"""
+        said = release(NEWS + "2024/09/18b.html", "令和６年９月１８日",
+                       "本日６時５３分頃及び７時２３分頃並びに９時台、北朝鮮内陸部から発射された北朝鮮による複数発の弾道ミサイル発射事案については、分析中です。")
+        rows = B.build([said], [cns("2024-09-18", t, series=i) for i, t in enumerate(("06:53", "07:23", "09:40", "11:00"))], B.load_sites())["launches"]
+        self.assertEqual({r["time_jst"]["v"]: [s["org"][:3] for s in r["sources"]] for r in rows},
+                         {"06:53": ["防衛省"], "07:23": ["防衛省", "CNS"], "09:40": ["防衛省", "CNS"], "11:00": ["CNS"]})
+        self.assertEqual({r["kind_text"] for r in rows if r["time_jst"]["v"] in ("07:23", "09:40")}, {"弾道ミサイル"})
+        self.assertEqual(B.said_times("公表は１６時８分\n本日８時台、発射しました。\n総理には、９時５分に発射を報告しました。\n１０時０分頃、発射しました。"), [(480, 539)])
+
     def test_stated_number_is_not_changed(self):
         e, rows = self.apart("１発")
         self.assertEqual((e["shots"], e["mod_shots"], len(rows)), (1, 1, 1))

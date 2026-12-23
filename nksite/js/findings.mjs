@@ -74,6 +74,8 @@ export function modShotsText(e) {
   if (n != null && (e.shots_text || '').split('・').pop().startsWith('少なくとも')) return `少なくとも ${n} 発`;
   return stated != null ? `${stated} 発` : e.shots_text || '発数の記載なし';
 }
+// 札の高度・飛距離の断り：韓国軍の発表は、何発かの値をまとめて 1 つで出す
+export const sharedText = (e) => (e?.source === 'jcs' && e.shots > 1 ? `${e.shots} 発まとめての値` : '');
 // 札の発数。防衛省の数より多くの発がほかの記録で分かる回は、分かっている数を先に書く
 export function shotsText(e) {
   if (e.shots != null) return `${e.shots} 発`;

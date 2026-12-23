@@ -51,7 +51,7 @@ import statistics
 from pathlib import Path
 
 from nk.mod_collect import ORG as MOD_ORG, merge_editions
-from nk.mod_parse import parse_release
+from nk.mod_parse import _STOP, half, parse_release
 from nk import jcs as JCS
 from nk import signs as SG
 from nk import specs as SP
@@ -174,6 +174,26 @@ def apart(r: dict, c: dict) -> bool:
     """防衛省の発 r と CNS の発 c の時刻が、別の斉射と言えるほど離れているか。どちらかの時刻が分からなければ False。"""
     g = JCS.gap(JCS.span(r["time_jst"]["v"], r["time_text"]), JCS.span(c["time_jst"]))
     return g is not None and g >= APART_MINUTES
+
+
+_SAID_TIME = re.compile(r"(\d{1,2})時(?:(\d{1,2})分|台)")
+
+
+def said_times(text: str) -> list[tuple[int, int]]:
+    """発表の本文が発射の時刻として挙げた時刻（「8時台」は 1 時間の幅）。対応の段落（総理には… など）より前の、発射を述べた行だけを見る。"""
+    out = []
+    for ln in half(text or "").splitlines():
+        if _STOP.match(ln.strip()):
+            break
+        if "発射" in ln:
+            out += [(int(h) * 60 + int(m or 0), int(h) * 60 + int(m or 59)) for h, m in _SAID_TIME.findall(ln)]
+    return out
+
+
+def telling(e: dict, c: dict, said: dict[str, dict]) -> list[dict]:
+    """CNS の発 c と同じ時刻の発射を述べている、この回の防衛省の発表（editions の並び）。said は {URL: 読んだ発表}。"""
+    t = JCS.span(c["time_jst"])
+    return [x for x in e["editions"] if any(JCS.gap(s, t) < APART_MINUTES for s in said_times((said.get(x["url"]) or {}).get("text")))]
 
 
 def at_least(e: dict) -> bool:
@@ -370,12 +390,12 @@ def table_shots(e: dict, rows: list[dict], shots: int) -> list[dict]:
 
 
 def add_cns_rows(e: dict, rows: list[dict], left: list[dict], sites: dict, known: set | None, unknown: dict,
-                 fixed: bool = False) -> list[dict]:
+                 fixed: bool = False, said: dict[str, dict] | None = None) -> list[dict]:
     """防衛省の発表から読めた行（rows）が足りない回に、同じ回の残りの CNS の発（left）で行を足す（出典は両方）。
     - 行が 1 つも無い回：発数は防衛省の値が先で、数の値があればそれを超えて作らない。発数の記載が無ければ行の数。
     - 行がある回：発数が数で分かっている時だけ、その数まで足す。「少なくとも N 発」で残りの方が多い時は足さない。
     - 発数が下限しか分からない回（fixed でない）は、どの発とも時刻のはっきり違う残りの発を、数にかかわらず足す。
-      防衛省の発表には無い斉射なので、出典は CNS だけにし、種別の言い方も合わせない。
+      その時刻の発射を述べた防衛省の発表があれば、それも出典に入れ、種別の言い方を合わせる。無ければ出典は CNS だけ。
     種別の言い方（kind_certain・kind_text）は発表に合わせる。行は時刻の順に番号を付け直す。"""
     if rows and e["shots"] is None:
         room = 0
@@ -397,7 +417,13 @@ def add_cns_rows(e: dict, rows: list[dict], left: list[dict], sites: dict, known
             r.update(e["said_kind"])
         rows = rows + [r]
     for c in other:
-        rows = rows + [cns_row(dict(c, date=e["date"]), e["id"], len(rows) + 1, sites, known, unknown)]
+        r = cns_row(dict(c, date=e["date"]), e["id"], len(rows) + 1, sites, known, unknown)
+        told = telling(e, c, said or {})
+        r["sources"] = [{"org": MOD_ORG, "url": x["url"], "edition": x["edition"]} for x in told] + r["sources"]
+        words = next((said[x["url"]]["said_kind"] for x in reversed(told) if said[x["url"]].get("said_kind")), None)
+        if words and r["kind"] == "ballistic":
+            r.update(words)
+        rows = rows + [r]
     if e["shots"] is not None and len(rows) > e["shots"]:
         e["shots"] = None
     e["min_shots"] = max(e["min_shots"], len(rows))
@@ -507,7 +533,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
         used = [id(c) for _, c in pairs_here if c]
         own = {id(r) for r in rows}
         rows = add_cns_rows(e, rows, [c for c in cs if id(c) not in used], sites, known, unknown,
-                            fixed=e["date"] in (shots or {}))
+                            fixed=e["date"] in (shots or {}), said={r["url"]: r for r in parsed})
         cross.append(_compare(said, [r for r in rows if id(r) in own], cday, cs))   # 防衛省の値だけを CNS と比べる
         e.pop("said_kind")
         e["cns_shots"] = len(cs) or None
@@ -541,6 +567,8 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
                     x["status"] = "値の差"
 
     more, more_rows, unused = JCS.events(jcs or [], events, launches, sites)
+    same_day = [{"date": e["date"], "event": e["id"], "others": [x["id"] for x in events if x["date"] == e["date"]]}
+                for e in more if any(x["date"] == e["date"] for x in events)]
     events += more
     launches += more_rows
 
@@ -556,7 +584,7 @@ def build(parsed: list[dict], cns: list[dict], sites: dict, specs: dict | None =
     launches.sort(key=lambda r: (r["event"], r["seq"]))
     cross.sort(key=lambda x: x["date"])
     return {"events": events, "launches": launches, "crosscheck": cross, "month_only": month_only,
-            "mod_types_unmatched": unmatched, "jcs_unused": unused, "places": places(launches, sites),
+            "mod_types_unmatched": unmatched, "jcs_unused": unused, "jcs_same_day": same_day, "places": places(launches, sites),
             "unknown_keys": {k: dict(sorted(unknown[k].items())) for k in ("missiles", "sites")},
             "range_by_rule": {k: by_rule.get(k, 0) for k in ("missile_median", "spec_flown", "spec_low", "apogee_ratio")},
             "rules": {"range_by_missile": {k: {"median_km": v[0], "n": v[1]} for k, v in rules["range_by_missile"].items()},
@@ -671,11 +699,8 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
     spec_doc, images = SP.load(), SP.load_images()
     errs = [f"nk/specs.json: {x}" for x in SP.validate(spec_doc, images)]
     sites = load_sites()
-    try:
-        jcs = JCS.load(src / "jcs.json", sites)
-    except JCS.BadTable as e:
-        print(f"::error title=nk.build::{e}")
-        return 1
+    # 手の表の書き誤りでは止めない。誤りのある行だけを飛ばし、理由を status.json に残す
+    jcs, jcs_errs = JCS.load(src / "jcs.json", sites)
     data = build(load_releases(src / "releases.jsonl"), load_cns(src / "cns.json"), sites, spec_doc,
                  load_types(src / "mod_types.json"), load_shots(src / "mod_types.json"), jcs)
     for e in data["events"]:
@@ -719,12 +744,16 @@ def main(src: Path | None = None, out: Path | None = None) -> int:
         "unknown_keys": data["unknown_keys"],
         "mod_types_unmatched": data["mod_types_unmatched"],
         "jcs_unused": data["jcs_unused"],
+        "jcs_same_day": data["jcs_same_day"],
+        "jcs_errors": jcs_errs,
         "signs_errors": sign_errs,
     })
     print(f"回 {len(data['events'])}・発 {len(data['launches'])}・突き合わせ {dict(st)}")
     said = unknown_text(data["unknown_keys"])
     if said:
         print(f"表に無い鍵：{said}")
+    if jcs_errs:
+        print(f"韓国軍の表の行を飛ばした：{jcs_errs[0]}")
     if sign_errs:
         print(f"signs2.json は前のまま：{sign_errs[0]}")
     return 0

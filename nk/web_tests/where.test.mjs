@@ -5,7 +5,7 @@ import {
   CLASSES, NO_CLASS, classOf, classCounts, placeIndex, resolvePlace, withPlaces, placeCounts, placeShift, classPlaces, multiPlaceEvents,
   salvoCompare, isMod, statedShots, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
 } from '../../nksite/js/where.mjs';
-import { typesLine, modShotsText, shotsText } from '../../nksite/js/findings.mjs';
+import { typesLine, modShotsText, shotsText, sharedText } from '../../nksite/js/findings.mjs';
 import { EMPTY_FILTER, filterLaunches } from '../../nksite/js/data.mjs';
 import { siteHabits, trendsData } from '../../nksite/js/habits.mjs';
 
@@ -94,6 +94,7 @@ test('防衛省の発数：防衛省が書いた数だけを数え、CNS で足�
   assert.deepEqual(xs.map(shotsText), ['2 発', '2 発', '3 発以上（防衛省の発表は少なくとも 1 発）', '2 発', '4 発']);
   assert.equal(shotsText({ shots: null, min_shots: 3, mod_shots: null, shots_text: '複数発', source: 'mod' }), '3 発以上（防衛省の発表は複数発）');
   assert.equal(shotsText({ shots: null, min_shots: 2, mod_shots: null, shots_text: '複数発', source: 'mod' }), '複数発');
+  assert.deepEqual([...xs, null, e(1, null, 'jcs')].map(sharedText), ['', '', '', '', '4 発まとめての値', '', '']);
   assert.equal(shotsText({ shots: null, min_shots: 1, mod_shots: null, shots_text: '数発', source: 'jcs' }), '数発');
 });
 

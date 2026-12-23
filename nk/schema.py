@@ -344,8 +344,10 @@ def validate_event(ev: dict) -> list[str]:
         if "min_shots" in ev and min_shots is None:
             errs.append("min_shots：shots が null のときは少なくとも何発かを書く")
         # 「複数発」のように 2 発以上と分かる書き方なら原文の言い回しを書く。発数の記載が無い発表
-        # （初報だけ・「弾道ミサイルの可能性があるもの」だけ）は min_shots 1・shots_text null。
-        if "shots_text" in ev and min_ok and min_shots >= 2 and not _is_text(ev["shots_text"]):
+        # （初報だけ・「弾道ミサイルの可能性があるもの」だけ）は min_shots 1・shots_text null。ほかの記録で足した発の数だけ
+        # min_shots が増えた回は、発の行がそろっているので言い回しが無くてよい。
+        counted = isinstance(ev.get("launches"), list) and min_shots == len(ev["launches"])
+        if "shots_text" in ev and min_ok and min_shots >= 2 and not counted and not _is_text(ev["shots_text"]):
             errs.append("shots_text：shots が null で 2 発以上のときは原文の言い回しを書く")
     if shots_ok and min_ok and min_shots > shots:
         errs.append(f"min_shots：shots（{shots}）を超えている（{min_shots}）")

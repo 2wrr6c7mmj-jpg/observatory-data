@@ -1,6 +1,6 @@
 """韓国軍だけが発表した弾道ミサイルの発射（nk/source/jcs.json）。防衛省の発表にも CNS の記録にも無い回を、手で足す表。
 
-    load(path)                       -> 行の並び（形が悪ければ BadTable）
+    load(path)                       -> （使える行, 誤りの文）。誤りのある行だけを飛ばす
     events(rows, have, launches, sites) -> （足す回, 足す発, 使わなかった行）
 
 決まり：
@@ -8,7 +8,9 @@
 - 同じ発射かどうかは、日付をまたいで数えた時刻の差（SAME_MINUTES 分まで）で見る。海域か発射地が食い違えば別の発射。
   時刻の無い回は、同じ日なら、発表の時刻が発射の直後かで見る（発表の時刻も無ければ同じ発射とする）。
   CNS だけの回は日付が 1 日ずれることがあるので、前後 1 日の同じ時刻・同じ海域も同じ発射とする。
-- 同じ日の別の発射は、別の回（id の末尾が b・c…）として残す。
+- 同じ日の別の発射は、別の回（id の末尾が b・c…）として残し、status.json の jcs_same_day に出す（二重でないかを人が見る）。
+- 誤りのある行は飛ばして公開を続け、status.json の jcs_errors に出す（nk-update が公開の後に失敗で知らせる）。
+- 発射地の鍵（site）は、発表の地名が地点の表の名前と同じ時だけ書く（「元山一帯」を空港にしない）。
 - 発数が「数発」なら shots は null で、発の行は 1 つだけ作る。弾種の名前は推定なので書かない。
 標準ライブラリだけで動く。
 """
@@ -29,56 +31,57 @@ FIELDS = ("date", "time_jst", "time_text", "site", "site_text", "area_text", "sh
           "class", "apogee_km", "range_km", "announced_by", "checked", "sources")
 
 
-class BadTable(ValueError):
-    pass
-
-
-def check(rows, sites: dict | None = None) -> list[str]:
-    errs, seen = [], set()
-    if not isinstance(rows, list):
-        return ["jcs.json：rows は行の並び"]
-    for i, r in enumerate(rows):
-        if not isinstance(r, dict):
-            errs.append(f"jcs[{i}]：行は dict で書く")
-            continue
-        at = f"jcs[{i}] {r.get('date')}"
-        if set(r) != set(FIELDS):
-            errs.append(f"{at}：欄が違う（{'・'.join(sorted(set(r) ^ set(FIELDS)))}）")
-            continue
-        errs += [f"{at}：{k} は実在する日" for k in ("date", "checked") if _to_date(r[k]) is None]
-        if not isinstance(r["time_jst"], str) or not _TIME.fullmatch(r["time_jst"]):
-            errs.append(f"{at}：time_jst は HH:MM（後から載った記録と突き合わせるのに要る）")
-        errs += [f"{at}：{k} を書く" for k in ("time_text", "site_text", "shots_text", "kind_text", "announced_by") if not _is_text(r[k])]
-        if r["area_text"] not in ("黄海", "日本海", "太平洋", None):
-            errs.append(f"{at}：area_text は 黄海・日本海・太平洋 のどれかか null")
-        if r["site"] is not None and sites is not None and r["site"] not in sites:
-            errs.append(f"{at}：site が地点の表に無い（{r['site']!r}）")
-        if not _is_int(r["min_shots"]) or r["min_shots"] < 1 or r["shots"] is not None and r["shots"] != r["min_shots"]:
-            errs.append(f"{at}：min_shots は 1 以上の整数。shots は同じ数か null")
-        if r["class"] is not None and r["class"] not in CLASSES or not isinstance(r["kind_certain"], bool):
-            errs.append(f"{at}：class は {'・'.join(CLASSES)} のどれかか null、kind_certain は true か false")
-        errs += [f"{at}：{k} は 0 以上の数か null" for k in ("apogee_km", "range_km") if r[k] is not None and not (_is_num(r[k]) and r[k] >= 0)]
-        src = r["sources"]
-        if not isinstance(src, list) or not all(isinstance(s, dict) and _is_text(s.get("name")) and _is_url(s.get("url")) for s in src) or len({s["url"] for s in src}) < 2:
-            errs.append(f"{at}：sources は name と url の組を 2 つ以上")
-        k = (r["date"], r["time_jst"])
-        if k in seen:
-            errs.append(f"{at}：同じ日時が 2 度ある")
-        seen.add(k)
+def check_row(r, sites: dict | None = None) -> list[str]:
+    """行 1 つの誤りの文。空なら合格。"""
+    if not isinstance(r, dict):
+        return ["行は dict で書く"]
+    if set(r) != set(FIELDS):
+        return [f"欄が違う（{'・'.join(sorted(map(str, set(r) ^ set(FIELDS))))}）"]
+    errs = [f"{k} は実在する日" for k in ("date", "checked") if _to_date(r[k]) is None]
+    if not isinstance(r["time_jst"], str) or not _TIME.fullmatch(r["time_jst"]):
+        errs.append("time_jst は HH:MM（後から載った記録と突き合わせるのに要る）")
+    errs += [f"{k} を書く" for k in ("time_text", "site_text", "shots_text", "kind_text", "announced_by") if not _is_text(r[k])]
+    if r["area_text"] not in ("黄海", "日本海", "太平洋", None):
+        errs.append("area_text は 黄海・日本海・太平洋 のどれかか null")
+    if r["site"] is not None and (not isinstance(r["site"], str) or sites is not None and r["site"] not in sites):
+        errs.append(f"site が地点の表に無い（{r['site']!r}）")
+    if not _is_int(r["min_shots"]) or r["min_shots"] < 1 or r["shots"] is not None and (not _is_int(r["shots"]) or r["shots"] != r["min_shots"]):
+        errs.append("min_shots は 1 以上の整数。shots は同じ数か null")
+    if r["class"] is not None and r["class"] not in CLASSES or not isinstance(r["kind_certain"], bool):
+        errs.append(f"class は {'・'.join(CLASSES)} のどれかか null、kind_certain は true か false")
+    errs += [f"{k} は 0 以上の数か null" for k in ("apogee_km", "range_km") if r[k] is not None and not (_is_num(r[k]) and r[k] >= 0)]
+    src = r["sources"]
+    if not isinstance(src, list) or not all(isinstance(s, dict) and _is_text(s.get("name")) and _is_url(s.get("url")) for s in src) or len({s["url"] for s in src}) < 2:
+        errs.append("sources は name と url の組を 2 つ以上")
     return errs
 
 
-def load(path: Path = SRC, sites: dict | None = None) -> list[dict]:
+def check(rows, sites: dict | None = None) -> tuple[list[dict], list[str]]:
+    """（使える行, 誤りの文）。誤りのある行だけを落とす。"""
+    if not isinstance(rows, list):
+        return [], ["jcs.json：rows は行の並び"]
+    good, errs, seen = [], [], set()
+    for i, r in enumerate(rows):
+        bad = check_row(r, sites)
+        if not bad and (r["date"], r["time_jst"]) in seen:
+            bad = ["同じ日時が 2 度ある"]
+        if bad:
+            errs += [f"jcs.json の {i + 1} 行目（{r.get('date') if isinstance(r, dict) else '—'}）：{x}" for x in bad]
+        else:
+            seen.add((r["date"], r["time_jst"]))
+            good.append(r)
+    return good, errs
+
+
+def load(path: Path = SRC, sites: dict | None = None) -> tuple[list[dict], list[str]]:
+    """（使える行, 誤りの文）。読めなくても例外を出さない（ほかの記録の公開を止めない）。"""
     if not path.exists():
-        return []
+        return [], []
     try:
         rows = json.loads(path.read_text(encoding="utf-8")).get("rows")
     except (OSError, ValueError, AttributeError) as e:
-        raise BadTable(f"jcs.json を読めない（{type(e).__name__}）") from e
-    errs = check(rows, sites)
-    if errs:
-        raise BadTable("、".join(errs))
-    return rows
+        return [], [f"jcs.json を読めない（{type(e).__name__}）"]
+    return check(rows, sites)
 
 
 # ------------------------------------------------------------------ 時刻の差

@@ -481,6 +481,8 @@ class TestEvent(unittest.TestCase):
         self.bad(ev, "min_shots")
         ev = event()
         ev.update(shots=None, min_shots=2, shots_text=None)
+        self.assertEqual(schema.validate_event(ev), [])          # 発の行が 2 つあるので、言い回しは無くてよい
+        ev["launches"] = ["2026-12-10-a-1"]
         self.bad(ev, "shots_text")
         ev = copy.deepcopy(ev)
         ev.update(shots=None, min_shots=1, shots_text=None, launches=[])

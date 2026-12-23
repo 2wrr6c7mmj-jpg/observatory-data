@@ -17,7 +17,7 @@ import { DAYPART_LABEL } from './rhythm.mjs';
 import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 const NOW = `この ${NOW_MONTHS / 12} 年`, PREV = `その前の ${PREV_MONTHS / 12} 年`;
 import { nextRow, whenRow, whereRow, whatRow, salvoRow, eventsRow } from './summary.mjs';
-import { tight, fewLine, compareLine, monthLine, partText, bundleText, typesLine, modShotsText, shotsText } from './findings.mjs';
+import { tight, fewLine, compareLine, monthLine, partText, bundleText, typesLine, modShotsText, shotsText, sharedText } from './findings.mjs';
 import { CLASSES, CLASS_LABEL, NO_CLASS, classOf, placeIndex, resolvePlace, withPlaces, GONE_MIN, BIG_SALVO, TYPES_FROM, PROPELLANTS, NEW_FROM } from './where.mjs';
 import {
   readSigns, periodLabel, ratioText, verdictText, windowText, signLine, movedSeries, totalsText, countText, detailRows, detailText, eventsOf, eventsBefore, spanText, missingLine, isImagery, imageryLine, eventLabel, imageryUntil, IMAGERY_KIND, CARD_BEFORE,
@@ -230,6 +230,7 @@ function renderCard(l) {
   const ev = S.evById[l.event], sibs = ev ? ev.launches : [l.id], idx = sibs.indexOf(l.id);
   const t = v(l.time_jst), g = launchGeom(l);
   const shots = ev ? shotsText(ev) : '—';
+  const shared = (x) => (v(x) != null && sharedText(ev) ? `<span class="muted">（${esc(sharedText(ev))}）</span>` : '');
   const brg = v(l.bearing_deg);
   const orbit = l.irregular === true ? '変則軌道' : l.irregular === false ? '通常の軌道' : '<span class="muted">記載なし</span>';
   const ft = fallText(l.impact);
@@ -278,8 +279,8 @@ function renderCard(l) {
       <dt>発数</dt><dd>${esc(shots)}</dd>
       <dt>発射地</dt><dd>${esc(siteName(l))}${l.site?.text && l.site.text !== siteName(l) ? `<span class="muted">（${esc(l.site.text)}）</span>` : ''}${l.site?.basis ? valTag(l.site) : ''}</dd>
       <dt>方位</dt><dd>${brg != null ? `<span class="num">${String(Math.round(brg)).padStart(3, '0')}°</span> ${dirName(brg)}${valTag(l.bearing_deg)}` : `<span class="muted">${esc(l.direction_text || '記載なし')}</span>`}</dd>
-      <dt>最高高度</dt><dd>${kmVal(l.apogee_km)}</dd>
-      <dt>飛翔距離</dt><dd>${kmVal(l.range_km)}</dd>
+      <dt>最高高度</dt><dd>${kmVal(l.apogee_km)}${shared(l.apogee_km)}</dd>
+      <dt>飛翔距離</dt><dd>${kmVal(l.range_km)}${shared(l.range_km)}</dd>
       <dt>軌道</dt><dd>${orbit}</dd>
       <dt>落下</dt><dd>${fall}</dd>
       <dt>成否</dt><dd>${OUTCOME_LABEL[outcomeOf(l)]}</dd>
