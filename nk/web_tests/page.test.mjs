@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL('../../nksite/' + p, import.meta.url), 
 const html = read('index.html');
 const app = read('js/app.mjs');
 const all = [html, app, read('js/charts.mjs'), read('js/habits.mjs'), read('js/data.mjs'), read('js/stats.mjs'), read('js/route.mjs'),
-  read('js/sun.mjs'), read('js/rhythm.mjs'), read('js/shift.mjs'), read('js/findings.mjs'), read('js/where.mjs'), read('js/signs.mjs')].join('\n');
+  read('js/sun.mjs'), read('js/rhythm.mjs'), read('js/shift.mjs'), read('js/findings.mjs'), read('js/where.mjs'), read('js/signs.mjs'), read('js/summary.mjs')].join('\n');
 
 test('古い #check は地図へ送る', () => {
   assert.deepEqual(parseHash('#check'), { view: 'map', redirect: '#map' });
@@ -51,12 +51,16 @@ test('絞り込みは地図の上から開け、年の札・中身の 1 行・�
   assert.match(mob, /\.filters select \{ height: 48px;/);
 });
 
-test('傾向と分析は癖を先に、次の発射の予想を後に置く', () => {
-  const t = app.slice(app.indexOf('function renderTrends'));
-  const pos = ['NOW //', 'SUNRISE //', 'HOUR //', 'WEEKDAY //', 'MONTH //', 'SALVO //', 'SITES //', 'TYPES //', 'YEARS //', 'signsHtml()', 'NEXT LAUNCH //'].map((k) => t.indexOf(k));
-  assert.ok(pos.every((p) => p > 0), String(pos));
-  assert.deepEqual([...pos].sort((a, b) => a - b), pos);
-  assert.ok(!t.includes('CROSSCHECK'));
+test('傾向と分析は、結論の 6 行だけを出し、図・表・数え方はその下に畳む', () => {
+  const t = app.slice(app.indexOf('function renderTrends'), app.indexOf('// ---- 諸元'));
+  const at = ['next', 'when', 'where', 'what', 'salvo', 'events'].map((k) => t.indexOf(`row('${k}',`));
+  assert.ok(at.every((p) => p > 0), String(at));
+  assert.deepEqual([...at].sort((a, b) => a - b), at);
+  // 節はどれも行の中にある（行の外に出るのは、数える範囲の 1 行だけ）
+  const rows = t.slice(at[0], t.indexOf("].join('')}</div>${filtered"));
+  for (const k of ['NEXT LAUNCH //', 'WATCH //', 'NOW //', 'SUNRISE //', 'HOUR //', 'WEEKDAY //', 'MONTH //', 'SITES //', 'TYPES //', 'YEARS //', 'SALVO //', 'signsHtml()']) assert.ok(rows.includes(k), k);
+  // 初めは閉じている。描き直しても、開いた行は開いたまま
+  assert.ok(t.includes("open.has(key) ? ' open' : ''") && t.includes('renderTrends.open ??= new Set()'));
 });
 
 test('画面の文に保身の言い回しと裏方の名前を書かない', () => {

@@ -5,7 +5,7 @@ import {
   CLASSES, NO_CLASS, classOf, classCounts, placeIndex, resolvePlace, withPlaces, placeCounts, placeShift, classPlaces, multiPlaceEvents,
   salvoCompare, statedShots, bigSalvos, typeYears, propellantCounts, firstOfMissiles, idBasisCounts,
 } from '../../nksite/js/where.mjs';
-import { placeLine, classLine, typesLine, modShotsText } from '../../nksite/js/findings.mjs';
+import { typesLine, modShotsText } from '../../nksite/js/findings.mjs';
 import { EMPTY_FILTER, filterLaunches } from '../../nksite/js/data.mjs';
 import { siteHabits, trendsData } from '../../nksite/js/habits.mjs';
 
@@ -116,37 +116,7 @@ test('推進方式・新しい弾種・同定の出どころ', () => {
   assert.deepEqual(idBasisCounts(xs), { official: 1, cns: 3, other: 0, none: 2, classOnly: 1 });
 });
 
-const name = (k) => ({ p: '平壌', w: '元山', c: '中和', d: '定州' }[k]);
-const pc = (o, total = Object.values(o).reduce((a, b) => a + b, 0)) => ({ n: total, rows: Object.entries(o).map(([key, events]) => ({ key, events })).sort((a, b) => b.events - a.events) });
-
-test('発射地の文：今の最多とその前の回数、その前の最多と今の回数。同数は並べる', () => {
-  assert.equal(placeLine({ now: pc({ w: 7, p: 3 }), prev: pc({ p: 24, w: 1 }), name }),
-    '直近 24 か月は、発射地の分かる 10 回のうち 7 回（70%）が元山で最多。その前は 25 回のうち 1 回（4%）。その前の最多は平壌の 24 回（96%）で、直近 24 か月は 3 回（30%）。');
-  assert.equal(placeLine({ now: pc({ w: 3, p: 3 }), prev: pc({ p: 6, c: 4 }), name }),
-    '直近 24 か月は、発射地の分かる 6 回のうち 3 回ずつ（50%）が元山・平壌で最多。その前は 10 回のうち 元山 0 回・平壌 6 回。その前の最多は平壌の 6 回（60%）で、直近 24 か月は 3 回（50%）。');
-  assert.equal(placeLine({ now: pc({ w: 5 }), prev: pc({ w: 6, p: 4 }), name }), '直近 24 か月は、発射地の分かる 5 回のうち 5 回（100%）が元山で最多。その前も最多で、10 回のうち 6 回（60%）。');
-  assert.equal(placeLine({ now: pc({ w: 2, p: 2, c: 2, d: 2 }), prev: pc({}), name }), '直近 24 か月は、発射地の分かる 8 回のうち最多が 2 回で、4 か所が並ぶ。');
-  assert.equal(placeLine({ now: pc({ w: 4 }), prev: pc({ w: 9 }), name }), '直近 24 か月は、発射地の分かる回が 4 回しかない。');
-  assert.equal(placeLine({ now: pc({ w: 5 }), prev: pc({ w: 4 }), name }), '直近 24 か月は、発射地の分かる 5 回のうち 5 回（100%）が元山で最多。');
-  assert.equal(placeLine({ now: pc({}), prev: pc({ p: 24 }), name, only: 'p' }), '直近 24 か月、平壌からの発射は無い。その前は 24 回。');
-  assert.equal(placeLine({ now: pc({ p: 3 }), prev: pc({}), name, only: 'p' }), '直近 24 か月、平壌からは 3 回。その前は無い。');
-  assert.equal(placeLine({ now: pc({}), prev: pc({}), name, only: 'p' }), '直近 24 か月、平壌からの発射は無い。その前も無い。');
-  assert.equal(placeLine({ now: pc({}), prev: pc({ p: 9 }), name }), '直近 24 か月は、発射地の分かる回が無い。');
-});
-
 const cc = (o) => { const by = Object.fromEntries(CLASSES.map((c) => [c.key, o[c.key] || 0])); const t = Object.values(by).reduce((a, b) => a + b, 0); return { by, n: t, known: t - by[NO_CLASS] }; };
-test('区分の文：割合の差が一番大きい区分。母数は区分の分かる発で、不明は比べない', () => {
-  assert.equal(classLine({ now: cc({ SRBM: 17, MRBM: 2, IRBM: 1, _none: 19 }), prev: cc({ SRBM: 76, MRBM: 2, IRBM: 5, ICBM: 14, SLBM: 4, HGV: 1, SLV: 3, _none: 11 }) }),
-    '直近 24 か月は、区分の分かる 20 発のうち ICBM 級が 0 発（0%）。区分が不明の発は 19 発。その前は、区分の分かる 105 発のうち 14 発（13%）。');
-  // 2 つの区分だけなら差は同じ大きさになるので、両方を書く
-  assert.equal(classLine({ now: cc({ SRBM: 10 }), prev: cc({ SRBM: 5, ICBM: 5 }) }),
-    '直近 24 か月は、区分の分かる 10 発のうち 短距離が 10 発（100%）、ICBM 級が 0 発（0%）。その前は、区分の分かる 10 発のうち 短距離が 5 発（50%）、ICBM 級が 5 発（50%）。');
-  assert.equal(classLine({ now: cc({ SRBM: 10 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる 10 発のうち 短距離が 10 発（100%）。その前は、区分の分かる 30 発のうち 30 発（100%）。');
-  assert.equal(classLine({ now: cc({ SRBM: 4, _none: 9 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる発が 4 発しかない。区分が不明の発は 9 発。');
-  assert.equal(classLine({ now: cc({ _none: 3 }), prev: cc({ SRBM: 30 }) }), '直近 24 か月は、区分の分かる発が無い。区分が不明の発は 3 発。');
-  assert.equal(classLine({ now: cc({ SRBM: 5 }), prev: cc({ ICBM: 4 }) }), '直近 24 か月は、区分の分かる 5 発のうち 短距離が 5 発（100%）。');
-});
-
 test('年ごとの区分の文', () => {
   assert.equal(typesLine([{ year: 2025, ...cc({ SRBM: 6, _none: 2 }) }, { year: 2026, ...cc({ ICBM: 2 }) }]), '2025〜2026 年の 10 発のうち最多は短距離の 6 発（60%）。区分が不明の発は 2 発。');
   assert.equal(typesLine([{ year: 2026, ...cc({ SRBM: 4 }) }]), '2026 年は 4 発しかない。');

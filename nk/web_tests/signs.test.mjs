@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { readSigns, signLine, ratioLine, signLeads, verdictTotals, totalsText, verdictText, countText, chanceText, detailRows, detailText, launchesIn, eventsOf, eventsBefore, spanText, missingLine, windowText, periodLabel, imageryLine, eventLabel, imageryUntil } from '../../nksite/js/signs.mjs';
+import { readSigns, signLine, movedSeries, verdictTotals, totalsText, verdictText, countText, chanceText, detailRows, detailText, launchesIn, eventsOf, eventsBefore, spanText, missingLine, windowText, periodLabel, imageryLine, eventLabel, imageryUntil } from '../../nksite/js/signs.mjs';
 
 const POWER = { x2: 0.55, x3: 0.9, x0: 0.98 };
 const P = (from, o = {}) => ({ from, launch_days: 143, with: 24, events: 20, hit: 11, window_days: 423, clusters: 94, moved_mean: 14.1234, ratio: 1.6993, p_more: 0.0312, p_less: 0.9688, power: POWER, verdict: 'more-weak', ...o });
@@ -23,48 +23,20 @@ test('形が違えば null（節も欄も出さない）', () => {
 
 const FLAT = S('exercise-command', '米韓の大きな指揮所演習', [3, 3], [P('2016-01-01', even(1.68)), P('2022-01-01', even(1.1))]);
 const chance = (n, k) => `${n} の比べのうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${k} 個。出来事が発射と無関係でも、平均 0.5〜0.6 個は出る。`;
-test('頭の文：1 行目は比べの数と偶然の当たり。同じ判定の系列は 1 行にまとめ、演習の倍率を新しい期間から並べる', () => {
-  assert.deepEqual(signLeads(doc([FLAT, ANN, PAR])), [
-    chance(6, 0),
-    '米韓の大きな指揮所演習は、2016 年〜も 2022 年〜も、前後の発射がふだんの 2 倍に増えたとは見えない。',
-    '主な記念日、閲兵式の 2 種類は、2016 年〜も 2022 年〜も、前の発射がふだんの 2 倍に増えたとは見えない。',
-    '米韓の大きな指揮所演習の前後は、2022 年〜がふだんの 1.1 倍、2016 年〜が 1.7 倍。',
-  ]);
-  assert.deepEqual(verdictTotals(doc([FLAT, ANN, PAR])), { n: 6, moved: 0 });
-});
-
-test('頭の文：多い・少ないの出た系列は、強い・弱いを付けて 1 つずつ書き、前触れとは書かない', () => {
-  const lines = signLeads(doc([EX, ANN, PAR]));
-  assert.deepEqual(lines, [
-    chance(6, 1),
-    '米韓の大きな指揮所演習の前後：2022 年〜はふだんの 1.1 倍で、2 倍の増えは見えない。2016 年〜はふだんの 1.7 倍で、ふだんより多い（弱い）。',
-    '主な記念日、閲兵式の 2 種類は、2016 年〜も 2022 年〜も、前の発射がふだんの 2 倍に増えたとは見えない。',
-  ]);
-  assert.ok(!lines.join('').includes('前触れ') && !lines.join('').includes('兆候'));
+test('比べの数と偶然の当たり。出来事の足りない期間と、伴った数だけの系列は数えない', () => {
+  assert.equal(totalsText(doc([FLAT, ANN, PAR])), chance(6, 0));
+  assert.equal(totalsText(doc([EX, ANN, PAR])), chance(6, 1));
   const less = S('a', '甲', [3, 0], [P('2016-01-01', { ratio: 0.3, verdict: 'less-strong' }), P('2022-01-01', FEW)]);
-  assert.equal(signLeads(doc([less, FLAT]))[1], '甲の前：2022 年〜は出来事が 3 で足りない。2016 年〜はふだんの 0.3 倍で、ふだんより少ない（強い）。');
-  // 出来事の足りない期間は、比べの数に入れない
   assert.deepEqual(verdictTotals(doc([less, FLAT])), { n: 3, moved: 1 });
-  // 伴った数だけの系列は、頭の文にも比べの数にも入れない
-  const tri = doc([S('exercise-trilateral', '日米韓の訓練', [3, 3], [P('2016-01-01', { ...FEW, verdict: null, hit: null })], 'accompany')]);
-  assert.deepEqual([signLeads(tri), verdictTotals(tri)], [[], { n: 0, moved: 0 }]);
-});
-
-test('頭の文：3 倍・判断できないも、判定ごとにまとめる。期間で判定の違う系列は 1 つずつ', () => {
-  const same = (key, name, v) => S(key, name, [3, 0], [P('2016-01-01', even(0.71, v)), P('2022-01-01', even(0.44, v))]);
-  const party = S('politics-party', '党の大会・総会', [3, 0], [P('2016-01-01', even(1.19, 'no-triple')), P('2022-01-01', even(1.54, 'unknown'))]);
-  assert.deepEqual(signLeads(doc([same('a', '甲', 'no-triple'), party, same('b', '乙', 'unknown'), same('c', '丙', 'unknown')])), [
-    chance(8, 0),
-    '甲は、2016 年〜も 2022 年〜も、前の発射がふだんの 3 倍に増えたとは見えない。',
-    '乙、丙の 2 種類は、2016 年〜も 2022 年〜も、件数が足りず判断できない。',
-    '党の大会・総会の前：2022 年〜はふだんの 1.5 倍だが、件数が足りず判断できない。2016 年〜はふだんの 1.2 倍で、3 倍の増えは見えない。',
-  ]);
-  assert.equal(signLine(party, { newest: true }), '党の大会・総会の前は、ふだんの 1.5 倍だが、件数が足りず判断できない（2022 年〜）。');
+  const tri = S('exercise-trilateral', '日米韓の訓練', [3, 3], [P('2016-01-01', { verdict: 'more-weak' })], 'accompany');
+  assert.deepEqual(movedSeries(doc([FLAT, less, tri])).map((s) => s.name), ['甲']);
+  assert.equal(signLine(less), '甲の前：2022 年〜は出来事が 3 で足りない。2016 年〜はふだんの 0.3 倍で、ふだんより少ない（強い）。');
+  assert.equal(signLine(EX), '米韓の大きな指揮所演習の前後：2022 年〜はふだんの 1.1 倍で、はっきりした差は無い。2016 年〜はふだんの 1.7 倍で、ふだんより多い（弱い）。');
+  assert.equal(signLine(S('p', '乙', [3, 0], [P('2022-01-01', even(1.54, 'unknown'))]), { newest: true }), '乙の前は、ふだんの 1.5 倍だが、件数が足りず判断できない（2022 年〜）。');
 });
 
 test('見るものに添える文は、一番新しい期間だけ', () => {
-  assert.equal(signLine(FLAT, { newest: true }), '米韓の大きな指揮所演習の前後は、ふだんの 1.1 倍で、2 倍の増えは見えない（2022 年〜）。');
-  assert.equal(ratioLine(S('a', '甲', [3, 0], [P('2016-01-01', FEW)])), '');
+  assert.equal(signLine(FLAT, { newest: true }), '米韓の大きな指揮所演習の前後は、ふだんの 1.1 倍で、はっきりした差は無い（2022 年〜）。');
 });
 
 test('期間の数と窓の文', () => {
@@ -97,10 +69,10 @@ test('開いた所の表：伴った・当たった・動かした時の平均�
   assert.deepEqual(detailRows(S('t', '丁', [3, 3], [P('2016-01-01', { ...FEW, verdict: null, hit: null })], 'accompany')).map(([k]) => k), ['伴った発射日']);
 });
 
-test('開いた所の文：3 倍までしか言えない時の断りと、減った側', () => {
+test('開いた所の文：見えない増えの大きさと、減った側', () => {
   const at = (verdict, x0) => detailText(P('2016-01-01', { verdict, power: { ...POWER, x0 } }));
-  assert.equal(at('no-double', 0.5), '発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
-  assert.equal(at('no-triple', 0.9), '2 倍の増えは見分けられない。発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
+  assert.equal(at('no-double', 0.5), '2 倍の増えは見えない。発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
+  assert.equal(at('no-triple', 0.9), '3 倍の増えは見えない。2 倍の増えは見分けられない。発射が止まるほどの減りは見えない。半分の減りは見分けられない。');
   assert.equal(at('unknown', 0.499), '減ったかどうかは判断できない。');
   assert.deepEqual([at('less-weak', 0.9), at('more-weak', 0.9), at('more-strong', 0.1)], ['', '', '']);
   assert.equal(detailText(P('2016-01-01', FEW)), '');
@@ -128,14 +100,10 @@ test('数えていない出来事の数', () => {
 
 const CH = S('imagery-change', '試験場の画像の報告（変化あり）', [-1, 14], [P('2018-04-23', even(1.95)), P('2022-01-01', even(1.74))]);
 const QU = S('imagery-quiet', '試験場の画像の報告（動きなし）', [-1, 14], [P('2018-04-23', even(0.75, 'unknown')), P('2022-01-01', { ...FEW, events: 2 })]);
-test('画像の報告：窓は翌日から、期間は月まで書き、ほかの系列とまとめない', () => {
+test('画像の報告：窓は翌日から、期間は月まで書く', () => {
   assert.equal(windowText(CH), '報告の翌日から、14 日後まで');
   assert.deepEqual(CH.periods.map(periodLabel), ['2018 年 4 月〜', '2022 年〜']);
-  assert.deepEqual(signLeads(doc([ANN, PAR, CH, QU])).slice(1), [
-    '主な記念日、閲兵式の 2 種類は、2016 年〜も 2022 年〜も、前の発射がふだんの 2 倍に増えたとは見えない。',
-    '試験場の画像の報告（変化あり）は、2018 年 4 月〜も 2022 年〜も、翌日〜14 日後の発射がふだんの 2 倍に増えたとは見えない。',
-    '試験場の画像の報告（動きなし）の後：2022 年〜は出来事が 2 で足りない。2018 年 4 月〜はふだんの 0.8 倍だが、件数が足りず判断できない。',
-  ]);
+  assert.equal(signLine(QU), '試験場の画像の報告（動きなし）の後：2022 年〜は出来事が 2 で足りない。2018 年 4 月〜はふだんの 0.8 倍だが、件数が足りず判断できない。');
 });
 
 test('画像の報告：当日の発射は窓に入れず、翌日と 14 日後は入れる。札には当日の報告も出す', () => {
@@ -179,7 +147,7 @@ test('実データ：画面で数え直した窓の中の発射日が、signs2.j
   const d = readSigns(rd('signs2.json')), dates = rd('events.json').map((e) => e.date);
   assert.ok(d);
   sameCounts(d, dates);
-  assert.ok(!JSON.stringify([signLeads(d), d.series.map((s) => [signLine(s), detailRows(s), s.periods.map(detailText)])]).match(/undefined|NaN|null/));
+  assert.ok(!JSON.stringify([totalsText(d), d.series.map((s) => [signLine(s), detailRows(s), s.periods.map(detailText)])]).match(/undefined|NaN|null/));
 });
 
 test('実データに発射を足した写し：記念日の直前の発射でも数が合い、まだ来ていない出来事を札に出さない', () => {

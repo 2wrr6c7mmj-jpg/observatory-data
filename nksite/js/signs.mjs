@@ -16,7 +16,7 @@ export function readSigns(doc) {
 export const periodLabel = (p) => `${p.from.slice(0, 4)} 年${p.from.slice(5) === '01-01' ? '' : ` ${Number(p.from.slice(5, 7))} 月`}〜`;
 export const VERDICT_LABEL = {
   'more-strong': 'ふだんより多い（強い）', 'more-weak': 'ふだんより多い（弱い）', 'less-strong': 'ふだんより少ない（強い）', 'less-weak': 'ふだんより少ない（弱い）',
-  'no-double': '2 倍の増えは見えない', 'no-triple': '3 倍の増えは見えない', unknown: '件数が足りず判断できない',
+  'no-double': 'はっきりした差は無い', 'no-triple': 'はっきりした差は無い', unknown: '件数が足りず判断できない',
 };
 const isMore = (p) => /^more-/.test(p.verdict), isLess = (p) => /^less-/.test(p.verdict);
 export const ratioText = (r) => (r == null ? '' : `${r.toFixed(1)} 倍`);
@@ -45,12 +45,6 @@ export function signLine(s, { newest = false } = {}) {
   if (newest) { const p = latest(s)[0]; return `${s.name}の${side(s)}は、${say(p)}（${periodLabel(p)}）。`; }
   return `${s.name}の${side(s)}：${latest(s).map((p) => `${periodLabel(p)}は${say(p)}。`).join('')}`;
 }
-// 倍率だけを期間ごとに並べる：「〈系列〉の前後は、2022 年〜がふだんの 1.1 倍、2016 年〜が 1.7 倍。」倍率の無い期間は書かない
-export function ratioLine(s) {
-  const ps = latest(s).filter((p) => p.ratio != null);
-  return ps.length ? `${s.name}の${side(s)}は、${ps.map((p, i) => `${periodLabel(p)}が${i ? ' ' : 'ふだんの '}${ratioText(p.ratio)}`).join('、')}。` : '';
-}
-
 // 比べの数 n と、「多い」「少ない」の数 moved（出来事の足りない期間と、伴った数だけの系列は数えない）
 export function verdictTotals(doc) {
   const ps = doc.series.flatMap((s) => s.periods).filter((p) => p.verdict && p.verdict !== 'few');
@@ -63,28 +57,8 @@ export function totalsText(doc) {
   return `${t.n} の比べのうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${t.moved} 個。出来事が発射と無関係でも、平均 ${CHANCE} 個は出る。`;
 }
 
-// 節の頭の文。1 行目は比べの数と偶然の当たり。「多い」「少ない」の出た系列は 1 つずつ書き、どの期間も同じ判定の系列は
-// 1 行にまとめ、残りは 1 つずつ書く。演習は、まとめた時も倍率を期間ごとに書く
-export const RATIO_OF = 'exercise-command';
-const SAME = { 'no-double': '発射がふだんの 2 倍に増えたとは見えない', 'no-triple': '発射がふだんの 3 倍に増えたとは見えない', unknown: '件数が足りず判断できない' };
-export function signLeads(doc) {
-  const full = doc.series.filter((s) => s.mode === 'full'), hit = full.filter(moved);
-  if (!full.length) return [];
-  const names = (xs) => xs.map((s) => s.name).join('、') + (xs.length > 1 ? `の ${xs.length} 種類` : ''), spans = (s) => `${s.periods.map(periodLabel).join('も ')}も`;
-  // 期間か窓の向きの違う系列は、文を分ける
-  const kind = (s) => `${side(s)} ${spans(s)}`;
-  const out = [totalsText(doc), ...hit.map((s) => signLine(s))], done = [...hit];
-  for (const [v, text] of Object.entries(SAME)) {
-    const xs = full.filter((s) => s.periods.every((p) => p.verdict === v));
-    done.push(...xs);
-    for (const k of new Set(xs.map(kind))) { const g = xs.filter((s) => kind(s) === k); out.push(`${names(g)}は、${spans(g[0])}、${v === 'unknown' ? '' : `${later(g[0]) ? `翌日〜${g[0].window[1]} 日後` : side(g[0])}の`}${text}。`); }
-  }
-  out.push(...full.filter((s) => !done.includes(s)).map((s) => signLine(s)));
-  const ex = done.find((s) => s.key === RATIO_OF && !hit.includes(s));
-  if (ex) out.push(ratioLine(ex));
-  return out.filter(Boolean);
-}
-
+// 「多い」「少ない」の出た系列（伴った数だけの系列は入れない）
+export const movedSeries = (doc) => doc.series.filter((s) => s.mode === 'full' && moved(s));
 // 期間 1 つの数：伴った（発射日のうち）と、当たった（出来事のうち）
 export function countText(p) {
   const f = (k, n) => { const t = partText(k, n); return t.share + t.count; };
@@ -114,11 +88,12 @@ export function detailRows(s) {
   for (const [k, label] of [['x2', '発射が 2 倍なら「多い」と見つかる割合'], ['x3', '発射が 3 倍なら「多い」と見つかる割合'], ['x0', '発射が止まれば「少ない」と見つかる割合']]) out.push(row(label, (p) => (p.power ? canText(p.power[k]) : '')));
   return out;
 }
-// 行を開いた所の文：3 倍までしか言えない時の断り（3 倍の判定は行にある）と、減った側（「多い」「少ない」が出た時は書かない）。比べの無い期間は空
+// 行を開いた所の文：どこまでの増えが見えないか（行には「はっきりした差は無い」とだけ出る）と、減った側（「多い」「少ない」が出た時は書かない）。比べの無い期間は空
 export function detailText(p) {
   if (!p.power) return '';
   const less = isLess(p) || isMore(p) ? '' : p.power.x0 >= 0.5 ? '発射が止まるほどの減りは見えない。半分の減りは見分けられない。' : '減ったかどうかは判断できない。';
-  return (p.verdict === 'no-triple' ? '2 倍の増えは見分けられない。' : '') + less;
+  const up = { 'no-double': '2 倍の増えは見えない。', 'no-triple': '3 倍の増えは見えない。2 倍の増えは見分けられない。' }[p.verdict] || '';
+  return up + less;
 }
 
 // 出来事の窓に入った発射日。dates は発射日の並び、窓は期間（from〜asof）で切る
