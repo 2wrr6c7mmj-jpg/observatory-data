@@ -1,12 +1,14 @@
 """Cyber-Watch（cyber/）の試験。ネットに出ない。毎日変わる公開データとの完全一致は求めない。"""
 import contextlib
 import copy
+import http.client
 import io
 import json
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from cyber import build as B
 from cyber import update as U
@@ -56,10 +58,16 @@ class Kev(unittest.TestCase):
     def test_broken_lists_are_refused(self):
         old = U.parse_kev(kev(100))
         self.assertEqual(len(U.parse_kev(kev(80), old)["rows"]), 80)
-        for bad in (kev(79), {}, [], {"catalogVersion": "x", "vulnerabilities": []}, kev(100, dateAdded="12/01/2026"),
+        for bad in (kev(79), {}, [], {"catalogVersion": "x", "vulnerabilities": []}, kev(100, dateAdded="12/01/2026"), kev(100, dateAdded="2026-99-99"), {**kev(100), "catalogVersion": "2026.12.21"},
                     {"catalogVersion": "x", "vulnerabilities": [None]}):
             with self.assertRaises(U.Broken):
                 U.parse_kev(bad, old)
+
+
+    def test_a_lost_ransomware_column_is_refused(self):
+        old = U.parse_kev(kev(10, knownRansomwareCampaignUse="Known"))
+        with self.assertRaises(U.Broken):
+            U.parse_kev(kev(10), old)
 
 
 class Attack(unittest.TestCase):
@@ -71,6 +79,16 @@ class Attack(unittest.TestCase):
         self.assertEqual(a["groups"]["G0001"]["report_years"], [(2024, 1)])
         self.assertEqual(a["tools"]["S0001"], ["Bad RAT", 1])
         self.assertNotIn("SECRET", json.dumps(a))
+
+    def test_a_version_that_lost_its_contents_is_refused(self):
+        old = U.parse_attack(stix(), "20.1")
+        no_text, no_camp = stix(), stix()
+        for x in no_text["objects"]:
+            x.pop("description", None)
+        no_camp["objects"] = [x for x in no_camp["objects"] if x["type"] != "campaign"]
+        for bad in (no_text, no_camp):
+            with self.assertRaises(U.Broken):
+                U.parse_attack(bad, "20.2", old)
 
     def test_shrunk_or_changed_is_refused(self):
         old = U.parse_attack(stix(10), "20.1")
@@ -99,6 +117,20 @@ class Run(unittest.TestCase):
             return {"collections": [{"name": "Enterprise ATT&CK", "versions": [{"version": "9.0"}, {"version": "20.1"}]}]}
         self.assertFalse(quiet(U.run_attack, get, self.dir))
         self.assertEqual(asked, [U.INDEX_URL])
+        self.assertIn("attack", U.load("checked.json", source=self.dir))
+
+    def test_an_older_version_is_refused(self):
+        U.dump("attack.json", U.parse_attack(stix(), "20.1"), self.dir)
+        with self.assertRaises(U.Broken):
+            quiet(U.run_attack, lambda _: {"collections": [{"name": "Enterprise ATT&CK", "versions": [{"version": "19.0"}]}]},
+                  self.dir)
+
+    def test_every_failure_is_said_in_an_annotation(self):
+        for e in (http.client.IncompleteRead(b""), KeyError("type"), U.Broken("x"), TimeoutError()):
+            out = io.StringIO()
+            with mock.patch.object(U, "run_kev", side_effect=e), contextlib.redirect_stdout(out):
+                self.assertEqual(U.main(["kev"]), 1)
+            self.assertTrue(out.getvalue().startswith("::error title=cyber-update kev::"))
 
     def test_a_broken_misp_leaves_attack_as_it_was(self):
         U.dump("attack.json", U.parse_attack(stix(), "20.1"), self.dir)
@@ -165,22 +197,52 @@ class Build(unittest.TestCase):
         self.assertEqual((row[9]["w"], row[9]["p"]), (B.PENDING, 1))
         self.assertIn(B.UNSORTED, g["f"])
         self.assertIn(["2027-01-10", "Newcomer"], ch["groups"])
-        self.assertEqual((todo["説明"], todo["道具の種類"]), (["Newcomer"], ["Unknown Thing"]))
+        self.assertIn("Newcomer", todo["説明"])
+        self.assertIn("Unknown Thing", todo["道具の種類"])
         self.assertNotIn(["2027-01-10", "Newcomer"], self.make("2027-02-20")[1]["groups"])
 
     def test_retired_group_does_not_stop_the_build(self):
-        gid = U.load("recent.json", source=self.src)["events"][0]["group"]
-        self.edit("attack.json", lambda a: a["groups"].pop(gid))
-        self.assertIn(gid, self.make()[3]["ATT&CK の番号（取り下げ）"])
+        at, ex = (U.load(n, source=self.src) for n in ("attack.json", "extra.json"))
+        gid = next(r["group"] for r in U.load("recent.json", source=self.src)["events"] if r["group"] in at["groups"])
+        tid = next(t for g in ex["groups"].values() for t in g["tools"] if t in at["tools"])
+
+        def drop(a):
+            a["groups"].pop(gid)
+            a["tools"].pop(tid)
+            for g in a["groups"].values():
+                g["tools"] = [t for t in g["tools"] if t != tid]
+        self.edit("attack.json", drop)
+        said = self.make()[3]["ATT&CK の番号（取り下げ）"]
+        self.assertIn(gid, said)
+        self.assertIn(tid, said)
 
     def test_mistakes_in_the_hand_written_tables_are_named(self):
         src = B.load_all(self.src)
+        B.drop_retired(src)
         self.assertEqual(B.check(src), [])
         for change, word in ((dict(url="http://a.b/"), "出典"), (dict(by=""), "出典"), (dict(group="X-none"), "番号"),
                              (dict(date="2026/04"), "時期"), (dict(country="日本", japan=0), "日本")):
             s = copy.deepcopy(src)
             s["recent"]["events"][0].update(change)
             self.assertTrue(any(word in b for b in B.check(s)), change)
+
+
+class BuildAfterAnUpdate(Build):
+    """新しい集団・道具・作戦が載り、使っていた集団が取り下げられた後の表でも、上の試験が全部通る（止まると他の収集も止まる）。"""
+    def setUp(self):
+        super().setUp()
+
+        def change(a):
+            gid = next(r["group"] for r in U.load("recent.json", source=self.src)["events"] if r["group"] in a["groups"])
+            a["groups"].pop(gid)
+            for c in a["campaigns"].values():
+                c["groups"] = [g for g in c["groups"] if g != gid]
+            a["groups"]["G9998"] = {"name": "Another", "aliases": [], "tools": ["S9998"], "cves": ["CVE-2026-99999"], "reports": 0,
+                                    "report_years": []}
+            a["tools"]["S9998"] = ["Another Thing", 1]
+            a["campaigns"]["C9998"] = {"name": "Camp", "first": "2026-01", "last": "2026-02", "groups": ["G9998"]}
+        self.edit("attack.json", change)
+        self.make("2027-01-01")
 
 
 if __name__ == "__main__":

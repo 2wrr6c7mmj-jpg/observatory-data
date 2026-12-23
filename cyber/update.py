@@ -10,6 +10,8 @@
 from __future__ import annotations
 
 import collections
+import datetime
+import http.client
 import json
 import os
 import re
@@ -79,6 +81,26 @@ def dump(name, value, source=SOURCE):
     os.replace(tmp, p)
 
 
+def day_ok(s):
+    try:
+        return bool(DAY.fullmatch(s)) and bool(datetime.date.fromisoformat(s))
+    except (TypeError, ValueError):
+        return False
+
+
+def order(version):
+    """版の番号を比べられる形に。読めなければ Broken。"""
+    if not re.fullmatch(r"\d+(\.\d+)*", version or ""):
+        raise Broken(f"版の形が違う: {version!r}")
+    return [int(n) for n in version.split(".")]
+
+
+def checked(name, source, day=None):
+    """源ごとの、最後に読めた日（画面に出す）。"""
+    day = day or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    dump("checked.json", {**load("checked.json", {}, source), name: day}, source)
+
+
 def keep_size(what, new, old):
     if old and new < old * KEEP:
         raise Broken(f"{what}が {old} から {new} に減った")
@@ -92,13 +114,16 @@ def parse_kev(doc, old=None):
         version, items = clean(doc["catalogVersion"]), doc["vulnerabilities"]
         for v in items:
             cve, day = v["cveID"], v["dateAdded"]
-            if not CVE.fullmatch(cve) or not DAY.fullmatch(day):
+            if not CVE.fullmatch(cve) or not day_ok(day):
                 raise Broken(f"番号か日付の形が違う: {cve!r} {day!r}")
             rows[cve] = [cve, clean(v["vendorProject"]), clean(v["product"]), day,
                          int(v.get("knownRansomwareCampaignUse") == "Known")]
     except (KeyError, TypeError, AttributeError) as e:
         raise Broken(f"弱点の一覧の形が変わった: {e!r}") from e
+    if old and order(version) < order(old["version"]):
+        raise Broken(f"弱点の一覧が古い版に戻った（{old['version']} → {version}）")
     keep_size("弱点", len(rows), len(old["rows"]) if old else 0)
+    keep_size("身代金型で使われた弱点", sum(r[4] for r in rows.values()), sum(r[4] for r in old["rows"]) if old else 0)
     if not rows:
         raise Broken("弱点の一覧が空")
     return {"version": version, "rows": sorted(rows.values(), key=lambda r: (r[3], r[0]), reverse=True)}
@@ -116,6 +141,14 @@ def _mitre_id(x):
 
 def _cites(text):
     return re.findall(r"\(Citation: ([^)]*)\)", text or "")
+
+
+def sizes(a):
+    """中身だけ欠けた配布に気づくための数。"""
+    g = a["groups"].values()
+    return {"集団": len(a["groups"]), "道具": len(a["tools"]), "作戦": len(a["campaigns"]),
+            "集団と道具のつながり": sum(len(x["tools"]) for x in g), "集団と弱点のつながり": sum(len(x["cves"]) for x in g),
+            "報告": sum(x["reports"] for x in g), "別名": sum(len(x["aliases"]) for x in g)}
 
 
 def parse_attack(doc, version, old=None):
@@ -169,10 +202,11 @@ def parse_attack(doc, version, old=None):
             out["campaigns"][_mitre_id(x)] = {
                 "name": clean(x["name"]), "first": x.get("first_seen", "")[:7], "last": x.get("last_seen", "")[:7],
                 "groups": sorted(_mitre_id(groups[g]) for g in owner[c])}
-    for k, label in (("groups", "集団"), ("tools", "道具")):
-        if not out[k]:
-            raise Broken(label + "が 1 件も無い")
-        keep_size(label, len(out[k]), len(old[k]) if old else 0)
+    if not out["groups"] or not out["tools"]:
+        raise Broken("集団か道具が 1 件も無い")
+    before = sizes(old) if old else {}
+    for label, n in sizes(out).items():
+        keep_size(label, n, before.get(label, 0))
     return out
 
 
@@ -205,27 +239,29 @@ def note(level, title, text):
     print(f"::{level} title=cyber-update {title}::{text}")
 
 
-def run_kev(get=fetch, source=SOURCE):
+def run_kev(get=fetch, source=SOURCE, day=None):
     old = load("kev.json", source=source)
     new = parse_kev(get(KEV_URL), old)
     have = {r[0] for r in old["rows"]} if old else set()
     added = [r[0] for r in new["rows"] if r[0] not in have]
     if new != old:
         dump("kev.json", new, source)
+    checked("kev", source, day)
     note("notice", "kev", f"{new['version']} 版、{len(new['rows'])} 件、新しい {len(added)} 件")
     return new != old
 
 
-def run_attack(get=fetch, source=SOURCE):
+def run_attack(get=fetch, source=SOURCE, day=None):
     old = load("attack.json", source=source)
     try:
         c = next(c for c in get(INDEX_URL)["collections"] if c["name"] == "Enterprise ATT&CK")
-        version = max((v["version"] for v in c["versions"]), key=lambda v: [int(n) for n in v.split(".")])
+        version = max((v["version"] for v in c["versions"]), key=order)
     except (KeyError, StopIteration, TypeError, ValueError, AttributeError) as e:
         raise Broken(f"ATT&CK の版の一覧の形が変わった: {e!r}") from e
-    if not re.fullmatch(r"\d+(\.\d+)*", version):
-        raise Broken("ATT&CK の版の形が違う")
+    if old and order(version) < order(old["version"]):
+        raise Broken(f"ATT&CK が古い版に戻った（{old['version']} → {version}）")
     if old and old["version"] == version:
+        checked("attack", source, day)
         note("notice", "attack", f"ATT&CK {version} のまま")
         return False
     new = parse_attack(get(ATTACK_URL.format(version)), version, old)
@@ -233,6 +269,7 @@ def run_attack(get=fetch, source=SOURCE):
     keep_size("国の割り当て", len(country), len(load("country.json", {}, source)))
     dump("attack.json", new, source)
     dump("country.json", country, source)
+    checked("attack", source, day)
     names = [g["name"] for i, g in new["groups"].items() if not old or i not in old["groups"]]
     note("notice", "attack", f"ATT&CK {version}：集団 {len(new['groups'])}、新しい {len(names)}（{'、'.join(names[:10])}）")
     return True
@@ -245,7 +282,8 @@ def main(argv):
         return 2
     try:
         run()
-    except (Broken, polite.SourceBlocked, OSError) as e:
+    except (Broken, polite.SourceBlocked, OSError, http.client.HTTPException,
+            KeyError, TypeError, AttributeError, ValueError) as e:
         note("error", argv[0], f"{type(e).__name__} {clean(e)[:300]}（今の写しのまま）")
         return 1
     return 0

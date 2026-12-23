@@ -148,14 +148,23 @@ def load_all(source=SOURCE):
 
 
 def drop_retired(src):
-    """MITRE が取り下げた集団（G の番号）を指す手の行を外し、その番号を返す。取り下げで組み立てを止めないため。"""
-    ids = {**src["attack"]["groups"], **src["extra"]["groups"]}
-    gone = lambda g: isinstance(g, str) and re.fullmatch(r"G\d{4}", g) and g not in ids
+    """MITRE が取り下げた集団（G）・道具（S）を指す手の行を外し、その番号を返す。取り下げで組み立てを止めないため。"""
     rec, ex = src["recent"], src["extra"]
-    used = [r.get("group") for k in ("events", "official") for r in rec[k]] + list(ex["links"])
-    src["recent"] = {**rec, **{k: [r for r in rec[k] if not gone(r.get("group"))] for k in ("events", "official")}}
-    src["extra"] = {**ex, "links": {g: v for g, v in ex["links"].items() if not gone(g)}}
-    return sorted({g for g in used if gone(g)})
+    groups, tools = ({**src["attack"][k], **ex[k]} for k in ("groups", "tools"))
+    lost = set()
+
+    def live(key, known, kind):
+        if isinstance(key, str) and re.fullmatch(kind + r"\d{4}", key) and key not in known:
+            lost.add(key)
+            return False
+        return True
+    group, tool = (lambda g: live(g, groups, "G")), (lambda t: live(t, tools, "S"))
+    trim = lambda g: {**g, "tools": [t for t in g["tools"] if tool(t)]} if "tools" in g else g
+    src["recent"] = {**rec, **{k: [r for r in rec[k] if group(r.get("group"))] for k in ("events", "official")}}
+    src["events"] = {g: v for g, v in src["events"].items() if group(g)}
+    src["extra"] = {**ex, "groups": {g: trim(v) for g, v in ex["groups"].items()},
+                    "links": {g: trim(v) for g, v in ex["links"].items() if group(g)}}
+    return sorted(lost)
 
 
 def check(src):
@@ -219,7 +228,7 @@ def build(source=SOURCE, out=OUT, day=None):
         dump("layout.json", layout, source)
     graph, changes = assemble(src, layout, day)
     meta = load("about.json", source=source)
-    meta.update(updated=day, attack_version=src["attack"]["version"], kev_version=src["kev"]["version"],
+    meta.update(updated=day, checked=load("checked.json", {}, source), attack_version=src["attack"]["version"], kev_version=src["kev"]["version"],
                 counts={"groups": len(graph["g"]), "tools": len(graph["s"]), "cves": len(graph["c"]), "kev": graph["kt"]})
     Path(out).mkdir(parents=True, exist_ok=True)
     for name, v in (("graph", graph), ("changes", changes), ("meta", meta)):

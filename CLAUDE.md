@@ -35,7 +35,7 @@
 - 生データ（npz）は main に入れない。Esri の画像は目で見るだけで、保存・公開しない。
 
 ## Cyber-Watch（`cyber/`）
-- 取り込みは `cyber-update.yml`（1 日 3 回）。`python -m cyber.update kev`（悪用が確認された弱点）→ `python -m cyber.update attack`（ATT&CK の版が変わった時だけ。MISP の国も）→ `python -m cyber.build`（`docs/data/cyber/`）→ 公開。源ごとに独立し、壊れた源は今の写しを残す。
+- 取り込みは `cyber-update.yml`（1 日 3 回）。`python -m cyber.update kev`（悪用が確認された弱点）→ `python -m cyber.update attack`（ATT&CK の版が変わった時だけ。MISP の国も）→ `python -m cyber.build`（`docs/data/cyber/`）→ 公開。源ごとに独立し、壊れた源は今の写しを残す。`checked.json` は源ごとの最後に読めた日。
 - **道具は「何系か」の一言だけ。** 説明文・使い方・通信先・解説へのリンクを、`cyber/source/` にも公開データにも入れない（所有者の決定、2026-12-23）。
 - 図の位置（`cyber/source/layout.json`）は動かさない。新しい点は組み立てが空いた所に足す。
 - 「未記入」の警告は、新しい集団・道具・作戦の日本語がまだ無い知らせ。画面には「準備中」「未分類」で出ている。`profiles.json`・`tool_types.json`・`campaigns.json` に足す。
