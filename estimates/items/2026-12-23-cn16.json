@@ -1,0 +1,249 @@
+{
+ "schema": 2,
+ "id": "2026-12-23-cn16",
+ "created": "2026-12-23T09:49:06+09:00",
+ "data_cutoff": "2026-12-22",
+ "trigger": [
+  "2026/p20261221_03",
+  "2026/p20261221_02"
+ ],
+ "nation": "CN",
+ "hulls": [
+  "16",
+  "103",
+  "104",
+  "123",
+  "121",
+  "901"
+ ],
+ "title": "空母遼寧の群と補給艦 901　3/31 までの行動",
+ "finding": {
+  "headline": "遼寧が 66 日間展開し、中国空母の最長を更新。補給艦が交代で支えた",
+  "changed": "今年 5〜6 月の展開は、報道によると 40 日だった。今回は 10/14 に宮古海峡を出て、12/19 に戻るまで 66 日。中国海軍は、空母群の展開として最長としている。",
+  "how": "駆逐艦 121 と組んだ補給艦が、901（10/17〜11/1）、890（11/2〜11/16）、901（11/12〜12/18）と入れ替わり、10/17 からほぼ切れ目なく南西諸島の外にいた。5〜6 月の展開の時に公表された補給艦の往復は、901 が 5/19 に出て 6/19 に戻る 1 回だけだった。",
+  "means": "中国海軍は、補給艦を交代させて空母を外に置き続ける型を実際の展開で使った。寄港せずに 2 か月、南シナ海・スールー海・西太平洋で空母を動かせる。"
+ },
+ "situation": "10/14 に宮古海峡から太平洋へ出て、翌日に南シナ海へ向かった。南シナ海・スールー海・西太平洋で行動し、12/18 に 123、12/19 に遼寧と 103・104 が宮古海峡を北上した。121 と 901 は 12/18 に奄美大島と横当島の間を抜けて戻った。遼寧は 12/21 に青島へ帰港した。",
+ "coas": [
+  {
+   "key": "a",
+   "role": "likely",
+   "label": "3/31 までに、中国の補給艦が再び南西諸島から太平洋へ出る",
+   "p": 0.5,
+   "reasoning": "12/24〜3/31 に補給艦が太平洋へ出た公表は、2019〜2026 年の 8 回の冬のうち 3 回（2019 年 3 月、2025 年 2 月、2026 年 1 月）。直近の 2 年は続けて出ており、今年は補給艦が出た公表が 7 件と 2019 年以降で最も多いので、上げた。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "881",
+     "882",
+     "885",
+     "886",
+     "887",
+     "889",
+     "890",
+     "892",
+     "893",
+     "901",
+     "902",
+     "903",
+     "904",
+     "905",
+     "906",
+     "907",
+     "960",
+     "961",
+     "963",
+     "964",
+     "965",
+     "966",
+     "967",
+     "968"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "太平洋",
+    "from": "2026-12-24",
+    "to": "2027-03-31"
+   }
+  },
+  {
+   "key": "b",
+   "role": "dangerous",
+   "label": "3/31 までに、空母（遼寧・山東・福建）が南西諸島から太平洋へ出る",
+   "p": 0.06,
+   "reasoning": "同じ時期に空母が南西諸島から太平洋へ出た公表は、2017〜2026 年の 10 回の冬のうち 1 回（2016/12/25 の遼寧）。2019 年以降、遼寧が南西諸島を北上して戻った 5 回のうち、102 日以内に再び南西諸島から出た公表は 0 回。山東と福建の南西諸島の通過の公表は、これまで 0 件。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "16",
+     "17",
+     "18"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "太平洋",
+    "from": "2026-12-24",
+    "to": "2027-03-31"
+   }
+  },
+  {
+   "key": "c",
+   "role": "other",
+   "label": "3/31 までに、随伴した 103・104・123・121 のどれかが再び南西諸島から太平洋へ出る",
+   "p": 0.2,
+   "reasoning": "2019 年以降に遼寧と戻った随伴の艦が、5〜102 日後に再び南西諸島から太平洋へ出たのは、帰投 5 回のうち 1 回（2021 年の 131、35 日後）。基準のまま置いた。",
+   "check": {
+    "type": "transit",
+    "hulls": [
+     "103",
+     "104",
+     "123",
+     "121"
+    ],
+    "match": "any",
+    "straits": [
+     "miyako",
+     "yonaguni_iriomote",
+     "yonaguni_taiwan",
+     "osumi",
+     "amami_yokoate",
+     "kikai",
+     "tokara",
+     "yakushima_tanegashima",
+     "okinawa_kume",
+     "okinawa_iheya",
+     "ishigaki_iriomote",
+     "miyako_ishigaki"
+    ],
+    "toward": "太平洋",
+    "from": "2026-12-24",
+    "to": "2027-03-31"
+   }
+  }
+ ],
+ "basis": [
+  {
+   "text": "遼寧・103・104・123 の宮古海峡の南東進（10/14）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261014_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "遼寧・103・104・123 の宮古海峡の北西進（12/18〜19）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_03.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・901 の大隅海峡の東進（10/17）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261019_03.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・901 の帰りと、121・890 の再出港（11/1〜2）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261102_04.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・901 の宮古海峡の南東進（11/12）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261113_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・890 の宮古海峡の北西進（11/16）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261116_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "121・901 の奄美大島・横当島間の南西進（12/18〜19）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_02.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "5〜6 月の展開の時の補給艦：901 が宮古海峡から太平洋へ（5/19）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260519_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "同じ 901 の帰り（6/19）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260622_01.pdf",
+   "rating": "A2"
+  },
+  {
+   "text": "USNI News：40 日だった前回の展開、121・901 の支援、12/21 の青島への帰港",
+   "url": "https://news.usni.org/2026/12/21/chinese-carrier-liaoning-wraps-record-breaking-patrol",
+   "rating": "B2",
+   "kind": "return",
+   "date": "2026-12-21",
+   "hulls": [
+    "16"
+   ]
+  },
+  {
+   "text": "中国日報：空母群の展開として最長、寄港なし、30 課目",
+   "url": "https://www.chinadaily.com.cn/a/202612/21/WS6b294a19e4b03ebf851a39ee.html",
+   "rating": "C2"
+  }
+ ],
+ "indicators": [
+  {
+   "observe": "空母が出た数日後に、補給艦が護衛 1 隻と南西諸島を抜ける公表",
+   "means": "1 か月を超える展開の兆候。今回は 3 日後に 901 が出た",
+   "coa": "b"
+  },
+  {
+   "observe": "補給艦 2 隻が入れ替わりで宮古海峡・大隅海峡を往復する公表",
+   "means": "外に補給を受ける部隊がいて、展開がさらに延びる",
+   "coa": "a"
+  },
+  {
+   "observe": "山東か福建の展開に、同じ補給艦の交代が付く",
+   "means": "長期展開が遼寧の試みから、空母部隊の標準のやり方へ広がった",
+   "coa": "b"
+  }
+ ],
+ "confidence": "中",
+ "capability": "随伴の 055 型 2 隻と 052D 型 2 隻で垂直発射装置 352 セル。艦載機は J-15。",
+ "supersedes": [
+  "2026-12-22-cn16",
+  "2026-12-22-cn901"
+ ],
+ "news": [
+  {
+   "title": "Chinese Carrier Liaoning Wraps Record-Breaking Patrol",
+   "source": "USNI News",
+   "date": "2026-12-21",
+   "url": "https://news.usni.org/2026/12/21/chinese-carrier-liaoning-wraps-record-breaking-patrol"
+  },
+  {
+   "title": "Carrier group sets deployment record",
+   "source": "China Daily",
+   "date": "2026-12-21",
+   "url": "https://www.chinadaily.com.cn/a/202612/21/WS6b294a19e4b03ebf851a39ee.html"
+  }
+ ]
+}

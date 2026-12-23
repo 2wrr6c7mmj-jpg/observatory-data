@@ -45,10 +45,14 @@
 - 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・欄が変わった・行か値が 8 割未満に減った（防衛省の分は公開済み）、`nk-update unread`＝一覧に見出しの形が読めない発表がある（公開済み。同じく `nk/mod_collect.py`）、`nk-update signs`＝出来事の表の形が悪い（公開済み。`signs2.json` だけ前のまま）。どれも今の写しは変わらない。
 
 ## 見積もり（`estimates/`）
-- 艦の群ごとに 1 件、`estimates/items/<id>.json` を第 2 版（`schema: 2`）で書く。欄と判定の規則は `docs/data/estimates/meta.json`。形は `python -m estimates.judge check --base origin/main` が確かめる。
-- 中身は 3 段：最も可能性の高い行動（`likely`）、最も危険な行動（`dangerous`）、見るもの（`indicators`）。
+- 読んだ人が「何が変わり、なぜできて、何を意味するか」を持ち帰れるように書く（所有者の指示、2026-12-23：「〜日まで出てこない、なんて知っても仕方ない」）。
+- 過去と比べて変化がある群だけ、1 件を `estimates/items/<id>.json` に第 2 版（`schema: 2`）で書く。戻って休養中など変化の無い群は書かない（画面の「艦の所在」に自動で出る）。欄と判定の規則は `docs/data/estimates/meta.json`。形は `python -m estimates.judge check --base origin/main` が確かめる。
+- 中身：分かったこと（`finding`：`headline`・`changed`・`how`・`means`）、次に見るもの（`indicators`）、次に起こりうる動き（`coas`）。`headline` と行動の文を「出ない」「戻らない」「公表なし」で終えない（CI が落とす）。
+- `coas` には起きれば意味のある動きだけを書く（`likely`＝その中で最も起きやすいもの、`dangerous`＝影響が最も大きいもの）。`p` は低くてよい。起きなかったことも点数に入る。`no_transit` の判定条件は使わない。
+- `changed` は前の例の日数・件数と並べて書く。`how` は公表で確かめた事実（補給艦の往復の日付など）で書く。
+- 週 1 回、全体の評価を `estimates/weekly/<書いた日>.json` に書く（形は `estimates/v2.py`）。件数は同じ期間どうしで比べる。
 - 書く前に統幕の最新の公表まで読む（`data_cutoff`）。すでに決着した行動は書かず、次の行動を書く。
-- 先に基準率を数える（`docs/data/jso/passages.json`・`round_trips.csv`、`docs/data/estimates/tracks.json` の `base_rates`）。確率 `p` は基準率から始め、動かしたら「何で・どちらへ」を `reasoning` に書く。本線は基準率の多い側に置く。
+- 先に基準率を数える（`docs/data/jso/passages.json`・`round_trips.csv`、`docs/data/estimates/tracks.json` の `base_rates`）。確率 `p` は基準率から始め、動かしたら「何で・どちらへ」を `reasoning` に書く。
 - 危険側にも `p` を付ける。例数を数えてから書く。その艦・その海域の具体の行動で書く。
 - 行動は、統幕の公表か衛星の数で確かめられる形で書く（「戻る」ではなく「○○海峡を北上する公表が出る」）。同じ出来事の表と裏を両方書くときは、判定条件は片方だけに付ける。
 - 判定条件の始まり（`from`）は書いた日の翌日にし、その日のうちに main に入れる。登録が `from` 以降にずれると、その行動は判定不能になる。

@@ -314,6 +314,81 @@ class V2Score(unittest.TestCase):
         self.assertEqual([f["id"] for f in failed], ["2026-12-16-bad"])
 
 
+FINDING = {"headline": "339 が 1 年で 3 回、東シナ海へ出た", "changed": "去年は 1 回だった。", "how": "補給艦を伴わず 14 日で戻った。",
+           "means": "短い展開を重ねる型が続いている。"}
+
+
+def finding_item(**kw):
+    """The schema 2 fixture as written from v2.FINDING_FROM on: with a finding and only courses of action that would show."""
+    base = v2item(id="2026-12-23-ru339", created="2026-12-23T11:00:00+09:00", finding=dict(FINDING),
+                  coas=[{"key": "a", "role": "likely", "label": "339 が対馬海峡を南下する公表が出る", "p": 0.3, "reasoning": "r",
+                         "check": chk(straits=["tsushima"], **{"from": "2026-12-25"})},
+                        {"key": "b", "role": "dangerous", "label": "339 が尖閣諸島の接続水域へ再び入る", "p": 0.1, "reasoning": "r"}])
+    base["indicators"] = [dict(x, coa="a") for x in base["indicators"][:2]]
+    base.update(kw)
+    return base
+
+
+class Finding(unittest.TestCase):
+    """Written from what was learned (the owner, 2026-12-23): 「〜日まで出てこない」 is no analysis."""
+    def errs(self, it):
+        return judge.validate(it, STRAITS, SITES, it["id"])
+
+    def test_a_good_item_and_the_cutover(self):
+        self.assertEqual(self.errs(finding_item()), [])
+        it = finding_item()
+        del it["finding"]
+        self.assertIn("finding", " ".join(self.errs(it)))
+        self.assertEqual(self.errs(v2item()), [])   # written before the cutover: as it was
+
+    def test_every_part_is_text(self):
+        for k in FINDING:
+            self.assertIn("finding", " ".join(self.errs(finding_item(finding={x: v for x, v in FINDING.items() if x != k}))), k)
+        self.assertIn("finding", " ".join(self.errs(finding_item(finding=dict(FINDING, x="y")))))
+        self.assertIn("finding", " ".join(self.errs(finding_item(finding="text"))))
+
+    def test_an_absence_is_no_headline_and_no_course_of_action(self):
+        for bad in ("1/31 まで、339 が太平洋へ出る公表が出ない", "339 は 1 月 10 日までは戻らない", "3 隻の戻りの公表なし",
+                    "1/31 まで出てこない。", "339 は出ていません"):
+            self.assertIn("headline", " ".join(self.errs(finding_item(finding=dict(FINDING, headline=bad)))), bad)
+            c = finding_item()["coas"]
+            self.assertIn("label", " ".join(self.errs(finding_item(coas=[dict(c[0], label=bad), c[1]]))), bad)
+        self.assertEqual(self.errs(finding_item(finding=dict(FINDING, headline="通過は去年より少ない"))), [])
+        c = finding_item()["coas"]
+        self.assertIn("no_transit", " ".join(self.errs(finding_item(coas=[dict(c[0], check=dict(c[0]["check"], type="no_transit")), c[1]]))))
+
+    def test_a_course_that_did_not_happen_scores_by_its_p(self):
+        rows, _, _ = judge.score_all([finding_item()], v2data(last="2027-03-20"), D("2027-03-21"), now="2026-12-23T03:00:00Z")
+        self.assertEqual(rows[0]["coas"][0]["result"]["status"], "miss")
+        self.assertEqual(rows[0]["finding"], FINDING)
+        self.assertAlmostEqual(judge.summary(rows)["v2"]["brier"]["mean"], 0.09)
+
+
+def weekly(**kw):
+    base = {"id": "2026-12-23", "created": "2026-12-23T11:00:00+09:00", "data_cutoff": "2026-12-22", "headline": "ロシア艦の通過が過去最多",
+            "points": [{"nation": "RU", "text": "t", "basis": [{"text": "b", "url": URL.format("2026/p20261216_01"), "rating": "A2"}]}],
+            "watch": [{"observe": "o", "means": "m"}]}
+    base.update(kw)
+    return base
+
+
+class Weekly(unittest.TestCase):
+    def test_validate(self):
+        self.assertEqual(v2.weekly_errors(weekly(), "2026-12-23"), [])
+        for bad in ({"id": "2026-12-24"}, {"points": []}, {"points": [{"nation": "JP", "text": "t", "basis": []}]}, {"watch": []}, {"x": 1},
+                    {"headline": "1/31 まで動きなし"}, {"data_cutoff": "2026-12-24"}, {"created": "2026-12-23"}):
+            self.assertTrue(v2.weekly_errors(weekly(**bad), "2026-12-23"), bad)
+
+    def test_the_newest_valid_one_is_published(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(v2.load_weekly(Path(d) / "none"), (None, []))
+            for n, w in (("2026-12-16", weekly(id="2026-12-16")), ("2026-12-23", weekly()), ("2026-12-30", weekly(id="x"))):
+                (Path(d) / f"{n}.json").write_text(json.dumps(w), encoding="utf-8")
+            got, bad = v2.load_weekly(Path(d))
+        self.assertEqual(got["id"], "2026-12-23")
+        self.assertEqual([b["file"] for b in bad], ["2026-12-30.json"])
+
+
 class V2Summary(unittest.TestCase):
     def rows(self, **kw):
         return V2Score().score(**kw)[0]
@@ -879,7 +954,8 @@ class Run(unittest.TestCase):
                 judge.ITEMS, judge.load_data = old
             out = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in (Path(d) / "out").glob("*.json")}
         self.assertIn("::warning title=estimates::2026-12-10-broken.json", buf.getvalue())
-        self.assertEqual(sorted(out), ["estimates.json", "ledger.json", "status.json", "summary.json", "tracks.json"])
+        self.assertEqual(sorted(out), ["estimates.json", "ledger.json", "status.json", "summary.json", "tracks.json",
+                                       "weekly.json"])
         res = {i["id"]: i["result"]["status"] for i in out["estimates.json"]["items"]}
         self.assertEqual(res, {"2026-12-09-ru339-return": "open", "2026-12-09-zjg-count": "open"})
         self.assertEqual(out["status.json"]["invalid"][0]["file"], "2026-12-10-broken.json")
@@ -926,7 +1002,7 @@ class Run(unittest.TestCase):
 
     def test_meta_describes_every_file_and_status(self):
         meta = json.loads((judge.OUT / "meta.json").read_text(encoding="utf-8"))
-        for k in ("estimates.json", "summary.json", "tracks.json", "status.json", "ledger.json"):
+        for k in ("estimates.json", "summary.json", "tracks.json", "status.json", "ledger.json", "weekly.json"):
             self.assertIn(k, meta["files"])
         for s in judge.STATUSES:
             self.assertIn(s, meta["statuses"])

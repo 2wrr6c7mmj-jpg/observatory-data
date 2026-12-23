@@ -11,6 +11,7 @@
   "estimates.json": "items＝見積もりの全件。各件は estimates/items の欄すべてと、registered_utc（毎日の実行が初めて読んだ時刻。画面の作成日はこれを使う）、last_info_date（その艦番号が載った最新の統幕の公表日。無ければ registered の日）、long_deployment（その艦の今の展開（auto.open_leg）があり、所在不明・遠方展開中か、最新の公表から 30 日以上たっていれば true。帰投済みは false）、result（判定）、auto（艦の経過など、実行のたびに自動で作る）。第 2 版（schema 2）の見積もりは item_fields_v2 の欄をそのまま持ち、coas の各行動に result（行動ごとの判定。判定条件の無い行動は null）・word（確率の言葉）・band（その帯の下限と上限）が付く。第 1 版を読む側のために、estimate（最も可能性の高い行動の label と reasoning）・check と result（その行動のもの）・activity_summary（situation）も付く",
   "summary.json": "的中率：all・by_nation・by_type・by_confidence ごとに open・hit・miss・void・superseded の件数、judged（hit＋miss）、hit_rate（hit÷judged、judged が 0 なら null）。all・by_nation・by_type・by_confidence は第 1 版の見積もりだけを数える。第 2 版は v2 に出す：items（open・settled・superseded の件数。最も可能性の高い行動の判定で数える）、coas（行動の数）、brier（判定の付いた行動の数 n と点数の平均 mean）、by_role・by_nation（同じ形）、bands（確率の言葉の帯ごとに、判定の付いた行動の数 n・実際に起きた数 happened・割合 rate）",
   "tracks.json": "groups＝直近 60 日に通過のあった艦の群（last_info_date の新しい順）。id＝国-艦番号、hulls、units、last_passage、last_info_date、long_deployment、estimates＝紐付く見積もりの id、history・open_leg・base_rates・context・news・season は estimates.json の auto と同じ形",
+  "weekly.json": "item＝週ごとの全体の評価（estimates/weekly のいちばん新しい件。無ければ null）：id（書いた日）・created・data_cutoff・headline・points（{nation, text, basis: [{text, url, rating}]} を 1〜4 個）・watch（{observe, means} を 1〜4 個）",
   "status.json": "実行の時刻、件数、判定の内訳、settled（ledger の件数）、飛ばした見積もり（invalid：ファイルと誤り）、途中で失敗した見積もり（failed：id・段・誤り）、使ったデータの最新の日付（統幕の最新の公表・衛星の最新の撮影）。v2_items＝第 2 版の見積もりの件数",
   "ledger.json": "entries＝見積もりの id ごとに registered_utc（毎日の実行が初めて読んだ時刻）・item_sha（その時の見積もりの内容の要約）・result（判定が付いた hit・miss・void の結果と根拠、settled_utc）。以後の実行はこれを使い、CI は main の項目の削除・書き換えを拒む。読めないときは実行が何も書かずに止まる。第 2 版の見積もりは、判定条件のある行動ごとに <id>#<行動の key> の項目を持ち、行動ごとに固定する"
  },
@@ -43,6 +44,7 @@
   "basis": "根拠の配列：{text, url, rating}。rating は情報源の信頼性 A〜F と情報の確度 1〜6（例 A2）。kind・date・place は第 1 版と同じ",
   "indicators": "見るもの 2〜4 個：{observe（公表や撮影で確かめられること）, means（それが出たら何を意味するか）, coa?（強まる行動の key）}",
   "confidence": "高・中・低。根拠の強さ（例数・出典の質）を表す。行動の起きやすさは p で表す",
+  "finding": "分かったこと：{headline（何が分かったか）, changed（過去と比べて何が変わったか）, how（なぜできたか）, means（何を意味するか）}。created が 2026-12-23（JST）以降の見積もりは必須。この欄がある件は、headline と行動の label を「出ない」「なし」で終えず、no_transit の判定条件を使わない。role の likely は、起きれば公表に出る行動のうち最も起きやすいもの（p は 0.5 より低くてよい）",
   "capability": "任意。この編成でできること（1〜2 文）",
   "supersedes": "第 1 版と同じ（第 1 版の見積もりも置き換えられる）",
   "news": "第 1 版と同じ"
