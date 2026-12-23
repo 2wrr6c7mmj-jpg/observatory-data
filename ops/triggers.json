@@ -1296,6 +1296,7 @@
    ],
    "gate": [
     "nk/web_tests/*.test.mjs",
+    "cyber/web_tests/*.test.mjs",
     "notam/*.test.mjs",
     "unittest discover"
    ],
@@ -1747,6 +1748,56 @@
     "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/"
    ],
    "note": "dprk-bm-log の画面（ブラウザ）。github.io の data/nk/ の json と画像を直接読む。",
+   "started_by": []
+  },
+  "od/cyber-site": {
+   "repo": "observatory-data",
+   "file": "cyber-site.yml",
+   "name": "Cyber site publish",
+   "concurrency": "cyber-site-publish",
+   "timeout_min": 15,
+   "starts": [
+    {
+     "push": {
+      "branches": [
+       "main"
+      ],
+      "paths": [
+       "cybersite/**",
+       "cyber/web_tests/**",
+       ".github/workflows/cyber-site.yml"
+      ]
+     }
+    },
+    {
+     "dispatch": true
+    }
+   ],
+   "reads": [
+    "od:cybersite/"
+   ],
+   "writes": [
+    "site:https://cyber-watch-map.pages.dev/"
+   ],
+   "gate": [
+    "cyber/web_tests/*.test.mjs"
+   ],
+   "monitor": {
+    "none": "画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/cyber-update で見る"
+   },
+   "note": "Cyber-Watch の画面を Cloudflare Pages（cyber-watch-map）へ直接アップロードする。鍵が無ければ公開を飛ばして成功で終える。",
+   "started_by": []
+  },
+  "od/cyber-screens": {
+   "repo": "observatory-data",
+   "kind": "site",
+   "code": [
+    "cybersite/**"
+   ],
+   "reads": [
+    "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/"
+   ],
+   "note": "cyber-watch-map の画面（ブラウザ）。github.io の data/cyber/ の json を直接読む。",
    "started_by": []
   },
   "nc/collect-clock": {

@@ -1,0 +1,75 @@
+// Cyber-Watch の画面（cybersite/）の試験。公開データは形だけを見る（数や中身との一致は求めない）。
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { VIEWS, alike, bundle, japanEvents, maker, model, next, route, safeUrl, search, slug } from '../../cybersite/js/model.mjs';
+import { views } from '../../cybersite/js/views.mjs';
+
+const at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+const data = (n) => JSON.parse(at(`docs/data/cyber/${n}.json`));
+const P = (o = {}) => ({ w: '主体', a: '諜', t: '', d: '', r: '', s: 0, R: [], I: [], n: 0, c: [], e: [], k: 0, ...o });
+const small = () => ({ f: ['OS標準の機能', '裏口を作るウイルス'], s: [['Net', 'S1', 0, 0, 0, 0], ['Bad RAT', 'S2', 1, 1, 5, 5], ['Bad-RAT', 'S3', 1, 1]], c: [['CVE-2026-1', 'A B', '2026-12-01', 1, 9, 9]],
+  g: [['One', 'G1', 'CN', ['Uno'], [0, 1], [0], 1, 1, 1, P({ e: [['2026-04', '日本', '政治家', '侵入', 'https://a.example/', 99, 1, 'ESET', '']] })], ['Two', 'G2', 'KP', [], [0, 1, 2], [], 0, 2, 2, P({ e: [['2026-04', '日本', '政治家', '侵入', 'https://a.example/', 99, 1, 'ESET', '']] })], ['Three', '', '', [], [0], [], 0, 3, 3, P({ p: 1, w: '準備中', a: '', u: 'javascript:alert(1)' })]],
+  k: [['CVE-2026-1', 'A', '<img src=x>', '2026-12-01', 1]], m: [['2026-12', 1]], kt: 1, x: [] });
+const C = { since: '2026-11-23', until: '2026-12-23', groups: [['2026-12-20', 'Two']], cves: [['CVE-2026-1', 'A', '<img src=x>', '2026-12-01', 1]], events: [] };
+const I = { updated: '2026-12-23', kev_version: '2026.12.22', attack_version: '20.1', checked: { kev: '2026-12-23', attack: '2026-12-23' }, sources: [{ name: 'MITRE ATT&CK', url: 'https://attack.mitre.org/', use: 'つながり', terms: '© MITRE' }] };
+
+test('住所：集団ごとに持ち、同じ綴りになる名前は分け、知らない住所は最初の画面', () => {
+  const M = model(small());
+  assert.equal(M.nodes[route('#g=one', M).node].name, 'One');
+  assert.notEqual(route('#t=bad-rat', M).node, route('#t=bad-rat-2', M).node);
+  assert.equal(route('#v=cve-2026-1', M).node, 'c0');
+  for (const h of ['', '#nothing', '#%E0%A4%A', '#__proto__', '#constructor']) assert.equal(route(h, M).view, 'jp');
+  for (const v of Object.keys(VIEWS)) assert.equal(route('#' + v, M).view, v);
+});
+
+test('似た集団は OS 標準の機能の重なりを数えない。日本の同じ事件は 1 回', () => {
+  const M = model(small());
+  assert.deepEqual(alike(M, 'g0').map((o) => o.g.name), ['Two']);
+  assert.equal(japanEvents(M).length, 1);
+  assert.deepEqual(search(M, 'uno').map((n) => n.name), ['One']);
+  assert.deepEqual(search(M, '  '), []);
+});
+
+test('配布元の文字は無害にし、https でないリンクは出さない', () => {
+  const D = small(), M = model(D), S = views(D, C, I, M);
+  assert.equal(safeUrl('javascript:alert(1)') + safeUrl('http://a/') + safeUrl('https://a/" onclick="'), '');
+  const all = [...Object.keys(VIEWS).map((v) => S.show({ view: v }).html), ...Object.keys(M.nodes).map((n) => S.show({ node: n }).html), S.about()].join('');
+  assert.ok(!all.includes('<img') && !all.includes('javascript:'));
+  assert.ok(S.show({ node: 'g2' }).html.includes('準備中'));
+});
+
+test('新着は、加わった弱点と集団を図で光らせる', () => {
+  const D = small(), M = model(D), v = views(D, C, I, M).show({ view: 'new' });
+  assert.ok(v.main.has('c0') && v.main.has('g1'));
+  const none = views(D, { ...C, groups: [], cves: [] }, I, M).show({ view: 'new' });
+  assert.equal(none.lit, null); assert.ok(none.html.includes('この30日の追加はありません'));
+});
+
+test('製品名は会社名を重ねず、同じ日の同じ製品はまとめる', () => {
+  assert.deepEqual(['Acronis Acronis Backup', 'Microsoft Office', 'Zoho Zoho', 'Apple Apple TV'].map(maker), ['Acronis Backup', 'Microsoft Office', 'Zoho', 'Apple TV']);
+  const k = (n, d) => [n, 'Mitel', 'MiCollab', d, 0];
+  assert.deepEqual(bundle([k('a', '2026-12-18'), k('b', '2026-12-18'), k('c', '2026-12-01')]).map((o) => o.list.length), [2, 1]);
+  assert.equal(next('2026-12-31'), '2027-01-01');
+});
+
+test('公開データ：全部の画面と全部の点が、空の値なしで描ける', () => {
+  const D = data('graph'), M = model(D), S = views(D, data('changes'), data('meta'), M);
+  const bad = /undefined|NaN|null|\[object/;
+  for (const v of Object.keys(VIEWS)) assert.doesNotMatch(S.show({ view: v }).html.replace(/href="[^"]*"/g, ''), bad, v);
+  for (const n of Object.values(M.nodes)) {
+    const s = S.show({ node: n.id });
+    assert.doesNotMatch(s.html.replace(/href="[^"]*"/g, '').replaceAll(n.name, ''), bad, n.name);
+    assert.equal(route('#' + n.path, M).node, n.id, n.name);
+    assert.ok([...s.lit].every((i) => M.nodes[i]));
+  }
+});
+
+test('道具の解説へのリンクと、裏方の言葉を画面に出さない', () => {
+  const files = ['cybersite/index.html', ...readdirSync(new URL('../../cybersite/js', import.meta.url)).map((f) => 'cybersite/js/' + f)].map(at).join('\n');
+  assert.ok(!files.includes('attack.mitre.org/software'));
+  const D = data('graph'), M = model(D), S = views(D, data('changes'), data('meta'), M);
+  const text = [at('cybersite/index.html').replace(/<head>[\s\S]*<\/head>/, ''), S.about(), ...Object.keys(VIEWS).map((v) => S.show({ view: v }).html)].join('').replace(/<[^>]*>/g, '');
+  for (const w of ['GitHub', 'リポジトリ', 'KEV', '試作', 'とは限']) assert.ok(!text.includes(w), w);
+  assert.equal(slug('admin@338'), 'admin-338');
+});

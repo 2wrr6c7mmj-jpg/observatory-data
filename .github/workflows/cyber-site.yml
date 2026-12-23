@@ -1,0 +1,125 @@
+name: Cyber site publish
+# Cyber-Watch の画面（cybersite/）を Cloudflare Pages の cyber-watch-map へ直接アップロードする。
+# プロジェクトを作る前に、observatory-watch と notam-auto-update の承認済みの一覧に名前が要る（無いと両サイトの公開が止まる）。
+# データは画面が GitHub Pages（docs/data/cyber/）から読むので、ここでは画面のファイルだけを出す。
+# 鍵（secrets の CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）が無ければ公開を飛ばして成功で終える。
+# 鍵は job 全体でなく、有無を見る工程と Cloudflare に触れる工程の env にだけ渡す。
+on:
+  push:
+    branches: [main]
+    paths: ['cybersite/**', 'cyber/web_tests/**', '.github/workflows/cyber-site.yml']
+  workflow_dispatch:
+    inputs:
+      skip_live:
+        description: 公開中の版を読まずに 1 段で出す（公開中の版が壊れていて組み立てが止まる時だけ。切り替えの間に開いた人の画面は止まることがある）
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: cyber-site-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PAGES_PROJECT: cyber-watch-map
+      # wrangler は版を固定して npx で呼ぶ
+      WRANGLER: wrangler@4.173.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: node --test cyber/web_tests/*.test.mjs
+      - name: 鍵の有無
+        id: keys
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID が無いので公開を飛ばす"
+          fi
+      - name: Pages のプロジェクトが無ければ作る
+        id: project
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Actions のログ本文は外から読めないので、失敗の中身は注釈に出す（鍵は出さない）
+          code=$(curl -sS -o resp.json -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT")
+          errs=$(node -e 'try{const j=JSON.parse(require("fs").readFileSync("resp.json","utf8"));console.log((j.errors||[]).map(e=>e.code+" "+e.message).join(" / "))}catch{console.log("")}')
+          rm -f resp.json
+          echo "::notice::プロジェクトの確かめ：HTTP $code ${errs}"
+          if [ "$code" = "200" ]; then
+            echo "プロジェクト $PAGES_PROJECT はある"
+          elif [ "$code" = "404" ]; then
+            set +e
+            npx --yes "$WRANGLER" pages project create "$PAGES_PROJECT" --production-branch main > create.log 2>&1
+            st=$?
+            set -e
+            cat create.log
+            if [ $st -ne 0 ]; then
+              grep -v '^\s*$' create.log | tail -n 15 | sed 's/^/::error::作る：/'
+              exit $st
+            fi
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::プロジェクトの有無を確かめられない（HTTP $code ${errs}）"
+            exit 1
+          fi
+      # 公開が行き渡るまでの間、ブラウザは index.html と js を別々の版から受け取る。版が混ざって画面が止まらないように、
+      # 公開中の版のファイルを抱えたまま 2 段で出し、段ごとに行き渡るまで待つ（組み立ては nk/tools/site_pack.mjs）。
+      # 最後の段の後も待つ：次の公開は concurrency でこの job の終わりを待つので、行き渡る前に重ならない。
+      - name: 公開
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LIVE: ${{ steps.project.outputs.created != 'true' && format('https://{0}.pages.dev', env.PAGES_PROJECT) || '' }}
+          SKIP_LIVE: ${{ inputs.skip_live }}
+          SETTLE_SECONDS: '120'
+          RETRY_SECONDS: '5 10 20 40'
+        run: |
+          out="$RUNNER_TEMP/cyber-site"
+          if [ "$SKIP_LIVE" = "true" ]; then
+            LIVE=''
+            echo "::notice::公開中の版を読まずに 1 段で出す"
+          fi
+          if ! node nk/tools/site_pack.mjs --src cybersite --out "$out" ${LIVE:+--live "$LIVE"} > dirs.txt 2> pack.log; then
+            cat pack.log
+            grep -m 1 '^[A-Za-z]*Error' pack.log | sed 's/^/::error::組み立て：/'
+            if [ -n "$LIVE" ]; then
+              echo "::error::公開中の版を読めない時は、この Cyber site publish を手動で起動し、skip_live を入れると 1 段で出せる"
+            fi
+            exit 1
+          fi
+          total=$(wc -l < dirs.txt)
+          if [ "$total" -eq 0 ]; then
+            echo "::error::組み立て：公開するディレクトリが無い"
+            exit 1
+          fi
+          i=0
+          while read -r dir <&3; do
+            i=$((i + 1))
+            set +e
+            npx --yes "$WRANGLER" pages deploy "$dir" --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true > deploy.log 2>&1
+            st=$?
+            set -e
+            cat deploy.log
+            if [ $st -ne 0 ]; then
+              grep -v '^\s*$' deploy.log | tail -n 15 | sed "s/^/::error::公開（${i}\/${total}）：/"
+              exit $st
+            fi
+            url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -n 1)
+            echo "::notice::公開した（${i}/${total}）：${url}"
+            sleep "$SETTLE_SECONDS"
+          done 3< dirs.txt
