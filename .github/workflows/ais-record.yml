@@ -30,11 +30,11 @@ jobs:
           if [ -n "$AISSTREAM_API_KEY" ]; then echo "has=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "has=false" >> "$GITHUB_OUTPUT"
           echo "::notice title=ais-record::secret AISSTREAM_API_KEY が未登録（または空）。AIS は受信しない（何もせず成功で終わる）"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.key.outputs.has == 'true'
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         if: steps.key.outputs.has == 'true'
         with:
           python-version: '3.12'
@@ -51,7 +51,7 @@ jobs:
           python -m ocean.ais_eval record-due --out-dir "$RUNNER_TEMP/ais" --horizon-min 35 2>&1 | tee "$RUNNER_TEMP/record.log"
       - name: Sealed tracks (artifact, kept 7 days, deleted by ais-eval after the match)
         if: steps.rec.outputs.recorded != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ais-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ais/*.bin
