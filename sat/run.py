@@ -25,7 +25,7 @@ from . import baseline as fbase
 from . import berths, blcap, cdse, chips, png, quay, quay_est, quay_est2, quay_lines, render, s2, windows as fwindows
 from . import fixed as ffixed
 from . import fixed_registry as freg
-from . import atomic, raw_store, repeat_false
+from . import atomic, raw_store
 from . import sectors as fsectors
 from . import color as fcolor
 from .detect import DEFAULTS as DETECT_DEFAULTS, DETECTOR_VERSION, LENGTH_CLASSES, detect
@@ -1204,7 +1204,6 @@ def build_meta(rows: list[dict], sites: list[dict] | None = None, out: Path | No
             "estimate2_evaluation": est2_eval_ref(out),
             "presence_evaluation": presence_eval_ref(out),
             "presence_trial": presence_trial_ref(out),
-            "repeat_false_trial": repeat_false.meta_ref(),
             "baselines": baseline_meta(sites),
             "change_image": fcolor.change_settings(),
             "credibility": "基準が 24 シーン以上なら 3、未満なら 4（一段下げる）",

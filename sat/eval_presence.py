@@ -88,7 +88,6 @@ from . import opt_fill
 from . import occ2_schema as o2s
 from . import pres1
 from . import quay_ports
-from . import repeat_false
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data" / "sat"
@@ -825,7 +824,6 @@ def meta(res: dict) -> dict:
                                                  "長さの規則は札の規則（片の長さ − 20 m を山の数で割り 50 m 以上）を正とし、評価もこれに揃える（評価票の変更は別の PR）"),
                   f"../{pres1.OUT_DIR}/<地点>.json": (f"{pres1.VERSION}（試行・並行系列、sat/pres1）：sites.json の quay.pres1 が trial／on の港の、直近 {pres1.KEEP_SCENES} 撮影の区間ごとの "
                                                     "p_current（現行の判定）・res_rate・res_n・prev_y（撮影の日より前の所有者の答え）・p_pres1・change_flag。湛江は off で書かない。公開の画面は読まない")},
-        "repeat_false_trial": repeat_false.meta_ref(),
         "target": res["target"],
         "truth_source": {"body": res.get("truth", "s2"), "other": (res.get("other_truth") or {}).get("truth"),
                          "note": "本体（total・sites・table）は truth_source.body の正解、other_truth は他方の正解で同じ指標。s2＝S2 の日の答えを直近の S1 に対応、s1＝S1 の撮影そのものの答え（確認ページ ?s1=1）。python -m sat.eval_presence --truth s1 で入れ替わる",
@@ -1025,13 +1023,11 @@ def refresh(out: Path, sites: list[dict] | None = None, log=None, now: datetime 
     r = {"presence": sum(len(x["rows"]) for x in res["sites"].values()), "snapshot": state, "radar_dark": dark, "blind": write_blind(out, sites, fill),
          "naval50": write_naval50(out, sites), "pres1": pres1.safe_write(out, sites)}
     r["opt_fill"] = opt_fill_publish(out, fill, fill_err)
-    r["repeat_false"] = repeat_false.safe_write(out, sites, res, now)     # rf-1 (trial): beside the counts, never raises
     if log:
         log(f"eval/presence.json: {r['presence']} 升、写し {state}、quay_blind {sum(r['blind'].values())} 行、quay_naval50 {r['naval50']} 行、"
             f"quay_pres1 {len(r['pres1'])} 港、radar_dark {sum(r['radar_dark']['counts'].values())} 区間（区分ファイルの記録が古い港 {r['radar_dark']['stale'] or 'なし'}"
             f"{'、作り直しに失敗' if r['radar_dark'].get('error') else ''}）、opt-fill（試行）"
-            f"{'失敗' if r['opt_fill'].get('error') else {k: v['present_sum'] for k, v in r['opt_fill'].items()}}、"
-            f"repeat_false（試行）{'失敗' if r['repeat_false'].get('error') else sum(len(v) for v in r['repeat_false']['sections'].values())}")
+            f"{'失敗' if r['opt_fill'].get('error') else {k: v['present_sum'] for k, v in r['opt_fill'].items()}}")
     return r
 
 
@@ -1350,7 +1346,6 @@ def main(argv=None) -> int:
     opt_fill_publish(a.out, fill, fill_err)
     write_naval50(a.out)
     pres1.safe_write(a.out, load_sites())
-    repeat_false.safe_write(a.out, sites, res)
     print(f"正解 {res['truth']}（other_truth {res['other_truth']['truth']}）", file=sys.stderr)
     for row in table(res):
         print(f"{row['name']}: 標本内 n={row['n']} 再現率={row['recall']} 適合率={row['precision']} ブライア={row['brier']}"
