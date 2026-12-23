@@ -15,15 +15,15 @@ export function readSigns(doc) {
 // 年の初めから始まる期間は年だけ、途中からの期間は月まで書く
 export const periodLabel = (p) => `${p.from.slice(0, 4)} 年${p.from.slice(5) === '01-01' ? '' : ` ${Number(p.from.slice(5, 7))} 月`}〜`;
 export const VERDICT_LABEL = {
-  'more-strong': 'ふだんより多い（強い）', 'more-weak': 'ふだんより多い（弱い）', 'less-strong': 'ふだんより少ない（強い）', 'less-weak': 'ふだんより少ない（弱い）',
-  'no-double': 'はっきりした差は無い', 'no-triple': 'はっきりした差は無い', unknown: '件数が足りず判断できない',
+  'more-strong': 'ふだんより多い', 'more-weak': 'ふだんよりやや多い', 'less-strong': 'ふだんより少ない', 'less-weak': 'ふだんよりやや少ない',
+  'no-double': 'はっきりした差はない', 'no-triple': 'はっきりした差はない', unknown: '回数が少なく分からない',
 };
-const isMore = (p) => /^more-/.test(p.verdict), isLess = (p) => /^less-/.test(p.verdict);
+export const isMore = (p) => /^more-/.test(p.verdict), isLess = (p) => /^less-/.test(p.verdict);
 export const ratioText = (r) => (r == null ? '' : `${r.toFixed(1)} 倍`);
 
 // 期間 1 つの判定。出来事が足りなければその数、伴った数だけの系列は空
 export function verdictText(p) {
-  if (p.verdict === 'few') return `出来事が ${p.events} で足りない`;
+  if (p.verdict === 'few') return `${p.events} 件だけで比べられない`;
   return VERDICT_LABEL[p.verdict] || '';
 }
 
@@ -54,10 +54,11 @@ export function verdictTotals(doc) {
 export const CHANCE = '0.5〜0.6';
 export function totalsText(doc) {
   const t = verdictTotals(doc);
-  return `${t.n} の比べのうち、「ふだんより多い」と「ふだんより少ない」は合わせて ${t.moved} 個。出来事が発射と無関係でも、平均 ${CHANCE} 個は出る。`;
+  return `${t.n} 通りを比べて、ふだんと違う差が出たのは ${t.moved} 個。出来事と発射に関係がなくても、平均 ${CHANCE} 個は出る計算になる。`;
 }
 
 // 「多い」「少ない」の出た系列（伴った数だけの系列は入れない）
+export const movedPeriod = (s) => latest(s).find((p) => isMore(p) || isLess(p));
 export const movedSeries = (doc) => doc.series.filter((s) => s.mode === 'full' && moved(s));
 // 期間 1 つの数：伴った（発射日のうち）と、当たった（出来事のうち）
 export function countText(p) {
@@ -65,35 +66,17 @@ export function countText(p) {
   return { with: f(p.with, p.launch_days), hit: p.hit == null ? '' : f(p.hit, p.events) };
 }
 
-// 偶然の割合（%）。10% 未満は小数 1 桁、判定の線と同じ値に丸まる時は 2 桁まで出す
-export function chanceText(p) {
-  const x = p * 100;
-  if (x >= 10) return `${Math.round(x)}%`;
-  if (x < 0.1) return '0.1% 未満';
-  const t = x.toFixed(1);
-  return `${['0.5', '2.5', '5.0'].includes(t) ? x.toFixed(2) : t}%`;
-}
-// 見つける割合（%）。50% の線をまたいで丸めないよう、切り捨てる
-const canText = (x) => `${Math.floor(x * 100 + 1e-6)}%`;
-
-// 行を開いた所の表：[見出し, 期間ごとの値]。比べを出した期間が無ければ伴った数だけ
+// 行を開いた所の表：[見出し, 期間ごとの値]。比べを出した期間が無ければ撃った日だけ
 export function detailRows(s) {
   const ps = s.periods, row = (label, f) => [label, ps.map((p) => f(p) || '—')], has = (f) => ps.some((p) => f(p) != null);
-  const out = [row('伴った発射日', (p) => `${p.with} 日・${countText(p).with}`)];
-  if (has((p) => p.hit)) out.push(row('当たった出来事', (p) => countText(p).hit));
-  if (!has((p) => p.moved_mean)) return out;
-  out.push(row('動かした時の平均', (p) => (p.moved_mean == null ? '' : `${p.moved_mean.toFixed(1)} 日`)));
-  out.push(row('無関係でもこのくらい集まる割合', (p) => (p.p_more == null ? '' : chanceText(p.p_more))));
-  if (ps.some((p) => isLess(p) || (p.ratio != null && p.ratio < 1))) out.push(row('無関係でもこのくらい少なくなる割合', (p) => (p.p_less == null ? '' : chanceText(p.p_less))));
-  for (const [k, label] of [['x2', '発射が 2 倍なら「多い」と見つかる割合'], ['x3', '発射が 3 倍なら「多い」と見つかる割合'], ['x0', '発射が止まれば「少ない」と見つかる割合']]) out.push(row(label, (p) => (p.power ? canText(p.power[k]) : '')));
+  const out = [row('前後に撃った日', (p) => `${p.with} 日`)];
+  if (has((p) => p.moved_mean)) out.push(row('ふだんなら', (p) => (p.moved_mean == null ? '' : `${p.moved_mean.toFixed(1)} 日`)));
+  if (has((p) => p.hit)) out.push(row('前後に発射があったのは', (p) => `${p.events} 件のうち ${p.hit} 件`));
   return out;
 }
-// 行を開いた所の文：どこまでの増えが見えないか（行には「はっきりした差は無い」とだけ出る）と、減った側（「多い」「少ない」が出た時は書かない）。比べの無い期間は空
+// 行を開いた所の文：どのくらいの増え方なら見つけられるか。「多い」「少ない」が出た時と、比べの無い期間は空
 export function detailText(p) {
-  if (!p.power) return '';
-  const less = isLess(p) || isMore(p) ? '' : p.power.x0 >= 0.5 ? '発射が止まるほどの減りは見えない。半分の減りは見分けられない。' : '減ったかどうかは判断できない。';
-  const up = { 'no-double': '2 倍の増えは見えない。', 'no-triple': '3 倍の増えは見えない。2 倍の増えは見分けられない。' }[p.verdict] || '';
-  return up + less;
+  return { 'no-double': '2 倍に増えていれば、半分以上の確率で見つけられる。', 'no-triple': '3 倍に増えていれば半分以上の確率で見つけられるが、2 倍では見落としやすい。', unknown: '3 倍に増えていても、見落とすことの方が多い。' }[p.verdict] || '';
 }
 
 // 出来事の窓に入った発射日。dates は発射日の並び、窓は期間（from〜asof）で切る
@@ -131,7 +114,7 @@ export function imageryLine(doc) {
   const m = doc.imagery;
   if (!m) return '';
   const y0 = Number(m.last.slice(0, 4)) + 1, y1 = Number(m.checked.slice(0, 4));
-  const none = y1 < y0 ? '' : `${y1 === y0 ? `${y0} 年` : `${y0}〜${y1} 年`}の報告は無い（${m.checked} まで）。`;
+  const none = y1 < y0 ? '' : `${y1 === y0 ? `${y0} 年` : `${y0}〜${y1} 年`}の報告はない（${m.checked} まで）。`;
   return `数えた報告は、変化ありと動きなしを合わせて ${m.counted} 本で、最後は ${m.last}。${none}発射の後を受けた記事と解説・検証の記事の ${m.excluded} 本は数えない。`;
 }
 
@@ -139,5 +122,5 @@ export function imageryLine(doc) {
 export function missingLine(doc) {
   const by = doc.series.map((s) => [s.name, doc.missing.filter((m) => m.series === s.key).length]).filter(([, n]) => n);
   const n = by.reduce((t, [, k]) => t + k, 0);
-  return n ? `日付がそろわず数えていない出来事が ${n} 件ある（${by.map(([name, k]) => `${name} ${k}`).join('・')}）。` : '';
+  return n ? `日付が分からず、入れていない出来事が ${n} 件ある（${by.map(([name, k]) => `${name} ${k}`).join('・')}）。` : '';
 }

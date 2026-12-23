@@ -117,17 +117,14 @@ test('推進方式・新しい弾種・同定の出どころ', () => {
 });
 
 const cc = (o) => { const by = Object.fromEntries(CLASSES.map((c) => [c.key, o[c.key] || 0])); const t = Object.values(by).reduce((a, b) => a + b, 0); return { by, n: t, known: t - by[NO_CLASS] }; };
-test('年ごとの区分の文', () => {
-  assert.equal(typesLine([{ year: 2025, ...cc({ SRBM: 6, _none: 2 }) }, { year: 2026, ...cc({ ICBM: 2 }) }]), '2025〜2026 年の 10 発のうち最多は短距離の 6 発（60%）。区分が不明の発は 2 発。');
-  assert.equal(typesLine([{ year: 2026, ...cc({ SRBM: 4 }) }]), '2026 年は 4 発しかない。');
-  assert.equal(typesLine([{ year: 2026, ...cc({ _none: 6 }) }]), '2026 年の 6 発は、どれも区分が不明。');
+test('年ごとの種類の文', () => {
+  const y = (year, o, from) => ({ year, ...cc(o), ...(from ? { from } : {}) });
+  assert.equal(typesLine([y(2025, { SRBM: 6, _none: 2 }), y(2026, { ICBM: 2 })]), '2025〜2026 年の 10 発では、短距離が最も多く 6 発（60%）。2 発は種類が分からない。');
+  assert.equal(typesLine([y(2025, { SRBM: 16 }, '2025-12-22')]), '2025 年 12 月 22 日からの 16 発では、短距離が最も多く 16 発（100%）。');
+  assert.equal(typesLine([y(2026, { SRBM: 4 })]), '発射は 4 発だけ。');
+  assert.equal(typesLine([y(2026, {})]), '発射はない。');
+  assert.equal(typesLine([y(2026, { _none: 6 })]), '6 発とも、種類が分からない。');
   assert.equal(typesLine([]), '');
-  // 年の途中から入る範囲は、始まりの日で書く
-  const part = (o) => [{ year: 2025, from: '2025-12-22', ...cc({}) }, { year: 2026, ...cc(o) }];
-  assert.equal(typesLine(part({ SRBM: 16, MRBM: 2, _none: 12 })), '2025-12-22 からの 30 発のうち最多は短距離の 16 発（53%）。区分が不明の発は 12 発。');
-  assert.equal(typesLine(part({ SRBM: 2 })), '2025-12-22 からは 2 発しかない。');
-  assert.equal(typesLine(part({})), '2025-12-22 からは発射が無い。');
-  assert.equal(typesLine(part({ _none: 6 })), '2025-12-22 からの 6 発は、どれも区分が不明。');
 });
 
 test('傾向の数：期間の絞り込みは今とその前に当てず、ほかの表には当てる。発の数の欄（cns_shots）が無くても止まらない', () => {

@@ -17,7 +17,7 @@ export function hBars(rows, { hot = () => false, label = '', unit = '' } = {}) {
   const max = Math.max(1, ...rows.map((r) => r.n));
   const li = rows.map((r, i) => {
     const now = r.now >= 1 ? r.now : 0;
-    const title = now ? ` title="うち直近 ${NOW_MONTHS} か月 ${now}"` : '';
+    const title = now ? ` title="うちこの${NOW_MONTHS / 12}年 ${now}"` : '';
     const inner = now ? `<i style="--p:${(now / r.n).toFixed(4)}"></i>` : '';
     const nowNum = now ? `<span class="nw">${now}</span>` : '';
     return `<li class="${hot(i) ? 'hot' : ''}"${title}><span class="k">${esc(r.label)}</span><span class="t"><span class="b${now ? ' now' : ''}" style="--w:${(r.n / max).toFixed(4)}">${inner}</span><span class="n">${r.n}${esc(unit)}</span>${nowNum}</span></li>`;
@@ -66,7 +66,7 @@ export function windowRuler(w, { W = 820, fs = 13 } = {}) {
   for (let k = X(w.q1); k + 30 <= X(w.q3); k += 7) s += `<path d="M${f1(k)} ${y + 34}L${f1(k + 30)} ${y - 34}" stroke="${PINK}" stroke-opacity="0.22"/>`;
   s += `<path d="M${x0} ${y}H${x1}" stroke="${CYAN}" stroke-opacity="0.8"/>`;
   for (let d = 0; d <= days; d++) s += `<path d="M${f1(X(d))} ${y}V${y + (d % 7 === 0 ? 12 : 5)}" stroke="${CYAN}" stroke-opacity="0.7"/>`;
-  const marks = [[0, md(w.last), '前回', CYAN], [w.q2, md(w.mid), '中央値', PINK], [w.elapsed, md(w.today), '今日', WHITE]];
+  const marks = [[0, md(w.last), '前回', CYAN], [w.q2, md(w.mid), '真ん中', PINK], [w.elapsed, md(w.today), '今日', WHITE]];
   const at = spreadLabels(marks.map(([d, t, n]) => ({ x: X(d), w: Math.max((n.length + (d > days ? 1.2 : 0)) * (fs + 1), t.length * fs * 0.62) + 6 })), W);
   for (const [i, [d, t, n, col]] of marks.entries()) {
     const over = d > days, tx = f1(at[i]);
@@ -74,8 +74,8 @@ export function windowRuler(w, { W = 820, fs = 13 } = {}) {
     s += `<text x="${tx}" y="${y + 30}" fill="${n === '今日' ? WHITE : '#b9e8ee'}" font-size="${fs}" ${MONO} text-anchor="middle">${t}</text>`;
   }
   s += `<circle cx="${f1(X(w.elapsed))}" cy="${y}" r="5" fill="${WHITE}" filter="url(#wr-g)"/>`;
-  s += `<text x="${f1((X(w.q1) + X(w.q3)) / 2)}" y="${y + 56}" fill="#ff8fbd" font-size="${fs - 1}" text-anchor="middle">間隔の中ほど半分 ${w.q1}〜${w.q3} 日</text>`;
-  return svg(W, H, `前回から ${days} 日の物差し。${w.q1}〜${w.q3} 日目の窓と今日`, s, glow('wr-g', 5));
+  s += `<text x="${f1((X(w.q1) + X(w.q3)) / 2)}" y="${y + 56}" fill="#ff8fbd" font-size="${fs - 1}" text-anchor="middle">前回から ${w.q1}〜${w.q3} 日後</text>`;
+  return svg(W, H, `前回から ${days} 日の目盛り。${w.q1}〜${w.q3} 日後の期間と今日`, s, glow('wr-g', 5));
 }
 
 // 射程の対数の目盛り：km → 0〜1

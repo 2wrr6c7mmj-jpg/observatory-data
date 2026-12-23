@@ -17,45 +17,48 @@ test('違うと言うのは、差が振れの 2 倍以上の時だけ', () => {
   assert.equal(differs({ k: 9, n: 9 }, { k: 9, n: 9 }), false);
 });
 
-test('次の発射：目安の前・中・後', () => {
-  const q = [5, 14, 32], at = (today) => nextRow(nextWindow('2026-12-10', q, today), '2026-12-10');
-  assert.deepEqual(at('2026-12-23'), { head: '12/15〜1/11 ごろが目安', sub: '前回は 12/10、今日で 13 日。もう目安の時期に入っている。' });
-  assert.equal(at('2026-12-12').sub, '前回は 12/10、今日で 2 日。目安の時期まで 3 日。');
-  assert.deepEqual(at('2027-02-01'), { head: '前回の発射から、ふだんより長くあいている', sub: '前回は 12/10、今日で 53 日。ふだんは 5〜32 日で次がある。' });
+test('次はいつ：目安の期間と、過ぎた時', () => {
+  const q = [5, 14, 32], at = (today) => nextRow(nextWindow('2026-12-10', q, today), '2026-12-10'), usual = '前回は 12 月 10 日。これまでの発射の半分は、前回から 5〜32 日後だった。';
+  assert.deepEqual(at('2026-12-23'), { head: '12 月 15 日〜1 月 11 日ごろか', sub: usual });
+  assert.deepEqual(at('2026-12-12'), at('2026-12-23'));
+  assert.deepEqual(at('2027-02-01'), { head: '前回から 53 日、いつもより間が空いている', sub: usual });
 });
 
-test('いつ：増えた時だけ「増えた」、差が小さければ「多い」、少なければ言わない', () => {
-  assert.deepEqual(whenRow({ now: parts(8, 14, 1), prev: parts(34, 24, 13) }), { head: '昼の発射が増えた', sub: '直近 2 年は 61%、その前の 5 年は 34%。' });
-  assert.equal(whenRow({ now: parts(12, 8, 3), prev: parts(34, 24, 13) }).head, '朝の発射が多い');
-  // 減ったのに「増えた」と書かない
-  assert.equal(whenRow({ now: parts(12, 10, 1), prev: parts(70, 1, 0) }).head, '朝の発射が多い');
-  assert.deepEqual(whenRow({ now: parts(1, 1, 0), prev: parts(34, 24, 13) }), { head: '発射が少なく、傾向は出ない', sub: '直近 2 年で時刻の分かる発射は 2 回。' });
-  assert.equal(whenRow({ now: parts(0, 0, 0), prev: parts(0, 0, 0) }).head, '発射が少なく、傾向は出ない');
-  assert.equal(whenRow({ now: parts(2, 6, 0), prev: parts(1, 0, 0) }).sub, '直近 2 年は 75%。');
+test('何時ごろ：はっきり増えた時だけ「増えた」。同数は並べ、少なければ言わない', () => {
+  assert.deepEqual(whenRow({ now: parts(8, 14, 1), prev: parts(34, 24, 13) }), { head: '昼に撃つことが増えた', sub: 'この 2 年は 23 回のうち 14 回が昼。その前の 5 年は 71 回のうち 24 回だった。' });
+  assert.equal(whenRow({ now: parts(12, 8, 3), prev: parts(34, 24, 13) }).head, '朝が多い');
+  assert.equal(whenRow({ now: parts(12, 10, 1), prev: parts(70, 1, 0) }).head, '朝が多い');
+  assert.deepEqual(whenRow({ now: parts(5, 5, 0), prev: parts(34, 24, 13) }), { head: '朝と昼が多い', sub: 'この 2 年は、10 回のうち 5 回ずつ。' });
+  assert.deepEqual(whenRow({ now: parts(1, 1, 0), prev: parts(34, 24, 13) }), { head: 'まだ分からない', sub: 'この 2 年の発射のうち、時刻が分かるのは 2 回だけ。' });
+  assert.equal(whenRow({ now: parts(2, 6, 0), prev: parts(1, 0, 0) }).sub, 'この 2 年は 8 回のうち 6 回が昼。');
 });
 
-test('どこから：最多が入れ替わり、差がはっきりした時だけ「移った」', () => {
-  assert.deepEqual(whereRow({ now: pc({ w: 7, p: 3, c: 6, x: 5, y: 4 }), prev: pc({ p: 24, w: 1, c: 20, x: 14, y: 14 }) }, name),
-    { head: '主な発射地が元山に移った', sub: '直近 2 年は 28%、その前の 5 年は 1%。平壌は 33% から 12% に。' });
-  assert.equal(whereRow({ now: pc({ w: 4, p: 3 }), prev: pc({ p: 6, w: 5 }) }, name).head, '元山からが最も多い');
-  assert.equal(whereRow({ now: pc({ w: 6, p: 3 }), prev: pc({ w: 6, p: 5 }) }, name).sub, '直近 2 年は 67%、その前の 5 年は 55%。');
-  assert.equal(whereRow({ now: pc({ w: 3, p: 3 }), prev: pc({ p: 6 }) }, name).head, '決まった発射地に偏っていない');
-  assert.equal(whereRow({ now: pc({ w: 2 }), prev: pc({ p: 6 }) }, name).sub, '直近 2 年で発射地の分かる発射は 2 回。');
-  assert.deepEqual(whereRow({ now: pc({}), prev: pc({ p: 24 }) }, name, 'p'), { head: '平壌からは、直近 2 年で 0 回', sub: 'その前の 5 年は 24 回。' });
+test('どこから：以前と入れ替わり、差がはっきりした時だけ「最近は」', () => {
+  assert.deepEqual(whereRow({ now: pc({ w: 7, p: 3, c: 6, x: 5, y: 4 }), prev: pc({ p: 24, w: 1, c: 20, x: 14, y: 14 }) }, name), { head: '最近は元山が多い', sub: 'この 2 年は 25 回のうち 7 回。以前いちばん多かった平壌は 3 回。' });
+  assert.equal(whereRow({ now: pc({ w: 4, p: 3 }), prev: pc({ p: 6, w: 5 }) }, name).head, '元山が多い');
+  assert.equal(whereRow({ now: pc({ w: 6, p: 3 }), prev: pc({ w: 6, p: 5 }) }, name).sub, 'この 2 年は 9 回のうち 6 回。その前の 5 年は 11 回のうち 6 回だった。');
+  assert.equal(whereRow({ now: pc({ w: 3, p: 3 }), prev: pc({ p: 6 }) }, name).head, '場所はばらばら');
+  assert.equal(whereRow({ now: pc({ w: 2 }), prev: pc({ p: 6 }) }, name).head, 'まだ分からない');
+  assert.deepEqual(whereRow({ now: pc({}), prev: pc({ p: 24 }) }, name, 'p'), { head: '平壌からは、この 2 年で 0 回', sub: 'その前の 5 年は 24 回だった。' });
 });
 
-test('何を：ICBM 級が途絶えていればそれを、出ていれば今の中心を書く。分からない発の数を添える', () => {
-  assert.deepEqual(whatRow({ now: cc({ SRBM: 17, MRBM: 2, IRBM: 1, _none: 19 }), prev: cc({ SRBM: 85, ICBM: 14 }) }),
-    { head: 'ICBM 級は直近 2 年で確認が無い', sub: 'その前の 5 年は 14 発。種類の分からない発射も 19 発ある。' });
-  assert.deepEqual(whatRow({ now: cc({ SRBM: 9, ICBM: 1 }), prev: cc({ SRBM: 85, ICBM: 14 }) }), { head: '短距離のミサイルが中心', sub: '直近 2 年で種類の分かる発射の 90%。' });
-  assert.equal(whatRow({ now: cc({ SRBM: 2, _none: 3 }), prev: cc({ ICBM: 14 }) }).head, '発射が少なく、傾向は出ない');
+test('何を：いちばん多い種類。以前あった ICBM 級が 0 発なら、それも書く', () => {
+  assert.deepEqual(whatRow({ now: cc({ SRBM: 17, MRBM: 2, IRBM: 1, _none: 19 }), prev: cc({ SRBM: 85, ICBM: 14 }) }), { head: '短距離が多い。ICBM 級は確認されていない', sub: 'その前の 5 年は、ICBM 級を 14 発撃っていた。この 2 年の発射には、種類の分からないものが 19 発ある。' });
+  assert.deepEqual(whatRow({ now: cc({ SRBM: 9, ICBM: 1 }), prev: cc({ ICBM: 14 }) }), { head: '短距離が多い', sub: 'この 2 年は 10 発のうち 9 発。' });
+  assert.equal(whatRow({ now: cc({ SRBM: 2, _none: 3 }), prev: cc({ ICBM: 14 }) }).head, 'まだ分からない');
 });
 
-test('続けて・前後の出来事', () => {
-  assert.deepEqual(salvoRow({ days: 173, inBundle: 94 }), { head: '一度撃つと、続くことが多い', sub: '発射日の 54% は、前後 7 日以内に別の発射がある。' });
-  assert.equal(salvoRow({ days: 100, inBundle: 20 }).head, '続けて撃つことは少ない');
-  assert.equal(salvoRow({ days: 0, inBundle: 0 }).head, '発射が少なく、傾向は出ない');
-  const s = (verdict) => ({ key: 'a', name: '閲兵式', window: [3, 0], mode: 'full', periods: [{ from: '2022-01-01', ratio: 2.3, verdict, events: 9 }] });
-  assert.equal(eventsRow({ series: [s('no-double')] }).head, '演習や記念日に合わせた、はっきりした増減は無い');
-  assert.deepEqual(eventsRow({ series: [s('more-strong')] }), { head: '閲兵式で、ふだんと違う増減が出た', sub: '閲兵式の前は、ふだんの 2.3 倍で、ふだんより多い（強い）（2022 年〜）。' });
+test('続けて：撃った後、1 週間以内に次が来た割合', () => {
+  assert.deepEqual(salvoRow({ n: 172, near: 57 }, { max: { days: 8, from: '2022-09-25', to: '2022-10-14' } }), { head: '1 週間以内にまた撃ったのは 33%', sub: '172 回のうち 57 回。いちばん長く続いたのは 2022 年 9 月 25 日〜10 月 14 日。' });
+  assert.equal(salvoRow({ n: 0, near: 0 }, { max: null }).head, 'まだ分からない');
+});
+
+test('演習や記念日：差の出た期間の数を書き、見出しと食い違わせない', () => {
+  const s = (key, name, ...vs) => ({ key, name, window: [3, 0], mode: 'full', periods: vs.map(([from, ratio, verdict]) => ({ from, ratio, verdict, events: 9 })) });
+  const ex = s('exercise-command', '米韓の大きな指揮所演習', ['2016-01-01', 1.9, 'more-weak'], ['2022-01-01', 1.1, 'no-double']);
+  const r = eventsRow({ series: [ex] });
+  assert.equal(r.head, '米韓の大きな指揮所演習の前後は多い');
+  assert.match(r.sub, /2016 年〜の数でふだんの 1\.9 倍。ただ、.*偶然でも平均 0\.5〜0\.6 個/);
+  ex.periods[0].verdict = 'no-double';
+  assert.deepEqual(eventsRow({ series: [ex] }), { head: '演習や記念日に合わせた様子は見られない', sub: '米韓演習の前後でも、ふだんの 1.1 倍。ただ、発射の回数が少ないので、2 倍に増えていても見落としやすい。' });
 });
