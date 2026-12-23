@@ -1,0 +1,68 @@
+name: Collect cyber catalogues
+# Cyber-Watch の元の表（cyber/source/）を取り直し、docs/data/cyber/ を作り直して公開する（cyber/update.py・cyber/build.py）。
+# 弱点の一覧（CISA KEV）は毎回。集団と道具（MITRE ATT&CK、約 54 MB）と国（MISP galaxy）は、版の一覧を見て新しい版が出た時だけ。
+# 源ごとに独立：片方が壊れていても、もう片方は公開し、最後の段で実行を失敗にする。壊れた源は今の写しのまま。
+# 止め方：リポジトリの変数 CYBER_UPDATE を off にする（ジョブを飛ばす）。
+# probe/cyber-update への push では取得と作り直しまでを行い、commit はしない。結果は注釈で読む。
+on:
+  push:
+    branches: ['probe/cyber-update']
+  schedule:
+    - cron: '27 3,11,19 * * *'  # 12:27 / 20:27 / 04:27 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'cyber-update' || format('cyber-update-{0}', github.ref) }}
+  cancel-in-progress: false
+jobs:
+  update:
+    if: ${{ vars.CYBER_UPDATE != 'off' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Tests (Cyber-Watch only)
+        run: |
+          python -m unittest tests.test_cyber 2> "$RUNNER_TEMP/err.log" && exit 0
+          cat "$RUNNER_TEMP/err.log"
+          { grep -E '^(FAIL|ERROR): ' "$RUNNER_TEMP/err.log" | head -12; tail -n 1 "$RUNNER_TEMP/err.log"; } | tr '\n' ' ' | head -c 1500 | sed 's/^/::error title=cyber-update tests::/'
+          echo
+          exit 1
+      - name: Exploited vulnerabilities (CISA KEV)
+        id: kev
+        continue-on-error: true
+        run: python -m cyber.update kev
+      - name: Groups and tools (MITRE ATT&CK, MISP galaxy), when a new version is out
+        id: attack
+        continue-on-error: true
+        run: python -m cyber.update attack
+      - name: Rebuild docs/data/cyber
+        run: |
+          python -m cyber.build 2> "$RUNNER_TEMP/err.log" && exit 0
+          cat "$RUNNER_TEMP/err.log"
+          tail -n 1 "$RUNNER_TEMP/err.log" | tr '\n' ' ' | head -c 1500 | sed 's/^/::error title=cyber-update build::/'
+          echo
+          exit 1
+      - name: Publish
+        if: ${{ github.event_name != 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          git add cyber/source docs/data/cyber
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          export GIT_AUTHOR_NAME="observatory-data bot" GIT_COMMITTER_NAME="observatory-data bot"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "データ更新: Cyber-Watch ($(date -u +%Y-%m-%d))"
+          bash tools/push_retry.sh --tries 3 --title cyber-update
+      - name: A source that failed (after publishing the other)
+        env:
+          KEV: ${{ steps.kev.outcome }}
+          ATTACK: ${{ steps.attack.outcome }}
+        run: |
+          [ "$KEV" != failure ] && [ "$ATTACK" != failure ] && exit 0
+          echo "::error title=cyber-update source::取り直せなかった源がある（弱点 $KEV、集団と道具 $ATTACK）。その源は今の写しのまま"
+          exit 1
