@@ -31,24 +31,30 @@
 
 <section class="view v-map" id="v-map" hidden aria-label="地図">
   <div class="fpanel" aria-label="絞り込み">
+    <div class="quick" role="group" aria-label="絞り込み">
+      <select id="q-years" aria-label="期間"></select>
+      <select id="q-missile" aria-label="ミサイル"></select>
+      <select id="q-site" aria-label="発射地"></select>
+      <select id="q-outcome" aria-label="結果"><option value="">結果</option><option value="success">成功</option><option value="failure">失敗</option><option value="unknown">不明</option></select>
+    </div>
     <div class="fbar">
-      <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">絞り込み</button>
+      <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">ほかの条件</button>
       <div class="fsum"><span class="head">表示中</span> <span id="f-sum"></span> <span id="f-count" class="mono"></span></div>
       <button type="button" class="f-clear" id="f-clear" hidden>解除</button>
     </div>
     <form class="filters" id="filters" aria-label="絞り込みの条件">
-      <div class="fl">期間</div>
-      <div class="chips-f" role="group" aria-label="期間" id="f-years"></div>
+      <div class="fl dup">期間</div>
+      <div class="chips-f dup" role="group" aria-label="期間" id="f-years"></div>
       <details class="fine" id="f-fine"><summary>年の範囲を細かく選ぶ</summary>
         <div class="row2">
           <label>年から<select id="f-y0"></select></label>
           <label>年まで<select id="f-y1"></select></label>
         </div>
       </details>
-      <label>ミサイル<select id="f-missile"></select></label>
-      <label>発射地<select id="f-site"></select></label>
-      <div class="fl">結果</div>
-      <div class="seg" role="group" aria-label="結果" id="f-outcome">
+      <label class="dup">ミサイル<select id="f-missile"></select></label>
+      <label class="dup">発射地<select id="f-site"></select></label>
+      <div class="fl dup">結果</div>
+      <div class="seg dup" role="group" aria-label="結果" id="f-outcome">
         <button type="button" data-v="">すべて</button><button type="button" data-v="success">成功</button><button type="button" data-v="failure">失敗</button><button type="button" data-v="unknown">不明</button>
       </div>
       <button type="button" id="f-est" aria-pressed="true" class="dashed est">推定の線も表示</button>
@@ -59,11 +65,12 @@
     <div class="recent">
       <div class="head">発射の一覧</div>
       <ol id="recent"></ol>
+      <button type="button" class="more-list" id="more-list" hidden></button>
     </div>
   </aside>
 
   <div class="stage">
-    <canvas id="map" tabindex="0" aria-label="東アジアの地図に、ミサイルが飛んだ道すじを線で描いた図。ドラッグで移動、右ドラッグか Shift＋ドラッグで回転と傾き、ホイールか 2 本指で拡大縮小。線を押すと、その発射を選ぶ"></canvas>
+    <canvas id="map" tabindex="0" aria-label="東アジアの地図に、ミサイルが飛んだ道すじを線で描いた図。ドラッグで移動、右ドラッグか Shift＋ドラッグで回転と傾き、ホイールで拡大縮小。スマホでは2本指で移動と拡大縮小。線を押すと、その発射を選ぶ"></canvas>
     <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
     <div class="theater">日本海とその周辺</div>
     <div class="legend" id="legend">
@@ -74,10 +81,12 @@
       <div><span class="sw sq">■</span>発射地（5発以上）</div>
       <div class="note">高く飛んだものほど、高さを縮めて描いている</div>
     </div>
+    <p class="hint2" id="hint2" hidden>地図は2本指で動かせます</p>
+    <button type="button" class="legend-btn" id="m-legend" aria-expanded="false" aria-controls="legend">凡例</button>
     <div class="ctrl" role="group" aria-label="地図の操作">
       <button type="button" id="m-tilt" aria-label="傾きを変える">3D</button>
-      <button type="button" id="m-rl" aria-label="左に回す">↺</button>
-      <button type="button" id="m-rr" aria-label="右に回す">↻</button>
+      <button type="button" id="m-rl" class="rot" aria-label="左に回す">↺</button>
+      <button type="button" id="m-rr" class="rot" aria-label="右に回す">↻</button>
       <button type="button" id="m-in" aria-label="拡大">＋</button>
       <button type="button" id="m-out" aria-label="縮小">－</button>
       <button type="button" id="m-home" aria-label="初めの視点に戻す">⌂</button>

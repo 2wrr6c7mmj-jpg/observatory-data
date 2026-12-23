@@ -13,6 +13,7 @@ import {
   SITE_MIN_EVENTS, trendsData, yearBars,
 } from './habits.mjs';
 import { hhmm } from './sun.mjs';
+import { routeText, neighbors, byMonth } from './mapui.mjs';
 import { DAYPART_LABEL } from './rhythm.mjs';
 import { NOW_MONTHS, PREV_MONTHS } from './shift.mjs';
 const NOW = `この ${NOW_MONTHS / 12} 年`, PREV = `その前の ${PREV_MONTHS / 12} 年`;
@@ -35,7 +36,7 @@ const $ = (id) => document.getElementById(id);
 const nf = (n) => (n == null ? '—' : Math.round(n).toLocaleString('ja-JP'));
 const pad = (n) => String(n).padStart(2, '0');
 
-const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), signs: null, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null };
+const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), signs: null, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null, step: null, listN: 20, back: null, more: false };
 const TODAY = todayJst();
 let map;
 
@@ -131,17 +132,22 @@ function ensureVisible(l) {
   if (!filterLaunches([l], S.f).length) { S.f = { ...EMPTY_FILTER, est: S.f.est }; syncFilterInputs(); }
 }
 
+const PHONE = matchMedia('(max-width: 760px)');
+const LIST_STEP = 20;   // スマホの一覧で、一度に足す回の数
 function select(l, fromMap) {
+  // スマホの一覧で選んだ時は、押した行が指の下から動かないようにする
+  const row = () => $('recent').querySelector(`button[data-id="${CSS.escape(S.evById[l.event]?.launches[0] ?? l.id)}"]`);
+  const y0 = fromMap === 'list' && PHONE.matches ? row()?.getBoundingClientRect().top : null;
   S.sel = l;
   const h = '#launch=' + l.id;
   if (location.hash !== h) history.replaceState(null, '', h);
   renderMap();
-  if (fromMap === 'list' && matchMedia('(max-width: 760px)').matches) $('v-map').querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (y0 != null) { const b = row(); if (b) { window.scrollBy(0, b.getBoundingClientRect().top - y0); b.focus({ preventScroll: true }); } }
 }
 
 // ---- 絞り込み ----
 const filterNames = { missile: (k) => shortName(k), site: placeName };
-function setFilter(f) { S.f = { ...f, site: resolvePlace(S.places, f.site) }; syncFilterInputs(); renderMap(); }
+function setFilter(f) { S.listN = LIST_STEP; S.back = null; S.f = { ...f, site: resolvePlace(S.places, f.site) }; syncFilterInputs(); renderMap(); }
 function setupFilters() {
   const yrs = []; for (let y = S.years[1]; y >= S.years[0]; y--) yrs.push(y);
   $('f-y0').innerHTML = '<option value="">はじめ</option>' + yrs.slice().reverse().map((y) => `<option>${y}</option>`).join('');
@@ -155,6 +161,18 @@ function setupFilters() {
   for (const l of S.L) if (l.place) sc[l.place] = (sc[l.place] || 0) + 1;
   const ss = Object.keys(sc).sort((a, b) => sc[b] - sc[a]);
   $('f-site').innerHTML = `<option value="">すべて（${ss.length} か所）</option>` + ss.map((k) => `<option value="${esc(k)}">${esc(placeFull(k))}（${sc[k]}）</option>`).join('');
+  // スマホ：4 つの条件を、欄を開かずに 1 つずつ選ぶ
+  $('q-years').innerHTML = '<option value="all">期間</option>' + YEAR_PRESETS.filter((p) => p.key !== 'all').map((p) => `<option value="${p.key}">${esc(tight(p.label))}</option>`).join('')
+    + '<option value="range" hidden>範囲を指定中</option><optgroup label="1年だけ見る">' + yrs.map((y) => `<option value="y${y}">${y}年</option>`).join('') + '</optgroup>';
+  for (const [k, name] of [['missile', 'ミサイル'], ['site', '発射地']]) {
+    $('q-' + k).innerHTML = $('f-' + k).innerHTML; $('q-' + k).options[0].textContent = name;
+    $('q-' + k).addEventListener('change', () => setFilter({ ...S.f, [k]: $('q-' + k).value }));
+  }
+  $('q-outcome').addEventListener('change', () => setFilter({ ...S.f, outcome: $('q-outcome').value }));
+  $('q-years').addEventListener('change', () => {
+    const k = $('q-years').value;
+    setFilter(/^y\d/.test(k) ? { ...S.f, d0: null, y0: +k.slice(1), y1: +k.slice(1) } : applyYearPreset(S.f, k, TODAY));
+  });
   const updYears = () => {
     const y0 = $('f-y0').value ? +$('f-y0').value : null, y1 = $('f-y1').value ? +$('f-y1').value : null;
     setFilter({ ...S.f, d0: null, y0, y1: y0 != null && y1 != null && y1 < y0 ? y0 : y1 });
@@ -181,6 +199,9 @@ function syncFilterInputs() {
   const yp = yearPresetOf(S.f, TODAY);
   $('f-years').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === yp)));
   if (!yp) $('f-fine').open = true;
+  $('q-years').value = yp || (S.f.y0 != null && S.f.y0 === S.f.y1 ? 'y' + S.f.y0 : 'range');
+  $('q-missile').value = S.f.missile; $('q-site').value = S.f.site; $('q-outcome').value = S.f.outcome;
+  for (const [k, on] of [['years', yp !== 'all'], ['missile', S.f.missile], ['site', S.f.site], ['outcome', S.f.outcome]]) $('q-' + k).classList.toggle('on', !!on);
   $('f-outcome').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.f.outcome)));
   $('f-est').setAttribute('aria-pressed', String(S.f.est));
   const parts = filterParts(S.f, filterNames);
@@ -195,6 +216,12 @@ function setupMapButtons() {
   $('m-rr').onclick = () => map.rotateBy(15);
   $('m-tilt').onclick = () => map.cycleTilt();
   $('m-home').onclick = () => map.resetView();
+  $('m-legend').onclick = () => { const o = $('legend').classList.toggle('open'); $('m-legend').setAttribute('aria-expanded', String(o)); $('m-legend').textContent = o ? '閉じる' : '凡例'; };
+  $('more-list').onclick = () => { S.listN += LIST_STEP; renderMap(); };
+  PHONE.addEventListener('change', () => renderMap());
+  // スマホで 1 本指でなぞった時（ページが動く）に、地図の動かし方を知らせる
+  let t = 0;
+  $('map').addEventListener('onefinger', () => { $('hint2').hidden = false; clearTimeout(t); t = setTimeout(() => { $('hint2').hidden = true; }, 1500); });
 }
 
 // ---- 地図の画面 ----
@@ -202,7 +229,8 @@ function renderMap() {
   if (S.view !== 'map') return;
   const F = filterLaunches(S.L, S.f);
   // 選んだ発が絞り込みから外れたら、選択を解いて絞り込みの中の最新の発へ移す
-  if (S.sel && !F.includes(S.sel)) {
+  // （当てはまる発射が無くて選択が空になった後も、条件を戻せばまた選ぶ）
+  if (!F.includes(S.sel) && (S.sel || F.length)) {
     S.sel = F[F.length - 1] || null;
     const h = S.sel ? '#launch=' + S.sel.id : '#map';
     if (location.hash !== h) history.replaceState(null, '', h);
@@ -213,14 +241,25 @@ function renderMap() {
   $('f-count').textContent = `${F.length === S.L.length ? '' : `${S.L.length}発のうち `}${F.length}発${hidden ? `（うち ${hidden}発は推定の線なので、地図では隠した）` : ''}`;
   // 一覧
   const ev = recentEvents(F);
-  $('recent').innerHTML = ev.length ? ev.map((e) => {
+  S.step = neighbors(ev, sel?.event);
+  const rowHtml = (e) => {
     const l0 = e.launches[0], cur = sel && sel.event === e.event;
     const evn = S.evById[e.event], n = evn?.shots ?? (evn?.shots_text?.startsWith('数発') ? '数' : evn?.min_shots ?? e.launches.length), more = evn?.shots == null && evn?.min_shots != null && n !== '数';
-    return `<li><button type="button" data-id="${esc(l0.id)}" aria-current="${cur}"><span class="d">${esc(e.date)}</span><span class="s">${esc(siteName(l0))}</span><span class="n">${esc(n)}発${more ? '以上' : ''}</span></button></li>`;
-  }).join('') : '<li class="empty">当てはまる発射はありません</li>';
-  $('recent').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (b) select(S.byId[b.dataset.id], 'list'); };
+    const open = cur && PHONE.matches ? `<div class="pick"><p>${esc(missileLabel(l0))}<br>${esc(routeText(l0, l0.site?.key || l0.site?.text ? siteName(l0) : ''))}</p><button type="button" data-tomap>地図で見る ↑</button></div>` : '';
+    return `<li><button type="button" data-id="${esc(l0.id)}" aria-current="${cur}"><span class="d"><span class="full">${esc(e.date)}</span><span class="day">${+e.date.slice(8)}日</span></span><span class="s">${esc(siteName(l0))}</span><span class="n">${esc(n)}発${more ? '以上' : ''}</span></button>${open}</li>`;
+  };
+  // スマホは月ごとに区切り、20 回ずつ出す。パソコンは欄の中で送れるので全部を並べる
+  const shown = PHONE.matches ? ev.slice(0, S.listN) : ev;
+  $('recent').innerHTML = !ev.length ? '<li class="empty">当てはまる発射はありません</li>'
+    : PHONE.matches ? byMonth(shown, ev).map((m) => `<li class="mon"><span>${m.label}</span><span>${m.n}回</span></li>${m.events.map(rowHtml).join('')}`).join('') : ev.map(rowHtml).join('');
+  $('more-list').hidden = shown.length === ev.length;
+  $('more-list').textContent = `さらに${Math.min(LIST_STEP, ev.length - shown.length)}回を表示（残り${ev.length - shown.length}回）`;
+  $('recent').onclick = (e) => {
+    if (e.target.closest('[data-tomap]')) { S.back = window.scrollY; renderCard(S.sel); $('v-map').querySelector('.stage').scrollIntoView({ block: 'start' }); return; }
+    const b = e.target.closest('button[data-id]'); if (b) select(S.byId[b.dataset.id], 'list');
+  };
   const cur = $('recent').querySelector('[aria-current="true"]');
-  if (cur && !matchMedia('(max-width: 760px)').matches) cur.scrollIntoView({ block: 'nearest' });
+  if (cur && !PHONE.matches) cur.scrollIntoView({ block: 'nearest' });
   renderCard(sel);
   renderTimeline();
 }
@@ -286,14 +325,20 @@ function renderCard(l) {
   // 発射の前 14 日〜当日に掛かる出来事
   const near = S.signs ? eventsBefore(S.signs, l.date) : [];
   const nearHtml = near.length ? `<div class="box"><div class="bh">発射までの ${CARD_BEFORE} 日間にあった出来事</div><ul class="near">${near.map((e) => `<li><span class="num">${esc(spanText(e))}</span> <a href="${esc(e.source_url)}" rel="noopener">${esc(e.name)}</a></li>`).join('')}</ul></div>` : '';
+  const step = (k, d, label) => `<button type="button" id="c-${k}" ${d ? '' : 'disabled'}>${label}</button>`;
   el.innerHTML = tight(`
+    <div class="steps">${step('older', S.step?.older, '‹ 前の発射')}${step('newer', S.step?.newer, '次の発射 ›')}</div>
+    ${S.back != null ? '<button type="button" class="back" id="c-back">一覧に戻る ↓</button>' : ''}
     <div class="top-row"><span class="tid">選んだ発射</span>
       <span class="nav"${sibs.length > 1 ? '' : ' hidden'}><button type="button" id="c-prev" aria-label="同じ日の前の 1 発" ${idx <= 0 ? 'disabled' : ''}>‹</button>${sibs.length} 発のうち ${idx + 1} 発目<button type="button" id="c-next" aria-label="同じ日の次の 1 発" ${idx >= sibs.length - 1 ? 'disabled' : ''}>›</button></span></div>
     <div>
       <div class="when">${+l.date.slice(5, 7)}月${+l.date.slice(8)}日 ${t ? esc(t) : ''}<small>${esc(l.date.slice(0, 4))}年${t ? '' : '・時刻は不明'}</small>${t ? valTag(l.time_jst) : ''}</div>
       <div class="what">${esc(missileLabel(l))}</div>
-      ${kindLine ? `<div class="what-sub">${esc(kindLine)}</div>` : ''}
+      <div class="route">${esc(routeText(l, l.site?.key || l.site?.text ? siteName(l) : ''))}</div>
+      ${g ? '' : '<div class="what-sub">飛んだ先が分からないので、地図に線は出ない。</div>'}
     </div>
+    <details class="more"${!PHONE.matches || S.more ? ' open' : ''}><summary>詳しく見る</summary><div class="more-b">
+    ${kindLine ? `<div class="what-sub">${esc(kindLine)}</div>` : ''}
     <dl>
       <dt>撃った数</dt><dd>${esc(shots)}</dd>
       <dt>発射地</dt><dd>${esc(siteName(l))}${l.site?.text && l.site.text !== siteName(l) ? `<span class="muted">（${esc(l.site.text)}）</span>` : ''}${l.site?.basis ? valTag(l.site) : ''}</dd>
@@ -308,7 +353,12 @@ function renderCard(l) {
     ${prof ? `<div class="box profile"><div class="bh">飛んだ高さと距離${others.length ? `（薄い線は、同じミサイルのほかの ${others.length} 発）` : ''}</div>${prof}</div>` : ''}
     ${habit}
     ${nearHtml}
-    ${mk ? `<div class="links"><a class="pri" href="#specs=${esc(mk)}">このミサイルの性能を見る</a></div>` : ''}`);
+    ${mk ? `<div class="links"><a class="pri" href="#specs=${esc(mk)}">このミサイルの性能を見る</a></div>` : ''}
+    </div></details>`);
+  el.querySelector('.more').addEventListener('toggle', (e) => { if (PHONE.matches) S.more = e.target.open; });
+  // 続けて押せるように、描き直した後も同じボタンに焦点を戻す
+  for (const [k, e] of [['older', S.step?.older], ['newer', S.step?.newer]]) $('c-' + k).onclick = () => { select(S.byId[e.launches[0].id]); $('c-' + k).focus({ preventScroll: true }); };
+  if ($('c-back')) $('c-back').onclick = () => { const y = S.back; S.back = null; renderMap(); window.scrollTo(0, y); };
   const go = (d) => select(S.byId[sibs[idx + d]]);
   if ($('c-prev')) $('c-prev').onclick = () => go(-1);
   if ($('c-next')) $('c-next').onclick = () => go(1);
@@ -334,7 +384,7 @@ function renderTimeline() {
   $('bars').onclick = (e) => {
     const b = e.target.closest('button[data-y]'); if (!b) return;
     const y = +b.dataset.y;
-    S.f = one === y ? { ...S.f, y0: null, y1: null, d0: null } : { ...S.f, y0: y, y1: y, d0: null };
+    S.listN = LIST_STEP; S.back = null; S.f = one === y ? { ...S.f, y0: null, y1: null, d0: null } : { ...S.f, y0: y, y1: y, d0: null };
     syncFilterInputs(); renderMap();
   };
   if (!renderTimeline.done) { renderTimeline.done = true; $('bars').scrollLeft = $('bars').scrollWidth; }

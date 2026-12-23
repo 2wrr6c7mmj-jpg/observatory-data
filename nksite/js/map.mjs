@@ -1,4 +1,5 @@
 // 斜めに倒した作戦図ふうの地図（canvas）。指・マウスで動かす
+import { twoFinger } from './mapui.mjs';
 import { makeProjection, arcPoints, dest, km, merc, heightDeg } from './geo.mjs';
 import { landMask, eachLandDot, stampDot } from './landdots.mjs';
 import { launchGeom, drawable, v } from './data.mjs';
@@ -127,8 +128,14 @@ export class MissileMap {
     this.draw();
   }
 
+  // スマホの幅では、1 本指はページ送り（nk.css の touch-action）。地図は 2 本指で動かす
+  paged() { return getComputedStyle(this.cv).touchAction !== 'none'; }
+
   bind() {
     const cv = this.cv;
+    // 2 本指の間は、ページが一緒に動かないようにする
+    const hold = (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); };
+    cv.addEventListener('touchstart', hold, { passive: false }); cv.addEventListener('touchmove', hold, { passive: false });
     cv.addEventListener('contextmenu', (e) => e.preventDefault());
     cv.addEventListener('wheel', (e) => {
       e.preventDefault();
@@ -150,9 +157,15 @@ export class MissileMap {
       this.moved += Math.abs(dx) + Math.abs(dy);
       if (this.pointers.size === 1) {
         if (p.mode === 'orbit') { this.view.rot = ((this.view.rot + dx * 0.3 + 540) % 360) - 180; this.view.tilt = clamp(this.view.tilt - dy * 0.25, 0, 72); this.draw(); }
+        else if (e.pointerType === 'touch' && this.paged()) { if (this.moved > 24) cv.dispatchEvent(new Event('onefinger')); }
         else this.panBy(dx, dy);
       } else if (this.pointers.size === 2 && this.pinch) {
         const s = this.pinchState(), o = this.pinch;
+        if (this.paged()) {
+          const g = twoFinger(o, s);
+          this.pinch = s; this.view.rot = ((this.view.rot + g.da + 540) % 360) - 180;
+          this.zoomBy(g.k, s.mx, s.my); this.panBy(g.dx, g.dy); return;
+        }
         this.view.zoom = clamp(this.view.zoom * s.d / o.d, 0.3, 6);
         let da = (s.a - o.a) * 180 / Math.PI; if (da > 180) da -= 360; if (da < -180) da += 360;
         this.view.rot = ((this.view.rot + da + 540) % 360) - 180;
@@ -165,6 +178,7 @@ export class MissileMap {
       const single = this.pointers.size === 1;
       this.pointers.delete(e.pointerId);
       if (this.pointers.size < 2) this.pinch = null;
+      if (e.type === 'pointercancel' && single && e.pointerType === 'touch' && this.paged()) cv.dispatchEvent(new Event('onefinger'));
       if (single && this.moved < 6 && e.type === 'pointerup') this.pick(p.x, p.y, e.pointerType === 'touch' ? 22 : 12);
     };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -177,7 +191,7 @@ export class MissileMap {
   }
   pinchState() {
     const [a, b] = [...this.pointers.values()];
-    return { d: Math.hypot(b.x - a.x, b.y - a.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x), my: (a.y + b.y) / 2 };
+    return { d: Math.hypot(b.x - a.x, b.y - a.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
   }
 
   pick(x, y, tol) {
@@ -304,13 +318,15 @@ export class MissileMap {
     const stroke = (pts) => { c.beginPath(); let pen = false; for (const q of pts) { if (!q) { pen = false; continue; } if (pen) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); pen = true; } c.stroke(); };
     // 弧（重なりで光るように加算で描く）
     this.hits = [];
+    // 狭い画面では線が込み合うので、選んだ発のほかは薄くする
+    const faint = W < 600 && this.sel?.g ? 0.14 : 0.30;
     c.save(); c.globalCompositeOperation = 'lighter'; c.lineWidth = 0.9;
     for (const it of this.items) {
       if (this.sel && it.l.id === this.sel.l.id) continue;
       const s = project(p, it.arc);
       this.hits.push({ l: it.l, pts: s.filter(Boolean) });
       c.setLineDash(it.g.estimated ? [3, 3] : []);
-      c.strokeStyle = 'rgba(255,63,142,0.30)'; stroke(s);
+      c.strokeStyle = `rgba(255,63,142,${faint})`; stroke(s);
     }
     c.restore(); c.setLineDash([]);
     // 発射地点：点線の輪と十字、四角
@@ -362,8 +378,9 @@ export class MissileMap {
       const lab = (key) => (key ? '推定' : '');
       if (e0) {
         c.beginPath(); c.arc(e0[0], e0[1], 4.5, 0, 7); c.fill();
-        const top = Math.max(20, e0[1] - Math.min(180, H * 0.3)); c.lineWidth = 1.2;
-        c.beginPath(); c.moveTo(e0[0], e0[1]); c.lineTo(e0[0], top); c.stroke();
+        // 狭い画面では、最高高度の字と重ならないように落下の字を点の下に置く
+        const top = W < 600 ? e0[1] + 16 : Math.max(20, e0[1] - Math.min(180, H * 0.3)); c.lineWidth = 1.2;
+        if (W >= 600) { c.beginPath(); c.moveTo(e0[0], e0[1]); c.lineTo(e0[0], top); c.stroke(); }
         const r = v(this.sel.l.range_km);
         const tx = Math.min(e0[0] + 8, W - 170);
         label(tx, top + 4, `落下 ${r != null ? Math.round(r).toLocaleString('ja-JP') + ' km' : '—'}`, lab(this.sel.l.range_km?.basis === 'provisional'));
