@@ -103,7 +103,7 @@ class Falls(unittest.TestCase):
     def test_the_ways_a_warning_lists_its_days(self):
         ref = datetime(2026, 12, 17, tzinfo=timezone.utc)
         for days, want in {"20 TO 22 DEC AND 04 TO 05 JAN 2027. AREA": [20, 21, 22, 4, 5], "20 TO 22 DEC AND 04 JAN. AREA": [20, 21, 22, 4],
-                           "20 TO 21 AND 24 TO 26 DEC. AREA": [20, 21, 24, 25, 26], "14 TO 15 DEC.\nAREA": [14, 15], "20 TO 22. AREA": []}.items():
+                           "20 TO 21 AND 24 TO 26 DEC. AREA": [20, 21, 24, 25, 26], "14 TO 15 DEC.\nAREA": [14, 15], "14 TO 15 DECEMBER. AREA": [14, 15], "14 TO 15 AREA": [], "20 TO 22. AREA": []}.items():
             with self.subTest(days=days):
                 self.assertEqual([a.day for a, _ in Z.text_periods("SPACE DEBRIS. 2032Z TO 2358Z DAILY " + days, ref)], want)
 

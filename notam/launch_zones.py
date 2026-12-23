@@ -92,7 +92,7 @@ EN_PERIOD = re.compile(r"(\d{2})(\d{2})(\d{2})\s*(?:Z|UTC)\s*(?:([A-Z]{3})\.?\s*
 CN_PERIOD = re.compile(r"(?:(\d{1,2})月)?(\d{1,2})日(\d{2})(\d{2})时至(?:(?:(\d{1,2})月)?(\d{1,2})日)?(\d{2})(\d{2})时")
 # one slot a day: China's maritime English "FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC", NAVAREA XI "0130Z TO 0501Z
 # DAILY 14 TO 20 NOV" and "2217Z TO 0144Z COMMENCING DAILY 14 TO 20 NOV"
-_MON = r"(?!AND)[A-Z]{3}\b"
+_MON = r"(?:" + "|".join(MON) + r")[A-Z]*"   # DEC, DECEMBER
 EN_DAILY = re.compile(r"(\d{2})(\d{2})\s*(?:UTC|Z)\s*TO\s*(\d{2})(\d{2})\s*(?:UTC|Z)\s*(?:COMMENCING\s+)?DAILY\s*(?:FROM\s*)?"
                       # "20 TO 22 DEC AND 04 TO 07 JAN 2027", "20 TO 22 AND 24 TO 26 DEC", "20 TO 22 DEC AND 04 JAN"
                       rf"(\d{{1,2}}\s*TO\s*\d{{1,2}}\s*(?:{_MON})?(?:(?:\s*\d{{4}}\b)?\s*(?:,|AND)\s*\d{{1,2}}\b(?:\s*TO\s*\d{{1,2}}\b)?\s*(?:{_MON})?)*)")
@@ -122,7 +122,7 @@ def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
         h1, n1, h2, n2, listed = m.groups()
         mon, days = None, []
         for d1, d2, own in reversed(EN_DAYS.findall(listed)):   # days without a month are of the month named after them
-            mon = own or mon
+            mon = own[:3] or mon
             days.append((d1, d2 or d1, mon))
         for d1, d2, mon in reversed(days):
             if mon not in MON or not int(d1) <= int(d2) <= 31:
