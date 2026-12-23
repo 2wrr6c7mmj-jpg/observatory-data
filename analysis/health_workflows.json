@@ -54,6 +54,19 @@
   }
  },
  {
+  "file": "cyber-update.yml",
+  "label": "Cyber-Watch の取り込み",
+  "event": [
+   "workflow_dispatch",
+   "schedule"
+  ],
+  "sources": [],
+  "heartbeat_h": {
+   "warn": 30,
+   "alert": 72
+  }
+ },
+ {
   "file": "notam-military.yml",
   "label": "NOTAM・航行警報（軍事・発射）",
   "event": [

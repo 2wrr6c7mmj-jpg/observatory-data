@@ -34,6 +34,14 @@
 - 艦種の重み（`ship_classes.json`）を見直すときは、版名（例：est-1b-YYYYMM）を付けて別の PR にする。
 - 生データ（npz）は main に入れない。Esri の画像は目で見るだけで、保存・公開しない。
 
+## Cyber-Watch（`cyber/`）
+- 取り込みは `cyber-update.yml`（1 日 3 回）。`python -m cyber.update kev`（悪用が確認された弱点）→ `python -m cyber.update attack`（ATT&CK の版が変わった時だけ。MISP の国も）→ `python -m cyber.build`（`docs/data/cyber/`）→ 公開。源ごとに独立し、壊れた源は今の写しを残す。
+- **道具は「何系か」の一言だけ。** 説明文・使い方・通信先・解説へのリンクを、`cyber/source/` にも公開データにも入れない（所有者の決定、2026-12-23）。
+- 図の位置（`cyber/source/layout.json`）は動かさない。新しい点は組み立てが空いた所に足す。
+- 「未記入」の警告は、新しい集団・道具・作戦の日本語がまだ無い知らせ。画面には「準備中」「未分類」で出ている。`profiles.json`・`tool_types.json`・`campaigns.json` に足す。
+- 2025 年以降の事件は `recent.json` に 1 件ずつ足す。発表元とリンクは必須、報道経由は「（報道）」、`added` は足した日。探索だけの記録を侵入と書かない。ATT&CK に無い集団は `extra.json`。
+- `events.json` は EuRepoC 1.3（CC BY-NC 4.0）から作った写し。非営利の条件がかかる。
+
 ## 北朝鮮の発射記録（`nk/`）
 - 取り込みは `nk-update.yml`。時計（`tools/site_clock.sh`）が 1 時間ごとに起動し、cron は予備（10:41・18:41・02:41 JST）。流れ：`python -m nk.update mod`（防衛省の新しい発表だけ → `nk/source/releases.jsonl`）→ `python -m nk.update cns`（nk-missile-tests の先頭のコミットが変わった時だけ → `nk/source/cns.json`）→ `python -m nk.build`（`docs/data/nk/`）→ 公開。
 - 前段の門は `tests.test_nk_*` だけ。この試験に、取り込みで変わる中身への完全一致や、`cns.json` の鍵が表にあることの確かめを書かない。

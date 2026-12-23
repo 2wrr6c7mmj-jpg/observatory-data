@@ -1,0 +1,320 @@
+{
+ "note": "2025 年以降の事件と公式の発表。手で足す。added は足した日（最初の版は空）。searched は、個別に調べて記録が見つからなかった集団も含む",
+ "searched": [],
+ "events": [
+  {
+   "group": "G1054",
+   "date": "2025-03",
+   "country": "日本、台湾",
+   "target": "政府、公的機関",
+   "kind": "情報の窃取",
+   "url": "https://thehackernews.com/2025/05/mirrorface-targets-japan-and-taiwan.html",
+   "japan": 1,
+   "by": "トレンドマイクロの観測（報道）",
+   "note": "",
+   "added": null
+  },
+  {
+   "group": "G0060",
+   "date": "2025",
+   "country": "日本",
+   "target": "組織",
+   "kind": "情報の窃取",
+   "url": "https://www.sophos.com/ja-jp/blog/bronze-butler-exploits-japanese-asset-management-software-vulnerability",
+   "japan": 1,
+   "by": "ソフォス",
+   "note": "国内で使われる資産管理ソフト LANSCOPE の弱点を突いた",
+   "added": null
+  },
+  {
+   "group": "G1052",
+   "date": "2025-12",
+   "country": "日本を含む100以上の国と地域",
+   "target": "技術者、暗号資産の関係者",
+   "kind": "情報の窃取",
+   "url": "https://www.npa.go.jp/bureau/cyber/pdf/20260918_j.pdf",
+   "japan": 1,
+   "by": "警察庁・国家サイバー統括室",
+   "note": "感染は3万台以上とみられ、少なくとも約17億円相当の送金を確認",
+   "added": null
+  },
+  {
+   "group": "G0032",
+   "date": "2025-02",
+   "country": "",
+   "target": "暗号資産取引所 Bybit",
+   "kind": "暗号資産の窃取",
+   "url": "https://brandefense.io/knowledge-hub/incidents/bybit-theft-2025/",
+   "japan": 0,
+   "by": "FBI の発表（報道）",
+   "note": "約15億ドル。FBI は TraderTraitor と呼ぶ",
+   "added": null
+  },
+  {
+   "group": "G0032",
+   "date": "2026-06",
+   "country": "欧州",
+   "target": "防衛、無人機の部品供給",
+   "kind": "情報の窃取",
+   "url": "https://web-assets.esetstatic.com/wls/en/papers/threat-reports/eset-apt-activity-report-q2-2026-q3-2026.pdf",
+   "japan": 0,
+   "by": "ESET",
+   "note": "Operation Dream Job の再開",
+   "added": null
+  },
+  {
+   "group": "G0032",
+   "date": "2026-10",
+   "country": "",
+   "target": "暗号資産取引所 Binance",
+   "kind": "暗号資産の窃取",
+   "url": "https://thehackernews.com/2026/11/fbi-links-north-koreas-tradertraitor-to.html",
+   "japan": 0,
+   "by": "FBI の発表（報道）",
+   "note": "60億ドル超。FBI は TraderTraitor と呼ぶ。北朝鮮は否定",
+   "added": null
+  },
+  {
+   "group": "G0094",
+   "date": "2025-05",
+   "country": "米国など",
+   "target": "シンクタンク、学術、政府",
+   "kind": "情報の窃取",
+   "url": "https://www.fbi.gov/file-repository/cyber-alerts/north-korean-kimsuky-actors-leverage-malicious-qr.pdf",
+   "japan": 0,
+   "by": "FBI",
+   "note": "",
+   "added": null
+  },
+  {
+   "group": "G0067",
+   "date": "2024",
+   "country": "中国",
+   "target": "延辺の住民が使うゲーム配信元",
+   "kind": "情報の窃取",
+   "url": "https://www.welivesecurity.com/en/eset-research/rigged-game-scarcruft-compromises-gaming-platform-supply-chain-attack/",
+   "japan": 0,
+   "by": "ESET",
+   "note": "2024年末ごろから続く",
+   "added": null
+  },
+  {
+   "group": "G0067",
+   "date": "2025",
+   "country": "韓国",
+   "target": "安全保障の関係団体",
+   "kind": "情報の窃取",
+   "url": "https://therecord.media/apt37-scarcruft-cyber-espionage-campaign-south-korea",
+   "japan": 0,
+   "by": "Genians",
+   "note": "",
+   "added": null
+  },
+  {
+   "group": "G0096",
+   "date": "2024-10",
+   "country": "複数の国",
+   "target": "政府",
+   "kind": "情報の窃取",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics",
+   "japan": 0,
+   "by": "Google",
+   "note": "",
+   "added": null
+  },
+  {
+   "group": "G1048",
+   "date": "2025-07",
+   "country": "シンガポール",
+   "target": "大手通信4社",
+   "kind": "侵入",
+   "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+   "japan": 0,
+   "by": "シンガポール政府",
+   "note": "時期は政府が公表した月",
+   "added": null
+  },
+  {
+   "group": "G0012",
+   "date": "2025-02",
+   "country": "北朝鮮",
+   "target": "貿易の関係者",
+   "kind": "情報の窃取",
+   "url": "https://nsfocusglobal.com/pt-br/nsfocus-monthly-apt-insights-june/",
+   "japan": 0,
+   "by": "NSFOCUS",
+   "note": "",
+   "added": null
+  },
+  {
+   "group": "G0126",
+   "date": "2023-10",
+   "country": "中国",
+   "target": "ソフトの利用者",
+   "kind": "侵入",
+   "url": "https://cyble.com/blog/higaisa-apt-resurfaces-via-phishing-website-targeting-chinese-users/",
+   "japan": 0,
+   "by": "Cyble",
+   "note": "この集団との関係が疑われる段階",
+   "added": null
+  },
+  {
+   "group": "X-APT-C-60",
+   "date": "2024",
+   "country": "東アジア",
+   "target": "WPS Office の利用者",
+   "kind": "情報の窃取",
+   "url": "https://www.eset.com/jp/blog/welivesecurity/analysis-of-two-arbitrary-code-execution-vulnerabilities-affecting-wps-office-jp/",
+   "japan": 0,
+   "by": "ESET",
+   "note": "未公表だった弱点を突いた",
+   "added": null
+  },
+  {
+   "group": "X-APT-C-60",
+   "date": "2024-08",
+   "country": "日本",
+   "target": "組織の採用窓口",
+   "kind": "侵入",
+   "url": "https://blogs.jpcert.or.jp/ja/2024/11/APT-C-60.html",
+   "japan": 1,
+   "by": "JPCERT/CC",
+   "note": "入社希望者を装った",
+   "added": null
+  },
+  {
+   "group": "X-APT-C-60",
+   "date": "2025",
+   "country": "日本",
+   "target": "組織",
+   "kind": "侵入",
+   "url": "https://blogs.jpcert.or.jp/en/2025/11/APT-C-60_update.html",
+   "japan": 1,
+   "by": "JPCERT/CC",
+   "note": "2025年7〜9月に観測",
+   "added": null
+  },
+  {
+   "group": "X-APT-C-60",
+   "date": "2026",
+   "country": "日本",
+   "target": "組織",
+   "kind": "侵入",
+   "url": "https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html",
+   "japan": 1,
+   "by": "JPCERT/CC",
+   "note": "2026年7月に公表",
+   "added": null
+  },
+  {
+   "group": "X-APT-C-60",
+   "date": "2026-04",
+   "country": "日本",
+   "target": "地方の政治家",
+   "kind": "侵入",
+   "url": "https://web-assets.esetstatic.com/wls/en/papers/threat-reports/eset-apt-activity-report-q2-2026-q3-2026.pdf",
+   "japan": 1,
+   "by": "ESET",
+   "note": "",
+   "added": null
+  },
+  {
+   "group": "X-Flax-Typhoon",
+   "date": "2022",
+   "country": "米国",
+   "target": "重要インフラ",
+   "kind": "侵入",
+   "url": "https://home.treasury.gov/news/press-releases/jy2769",
+   "japan": 0,
+   "by": "米財務省",
+   "note": "2022年夏から2023年秋",
+   "added": null
+  },
+  {
+   "group": "X-Flax-Typhoon",
+   "date": "2023-08",
+   "country": "台湾",
+   "target": "政府、教育、製造、IT",
+   "kind": "侵入",
+   "url": "https://www.microsoft.com/en-us/security/blog/2023/08/24/flax-typhoon-using-legitimate-software-to-quietly-access-taiwanese-organizations/",
+   "japan": 0,
+   "by": "Microsoft",
+   "note": "数十の組織。時期は公表の月",
+   "added": null
+  },
+  {
+   "group": "X-Flax-Typhoon",
+   "date": "2026-10",
+   "country": "日本、ポーランド",
+   "target": "空港",
+   "kind": "弱点の探索",
+   "url": "https://www.justice.gov/usao-wdpa/pr/justice-department-and-fbi-seize-vulnerability-scanning-and-spear-phishing-tools",
+   "japan": 1,
+   "by": "米司法省",
+   "note": "探索の対象になった記録で、侵入の記載はない。時期は公表の月",
+   "added": null
+  }
+ ],
+ "official": [
+  {
+   "group": "G1054",
+   "date": "2025-01",
+   "text": "警察庁と内閣サイバーセキュリティセンターが、2019年からの国内への攻撃をこの集団によるものと評価し、注意喚起",
+   "url": "https://www.npa.go.jp/bureau/cyber/koho/caution.html"
+  },
+  {
+   "group": "G1052",
+   "date": "2026-09",
+   "text": "日・米・豪・独が共同で名指し。日本での呼び名は WaterPlum",
+   "url": "https://www.npa.go.jp/news/release/2026/20260918001.html"
+  },
+  {
+   "group": "G0094",
+   "date": "2026-01",
+   "text": "FBI が注意喚起",
+   "url": "https://www.fbi.gov/file-repository/cyber-alerts/north-korean-kimsuky-actors-leverage-malicious-qr.pdf"
+  },
+  {
+   "group": "G0032",
+   "date": "2026-10",
+   "text": "FBI などが Binance からの窃取を北朝鮮によるものと発表（報道）",
+   "url": "https://betanews.com/article/binance-hack-north-korea-fbi-wallets/"
+  },
+  {
+   "group": "G1048",
+   "date": "2025-07",
+   "text": "シンガポール政府が、重要インフラへの攻撃を公表",
+   "url": "https://www.csa.gov.sg/news-events/speeches/opening-speech-by-mr-k-shanmugam--coordinating-minister-for-national-security-and-minister-for-home-affairs--at-csa-10th-anniversary-dinner/"
+  },
+  {
+   "group": "G1048",
+   "date": "2026-02",
+   "text": "シンガポール政府が、大手通信4社すべてが標的だったと公表",
+   "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/"
+  },
+  {
+   "group": "G0122",
+   "date": "2026-08",
+   "text": "米司法省が、関係者とされる17人の起訴を公表（報道）",
+   "url": "https://www.cybersecuritydive.com/news/doj-charges-17-iran-hacking-campaign-us-university/828212/"
+  },
+  {
+   "group": "G0127",
+   "date": "2026-03",
+   "text": "米国で、共同運営者に禁錮2年の判決（報道）",
+   "url": "https://aviatrix.ai/threat-research-center/ta551-2026-ransomware-botnet-manager-sentenced/"
+  },
+  {
+   "group": "X-Flax-Typhoon",
+   "date": "2025-01",
+   "text": "米財務省が、支援した中国企業 ITG に制裁",
+   "url": "https://home.treasury.gov/news/press-releases/jy2769"
+  },
+  {
+   "group": "X-Flax-Typhoon",
+   "date": "2026-10",
+   "text": "日本を含む7か国が、ITG の支援する活動に共同で注意喚起",
+   "url": "https://www.npa.go.jp/bureau/cyber/koho/caution.html"
+  }
+ ]
+}
