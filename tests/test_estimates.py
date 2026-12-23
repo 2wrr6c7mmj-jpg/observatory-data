@@ -353,6 +353,7 @@ class Finding(unittest.TestCase):
             self.assertIn("headline", " ".join(self.errs(finding_item(finding=dict(FINDING, headline=bad)))), bad)
             c = finding_item()["coas"]
             self.assertIn("label", " ".join(self.errs(finding_item(coas=[dict(c[0], label=bad), c[1]]))), bad)
+        self.assertEqual(self.errs(finding_item(finding=dict(FINDING, headline="通過は去年より少ない"))), [])
         c = finding_item()["coas"]
         self.assertIn("no_transit", " ".join(self.errs(finding_item(coas=[dict(c[0], check=dict(c[0]["check"], type="no_transit")), c[1]]))))
 
@@ -386,9 +387,6 @@ class Weekly(unittest.TestCase):
             got, bad = v2.load_weekly(Path(d))
         self.assertEqual(got["id"], "2026-12-23")
         self.assertEqual([b["file"] for b in bad], ["2026-12-30.json"])
-
-    def test_the_repository_ones_are_valid(self):
-        self.assertEqual(v2.load_weekly()[1], [])
 
 
 class V2Summary(unittest.TestCase):

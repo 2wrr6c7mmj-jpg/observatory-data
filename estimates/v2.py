@@ -30,7 +30,7 @@ from pathlib import Path
 V2_FROM = "2026-12-17"   # created (JST date) from which the first shape is refused
 FINDING_FROM = "2026-12-23"   # created (JST date) from which an item needs a finding
 FINDING_FIELDS = ("headline", "changed", "how", "means")
-ABSENCE_RX = re.compile(r"(ない|なし|無し|ません|ず)[。．\s]*$")   # a sentence that ends in nothing happening
+ABSENCE_RX = re.compile(r"((?<!少)ない|なし|無し|ません|ず)[。．\s]*$")   # a sentence that ends in nothing happening
 WEEKLY = Path(__file__).resolve().parent / "weekly"
 WEEKLY_FIELDS = ("id", "created", "data_cutoff", "headline", "points", "watch")
 BANDS = ((0.01, 0.05, "ほぼあり得ない"), (0.05, 0.20, "可能性は非常に低い"), (0.20, 0.45, "可能性は低い"),
