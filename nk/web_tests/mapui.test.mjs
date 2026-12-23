@@ -41,3 +41,11 @@ test('スマホ：1 本指はページを送り、2 本指で地図を動かす�
   assert.match(css.slice(i), /\.stage canvas \{ touch-action: pan-y; \}/);
   assert.match(css.slice(i), /\.quick select \{[^}]*font-size: 16px/);
 });
+
+test('ミサイルの画面：1 列になる幅は、画面と見た目で同じにする。射程の無いミサイルも一覧に載せる', () => {
+  const css = read('css/nk.css'), app = read('js/app.mjs');
+  const w = app.match(/const ONECOL = matchMedia\('\(max-width: (\d+)px\)'\)/)[1];
+  const i = css.indexOf(`@media (max-width: ${w}px)`), block = css.slice(i, css.indexOf('@media', i + 10));
+  assert.ok(i > 0 && block.includes('.v-specs { grid-template-columns: minmax(0, 1fr); }') && block.includes('.s-pick'));
+  assert.ok(app.includes('const rest = all.filter((x) => !rows.some((r) => r.x === x));') && app.includes('<ol class="ranges rest">'));
+});

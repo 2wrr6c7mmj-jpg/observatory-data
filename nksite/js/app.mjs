@@ -36,7 +36,7 @@ const $ = (id) => document.getElementById(id);
 const nf = (n) => (n == null ? '—' : Math.round(n).toLocaleString('ja-JP'));
 const pad = (n) => String(n).padStart(2, '0');
 
-const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), signs: null, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null, step: null, listN: 20, back: false, fKey: '', more: false };
+const S = { L: [], E: [], stats: null, status: null, specs: null, sites: {}, places: placeIndex(null), signs: null, geo: null, f: { ...EMPTY_FILTER }, sel: null, view: 'map', specKey: null, specOpen: false, specTap: null, jumpAt: -1e9, step: null, listN: 20, back: false, fKey: '', more: false };
 const TODAY = todayJst();
 let map;
 
@@ -73,6 +73,7 @@ async function main() {
   S.sel = S.L[S.L.length - 1];
   $('loading').hidden = true;
   window.addEventListener('hashchange', route);
+  document.addEventListener('click', (e) => { if (e.target.closest?.('a[href^="#"], [data-site], #s-onmap')) S.jumpAt = performance.now(); }, true);
   route();
 }
 
@@ -117,8 +118,9 @@ function route() {
   const r = parseHash(location.hash);
   if (r.redirect) history.replaceState(null, '', r.redirect);
   if (r.launch) { const l = S.byId[r.launch]; if (l) { S.sel = l; ensureVisible(l); } }
-  if (r.spec && S.missiles[r.spec]) S.specKey = r.spec;
-  const view = r.view;
+  if (r.view === 'specs') S.specOpen = !!S.missiles[r.spec];
+  if (S.specOpen && r.view === 'specs') S.specKey = r.spec;
+  const view = r.view, moved = view !== S.view;
   S.view = view;
   if (view !== 'map') S.back = false;
   for (const n of ['map', 'trends', 'specs']) $('v-' + n).hidden = n !== view;
@@ -126,6 +128,10 @@ function route() {
   if (view === 'map') renderMap();
   if (view === 'trends') renderTrends();
   if (view === 'specs') renderSpecs();
+  // 画面の中のリンクやボタンで別の画面へ移ったら上から見せる（「戻る」では、ブラウザが戻した位置のままにする。
+  // ミサイルを名指しで開いた時は、renderSpecs がその行を出す）
+  const jumped = performance.now() - S.jumpAt < 1000; S.jumpAt = -1e9;
+  if (moved && jumped && !(view === 'specs' && S.specOpen && ONECOL.matches)) window.scrollTo(0, 0);
 }
 
 // 直接開いた発が絞り込みで隠れていれば、絞り込みを戻す
@@ -134,6 +140,7 @@ function ensureVisible(l) {
 }
 
 const PHONE = matchMedia('(max-width: 760px)');
+const ONECOL = matchMedia('(max-width: 1180px)');   // ミサイルの画面が 1 列になる幅（nk.css と合わせる）
 const LIST_STEP = 20;   // スマホの一覧で、一度に足す回の数
 function select(l, fromMap) {
   // スマホの一覧で選んだ時は、押した行が指の下から動かないようにする
@@ -231,6 +238,7 @@ function setupMapButtons() {
   $('m-legend').onclick = () => { const o = $('legend').classList.toggle('open'); $('m-legend').setAttribute('aria-expanded', String(o)); $('m-legend').textContent = o ? '閉じる' : '凡例'; };
   $('more-list').onclick = () => { S.listN += LIST_STEP; renderMap(); };
   PHONE.addEventListener('change', () => renderMap());
+  ONECOL.addEventListener('change', () => { if (S.view === 'specs') renderSpecs(); });
   // スマホで 1 本指でなぞった時（ページが動く）に、地図の動かし方を知らせる
   let t = 0;
   $('map').addEventListener('onefinger', () => { $('hint2').hidden = false; clearTimeout(t); t = setTimeout(() => { $('hint2').hidden = true; }, 1500); });
@@ -660,7 +668,7 @@ function creditHtml(im) {
 }
 const orUnknown = (t) => (t === '—' ? '不明' : t);
 function renderSpecs() {
-  const el = $('v-specs');
+  const el = $('v-specs'), one = ONECOL.matches, opened = !one || S.specOpen;
   const all = S.specs.missiles;
   if (!S.specKey) S.specKey = S.sel?.missile?.key || 'hwasong-11a';
   const m = S.missiles[S.specKey] || all[0];
@@ -668,11 +676,15 @@ function renderSpecs() {
     .map((x) => ({ x, a: lo(x.range_km), b: hi(x.range_km), n: launchCount(x.key) }))
     .sort((p, q) => (p.b ?? p.a) - (q.b ?? q.a) || (p.a ?? p.b) - (q.a ?? q.b));
   const pct = (km) => (rangePos(km) * 100).toFixed(2) + '%';
+  const rowLink = (x) => `<a href="#specs=${esc(x.key)}" data-spec="${esc(x.key)}" ${one ? `aria-expanded="${opened && x.key === m.key}"` : `aria-current="${x.key === m.key}"`}>`;
+  // 射程を比べられないもの：衛星を打ち上げるロケットと、射程の資料がないミサイル
+  const rest = all.filter((x) => !rows.some((r) => r.x === x));
+  const restRows = rest.map((x) => { const n = launchCount(x.key); return `<li>${rowLink(x)}<span class="nm">${esc(x.name_ja)}<small>${esc(CLASS_FULL[x.class] || '種類不明')}${n ? `・${n} 発` : ''}</small></span></a></li>`; }).join('');
   const ticks = [100, 300, 1000, 3000, 10000];
   const rangeRows = rows.map((r) => {
     const a = r.a ?? r.b, b = r.b ?? r.a;
     const open = r.b == null ? `<span class="open" style="left:${pct(a)};width:8%"></span>` : '';
-    return `<li><a href="#specs=${esc(r.x.key)}" aria-current="${r.x.key === m.key}"><span class="nm">${esc(r.x.name_ja.replace(/（.*?）/g, ''))}</span>
+    return `<li>${rowLink(r.x)}<span class="nm">${esc(shortName(r.x.key))}<small>${fmtRange(r.x.range_km, ' km')}${r.n ? `・${r.n} 発` : ''}</small></span>
       <span class="tr"><span class="base" style="width:${pct(a)}"></span><span class="band" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)})"></span>${open}
       <span class="cnt" style="${rangePos(b) > 0.62 ? `right:calc(100% - ${pct(a)} + 6px)` : `left:calc(${pct(b)} + ${r.b == null ? '9%' : '6px'})`}">${fmtRange(r.x.range_km)}${r.n ? ` · ${r.n} 発` : ''}</span></span></a></li>`;
   }).join('');
@@ -683,13 +695,17 @@ function renderSpecs() {
   const flown = m.range_flown_km != null ? `<span class="num">${nf(m.range_flown_km)} km</span>` : '<span class="muted">不明</span>';
   const credits = [...imgs, ...lnch.flatMap((x) => x.images || [])];
   const srcs = (m.sources || []).map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.org)}</a> <span>${esc((s.field || []).map(fieldName).join('・'))}</span></li>`).join('');
+  const axis = ticks.map((t) => `<span style="left:${pct(t)}">${t.toLocaleString('ja-JP')}</span>`).join('');
   el.innerHTML = tight(`
   <section class="sec pk">
     <div class="sh-row"><span class="sh">射程の比較</span><span class="muted" style="font-size:11px">帯の幅は、資料による数字の違い。薄い線は、上限が分からないもの。目盛りは、右へ行くほど同じ幅が長い距離を表す</span></div>
+    ${one ? `<p class="lead">ミサイルの名前を押すと、説明が開く。</p><div class="axis top-ax" aria-hidden="true"><b>射程 km</b>${axis}</div>` : ''}
     <div class="rwrap"><div class="grid-lines">${ticks.map((t) => `<i style="left:${pct(t)}"></i>`).join('')}</div>
     <ol class="ranges">${rangeRows}</ol></div>
-    <div class="axis">${ticks.map((t) => `<span style="left:${pct(t)}">${t.toLocaleString('ja-JP')}</span>`).join('')}</div>
-    <p class="note" style="text-align:right">射程 km</p>
+    <div class="axis bottom">${axis}</div>
+    <p class="note unit" style="text-align:right">射程 km</p>
+    <h3>射程を比べられないもの</h3><p class="note">衛星を打ち上げるロケットと、射程の数字が大きく分かれるか資料がないミサイル。</p>
+    <ol class="ranges rest">${restRows}</ol>
   </section>
   <div class="s-main">
     <div class="s-pick"><label>ミサイルを選ぶ<select id="s-pick">${all.map((x) => `<option value="${esc(x.key)}"${x.key === m.key ? ' selected' : ''}>${esc(x.name_ja)}</option>`).join('')}</select></label></div>
@@ -700,6 +716,7 @@ function renderSpecs() {
       <div class="chips">${chips.map((c) => `<span>${esc(c)}</span>`).join('')}${m.status ? `<span class="c">${esc(m.status === '配備' ? '配備済み' : m.status)}</span>` : ''}</div>
     </div>
     ${imgs.length ? `<div class="figs">${figHtml(imgs)}</div>` : ''}
+    <section class="sec"><div class="sh">このミサイルについて</div><p class="split">${esc(m.notes || '説明はない。')}</p></section>
     <section class="sec spec"><div class="sh">性能</div>
       <dl>
         <dt>射程</dt><dd class="num">${orUnknown(fmtRange(m.range_km, ' km'))}</dd>
@@ -712,14 +729,36 @@ function renderSpecs() {
         <dt>弾頭</dt><dd>${esc(m.warhead || '不明')}</dd>
         <dt>これまでの発射</dt><dd class="wide"><span class="num" style="color:#fff">${n}</span> 発 ${n ? `<a href="#map" id="s-onmap">地図で見る</a>` : ''}</dd>
       </dl></section>
-    ${lnch.length ? `<section class="sec"><div class="sh">発射に使う車両や設備</div><div class="launchers">${lnch.map((x) => `<div class="lc"><span class="k">${esc(KIND_JA[x.kind] || x.kind || '')}${x.axles ? ` ／ ${x.axles} 軸` : ''}</span>${esc(x.name_ja)}${x.notes ? `<span class="muted" style="font-size:12px">${esc(x.notes)}</span>` : ''}${(x.images || []).length ? `<div class="figs">${figHtml(x.images)}</div>` : ''}</div>`).join('')}</div></section>` : ''}
-    <section class="sec"><div class="sh">このミサイルについて</div><p class="split">${esc(m.notes || '説明はない。')}</p>
+    ${lnch.length ? `<section class="sec"><details class="lbox"${one ? '' : ' open'}><summary class="sh">発射に使う車両や設備（${lnch.length}）</summary><div class="launchers">${lnch.map((x) => `<div class="lc"><span class="k">${esc(KIND_JA[x.kind] || x.kind || '')}${x.axles ? ` ／ ${x.axles} 軸` : ''}</span>${esc(x.name_ja)}${x.notes ? `<span class="muted" style="font-size:12px">${esc(x.notes)}</span>` : ''}${(x.images || []).length ? `<div class="figs">${figHtml(x.images)}</div>` : ''}</div>`).join('')}</div></details></section>` : ''}
+    <section class="sec">
       <details class="srcbox"><summary>出典</summary>
         <div class="fl">性能</div><ul class="srcs">${srcs || '<li>—</li>'}</ul>
         ${credits.length ? `<div class="fl">画像（作者とライセンス）</div><ul class="srcs">${credits.map(creditHtml).join('')}</ul>` : ''}
       </details>
     </section>
+    ${one ? '<button type="button" class="s-close" id="s-close">閉じる ↑</button>' : ''}
   </div>`);
+  const main = el.querySelector('.s-main'), row = [...el.querySelectorAll('a[data-spec]')].find((a) => a.dataset.spec === m.key);
+  if (one) {
+    // 1 列の幅では、押した行のすぐ下に説明を開く。もう一度押すと閉じる
+    if (opened && row) row.after(main); else main.remove();
+    el.querySelectorAll('a[data-spec]').forEach((a) => {
+      a.onclick = (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // 別のタブで開く
+        const k = a.dataset.spec;
+        S.specTap = { k, top: a.getBoundingClientRect().top };
+        if (S.specOpen && k === S.specKey) { e.preventDefault(); S.specOpen = false; history.replaceState(null, '', '#specs'); renderSpecs(); }
+      };
+    });
+    // 押した行は指の下から動かさない。ほかの画面から名指しで開いた時は、その行まで送る
+    const at = [...el.querySelectorAll('a[data-spec]')].find((a) => a.dataset.spec === (S.specTap?.k ?? (opened ? m.key : null)));
+    if (at && S.specTap) { window.scrollBy(0, at.getBoundingClientRect().top - S.specTap.top); at.focus({ preventScroll: true }); }
+    else if (at) at.scrollIntoView({ block: 'start' });
+    S.specTap = null;
+    if (!opened) return;
+    // 下まで読んでから閉じた時は、その行へ戻す
+    $('s-close').onclick = () => { S.specOpen = false; history.replaceState(null, '', '#specs'); renderSpecs(); const a = [...el.querySelectorAll('a[data-spec]')].find((x) => x.dataset.spec === m.key); a?.scrollIntoView({ block: 'center' }); a?.focus({ preventScroll: true }); };
+  }
   $('s-pick').onchange = (e) => { location.hash = '#specs=' + e.target.value; };
   if ($('s-onmap')) $('s-onmap').onclick = (e) => { e.preventDefault(); S.f = { ...EMPTY_FILTER, est: S.f.est, missile: m.key }; syncFilterInputs(); const last = S.L.filter((l) => l.missile?.key === m.key).pop(); if (last) S.sel = last; location.hash = last ? '#launch=' + last.id : '#map'; };
 }
