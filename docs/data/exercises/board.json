@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-23T11:28:03Z",
+ "generated_utc": "2026-12-23T12:48:07Z",
  "today": "2026-12-23",
  "days": 31,
  "counts": {
   "event": 0,
-  "notice": 8,
+  "notice": 7,
   "forecast": 0
  },
  "rules": {
@@ -431,127 +431,6 @@
    ]
   },
   {
-   "id": "notice:maritime:HN282/2026",
-   "kind": "notice",
-   "name": "射撃（洋浦海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-23",
-   "end": "2026-12-26",
-   "lat": 19.92,
-   "lon": 108.72,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:HN282/2026",
-     "id": "HN282/2026",
-     "issuer": "洋浦海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-23T04:00:00Z",
-     "end_utc": "2026-12-23T10:00:00Z",
-     "polygons": [
-      [
-       [
-        19.8333,
-        108.9
-       ],
-       [
-        20,
-        108.9
-       ],
-       [
-        20,
-        108.55
-       ],
-       [
-        19.8333,
-        108.55
-       ]
-      ]
-     ],
-     "text": "HN282/26 BEIBU BAY FIRING EXERCISES IN AREA BOUNDED BY THE LINES JOINING 19-50N 108-54E,20-00N 108-54E,20-00N 108-33E,19-50N 108-33E；FROM 230400 UTC TO 231000 UTC DEC 2026. ENTERING PROHIBITED.HAINAN MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/800c1550b55311ad.html",
-     "location": null
-    },
-    {
-     "key": "maritime:琼航警290/2026",
-     "id": "琼航警290/2026",
-     "issuer": "洋浦海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-23T04:00:00Z",
-     "end_utc": "2026-12-23T10:00:00Z",
-     "polygons": [
-      [
-       [
-        19.8333,
-        108.9
-       ],
-       [
-        20,
-        108.9
-       ],
-       [
-        20,
-        108.55
-       ],
-       [
-        19.8333,
-        108.55
-       ]
-      ]
-     ],
-     "text": "琼航警290/26，北部湾，2026年12月23日1200-1800时，将在19-50N 108-54E,20-00N 108-54E,20-00N 108-33E,19-50N 108-33E诸点连线水域范围内进行实弹射击训练。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8cff1b8ac67a4256aef2259b8d59bbcb.html",
-     "location": null
-    },
-    {
-     "key": "maritime:HN240/2026",
-     "id": "HN240/2026",
-     "issuer": "洋浦海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-24T02:00:00Z",
-     "end_utc": "2026-12-26T05:00:00Z",
-     "periods": [
-      [
-       "2026-12-24T02:00:00Z",
-       "2026-12-24T10:00:00Z"
-      ],
-      [
-       "2026-12-26T00:00:00Z",
-       "2026-12-26T05:00:00Z"
-      ]
-     ],
-     "polygons": [
-      [
-       [
-        19.8333,
-        108.9
-       ],
-       [
-        20,
-        108.9
-       ],
-       [
-        20,
-        108.55
-       ],
-       [
-        19.8333,
-        108.55
-       ]
-      ]
-     ],
-     "text": "HN240/26 BEIBU BAY GUNFIRING IN AREA BOUNDED BY THE LINES JOINING 19-50N 108-54E、20-00N 108-54E、20-00N 108-33E AND 19-50N 108-33E FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC. ENTERING PROHIBITED.HAINAN MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/5e04dad98e406941.html",
-     "location": null
-    }
-   ]
-  },
-  {
    "id": "notice:maritime:浙航警1153/2026",
    "kind": "notice",
    "name": "演習（舟山海事局）",
@@ -695,6 +574,127 @@
    ]
   },
   {
+   "id": "notice:maritime:HN240/2026",
+   "kind": "notice",
+   "name": "射撃（洋浦海事局）",
+   "countries": [
+    "中国"
+   ],
+   "start": "2026-12-24",
+   "end": "2026-12-30",
+   "lat": 20.23,
+   "lon": 109.1,
+   "region": null,
+   "notices": [
+    {
+     "key": "maritime:HN240/2026",
+     "id": "HN240/2026",
+     "issuer": "洋浦海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-24T02:00:00Z",
+     "end_utc": "2026-12-26T05:00:00Z",
+     "periods": [
+      [
+       "2026-12-24T02:00:00Z",
+       "2026-12-24T10:00:00Z"
+      ],
+      [
+       "2026-12-26T00:00:00Z",
+       "2026-12-26T05:00:00Z"
+      ]
+     ],
+     "polygons": [
+      [
+       [
+        19.8333,
+        108.9
+       ],
+       [
+        20,
+        108.9
+       ],
+       [
+        20,
+        108.55
+       ],
+       [
+        19.8333,
+        108.55
+       ]
+      ]
+     ],
+     "text": "HN240/26 BEIBU BAY GUNFIRING IN AREA BOUNDED BY THE LINES JOINING 19-50N 108-54E、20-00N 108-54E、20-00N 108-33E AND 19-50N 108-33E FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC. ENTERING PROHIBITED.HAINAN MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/5e04dad98e406941.html",
+     "location": null
+    },
+    {
+     "key": "maritime:HN278/2026",
+     "id": "HN278/2026",
+     "issuer": "洋浦海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-27T22:00:00Z",
+     "end_utc": "2026-12-30T08:00:00Z",
+     "polygons": [
+      [
+       [
+        20.4333,
+        109.25
+       ],
+       [
+        20.4333,
+        109.3333
+       ],
+       [
+        20.35,
+        109.3333
+       ],
+       [
+        20.35,
+        109.25
+       ]
+      ]
+     ],
+     "text": "HN278/26 BEIBU BAY GUN FIRING IN AREA BOUNDED BY THE LINES JOINING 20-26.00N 109-15.00E、20-26.00N 109-20.00E、20-21.00N 109-20.00E AND 20-21.00N 109-15.00E FROM 272200 UTC TO 300800 UTC DEC. ENTERING PROHIBITED.HAINAN MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/f36b9a038f2c8909.html",
+     "location": null
+    },
+    {
+     "key": "maritime:琼航警286/2026",
+     "id": "琼航警286/2026",
+     "issuer": "洋浦海事局",
+     "country": "CN",
+     "category": "firing",
+     "start_utc": "2026-12-27T22:00:00Z",
+     "end_utc": "2026-12-30T08:00:00Z",
+     "polygons": [
+      [
+       [
+        20.4333,
+        109.25
+       ],
+       [
+        20.4333,
+        109.3333
+       ],
+       [
+        20.35,
+        109.3333
+       ],
+       [
+        20.35,
+        109.25
+       ]
+      ]
+     ],
+     "text": "琼航警286/26，北部湾，12月28日0600时至30日1600时将在20-26.00N 109-15.00E、20-26.00N 109-20.00E、20-21.00N 109-20.00E及20-21.00N 109-15.00E诸点连线水域范围内进行实弹射击训练。禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1ad640cdb07e478ea9db29ac490a198d.html",
+     "location": null
+    }
+   ]
+  },
+  {
    "id": "notice:maritime:SD1024/2026",
    "kind": "notice",
    "name": "射撃（董家口海事局）",
@@ -789,85 +789,6 @@
      ],
      "text": "鲁航警1119/26，黄海，12月24日1200时至1700时，12月25日0830时至1330时，在35-16N 120-09E;35-30N 120-09E;35-30N 120-34E;35-16N 120-34E四点连线范围内进行实弹射击。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c4366177731242e9a74c3dd6dbe7d06f.html",
-     "location": null
-    }
-   ]
-  },
-  {
-   "id": "notice:maritime:HN278/2026",
-   "kind": "notice",
-   "name": "射撃（洋浦海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-27",
-   "end": "2026-12-30",
-   "lat": 20.39,
-   "lon": 109.29,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:HN278/2026",
-     "id": "HN278/2026",
-     "issuer": "洋浦海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-27T22:00:00Z",
-     "end_utc": "2026-12-30T08:00:00Z",
-     "polygons": [
-      [
-       [
-        20.4333,
-        109.25
-       ],
-       [
-        20.4333,
-        109.3333
-       ],
-       [
-        20.35,
-        109.3333
-       ],
-       [
-        20.35,
-        109.25
-       ]
-      ]
-     ],
-     "text": "HN278/26 BEIBU BAY GUN FIRING IN AREA BOUNDED BY THE LINES JOINING 20-26.00N 109-15.00E、20-26.00N 109-20.00E、20-21.00N 109-20.00E AND 20-21.00N 109-15.00E FROM 272200 UTC TO 300800 UTC DEC. ENTERING PROHIBITED.HAINAN MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/f36b9a038f2c8909.html",
-     "location": null
-    },
-    {
-     "key": "maritime:琼航警286/2026",
-     "id": "琼航警286/2026",
-     "issuer": "洋浦海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-27T22:00:00Z",
-     "end_utc": "2026-12-30T08:00:00Z",
-     "polygons": [
-      [
-       [
-        20.4333,
-        109.25
-       ],
-       [
-        20.4333,
-        109.3333
-       ],
-       [
-        20.35,
-        109.3333
-       ],
-       [
-        20.35,
-        109.25
-       ]
-      ]
-     ],
-     "text": "琼航警286/26，北部湾，12月28日0600时至30日1600时将在20-26.00N 109-15.00E、20-26.00N 109-20.00E、20-21.00N 109-20.00E及20-21.00N 109-15.00E诸点连线水域范围内进行实弹射击训练。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1ad640cdb07e478ea9db29ac490a198d.html",
      "location": null
     }
    ]
