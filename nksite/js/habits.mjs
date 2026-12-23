@@ -232,7 +232,7 @@ export function trendsData(L, E, f, today = todayJst(), missiles = {}) {
     cnsShots: shotsPerEvent(EV.filter((e) => e.cns_shots != null).map((e) => ({ shots: e.cns_shots }))),
     shotsBoth: salvoCompare(ES),
     big: bigSalvos(ES, L),
-    follow: followUps(EV, 3),
+    follow: followUps(EV, 7),
     sun: {
       offs, parts: daypartCounts(offs), bins: sunriseBins(offs, (o) => o.date >= nowFrom),
       // skipped：1 発目に時刻が無い・時刻が推定・発射地の座標が無い回。noRows：発の記録が 1 つも無い回

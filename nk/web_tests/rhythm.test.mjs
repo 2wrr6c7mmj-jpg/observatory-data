@@ -38,7 +38,7 @@ test('1 発目は、渡した発のうち回ごとに seq が最小の発', () =
 
 test('日の出からの差の棒：17 行、今の分を分けて数える', () => {
   assert.equal(BIN_LABELS.length, 17);
-  assert.deepEqual([BIN_LABELS[0], BIN_LABELS[4], BIN_LABELS[16]], ['−3h より前', '日の出', '+12h より後']);
+  assert.deepEqual([BIN_LABELS[0], BIN_LABELS[4], BIN_LABELS[16]], ['3時間より前', '日の出', '12時間より後']);
   const offs = offsets([L({ time_jst: P('08:10') }), L({ time_jst: P('07:30') }), L({ time_jst: P('16:00'), date: '2020-12-22' }), L({ time_jst: P('02:00') }), L({ time_jst: P('21:30') })]);
   const b = sunriseBins(offs, (o) => o.date >= '2024-12-22');
   assert.deepEqual(b.map((r) => r.n).filter(Boolean).length, 5);
@@ -89,8 +89,8 @@ test('線引きの端：朝と芯は端を含み、夜は日の出の 30 分前�
 test('棒の行の端：60 分刻みで、行は差の始まりを含む', () => {
   const b = sunriseBins([-181, -180, -121, -1, 0, 59, 60, 719, 720].map((fromRise) => ({ fromRise })));
   assert.deepEqual(b.map((r) => r.n), [1, 2, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]);
-  assert.deepEqual(b.map((r) => r.label).slice(0, 7), ['−3h より前', '−3h', '−2h', '−1h', '日の出', '+1h', '+2h']);
-  assert.equal(b[15].label, '+11h');
+  assert.deepEqual(b.map((r) => r.label).slice(0, 7), ['3時間より前', '3時間前', '2時間前', '1時間前', '日の出', '1時間後', '2時間後']);
+  assert.equal(b[15].label, '11時間後');
 });
 
 test('1 発目の並び：同じ日は回の id の順', () => {

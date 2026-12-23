@@ -10,7 +10,7 @@ export const DAYPART_LABEL = { morning: '朝', day: '昼', night: '夜' };
 const BEFORE_RISE = 30, MORNING_END = 180, CORE_END = 60, AFTER_SET = 30;
 
 // 日の出からの差の棒の行（60 分刻み、札は行の始まり）
-export const BIN_LABELS = ['−3h より前', '−3h', '−2h', '−1h', '日の出', ...Array.from({ length: 11 }, (_, i) => `+${i + 1}h`), '+12h より後'];
+export const BIN_LABELS = ['3時間より前', '3時間前', '2時間前', '1時間前', '日の出', ...Array.from({ length: 11 }, (_, i) => `${i + 1}時間後`), '12時間より後'];
 
 const minutes = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
 
