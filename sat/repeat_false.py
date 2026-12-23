@@ -226,6 +226,8 @@ def build(out: Path, sites: list[dict], res: dict, now: datetime | None = None) 
 
 
 def write(out: Path, sites: list[dict], res: dict, now: datetime | None = None) -> dict:
+    if not any(v["rows"] for t in (res, res["other_truth"]) for sid, v in t["sites"].items() if sid not in EXCLUDED_SITES):
+        return {"sections": {}}     # no site of the rule in this run (Zhanjiang alone): nothing is written
     doc, log = build(out, sites, res, now)
     atomic.write_csv(out / LOG_FILE, log, list(LOG_COLUMNS))
     atomic.write_text(out / JSON_FILE, json.dumps(doc, ensure_ascii=False, indent=1) + "\n")

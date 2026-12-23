@@ -152,6 +152,12 @@ class StoredTest(unittest.TestCase):
         for t in ("s1", "s2"):
             self.assertLessEqual(self.doc["past"][t]["rf"]["fp"], self.doc["past"][t]["current"]["fp"])
 
+    def test_zhanjiang_alone_writes_nothing(self):
+        zjg = [s for s in self.sites if s["id"] == "ZJG"]
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(rf.write(Path(d), zjg, ep.evaluate(ep.OUT, zjg, NOW), NOW), {"sections": {}})
+            self.assertEqual(list(Path(d).iterdir()), [])
+
     def test_files_and_failure(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
