@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1797971495913,
+ "createdAt": 1797996403521,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,161 +14,27 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 100.53,
-  "bytes": 804672
+  "seconds": 87.96,
+  "bytes": 704064
  },
  "counts": {
-  "records": 896,
+  "records": 866,
   "sources": 76,
-  "clusters": 703,
-  "multiSource": 52
+  "clusters": 694,
+  "multiSource": 47
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 95.6,
+  "start": 83.03,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 17.13,
-   "category": "military",
-   "label": "軍事 · 台湾周辺",
-   "country": "TW",
-   "countries": [
-    "TW",
-    "CN"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "aircraft"
-   },
-   "headline": "中国軍機11機が中間線越え",
-   "lines": [
-    {
-     "start": 2.92,
-     "sub": "",
-     "text": "台湾国防部は、中国軍機14機が台湾の周辺に出て、うち11機が中間線を越えたと発表しました。"
-    },
-    {
-     "start": 10.37,
-     "sub": "",
-     "text": "国防部によると、軍機は中国の艦艇と合わせて戦備警戒の巡航を行い、台湾軍が監視しました。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 1,
-    "names": [
-     "中央広播電台",
-     "中央通訊社"
-    ],
-    "items": [
-     {
-      "source": "rti",
-      "title": "[政治] 11架次共機越中線配合共艦擾台 國軍嚴密監控應處",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1059025"
-     },
-     {
-      "source": "cna",
-      "title": "11架次共機越中線配合共艦擾台 國軍嚴密監控應處",
-      "url": "https://www.cna.com.tw/news/aipl/202612220193.aspx"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 1,
-    "families": [
-     "cna-tw",
-     "rti"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": [
-     {
-      "class": "aircraft",
-      "values": {
-       "11": [
-        "cna-tw",
-        "rti"
-       ],
-       "14": [
-        "cna-tw",
-        "rti"
-       ]
-      }
-     }
-    ]
-   }
-  },
-  {
-   "start": 18.03,
-   "end": 30.68,
-   "category": "military",
-   "label": "軍事 · 中国",
-   "country": "CN",
-   "countries": [
-    "CN",
-    "TW"
-   ],
-   "place": {
-    "name": "酒泉衛星発射センター",
-    "lon": 100.29,
-    "lat": 40.96
-   },
-   "anim": {
-    "kind": "launch"
-   },
-   "headline": "中国のロケットが台湾の識別圏通過",
-   "lines": [
-    {
-     "start": 18.03,
-     "sub": "",
-     "text": "台湾国防部は、中国が甘粛省の酒泉衛星発射センターから、衛星を載せたロケットを打ち上げたと発表しました。"
-    },
-    {
-     "start": 25.43,
-     "sub": "",
-     "text": "ロケットは台湾の防空識別圏の南西部を通り、西太平洋へ向かったとしています。"
-    }
-   ],
-   "sources": {
-    "count": 2,
-    "countries": 1,
-    "names": [
-     "中央広播電台",
-     "中央通訊社"
-    ],
-    "items": [
-     {
-      "source": "rti",
-      "title": "[兩岸] 中共凌晨發射運載火箭 經台灣防空識別區",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1058899"
-     },
-     {
-      "source": "cna",
-      "title": "國防部：中共凌晨發射運載火箭 經台灣防空識別區",
-      "url": "https://www.cna.com.tw/news/aipl/202612220037.aspx"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "cna-tw",
-     "rti"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 31.58,
-   "end": 41.39,
+   "end": 17.27,
    "category": "military",
    "label": "軍事 · 台湾",
    "country": "TW",
@@ -179,17 +45,49 @@
    "anim": {
     "kind": "none"
    },
-   "headline": "台湾艦に国産の垂直発射装置",
-   "lines": [
+   "rows": [
     {
-     "start": 31.58,
-     "sub": "",
-     "text": "台湾海軍は、国産の垂直発射装置をフリゲートに初めて搭載しました。"
+     "k": "艦",
+     "v": "フリゲート PFG-1208",
+     "at": 3.63
     },
     {
-     "start": 36.62,
+     "k": "装備",
+     "v": "国産の垂直発射装置",
+     "at": 4.62
+    },
+    {
+     "k": "状況",
+     "v": "台湾の艦で初めて",
+     "at": 6.04
+    },
+    {
+     "k": "発射セル",
+     "v": "8セル",
+     "at": 8.28
+    },
+    {
+     "k": "役割",
+     "v": "艦隊の防空の強化",
+     "at": 15.48
+    }
+   ],
+   "headline": "台湾のフリゲートに国産の垂直発射装置",
+   "lines": [
+    {
+     "start": 2.92,
      "sub": "",
-     "text": "改修の後、軍のカレンダーの写真で、搭載した姿が公開されました。"
+     "text": "台湾海軍のフリゲートに、国産の垂直発射装置が初めて載りました。"
+    },
+    {
+     "start": 7.62,
+     "sub": "",
+     "text": "載ったのは8セルで、今年の改修で取り付けられました。"
+    },
+    {
+     "start": 11.35,
+     "sub": "",
+     "text": "アメリカの専門メディアは、台湾海軍にとって数十年で最も重要な防空の強化だと伝えました。"
     }
    ],
    "sources": {
@@ -207,7 +105,7 @@
     ]
    },
    "debug": {
-    "rank": 3,
+    "rank": 1,
     "families": [
      "usni"
     ],
@@ -217,29 +115,57 @@
    }
   },
   {
-   "start": 42.29,
-   "end": 52.99,
+   "start": 18.17,
+   "end": 30.98,
    "category": "military",
    "label": "軍事 · 台湾",
    "country": "TW",
    "countries": [
-    "TW"
+    "TW",
+    "CN"
    ],
    "place": null,
    "anim": {
-    "kind": "alert"
+    "kind": "ship",
+    "count": 52,
+    "by": "TW",
+    "at": 20.23
    },
-   "headline": "台湾、沿岸防衛の指揮を再編",
-   "lines": [
+   "rows": [
     {
-     "start": 42.29,
-     "sub": "",
-     "text": "台湾は、高速巡視艇52隻を地域の指揮の下に置き、沿岸防衛の態勢を作り替えています。"
+     "k": "高速巡視艇",
+     "v": "52",
+     "unit": "隻",
+     "hot": true,
+     "at": 19.6
     },
     {
-     "start": 48.99,
+     "k": "指揮",
+     "v": "地域ごとの指揮の下へ",
+     "at": 20.23
+    },
+    {
+     "k": "これまで",
+     "v": "陸の監視と海の巡視を分離",
+     "at": 25.28
+    },
+    {
+     "k": "備え",
+     "v": "中国軍のグレーゾーンの行動",
+     "at": 28.99
+    }
+   ],
+   "headline": "台湾、巡視艇52隻を地域の指揮下に",
+   "lines": [
+    {
+     "start": 18.17,
      "sub": "",
-     "text": "中国人民解放軍のグレーゾーンの脅威に対処するためとしています。"
+     "text": "台湾は、高速巡視艇52隻を地域ごとの指揮の下に移し、沿岸防衛の態勢を組み替えています。"
+    },
+    {
+     "start": 25.28,
+     "sub": "",
+     "text": "陸からの監視と海の巡視を分けてきたやり方を改め、中国軍のグレーゾーンの行動に備えます。"
     }
    ],
    "sources": {
@@ -257,7 +183,7 @@
     ]
    },
    "debug": {
-    "rank": 4,
+    "rank": 2,
     "families": [
      "scmp"
     ],
@@ -267,8 +193,105 @@
    }
   },
   {
-   "start": 53.89,
-   "end": 65.59,
+   "start": 31.88,
+   "end": 45.45,
+   "category": "diplomacy",
+   "label": "外交 · 北朝鮮",
+   "country": "KP",
+   "countries": [
+    "KP",
+    "JP"
+   ],
+   "place": {
+    "name": "平壌",
+    "lon": 125.75,
+    "lat": 39.02
+   },
+   "anim": {
+    "kind": "alert",
+    "at": 34.17
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "北朝鮮外務省",
+     "at": 31.88
+    },
+    {
+     "k": "標的",
+     "v": "日本列島の全体",
+     "at": 33.1
+    },
+    {
+     "k": "反発の理由",
+     "v": "日本の安保3文書の改定",
+     "at": 37.95
+    },
+    {
+     "k": "打撃目標",
+     "v": "長距離の攻撃兵器を置く地域",
+     "at": 40.95
+    }
+   ],
+   "headline": "北朝鮮、日本列島全体が標的と警告",
+   "lines": [
+    {
+     "start": 31.88,
+     "sub": "",
+     "text": "北朝鮮外務省は、日本列島全体が攻撃の目標になると警告しました。"
+    },
+    {
+     "start": 36.92,
+     "sub": "",
+     "text": "日本が安全保障の3つの文書を改めたことに反発したものです。"
+    },
+    {
+     "start": 40.95,
+     "sub": "",
+     "text": "長距離の攻撃兵器を置く地域を、重要な打撃目標にするとも述べました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 2,
+    "names": [
+     "中央通訊社",
+     "朝日新聞 速報",
+     "時事通信"
+    ],
+    "items": [
+     {
+      "source": "cna-intl",
+      "title": "北韓警告日本列島恐成打擊目標 批日擴軍魯莽",
+      "url": "https://www.cna.com.tw/news/aopl/202612230015.aspx"
+     },
+     {
+      "source": "asahi",
+      "title": "北朝鮮、日本の安保3文書を批判 「列島全体を標的に」と警告",
+      "url": "http://www.asahi.com/articles/ASVDQ7JMYVDQUHBI00FM.html?ref=rss"
+     },
+     {
+      "source": "jiji",
+      "title": "「日本全体が標的に」 北朝鮮外務省、安保３文書改定を非難",
+      "url": "https://www.jiji.com/jc/article?k=2026122300249&g=int&m=rss"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "asahi",
+     "cna-tw",
+     "jiji"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 46.35,
+   "end": 56.63,
    "category": "military",
    "label": "軍事 · 北朝鮮",
    "country": "KP",
@@ -283,146 +306,72 @@
    "anim": {
     "kind": "none"
    },
-   "headline": "金正恩氏、核戦力の拡大を表明",
-   "lines": [
+   "rows": [
     {
-     "start": 53.89,
-     "sub": "",
-     "text": "朝鮮中央通信によると、金正恩氏は労働党の会議で、核態勢を強める新たな措置を決めたと述べました。"
+     "k": "発言",
+     "v": "金正恩氏",
+     "at": 46.91
     },
     {
-     "start": 61.1,
+     "k": "内容",
+     "v": "核態勢を強める追加の措置",
+     "at": 47.75
+    },
+    {
+     "k": "場",
+     "v": "労働党の会議（4日間）",
+     "at": 52.71
+    },
+    {
+     "k": "表明",
+     "v": "核戦力のさらなる強化",
+     "at": 53.87
+    }
+   ],
+   "headline": "北朝鮮、核態勢を強める措置を決定",
+   "lines": [
+    {
+     "start": 46.35,
      "sub": "",
-     "text": "金正恩氏は、北朝鮮の核戦力をさらに拡大するとも表明しました。"
+     "text": "北朝鮮の金正恩氏は、核態勢を強める追加の措置をとったと述べました。"
+    },
+    {
+     "start": 51.26,
+     "sub": "",
+     "text": "平壌で4日間開かれた労働党の会議で、核戦力をさらに強化すると表明しました。"
     }
    ],
    "sources": {
-    "count": 7,
-    "countries": 7,
+    "count": 3,
+    "countries": 2,
     "names": [
+     "朝日新聞 速報",
      "毎日新聞 英語版",
-     "中央通訊社",
-     "ザ・ヒンドゥー 国際"
+     "スプートニク"
     ],
     "items": [
+     {
+      "source": "asahi",
+      "title": "金正恩氏「核戦力の強化堅持」、新型兵器の装備も表明 党中央委総会",
+      "url": "http://www.asahi.com/articles/ASVDP7S4SVDPUHBI008M.html?ref=rss"
+     },
      {
       "source": "mainichi",
       "title": "Kim says N. Korea has taken additional steps to intensify nuclear posture",
       "url": "https://mainichi.jp/english/articles/20261222/p2g/00m/0in/012000c"
      },
      {
-      "source": "cna-intl",
-      "title": "北韓勞動黨年終會議平壤落幕 金正恩矢言強化核武力量",
-      "url": "https://www.cna.com.tw/news/aopl/202612220047.aspx"
-     },
-     {
-      "source": "thehindu",
-      "title": "North Korean leader Kim calls for further expansion of nuclear forces in 2027",
-      "url": "https://www.thehindu.com/news/international/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027/article71843639.ece"
-     },
-     {
-      "source": "aj",
-      "title": "North Korea adopts new measures to strengthen nuclear arsenal",
-      "url": "https://www.aljazeera.com/news/2026/12/21/north-korea-adopts-new-measures-to-strengthen-nuclear-arsenal?traffic_source=rss"
-     },
-     {
-      "source": "straitstimes",
-      "title": "North Korean leader Kim Jong Un vows to bolster nuclear forces at year-end party meeting",
-      "url": "https://www.straitstimes.com/asia/east-asia/north-korean-leader-kim-jong-un-vows-to-bolster-nuclear-forces"
-     },
-     {
-      "source": "yonhap-nk",
-      "title": "(URGENT) N. Korea's Kim vows to strengthen nuclear posture in key party meeting",
-      "url": "https://en.yna.co.kr/view/AEN20261222000300315"
+      "source": "sputnik",
+      "title": "Kim Jong-un Expresses Satisfaction With State of North Korea's Nuclear Forces",
+      "url": "https://sputnikglobe.com/20261222/kim-jong-un-expresses-satisfaction-with-state-of-north-koreas-nuclear-forces-1125286100.html"
      }
     ]
    },
    "debug": {
-    "rank": 5,
+    "rank": 4,
     "families": [
-     "aj",
-     "cna-tw",
+     "asahi",
      "mainichi",
-     "ru-state",
-     "straitstimes",
-     "thehindu",
-     "yonhap"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 66.49,
-   "end": 74.52,
-   "category": "diplomacy",
-   "label": "外交 · セルビア",
-   "country": "RS",
-   "countries": [
-    "RS",
-    "RU"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "none"
-   },
-   "headline": "セルビアの爆発、死者20人に",
-   "lines": [
-    {
-     "start": 66.49,
-     "sub": "",
-     "text": "セルビアの首都の近くで起きた爆発の死者が、20人に増えました。"
-    },
-    {
-     "start": 70.56,
-     "sub": "",
-     "text": "ロシア大統領府は、ロシアの関与を「根拠がない」として否定しました。"
-    }
-   ],
-   "sources": {
-    "count": 5,
-    "countries": 5,
-    "names": [
-     "アルジャジーラ",
-     "英国公共放送 国際",
-     "モスクワ・タイムズ"
-    ],
-    "items": [
-     {
-      "source": "aj",
-      "title": "Death toll in Serbia blasts rises to 20 as Russia denies involvement",
-      "url": "https://www.aljazeera.com/news/2026/12/22/death-toll-in-serbia-blasts-rises-to-20-as-russia-denies-involvement?traffic_source=rss"
-     },
-     {
-      "source": "bbc",
-      "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
-      "url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o"
-     },
-     {
-      "source": "moscowtimes",
-      "title": "Kremlin Denies Role in Serbia Explosives Blast as Death Toll Rises to 20",
-      "url": "https://www.themoscowtimes.com/2026/12/22/kremlin-denies-role-in-serbia-explosives-blast-as-death-toll-rises-to-20-a812595"
-     },
-     {
-      "source": "jiji",
-      "title": "セルビア爆発の関与否定 「責任押し付け」と反発―ロシア",
-      "url": "https://www.jiji.com/jc/article?k=2026122201148&g=int&m=rss"
-     },
-     {
-      "source": "tass",
-      "title": "Death toll from Serbian defense plant explosion climbs to 20",
-      "url": "https://tass.com/world/2239315"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 6,
-    "families": [
-     "aj",
-     "bbc",
-     "jiji",
-     "moscowtimes",
      "ru-state"
     ],
     "notes": [],
@@ -431,36 +380,73 @@
    }
   },
   {
-   "start": 75.42,
-   "end": 83.16,
+   "start": 57.53,
+   "end": 71.08,
    "category": "military",
    "label": "軍事 · ウクライナ",
    "country": "UA",
    "countries": [
-    "UA",
-    "RU"
+    "UA"
    ],
-   "place": null,
-   "anim": {
-    "kind": "missile"
+   "place": {
+    "name": "ヘルソン州",
+    "lon": 33.4,
+    "lat": 46.5
    },
-   "headline": "ウクライナ、国産弾道ミサイルで攻撃",
+   "anim": {
+    "kind": "missile",
+    "by": "UA",
+    "at": 69.61
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "ゼレンスキー大統領",
+     "at": 58.32
+    },
+    {
+     "k": "弾種",
+     "v": "国産弾道ミサイル FP-7",
+     "at": 59.77
+    },
+    {
+     "k": "結果",
+     "v": "攻撃に初めて成功",
+     "at": 62.53
+    },
+    {
+     "k": "目標",
+     "v": "無人機部隊の基地",
+     "at": 68.41
+    }
+   ],
+   "headline": "ウクライナ、国産弾道ミサイルが初の成功",
    "lines": [
     {
-     "start": 75.42,
+     "start": 57.53,
      "sub": "",
-     "text": "ウクライナのゼレンスキー大統領は、国産の弾道ミサイル「FP-7」で、ロシアの軍事目標への攻撃に初めて成功したと述べました。"
+     "text": "ウクライナのゼレンスキー大統領は、国産の弾道ミサイル「FP-7」による攻撃に初めて成功したと発表しました。"
+    },
+    {
+     "start": 64.8,
+     "sub": "",
+     "text": "製造した企業は、ロシア占領下のヘルソン州で、ロシア軍の無人機部隊の基地に命中したとしています。"
     }
    ],
    "sources": {
-    "count": 9,
-    "countries": 5,
+    "count": 10,
+    "countries": 6,
     "names": [
+     "中央広播電台",
      "ザ・ウォー・ゾーン",
-     "中央通訊社",
-     "ザ・ヒンドゥー 国際"
+     "中央通訊社"
     ],
     "items": [
+     {
+      "source": "rti",
+      "title": "[國際] 烏克蘭：FP-7彈道飛彈首度成功打擊俄羅斯目標",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059111"
+     },
      {
       "source": "twz",
       "title": "Home-Grown Ukrainian FP-7 Ballistic Missile Gets New Vote Of Confidence",
@@ -477,30 +463,26 @@
       "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece"
      },
      {
-      "source": "rti",
-      "title": "[國際] 澤倫斯基：烏國產FP-7彈道飛彈 首度成功打擊俄目標",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1059099"
+      "source": "nhk",
+      "title": "ウクライナが国産の弾道ミサイルを開発 “初めて攻撃に成功”",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261222de95983"
      },
      {
       "source": "eurasiantimes",
       "title": "Modelled on Russian S-400 Missile, Ukraine’s FP-7 Scores First ‘100% Successful’ Strike Against Russia",
       "url": "https://www.eurasiantimes.com/kraines-fp-7-scores-first-100-successful/"
-     },
-     {
-      "source": "newtalk",
-      "title": "（影）澤連斯基：FP-7彈道飛彈首次完全成功打擊俄軍",
-      "url": "https://newtalk.tw/news/view/2026-12-22/1078283"
      }
     ]
    },
    "debug": {
-    "rank": 7,
+    "rank": 5,
     "families": [
      "cna-tw",
      "eurasiantimes",
      "kyivindependent",
      "meduza",
      "newtalk",
+     "nhk",
      "rti",
      "thehindu",
      "twz",
@@ -514,39 +496,61 @@
    }
   },
   {
-   "start": 84.06,
-   "end": 94.7,
+   "start": 71.98,
+   "end": 82.13,
    "category": "conflict",
-   "label": "紛争 · イラク",
-   "country": "IQ",
+   "label": "紛争 · クウェート",
+   "country": "KW",
    "countries": [
-    "IQ",
-    "IR",
-    "US"
+    "KW",
+    "IR"
    ],
    "place": null,
    "anim": {
-    "kind": "strike"
+    "kind": "strike",
+    "at": 76.66
    },
-   "headline": "イラクでドローン攻撃、イランが米を非難",
-   "lines": [
+   "rows": [
     {
-     "start": 84.06,
-     "sub": "",
-     "text": "イランは、イラク南部で車がドローンに攻撃され、イラン人3人が死亡したことについて、アメリカの攻撃だと非難しました。"
+     "k": "発表",
+     "v": "イラン革命防衛隊",
+     "at": 71.98
     },
     {
-     "start": 91.75,
+     "k": "場所",
+     "v": "クウェートの米軍基地",
+     "at": 73.12
+    },
+    {
+     "k": "目標",
+     "v": "迎撃ミサイル パトリオット",
+     "at": 75.75
+    },
+    {
+     "k": "対処",
+     "v": "クウェート軍が迎え撃つ",
+     "at": 78.33
+    }
+   ],
+   "headline": "イラン、クウェートの米軍基地を攻撃",
+   "lines": [
+    {
+     "start": 71.98,
      "sub": "",
-     "text": "アメリカは、攻撃への関与を表明していません。"
+     "text": "イラン革命防衛隊は、クウェートにあるアメリカ軍基地の迎撃ミサイル「パトリオット」を攻撃したと発表しました。"
+    },
+    {
+     "start": 78.33,
+     "sub": "",
+     "text": "クウェート軍は、ミサイルと無人機に対処していると明らかにしました。"
     }
    ],
    "sources": {
-    "count": 11,
-    "countries": 9,
+    "count": 3,
+    "countries": 3,
     "names": [
      "ミドル・イースト・アイ",
-     "ザ・ヒンドゥー 国際",
+     "アフリカニュース",
      "アルジャジーラ"
     ],
     "items": [
@@ -556,46 +560,23 @@
       "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemen-condemns-iranian-attacks-us-air-bases-kuwait"
      },
      {
-      "source": "thehindu",
-      "title": "Iran blames U.S. for a rare drone strike in Iraq that killed 3 Iranians and an Iraqi",
-      "url": "https://www.thehindu.com/news/international/iran-blames-us-for-a-rare-drone-strike-in-iraq-that-killed-3-iranians-and-an-iraqi/article71846462.ece"
-     },
-     {
-      "source": "aj",
-      "title": "Mystery drone attack kills one Iraqi and three Iranians: What do we know?",
-      "url": "https://www.aljazeera.com/news/2026/12/22/mystery-drone-attack-kills-one-iraqi-and-three-iranians-what-do-we-know?traffic_source=rss"
-     },
-     {
-      "source": "f24",
-      "title": "Knesset to probe claims of Iran strike",
-      "url": "https://www.france24.com/en/knesset-to-probe-claims-of-iran-strike"
-     },
-     {
       "source": "africanews",
       "title": "Iran's Guards claim missile strike on US military base in Kuwait",
       "url": "http://www.africanews.com/2026/12/22/irans-guards-claim-missile-strike-on-us-military-base-in-kuwait/"
      },
      {
-      "source": "bbc",
-      "title": "Iran blames US for deadly drone strike in Iraq",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o"
+      "source": "aj",
+      "title": "Kuwait condemns Iran attacks after IRGC says it hit US Patriot missile site",
+      "url": "https://www.aljazeera.com/news/2026/12/22/irans-irgc-says-it-hits-us-patriot-missile-site-at-kuwait-military?traffic_source=rss"
      }
     ]
    },
    "debug": {
-    "rank": 8,
+    "rank": 6,
     "families": [
      "africanews",
      "aj",
-     "almonitor",
-     "asahi",
-     "bbc",
-     "cn-state",
-     "france24",
-     "mee",
-     "rti",
-     "ru-state",
-     "thehindu"
+     "mee"
     ],
     "notes": [],
     "tries": [],
@@ -610,28 +591,27 @@
   "threshold": 0.45,
   "timing": {
    "clusterSec": 0.07,
-   "scriptSec": 0.1,
-   "audioSec": 32.6,
-   "totalSec": 34.6
+   "scriptSec": 0.0,
+   "audioSec": 28.6,
+   "totalSec": 29.9
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "タイワンコクボ'オブワ、チュウゴクグ'ンキ/ジュウヨ'ンキガ/タイワ'ンノ/シュウヘンニ'/デ'テ、ウチジュウイッ'キガ/チュウカンセンオ'/コエタ'ト/ハッピョオ'/シマ'_シタ",
-   "0.1": "コクボ'オブニ/ヨルト'、グ'ンキワ/チュ'ウゴクノ/カンテエト'/アワセ'テ/センビケ'エカイノ/ジュンコオオ'/オコナイ'、タイワン'グンガ/カン_シ'/シマ'_シタ",
-   "1.0": "タイワンコクボ'オブワ、チュ'ウゴクガ/カン_シュク'ショオノ/_シュセンエエセエハッシャセ'ンタアカラ、エエセエオ'/ノセタ'/ロケ'ットオ/ウチアゲタ'ト/ハッピョオ'/シマ'_シタ",
-   "1.1": "ロケ'ットワ/タイワ'ンノ/ボオクウ_シキベツ'ケンノ/ナンセエ'ブオ/トオリ'、ニ_シタイヘ'エヨオエ/ムカッタ'ト/_シテ'/イマ'_ス",
-   "2.0": "タイワンカ'イグンワ、コ_クサンノ'/スイチョ_クハッシャソ'オチオ/フリゲ'エトニ/ハジ'メテ/トオサイ'/シマ'_シタ",
-   "2.1": "カイシュウノ'/ア'ト、グ'ンノ/カレ'ンダアノ/シャシンデ'、トオサイ_シタ'/ス'ガタガ/コオカイ'/サレマ'_シタ",
-   "3.0": "タイワ'ンワ、コオソクジュン_シテエ'/ゴジュウニ'セキオ/チ'イキノ/_シキ'ノ/_シタニ'/オキ'、エンガンボ'オエエノ/タイセエオ'/_ツクリカエ'テ/イマ'_ス",
-   "3.1": "チュウゴクジンミンカイホ'オグンノ/グレエゾ'オンノ/キョ'オイニ/タ'イショスル/タメ'ト/_シテ'/イマ'_ス",
-   "4.0": "チョオセンチュウオオツ'ウシンニ/ヨルト'、キムジョ'ンウンシワ/ロオドオトオノ'/カ'イギデ、カ_クタ'イセエオ/ツヨメ'ル/ア'ラタナ/ソ'チオ/キメタ'ト/ノベマ'_シタ",
-   "4.1": "キムジョ'ンウンシワ、_キタチョオセ'ンノ/カ_クセ'ンリョクオ/サ'ラニ/カクダイスルトモ'/ヒョオメエ'/シマ'_シタ",
-   "5.0": "セルビアノ'/シュ'トノ/チ'カクデ/オキ'タ/バ_クハツノ'/シ'シャガ、ニジュウ'ニンニ/フエマ'_シタ",
-   "5.1": "ロシアダイトオリョオ'フワ、ロ'シアノ/カ'ンヨオ/コ'ンキョガ/ナ'イト/_シテ'/_ヒテエ'/シマ'_シタ",
-   "6.0": "ウクラ'イナノ/ゼレン_スキイダイト'オリョオワ、コ_クサンノ'/ダンドオミ'サイル/エ_フピイナ'ナデ、ロ'シアノ/グンジモ'_クヒョオエノ/コオゲキニ'/ハジ'メテ/セエコオ_シタ'ト/ノベマ'_シタ",
-   "7.0": "イ'ランワ、イラクナ'ンブデ/クルマガ'/ドロ'オンニ/コオゲ_キサレ'、イラン'ジン/サン'ニンガ/シボオ_シタ'/コト'ニ/ツ'イテ、アメリカノ'/コオゲキダト'/ヒ'ナン/シマ'_シタ",
-   "7.1": "アメリカワ'、コオゲキエノ'/カ'ンヨオ/ヒョオメエ'/_シテ'/イマセ'ン",
+   "0.0": "タイワンカ'イグンノ/フリゲ'エトニ、コ_クサンノ'/スイチョ_クハッシャソ'オチガ/ハジ'メテ/ノリマ'_シタ",
+   "0.1": "ノッタ'/ノワ'/ハチ'セルデ、コトシノ'/カイシュウデ'/トリ_ツケラレマ'_シタ",
+   "0.2": "アメリカノ'/センモンメ'ディアワ、タイワンカ'イグンニ/ト'ッテ/スウジュウ'ネンデ/モット'モ/ジュウヨオナ'/ボオクウノ'/キョ'オカダト/_ツタエマ'_シタ",
+   "1.0": "タイワ'ンワ、コオソクジュン_シテエ'/ゴジュウ'/ニ'セキオ/チイキゴトノ'/_シキ'ノ/_シタニ'/ウツ'シ、エンガンボ'オエエノ/タイセエオ'/クミカエ'テ/イマ'_ス",
+   "1.1": "リ_クカラノ'/カン_シト'/ウ'ミノ/ジュンシオ'/ワケ'テ/キ'タ/ヤリカタオ'/アラタ'メ、チュウゴク'グンノ/グレエゾ'オンノ/コオドオニ'/ソナエマ'_ス",
+   "2.0": "_キタチョオセンガイム'ショオワ、ニッポンレ'ットオ/ゼンタイガ'/コオゲキノ'/モ_クヒョオニ'/ナ'ルト/ケエコ_ク'/シマ'_シタ",
+   "2.1": "ニッポ'ンガ/アンゼン'/ホショオノ'/ミッツ'ノ/ブ'ンショオ/アラタ'メタ/コト'ニ/ハンパツ'/_シタ'/モノ'デ_ス",
+   "2.2": "チョオキョ'リノ/コオゲ_キヘ'エキオ/オ_ク'/チ'イキオ、ジュウヨオナ'/ダゲキモ'_クヒョオニ/スルトモ'/ノベマ'_シタ",
+   "3.0": "_キタチョオセ'ンノ/キムジョ'ンウンシワ、カ_クタ'イセエオ/ツヨメ'ル/ツイカノ'/ソ'チオ/ト'ッタト/ノベマ'_シタ",
+   "3.1": "ピョ'ンヤンデ/ヨッカ'カン/ヒラ'カレタ/ロオドオトオノ'/カ'イギデ、カ_クセ'ンリョクオ/サ'ラニ/キョ'オカ/スルト'/ヒョオメエ'/シマ'_シタ",
+   "4.0": "ウクラ'イナノ/ゼレン_スキイダイト'オリョオワ、コ_クサンノ'/ダンドオミサイルエ_フピ'イ、ナ'ナニ/ヨル'/コオゲキニ'/ハジ'メテ/セエコオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "4.1": "セエゾオ'/_シタ'/キ'ギョオワ、ロシアセンリョオ'カノ/ヘルソン'シュウデ、ロシア'グンノ/ムジン'キ/ブ'タイノ/キ'チニ/メエチュウ'/_シタ'ト/_シテ'/イマ'_ス",
+   "5.0": "イランカクメエボオエエタイワ'、クウェ'エトニ/ア'ル/アメリカ'グン/キ'チノ/ゲエゲキミサイルパトリオ'ットオ/コオゲキ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "5.1": "クウェエト'グンワ、ミサ'イルト/ムジン'キニ/タ'イショ/_シテ'/イルト'/アキ'ラカニ/シマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
