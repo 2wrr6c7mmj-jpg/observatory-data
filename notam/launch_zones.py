@@ -138,6 +138,43 @@ def text_periods(text: str, ref: datetime) -> list[tuple[datetime, datetime]]:
     return out
 
 
+D_TEXT = re.compile(r"\bD\)([\s\S]*?)\bE\)")
+D_DATED = re.compile(r"\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\s*(?:\(NEXT DAY\)\s*)?ON\s+"
+                     r"((?:[A-Z]{3}\s+)?\d{1,2}(?!\d)(?:\s*(?:,|AND|-)\s*(?:[A-Z]{3}\s+)?\d{1,2}(?!\d))*)")
+
+
+def dated_slots(text: str, start: datetime | None, end: datetime | None) -> list[tuple[datetime, datetime]]:
+    """The slots of a NOTAM whose field D gives each day its own hours ("D)1300-1518 ON 17, 0220-0438 ON 18": two
+    slots; "0300-0700 ON DEC 10-13": four). None when anything in the field is left unread ("ON 17 TO 19", "EXC 18", "H24",
+    a pair of times with no day), or the period is too long for the days of the month to be told apart."""
+    d = D_TEXT.search(text or "")
+    if not d or not start or not end or end - start > timedelta(days=27):
+        return []
+    found = list(D_DATED.finditer(d.group(1)))
+    if not found or not re.fullmatch(r"(?:\s|,|AND\b)*", D_DATED.sub(" ", d.group(1))):
+        return []
+    days = [start.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=k) for k in range((end - start).days + 2)]
+    out = []
+    for m in found:
+        h1, n1, h2, n2 = (int(x) for x in m.groups()[:4])
+        if h1 > 24 or h2 > 24 or n1 > 59 or n2 > 59:
+            return []
+        on: set[int] = set()
+        for a, b in re.findall(r"(\d{1,2})(?:\s*-\s*(?:[A-Z]{3}\s+)?(\d{1,2}))?", m.group(5)):
+            a, b = int(a), int(b or a)
+            on |= set(range(a, b + 1)) if a <= b else set(range(a, 32)) | set(range(1, b + 1))   # "30-02": into the next month
+        for day in days:
+            if day.day not in on:
+                continue
+            a, b = day + timedelta(hours=h1, minutes=n1), day + timedelta(hours=h2, minutes=n2)
+            if b <= a:
+                b += timedelta(days=1)
+            a, b = max(a, start), min(b, end)
+            if b > a:
+                out.append((a, b))
+    return sorted(out)
+
+
 def daily_slots(text: str, start: datetime | None, end: datetime | None) -> list[tuple[datetime, datetime]]:
     """The slots of a NOTAM in force at the same hours every day ("B) 2612100700 C) 2612131000 D) 0700-1000": four
     slots; or the hours in the text, "0130-0501 DLY"). None for a schedule with more than one pair of times, which
@@ -214,7 +251,8 @@ def normalise(n: dict) -> dict:
         else:
             out["period_basis"] = "none"
     if not out.get("periods") and n.get("source") == "aviation":
-        ds = daily_slots(text, parse_iso(out.get("start_utc")), parse_iso(out.get("end_utc")))
+        period = parse_iso(out.get("start_utc")), parse_iso(out.get("end_utc"))
+        ds = daily_slots(text, *period) or dated_slots(text, *period)
         if ds:
             out["periods"] = [{"start_utc": fmt(a), "end_utc": fmt(b)} for a, b in ds]
     out["q_only"] = A.q_only(out)

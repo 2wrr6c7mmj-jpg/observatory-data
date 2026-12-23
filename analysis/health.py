@@ -637,7 +637,7 @@ def check_jso(now: datetime, data: Path) -> dict:
 
 
 def check_launches(now: datetime, data: Path) -> tuple[dict, dict]:
-    src = Source("launches", "発射の予告（NOTAM Watch・LL2）", "daily", "collect.yml")
+    src = Source("launches", "発射の予告（NOTAM Watch・LL2）", "daily", "notam-military.yml")
     latest: dict = {}
     try:
         ev = load_json(data / "launches" / "events.json")

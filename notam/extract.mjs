@@ -53,10 +53,23 @@ const shapes = list => (Array.isArray(list) ? list : [])
 // China's launch closures: a temporary restricted or danger area of a Chinese FIR, surface to unlimited, for a few minutes to
 // a few hours ("A6094/26 ... Q)ZXXX/QRTCA/IV/BO/W/000/999/..."). Their text names no launch, so the classifiers do not tag
 // them; notam/launch_zones.py decides from their shape and time whether a launch is behind them.
-const CN_CLOSURE = /Q\)\s*Z(?!K)[A-Z]{3}\/QR(?:TC|DC|RC)A\/[^/]*\/[^/]*\/[^/]*\/000\/999\//;
+// The Q code is an area (RT temporary restricted, RD danger, RR restricted, RP prohibited) that is activated (CA), closed
+// (LC) or prohibited (LP: "THE AREA WITHIN A CIRCLE ... CLSD", A6674/26).
+const CN_CLOSURE = /Q\)\s*Z(?!K)[A-Z]{3}\/QR[TDRP](?:CA|LC|LP)\/[^/]*\/[^/]*\/[^/]*\/000\/999\//;
+const HOUR = 3600000, CLOSURE_HOURS = 4, CLOSURE_DAYS = 7;
 export function cnClosure(item) {
-  const span = Number(item?.end) - Number(item?.start);
-  return CN_CLOSURE.test(String(item?.text ?? '')) && Number.isFinite(span) && span > 0 && span <= 4 * 3600000;
+  const text = String(item?.text ?? ''), span = Number(item?.end) - Number(item?.start);
+  if (!CN_CLOSURE.test(text) || !Number.isFinite(span) || span <= 0) return false;
+  if (span <= CLOSURE_HOURS * HOUR) return true;
+  // a closure with a reserve day runs from the first slot to the last ("D)1300-1518 ON 17, 0220-0438 ON 18", A6547/26):
+  // each of its slots has to be that short. "0100-0200(NEXT DAY)" is 25 hours; a day given without hours (H24, SR-SS) is not short
+  const field = /\bD\)([\s\S]*?)\bE\)/.exec(text)?.[1] ?? '';
+  if (/\bH24\b|\bS[RS]\b/.test(field)) return false;
+  const slots = [...field.matchAll(/\b(\d{2})(\d{2})\s*[-/]\s*(\d{2})(\d{2})\b(\s*\(?NEXT DAY)?/g)].map(m => {
+    const from = +m[1] * 60 + +m[2], to = +m[3] * 60 + +m[4];
+    return to - from + (m[5] || to <= from ? 1440 : 0);
+  });
+  return slots.length > 0 && span <= CLOSURE_DAYS * 24 * HOUR && slots.every(min => min <= CLOSURE_HOURS * 60);
 }
 
 /** The publisher's page for an item (http(s) only); for aviation FAA NOTAM Search when the item names none. */

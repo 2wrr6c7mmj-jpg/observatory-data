@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -54,6 +54,30 @@ class Fetch(unittest.TestCase):
                 self.assertEqual(list(stored["launches"]), ["abc"])
                 self.assertIn(type(exc).__name__, out)
                 self.assertEqual(os.listdir(d), ["ll2.json"])  # written atomically, no .tmp left
+
+    def test_young_records_are_kept_without_a_request(self):
+        now = datetime.now(timezone.utc)
+        for age, asked in ((1, 0), (5, 0), (6, 2), (-1, 2), (None, 2)):
+            with self.subTest(age=age), tempfile.TemporaryDirectory() as d:
+                at = (now - timedelta(hours=age)).strftime("%Y-%m-%dT%H:%M:%SZ") if age is not None else "?"
+                (Path(d) / "ll2.json").write_text(json.dumps({"last_complete_utc": at, "launches": {}}), encoding="utf-8")
+                get = mock.Mock(return_value={"results": [RECORD]})
+                with mock.patch.object(ll2, "OUT", Path(d)), mock.patch.object(ll2, "get", get), redirect_stdout(io.StringIO()):
+                    self.assertEqual(ll2.main(["--max-age-hours", "5.5"]), 0)
+                self.assertEqual(get.call_count, asked)
+
+    def test_a_half_read_run_is_asked_again(self):
+        with tempfile.TemporaryDirectory() as d:
+            def half(url):
+                if "/upcoming/" in url:
+                    raise TimeoutError("timed out")
+                return {"results": [RECORD]}
+            self.run_main(d, half)
+            again = mock.Mock(return_value={"results": [RECORD]})
+            with mock.patch.object(ll2, "OUT", Path(d)), mock.patch.object(ll2, "get", again), redirect_stdout(io.StringIO()):
+                ll2.main(["--max-age-hours", "5.5"])
+                ll2.main(["--max-age-hours", "5.5"])
+            self.assertEqual(again.call_count, 2)   # asked once more, then kept
 
     def test_all_requests_failing_keeps_the_stored_file(self):
         with tempfile.TemporaryDirectory() as d:

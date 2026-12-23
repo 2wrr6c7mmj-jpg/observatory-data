@@ -78,6 +78,21 @@ class Periods(unittest.TestCase):
         p = Z.text_periods("ROCKET FIRING ... FROM 0740 UTC TO 0940 UTC DAILY FROM 10 TO 11 DEC. HAINAN MSA CHINA.", datetime(2026, 12, 6, tzinfo=timezone.utc))
         self.assertEqual([(a.day, a.hour, a.minute, b.hour, b.minute) for a, b in p], [(10, 7, 40, 9, 40), (11, 7, 40, 9, 40)])
 
+    def test_slots_with_their_own_days(self):
+        utc = lambda *a: datetime(*a, tzinfo=timezone.utc)
+        ds = Z.dated_slots("D)1300-1518 ON 17, 0220-0438 ON 18 \nE) A", utc(2026, 12, 17, 13), utc(2026, 12, 18, 4, 38))
+        self.assertEqual(ds, [(utc(2026, 12, 17, 13), utc(2026, 12, 17, 15, 18)), (utc(2026, 12, 18, 2, 20), utc(2026, 12, 18, 4, 38))])
+        ds = Z.dated_slots("D)0220-0620 ON DEC 07 0300-0700 ON DEC 10-12 \nE) A", utc(2026, 12, 7, 2, 20), utc(2026, 12, 12, 7))
+        self.assertEqual([(a.day, a.hour) for a, _ in ds], [(7, 2), (10, 3), (11, 3), (12, 3)])
+        ds = Z.dated_slots("D)2300-0100 ON 30-01\nE) A", utc(2026, 11, 30, 23), utc(2026, 12, 2, 1))
+        self.assertEqual([(a.month, a.day, b.day) for a, b in ds], [(11, 30, 1), (12, 1, 2)])
+        self.assertEqual(Z.dated_slots("D)1300-1518 ON 17, 0220-0438\nE) A", utc(2026, 12, 17, 13), utc(2026, 12, 18, 4, 38)), [])   # a pair with no day
+        # anything it cannot read: the notice stays one period, no day is dropped or added
+        for days in ("ON 17 TO 19", "ON 17 THRU 19", "ON 17/18", "ON 17 18 19", "ON 17 & 19", "ON 17-19 EXC 18", "ON 17 AND SR-SS ON 18", "ON 17, H24 ON 18"):
+            with self.subTest(days=days):
+                self.assertEqual(Z.dated_slots(f"D)0100-0200 {days}\nE) A", utc(2026, 12, 17, 1), utc(2026, 12, 20, 2)), [])
+        self.assertEqual(Z.dated_slots("D)0700-1000\nE) A", utc(2026, 12, 17, 7), utc(2026, 12, 18, 10)), [])
+
     def test_navarea_cancellation(self):
         gone = Z.cancelled_keys([{"key": "maritime:NAVAREA XI 26-0511", "id": "NAVAREA XI 26-0511",
                                   "text": "ROCKET LAUNCHING SUSPENDED.\nCANCEL 0508/26 AND THIS MSG."}])
@@ -352,6 +367,26 @@ class Sources(unittest.TestCase):
         self.assertEqual((k1["notices"][2]["slot_start_utc"], k1["notices"][2]["reserve_slots"]), ("2026-12-17T02:00:00Z", 5))
         self.assertAlmostEqual(k1["inclination_deg"], 55, delta=1.5)
         self.assertEqual(k1["estimated_window"], {"start_utc": "2026-12-15T03:12:00Z", "end_utc": "2026-12-15T04:26:00Z"})
+
+    def test_a_westward_launch_is_told_from_its_closures_with_a_reserve_day(self):
+        # 2026-12-17/18 (live data): the closure in Xinjiang alone names no site; the two east of it, given for both days in
+        # one field D, line it up with 太原 (and not with 酒泉, which lies between them)
+        def cl(nid, start, end, pts, d=""):
+            return {**closure(nid, start, end, pts), "first_seen_utc": "2026-12-16T09:32:54Z",
+                    "text": f"{nid} NOTAMN\nQ)ZLHW/QRDCA/IV/BO/W/000/999/\nA)ZLHW B)x C)y\n{d}E) A TEMPORARY DANGER AREA ESTABLISHED"}
+        west = cl("A6564/26", "2026-12-17T12:40:00Z", "2026-12-17T15:10:00Z",
+                  [[40.2933, 92.09], [40.2572, 90.9356], [39.5833, 88.0833], [38.4167, 88.5], [40.3333, 92.9833]])
+        two = "D)1300-1518 ON 17, 0220-0438 ON 18\n"
+        near = [cl("A6547/26", "2026-12-17T13:00:00Z", "2026-12-18T04:38:00Z", [[40.1822, 101.9131], [40.1958, 101.1564], [39.5228, 101.1589], [39.5208, 101.935]], two),
+                cl("A6548/26", "2026-12-17T13:00:00Z", "2026-12-18T04:38:00Z", [[40.07, 105.68], [40.0881, 105.2686], [39.4642, 105.1975], [39.4583, 105.6367]], two)]
+        now = datetime(2026, 12, 17, 10, 0, tzinfo=timezone.utc)
+        def built(ns):
+            return Z.build_launches([], {n["key"]: Z.normalise(n) for n in ns}, L.SITES, now)
+        self.assertEqual([x["site"] for x in built([west])], [None])
+        out = built([west, *near])
+        self.assertEqual([(x["site"]["name"], x["site"]["method"], len(x["notices"])) for x in out], [("太原", "aligned", 3)])
+        self.assertTrue(270 < out[0]["azimuth_deg"] < 290)
+        self.assertEqual([n["reserve_slots"] for n in out[0]["notices"] if n["id"] != "A6564/26"], [1, 1])
 
     def test_an_area_with_no_source_is_listed_without_a_site(self):
         x = next(x for x in self.launches() if x["id"].startswith("notice:"))
