@@ -25,6 +25,7 @@ test('発射の 1 行：分からない所は書かず、推定の距離には�
   assert.equal(routeText({ ...l, range_km: { v: 1250, basis: 'provisional' } }, '元山'), '元山から北東へ 1,250 km（推定）');
   assert.equal(routeText({ impact: { area_text: '黄海' } }, '定州'), '定州から黄海へ');
   assert.equal(routeText({ impact: { area_text: '我が国の排他的経済水域(EEZ)外' } }, '定州'), '定州から発射');
+  assert.equal(routeText({ range_km: { v: 130, basis: 'jcs' }, impact: { area_text: 'いずれも黄海' } }, '東林'), '東林から黄海へ 130 km');
   assert.equal(routeText({}, ''), '発射地は不明');
   assert.equal(routeText({ range_km: { v: 80, basis: 'cns' } }, ''), '発射地は不明。80 km');
 });

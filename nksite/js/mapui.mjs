@@ -8,8 +8,9 @@ export function routeText(l, site) {
   const brg = v(l.bearing_deg), km = v(l.range_km), area = l.impact?.area_text;
   const dir = brg != null ? `${dirName(brg)}へ` : l.direction_text ? `${l.direction_text}へ` : '';
   const far = km != null ? `${Math.round(km).toLocaleString('ja-JP')} km${l.range_km.basis === 'provisional' ? '（推定）' : ''}` : '';
-  if (dir || far) return from + [dir, far].filter(Boolean).join(' ');
-  if (area && !/EEZ|排他的経済水域/.test(area)) return `${from}${area}へ`;
+  // 方向が分からなければ、落ちた海域を書く
+  const to = dir || (area && !/EEZ|排他的経済水域/.test(area) ? `${area.replace(/^いずれも/, '')}へ` : '');
+  if (to || far) return from + [to, far].filter(Boolean).join(' ');
   return site ? `${site}から発射` : '発射地は不明';
 }
 

@@ -148,6 +148,7 @@ export class MissileMap {
       const p = { x: e.clientX - r.left, y: e.clientY - r.top, x0: e.clientX - r.left, y0: e.clientY - r.top, mode: (e.button === 2 || e.ctrlKey || e.shiftKey) ? 'orbit' : 'pan' };
       this.pointers.set(e.pointerId, p);
       this.moved = 0;
+      this.multi = this.pointers.size > 1;   // 2 本以上で触れたら、全部離すまで発を選ばない
       if (this.pointers.size === 2) this.pinch = this.pinchState();
     });
     cv.addEventListener('pointermove', (e) => {
@@ -177,9 +178,9 @@ export class MissileMap {
       const p = this.pointers.get(e.pointerId); if (!p) return;
       const single = this.pointers.size === 1;
       this.pointers.delete(e.pointerId);
-      if (this.pointers.size < 2) this.pinch = null;
+      this.pinch = this.pointers.size === 2 ? this.pinchState() : null;   // 3 本目を離した時は、残る 2 本で取り直す
       if (e.type === 'pointercancel' && single && e.pointerType === 'touch' && this.paged()) cv.dispatchEvent(new Event('onefinger'));
-      if (single && this.moved < 6 && e.type === 'pointerup') this.pick(p.x, p.y, e.pointerType === 'touch' ? 22 : 12);
+      if (single && !this.multi && this.moved < 6 && e.type === 'pointerup') this.pick(p.x, p.y, e.pointerType === 'touch' ? 22 : 12);
     };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('keydown', (e) => {
@@ -318,8 +319,8 @@ export class MissileMap {
     const stroke = (pts) => { c.beginPath(); let pen = false; for (const q of pts) { if (!q) { pen = false; continue; } if (pen) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); pen = true; } c.stroke(); };
     // 弧（重なりで光るように加算で描く）
     this.hits = [];
-    // 狭い画面では線が込み合うので、選んだ発のほかは薄くする
-    const faint = W < 600 && this.sel?.g ? 0.14 : 0.30;
+    // スマホでは線が込み合うので、選んだ発のほかは薄くする
+    const phone = this.paged(), faint = phone && this.sel?.g ? 0.14 : 0.30;
     c.save(); c.globalCompositeOperation = 'lighter'; c.lineWidth = 0.9;
     for (const it of this.items) {
       if (this.sel && it.l.id === this.sel.l.id) continue;
@@ -378,15 +379,15 @@ export class MissileMap {
       const lab = (key) => (key ? '推定' : '');
       if (e0) {
         c.beginPath(); c.arc(e0[0], e0[1], 4.5, 0, 7); c.fill();
-        // 狭い画面では、最高高度の字と重ならないように落下の字を点の下に置く
-        const top = W < 600 ? e0[1] + 16 : Math.max(20, e0[1] - Math.min(180, H * 0.3)); c.lineWidth = 1.2;
-        if (W >= 600) { c.beginPath(); c.moveTo(e0[0], e0[1]); c.lineTo(e0[0], top); c.stroke(); }
+        // スマホでは、最高高度の字と重ならないように落下の字を点の下に置く
+        const top = phone ? e0[1] + 16 : Math.max(20, e0[1] - Math.min(180, H * 0.3)); c.lineWidth = 1.2;
+        if (!phone) { c.beginPath(); c.moveTo(e0[0], e0[1]); c.lineTo(e0[0], top); c.stroke(); }
         const r = v(this.sel.l.range_km);
         const tx = Math.min(e0[0] + 8, W - 170);
         label(tx, top + 4, `落下 ${r != null ? Math.round(r).toLocaleString('ja-JP') + ' km' : '—'}`, lab(this.sel.l.range_km?.basis === 'provisional'));
       }
       if (ap) {
-        const lx = ap[0] + 220 > W ? ap[0] - 200 : ap[0] + 36, ly = Math.max(24, ap[1] - 36);
+        const lx = Math.max(8, ap[0] + 220 > W ? ap[0] - 200 : ap[0] + 36), ly = Math.max(phone ? 56 : 24, ap[1] - 36);
         c.lineWidth = 1; c.beginPath(); c.moveTo(ap[0], ap[1]); c.lineTo(lx, ly); c.lineTo(lx + 160, ly); c.stroke();
         const a = v(this.sel.l.apogee_km);
         label(lx + 4, ly - 6, `最高高度 ${a != null ? Math.round(a).toLocaleString('ja-JP') + ' km' : '—'}`, lab(this.sel.l.apogee_km?.basis === 'provisional'));
