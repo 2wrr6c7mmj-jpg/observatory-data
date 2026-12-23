@@ -641,6 +641,11 @@ class Store:
             eval_presence.refresh(self.out, self.sites, log=lambda m: print(m, file=sys.stderr), now=datetime.now(timezone.utc))
         except Exception as e:  # noqa: BLE001
             print(f"eval_presence: {type(e).__name__}: {e}", file=sys.stderr)
+        try:  # carrier-1: a carrier-size ship at the carrier pier or not, from the stored colour images (PU 0); no count reads it
+            from . import carrier
+            carrier.write(self.out)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning title=sat carrier::空母の桟橋の判定に失敗（前の carrier.json のまま。数は変わらない）: {type(e).__name__}: {e}", flush=True)
         # quay_ports.json: est-2's and blind-1's per-port tables in one file for the map, from the files just written (PU 0)
         from . import quay_ports
         quay_ports.safe_write(self.out)
@@ -1127,6 +1132,8 @@ def build_meta(rows: list[dict], sites: list[dict] | None = None, out: Path | No
             "quay_ports.json": ("quay-ports-1：地図のための束。est2＝quay_est2/<地点>.csv の本文、blind＝quay_blind/<地点>.csv の本文を、地点の id ごとにそのまま入れる"
                                 "（ファイルの無い地点は入れない）。毎日の実行が、それらのファイルを書いた後に作る"),
             "detections/YYYY-MM.geojson": "撮影月ごとの候補（点、長さの目安つき）",
+            "quay_blind/<地点>.json": "札の隻数に足した常在の岸壁（warship_blind）の内訳：最新 10 撮影の、この撮影のレーダーでは見えなかった区間の四角（box_lonlat）と常在の確率（ships）。画像の枠と札の数を合わせるため",
+            "carrier.json": "carrier-1：空母の桟橋（古鎮口・楡林）の面ごとに、空母級の船がいるか（present・absent・unclear、outside＝面が画像の外か写っていない）と、沖へ張り出した反射の続く長さ run_m。定義は note。隻数には足さない",
             "color/<地点>/v<版>/<撮影時刻>.webp": "疑似カラー（R＝VV、G＝VH、B＝VV−VH を逆向き）の WebP。範囲は全地点・全日で固定、表示用だけ 3×3 Lee フィルタ、凡例と出典は画像の下。候補の枠は焼き込まない（detections の GeoJSON から重ねる）。表示の版 s1fc-1 を入れてから処理した撮影のみ（それより前の撮影は VV の PNG のみ。再取得はしない）",
             "color/<地点>/v<版>/<撮影時刻>.thumb.webp": "その縮小版（320×320 に収める、凡例なし）。color/ は各地点の最新 10 撮影だけ残す（古いものは消し、ship_counts.csv の color_image・color_thumb を空にする）。1 枚が 300 KB を超えるときだけ品質を下げて保存する",
             "chips/index.json・chips/<地点>/<撮影時刻>.json": ("サイトが赤枠を重ねるための索引（chips-1）。index＝地点ごとの最新 10 撮影（新しい順）の画像・縮小版・切り出しファイルの場所と候補数。"
