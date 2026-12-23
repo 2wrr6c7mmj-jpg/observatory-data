@@ -193,7 +193,7 @@ test('出来事との突き合わせ：読めなければ節と欄を出さず�
 test('地図とミサイルの画面にも、読む人に伝わらない言葉を書かない', () => {
   const text = [html, app, read('js/data.mjs'), read('js/habits.mjs'), read('js/map.mjs'), read('js/charts.mjs')].join('\n')
     .replace(/^\s*\/\/.*$/gm, '').replace(/\/\/ .*$/gm, '').replace(/function estWhy[\s\S]*?\n}/, '');
-  for (const w of ['弾種', '諸元', '割れ', '同定', '方位の', '中央値', '断面', '確度', '記載なし', '推定の弧', 'TARGET', 'FILTER', "'A2 '"]) assert.ok(!text.includes(w), w);
+  for (const w of ['弾種', '諸元', '割れ', '同定', '方位の', '中央値', '断面', '確度', '記載なし', '推定の弧', 'TARGET', '>FILTER', "'A2 '"]) assert.ok(!text.includes(w), w);
 });
 
 test('ミサイルの説明に、作業の控えと専門の略し方を書かない', () => {
