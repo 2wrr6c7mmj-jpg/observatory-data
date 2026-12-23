@@ -1,0 +1,365 @@
+{
+ "version": "rf-1",
+ "generated_utc": "2026-12-23T00:00:44Z",
+ "status": "試行（並行系列）。地図の札・評価票の数は変えない",
+ "rule": "撮影の日より前に、判定が在（p ≥ 0.5）で所有者の答えが不在の撮影が 2 回以上あり、所有者の在の答えが 1 件も無い区間＝誤検出の常習。その区間の在は数えず、要確認として held_sections に残す。撮影の日以後の答えは使わない",
+ "files": {
+  "repeat_false_log.csv": "撮影ごとの記録（足すだけで、書いた行は直さない）：warship_50＝地図の札の数（quay_naval50）、warship_50_rf＝常習の区間の片を除いた数、held_sections＝除いた区間（+ 区切り）。常習でない区間にもかかる片は除かない"
+ },
+ "sections": {
+  "LSN": {
+   "1026281591:L:01": {
+    "false_alarms": 4,
+    "answers": 9
+   },
+   "696162852:L:09": {
+    "false_alarms": 5,
+    "answers": 9
+   },
+   "995530596:R:01": {
+    "false_alarms": 3,
+    "answers": 9
+   }
+  },
+  "QDH": {
+   "69732073:L:25": {
+    "false_alarms": 3,
+    "answers": 9
+   }
+  },
+  "QJG": {
+   "43251729:L:17": {
+    "false_alarms": 3,
+    "answers": 9
+   }
+  },
+  "SLP": {
+   "230360728:R:02": {
+    "false_alarms": 3,
+    "answers": 14
+   }
+  }
+ },
+ "past": {
+  "note": "過去の答えでの成績（rf は撮影の日より前の答えだけを使う）。current＝今の判定（計数と常在の岸壁、p_blind1）、rf＝規則を当てた判定。arrivals＝前の答えが不在で今回が在の升（入港）と、そのうち在と判定した数。規則は同じ答えを見て選んだので標本外ではない。湛江を含まない",
+  "s1": {
+   "current": {
+    "n": 226,
+    "tp": 55,
+    "fp": 27,
+    "fn": 14,
+    "tn": 130,
+    "accuracy": 0.819,
+    "recall": 0.797,
+    "precision": 0.671
+   },
+   "rf": {
+    "n": 226,
+    "tp": 54,
+    "fp": 22,
+    "fn": 15,
+    "tn": 135,
+    "accuracy": 0.836,
+    "recall": 0.783,
+    "precision": 0.711
+   },
+   "arrivals": {
+    "n": 17,
+    "current_seen": 15,
+    "rf_seen": 14
+   },
+   "by_site": {
+    "QGZ": {
+     "current": {
+      "n": 103,
+      "tp": 38,
+      "fp": 17,
+      "fn": 9,
+      "tn": 39,
+      "accuracy": 0.748,
+      "recall": 0.809,
+      "precision": 0.691
+     },
+     "rf": {
+      "n": 103,
+      "tp": 37,
+      "fp": 13,
+      "fn": 10,
+      "tn": 43,
+      "accuracy": 0.777,
+      "recall": 0.787,
+      "precision": 0.74
+     }
+    },
+    "SLP": {
+     "current": {
+      "n": 111,
+      "tp": 13,
+      "fp": 9,
+      "fn": 3,
+      "tn": 86,
+      "accuracy": 0.892,
+      "recall": 0.812,
+      "precision": 0.591
+     },
+     "rf": {
+      "n": 111,
+      "tp": 13,
+      "fp": 8,
+      "fn": 3,
+      "tn": 87,
+      "accuracy": 0.901,
+      "recall": 0.812,
+      "precision": 0.619
+     }
+    },
+    "SYL": {
+     "current": {
+      "n": 12,
+      "tp": 4,
+      "fp": 1,
+      "fn": 2,
+      "tn": 5,
+      "accuracy": 0.75,
+      "recall": 0.667,
+      "precision": 0.8
+     },
+     "rf": {
+      "n": 12,
+      "tp": 4,
+      "fp": 1,
+      "fn": 2,
+      "tn": 5,
+      "accuracy": 0.75,
+      "recall": 0.667,
+      "precision": 0.8
+     }
+    }
+   }
+  },
+  "s2": {
+   "current": {
+    "n": 693,
+    "tp": 156,
+    "fp": 89,
+    "fn": 50,
+    "tn": 398,
+    "accuracy": 0.799,
+    "recall": 0.757,
+    "precision": 0.637
+   },
+   "rf": {
+    "n": 693,
+    "tp": 155,
+    "fp": 72,
+    "fn": 51,
+    "tn": 415,
+    "accuracy": 0.823,
+    "recall": 0.752,
+    "precision": 0.683
+   },
+   "arrivals": {
+    "n": 49,
+    "current_seen": 37,
+    "rf_seen": 36
+   },
+   "by_site": {
+    "LSN": {
+     "current": {
+      "n": 143,
+      "tp": 13,
+      "fp": 15,
+      "fn": 11,
+      "tn": 104,
+      "accuracy": 0.818,
+      "recall": 0.542,
+      "precision": 0.464
+     },
+     "rf": {
+      "n": 143,
+      "tp": 13,
+      "fp": 9,
+      "fn": 11,
+      "tn": 110,
+      "accuracy": 0.86,
+      "recall": 0.542,
+      "precision": 0.591
+     }
+    },
+    "QDH": {
+     "current": {
+      "n": 133,
+      "tp": 25,
+      "fp": 15,
+      "fn": 9,
+      "tn": 84,
+      "accuracy": 0.82,
+      "recall": 0.735,
+      "precision": 0.625
+     },
+     "rf": {
+      "n": 133,
+      "tp": 25,
+      "fp": 10,
+      "fn": 9,
+      "tn": 89,
+      "accuracy": 0.857,
+      "recall": 0.735,
+      "precision": 0.714
+     }
+    },
+    "QGZ": {
+     "current": {
+      "n": 102,
+      "tp": 34,
+      "fp": 21,
+      "fn": 5,
+      "tn": 42,
+      "accuracy": 0.745,
+      "recall": 0.872,
+      "precision": 0.618
+     },
+     "rf": {
+      "n": 102,
+      "tp": 33,
+      "fp": 17,
+      "fn": 6,
+      "tn": 46,
+      "accuracy": 0.775,
+      "recall": 0.846,
+      "precision": 0.66
+     }
+    },
+    "QJG": {
+     "current": {
+      "n": 56,
+      "tp": 15,
+      "fp": 5,
+      "fn": 0,
+      "tn": 36,
+      "accuracy": 0.911,
+      "recall": 1.0,
+      "precision": 0.75
+     },
+     "rf": {
+      "n": 56,
+      "tp": 15,
+      "fp": 4,
+      "fn": 0,
+      "tn": 37,
+      "accuracy": 0.929,
+      "recall": 1.0,
+      "precision": 0.789
+     }
+    },
+    "SLP": {
+     "current": {
+      "n": 125,
+      "tp": 12,
+      "fp": 11,
+      "fn": 5,
+      "tn": 97,
+      "accuracy": 0.872,
+      "recall": 0.706,
+      "precision": 0.522
+     },
+     "rf": {
+      "n": 125,
+      "tp": 12,
+      "fp": 10,
+      "fn": 5,
+      "tn": 98,
+      "accuracy": 0.88,
+      "recall": 0.706,
+      "precision": 0.545
+     }
+    },
+    "SYL": {
+     "current": {
+      "n": 14,
+      "tp": 4,
+      "fp": 2,
+      "fn": 3,
+      "tn": 5,
+      "accuracy": 0.643,
+      "recall": 0.571,
+      "precision": 0.667
+     },
+     "rf": {
+      "n": 14,
+      "tp": 4,
+      "fp": 2,
+      "fn": 3,
+      "tn": 5,
+      "accuracy": 0.643,
+      "recall": 0.571,
+      "precision": 0.667
+     }
+    },
+    "XSN": {
+     "current": {
+      "n": 71,
+      "tp": 34,
+      "fp": 6,
+      "fn": 15,
+      "tn": 16,
+      "accuracy": 0.704,
+      "recall": 0.694,
+      "precision": 0.85
+     },
+     "rf": {
+      "n": 71,
+      "tp": 34,
+      "fp": 6,
+      "fn": 15,
+      "tn": 16,
+      "accuracy": 0.704,
+      "recall": 0.694,
+      "precision": 0.85
+     }
+    },
+    "ZDH": {
+     "current": {
+      "n": 49,
+      "tp": 19,
+      "fp": 14,
+      "fn": 2,
+      "tn": 14,
+      "accuracy": 0.673,
+      "recall": 0.905,
+      "precision": 0.576
+     },
+     "rf": {
+      "n": 49,
+      "tp": 19,
+      "fp": 14,
+      "fn": 2,
+      "tn": 14,
+      "accuracy": 0.673,
+      "recall": 0.905,
+      "precision": 0.576
+     }
+    }
+   }
+  }
+ },
+ "since": {
+  "note": "規則を固定した日（2026-12-23）以後の撮影だけの成績。除いた在を、前後 2 日の所有者の答えと比べる。absent＝除いて正しかった数、present＝艦がいた数。adopt＝札の数に入れるか決める線（先に固定）：答えの付いた件数・港の数・不在の割合",
+  "from_utc": "2026-12-23T00:00:00Z",
+  "scenes": 0,
+  "held": 0,
+  "answered": 0,
+  "absent": 0,
+  "present": 0,
+  "absent_share": null,
+  "by_site": {},
+  "adopt": {
+   "held_answered_min": 10,
+   "sites_min": 3,
+   "absent_share_min": 0.8
+  },
+  "adopt_met": false
+ },
+ "credit": "Contains modified Copernicus Sentinel data 2024, 2025, 2026",
+ "attribution": "岸壁の線・区間：(c) OpenStreetMap contributors（ODbL 1.0）"
+}
