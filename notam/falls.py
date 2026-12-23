@@ -12,7 +12,8 @@ from datetime import datetime, timedelta
 
 from notam import attribution as A
 
-WEST, EAST, SOUTH, NORTH = 100.0, 240.0, -60.0, 66.0   # longitudes 0-360: from the seas north of Australia to the American coast
+WEST, EAST, SOUTH, NORTH = 100.0, 220.0, -60.0, 66.0   # longitudes 0-360: from the seas north of Australia to beyond Hawaii (140W;
+                                                       # east of it lie the areas of the launches from California)
 PACIFIC_LON = 145.0      # an area with no launch source whose middle is east of this is listed here, not with the launches
 NEAR_KM = 40.0           # two authorities give the same corner in whole minutes, and a FIR cuts the area at its boundary
 SAME_SHARE = 0.8         # ... so the smaller of two notices of one area has this share of its corners in or on the larger

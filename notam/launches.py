@@ -108,6 +108,11 @@ def merge(history: dict, extract: dict) -> dict:
     for n in extract["notices"]:
         prev = seen.get(n["key"])
         seen[n["key"]] = {**n, "first_seen_utc": prev["first_seen_utc"] if prev else now, "last_seen_utc": now}
+    # a Pacific location that could not be read this time: its notices count as seen
+    missing = set(extract.get("pacific_missing") or [])
+    for k, n in seen.items():
+        if k.count(":") == 2 and k.split(":")[1] in missing:
+            n["last_seen_utc"] = now
     # NOTAMs that another NOTAM cancelled or replaced (notam/extract.mjs replacedNotams), kept for the notices stored here
     ended = history.setdefault("replaced", {})
     ended.update({k: v for k, v in (extract.get("replaced") or {}).items() if k in seen})   # the newest list for a key

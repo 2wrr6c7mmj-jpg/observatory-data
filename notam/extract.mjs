@@ -98,6 +98,28 @@ export function joinCorners(list) {
   return [{kind: 'polygon', points: pts}];
 }
 
+// The NOTAMs of the Pacific (KZAK, Guam: notam-collector pacific.mjs) that close an area for a launch or a re-entry: "SPACEX HAS
+// PLANNED A ROCKET LAUNCH. DEBRIS FM THIS LAUNCH WILL FALL W..." (A6151/26), "ZAK AIRSPACE DCC STARSHIP FLT 16 STLK 31-3 STNR ALT
+// RESERVATION REENTRY WI AN AREA DEFINED AS ..." (A6119/26). Not the tracks that go round it ("TDM TRK"), nor other reservations.
+const PACIFIC = 'https://raw.githubusercontent.com/2wrr6c7mmj-jpg/notam-collector/data/public/api/nms-pacific.json';
+const PACIFIC_FALL = /\bSTARSHIP\b|\bSPACEX\b|\bROCKET\b|\bMISSILE\b|\bSPACE\s?(?:CRAFT|DEBRIS|LAUNCH|VEHICLE|FLIGHT)|\bLAUNCH VEHICLE\b|\bRE-?ENTRY\b/i;
+export function pacificNotices(payload) {
+  const out = [];
+  for (const item of payload?.items ?? []) {
+    const text = String(item?.text ?? ''), found = PACIFIC_FALL.exec(text);
+    if (!found || /\bNOTAMC\b|\bTDM TRK\b/.test(text) || !(item.shapes ?? []).some(s => s?.kind === 'polygon' || s?.kind === 'circle')) continue;
+    out.push({
+      // another state's NOTAM can have the same number (A6189/26 of KZAK and of China): the location is part of the key
+      key: `aviation:${item.location}:${item.id}`, source: 'aviation', id: item.id, authority: item.location, url: FAA_SEARCH, location: item.location,
+      start_utc: iso(item.start), end_utc: iso(item.end), evidence: ['pacific-fall', found[0]], shapes: shapes(item.shapes), text: text.slice(0, 1500),
+    });
+  }
+  return out;
+}
+/** The locations whose last reading failed or is old: their stored notices are not taken for withdrawn. */
+export const pacificMissing = (payload, now = Date.now()) => (payload?.statuses ?? [{code: 'KZAK'}, {code: 'PGZU'}, {code: 'PGUM'}])
+  .filter(s => !(s.fetchedAt && now - s.fetchedAt < 6 * 3600000)).map(s => s.code);
+
 /** The publisher's page for an item (http(s) only); for aviation FAA NOTAM Search when the item names none. */
 export function sourceUrl(item, source) {
   const url = typeof item?.sourceUrl === 'string' ? item.sourceUrl.trim() : '';
@@ -126,6 +148,14 @@ export function replacedNotams(data) {
     if (!m || m[1] !== item.id) continue;
     (out[`aviation:${m[3]}`] ??= []).push({by: m[1], how: m[2] === 'C' ? 'cancelled' : 'replaced', location: item.location ?? null, at: iso(item.start)});
   }
+  return out;
+}
+
+/** The same for the Pacific, by its own keys. */
+export function pacificReplaced(payload) {
+  const out = {};
+  for (const item of payload?.items ?? [])
+    for (const [key, list] of Object.entries(replacedNotams({aviation: {items: [item]}}))) (out[key.replace('aviation:', `aviation:${item.location}:`)] ??= []).push(...list);
   return out;
 }
 
@@ -158,9 +188,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const [out, input] = process.argv.slice(2);
   try {
     const {data, file, builtAt, via} = await snapshot(input);
-    const notices = launchNotices(data);
+    // The Pacific is read beside the snapshot; without it the rest goes on.
+    let pacific = null;
+    if (!input) try { pacific = JSON.parse(new TextDecoder().decode(await download(PACIFIC, 16 * 1024 * 1024))); }
+    catch (error) { console.log(`::warning title=nms-pacific::${String(error?.message ?? error).slice(0, 200)}`); }
+    const over = pacificNotices(pacific);
+    const notices = [...launchNotices(data), ...over];
     await writeFile(out, JSON.stringify({snapshot: file, snapshot_built: builtAt, retrieved_utc: iso(Date.now()), notices,
-      replaced: replacedNotams(data)}) + '\n');
+      replaced: {...replacedNotams(data), ...pacificReplaced(pacific)}, pacific_missing: pacificMissing(pacific)}) + '\n');
     console.log(`::notice::launch notices: ${notices.length} from ${file} (${via})`);
   } catch (error) {
     // Without this the runner only reports "exit code 1" and the reason stays in the log.

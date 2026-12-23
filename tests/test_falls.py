@@ -96,6 +96,26 @@ class Falls(unittest.TestCase):
         self.assertEqual([sorted(m["id"] for m in x["notices"]) for x in out["launches"]], [["P7100/26", "P7101/26"]])
         self.assertNotIn("P7101/26", [m["id"] for x in out["falls"] for m in x["notices"]])
 
+    def test_the_notams_of_the_pacific_centre_join_the_same_area(self):
+        def k(nid, ring, text, key="KZAK"):
+            return Z.normalise({"key": f"aviation:{key}:{nid}", "id": nid, "source": "aviation", "location": key, "authority": key, "evidence": ["pacific-fall", "STARSHIP"],
+                                "first_seen_utc": "2026-12-19T00:00:00Z", "last_seen_utc": "2026-12-20T10:00:00Z", "start_utc": "2026-12-20T23:45:00Z", "end_utc": "2026-12-21T03:16:00Z",
+                                "shapes": [{"kind": "polygon", "points": ring}], "text": f"{nid} NOTAMN\nQ) KZAK/QRAXX/IV/NBO/W/000/999/\nA) KZAK E) {text}"})
+        east = [p for p in RING_A if p[1] < 0 or p[1] > 165]
+        z = k("A6119/26", east, "ZAK AIRSPACE DCC STARSHIP FLT 16 STNR ALT RESERVATION REENTRY WI AN AREA")
+        self.assertEqual((z["kind"], z["issuer"], z["country"]), ("fall", "米国（航空当局 KZAK）", "US"))
+        first = built(more=[z])["falls"][0]
+        self.assertEqual(sorted(m["id"] for m in first["notices"] if m["role"] == "main"), ["A6119/26", "NAVAREA XI 26-0553", "P6288/26"])
+        # off California: the areas of the launches from there
+        off = k("A6200/26", [[33, -125], [33, -121], [30, -121], [30, -125]], "SPACEX HAS PLANNED A ROCKET LAUNCH")
+        self.assertNotIn("A6200/26", [m["id"] for x in built(more=[off])["falls"] for m in x["notices"]])
+
+    def test_a_pacific_location_not_read_keeps_its_notices(self):
+        old = {"key": "aviation:KZAK:A1/26", "first_seen_utc": "a", "last_seen_utc": "2026-12-20T00:00:00Z"}
+        cn = {"key": "aviation:A1/26", "first_seen_utc": "a", "last_seen_utc": "2026-12-20T00:00:00Z"}
+        h = L.merge({"notices": {old["key"]: dict(old), cn["key"]: dict(cn)}}, {"retrieved_utc": "2026-12-20T02:00:00Z", "notices": [], "pacific_missing": ["KZAK"]})
+        self.assertEqual([h["notices"][k["key"]]["last_seen_utc"] for k in (old, cn)], ["2026-12-20T02:00:00Z", "2026-12-20T00:00:00Z"])
+
     def test_the_days_left_are_counted(self):
         left = lambda now: next(m["reserve_slots"] for x in built(now)["falls"] for m in x["notices"] if m["id"] == "NAVAREA XI 26-0553")
         self.assertEqual((left(NOW), left(datetime(2026, 12, 22, 12, tzinfo=timezone.utc))), (6, 4))

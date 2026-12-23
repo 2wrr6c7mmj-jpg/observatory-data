@@ -89,6 +89,24 @@ test('keeps the falling areas of HYDROPAC, whose text is only facts, and joins t
   assert.equal(joinCorners(mixed), mixed);
 });
 
+test('the Pacific: reservations for launches and re-entries, under keys of their own', async () => {
+  const {pacificNotices, pacificReplaced, pacificMissing} = await import('./extract.mjs');
+  const area = [{kind: 'polygon', points: [[22, -170], [23, -160], [21, -160], [20, -170]]}];
+  const it = (id, body, shapes = area, type = 'NOTAMN') => ({id, location: 'KZAK', start: Date.UTC(2026, 11, 22, 20), end: Date.UTC(2026, 11, 23), shapes, text: `${id} ${type}\nQ) KZAK/QRAXX/IV/NBO/W/000/999/\nA) KZAK E) ${body}`});
+  const payload = {items: [
+    it('A6119/26', 'ZAK AIRSPACE DCC STARSHIP FLT 16 STLK 31-3 STNR ALT RESERVATION REENTRY WI AN AREA DEFINED AS ...'),
+    it('A6151/26', 'SPACEX HAS PLANNED A ROCKET LAUNCH. DEBRIS FM THIS LAUNCH WILL FALL WI AN AREA ...'),
+    it('A6131/26', 'ZAK AIRSPACE DCC BRAVO THREE STNR ALT RESERVATION WI AN AREA DEFINED AS ...'),
+    it('A6179/26', '(TDM TRK A ... FOR STARSHIP REENTRY)'),
+    it('A6192/26', 'AIRSPACE W237J ACT', [{kind: 'point', points: [[47, -125]]}]),
+    it('A6148/26', 'ZAK AIRSPACE SPACEX HAS PLANNED A ROCKET LAUNCH. CANCELED', [], 'NOTAMC A6120/26'),
+  ], statuses: [{code: 'KZAK', fetchedAt: 1e12}, {code: 'PGZU', fetchedAt: null}]};
+  assert.deepEqual(pacificNotices(payload).map(n => n.key), ['aviation:KZAK:A6119/26', 'aviation:KZAK:A6151/26']);
+  assert.deepEqual(Object.keys(pacificReplaced(payload)), ['aviation:KZAK:A6120/26']);
+  assert.deepEqual([pacificMissing(payload, 1e12 + 3600000), pacificMissing(payload, 1e12 + 7 * 3600000)], [['PGZU'], ['KZAK', 'PGZU']]);
+  assert.deepEqual([pacificNotices(null), pacificMissing(null)], [[], ['KZAK', 'PGZU', 'PGUM']]);
+});
+
 // The transport cases below build manifests with NOTAM Watch's own (vendored) writer.
 import {fetchSnapshot} from './extract.mjs';
 import {makeSnapshotTransport, snapshotHash} from './vendor/snapshot-transport.mjs';

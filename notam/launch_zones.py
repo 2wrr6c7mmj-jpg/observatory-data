@@ -248,6 +248,8 @@ def normalise(n: dict) -> dict:
     kind = kind_of(text)
     if kind is None and "cn-closure" in (n.get("evidence") or []):
         kind = "closure"   # China's short surface-to-unlimited closure (notam/extract.mjs cnClosure)
+    if kind is None and "pacific-fall" in (n.get("evidence") or []):
+        kind = "fall"      # a reservation for a launch or a re-entry over the Pacific (notam/extract.mjs pacificNotices)
     out = {**n, "kind": kind, "stated_site": stated_site(text), "country": cc, "issuer": issuer, "period_basis": "notam-watch",
            "actor": actor_of(text),
            # the text speaks of the launch itself, whatever its kind: a warning that gives the launch point and the debris

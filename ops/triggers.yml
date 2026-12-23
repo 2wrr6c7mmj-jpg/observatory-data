@@ -127,7 +127,7 @@ nodes:
       - {dispatch: true}
     dispatches:
       - {to: od/proto, via: .github/workflows/notam-military.yml, token: GITHUB_TOKEN}
-    reads: [https://notam-watch.pages.dev/data/manifest.json, https://ll.thespacedevs.com/]
+    reads: [https://notam-watch.pages.dev/data/manifest.json, https://ll.thespacedevs.com/, https://raw.githubusercontent.com/2wrr6c7mmj-jpg/notam-collector/data/public/api/nms-pacific.json]
     writes: [docs/data/notam/, docs/data/launches/notices.json, docs/data/launches/events.json,
              docs/data/launches/zones.json, docs/data/launches/ll2.json]
     code: [notam/**, collectors/ll2.py]
