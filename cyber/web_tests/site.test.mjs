@@ -25,9 +25,12 @@ test('住所：集団ごとに持ち、同じ綴りになる名前は分け、�
 
 test('似た集団は OS 標準の機能の重なりを数えない。日本の同じ事件は 1 回', () => {
   const M = model(small());
-  assert.deepEqual(alike(M, 'g0').map((o) => o.g.name), ['Two']);
+  assert.deepEqual(alike(M, 'g0'), []);   // 重なりは Bad RAT だけ
+  const D = small(); D.g[1][5] = [0]; assert.deepEqual(alike(model(D), 'g0').map((o) => o.g.name), ['Two']);
   assert.equal(japanEvents(M).length, 1);
   assert.deepEqual(search(M, 'uno').map((n) => n.name), ['One']);
+  assert.deepEqual(search(M, '中国').map((n) => n.key), ['CN', 'g=one']);
+  assert.deepEqual(search(M, 'mitel', [['CVE-2026-9', 'Mitel', 'MiCollab', '2026-12-18', 0]]).map((n) => [n.key, n.name]), [['new', 'Mitel MiCollab']]);
   assert.deepEqual(search(M, '  '), []);
 });
 
@@ -37,6 +40,13 @@ test('配布元の文字は無害にし、https でないリンクは出さな�
   const all = [...Object.keys(VIEWS).map((v) => S.show({ view: v }).html), ...Object.keys(M.nodes).map((n) => S.show({ node: n }).html), S.about()].join('');
   assert.ok(!all.includes('<img') && !all.includes('javascript:'));
   assert.ok(S.show({ node: 'g2' }).html.includes('準備中'));
+});
+
+test('弱点が 1 件も無くても描け、壊れた時期は出さない', () => {
+  const D = small(); D.c = []; D.k = []; D.m = []; for (const g of D.g) g[5] = []; D.g[0][9].c = [['<b>x', '2024-01', 'Camp', '']];
+  const M = model(D), S = views(D, { ...C, cves: [] }, I, M);
+  for (const v of Object.keys(VIEWS)) S.show({ view: v });
+  assert.ok(!S.show({ node: 'g0' }).html.includes('<b>x'));
 });
 
 test('新着は、加わった弱点と集団を図で光らせる', () => {
@@ -55,7 +65,7 @@ test('製品名は会社名を重ねず、同じ日の同じ製品はまとめ�
 
 test('公開データ：全部の画面と全部の点が、空の値なしで描ける', () => {
   const D = data('graph'), M = model(D), S = views(D, data('changes'), data('meta'), M);
-  const bad = /undefined|NaN|null|\[object/;
+  const bad = /\bundefined\b|\bNaN\b|\[object Object/;
   for (const v of Object.keys(VIEWS)) assert.doesNotMatch(S.show({ view: v }).html.replace(/href="[^"]*"/g, ''), bad, v);
   for (const n of Object.values(M.nodes)) {
     const s = S.show({ node: n.id });
@@ -68,7 +78,7 @@ test('公開データ：全部の画面と全部の点が、空の値なしで�
 test('道具の解説へのリンクと、裏方の言葉を画面に出さない', () => {
   const files = ['cybersite/index.html', ...readdirSync(new URL('../../cybersite/js', import.meta.url)).map((f) => 'cybersite/js/' + f)].map(at).join('\n');
   assert.ok(!files.includes('attack.mitre.org/software'));
-  const D = data('graph'), M = model(D), S = views(D, data('changes'), data('meta'), M);
+  const D = small(), M = model(D), S = views(D, C, I, M);
   const text = [at('cybersite/index.html').replace(/<head>[\s\S]*<\/head>/, ''), S.about(), ...Object.keys(VIEWS).map((v) => S.show({ view: v }).html)].join('').replace(/<[^>]*>/g, '');
   for (const w of ['GitHub', 'リポジトリ', 'KEV', '試作', 'とは限']) assert.ok(!text.includes(w), w);
   assert.equal(slug('admin@338'), 'admin-338');

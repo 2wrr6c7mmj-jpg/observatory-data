@@ -6,9 +6,11 @@ export const VIEWS = { jp: '日本が標的', new: '新着', CN: '中国', RU: '
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '');
+// よく使われる片仮名の呼び名
+const KANA = { ラザルス: 'Lazarus Group', キムスキー: 'Kimsuky', サンドワーム: 'Sandworm Team', ミラーフェイス: 'MirrorFace', ボルトタイフーン: 'Volt Typhoon', ソルトタイフーン: 'Salt Typhoon', フラックスタイフーン: 'Flax Typhoon', ファンシーベア: 'APT28', コージーベア: 'APT29', ミミカッツ: 'Mimikatz', コバルトストライク: 'Cobalt Strike' };
 export const fold = (s) => String(s).toLowerCase().replace(/[\s_\-.]/g, '');
 export const slug = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
-export const ym = (d) => { const [y, m] = String(d).split('-'); return m ? `${y}年${+m}月` : `${y}年`; };
+export const ym = (d) => { if (!/^\d{4}(-\d\d)?$/.test(d)) return '時期不明'; const [y, m] = String(d).split('-'); return m ? `${y}年${+m}月` : `${y}年`; };
 export const jd = (d) => { const [y, m, k] = String(d).split('-'); return `${y}年${+m}月${+k}日`; };
 export const md = (d) => { const [, m, k] = String(d).split('-'); return `${+m}月${+k}日`; };
 
@@ -28,7 +30,7 @@ export function model(D) {
     let k = key; for (let i = 2; path[k]; i++) k = `${key}-${i}`;   // 同じ綴りになる名前には番号を付ける
     nodes[id] = { id, path: k, ...o }; near[id] = []; path[k] = id;
   };
-  D.s.forEach((s, i) => add(`s${i}`, `t=${slug(s[0])}`, { t: 's', name: s[0], virus: s[2], kind: D.f[s[3]], x: s[4], y: s[5] }));
+  D.s.forEach((s, i) => add(`s${i}`, `t=${slug(s[0])}`, { t: 's', name: s[0], virus: s[2] && !D.f[s[3]].endsWith('の道具'), kind: D.f[s[3]], x: s[4], y: s[5] }));
   D.c.forEach((c, i) => add(`c${i}`, `v=${slug(c[0])}`, { t: 'c', name: c[0], product: maker(c[1]), date: c[2], ransom: c[3], x: c[4], y: c[5] }));
   D.g.forEach((g, i) => {
     const id = `g${i}`;
@@ -50,14 +52,14 @@ export function route(hash, M) {
   return { key: 'jp', view: 'jp' };
 }
 
-/** 似た集団。使う人の少ない道具・弱点が重なるほど上。OS 標準の機能は数えない */
+/** 似た集団。使う人の少ない道具・弱点が重なるほど上。重なりが 1 つだけの集団と、OS 標準の機能は数えない */
 export function alike(M, id, top = 5) {
   const use = (i) => M.nodes[i].kind !== BUILTIN, w = (i) => Math.log(M.groups.length / M.near[i].length);
   const sum = (l) => l.reduce((a, i) => a + w(i), 0), mine = new Set(M.near[id].filter(use)), A = sum([...mine]);
   return M.groups.filter((g) => g.id !== id).map((g) => {
     const both = M.near[g.id].filter((i) => mine.has(i)).sort((a, b) => w(b) - w(a)), s = sum(both);
     return { g, both, v: s / (A + sum(M.near[g.id].filter(use)) - s || 1) };
-  }).filter((o) => o.both.length).sort((a, b) => b.v - a.v || a.g.name.localeCompare(b.g.name)).slice(0, top);
+  }).filter((o) => o.both.length > 1).sort((a, b) => b.v - a.v || a.g.name.localeCompare(b.g.name)).slice(0, top);
 }
 
 /** 何集団が使ったか。多い順 */
@@ -73,8 +75,16 @@ export function japanEvents(M) {
     .filter(([e]) => { const k = e.slice(0, 5).join('|'); return !seen.has(k) && seen.add(k); });
 }
 
-export function search(M, text, max = 12) {
+/** 検索。[{ key: 住所, node?, name, sub }]。国・切り替えの名前、道具の種類、新しい弱点も拾う */
+export function search(M, text, fresh = [], max = 12) {
   const s = fold(text); if (!s) return [];
-  return Object.values(M.nodes).filter((n) => fold([n.name, ...(n.aka || []), n.product || ''].join('|')).includes(s))
-    .sort((a, b) => fold(b.name).startsWith(s) - fold(a.name).startsWith(s) || M.near[b.id].length - M.near[a.id].length).slice(0, max);
+  const out = Object.entries(VIEWS).filter(([, t]) => fold(t).includes(s)).map(([key, name]) => ({ key, name, sub: '一覧' }));
+  const kana = Object.entries(KANA).filter(([k]) => fold(k).includes(s)).map(([, v]) => v);
+  const score = (n) => (kana.includes(n.name) ? 4 : 0) + (fold(n.name).startsWith(s) ? 2 : 0) + (fold(n.name).includes(s) ? 1 : 0);
+  const nodes = Object.values(M.nodes).filter((n) => kana.includes(n.name) || fold([n.name, ...(n.aka || []), n.product || '', n.kind || '', COUNTRY[n.cc] || ''].join('|')).includes(s))
+    .sort((a, b) => score(b) - score(a) || M.near[b.id].length - M.near[a.id].length);
+  out.push(...nodes.map((n) => ({ key: n.path, node: n, name: n.name, sub: n.kind || n.product || '' })));
+  const seen = new Set(nodes.map((n) => n.name));
+  for (const o of bundle(fresh.filter((k) => !seen.has(k[0]) && fold(`${k[0]}|${k[1]} ${k[2]}`).includes(s)))) out.push({ key: 'new', name: o.name, sub: `新着の弱点 ${o.list.length > 1 ? `${o.list.length}件` : o.list[0][0]}` });
+  return out.slice(0, max);
 }

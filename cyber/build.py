@@ -116,7 +116,7 @@ def assemble(src, layout, day):
         info = {"w": who, "a": p["aims"] if p else "", "t": p["targets"] if p else "", "d": p["record"] if p else "",
                 "r": p["spread"] if p else "", "s": p["start"] if p else 0, "R": g["report_years"],
                 "I": sorted([y, n] for y, n in years.items()), "n": g["reports"], "c": sorted(camps[gid]), "e": ev,
-                "k": int(bool(japan) or gid in src["recent"]["searched"])}
+                "k": int(gid in src["recent"]["searched"])}
         if official[gid]:
             info["o"] = sorted(official[gid])
         if g.get("url"):

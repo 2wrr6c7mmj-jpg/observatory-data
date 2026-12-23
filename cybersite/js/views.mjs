@@ -14,10 +14,10 @@ export function views(D, C, I, M) {
   const event = (e, g) => `<div class="ev"><time>${ym(e[0])}</time><div>${esc([e[1], e[2]].filter(Boolean).join('の') || '標的は不明')}<small><span>${esc(e[3])}</span>${g ? `<button type="button" data-id="${g.id}">${esc(g.name)}</button>` : ''}${link(e[4], e[7] || '出典')}${e[8] ? `<em>${esc(e[8])}</em>` : ''}</small></div></div>`;
 
   const years = (p) => {
-    const R = Object.fromEntries(p.R), E = Object.fromEntries(p.I), ys = [...p.R, ...p.I].map((a) => a[0]); if (p.s) ys.push(p.s); if (!ys.length) return '';
+    const R = Object.fromEntries(p.R), E = Object.fromEntries(p.I), ys = [...p.R, ...p.I].map((a) => a[0]), seen = [...p.I.map((a) => a[0]), ...p.c.map((c) => +c[0].slice(0, 4))]; if (p.s) ys.push(p.s); if (!ys.length) return '';
     const a = Math.min(...ys, 2020), Y = Array.from({ length: NOW - a + 1 }, (_, i) => a + i), me = Math.max(1, ...p.I.map((i) => i[1])), mr = Math.max(1, ...p.R.map((i) => i[1]));
     const late = Y.some((y) => y > 2024 && E[y]);
-    return `<h3>活動の歴史<span>${p.s ? `${p.s}年から` : ''}</span></h3><div class="yr" role="img" aria-label="${Y.filter((y) => E[y] || R[y]).map((y) => `${y}年 事件${E[y] || 0} 報告${R[y] || 0}`).join('、')}">${Y.map((y) => `<div>${!p.k && y > 2024 && !E[y] ? '<s class="na"></s>' : `<s style="height:${(E[y] || 0) / me * 46}px"></s>`}<s style="height:${(R[y] || 0) / mr * 28}px"></s><em class="n">${y === a || (y % 5 === 0 && y - a > 2) ? y : ''}</em></div>`).join('')}</div>`
+    return `<h3>活動の歴史<span>${p.s && !seen.some((y) => y < p.s) ? `${p.s}年から` : ''}</span></h3><div class="yr" role="img" aria-label="${Y.filter((y) => E[y] || R[y]).map((y) => `${y}年 事件${E[y] || 0} 報告${R[y] || 0}`).join('、')}">${Y.map((y) => `<div>${!p.k && y > 2024 && !E[y] ? '<s class="na"></s>' : `<s style="height:${(E[y] || 0) / me * 46}px"></s>`}<s style="height:${(R[y] || 0) / mr * 28}px"></s><em class="n">${y === a || (y % 5 === 0 && y - a > 2) ? y : ''}</em></div>`).join('')}</div>`
       + `<div class="lg"><span><i></i>始まった事件（最大 ${p.I.length ? me : 0}）</span><span><i class="rep"></i>出た報告（最大 ${p.R.length ? mr : 0}）</span>${p.k ? (late ? '' : '<span>2025年以降の事件は見つかっていない</span>') : '<span><i class="na"></i>事件は未収集</span>'}</div>`;
   };
   const events = (list) => {
@@ -38,7 +38,7 @@ export function views(D, C, I, M) {
   };
   const country = (c, note = '') => { const L = M.groups.filter((g) => g.cc === c); return set(`${COUNTRY[c]}とされる集団`, `${L.length}集団。${note}`, L); };
   const rank = (t, title, sub) => {
-    const L = M.dots.filter((n) => n.t === t).sort((a, b) => near[b.id].length - near[a.id].length).slice(0, 12), max = near[L[0].id].length;
+    const L = M.dots.filter((n) => n.t === t).sort((a, b) => near[b.id].length - near[a.id].length).slice(0, 12), max = L.length ? near[L[0].id].length : 1;
     const main = new Set(L.map((n) => n.id));
     return { main, lit: new Set([...main, ...L.flatMap((n) => near[n.id])]), html: head(title, sub) + L.map((n) => row(n.id, near[n.id].length, t === 'c' ? product(n) : esc(n.kind), near[n.id].length / max * 100)).join('') };
   };
@@ -46,7 +46,7 @@ export function views(D, C, I, M) {
   const VIEW = {
     jp() {
       const L = M.groups.filter((g) => g.jp), cn = L.filter((g) => g.cc === 'CN').length, E = japanEvents(M), f = (l) => l.map(([e, g]) => event(e, g)).join('');
-      return set('日本が標的の集団', `${L.length}集団のうち${cn}が中国とされる集団です。`, L, `<h3>日本が標的に入った事件<span class="n">${E.length}</span></h3>${f(E.slice(0, 5))}${more(E.length - 5, f(E.slice(5)))}`);
+      return set('日本が標的の集団', `${L.length}集団のうち${cn}が中国とされる集団です。`, L, `<h3>日本が標的に入った記録<span class="n">${E.length}</span></h3>${f(E.slice(0, 5))}${more(E.length - 5, f(E.slice(5)))}`);
     },
     new() {
       const at = Object.fromEntries(M.dots.filter((n) => n.t === 'c').map((n) => [n.name, n.id])), byName = Object.fromEntries(M.groups.map((g) => [g.name, g.id]));
@@ -56,7 +56,7 @@ export function views(D, C, I, M) {
         return `<div class="row"><b><i class="d v"></i>${esc(o.name)}</b><span class="n">${md(o.day)}</span><small>${[o.list.length > 1 ? `${o.list.length}件` : '', o.list.some((k) => k[4]) ? '身代金型の攻撃で使用' : '', ids.slice(0, 3).join('、') + (ids.length > 3 ? ` ほか${ids.length - 3}` : '')].filter(Boolean).join('。')}</small></div>`
           + (known.length ? `<div class="tags">${known.map((k) => tag(at[k[0]])).join('')}</div>` : '');
       }, V = bundle(C.cves), first = V.slice(0, 12), rest = V.slice(12);
-      const top = Math.max(...D.m.map((m) => m[1])), last = String(I.kev_version).split('.').map(Number);
+      const top = Math.max(1, ...D.m.map((m) => m[1])), last = String(I.kev_version).split('.').map(Number);
       return { main, lit: main.size ? new Set([...main, ...[...main].flatMap((i) => near[i].filter((o) => N[o].x != null))]) : null, html: head('新着', `直近30日（${md(next(C.since))}から${md(C.until)}）に加わったものです。`)
         + (C.events.length ? `<h3>事件<span class="n">${C.events.length}</span></h3>${C.events.toReversed().map((e) => event([e[2], e[3], e[4], e[5], e[6], 0, 0, e[7]], N[byName[e[1]]])).join('')}` : '')
         + (C.groups.length ? `<h3>集団<span class="n">${C.groups.length}</span></h3><div class="tags">${C.groups.map((g) => (byName[g[1]] ? tag(byName[g[1]]) : '')).join('')}</div>` : '')
@@ -95,9 +95,9 @@ export function views(D, C, I, M) {
 
   const about = () => {
     const [mitre] = I.sources, when = I.checked || {};
-    return `<p>線は、その集団が使ったと公開の報告に書かれた道具と弱点です。国の色は、公開の情報で名指しされた国を表します。日本が標的の集団は、MITRE の説明か事件の記録で、標的に日本が入っているものです。規模は、記録された道具・事件・報告の数と、届いた範囲で表します。事件は2024年までが EuRepoC の記録、2025年以降は日本が標的の集団を中心に、各国政府と調査会社の発表から集めました。年は始まった年です。道具は種類だけを載せています。似た集団は、使う集団の少ない道具や弱点が重なるほど上に出ます。</p>`
+    return `<p>線は、その集団が使ったと公開の報告に書かれた道具と弱点です。国の色は、公開の情報で名指しされた国を表します。日本が標的の集団は、MITRE の説明か事件の記録で、標的に日本が入っているものです。規模は、記録された道具・事件・報告の数と、届いた範囲で表します。事件は2024年までが EuRepoC の記録、2025年以降は日本が標的の集団を中心に、各国政府と調査会社の発表から集めました。年は始まった年です。道具は種類だけを載せています。似た集団は、道具や弱点が2つ以上重なる集団を、使う集団の少ないものが重なる順に並べています。</p>`
       + I.sources.map((s) => `<p>${s.url ? link(s.url, s.name) : esc(s.name)}：${esc(s.use)}${s === mitre ? `（v${esc(I.attack_version)}）` : ''}${s === mitre || !s.terms ? '' : `。${esc(s.terms)}`}</p>`).join('')
       + (when.kev ? `<p>弱点は${jd(when.kev)}、集団と道具は${jd(when.attack || when.kev)}に配布元を確認しました。</p>` : '') + `<p lang="en">${esc(mitre.terms)}</p>`;
   };
-  return { mark, about, nav: Object.entries(VIEWS), show: (r) => (r.view ? VIEW[r.view]() : { main: new Set([r.node]), lit: new Set([r.node, ...near[r.node].filter((o) => N[o].x != null)]), html: N[r.node].t === 'g' ? group(N[r.node]) : thing(N[r.node]) }) };
+  return { mark, about, nav: Object.entries(VIEWS).map(([k, t]) => [k, (COUNTRY[k] ? `<i class="d" style="--c:var(--${k})"></i>` : '') + esc(t)]), show: (r) => (r.view ? VIEW[r.view]() : { main: new Set([r.node]), lit: new Set([r.node, ...near[r.node].filter((o) => N[o].x != null)]), html: N[r.node].t === 'g' ? group(N[r.node]) : thing(N[r.node]) }) };
 }

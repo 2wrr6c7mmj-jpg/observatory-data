@@ -128,7 +128,7 @@
 "G1031":{"name":"Saint Bear","country":"RU","start":2021,"who":"ロシア系とされる集団","aims":"諜","targets":"ウクライナ、ジョージア","record":"","spread":"","japan":0},
 "G1045":{"name":"Salt Typhoon","country":"CN","start":2019,"who":"中国の国家支援","aims":"諜","targets":"米国の大手通信会社、接続事業者","record":"通信網の設備に多数侵入","spread":"","japan":0},
 "G0034":{"name":"Sandworm Team","country":"RU","start":2009,"who":"ロシア軍参謀本部情報総局（GRU）74455部隊","aims":"壊諜","targets":"ウクライナの電力・政府など","record":"ウクライナの停電（2015・2016年）、NotPetya（2017年）。2020年に米国が将校6人を起訴","spread":"","japan":0},
-"G0029":{"name":"Scarlet Mimic","country":"CN","start":0,"who":"名指しはないが、動機は中国政府と重なる","aims":"監","targets":"少数派の権利を訴える活動家","record":"","spread":"","japan":0},
+"G0029":{"name":"Scarlet Mimic","country":"","start":0,"who":"名指しはないが、動機は中国政府と重なる","aims":"監","targets":"少数派の権利を訴える活動家","record":"","spread":"","japan":0},
 "G1015":{"name":"Scattered Spider","country":"","start":2022,"who":"英語を母語とする犯罪集団","aims":"金","targets":"通信、技術、ゲーム、宿泊、小売、金融","record":"社内の IT 担当になりすます","spread":"","japan":0},
 "G1041":{"name":"Sea Turtle","country":"TR","start":2017,"who":"トルコ系とされる集団","aims":"諜","targets":"アジア・欧州・北米。ドメインの管理会社","record":"ネットの住所録（DNS）を乗っ取る","spread":"","japan":0},
 "G1057":{"name":"ShinyHunters","country":"","start":2019,"who":"犯罪集団","aims":"金","targets":"多数の業種","record":"個人情報を盗み、転売や脅迫に使う","spread":"","japan":0},

@@ -19,9 +19,11 @@ h1 small { display: none; font-size: 13px; font-weight: 400; color: var(--dim); 
 .find input::placeholder { color: var(--dim); opacity: 1; }
 #hits { position: absolute; z-index: 5; inset-inline-end: 0; top: 46px; width: min(340px, calc(100vw - 32px)); background: var(--face); border: 1px solid var(--line); max-height: 300px; overflow: auto; }
 #hits button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+#hits span { overflow-wrap: anywhere; }
+#hits small { display: block; font-size: 13px; color: var(--dim); }
 #hits p { margin: 0; padding: 12px; }
 #nav { position: sticky; top: 0; z-index: 4; display: flex; gap: 20px; overflow-x: auto; padding: 0 16px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
-#nav button { flex: none; height: 44px; color: var(--dim); border-bottom: 2px solid transparent; white-space: nowrap; }
+#nav button { display: flex; align-items: center; gap: 7px; flex: none; height: 44px; color: var(--dim); border-bottom: 2px solid transparent; white-space: nowrap; }
 #nav button[aria-pressed=true] { color: var(--ink); border-color: var(--hot); }
 
 #map { position: relative; overflow: hidden; height: 46vh; height: 46svh; min-height: 270px; }

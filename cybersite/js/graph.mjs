@@ -11,9 +11,9 @@ export class Graph {
     new ResizeObserver(() => this.size()).observe(cv.parentElement);
   }
   size() {
-    const first = !this.W, p = Math.min(devicePixelRatio || 1, 2), b = this.cv.parentElement;
+    const w0 = this.W, p = Math.min(devicePixelRatio || 1, 2), b = this.cv.parentElement;
     this.W = b.clientWidth; this.H = b.clientHeight; this.cv.width = this.W * p; this.cv.height = this.H * p;
-    if (first) this.fit(this.lit, true); else this.draw();
+    if (Math.abs(this.W - w0) > 40) this.fit(this.lit, true); else this.draw();
   }
   col(n) { return n.t === 'c' ? this.color.HOT : n.t === 's' ? this.color.INK : this.color[n.cc] || this.color.o; }
   X(n) { return (n.x - this.V.x) * this.V.k + this.W / 2; }
@@ -91,6 +91,7 @@ export class Graph {
     const hold = (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); };
     cv.addEventListener('touchstart', hold, { passive: false }); cv.addEventListener('touchmove', hold, { passive: false });
     cv.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button) return;
       cancelAnimationFrame(this.an); try { cv.setPointerCapture(e.pointerId); } catch { /* 合成の事象 */ }
       if (!pt.size) this.moved = 0; pt.set(e.pointerId, at(e)); this.multi = pt.size > 1; this.last = pt.size === 2 ? pinch() : null;
     });
@@ -110,6 +111,6 @@ export class Graph {
       if (one && !this.multi && this.moved < 8 && e.type === 'pointerup') { const n = this.hit(...p); if (n) this.pick(n.id); }
     };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-    cv.addEventListener('wheel', (e) => { e.preventDefault(); this.zoom(...at(e), Math.exp(-e.deltaY * .0015)); }, { passive: false });
+    cv.addEventListener('wheel', (e) => { if (this.paged() && !e.ctrlKey) return; e.preventDefault(); this.zoom(...at(e), Math.exp(-e.deltaY * .0015)); }, { passive: false });
   }
 }
