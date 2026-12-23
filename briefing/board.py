@@ -16,7 +16,10 @@ from . import script as T
 
 ROWS_MAX = 5
 KEY_MAX, VALUE_MAX = 10, 22
-UNIT = re.compile(r'(?:機|隻|人|名|発|両|基|門|回|件|日間|か国|km|キロ|％)')
+UNITS = r'(?:機|隻|人|名|発|両|基|門|回|件|日間|か国|km|キロ|％)'
+UNIT = re.compile(UNITS)
+PAIR = re.compile(r'(?<![\d.,])(\d[\d,]*(?:\.\d+)?[万億]?)\s*(' + UNITS + ')')   # 数と単位の組（14機の中の「4機」は組でない）
+KANJI_COUNT = re.compile(r'[〇一二三四五六七八九十百千]+\s*' + UNITS)
 NAME = re.compile(r'[ァ-ヶー]{3,}|[A-Za-z][A-Za-z0-9\-]{1,}')
 LINES = ('tw-median',)     # 画面が座標を持つ線：台湾海峡の中間線（台湾国防部の公表、2019-07-30）
 ZONES = ('tw-adiz',)       # 画面が座標を持つ区域：台湾の防空識別圏
@@ -48,6 +51,10 @@ def base_tw_aircraft(today, path=PLA_DAILY):
 BASES = {'tw-aircraft': base_tw_aircraft}
 
 
+def pairs_in(text):
+    return {(n.replace(',', ''), u) for n, u in PAIR.findall(T.fold(text))}
+
+
 def check_row(row, script, src_text):
     """1 行の確かめ。(使う行, None) か (None, 理由)。数は読み上げの文にあるものだけ、名前は文か元の記事にあるものだけ。"""
     if not isinstance(row, dict):
@@ -56,8 +63,8 @@ def check_row(row, script, src_text):
     if not 1 <= len(k) <= KEY_MAX or not 1 <= len(v) <= VALUE_MAX:
         return None, f'項目は {KEY_MAX} 字、値は {VALUE_MAX} 字まで'
     body = ''.join(ln['text'] for ln in script['lines'])
-    if not cue or cue not in body:
-        return None, 'cue が読み上げの文に無い'
+    if not cue or not any(cue in ln['text'] for ln in script['lines']):
+        return None, 'cue が読み上げの 1 つの文の中に無い'
     text = k + v + unit
     if T.BAD_CHARS.search(text) or T.RELATIVE.search(T.fold(text)) or any(w in text for w in T.BANNED):
         return None, '使えない語・記号がある'
@@ -67,7 +74,11 @@ def check_row(row, script, src_text):
     extra = T.numbers_in(re.sub(r'[A-Za-z][A-Za-z0-9\-]*', ' ', T.fold(text))) - T.numbers_in(body)
     if extra:
         return None, '読み上げの文に無い数がある（' + '・'.join(sorted(extra)) + '）'
-    if unit and not (UNIT.fullmatch(unit) and re.fullmatch(r'\d[\d,.]*(?:[万億])?', T.fold(v)) and re.search(re.escape(T.fold(v)) + r'\s*' + re.escape(unit), T.fold(body))):
+    if unit and not (UNIT.fullmatch(unit) and re.fullmatch(r'\d[\d,.]*[万億]?', T.fold(v))):
+        return None, '数か単位の形が違う'
+    if KANJI_COUNT.search(k + v):
+        return None, '数は漢数字でなくアラビア数字で書く'
+    if not pairs_in(k + ' ' + v + unit) <= pairs_in(body):
         return None, '数と単位の組が読み上げの文に無い'
     seen = (script['headline'] + body + src_text).lower()
     alien = [w for w in NAME.findall(v) if w.lower() not in seen]
@@ -116,7 +127,8 @@ def anim_extra(ev, script):
     if not isinstance(a, dict):
         return {}, []
     body = ''.join(ln['text'] for ln in script['lines'])
-    said = {int(n) for n in re.findall(r'(\d+)\s*(?:機|隻)', T.fold(body).replace(',', ''))}
+    kind = {'aircraft': '機', 'ship': '隻'}.get(a.get('kind'))   # 機影の数は「機」、艦艇の数は「隻」と読まれた数だけ
+    said = {int(n) for n, u in pairs_in(body) if u == kind and n.isdigit()}
     out, why = {}, []
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= COUNT_MAX
     for k in ('count', 'over'):
@@ -134,8 +146,16 @@ def anim_extra(ev, script):
                 out[k] = a[k]
             else:
                 why.append(f'anim.{k}：表に無い')
+    if 'by' in a:
+        named = [c.upper() for c in m.get('countries') or [] if isinstance(c, str)] if isinstance(m.get('countries'), list) else []
+        if isinstance(a['by'], str) and re.fullmatch(r'[A-Za-z]{2}', a['by']) and a['by'].upper() in named:
+            out['by'] = a['by'].upper()
+        else:
+            why.append('anim.by は map.countries に書いた国だけ')
+    elif a.get('kind') in ('aircraft', 'ship', 'missile'):
+        why.append('anim.by（動いた側の国）が無いので、中立の色になる')
     if 'cue' in a:
-        if isinstance(a['cue'], str) and a['cue'].strip() and a['cue'].strip() in body:
+        if isinstance(a['cue'], str) and a['cue'].strip() and any(a['cue'].strip() in ln['text'] for ln in script['lines']):
             out['cue'] = a['cue'].strip()
         else:
             why.append('anim.cue が読み上げの文に無い')

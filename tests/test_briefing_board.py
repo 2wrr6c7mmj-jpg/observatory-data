@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from briefing import board as O
+from briefing import build as B
 from briefing import script as T
 
 DAY = datetime.date(2026, 12, 23)
@@ -46,6 +47,19 @@ class Rows(unittest.TestCase):
         self.assertEqual([r['v'] for r in got], ['J-16'])
         self.assertEqual(len(why), len(bad))
 
+    def test_numbers_go_with_their_units(self):
+        script = {'headline': '中国軍機14機と艦艇4隻', 'lines': [{'text': '中国軍機14機と艦艇4隻が現れ、避難は250万人に上りました。'}]}
+        ok = lambda **r: O.rows_of({'rows': [dict({'k': '数', 'cue': '14機'}, **r)]}, script, ARTS, DAY)[0] != []   # noqa: E731
+        for good in ({'v': '14', 'unit': '機'}, {'v': '4', 'unit': '隻'}, {'v': '250万', 'unit': '人'}, {'v': '軍機14機と艦艇4隻'}):
+            self.assertTrue(ok(**good), good)
+        for bad in ({'v': '4', 'unit': '機'}, {'v': '4機'}, {'v': '14隻'}, {'v': '250人'}, {'v': '二十機'}, {'v': '14', 'unit': '台'}):
+            self.assertFalse(ok(**bad), bad)
+        count = lambda kind, n: O.anim_extra({'map': {'anim': {'kind': kind, 'count': n}}}, script)[0].get('count')   # noqa: E731
+        self.assertEqual([count('aircraft', 14), count('aircraft', 4), count('ship', 4), count('ship', 14)], [14, None, 4, None])
+
+    def test_cue_is_inside_one_sentence(self):
+        self.assertEqual(rows({'k': '発表', 'v': '台湾国防部', 'cue': '発表しました。軍機'})[0], [])
+
     def test_one_hot_row_and_five_rows(self):
         r = {'k': '機数', 'v': '14', 'unit': '機', 'cue': '14機', 'hot': True}
         got, why = rows(*[dict(r) for _ in range(7)])
@@ -72,15 +86,24 @@ class Base(unittest.TestCase):
 
 class Anim(unittest.TestCase):
     def anim(self, **a):
-        return O.anim_extra({'map': {'anim': dict({'kind': 'aircraft'}, **a)}}, SCRIPT)
+        return O.anim_extra({'map': {'countries': ['TW', 'CN'], 'anim': dict({'kind': 'aircraft', 'by': 'CN'}, **a)}}, SCRIPT)
 
     def test_counts_are_the_ones_read_out(self):
-        self.assertEqual(self.anim(count=14, over=11, line='tw-median', cue='越えた'), ({'count': 14, 'over': 11, 'line': 'tw-median', 'cue': '越えた'}, []))
+        self.assertEqual(self.anim(count=14, over=11, line='tw-median', cue='越えた'), ({'by': 'CN', 'count': 14, 'over': 11, 'line': 'tw-median', 'cue': '越えた'}, []))
         got, why = self.anim(count=20, over=11, line='x', zone='tw-adiz', cue='無い語')
-        self.assertEqual(got, {'zone': 'tw-adiz'})
+        self.assertEqual(got, {'by': 'CN', 'zone': 'tw-adiz'})
         self.assertEqual(len(why), 4)
-        self.assertEqual(self.anim(count=True)[0], {})
+        self.assertEqual(self.anim(count=True)[0], {'by': 'CN'})
+        self.assertEqual(self.anim(by='US')[0], {}, '国の一覧に無い国')
+        self.assertEqual(len(O.anim_extra({'map': {'anim': {'kind': 'ship'}}}, SCRIPT)[1]), 1, '動いた側の国が無いと知らせる')
         self.assertEqual(O.anim_extra({}, SCRIPT), ({}, []))
+
+
+class Place(unittest.TestCase):
+    def test_null_removes_the_machine_place(self):
+        meta = {'category': 'military', 'country': 'UA', 'countries': ['UA'], 'place': {'name': 'x', 'lon': 1, 'lat': 2}, 'label': ''}
+        self.assertIsNone(B.apply_map_hint(dict(meta), B.map_hint({'map': {'place': None}}))['place'])
+        self.assertEqual(B.apply_map_hint(dict(meta), B.map_hint({'map': {'name': '台湾'}}))['place'], meta['place'])
 
 
 class Times(unittest.TestCase):

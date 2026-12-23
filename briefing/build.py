@@ -199,6 +199,8 @@ def map_hint(ev):
     if ok_name(m.get('name'), 12):
         out['name'] = m['name'].strip()
     p = m.get('place')
+    if 'place' in m and p is None:
+        out['place'] = None   # 記事から機械で決めた地点を消す
     num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
     if isinstance(p, dict) and ok_name(p.get('name'), 16) and num(p.get('lon')) and num(p.get('lat')) and -180 <= p['lon'] <= 180 and -85 <= p['lat'] <= 85:
         out['place'] = {'name': p['name'].strip(), 'lon': round(float(p['lon']), 3), 'lat': round(float(p['lat']), 3)}
