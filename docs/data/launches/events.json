@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23T09:45:34Z",
+ "generated_utc": "2026-12-23T11:42:56Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1727,8 +1727,8 @@
    ]
   },
   {
-   "window_start_utc": "2026-12-28T20:00Z",
-   "window_end_utc": "2026-12-28T23:00Z",
+   "window_start_utc": "2027-01-16T14:00Z",
+   "window_end_utc": "2027-01-20T18:00Z",
    "areas": [
     [
      9.108,
@@ -1736,28 +1736,17 @@
     ]
    ],
    "notices": [
-    "aviation:B6689/26"
+    "aviation:B6779/26"
    ],
-   "method": "schedule",
+   "method": "axis",
    "site": "文昌",
    "country": "CN",
    "site_latlon": [
-    19.59755,
-    110.936481
+    19.61,
+    110.95
    ],
-   "azimuth_deg": 141.3,
-   "inclination_deg": 53.9,
-   "recorded_launches": [
-    {
-     "ll2_id": "2827cda3-4066-4607-a3f5-2baac564cafd",
-     "name": "Long March 12 | SatNet LEO Group TBD?",
-     "status": "TBC",
-     "net_utc": "2026-12-28T20:00:00Z",
-     "rocket": "Long March 12",
-     "orbit": "LEO",
-     "pad": "Commercial LC-2"
-    }
-   ]
+   "azimuth_deg": 141.4,
+   "inclination_deg": 54.0
   }
  ],
  "recorded_launches": [
@@ -2353,7 +2342,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 64
+   "event_index": null
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
