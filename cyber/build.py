@@ -2,7 +2,7 @@
 
     python -m cyber.build [--date YYYY-MM-DD]
 
-graph.json（図と集団の中身）・changes.json（直近 30 日に加わったもの）・meta.json（出典・数え方・版）。
+graph.json（集団・マルウェア・脆弱性の中身）・events.json（事件と詳しい頁）・changes.json（直近 30 日に加わったもの）・meta.json（出典・数え方・版）。
 図の位置は source/layout.json。国ごとの銀河に置き、一度決めた位置は動かさず、新しい点だけを足す。
 """
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime
+import hashlib
 import itertools
 import json
 import math
@@ -181,8 +182,55 @@ def assemble(src, layout, day):
     return graph, changes
 
 
+def event_id(date, country, target, kind, url):
+    """事件の頁の住所。元の行の 5 つの欄から決まるので、行を直さない限り変わらない。"""
+    return hashlib.sha1("|".join((date, country, target, kind, url)).encode()).hexdigest()[:8]
+
+
+def _event_ids(src):
+    ids = {event_id(*r[:5]) for rows in src["events"].values() for r in rows}
+    return ids | {event_id(*(r.get(k, "") for k in ("date", "country", "target", "kind", "url"))) for r in src["recent"]["events"]}
+
+
+def stories(src):
+    """事件の一覧と詳しい頁。同じ事件に複数の集団が載っていれば 1 件にまとめる。
+
+    1 件は [住所, 時期, 国, 標的, 種類, 出典, 誰の公表・評価か, 集団, 被害先, 見出し, 手口, 被害, 影響, 補足]。
+    """
+    ids = {**src["attack"]["groups"], **src["extra"]["groups"]}
+    told = {(d["date"], d["url"]): d for d in src["japan"]["details"]}
+    text, deep, out = src["stories"], src["deep"], {}
+
+    def put(gid, date, country, target, kind, url, impact, by="", note="", victim=""):
+        i = event_id(date, country, target, kind, url)
+        if i not in out:
+            t, d = text.get(i, {}), told.get((date, url), {}) if "日本" in country else {}
+            out[i] = [i, date, country, target, kind, d.get("link", url), d.get("by", by), [],
+                      victim or d.get("victim", "") or t.get("names", ""), t.get("title", ""), t.get("how", ""), t.get("result", ""), impact, note]
+        name = ids[gid]["name"]
+        if name not in out[i][7]:
+            out[i][7].append(name)
+    for gid, rows in src["events"].items():
+        for date, country, target, kind, url, impact, _ in rows:
+            put(gid, date, country, target, kind, url, impact)
+    for r in src["recent"]["events"]:
+        put(r["group"], r["date"], r["country"], r["target"], r["kind"], r["url"], 99, r["by"], r["note"], r.get("victim", ""))
+    by_name = {g["name"] for g in ids.values()}
+    pages = {}
+    for d in deep["events"]:
+        if d["group"] not in by_name:
+            continue
+        i = d.get("event") or "d-" + d["key"]
+        base = out.get(i) or [i, d["date"], d["country"], d["target"], d["kind"], d["sources"][0][1], d["sources"][0][0], [d["group"]], "", "", "", "", 99, ""]
+        base[8], base[9], base[10], base[11] = d["victim"], d["title"], d["how"], d["result"]
+        out[i] = base
+        pages[i] = {k: d[k] for k in ("nums", "steps", "after", "gaps", "basis", "sources") if d.get(k)}
+    return {"e": sorted(out.values(), key=lambda e: (e[1], e[0]), reverse=True), "d": pages,
+            "g": {g["name"]: {k: v for k, v in g.items() if k != "name"} for g in deep["groups"] if g["name"] in by_name}}
+
+
 def load_all(source=SOURCE):
-    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra", "units", "japan")
+    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra", "units", "japan", "stories", "deep")
     return {n: load(n + ".json", source=source) for n in names}
 
 
@@ -201,6 +249,8 @@ def drop_retired(src):
     trim = lambda g: {**g, "tools": [t for t in g["tools"] if tool(t)]} if "tools" in g else g
     src["recent"] = {**rec, **{k: [r for r in rec[k] if group(r.get("group"))] for k in ("events", "official")}}
     src["events"] = {g: v for g, v in src["events"].items() if group(g)}
+    left = _event_ids(src)
+    src["deep"] = {**src["deep"], "events": [d for d in src["deep"]["events"] if not lost or not d.get("event") or d["event"] in left]}
     src["units"] = {**src["units"], "units": [{**u, "groups": [g for g in u["groups"] if group(g)]} for u in src["units"]["units"]]}
     src["extra"] = {**ex, "basis": {g: v for g, v in ex.get("basis", {}).items() if group(g)}, "groups": {g: trim(v) for g, v in ex["groups"].items()},
                     "links": {g: trim(v) for g, v in ex["links"].items() if group(g)}}
@@ -254,10 +304,23 @@ def check(src):
             bad.append(f"units {u['name']}：誰の評価かか出典が無い")
         if u["country"] not in COUNTRY or set(u["groups"]) - set(ids):
             bad.append(f"units {u['name']}：国か集団の番号が無い")
+    seen = _event_ids(src)
+    for d in src["deep"]["events"]:
+        if not all(d.get(k) for k in ("key", "group", "victim", "title", "steps", "basis")) or not re.fullmatch(r"20\d\d-\d\d", d["date"]):
+            bad.append(f"deep {d.get('key')}：欄が足りない")
+        if d.get("event") and d["event"] not in seen:
+            bad.append(f"deep {d['key']}：事件 {d['event']} が無い")
+    for d in [*src["deep"]["events"], *src["deep"]["groups"]]:
+        if len(d.get("sources", [])) < 2 or not all(s[0] and https(s[1]) for s in d["sources"]):
+            bad.append(f"deep {d.get('key') or d.get('name')}：出典が足りない")
     known = {**src["attack"]["tools"], **src["extra"]["tools"]}
     for gid, g in [*src["extra"]["groups"].items(), *src["extra"]["links"].items()]:
         bad += [f"extra {gid}：道具 {t} が無い" for t in g.get("tools", []) if t not in known]
     return bad
+
+
+def graph_names(src):
+    return [*src["attack"]["groups"].values(), *src["extra"]["groups"].values()]
 
 
 def build(source=SOURCE, out=OUT, day=None):
@@ -282,14 +345,18 @@ def build(source=SOURCE, out=OUT, day=None):
     meta = load("about.json", source=source)
     meta.update(updated=day, checked=load("checked.json", {}, source), attack_version=src["attack"]["version"], kev_version=src["kev"]["version"],
                 counts={"groups": len(graph["g"]), "tools": len(graph["s"]), "cves": len(graph["c"]), "kev": graph["kt"]})
+    tales = stories(src)
+    meta["counts"]["events"] = len(tales["e"])
     Path(out).mkdir(parents=True, exist_ok=True)
-    for name, v in (("graph", graph), ("changes", changes), ("meta", meta)):
+    for name, v in (("graph", graph), ("events", tales), ("changes", changes), ("meta", meta)):
         p = Path(out) / (name + ".json")
         p.with_suffix(".tmp").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         os.replace(p.with_suffix(".tmp"), p)
     todo = {"説明": [g["name"] for i, g in src["attack"]["groups"].items() if i not in src["profiles"]],
             "道具の種類": [src["attack"]["tools"][t][0] for t in src["attack"]["tools"] if t not in src["tool_types"]],
             "作戦の一言": [c["name"] for i, c in src["attack"]["campaigns"].items() if i not in src["campaigns"]],
+            "事件の見出し": [e[0] for e in tales["e"] if not e[9]],
+            "詳しい頁の集団（名前が変わったか取り下げ）": sorted({d.get("group") or d["name"] for d in [*src["deep"]["events"], *src["deep"]["groups"]]} - {g["name"] for g in graph_names(src)}),
             "ATT&CK の番号（取り下げ）": retired}
     return meta["counts"], {k: v for k, v in todo.items() if v}
 

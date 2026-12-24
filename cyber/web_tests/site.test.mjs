@@ -2,9 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { VIEWS, alike, bundle, japanEvents, maker, model, next, route, safeUrl, search, slug } from '../../cybersite/js/model.mjs';
+import { LANDS, VIEWS, bundle, deed, field, listUrl, maker, model, next, parts, pick, route, safeUrl, search, shifts, slug, ties, word } from '../../cybersite/js/model.mjs';
 import { views } from '../../cybersite/js/views.mjs';
-import { sectors } from '../../cybersite/js/graph.mjs';
 
 const at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const data = (n) => JSON.parse(at(`docs/data/cyber/${n}.json`));
@@ -15,46 +14,61 @@ const small = () => ({ f: ['OS標準の機能', '裏口を作るウイルス'], 
 const C = { since: '2026-11-23', until: '2026-12-23', groups: [['2026-12-20', 'Two']], cves: [['CVE-2026-1', 'A', '<img src=x>', '2026-12-01', 1]], events: [] };
 const I = { updated: '2026-12-23', kev_version: '2026.12.22', attack_version: '20.1', checked: { kev: '2026-12-23', attack: '2026-12-23' }, sources: [{ name: 'MITRE ATT&CK', url: 'https://attack.mitre.org/', use: 'つながり', terms: '© MITRE' }] };
 
-test('住所：集団ごとに持ち、同じ綴りになる名前は分け、知らない住所は最初の画面', () => {
-  const M = model(small());
+const ev = (id, date, country, target, who, o = {}) => [id, date, country, target, o.kind || '侵入', o.url ?? 'https://a.example/', 'ESET', who, o.victim || '', o.title ?? '見出し' + id, o.how || '', o.result || '', 1, o.note || ''];
+const tales = () => ({ e: [ev('aa', '2026-04', '日本', '地方の政治家', ['One', 'Two'], { how: '<img src=x>近づいた。' }), ev('bb', '2023', '日本、米国ほか', '政府ほか', ['Two'], { victim: '某社', kind: '身代金型・妨害', url: 'javascript:alert(1)' }), ev('cc', '2017', '', '', ['Three'], { title: '' })],
+  d: { bb: { nums: [['3', '台']], steps: [['4月', '近づく', '説明。']], sources: [['庁', 'https://b.example/'], ['悪い', 'javascript:alert(1)']] } }, g: { Two: { lead: '一言。', habits: [['癖', '文。']], sources: [] } } });
+const all = (S, M) => [...Object.keys(VIEWS), ...Object.keys(LANDS)].map((v) => ['#' + v, S.show(route('#' + v, M))]).concat(Object.values(M.nodes).map((n) => ['#' + n.path, S.show({ node: n.id })]), M.events.map((e) => ['#e=' + e.id, S.show({ event: e.id })]),
+  [...new Set(M.events.flatMap((e) => e.to))].map((c) => ['#to=' + c, S.show({ to: c })]), [...new Set(M.events.flatMap((e) => e.at))].map((c) => ['#at=' + c, S.show({ at: c })]));
+
+test('住所：前からある集団の住所を保ち、同じ綴りの名前は分け、知らない住所は最初の画面', () => {
+  const M = model(small(), tales());
   assert.equal(M.nodes[route('#g=one', M).node].name, 'One');
   assert.notEqual(route('#t=bad-rat', M).node, route('#t=bad-rat-2', M).node);
   assert.equal(route('#v=cve-2026-1', M).node, 'c0');
-  for (const h of ['', '#nothing', '#%E0%A4%A', '#__proto__', '#constructor']) assert.equal(route(h, M).view, 'all');
-  for (const v of Object.keys(VIEWS)) assert.equal(route('#' + v, M).view, v);
+  for (const h of ['', '#nothing', '#%E0%A4%A', '#__proto__', '#constructor', '#e=zz', '#e=constructor', '#to=火星']) assert.equal(route(h, M).view, 'all', h);
+  for (const v of [...Object.keys(VIEWS), ...Object.keys(LANDS)]) assert.equal(route('#' + v, M).view, v);
+  assert.equal(route('#e=aa', M).event, 'aa'); assert.equal(route('#to=' + encodeURIComponent('日本'), M).to, '日本');
+  assert.deepEqual(route('#' + encodeURIComponent(listUrl({ from: 'KP', to: '日本', at: '' })), M).f, { from: 'KP', to: '日本' });
 });
 
-test('似た集団は OS 標準の機能の重なりを数えない。日本の同じ事件は 1 回', () => {
-  const M = model(small());
-  assert.deepEqual(alike(M, 'g0'), []);   // 重なりは Bad RAT だけ
-  const D = small(); D.g[1][5] = [0]; assert.deepEqual(alike(model(D), 'g0').map((o) => o.g.name), ['Two']);
-  assert.equal(japanEvents(M).length, 1);
-  assert.deepEqual(search(M, 'uno').map((n) => n.name), ['One']);
-  assert.deepEqual(search(M, '中国').map((n) => n.key), ['CN', 'g=one']);
+test('絞り込みと検索：同じ事件は 1 件で、関わった集団のどれからもたどれる', () => {
+  const M = model(small(), tales()), ids = (f) => pick(M, f).map((e) => e.id);
+  assert.deepEqual(ids({ to: '日本' }), ['aa', 'bb']); assert.deepEqual(ids({ from: 'CN' }), ['aa']); assert.deepEqual(ids({ from: 'none' }), ['cc']);
+  assert.deepEqual(ids({ to: '米国', kind: '身代金型の攻撃' }), ['bb']); assert.deepEqual(ids({ year: '2017' }), ['cc']); assert.deepEqual(ids({ q: '某社' }), ['bb']);
+  assert.deepEqual(M.byName.Two.ev.map((e) => e.id), ['aa', 'bb']);
+  assert.ok(search(M, '某社').some((o) => o.key === 'e=bb')); assert.ok(search(M, 'uno').some((o) => o.name === 'One')); assert.deepEqual(search(M, '  '), []);
+  assert.ok(search(M, '中国').some((o) => o.key === 'CN'));
   assert.deepEqual(search(M, 'mitel', [['CVE-2026-9', 'Mitel', 'MiCollab', '2026-12-18', 0]]).map((n) => [n.key, n.name]), [['new', 'Mitel MiCollab']]);
-  assert.deepEqual(search(M, '  '), []);
+});
+
+test('呼び方をそろえる：分野、種類、使わない言葉', () => {
+  assert.deepEqual(['行政機関', '地方の政治家', '暗号資産取引所 X', '通信'].map(field), ['政府', '政党・政治家', '暗号資産', '通信']);
+  assert.deepEqual(['身代金型・暴露', '妨害・情報の窃取', '弱点の探索', '侵入・情報の窃取', '侵入'].map(deed), ['身代金型の攻撃', '妨害・破壊', '探索', '情報の窃取', '侵入']);
+  assert.equal(word('裏口を作るウイルス、内部を調べる道具、身代金型ウイルス'), '裏口を作るマルウェア、内部を調べるソフト、身代金型ウイルス');
+  assert.deepEqual(parts('日本、米国ほか'), ['日本', '米国']); assert.deepEqual(parts(''), []);
+});
+
+test('つながりは理由ごと。変化は 3 年ごとの数から', () => {
+  const D = small(), M = model(D, tales()), T = ties(M, M.byName.One);
+  assert.deepEqual(T.soft.map((s) => [s.node.name, s.who.map((g) => g.name)]), [['Bad RAT', ['Two']]]);
+  assert.deepEqual(T.same.map((o) => o.g.name), ['Two']);
+  const L = [...Array(12)].map((_, i) => ({ date: i < 2 ? '2017' : '2023-01', at: ['通信'], kind: '侵入' }));
+  assert.deepEqual(shifts(L), [{ name: '通信', of: 'at', n: [2, 0, 10] }]); assert.deepEqual(shifts([]), []);
 });
 
 test('配布元の文字は無害にし、https でないリンクは出さない', () => {
-  const D = small(), M = model(D), S = views(D, C, I, M);
+  const M = model(small(), tales()), S = views(small(), C, I, M);
   assert.equal(safeUrl('javascript:alert(1)') + safeUrl('http://a/') + safeUrl('https://a/" onclick="'), '');
-  const all = [...Object.keys(VIEWS).map((v) => S.show({ view: v }).html), ...Object.keys(M.nodes).map((n) => S.show({ node: n }).html), S.about()].join('');
-  assert.ok(!all.includes('<img') && !all.includes('javascript:'));
-  assert.ok(S.show({ node: 'g2' }).html.includes('準備中'));
+  const html = all(S, M).map(([, v]) => v.html).join('') + S.about();
+  assert.ok(!html.includes('<img') && !html.includes('javascript:'));
+  assert.ok(S.show({ event: 'cc' }).html.includes('標的は不明')); assert.ok(S.show({ node: 'g2' }).html.includes('準備中'));
 });
 
-test('弱点が 1 件も無くても描け、壊れた時期は出さない', () => {
-  const D = small(); D.c = []; D.k = []; D.m = []; for (const g of D.g) g[5] = []; D.g[0][9].c = [['<b>x', '2024-01', 'Camp', '']];
-  const M = model(D), S = views(D, { ...C, cves: [] }, I, M);
-  for (const v of Object.keys(VIEWS)) S.show({ view: v });
-  assert.ok(!S.show({ node: 'g0' }).html.includes('<b>x'));
-});
-
-test('新着は、加わった弱点と集団を図で光らせる', () => {
-  const D = small(), M = model(D), v = views(D, C, I, M).show({ view: 'new' });
-  assert.ok(v.main.has('c0') && v.main.has('g1'));
-  const none = views(D, { ...C, groups: [], cves: [] }, I, M).show({ view: 'new' });
-  assert.equal(none.lit, null); assert.ok(none.html.includes('この30日の追加はありません'));
+test('脆弱性や事件が 1 件も無くても描ける', () => {
+  const D = small(); D.c = []; D.k = []; D.m = []; for (const g of D.g) g[5] = [];
+  const M = model(D, { e: [], d: {}, g: {} }), S = views(D, { ...C, cves: [] }, I, M);
+  for (const [, v] of all(S, M)) assert.ok(v.html);
+  assert.ok(S.show({ view: 'new' }).html.includes('この30日の追加はありません'));
 });
 
 test('製品名は会社名を重ねず、同じ日の同じ製品はまとめる', () => {
@@ -64,33 +78,21 @@ test('製品名は会社名を重ねず、同じ日の同じ製品はまとめ�
   assert.equal(next('2026-12-31'), '2027-01-01');
 });
 
-test('公開データ：全部の画面と全部の点が、空の値なしで描ける', () => {
-  const D = data('graph'), M = model(D), S = views(D, data('changes'), data('meta'), M);
-  const bad = /\bundefined\b|\bNaN\b|\[object Object/;
-  for (const v of Object.keys(VIEWS)) assert.doesNotMatch(S.show({ view: v }).html.replace(/href="[^"]*"/g, ''), bad, v);
-  for (const n of Object.values(M.nodes)) {
-    const s = S.show({ node: n.id });
-    assert.doesNotMatch(s.html.replace(/href="[^"]*"/g, '').replaceAll(n.name, ''), bad, n.name);
-    assert.equal(route('#' + n.path, M).node, n.id, n.name);
-    assert.ok([...s.lit].every((i) => M.nodes[i]));
+test('公開データ：全部の画面が空の値なしで描け、画面の中のリンクはどれも行き先がある', () => {
+  const D = data('graph'), M = model(D, data('events')), S = views(D, data('changes'), data('meta'), M), bad = /\bundefined\b|\bNaN\b|\[object Object/, seen = new Set();
+  for (const [key, v] of all(S, M)) {
+    assert.doesNotMatch(v.html.replace(/href="[^"]*"/g, '').replaceAll(v.title, ''), bad, key);
+    for (const m of v.html.matchAll(/href="(#[^"]*)"/g)) seen.add(m[1]);
   }
+  for (const h of seen) if (h !== '#all') assert.notEqual(route(h, M).key, 'all', h);
+  for (const n of Object.values(M.nodes)) assert.equal(route('#' + n.path, M).node, n.id, n.name);
 });
 
-test('道具の解説へのリンクと、裏方の言葉を画面に出さない', () => {
+test('道具の解説へのリンクと、裏方の言葉、前の言い方を画面に出さない', () => {
   const files = ['cybersite/index.html', ...readdirSync(new URL('../../cybersite/js', import.meta.url)).map((f) => 'cybersite/js/' + f)].map(at).join('\n');
   assert.ok(!files.includes('attack.mitre.org/software'));
-  const D = small(), M = model(D), S = views(D, C, I, M);
-  const text = [at('cybersite/index.html').replace(/<head>[\s\S]*<\/head>/, ''), S.about(), ...Object.keys(VIEWS).map((v) => S.show({ view: v }).html)].join('').replace(/<[^>]*>/g, '');
-  for (const w of ['GitHub', 'リポジトリ', 'KEV', '試作', 'とは限']) assert.ok(!text.includes(w), w);
+  const D = data('graph'), M = model(D, data('events')), S = views(D, data('changes'), data('meta'), M);
+  const text = [at('cybersite/index.html').replace(/<head>[\s\S]*<\/head>/, ''), ...all(S, M).map(([, v]) => v.html), S.about().replace(/The MITRE[\s\S]*?<\/p>/, '')].join('\n').replace(/<[^>]*>/g, '');
+  for (const w of ['GitHub', 'リポジトリ', 'KEV', '試作', 'とは限', '道具', '弱点', '星図']) { const i = text.indexOf(w); assert.ok(i < 0, `${w}：${text.slice(Math.max(0, i - 30), i + 30)}`); }
   assert.equal(slug('admin@338'), 'admin-338');
-});
-
-test('円周：国の範囲は重ならず 1 周に収まり、選んだ国は狭くならず向きも変わらない', () => {
-  const n = { CN: 55, RU: 14, IR: 19, none: 68, other: 18, KP: 8 }, base = sectors(n), mid = (a) => (a[0] + a[1]) / 2;
-  for (const f of ['', ...Object.keys(n)]) {
-    const T = sectors(n, f), L = Object.values(T).sort((a, b) => a[0] - b[0]);
-    L.forEach((a, i) => { assert.ok(a[1] > a[0]); if (i) assert.ok(a[0] > L[i - 1][1]); }); assert.ok(L.at(-1)[1] - L[0][0] < 360);
-    if (f) { assert.ok(T[f][1] - T[f][0] >= base[f][1] - base[f][0] - 1e-9); assert.ok(Math.abs(mid(T[f]) - mid(base[f])) < 1e-9); }
-  }
-  assert.deepEqual(Object.keys(sectors({ CN: 3, KP: 0 }, 'CN')), ['CN']);
 });

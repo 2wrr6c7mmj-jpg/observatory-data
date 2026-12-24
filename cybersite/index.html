@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber-Watch — サイバー攻撃の集団・道具・弱点のつながり</title>
-<meta name="description" content="サイバー攻撃をする集団、使われる道具、突かれる弱点のつながりを1枚の図で見るサイト。集団ごとの推定主体・意図・活動の歴史、日本が標的になった事件、悪用が確認された弱点の追加が分かります。">
+<title>Cyber-Watch — サイバー攻撃のデータベース</title>
+<meta name="description" content="サイバー攻撃を、誰が、誰に、どんな手口で、何をしたかで読めるデータベース。事件、攻撃する集団、標的の国と分野、日本が標的の事件、マルウェア、脆弱性を互いにたどれます。">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M8 10 22 7 24 23 8 10' fill='none' stroke='%2358d7e8' stroke-width='2'/%3E%3Ccircle cx='8' cy='10' r='5' fill='%23ff3b5c'/%3E%3Cpath d='m22 2 5 5-5 5-5-5z' fill='%23ffffff'/%3E%3Cpath d='M20 19h8v8h-8z' fill='%2358d7e8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/cyber.css">
@@ -12,33 +12,23 @@
 </head>
 <body>
 <header>
-  <h1><a href="#all">Cyber-Watch</a><small>サイバー攻撃の集団・道具・弱点のつながり</small></h1>
+  <a class="logo" href="#all">Cyber-Watch</a>
   <div class="find">
-    <input id="q" type="search" autocomplete="off" placeholder="集団・道具・弱点" aria-label="集団・道具・弱点を探す" aria-controls="hits" disabled>
+    <input id="q" type="search" autocomplete="off" placeholder="集団、被害先、マルウェア" aria-label="集団、被害先、マルウェアを探す" aria-controls="hits" disabled>
     <div id="hits" hidden></div>
   </div>
 </header>
-<nav id="nav" aria-label="見る範囲"></nav>
-<main>
-  <div id="map">
-    <canvas id="cv" role="img" aria-label="集団、道具、弱点のつながりの図。同じ内容は下の一覧でも見られます。"></canvas>
-    <div class="key" aria-hidden="true"><span><i class="d g"></i>集団</span><span><i class="d s"></i>ウイルス</span><span><i class="d s pub"></i>一般の道具</span><span><i class="d v"></i>弱点</span></div>
-    <p class="hint" id="hint" hidden>図は2本指で動かせます</p>
-    <div class="zoom"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="fit">全体</button></div>
-  </div>
-  <section id="panel" aria-label="説明">
-    <div id="body"><p class="wait">読み込み中…</p></div>
-    <footer>
-      <details><summary>出典と読み方</summary><div id="about"></div></details>
-      <nav class="sisters" aria-label="関連サイト">
-        <a href="https://notam-watch.pages.dev/" target="_blank" rel="noopener">NOTAM Watch</a>
-        <a href="https://observatory-watch.pages.dev/" target="_blank" rel="noopener">東アジア情勢観測</a>
-        <a href="https://eastasia-forces.pages.dev/" target="_blank" rel="noopener">戦力データベース</a>
-        <a href="https://dprk-bm-log.pages.dev/" target="_blank" rel="noopener">北朝鮮の発射記録</a>
-      </nav>
-    </footer>
-  </section>
-</main>
+<nav id="nav" aria-label="画面の切り替え"></nav>
+<main id="body"><p class="wait">読み込み中…</p></main>
+<footer>
+  <details><summary>出典と読み方</summary><div id="about"></div></details>
+  <nav class="sisters" aria-label="関連サイト">
+    <a href="https://notam-watch.pages.dev/" target="_blank" rel="noopener">NOTAM Watch</a>
+    <a href="https://observatory-watch.pages.dev/" target="_blank" rel="noopener">東アジア情勢観測</a>
+    <a href="https://eastasia-forces.pages.dev/" target="_blank" rel="noopener">戦力データベース</a>
+    <a href="https://dprk-bm-log.pages.dev/" target="_blank" rel="noopener">北朝鮮の発射記録</a>
+  </nav>
+</footer>
 <noscript><p class="wait">このサイトを見るには JavaScript が必要です。</p></noscript>
 </body>
 </html>

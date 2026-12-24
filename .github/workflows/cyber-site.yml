@@ -76,6 +76,18 @@ jobs:
             echo "::error::プロジェクトの有無を確かめられない（HTTP $code ${errs}）"
             exit 1
           fi
+      # 画面が読むデータがまだ配信されていない時（データの形を足した直後）は待つ。出ないまま画面だけ替えると、全部の頁が読めない。
+      - name: データの配信を待つ
+        if: steps.keys.outputs.ok == 'true'
+        run: |
+          for name in graph events changes meta; do
+            for i in $(seq 1 24); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/$name.json" || true)
+              [ "$code" = 200 ] && break
+              sleep 15
+            done
+            if [ "$code" != 200 ]; then echo "::error::データ $name.json が配信されていない（HTTP $code）。画面は前のまま"; exit 1; fi
+          done
       # 公開が行き渡るまでの間、ブラウザは index.html と js を別々の版から受け取る。版が混ざって画面が止まらないように、
       # 公開中の版のファイルを抱えたまま 2 段で出し、段ごとに行き渡るまで待つ（組み立ては nk/tools/site_pack.mjs）。
       # 最後の段の後も待つ：次の公開は concurrency でこの job の終わりを待つので、行き渡る前に重ならない。

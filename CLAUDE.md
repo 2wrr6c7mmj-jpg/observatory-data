@@ -36,13 +36,16 @@
 
 ## Cyber-Watch（`cyber/`）
 - 取り込みは `cyber-update.yml`（1 日 3 回）。`python -m cyber.update kev`（悪用が確認された弱点）→ `python -m cyber.update attack`（ATT&CK の版が変わった時だけ。MISP の国も）→ `python -m cyber.build`（`docs/data/cyber/`）→ 公開。源ごとに独立し、壊れた源は今の写しを残す。`checked.json` は源ごとの最後に読めた日。
-- **道具は「何系か」の一言だけ。** 説明文・使い方・通信先・解説へのリンクを、`cyber/source/` にも公開データにも入れない（所有者の決定、2026-12-23）。
-- 図は、円周の目盛りが集団（国ごと、つながりの多い順、長さ＝道具と弱点の数）、中心が 2 つ以上の銀河で使う道具と弱点。円周の並びは画面（`cybersite/js/graph.mjs`）が決め、中心の点の位置と、どの国だけの物かは `cyber/source/layout.json`（`cyber/build.py` の `GALAXY`）が決める。layout の前からある点は動かさない。新しい点は組み立てが足し、国が変わった集団だけ移る。書体 Rajdhani（OFL）は `cybersite/css/` に置く。
-- 「未記入」の警告は、新しい集団・道具・作戦の日本語がまだ無い知らせ。画面には「準備中」「未分類」で出ている。`profiles.json`・`tool_types.json`・`campaigns.json` に足す。
+- **マルウェアとソフトは「何系か」の一言だけ。** 説明文・使い方・通信先・解説へのリンクを、`cyber/source/` にも公開データにも入れない（所有者の決定、2026-12-23）。手口は「どう近づき、どう入り、中で何をしたか」まで詳しく書いてよい（所有者、2026-12-24「手口はなるべく詳しいと嬉しい」）。まねのできる手順（コマンド・設定・脆弱性の突き方）は書かない。
+- **画面はデータベース型**（所有者の決定、2026-12-24。星図はやめた）：事件・集団・標的・マルウェアの頁を互いにたどる。前提は「誰が・誰に・手口・何をしたか」が一目で分かること。言葉は、道具→「マルウェア・ソフト」、弱点→「脆弱性」。
+- 事件の一覧 `docs/data/cyber/events.json` は `cyber/build.py` の `stories()` が作る。事件の番号は元の行の時期・国・標的・種類・URL から決まる（`event_id`）ので、`events.json`・`recent.json` のその 5 欄を直すと番号が変わり、頁の住所も変わる。直した時は `stories.json` の鍵も付け替える（`tests/test_cyber.py` が見る）。
+- `stories.json` は事件ごとの見出し（`title` 35 字まで、集団の名前は入れない）・手口（`how`）・被害（`result`）・被害先（`names`）。元に無いことは空にする。`deep.json` は大きな事件と主な集団の詳しい頁（出典 2 つ以上。`event` で元の事件に結ぶ。無ければ新しい事件として載る）。
+- 分野と種類の呼び方は画面の側（`cybersite/js/model.mjs` の `field`・`deed`）でそろえる。「変化」は 2016〜2024 年を 3 年ごとに比べた数から出す。
+- 「未記入」の警告は、新しい集団・マルウェア・作戦の日本語や、事件の見出しがまだ無い知らせ。画面には「準備中」「未分類」で出ている。`profiles.json`・`tool_types.json`・`campaigns.json`・`stories.json` に足す。
 - 2025 年以降の事件は `recent.json` に 1 件ずつ足す。発表元とリンクは必須、報道経由は「（報道）」、`added` は足した日。探索だけの記録を侵入と書かない。個別に検索した集団は、見つからなくても `searched` に足す。ATT&CK に無い集団は `extra.json`。
-- 画面は `cybersite/`（Cloudflare Pages の cyber-watch-map、`cyber-site.yml`。main への push で公開）。データは画面が GitHub Pages から直接読む。公開の前の見本は `node cyber/tools/preview.mjs <出す先>`。スマホの図は 1 本指でページを送り 2 本指で動かす。集団の住所（`#g=<名前>`）を変えない。
+- 画面は `cybersite/`（Cloudflare Pages の cyber-watch-map、`cyber-site.yml`。main への push で公開）。データは画面が GitHub Pages から直接読む。公開の前の見本は `node cyber/tools/preview.mjs <出す先>`。集団の住所（`#g=<名前>`）を変えない。
 - 日本が標的の事件は、被害先の名前（`victim`）と何が起きたか（`detail`）を書く（所有者の指示、2026-12-24「具体的な被害対象」）。2025 年以降と名前の分かる事件は `recent.json`、`events.json` の事件は `japan.json` に日付と URL で結ぶ。名前は、被害側か当局の公表か、報道にあるものだけ。標的に挙がっただけの名前は、侵入の有無が分からないことを書く。
-- 各国の公的な部隊は `units.json`（攻撃集団の輪には混ぜない）。`by` に「誰の公表か・誰の評価か」を必ず書き、ほかの政府による名指しは `claims` に「○○政府の主張」として入れる。`groups` は、その政府が同じ組織と評価した集団だけ。国の評価が割れる集団の根拠は `extra.json` の `basis`。見方が割れる集団は国を空にする（Strider は米国説と同盟国説がある）。
+- 各国の公的な部隊は `units.json`（攻撃集団には混ぜない）。`by` に「誰の公表か・誰の評価か」を必ず書き、ほかの政府による名指しは `claims` に「○○政府の主張」として入れる。`groups` は、その政府が同じ組織と評価した集団だけ。国の評価が割れる集団の根拠は `extra.json` の `basis`。見方が割れる集団は国を空にする（Strider は米国説と同盟国説がある）。
 - `events.json` は EuRepoC 1.3（CC BY-NC 4.0）から作った写し。非営利の条件がかかる。
 
 ## 北朝鮮の発射記録（`nk/`）

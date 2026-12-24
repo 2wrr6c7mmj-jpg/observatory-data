@@ -1,7 +1,7 @@
 {
 "G0018":{"name":"admin@338","country":"CN","start":0,"who":"中国を拠点とする集団","aims":"諜","targets":"金融・経済・貿易政策の関係機関","record":"ニュースになった出来事を口実にして侵入","spread":"","japan":0},
 "G1030":{"name":"Agrius","country":"IR","start":2020,"who":"イラン情報省との関係が報告されている","aims":"壊","targets":"中東、とくにイスラエル","record":"身代金型やデータ破壊の攻撃を繰り返す","spread":"","japan":0},
-"G0130":{"name":"Ajax Security Team","country":"IR","start":2010,"who":"イランを拠点とみられる集団","aims":"諜","targets":"米国の防衛産業、検閲を避ける道具を使うイラン人","record":"2014年までにサイトの改ざんから諜報へ移行","spread":"","japan":0},
+"G0130":{"name":"Ajax Security Team","country":"IR","start":2010,"who":"イランを拠点とみられる集団","aims":"諜","targets":"米国の防衛産業、検閲を避けるソフトを使うイラン人","record":"2014年までにサイトの改ざんから諜報へ移行","spread":"","japan":0},
 "G1024":{"name":"Akira","country":"","start":2023,"who":"身代金型の犯罪集団","aims":"金","targets":"企業全般","record":"データを盗んでから暗号化する二重の脅迫","spread":"","japan":0},
 "G0138":{"name":"Andariel","country":"KP","start":2009,"who":"北朝鮮の国家支援。Lazarus の一部とされる","aims":"諜壊金","targets":"韓国の政府・軍・企業、銀行、暗号資産","record":"Operation Black Mine、GoldenAxe、Campaign Rifle","spread":"","japan":0},
 "G1007":{"name":"Aoqin Dragon","country":"CN","start":2013,"who":"中国とみられる諜報集団","aims":"諜","targets":"豪州・カンボジア・香港・シンガポール・ベトナムの政府、教育、通信","record":"","spread":"","japan":0},
@@ -178,8 +178,8 @@
 "G0102":{"name":"Wizard Spider","country":"RU","start":2016,"who":"ロシアを拠点とする犯罪集団","aims":"金","targets":"大企業から病院まで","record":"TrickBot を開発し、身代金型の攻撃を展開","spread":"","japan":0},
 "G0128":{"name":"ZIRCONIUM","country":"CN","start":2017,"who":"中国から活動する集団","aims":"諜","targets":"2020年米大統領選の関係者、国際問題の指導者","record":"","spread":"","japan":0},
 "X-APT-C-60":{"name":"APT-C-60","country":"KR","start":2021,"who":"韓国寄りの諜報集団（ESET の評価）","aims":"諜","targets":"日本など東アジア","record":"2024年から毎年、日本の組織への攻撃が確認されている","spread":"","japan":0},
-"X-Flax-Typhoon":{"name":"Flax Typhoon","country":"CN","start":2021,"who":"中国の国家支援。中国企業 ITG（永信至誠）が基盤と道具を提供（米政府の評価）","aims":"諜","targets":"台湾を中心に、米国の重要インフラなど","record":"乗っ取った機器20万台超の網を利用（2024年に米当局が停止）","spread":"","japan":0},
+"X-Flax-Typhoon":{"name":"Flax Typhoon","country":"CN","start":2021,"who":"中国の国家支援。中国企業 ITG（永信至誠）が基盤とソフトを提供（米政府の評価）","aims":"諜","targets":"台湾を中心に、米国の重要インフラなど","record":"乗っ取った機器20万台超の網を利用（2024年に米当局が停止）","spread":"","japan":0},
 "G1027":{"name":"CyberAv3ngers","country":"IR","start":2020,"who":"イラン革命防衛隊のサイバー電子戦司令部（米政府の評価）","aims":"壊","targets":"水道、エネルギー、食品、医療","record":"2023年、水道などの制御装置の画面を世界各地で書き換え。初期の犯行声明には虚偽もあった","spread":"","japan":0},
-"G1060":{"name":"VAPOR PANDA","country":"CN","start":2021,"who":"中国とつながりのある集団（CrowdStrike の評価）","aims":"諜","targets":"政府、研究機関、エネルギー、資源","record":"2026年10月から、AIを使う攻撃用の道具で外務省や半導体、防衛分野へ標的を拡大","spread":"欧州、北米、オセアニア","japan":0},
-"X-Longhorn":{"name":"Longhorn","country":"US","start":2007,"who":"CIA のものとされる流出文書の道具と一致（Symantec の評価）。Symantec は CIA とは名指ししていない","aims":"諜","targets":"政府、国際機関、金融、通信、エネルギー、航空宇宙","record":"流出文書「Vault 7」の道具と同じ仕組みを使っていた","spread":"16か国以上の40の標的","japan":0}
+"G1060":{"name":"VAPOR PANDA","country":"CN","start":2021,"who":"中国とつながりのある集団（CrowdStrike の評価）","aims":"諜","targets":"政府、研究機関、エネルギー、資源","record":"2026年10月から、AIを使う攻撃用のソフトで外務省や半導体、防衛分野へ標的を拡大","spread":"欧州、北米、オセアニア","japan":0},
+"X-Longhorn":{"name":"Longhorn","country":"US","start":2007,"who":"CIA のものとされる流出文書のソフトと一致（Symantec の評価）。Symantec は CIA とは名指ししていない","aims":"諜","targets":"政府、国際機関、金融、通信、エネルギー、航空宇宙","record":"流出文書「Vault 7」のソフトと同じ仕組みを使っていた","spread":"16か国以上の40の標的","japan":0}
 }

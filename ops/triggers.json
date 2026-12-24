@@ -1774,7 +1774,8 @@
     }
    ],
    "reads": [
-    "od:cybersite/"
+    "od:cybersite/",
+    "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/"
    ],
    "writes": [
     "site:https://cyber-watch-map.pages.dev/"
