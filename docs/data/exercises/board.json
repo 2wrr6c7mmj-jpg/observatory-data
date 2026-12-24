@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-24T05:22:50Z",
+ "generated_utc": "2026-12-24T07:41:33Z",
  "today": "2026-12-24",
  "days": 31,
  "counts": {
@@ -22,8 +22,8 @@
    ],
    "start": "2026-12-14",
    "end": "2026-12-27",
-   "lat": 38.68,
-   "lon": 121.66,
+   "lat": 38.7,
+   "lon": 121.76,
    "region": null,
    "notices": [
     {
@@ -152,70 +152,6 @@
      ],
      "text": "辽航警539/26，黄海北部，自12月23日0600时至24日2000时在38-43.33N122-05.67E、38-43.33N122-07.33E、38-39.67N122-07.33E、38-39.67N122-05.67E诸点连线范围内执行军事任务。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/3af83babaafc48bfa0dbd79fe5546299.html",
-     "location": null
-    },
-    {
-     "key": "maritime:LN470/2026",
-     "id": "LN470/2026",
-     "issuer": "大連海事局",
-     "country": "CN",
-     "category": "military",
-     "start_utc": "2026-12-23T12:00:00Z",
-     "end_utc": "2026-12-24T04:00:00Z",
-     "polygons": [
-      [
-       [
-        38.7583,
-        121.2633
-       ],
-       [
-        38.7583,
-        121.6567
-       ],
-       [
-        38.5167,
-        121.6567
-       ],
-       [
-        38.5167,
-        121.2633
-       ]
-      ]
-     ],
-     "text": "LN470/26 NORTH YELLOW SEA MILITARY MISSION IN AREA BOUNDED BY THE LINES JOINING 38-45.5N121-15.8E,38-45.5N121-39.4E,38-31.0N121-39.4E,38-31.0N121-15.8E FROM 231200UTC TO 240400UTC DEC.ENTERING PROHIBITED. LIAONING MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/5f59445de7fd4ebe.html",
-     "location": null
-    },
-    {
-     "key": "maritime:辽航警540/2026",
-     "id": "辽航警540/2026",
-     "issuer": "大連海事局",
-     "country": "CN",
-     "category": "military",
-     "start_utc": "2026-12-23T12:00:00Z",
-     "end_utc": "2026-12-24T04:00:00Z",
-     "polygons": [
-      [
-       [
-        38.7583,
-        121.2633
-       ],
-       [
-        38.7583,
-        121.6567
-       ],
-       [
-        38.5167,
-        121.6567
-       ],
-       [
-        38.5167,
-        121.2633
-       ]
-      ]
-     ],
-     "text": "辽航警540/26，黄海北部，自12月23日2000时至24日1200时在38-45.5N121-15.8E、38-45.5N121-39.4E、38-31.0N121-39.4E、38-31.0N121-15.8E诸点连线范围内执行军事任务。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1d31444b257747c4a590dd773a900dcd.html",
      "location": null
     }
    ]
