@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime
+import itertools
 import json
 import math
 import os
@@ -77,7 +78,8 @@ def place(layout, groups, tools, cves, country, day):
 
     def star(key, g):
         used = {v[4] for v in out.values() if v[3] == g and v[4] is not None}
-        n = next(i for i in range(len(used) + 1) if i not in used)
+        rest = [v[:2] for k, v in out.items() if k != key]
+        n = next(i for i in itertools.count() if i not in used and all(math.dist(_star(g, i), q) > 12 for q in rest))
         born = out[key][2] if key in out else day
         out[key] = [*_star(g, n), born, g, n]
 

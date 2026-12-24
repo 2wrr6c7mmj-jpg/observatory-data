@@ -142,10 +142,6 @@
  "basis": {
   "G0020": [
    [
-    "Kaspersky が2015年に存在を公表",
-    "https://www.kaspersky.com/about/press-releases/equation-group-the-crown-creator-of-cyber-espionage"
-   ],
-   [
     "米外交問題評議会は、NSA か、NSA と同盟国の共同の活動とみられると整理",
     "https://www.cfr.org/cyber-operations/equation-group"
    ]
@@ -162,12 +158,12 @@
   ],
   "X-Longhorn": [
    [
-    "Symantec が、流出文書と同じ集団の活動であることは「ほぼ疑いない」と評価",
+    "Symantec は、北米の英語圏の国の集団とみられると評価し、流出文書と同じ集団の活動であることは「ほぼ疑いない」とした",
     "https://www.security.com/threat-intelligence/longhorn-cyberespionage-vault7"
    ],
    [
-    "Kaspersky は同じ集団を Lamberts と呼んで追跡（報道）",
-    "https://threatpost.com/tools-used-by-lamberts-apt-found-in-vault-7-dumps/124900"
+    "米メディアは、CIA とつながる集団として紹介（報道）",
+    "https://cyberscoop.com/eugene-kaspersky-project-sauron-nsa-equation-group/"
    ]
   ]
  }

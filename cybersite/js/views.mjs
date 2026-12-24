@@ -64,7 +64,7 @@ export function views(D, C, I, M) {
         + `<h3>月ごとの追加<span>${last.length === 3 && !last.some(Number.isNaN) ? `${last[1]}月は${last[2]}日まで` : ''}</span></h3><div class="mon n">${D.m.map(([m, v]) => `<div>${v}<s style="height:${v / top * 70}%"></s><em>${+m.slice(5)}</em></div>`).join('')}</div><p>累計 ${D.kt.toLocaleString('ja-JP')} 件。</p>` };
     },
     CN: () => country('CN', '同じウイルスを使い回すつながりが濃く出ます。'), RU: () => country('RU'), KP: () => country('KP'), IR: () => country('IR'),
-    US: () => country('US', '米国との結びつきは、どれも調査会社や研究機関の評価です。'),
+    US: () => country('US', '米国との結びつきは、どれも調査会社、研究機関、報道の評価です。'),
     unit() {
       const id = Object.fromEntries(M.groups.map((g) => [g.name, g.id])), L = D.n || [], main = new Set(L.flatMap((u) => u[6].map((g) => id[g])).filter(Boolean));
       const one = ([, name, kind, role, by, src, groups, claims]) => `<div class="unit"><b>${esc(name)}</b><span>${esc(kind)}</span><p>${esc(role)}。</p><small><span>${esc(by)}</span>${src.map((s) => link(s[1], s[0])).join('')}</small>`
@@ -106,7 +106,7 @@ export function views(D, C, I, M) {
 
   const about = () => {
     const [mitre] = I.sources, when = I.checked || {};
-    return `<p>線は、その集団が使ったと公開の報告に書かれた道具と弱点です。国の色は、公開の情報で名指しされた国を表します。日本が標的の集団は、MITRE の説明か事件の記録で、標的に日本が入っているものです。規模は、記録された道具・事件・報告の数と、届いた範囲で表します。事件は2024年までが EuRepoC の記録、2025年以降は日本が標的の集団を中心に、各国政府と調査会社の発表から集めました。年は始まった年です。道具は種類だけを載せています。似た集団は、道具や弱点が2つ以上重なる集団を、使う集団の少ないものが重なる順に並べています。</p>`
+    return `<p>線は、その集団が使ったと公開の報告に書かれた道具と弱点です。国の色は、公開の情報で名指しされた国を表します。推定主体は、評価した組織の名前が無いものは MITRE の説明によります。日本が標的の集団は、MITRE の説明か事件の記録で、標的に日本が入っているものです。規模は、記録された道具・事件・報告の数と、届いた範囲で表します。事件は2024年までが EuRepoC の記録、2025年以降は日本が標的の集団を中心に、各国政府と調査会社の発表から集めました。年は始まった年です。道具は種類だけを載せています。似た集団は、道具や弱点が2つ以上重なる集団を、使う集団の少ないものが重なる順に並べています。</p>`
       + I.sources.map((s) => `<p>${s.url ? link(s.url, s.name) : esc(s.name)}：${esc(s.use)}${s === mitre ? `（v${esc(I.attack_version)}）` : ''}${s === mitre || !s.terms ? '' : `。${esc(s.terms)}`}</p>`).join('')
       + (when.kev ? `<p>弱点は${jd(when.kev)}、集団と道具は${jd(when.attack || when.kev)}に配布元を確認しました。</p>` : '') + `<p lang="en">${esc(mitre.terms)}</p>`;
   };
