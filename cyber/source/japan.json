@@ -1,0 +1,247 @@
+{
+ "note": "日本が標的に入った事件の、被害先の名前と何が起きたか。日付と出典の URL で事件に結ぶ。victim は被害側か当局が公表した名前、または複数の報道にある名前だけ。link と by は、元の出典より詳しい資料がある時の差し替え",
+ "details": [
+  {
+   "date": "2026-10",
+   "url": "https://www.justice.gov/usao-wdpa/pr/justice-department-and-fbi-seize-vulnerability-scanning-and-spear-phishing-tools",
+   "victim": "",
+   "detail": "米司法省は、中国企業 ITG が作った探索用の道具で日本とポーランドの空港などが調べられていたと発表し、関係する7つのドメインを差し押さえた。空港の名前は公表していない"
+  },
+  {
+   "date": "2026-04",
+   "url": "https://web-assets.esetstatic.com/wls/en/papers/threat-reports/eset-apt-activity-report-q2-2026-q3-2026.pdf",
+   "victim": "",
+   "detail": "政治家にウイルスを仕込んだメールが送られた。ESET は、政治家を足がかりに、より価値の高い相手へ近づく狙いとみている"
+  },
+  {
+   "date": "2026",
+   "url": "https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html",
+   "victim": "",
+   "detail": "JPCERT/CC には2026年4〜6月、この集団の関与が疑われる攻撃メールの報告が複数寄せられた"
+  },
+  {
+   "date": "2025-12",
+   "url": "https://www.npa.go.jp/bureau/cyber/pdf/20260918_j.pdf",
+   "victim": "",
+   "detail": "求人や技術面接を装って開発者に近づき、パソコンをウイルスに感染させた。日本を含む100以上の国と地域で3万台以上が感染したとみられ、7千件以上の暗号資産ウォレットの情報が盗まれた。約17億円相当が集団の管理するウォレットに送られていた"
+  },
+  {
+   "date": "2025-03",
+   "url": "https://thehackernews.com/2025/05/mirrorface-targets-japan-and-taiwan.html",
+   "victim": "",
+   "detail": "政府機関と公的機関に、ウイルスへ誘導するメールが届いた"
+  },
+  {
+   "date": "2025",
+   "url": "https://blogs.jpcert.or.jp/en/2025/11/APT-C-60_update.html",
+   "victim": "",
+   "detail": "6〜8月、求職者を装ったメールが採用担当者に送られた。2024年8月の攻撃と同じやり方だった"
+  },
+  {
+   "date": "2025",
+   "url": "https://www.sophos.com/ja-jp/blog/bronze-butler-exploits-japanese-asset-management-software-vulnerability",
+   "victim": "",
+   "detail": "国内で広く使われる資産管理ソフト LANSCOPE の未公表の弱点を突いて侵入し、機密情報を盗んだ。開発元の国内の顧客が狙われ、JPCERT/CC が10月に注意を呼びかけた"
+  },
+  {
+   "date": "2024-08",
+   "url": "https://blogs.jpcert.or.jp/ja/2024/11/APT-C-60.html",
+   "victim": "",
+   "detail": "求職者を装ったメールが採用担当者に送られ、開くとウイルスに感染する仕掛けだった。日本、韓国、中国など東アジアの組織が狙われたとみられる"
+  },
+  {
+   "date": "2024-06",
+   "url": "https://thehackernews.com/2024/12/anel-and-noopdoor-backdoors-weaponized.html",
+   "victim": "",
+   "detail": "取材の依頼や日本の経済安全保障を題材にしたメールで、個人と組織が狙われた"
+  },
+  {
+   "date": "2023-10",
+   "url": "https://therecord.media/north-korea-attack-cyberlink-microsoft",
+   "victim": "",
+   "detail": "台湾のソフト会社 CyberLink の配布物にウイルスが仕込まれ、日本、台湾、カナダ、米国などの100台以上に入り込んだ"
+  },
+  {
+   "date": "2022-06",
+   "url": "https://securelist.com/apt10-tracking-down-lodeinfo-2022-part-i/107742/",
+   "victim": "",
+   "detail": "参議院選挙の直前の6月29日、ある政党の広報を名乗るメールが党の関係者に届いた。感染した人の文書、メール、ログイン情報が盗まれた。ESET は政党の名前を公表していない"
+  },
+  {
+   "date": "2022-03",
+   "url": "https://www.bleepingcomputer.com/news/security/hacking-group-abuses-antivirus-software-to-launch-lodeinfo-malware/",
+   "victim": "",
+   "detail": "3〜9月、報道機関、外交に関わる機関、政府・公的機関、シンクタンクが狙われた。Kaspersky が確認した"
+  },
+  {
+   "date": "2022-02",
+   "url": "https://twitter.com/Cyber_O51NT/status/1639428701137035264",
+   "victim": "",
+   "detail": "2〜7月、カナダ、米国、日本などのエネルギー会社の網に入り込み、情報を盗んだ。Cisco Talos が確認した",
+   "link": "https://www.techrepublic.com/article/lazarus-targets-energy-providers/",
+   "by": "Cisco Talos（報道）"
+  },
+  {
+   "date": "2021-07",
+   "url": "https://www.hackread.com/konni-rat-variant-hits-russia-ongoing-attack/",
+   "victim": "",
+   "detail": "主な標的はロシアで、日本やベトナムにも同じウイルスが送られた"
+  },
+  {
+   "date": "2021-06",
+   "url": "https://securityaffairs.com/149686/breaking-news/security-affairs-newsletter-round-433-by-pierluigi-paganini-international-edition.html",
+   "victim": "",
+   "detail": "半導体などの企業を身代金型ウイルスで攻撃した。調査会社は、技術情報を盗んだことを隠すためだったとみている"
+  },
+  {
+   "date": "2019-12",
+   "url": "https://www.cybereason.com/blog/cuckoo-spear-analyzing-noopdoor",
+   "victim": "",
+   "detail": "製造業の企業の網に最長3年居座った。重要インフラと学術機関も狙われた"
+  },
+  {
+   "date": "2019-10",
+   "url": "https://www.securityweek.com/chinese-hackers-target-japanese-organizations-large-scale-campaign",
+   "victim": "",
+   "detail": "日本企業と海外の子会社が、17の国と地域で狙われた。自動車、衣料、電機、商社、製薬などで、約1年間気づかれなかった例もある"
+  },
+  {
+   "date": "2019-03",
+   "url": "https://apnews.com/article/2e85904379adc4fa30ebc6aba3eb4d55",
+   "victim": "三菱電機",
+   "detail": "採用の応募者や社員など最大8,122人分の個人情報と、技術・営業の資料が流出した可能性がある。防衛省が貸し出した「注意情報」3件も含まれていた。中国の拠点から国内へ感染が広がった。Tick の犯行とする見方は朝日新聞と日本経済新聞の報道による",
+   "link": "https://internet.watch.impress.co.jp/docs/news/1230399.html",
+   "by": "三菱電機の発表（報道）"
+  },
+  {
+   "date": "2018-04",
+   "url": "https://www.darkreading.com/threat-intelligence/north-koreas-lazarus-group-developing-cross-platform-malware-framework/d/d-id/1338422",
+   "victim": "",
+   "detail": "ドイツ、ポーランド、トルコ、インド、日本、韓国の企業が狙われた。Kaspersky が確認した"
+  },
+  {
+   "date": "2018-03",
+   "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/hidden-cobra-targets-turkish-financial-sector-new-bankshot-implant/",
+   "victim": "",
+   "detail": "トルコの金融機関への攻撃から始まり、その後、日本を含む各国の幅広い業種に広がった"
+  },
+  {
+   "date": "2018",
+   "url": "https://blog.confiant.com/internet-explorer-cve-2019-1367-in-the-wild-exploitation-prelude-ef546f19cd30",
+   "victim": "",
+   "detail": "閲覧ソフトの弱点を突いて、日本と韓国の企業を狙った"
+  },
+  {
+   "date": "2018",
+   "url": "https://www.secureworks.com/blog/back-to-school-cobalt-dickens-targets-universities",
+   "victim": "",
+   "detail": "大学のログイン画面をまねた偽サイトで、教職員や学生のログイン情報を集めた"
+  },
+  {
+   "date": "2017-07",
+   "url": "https://dragos.com/resource/raspite/",
+   "victim": "",
+   "detail": "中東の政府や企業が主な標的で、日本も標的の国に入っていた"
+  },
+  {
+   "date": "2017-05",
+   "url": "https://twitter.com/vmyths/status/1623655251789201411",
+   "victim": "日立製作所、JR東日本、ホンダほか",
+   "detail": "身代金型ウイルス WannaCry が150か国で20万台以上に感染した。日立製作所はメールの送受信などに障害が出た。JR東日本も感染した。ホンダは6月に狭山工場の生産ラインが止まり、約1,000台の生産に影響した",
+   "link": "https://atmarkit.itmedia.co.jp/ait/articles/1707/11/news007.html",
+   "by": "ITmedia"
+  },
+  {
+   "date": "2017",
+   "url": "https://www2.fireeye.com/rs/848-DID-242/images/rpt_APT37.pdf",
+   "victim": "",
+   "detail": "韓国が中心だった標的を、日本、ベトナム、中東へ広げた。FireEye が確認した"
+  },
+  {
+   "date": "2016",
+   "url": "https://therecord.media/japanese-police-say-tick-apt-is-linked-to-chinese-military/",
+   "victim": "JAXA ほか約200の企業・研究機関",
+   "detail": "JAXA など約200の企業と研究機関が攻撃された。警察は2021年、攻撃に使うサーバーを偽名で借りたとして中国籍の男を書類送検し、中国人民解放軍61419部隊の指示を受けた集団の犯行とみている。JAXA は情報の流出は無かったとしている",
+   "link": "https://therecord.media/japanese-police-say-tick-apt-is-linked-to-chinese-military/",
+   "by": "警察の発表（報道）"
+  },
+  {
+   "date": "2016",
+   "url": "https://www.fireeye.com/blog/threat-research/2017/04/apt10_menupass_grou.html",
+   "victim": "",
+   "detail": "日本、インド、北欧などの企業が狙われた。FireEye が確認した"
+  },
+  {
+   "date": "2015-11",
+   "url": "https://www.fireeye.com/blog/threat-research/2015/12/the-eps-awakens-part-two.html",
+   "victim": "",
+   "detail": "11月26日から12月1日にかけて、日本と台湾のハイテク、政府関係、報道、金融の組織にウイルス付きのメールが送られた"
+  },
+  {
+   "date": "2015",
+   "url": "https://unit42.paloaltonetworks.com/unit-42-identifies-new-dragonok-backdoor-malware-deployed-against-japanese-targets/",
+   "victim": "",
+   "detail": "日本の組織を狙った新しいウイルスを Palo Alto Networks が確認した"
+  },
+  {
+   "date": "2012",
+   "url": "https://www.trendmicro.com/en_us/research/17/f/following-trail-blacktech-cyber-espionage-campaigns.html",
+   "victim": "",
+   "detail": "台湾の政府と企業が主な標的で、日本と香港にも及んだ。機密の文書を盗むことが目的だった"
+  },
+  {
+   "date": "2012",
+   "url": "https://www.fireeye.com/content/dam/fireeye-www/global/en/current-threats/pdfs/wp-operation-quantum-entanglement.pdf",
+   "victim": "",
+   "detail": "日本と台湾のハイテク企業と製造業が狙われた。FireEye が確認した"
+  },
+  {
+   "date": "2012",
+   "url": "https://www2.fireeye.com/rs/848-DID-242/images/rpt_APT37.pdf",
+   "victim": "",
+   "detail": "韓国、日本、ベトナム、中東を長期にわたって狙った。FireEye が確認した"
+  },
+  {
+   "date": "2013",
+   "url": "https://www.heise.de/newsticker/meldung/US-Justizministerium-beschuldigt-Iraner-massiver-Hackerangriffe-4003100.html",
+   "victim": "",
+   "detail": "大学から研究の情報を盗んだとして、米司法省が2018年にイラン人を起訴した。被害は米国、ドイツなど20か国以上に及ぶ"
+  },
+  {
+   "date": "2010",
+   "url": "https://www.helpnetsecurity.com/2016/02/24/japanese-critical-infrastructure-under-targeted-attack/",
+   "victim": "",
+   "detail": "2010年ごろから続き、2015年以降は主に日本の重要インフラの企業が狙われた。長期に情報を抜き取ることが目的とみられる"
+  },
+  {
+   "date": "2007",
+   "url": "https://securelist.com/the-darkhotel-apt/66779/",
+   "victim": "",
+   "detail": "高級ホテルの通信網を使い、宿泊した企業幹部などの端末を狙った"
+  },
+  {
+   "date": "2006",
+   "url": "https://web.archive.org/web/20110804083836/http://www.mcafee.com/us/resources/white-papers/wp-operation-shady-rat.pdf",
+   "victim": "",
+   "detail": "2006〜2011年、各国の政府、企業、国際機関など72以上の組織が侵入された。McAfee が公表した"
+  },
+  {
+   "date": "2006",
+   "url": "https://www.wired.com/story/doj-indictment-chinese-hackers-apt10/",
+   "victim": "",
+   "detail": "米司法省が2018年、長年にわたる各国の企業と政府機関への侵入で中国人2人を起訴した"
+  },
+  {
+   "date": "2006",
+   "url": "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf",
+   "victim": "",
+   "detail": "各国の幅広い業種の141の組織からデータが盗まれた。Mandiant が2013年の報告書で公表した"
+  },
+  {
+   "date": "2014",
+   "url": "https://www.msspalert.com/cybersecurity-breaches-and-attacks/apt10-attacked-msp-visma/",
+   "victim": "",
+   "detail": "企業の IT を預かる会社に侵入し、そこを通じて顧客の企業へ入り込んだ。ノルウェーの Visma が被害を認めた"
+  }
+ ]
+}

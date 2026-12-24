@@ -241,6 +241,15 @@ class Build(unittest.TestCase):
         dots = [tuple(v[:2]) for v in U.load("layout.json", source=self.src).values()]
         self.assertGreater(min(math.dist(a, b) for i, a in enumerate(dots) for b in dots[:i]), 11)
 
+    def test_named_victims_have_a_source_and_every_detail_finds_its_event(self):
+        g = self.make()[0]
+        named = [e for x in g["g"] for e in x[9]["e"] if len(e) > 9 and e[9]]
+        self.assertGreater(len(named), 3)
+        self.assertTrue(all(e[4].startswith("https://") and e[7] and e[10] for e in named))
+        rows = {(e[0], e[4]) for v in U.load("events.json", source=self.src).values() for e in v}
+        rows |= {(e["date"], e["url"]) for e in U.load("recent.json", source=self.src)["events"]}
+        self.assertEqual([d for d in U.load("japan.json", source=self.src)["details"] if (d["date"], d["url"]) not in rows], [])
+
     def test_retired_group_does_not_stop_the_build(self):
         at, ex = (U.load(n, source=self.src) for n in ("attack.json", "extra.json"))
         gid = next(r["group"] for r in U.load("recent.json", source=self.src)["events"] if r["group"] in at["groups"])

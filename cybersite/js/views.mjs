@@ -11,7 +11,7 @@ export function views(D, C, I, M) {
   const more = (n, inner) => (n ? `<details><summary>ほか${n}件</summary>${inner}</details>` : '');
   const product = (n) => esc(n.product || '悪用の確認済み一覧に無い弱点');
   const who = (n) => (n.cc ? `${esc(COUNTRY[n.cc] || n.cc)}とされる集団` : '国の名指しなし');
-  const event = (e, g) => `<div class="ev"><time>${ym(e[0])}</time><div>${esc([e[1], e[2]].filter(Boolean).join('の') || '標的は不明')}<small><span>${esc(e[3])}</span>${g ? `<button type="button" data-id="${g.id}">${esc(g.name)}</button>` : ''}${link(e[4], e[7] || '出典')}${e[8] ? `<em>${esc(e[8])}</em>` : ''}</small></div></div>`;
+  const event = (e, g) => `<div class="ev"><time>${ym(e[0])}</time><div>${e[9] ? `<b>${esc(e[9])}</b>` : esc([e[1], e[2]].filter(Boolean).join('の') || '標的は不明')}${e[10] ? `<p>${esc(e[10])}。</p>` : ''}<small><span>${esc(e[3])}</span>${g ? `<button type="button" data-id="${g.id}">${esc(g.name)}</button>` : ''}${link(e[4], e[7] || '出典')}${e[8] ? `<em>${esc(e[8])}</em>` : ''}</small></div></div>`;
 
   const years = (p) => {
     const R = Object.fromEntries(p.R), E = Object.fromEntries(p.I), ys = [...p.R, ...p.I].map((a) => a[0]), seen = [...p.I.map((a) => a[0]), ...p.c.map((c) => +c[0].slice(0, 4))]; if (p.s) ys.push(p.s); if (!ys.length) return '';
@@ -22,8 +22,8 @@ export function views(D, C, I, M) {
   };
   const events = (list) => {
     if (!list.length) return '';
-    const fresh = list.filter((e) => e[7]), pick = [...fresh, ...list.filter((e) => !e[7]).sort((a, b) => b[5] - a[5]).slice(0, 6)], rest = list.filter((e) => !pick.includes(e));
-    return `<h3>関わったとされる事件<span>${rest.length ? (fresh.length ? '最近の分と、影響の大きい6件' : '影響の大きい6件') : ''}</span></h3>${list.filter((e) => pick.includes(e)).map((e) => event(e)).join('')}${more(rest.length, rest.map((e) => event(e)).join(''))}`;
+    const fresh = list.filter((e) => e[7] || e[9]), pick = [...fresh, ...list.filter((e) => !fresh.includes(e)).sort((a, b) => b[5] - a[5]).slice(0, 6)], rest = list.filter((e) => !pick.includes(e));
+    return `<h3>関わったとされる事件<span>${rest.length ? (fresh.length ? '最近の分、被害先の名前が分かる分、影響の大きい6件' : '影響の大きい6件') : ''}</span></h3>${list.filter((e) => pick.includes(e)).map((e) => event(e)).join('')}${more(rest.length, rest.map((e) => event(e)).join(''))}`;
   };
 
   const set = (title, sub, list, extra = '') => {
@@ -45,8 +45,8 @@ export function views(D, C, I, M) {
 
   const VIEW = {
     jp() {
-      const L = M.groups.filter((g) => g.jp), cn = L.filter((g) => g.cc === 'CN').length, E = japanEvents(M), f = (l) => l.map(([e, g]) => event(e, g)).join('');
-      return set('日本が標的の集団', `${L.length}集団のうち${cn}が中国とされる集団です。`, L, `<h3>日本が標的に入った記録<span class="n">${E.length}</span></h3>${f(E.slice(0, 5))}${more(E.length - 5, f(E.slice(5)))}`);
+      const L = M.groups.filter((g) => g.jp), cn = L.filter((g) => g.cc === 'CN').length, E = japanEvents(M), named = E.filter(([e]) => e[9]), other = E.filter(([e]) => !e[9]), f = (l) => l.map(([e, g]) => event(e, g)).join('');
+      return set('日本が標的の集団', `${L.length}集団のうち${cn}が中国とされる集団です。`, L, `<h3>名前が公表された被害と標的<span class="n">${named.length}</span></h3>${f(named)}<h3>名前が伏せられている記録<span class="n">${other.length}</span></h3>${f(other.slice(0, 6))}${more(other.length - 6, f(other.slice(6)))}`);
     },
     new() {
       const at = Object.fromEntries(M.dots.filter((n) => n.t === 'c').map((n) => [n.name, n.id])), byName = Object.fromEntries(M.groups.map((g) => [g.name, g.id]));

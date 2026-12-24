@@ -125,7 +125,14 @@ def assemble(src, layout, day):
         events[gid] += [list(r) for r in rows]
     for r in src["recent"]["events"]:
         events[r["group"]].append([r["date"], r["country"], r["target"], r["kind"], r["url"], 99, r["japan"], r["by"],
-                                   r["note"]])
+                                   r["note"], r.get("victim", ""), r.get("detail", "")])
+    told = {(d["date"], d["url"]): d for d in src["japan"]["details"]}
+    for rows in events.values():
+        for e in rows:
+            d = told.get((e[0], e[4])) if e[6] else None
+            if d:
+                e += [""] * (11 - len(e))
+                e[4], e[7], e[9], e[10] = d.get("link", e[4]), d.get("by", e[7]), d["victim"], d["detail"]
     official = collections.defaultdict(list)
     for r in src["recent"]["official"]:
         official[r["group"]].append([r["date"], r["text"], r["url"]])
@@ -175,7 +182,7 @@ def assemble(src, layout, day):
 
 
 def load_all(source=SOURCE):
-    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra", "units")
+    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra", "units", "japan")
     return {n: load(n + ".json", source=source) for n in names}
 
 
@@ -214,7 +221,7 @@ def check(src):
             bad.append(f"profiles {gid}：主体が空")
     for i, r in enumerate(src["recent"]["events"]):
         w = f"recent 事件 {i + 1}（{r.get('group')} {r.get('date')}）"
-        if set(r) != {"group", "date", "country", "target", "kind", "url", "japan", "by", "note", "added"}:
+        if set(r) - {"victim", "detail"} != {"group", "date", "country", "target", "kind", "url", "japan", "by", "note", "added"}:
             bad.append(w + "：欄が違う")
             continue
         if r["group"] not in ids:
@@ -225,6 +232,9 @@ def check(src):
             bad.append(w + "：出典が無い")
         if ("日本" in r["country"]) != bool(r["japan"]):
             bad.append(w + "：日本の印と国が合わない")
+    for d in src["japan"]["details"]:
+        if not d["detail"] or not https(d["url"]) or ("link" in d and (not https(d["link"]) or not d.get("by"))):
+            bad.append(f"japan {d['date']} {d['url'][:40]}：説明か出典が無い")
     for i, r in enumerate(src["recent"]["official"]):
         if r.get("group") not in ids or not https(r.get("url")):
             bad.append(f"recent 公式 {i + 1}：集団か出典が無い")
