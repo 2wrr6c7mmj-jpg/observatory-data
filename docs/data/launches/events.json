@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-24T02:00:31Z",
+ "generated_utc": "2026-12-24T03:43:55Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2095,7 +2095,7 @@
    "country": "CHN",
    "lat": 40.957893,
    "lon": 100.290944,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/c9605b67-8a53-4239-a8ae-577fe3b79799/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/c9605b67-8a53-4239-a8ae-577fe3b79799/?format=api",
    "slug": "long-march-2fg-shenzhou-24",
    "event_index": 32
   },
@@ -2203,7 +2203,7 @@
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/",
    "slug": "long-march-4b-yaogan-56-22-to-27",
    "event_index": 42
   },
@@ -2221,7 +2221,7 @@
    "country": "CHN",
    "lat": 38.863128,
    "lon": 111.589567,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
    "slug": "long-march-4b-gaofen-7-02",
    "event_index": 45
   },
@@ -2239,7 +2239,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=api",
    "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
@@ -2257,7 +2257,7 @@
    "country": "CHN",
    "lat": 35.15,
    "lon": 120.766667,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=api",
    "slug": "kinetica-1-2-satellites",
    "event_index": 46
   },
@@ -2275,7 +2275,7 @@
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=api",
    "slug": "long-march-6a-yaogan-50-05",
    "event_index": 52
   },
@@ -2293,7 +2293,7 @@
    "country": "CHN",
    "lat": 19.597275,
    "lon": 110.930753,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=api",
    "slug": "long-march-8a-satnet-leo-group-32",
    "event_index": 55
   },
@@ -2311,7 +2311,7 @@
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=api",
    "slug": "kuaizhou-1a-centispace-1-group-07-01-02",
    "event_index": 57
   },
