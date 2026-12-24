@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-24T17:56:57Z",
+ "generated_utc": "2026-12-24T19:45:19Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -495,5 +495,70 @@
    "notices": []
   }
  ],
- "falls": []
+ "falls": [
+  {
+   "id": "fall:2026-12-27T00:01Z:HYDROPAC 3826/2026",
+   "basis": "fall",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-27T00:01:00Z",
+   "window_end_utc": "2026-12-27T06:00:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "region": "南太平洋",
+   "estimated_window": {
+    "start_utc": "2026-12-27T00:01:00Z",
+    "end_utc": "2026-12-27T06:00:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "maritime:HYDROPAC 3826/2026",
+     "id": "HYDROPAC 3826/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "米国（国家地理空間情報局）",
+     "country": "US",
+     "start_utc": "2026-12-27T00:01:00Z",
+     "end_utc": "2026-12-27T06:00:00Z",
+     "slot_start_utc": "2026-12-27T00:01:00Z",
+     "slot_end_utc": "2026-12-27T06:00:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        -5.8933,
+        162.4153
+       ],
+       [
+        -3.4105,
+        160.3178
+       ],
+       [
+        -2.9433,
+        160.867
+       ],
+       [
+        -5.4275,
+        162.965
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "HYDROPAC 3826/2026\n海域：SOUTH PACIFIC / PAPUA NEW GUINEA\n内容：宇宙物体の落下・危険な作業・活動",
+     "url": "https://msi.nga.mil/apology_objects/DailyMemPAC.txt#HYDROPAC-3826-2026",
+     "location": "HYDROPAC / SOUTH PACIFIC / PAPUA NEW GUINEA"
+    }
+   ]
+  }
+ ]
 }
