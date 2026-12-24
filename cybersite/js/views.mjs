@@ -64,7 +64,7 @@ export function views(D, C, I, M) {
     new() {
       const at = Object.fromEntries(Object.values(N).filter((n) => n.t === 'c').map((n) => [n.name, n.path]));
       const cve = (o) => `<div class="line two"><span><b>${esc(o.name)}</b><small>${[o.list.length > 1 ? `${o.list.length}件` : '', o.list.some((k) => k[4]) ? '身代金型の攻撃で使用' : '', o.list.slice(0, 3).map((k) => (at[k[0]] ? to(at[k[0]], esc(k[0])) : esc(k[0]))).join('、') + (o.list.length > 3 ? ` ほか${o.list.length - 3}` : '')].filter(Boolean).join('。')}</small></span><b class="n">${md(o.day)}</b></div>`;
-      const added = C.events.toReversed().map((c) => M.events.find((e) => e.date === c[2] && e.country === c[3] && e.target === c[4] && e.who.some((g) => g.name === c[1]))).filter(Boolean), top = Math.max(1, ...D.m.map((m) => m[1])), last = String(I.kev_version).split('.').map(Number);
+      const added = C.events.toReversed().map((c) => M.event[c[8]]).filter(Boolean), top = Math.max(1, ...D.m.map((m) => m[1])), last = String(I.kev_version).split('.').map(Number);
       return { title: '新着', html: head('新着', `直近30日（${md(next(C.since))}から${md(C.until)}）に加わったものです。`) + sec('事件', added.map((e) => row(e)).join('')) + sec('集団', C.groups.length ? tags(C.groups.map((g) => M.byName[g[1]]).filter(Boolean)) : '')
         + sec('悪用が確認された脆弱性', C.cves.length ? cut(bundle(C.cves), 12, cve) : '<p>この30日の追加はありません。</p>', `${C.cves.length}件`)
         + sec('月ごとの追加', D.m.length ? `<div class="mon n">${D.m.map(([m, v]) => `<div>${v}<s style="height:${v / top * 70}%"></s><em>${+m.slice(5)}月</em></div>`).join('')}</div>` : '', `累計${num(D.kt)}件${last.length === 3 && !last.some(Number.isNaN) ? `。${last[1]}月は${last[2]}日まで` : ''}`) };

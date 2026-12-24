@@ -178,7 +178,7 @@ def assemble(src, layout, day):
                "groups": sorted([layout[i][2], groups[i]["name"]] for i in groups if new(layout[i][2])),
                "cves": [r for r in src["kev"]["rows"] if new(r[3])],
                "events": sorted([r["added"], groups[r["group"]]["name"], r["date"], r["country"], r["target"], r["kind"],
-                                 r["url"], r["by"]] for r in src["recent"]["events"] if new(r.get("added")))}
+                                 r["url"], r["by"], event_id(*(r[k] for k in ("date", "country", "target", "kind", "url")))] for r in src["recent"]["events"] if new(r.get("added")))}
     return graph, changes
 
 
@@ -222,7 +222,8 @@ def stories(src):
             continue
         i = d.get("event") or "d-" + d["key"]
         base = out.get(i) or [i, d["date"], d["country"], d["target"], d["kind"], d["sources"][0][1], d["sources"][0][0], [d["group"]], "", "", "", "", 99, ""]
-        base[8], base[9], base[10], base[11] = d["victim"], d["title"], d["how"], d["result"]
+        base[1:5] = d["date"], d["country"], d["target"], d["kind"]   # 番号は元の行から決めてあるので、住所は変わらない
+        base[8:12] = d["victim"], d["title"], d["how"], d["result"]
         out[i] = base
         pages[i] = {k: d[k] for k in ("nums", "steps", "after", "gaps", "basis", "sources") if d.get(k)}
     return {"e": sorted(out.values(), key=lambda e: (e[1], e[0]), reverse=True), "d": pages,
