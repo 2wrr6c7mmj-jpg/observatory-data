@@ -89,8 +89,8 @@ a.line:hover > span > b { text-decoration: underline; text-underline-offset: 4px
 .tags { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .tags a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; overflow-wrap: anywhere; }
 
-.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; padding: 14px 0; border-block: 1px solid var(--line); max-width: 46em; }
-.nums b { display: block; font-size: 23px; line-height: 1.25; }
+.nums { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; margin-top: 22px; padding: 14px 0; border-block: 1px solid var(--line); max-width: 46em; }
+.nums b { display: block; font-size: clamp(17px, 5vw, 23px); line-height: 1.35; white-space: nowrap; letter-spacing: -.02em; }
 .nums span { font-size: 13px; line-height: 1.5; color: var(--dim); display: block; }
 .steps { list-style: none; padding: 0; max-width: 46em; }
 .steps li { position: relative; padding: 0 0 24px 28px; }

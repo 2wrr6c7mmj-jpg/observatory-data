@@ -306,7 +306,7 @@ def check(src):
             bad.append(f"units {u['name']}：国か集団の番号が無い")
     seen = _event_ids(src)
     for d in src["deep"]["events"]:
-        if not all(d.get(k) for k in ("key", "group", "victim", "title", "steps", "basis")) or not re.fullmatch(r"20\d\d-\d\d", d["date"]):
+        if not all(d.get(k) for k in ("key", "group", "victim", "title", "steps", "basis")) or not re.fullmatch(r"20\d\d(-\d\d)?", d["date"]):
             bad.append(f"deep {d.get('key')}：欄が足りない")
         if d.get("event") and d["event"] not in seen:
             bad.append(f"deep {d['key']}：事件 {d['event']} が無い")
