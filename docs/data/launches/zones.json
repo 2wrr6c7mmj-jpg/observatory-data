@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-24T09:26:00Z",
+ "generated_utc": "2026-12-24T10:57:39Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -27,8 +27,8 @@
    "site": null,
    "vehicle_candidates": [],
    "estimated_window": {
-    "start_utc": "2026-12-24T09:20:00Z",
-    "end_utc": "2026-12-24T10:30:00Z"
+    "start_utc": "2026-12-24T08:20:00Z",
+    "end_utc": "2026-12-24T11:00:00Z"
    },
    "notice_state": "matched",
    "notices": [
@@ -68,45 +68,6 @@
      ],
      "circles": [],
      "text": "A6679/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3753N09422E032\r\nA)ZLHW B)2612240820 C)2612241100 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN380030E0950232-N375608E0934237-N374629E0934328-N375048E0950232,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nALL ACFT FLW LOCAL ATC INSTRUCTION.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZLHW"
-    },
-    {
-     "key": "aviation:A6678/26",
-     "id": "A6678/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZLHW）",
-     "country": "CN",
-     "start_utc": "2026-12-24T09:20:00Z",
-     "end_utc": "2026-12-24T10:30:00Z",
-     "slot_start_utc": "2026-12-24T09:20:00Z",
-     "slot_end_utc": "2026-12-24T10:30:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "polygons": [
-      [
-       [
-        38.2122,
-        94.9906
-       ],
-       [
-        38.1453,
-        94.1308
-       ],
-       [
-        37.5881,
-        94.2189
-       ],
-       [
-        37.6728,
-        95.0811
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6678/26 NOTAMN\r\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3754N09436E027\r\nA)ZLHW B)2612240920 C)2612241030 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN381244E0945926-N380843E0940751-N373517E0941308-N374022E0950452, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nALL ACFT FLW LOCAL ATC INSTRUCTION.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "ZLHW"
     }
