@@ -565,7 +565,7 @@ nodes:
     starts:
       - {push: {branches: [main], paths: ['cybersite/**', 'cyber/web_tests/**', '.github/workflows/cyber-site.yml']}}
       - {dispatch: true}
-    reads: [od:cybersite/]
+    reads: ["od:cybersite/", "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/"]
     writes: ['site:https://cyber-watch-map.pages.dev/']
     gate: [cyber/web_tests/*.test.mjs]
     monitor: {none: 画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/cyber-update で見る}

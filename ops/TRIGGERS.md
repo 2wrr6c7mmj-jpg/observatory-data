@@ -146,7 +146,7 @@ flowchart LR
 | od/github-pages | github-pages | — | — | — | — | od:docs/ | pages:https://2wrr6c7mmj-jpg.github.io/observatory-data/ | — | — |
 | od/nk-site | `nk-site.yml`<br>NK site publish | push（branches `main`、paths `nksite/**`・`nk/web_tests/**`・`.github/workflows/nk-site.yml`）<br>dispatch | — | — | nk-site-publish<br>15 分 | od:nksite/ | site:https://dprk-bm-log.pages.dev/ | なし：画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/github-pages の docs/data/nk/ で決まる | nk/web_tests/*.test.mjs |
 | od/nk-screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/ | — | — | — |
-| od/cyber-site | `cyber-site.yml`<br>Cyber site publish | push（branches `main`、paths `cybersite/**`・`cyber/web_tests/**`・`.github/workflows/cyber-site.yml`）<br>dispatch | — | — | cyber-site-publish<br>15 分 | od:cybersite/ | site:https://cyber-watch-map.pages.dev/ | なし：画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/cyber-update で見る | cyber/web_tests/*.test.mjs |
+| od/cyber-site | `cyber-site.yml`<br>Cyber site publish | push（branches `main`、paths `cybersite/**`・`cyber/web_tests/**`・`.github/workflows/cyber-site.yml`）<br>dispatch | — | — | cyber-site-publish<br>15 分 | od:cybersite/<br>https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/ | site:https://cyber-watch-map.pages.dev/ | なし：画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/cyber-update で見る | cyber/web_tests/*.test.mjs |
 | od/cyber-screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/ | — | — | — |
 
 ## notam-collector
