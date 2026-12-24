@@ -10,7 +10,7 @@ const data = (n) => JSON.parse(at(`docs/data/cyber/${n}.json`));
 const P = (o = {}) => ({ w: '主体', a: '諜', t: '', d: '', r: '', s: 0, R: [], I: [], n: 0, c: [], e: [], k: 0, ...o });
 const small = () => ({ f: ['OS標準の機能', '裏口を作るウイルス'], s: [['Net', 'S1', 0, 0, 0, 0], ['Bad RAT', 'S2', 1, 1, 5, 5], ['Bad-RAT', 'S3', 1, 1]], c: [['CVE-2026-1', 'A B', '2026-12-01', 1, 9, 9]],
   g: [['One', 'G1', 'CN', ['Uno'], [0, 1], [0], 1, 1, 1, P({ e: [['2026-04', '日本', '政治家', '侵入', 'https://a.example/', 99, 1, 'ESET', '']] })], ['Two', 'G2', 'KP', [], [0, 1, 2], [], 0, 2, 2, P({ e: [['2026-04', '日本', '政治家', '侵入', 'https://a.example/', 99, 1, 'ESET', '']] })], ['Three', '', '', [], [0], [], 0, 3, 3, P({ p: 1, w: '準備中', a: '', u: 'javascript:alert(1)' })]],
-  k: [['CVE-2026-1', 'A', '<img src=x>', '2026-12-01', 1]], m: [['2026-12', 1]], kt: 1, x: [] });
+  k: [['CVE-2026-1', 'A', '<img src=x>', '2026-12-01', 1]], m: [['2026-12', 1]], kt: 1, u: { core: [0, 0, 0], CN: [-300, 0, 100], KP: [0, 200, 80], none: [300, 0, 100] } });
 const C = { since: '2026-11-23', until: '2026-12-23', groups: [['2026-12-20', 'Two']], cves: [['CVE-2026-1', 'A', '<img src=x>', '2026-12-01', 1]], events: [] };
 const I = { updated: '2026-12-23', kev_version: '2026.12.22', attack_version: '20.1', checked: { kev: '2026-12-23', attack: '2026-12-23' }, sources: [{ name: 'MITRE ATT&CK', url: 'https://attack.mitre.org/', use: 'つながり', terms: '© MITRE' }] };
 
@@ -19,7 +19,7 @@ test('住所：集団ごとに持ち、同じ綴りになる名前は分け、�
   assert.equal(M.nodes[route('#g=one', M).node].name, 'One');
   assert.notEqual(route('#t=bad-rat', M).node, route('#t=bad-rat-2', M).node);
   assert.equal(route('#v=cve-2026-1', M).node, 'c0');
-  for (const h of ['', '#nothing', '#%E0%A4%A', '#__proto__', '#constructor']) assert.equal(route(h, M).view, 'jp');
+  for (const h of ['', '#nothing', '#%E0%A4%A', '#__proto__', '#constructor']) assert.equal(route(h, M).view, 'all');
   for (const v of Object.keys(VIEWS)) assert.equal(route('#' + v, M).view, v);
 });
 

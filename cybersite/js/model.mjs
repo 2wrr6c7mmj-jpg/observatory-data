@@ -2,7 +2,7 @@
 export const COUNTRY = { CN: '中国', RU: 'ロシア', IR: 'イラン', KP: '北朝鮮', KR: '韓国', IN: 'インド', PK: 'パキスタン', VN: 'ベトナム', LB: 'レバノン', PS: 'パレスチナ', TR: 'トルコ', NG: 'ナイジェリア', AE: 'UAE', US: '米国', RO: 'ルーマニア', BY: 'ベラルーシ', BR: 'ブラジル', UA: 'ウクライナ', IL: 'イスラエル', KZ: 'カザフスタン' };
 export const AIM = { 諜: '情報収集', 金: '金銭', 壊: '破壊・妨害', 監: '個人の監視', 宣: '世論への働きかけ', 準: '有事に備えた潜入' };
 export const BUILTIN = 'OS標準の機能';
-export const VIEWS = { jp: '日本が標的', new: '新着', CN: '中国', RU: 'ロシア', KP: '北朝鮮', IR: 'イラン', tool: 'よく使う道具', vul: 'よく突かれる弱点', all: '全体' };
+export const VIEWS = { all: '全体', jp: '日本が標的', new: '新着', CN: '中国', RU: 'ロシア', KP: '北朝鮮', IR: 'イラン', tool: 'よく使う道具', vul: 'よく突かれる弱点' };
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '');
@@ -41,7 +41,7 @@ export function model(D) {
     }
   });
   const all = Object.values(nodes);
-  return { nodes, edges, near, path, groups: all.filter((n) => n.t === 'g'), dots: all.filter((n) => n.x != null), tools: D.s.length, cves: D.c.length };
+  return { nodes, edges, near, path, groups: all.filter((n) => n.t === 'g'), dots: all.filter((n) => n.x != null), galaxies: D.u, tools: D.s.length, cves: D.c.length };
 }
 
 /** 住所（# の後ろ）→ { view } か { node }。知らない住所は最初の画面 */
@@ -49,7 +49,7 @@ export function route(hash, M) {
   let k = ''; try { k = decodeURIComponent(String(hash).replace(/^#/, '')); } catch { /* 壊れた住所 */ }
   if (Object.hasOwn(M.path, k)) return { key: k, node: M.path[k] };
   if (Object.hasOwn(VIEWS, k)) return { key: k, view: k };
-  return { key: 'jp', view: 'jp' };
+  return { key: 'all', view: 'all' };
 }
 
 /** 似た集団。使う人の少ない道具・弱点が重なるほど上。重なりが 1 つだけの集団と、OS 標準の機能は数えない */

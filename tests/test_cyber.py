@@ -4,6 +4,7 @@ import copy
 import http.client
 import io
 import json
+import math
 import shutil
 import tempfile
 import unittest
@@ -164,7 +165,7 @@ class Build(unittest.TestCase):
         self.assertEqual(g, self.make()[0])
         for x in g["g"]:
             self.assertTrue(all(0 <= i < len(g["s"]) for i in x[4]) and all(0 <= i < len(g["c"]) for i in x[5]))
-            self.assertTrue(all(isinstance(v, int) for v in x[7:9]))
+            self.assertTrue(all(isinstance(v, (int, float)) for v in x[7:9]))
         users = [0] * len(g["s"])
         for x in g["g"]:
             for i in x[4]:
@@ -200,6 +201,19 @@ class Build(unittest.TestCase):
         self.assertIn("Newcomer", todo["説明"])
         self.assertIn("Unknown Thing", todo["道具の種類"])
         self.assertNotIn(["2027-01-10", "Newcomer"], self.make("2027-02-20")[1]["groups"])
+
+    def test_every_group_sits_in_the_galaxy_of_its_country_and_no_two_dots_overlap(self):
+        self.edit("profiles.json", lambda p: p["G0032"].update(country="CN"))   # 国の評価が変わった集団は移る
+        before = U.load("layout.json", source=self.src)
+        g = self.make()[0]
+        after = U.load("layout.json", source=self.src)
+        self.assertEqual([k for k in before if after[k] != before[k]], ["G0032"])
+        for x in g["g"]:
+            cx, cy, ring = g["u"][B.galaxy(x[2])]
+            self.assertLess(math.dist(x[7:9], (cx, cy)), ring, x[0])
+        dots = [tuple(v[:2]) for v in after.values()]
+        near = min(math.dist(a, b) for i, a in enumerate(dots) for b in dots[:i])
+        self.assertGreater(near, 11)
 
     def test_retired_group_does_not_stop_the_build(self):
         at, ex = (U.load(n, source=self.src) for n in ("attack.json", "extra.json"))

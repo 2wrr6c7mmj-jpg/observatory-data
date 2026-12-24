@@ -37,7 +37,7 @@
 ## Cyber-Watch（`cyber/`）
 - 取り込みは `cyber-update.yml`（1 日 3 回）。`python -m cyber.update kev`（悪用が確認された弱点）→ `python -m cyber.update attack`（ATT&CK の版が変わった時だけ。MISP の国も）→ `python -m cyber.build`（`docs/data/cyber/`）→ 公開。源ごとに独立し、壊れた源は今の写しを残す。`checked.json` は源ごとの最後に読めた日。
 - **道具は「何系か」の一言だけ。** 説明文・使い方・通信先・解説へのリンクを、`cyber/source/` にも公開データにも入れない（所有者の決定、2026-12-23）。
-- 図の位置（`cyber/source/layout.json`）は動かさない。新しい点は組み立てが空いた所に足す。
+- 図の位置（`cyber/source/layout.json`）は動かさない。国ごとの銀河に集団、その環に道具と弱点、2 つ以上の銀河で使う物は真ん中（`cyber/build.py` の `GALAXY`）。新しい点は組み立てが足し、国が変わった集団だけ移る。
 - 「未記入」の警告は、新しい集団・道具・作戦の日本語がまだ無い知らせ。画面には「準備中」「未分類」で出ている。`profiles.json`・`tool_types.json`・`campaigns.json` に足す。
 - 2025 年以降の事件は `recent.json` に 1 件ずつ足す。発表元とリンクは必須、報道経由は「（報道）」、`added` は足した日。探索だけの記録を侵入と書かない。個別に検索した集団は、見つからなくても `searched` に足す。ATT&CK に無い集団は `extra.json`。
 - 画面は `cybersite/`（Cloudflare Pages の cyber-watch-map、`cyber-site.yml`。main への push で公開）。データは画面が GitHub Pages から直接読む。公開の前の見本は `node cyber/tools/preview.mjs <出す先>`。スマホの図は 1 本指でページを送り 2 本指で動かす。集団の住所（`#g=<名前>`）を変えない。

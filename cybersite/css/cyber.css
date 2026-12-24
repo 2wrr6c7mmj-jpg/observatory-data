@@ -26,7 +26,7 @@ h1 small { display: none; font-size: 13px; font-weight: 400; color: var(--dim); 
 #nav button { display: flex; align-items: center; gap: 7px; flex: none; height: 44px; color: var(--dim); border-bottom: 2px solid transparent; white-space: nowrap; }
 #nav button[aria-pressed=true] { color: var(--ink); border-color: var(--hot); }
 
-#map { position: relative; overflow: hidden; height: 46vh; height: 46svh; min-height: 270px; }
+#map { position: relative; overflow: hidden; height: 56vh; height: 56svh; min-height: 330px; }
 canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .key { position: absolute; left: 16px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 13px; color: var(--dim); pointer-events: none; padding-inline-end: 160px; }
 .key span { display: flex; align-items: center; gap: 6px; }

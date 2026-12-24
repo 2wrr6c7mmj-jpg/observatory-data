@@ -66,7 +66,7 @@ export function views(D, C, I, M) {
     CN: () => country('CN', '同じウイルスを使い回すつながりが濃く出ます。'), RU: () => country('RU'), KP: () => country('KP'), IR: () => country('IR'),
     tool: () => rank('s', 'よく使われる道具', '数字は使った集団の数です。'),
     vul: () => rank('c', 'よく突かれる弱点', '数字は突いた集団の数です。'),
-    all: () => ({ main: new Set(), lit: null, html: head('全体', `${M.groups.length}の集団、${M.tools}の道具、${M.cves}の弱点。図の点を押すと、つながりが光ります。`) + '<h3>つながりの多い集団</h3>' + [...M.groups].sort((a, b) => near[b.id].length - near[a.id].length).slice(0, 10).map((g) => row(g.id, near[g.id].length)).join('') }),
+    all: () => ({ main: new Set(), lit: null, html: head('全体', `${M.groups.length}の集団、${M.tools}の道具、${M.cves}の弱点。国ごとの銀河に集団の星が集まり、まわりの環に道具と弱点が並びます。国の名前を押すとその国に寄り、点を押すとつながりが光ります。`) + '<h3>つながりの多い集団</h3>' + [...M.groups].sort((a, b) => near[b.id].length - near[a.id].length).slice(0, 10).map((g) => row(g.id, near[g.id].length)).join('') }),
   };
 
   function group(n) {

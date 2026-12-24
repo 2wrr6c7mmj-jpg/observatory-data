@@ -16,7 +16,7 @@ async function get(name) {
 function start(D, C, I) {
   const M = model(D), S = views(D, C, I, M), wide = matchMedia('(min-width: 760px)'), panel = $('panel'), body = $('body'), q = $('q'), hits = $('hits');
   let timer = 0, note = 0, depth = history.state?.depth || 0;
-  const G = new Graph($('cv'), M, { pick: (id) => open(M.nodes[id].path), onefinger() { $('hint').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('hint').hidden = true; }, 1600); } });
+  const G = new Graph($('cv'), M, { pick: (id) => open(M.nodes[id].path), country: (k) => { if (!['CN', 'RU', 'IR', 'KP'].includes(k)) return false; open(k); return true; }, onefinger() { $('hint').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('hint').hidden = true; }, 1600); } });
   const where = () => (wide.matches ? panel.scrollTop : scrollY);
   const scroll = (y) => { if (wide.matches) panel.scrollTop = y; else scrollTo(0, y); };
   const save = () => { clearTimeout(note); history.replaceState({ depth, y: where() }, ''); };
@@ -38,7 +38,7 @@ function start(D, C, I) {
   $('nav').innerHTML = S.nav.map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="false">${t}</button>`).join('');
   $('about').innerHTML = S.about();
   $('nav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) open(b.dataset.p); });
-  document.querySelector('h1 a').addEventListener('click', (e) => { e.preventDefault(); open('jp'); });
+  document.querySelector('h1 a').addEventListener('click', (e) => { e.preventDefault(); open('all'); });
   body.addEventListener('click', (e) => {
     const b = e.target.closest('[data-id]');
     if (b) open(M.nodes[b.dataset.id].path); else if (e.target.closest('[data-back]')) history.back();

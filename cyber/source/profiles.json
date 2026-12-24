@@ -178,5 +178,7 @@
 "G0102":{"name":"Wizard Spider","country":"RU","start":2016,"who":"ロシアを拠点とする犯罪集団","aims":"金","targets":"大企業から病院まで","record":"TrickBot を開発し、身代金型の攻撃を展開","spread":"","japan":0},
 "G0128":{"name":"ZIRCONIUM","country":"CN","start":2017,"who":"中国から活動する集団","aims":"諜","targets":"2020年米大統領選の関係者、国際問題の指導者","record":"","spread":"","japan":0},
 "X-APT-C-60":{"name":"APT-C-60","country":"KR","start":2021,"who":"韓国寄りの諜報集団（ESET の評価）","aims":"諜","targets":"日本など東アジア","record":"2024年から毎年、日本の組織への攻撃が確認されている","spread":"","japan":0},
-"X-Flax-Typhoon":{"name":"Flax Typhoon","country":"CN","start":2021,"who":"中国の国家支援。中国企業 ITG（永信至誠）が基盤と道具を提供（米政府の評価）","aims":"諜","targets":"台湾を中心に、米国の重要インフラなど","record":"乗っ取った機器20万台超の網を利用（2024年に米当局が停止）","spread":"","japan":0}
+"X-Flax-Typhoon":{"name":"Flax Typhoon","country":"CN","start":2021,"who":"中国の国家支援。中国企業 ITG（永信至誠）が基盤と道具を提供（米政府の評価）","aims":"諜","targets":"台湾を中心に、米国の重要インフラなど","record":"乗っ取った機器20万台超の網を利用（2024年に米当局が停止）","spread":"","japan":0},
+"G1027":{"name":"CyberAv3ngers","country":"IR","start":2020,"who":"イラン革命防衛隊のサイバー電子戦司令部（米政府の評価）","aims":"壊","targets":"水道、エネルギー、食品、医療","record":"2023年、水道などの制御装置の画面を世界各地で書き換え。初期の犯行声明には虚偽もあった","spread":"","japan":0},
+"G1060":{"name":"VAPOR PANDA","country":"CN","start":2021,"who":"中国とつながりのある集団（CrowdStrike の評価）","aims":"諜","targets":"政府、研究機関、エネルギー、資源","record":"2026年10月から、AIを使う攻撃用の道具で外務省や半導体、防衛分野へ標的を拡大","spread":"欧州、北米、オセアニア","japan":0}
 }

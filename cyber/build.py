@@ -3,7 +3,7 @@
     python -m cyber.build [--date YYYY-MM-DD]
 
 graph.json（図と集団の中身）・changes.json（直近 30 日に加わったもの）・meta.json（出典・数え方・版）。
-図の位置は source/layout.json。一度決めた位置は動かさず、新しい点だけをつながりの近くの空いた所に足す。
+図の位置は source/layout.json。国ごとの銀河に置き、一度決めた位置は動かさず、新しい点だけを足す。
 """
 from __future__ import annotations
 
@@ -26,48 +26,73 @@ WINDOW = 30
 COUNTRY = {"CN": "中国", "RU": "ロシア", "IR": "イラン", "KP": "北朝鮮", "KR": "韓国", "PS": "パレスチナ", "IN": "インド",
            "PK": "パキスタン", "VN": "ベトナム", "LB": "レバノン", "RO": "ルーマニア", "BY": "ベラルーシ", "BR": "ブラジル",
            "TR": "トルコ", "US": "米国", "UA": "ウクライナ", "NG": "ナイジェリア", "IL": "イスラエル", "KZ": "カザフスタン"}
-GAPS = (55, 75, 95, 120, 150)
+# 図の銀河：中心 x, y と、環の半径。core は 2 つ以上の銀河の集団が使う道具と弱点
+GALAXY = {"core": (0, 0, 0), "CN": (-300, -120, 155), "none": (305, 130, 168), "RU": (20, -285, 92), "IR": (275, -215, 100),
+          "KP": (45, 275, 78), "other": (-235, 230, 100)}
+STEP = 17
 
 
-def _spot(near, taken):
-    """near の周りで、ほかの点から最も離れた所。40 以上空く輪を内側から探す。"""
-    best = None
-    for r in GAPS:
-        ring = [(round(near[0] + r * math.cos(t * math.pi / 12)), round(near[1] + r * math.sin(t * math.pi / 12)))
-                for t in range(24)]
-        gap, p = max((min((math.dist(p, q) for q in taken), default=1e9), p) for p in ring)
-        if gap >= 40:
-            return p
-        if best is None or gap > best[0]:
-            best = (gap, p)
-    return best[1]
+def galaxy(c):
+    """国 → 図の銀河の名前。"""
+    return c if c in ("CN", "RU", "IR", "KP") else "other" if c else "none"
+
+
+def _star(g, n):
+    """銀河 g の n 番目の星。内側から渦の順に並ぶので、増えても前の星は動かない。"""
+    cx, cy, _ = GALAXY[g]
+    r, a = STEP * math.sqrt(n + .6), n * math.pi * (3 - math.sqrt(5))
+    return round(cx + r * math.cos(a), 1), round(cy + r * math.sin(a), 1)
+
+
+def _orbit(g, near, taken):
+    """銀河 g の環の上で、near の向きに最も近い空いた所。いっぱいなら外の環へ。"""
+    cx, cy, size = GALAXY[g]
+    want = math.atan2(near[1] - cy, near[0] - cx)
+    for lane in range(40):
+        r = size + lane * 20
+        count = int(2 * math.pi * r / 21)
+        free = []
+        for t in range(count):
+            a = (t + lane % 2 / 2) / count * 2 * math.pi
+            p = (round(cx + r * math.cos(a), 1), round(cy + r * math.sin(a), 1))
+            if all(math.dist(p, q) > 14 for q in taken):
+                free.append((abs(math.remainder(a - want, 2 * math.pi)), p))
+        if free:
+            return min(free)[1]
+    raise ValueError("図の環に空きが無い")
 
 
 def place(layout, groups, tools, cves, country, day):
-    """位置の無い点を足した layout を返す（前からある点は動かさない）。groups は {番号: (道具, 弱点)}。"""
+    """位置の無い点を足した layout を返す（前からある点は動かさない）。1 点は [x, y, 足した日, 銀河, 順番]。
+
+    groups は {番号: (道具, 弱点)}。集団は国ごとの銀河の星。道具と弱点は、使う集団が 1 つの銀河だけなら
+    その環に、2 つ以上にまたがるなら真ん中（core）に置く。国が変わった集団は新しい銀河に置き直す。
+    """
     out = dict(layout)
-    taken = [v[:2] for v in out.values()]
     users = collections.defaultdict(list)
     for g, (ts, cs) in groups.items():
         for k in (*ts, *cs):
             users[k].append(g)
+    weight = lambda g: -len(groups[g][0]) - len(groups[g][1])
 
-    def add(key, near):
-        x, y = _spot(near, taken)
-        out[key] = [x, y, day]
-        taken.append([x, y])
+    def star(key, g):
+        used = {v[4] for v in out.values() if v[3] == g and v[4] is not None}
+        n = next(i for i in range(len(used) + 1) if i not in used)
+        born = out[key][2] if key in out else day
+        out[key] = [*_star(g, n), born, g, n]
 
-    def middle(keys):
-        ps = [out[k][:2] for k in keys if k in out]
-        return [sum(c) / len(ps) for c in zip(*ps)] if ps else None
-
-    for g in sorted(k for k in groups if k not in out):
-        near = middle([k for k in (*groups[g][0], *groups[g][1])]) or \
-            middle([k for k in groups if country.get(g) and country.get(k) == country[g]]) or [0, 0]
-        add(g, near)
-    for k in sorted(k for k in (*tools, *cves) if k not in out):
-        if k in cves or len(users[k]) > 1:
-            add(k, middle(users[k]) or [0, 0])
+    for g in sorted(groups, key=lambda k: (weight(k), k)):
+        home = galaxy(country.get(g, ""))
+        if g not in out or out[g][3] != home:
+            star(g, home)
+    fresh = [k for k in (*tools, *cves) if k not in out and (k in cves or len(users[k]) > 1)]
+    for k in sorted(fresh, key=lambda k: (k in cves, -len(users[k]), k)):
+        homes = {out[g][3] for g in users[k]}
+        if len(homes) > 1:
+            star(k, "core")
+        else:
+            near = [sum(c) / len(users[k]) for c in zip(*(out[g][:2] for g in users[k]))]
+            out[k] = [*_orbit(next(iter(homes)), near, [v[:2] for v in out.values()]), day, homes.pop(), None]
     return out
 
 
@@ -131,7 +156,8 @@ def assemble(src, layout, day):
            kev[c][4] if c in kev else 0, *layout[c][:2]] for c in cve_ids]
     months = collections.Counter(r[3][:7] for r in src["kev"]["rows"])
     graph = {"g": G, "s": S, "c": CV, "f": names, "k": src["kev"]["rows"][:40],
-             "m": [[m, months[m]] for m in sorted(months)[-12:]], "kt": len(kev), "x": []}
+             "m": [[m, months[m]] for m in sorted(months)[-12:]], "kt": len(kev),
+             "u": {k: list(v) for k, v in GALAXY.items()}}
     since = (datetime.date.fromisoformat(day) - datetime.timedelta(days=WINDOW)).isoformat()
     new = lambda d: bool(d) and since < d <= day
     changes = {"since": since, "until": day,
@@ -222,7 +248,7 @@ def build(source=SOURCE, out=OUT, day=None):
         links[gid] = (sorted({*g["tools"], *more.get("tools", [])}), sorted({*g["cves"], *more.get("cves", [])}))
     tools = {t for ts, _ in links.values() for t in ts}
     cves = {c for _, cs in links.values() for c in cs}
-    country = {g: (src["profiles"].get(g) or {}).get("country") or src["country"].get(g, "") for g in links}
+    country = {g: (src["profiles"].get(g) or {}).get("country", "") for g in links}
     layout = place(old, links, tools, cves, country, day)
     if layout != old:
         dump("layout.json", layout, source)
