@@ -5,7 +5,7 @@
    "date": "2026-10",
    "url": "https://www.justice.gov/usao-wdpa/pr/justice-department-and-fbi-seize-vulnerability-scanning-and-spear-phishing-tools",
    "victim": "",
-   "detail": "米司法省は、中国企業 ITG が作った探索用の道具で日本とポーランドの空港などが調べられていたと発表し、関係する7つのドメインを差し押さえた。空港の名前は公表していない。侵入があったとの記載はない"
+   "detail": "米司法省は、中国企業 ITG が作った探索用のソフトで日本とポーランドの空港などが調べられていたと発表し、関係する7つのドメインを差し押さえた。空港の名前は公表していない。侵入があったとの記載はない"
   },
   {
    "date": "2026-04",
@@ -41,7 +41,7 @@
    "date": "2025",
    "url": "https://www.sophos.com/ja-jp/blog/bronze-butler-exploits-japanese-asset-management-software-vulnerability",
    "victim": "",
-   "detail": "国内で広く使われる資産管理ソフト LANSCOPE の未公表の弱点を突いて侵入し、機密情報を盗んだ。開発元の国内の顧客が狙われ、JPCERT/CC が10月に注意を呼びかけた"
+   "detail": "国内で広く使われる資産管理ソフト LANSCOPE の未公表の脆弱性を突いて侵入し、機密情報を盗んだ。開発元の国内の顧客が狙われ、JPCERT/CC が10月に注意を呼びかけた"
   },
   {
    "date": "2024-08",
@@ -133,7 +133,7 @@
    "date": "2018",
    "url": "https://blog.confiant.com/internet-explorer-cve-2019-1367-in-the-wild-exploitation-prelude-ef546f19cd30",
    "victim": "",
-   "detail": "閲覧ソフトの弱点を突いて、日本と韓国の企業を狙った"
+   "detail": "閲覧ソフトの脆弱性を突いて、日本と韓国の企業を狙った"
   },
   {
    "date": "2018",

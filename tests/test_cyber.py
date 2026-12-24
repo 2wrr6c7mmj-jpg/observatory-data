@@ -250,6 +250,36 @@ class Build(unittest.TestCase):
         rows |= {(e["date"], e["url"]) for e in U.load("recent.json", source=self.src)["events"]}
         self.assertEqual([d for d in U.load("japan.json", source=self.src)["details"] if (d["date"], d["url"]) not in rows], [])
 
+    def test_events_are_merged_and_details_attach_to_them(self):
+        src = B.load_all(self.src)
+        row = ["2020", "日本", "企業", "侵入", "https://a.example/", 1, 1]
+        gs = sorted(src["attack"]["groups"])[:2]
+        i = B.event_id(*row[:5])
+        src["events"] = {g: [row] for g in gs}
+        src["recent"]["events"] = []
+        src["stories"] = {i: {"title": "題", "how": "手口。", "result": "", "names": "某社"}}
+        name = src["attack"]["groups"][gs[0]]["name"]
+        page = {"key": "k", "group": name, "date": "2020-01", "country": "日本", "target": "企業", "kind": "侵入", "victim": "大社", "title": "大", "how": "", "result": "",
+                "steps": [["春", "入る", "文"]], "basis": [["庁", "文"]], "sources": [["a", "https://a.example/"], ["b", "https://b.example/"]]}
+        src["deep"] = {"events": [], "groups": []}
+        out = B.stories(src)
+        self.assertEqual([(e[0], len(e[7]), e[8], e[9]) for e in out["e"]], [(i, 2, "某社", "題")])
+        src["deep"]["events"] = [{**page, "event": i}, {**page, "key": "new"}]
+        out = B.stories(src)
+        self.assertEqual({e[0] for e in out["e"]}, {i, "d-new"})
+        self.assertEqual([e[9] for e in out["e"]], ["大", "大"])
+        bad = lambda: [b for b in B.check(src) if b.startswith("deep")]
+        self.assertEqual(bad(), [])
+        src["deep"]["events"][0]["event"] = "zzz"
+        src["deep"]["events"][1]["sources"] = []
+        self.assertEqual(len(bad()), 2)
+
+    def test_every_written_story_finds_its_event(self):
+        src = B.load_all(self.src)
+        have = {B.event_id(*r[:5]) for rows in src["events"].values() for r in rows}
+        have |= {B.event_id(*(r[k] for k in ("date", "country", "target", "kind", "url"))) for r in src["recent"]["events"]}
+        self.assertEqual(set(src["stories"]) - have, set())
+
     def test_retired_group_does_not_stop_the_build(self):
         at, ex = (U.load(n, source=self.src) for n in ("attack.json", "extra.json"))
         gid = next(r["group"] for r in U.load("recent.json", source=self.src)["events"] if r["group"] in at["groups"])
