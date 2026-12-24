@@ -270,6 +270,9 @@ class Build(unittest.TestCase):
         self.assertEqual([e[9] for e in out["e"]], ["大", "大"])
         bad = lambda: [b for b in B.check(src) if b.startswith("deep")]
         self.assertEqual(bad(), [])
+        src["deep"]["events"][0]["nums"] = [["最大3,500万ドル", "損害"]]
+        self.assertEqual(len(bad()), 1)
+        src["deep"]["events"][0]["nums"] = []
         src["deep"]["events"][0]["event"] = "zzz"
         src["deep"]["events"][1]["sources"] = []
         self.assertEqual(len(bad()), 2)

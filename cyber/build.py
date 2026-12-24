@@ -310,6 +310,8 @@ def check(src):
             bad.append(f"deep {d.get('key')}：欄が足りない")
         if d.get("event") and d["event"] not in seen:
             bad.append(f"deep {d['key']}：事件 {d['event']} が無い")
+    for d in src["deep"]["events"]:
+        bad += [f"deep {d['key']}：数字「{n[0]}」が長い（8 字まで）" for n in d.get("nums") or [] if len(n[0]) > 8]
     for d in [*src["deep"]["events"], *src["deep"]["groups"]]:
         if len(d.get("sources", [])) < 2 or not all(s[0] and https(s[1]) for s in d["sources"]):
             bad.append(f"deep {d.get('key') or d.get('name')}：出典が足りない")
