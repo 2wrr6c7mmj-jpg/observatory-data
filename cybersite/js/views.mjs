@@ -46,7 +46,7 @@ export function views(D, C, I, M) {
   const VIEW = {
     jp() {
       const L = M.groups.filter((g) => g.jp), cn = L.filter((g) => g.cc === 'CN').length, E = japanEvents(M), named = E.filter(([e]) => e[9]), other = E.filter(([e]) => !e[9]), f = (l) => l.map(([e, g]) => event(e, g)).join('');
-      return set('日本が標的の集団', `${L.length}集団のうち${cn}が中国とされる集団です。`, L, `<h3>名前が公表された被害と標的<span class="n">${named.length}</span></h3>${f(named)}<h3>名前が伏せられている記録<span class="n">${other.length}</span></h3>${f(other.slice(0, 6))}${more(other.length - 6, f(other.slice(6)))}`);
+      return set('日本が標的の集団', `${L.length}集団のうち${cn}が中国とされる集団です。`, L, `<h3>名前が公表された被害と標的<span class="n">${named.length}</span></h3>${f(named)}<h3>被害先の名前が無い記録<span class="n">${other.length}</span></h3>${f(other.slice(0, 6))}${more(other.length - 6, f(other.slice(6)))}`);
     },
     new() {
       const at = Object.fromEntries(M.dots.filter((n) => n.t === 'c').map((n) => [n.name, n.id])), byName = Object.fromEntries(M.groups.map((g) => [g.name, g.id]));

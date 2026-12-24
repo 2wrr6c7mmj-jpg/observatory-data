@@ -132,7 +132,7 @@ def assemble(src, layout, day):
             d = told.get((e[0], e[4])) if e[6] else None
             if d:
                 e += [""] * (11 - len(e))
-                e[4], e[7], e[9], e[10] = d.get("link", e[4]), d.get("by", e[7]), d["victim"], d["detail"]
+                e[4], e[7], e[9], e[10] = d.get("link", e[4]), d.get("by", e[7]), d.get("victim", ""), d.get("detail", "")
     official = collections.defaultdict(list)
     for r in src["recent"]["official"]:
         official[r["group"]].append([r["date"], r["text"], r["url"]])
@@ -233,7 +233,7 @@ def check(src):
         if ("日本" in r["country"]) != bool(r["japan"]):
             bad.append(w + "：日本の印と国が合わない")
     for d in src["japan"]["details"]:
-        if not d["detail"] or not https(d["url"]) or ("link" in d and (not https(d["link"]) or not d.get("by"))):
+        if not d.get("detail") or "victim" not in d or not https(d["url"]) or ("link" in d and (not https(d["link"]) or not d.get("by"))):
             bad.append(f"japan {d['date']} {d['url'][:40]}：説明か出典が無い")
     for i, r in enumerate(src["recent"]["official"]):
         if r.get("group") not in ids or not https(r.get("url")):
