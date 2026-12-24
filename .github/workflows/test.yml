@@ -48,6 +48,8 @@ jobs:
       - run: node --test notam/*.test.mjs
       # 北朝鮮の発射記録の画面（nksite/）の計算（投影・弧・絞り込み・統計・窓）
       - run: node --test nk/web_tests/*.test.mjs
+      # Cyber-Watch の画面（cybersite/）
+      - run: node --test cyber/web_tests/*.test.mjs
       # The trigger map (ops/triggers.yml, tools/triggers.py): the workflows, dispatches and git adds against the map,
       # and the generated ops/TRIGGERS.md・ops/triggers.json. Only here (PR and main), never before a collection.
       # Runs after the tests, also when they failed, so both results are seen.

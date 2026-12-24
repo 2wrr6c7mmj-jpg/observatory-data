@@ -1,4 +1,4 @@
-// 北朝鮮の発射記録の画面（nksite/）を公開の形に組み立てる（.github/workflows/nk-site.yml が呼ぶ）。
+// 画面（北朝鮮の発射記録 nksite/、Cyber-Watch cybersite/）を公開の形に組み立てる（nk-site.yml・cyber-site.yml が呼ぶ）。
 //   node nk/tools/site_pack.mjs --src nksite --out <空の置き場> [--live https://…]
 //   --live が無ければ 1 段で出す。読み直しの間（秒）は環境変数 RETRY_SECONDS（例：'5 10 20 40'）で変えられる。
 // 出す順に、公開するディレクトリを 1 行ずつ書き出す。
@@ -10,7 +10,7 @@
 // 隣り合う公開のどちらにも、両方の index.html が指すファイルがある。段の間は、前の段が行き渡るまで待つ。
 // 無いパスには index.html が 200 で返るので、js-*・css-* に長いキャッシュを付けない（誤った中身が残る）。
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -108,7 +108,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
   const a = process.argv.slice(2), opt = (k) => (a.includes(k) ? a[a.indexOf(k) + 1] : null);
   const src = opt('--src'), out = opt('--out'), url = opt('--live');
   if (!src || !out) throw new Error('--src と --out が要る');
-  const geo = readdirSync(join(src, 'geo')).map((f) => `geo/${f}`);
+  const geo = existsSync(join(src, 'geo')) ? readdirSync(join(src, 'geo')).map((f) => `geo/${f}`) : [];   // Cyber-Watch の画面には無い
   const waits = process.env.RETRY_SECONDS ? process.env.RETRY_SECONDS.trim().split(/\s+/).map(Number) : WAITS;
   for (const d of stages(src, url ? await readLive(url, join(out, 'live'), geo, { waits }) : null, out)) console.log(d);
 }

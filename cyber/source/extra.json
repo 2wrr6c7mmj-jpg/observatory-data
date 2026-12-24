@@ -56,11 +56,64 @@
     ]
    ],
    "url": "https://www.microsoft.com/en-us/security/blog/2023/08/24/flax-typhoon-using-legitimate-software-to-quietly-access-taiwanese-organizations/"
+  },
+  "X-Longhorn": {
+   "name": "Longhorn",
+   "aliases": [
+    "The Lamberts"
+   ],
+   "tools": [
+    "X-Corentry",
+    "X-Plexor"
+   ],
+   "cves": [
+    "CVE-2014-4148"
+   ],
+   "reports": 2,
+   "report_years": [
+    [
+     2017,
+     2
+    ]
+   ],
+   "url": "https://www.security.com/threat-intelligence/longhorn-cyberespionage-vault7"
   }
  },
  "tools": {
   "X-SpyGlace": [
    "SpyGlace",
+   1
+  ],
+  "X-Corentry": [
+   "Corentry",
+   1
+  ],
+  "X-Plexor": [
+   "Plexor",
+   1
+  ],
+  "X-EquationDrug": [
+   "EquationDrug",
+   1
+  ],
+  "X-EquationLaser": [
+   "EquationLaser",
+   1
+  ],
+  "X-DoubleFantasy": [
+   "DoubleFantasy",
+   1
+  ],
+  "X-TripleFantasy": [
+   "TripleFantasy",
+   1
+  ],
+  "X-Fanny": [
+   "Fanny",
+   1
+  ],
+  "X-GrayFish": [
+   "GrayFish",
    1
   ]
  },
@@ -74,6 +127,44 @@
    "aliases": [
     "WaterPlum"
    ]
+  },
+  "G0020": {
+   "tools": [
+    "X-EquationDrug",
+    "X-EquationLaser",
+    "X-DoubleFantasy",
+    "X-TripleFantasy",
+    "X-Fanny",
+    "X-GrayFish"
+   ]
   }
+ },
+ "basis": {
+  "G0020": [
+   [
+    "米外交問題評議会は、NSA か、NSA と同盟国の共同の活動とみられると整理",
+    "https://www.cfr.org/cyber-operations/equation-group"
+   ]
+  ],
+  "G0041": [
+   [
+    "米外交問題評議会は、支援した疑いのある国を米国と記載",
+    "https://www.cfr.org/cyber-operations/project-sauron"
+   ],
+   [
+    "元米情報当局者2人は、米国ではなく同盟国の活動だと証言（報道）",
+    "https://cyberscoop.com/eugene-kaspersky-project-sauron-nsa-equation-group/"
+   ]
+  ],
+  "X-Longhorn": [
+   [
+    "Symantec は、北米の英語圏の国の集団とみられると評価し、流出文書と同じ集団の活動であることは「ほぼ疑いない」とした",
+    "https://www.security.com/threat-intelligence/longhorn-cyberespionage-vault7"
+   ],
+   [
+    "米メディアは、CIA とつながる集団として紹介（報道）",
+    "https://cyberscoop.com/eugene-kaspersky-project-sauron-nsa-equation-group/"
+   ]
+  ]
  }
 }

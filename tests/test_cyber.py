@@ -4,6 +4,7 @@ import copy
 import http.client
 import io
 import json
+import math
 import shutil
 import tempfile
 import unittest
@@ -164,7 +165,7 @@ class Build(unittest.TestCase):
         self.assertEqual(g, self.make()[0])
         for x in g["g"]:
             self.assertTrue(all(0 <= i < len(g["s"]) for i in x[4]) and all(0 <= i < len(g["c"]) for i in x[5]))
-            self.assertTrue(all(isinstance(v, int) for v in x[7:9]))
+            self.assertTrue(all(isinstance(v, (int, float)) for v in x[7:9]))
         users = [0] * len(g["s"])
         for x in g["g"]:
             for i in x[4]:
@@ -200,6 +201,45 @@ class Build(unittest.TestCase):
         self.assertIn("Newcomer", todo["説明"])
         self.assertIn("Unknown Thing", todo["道具の種類"])
         self.assertNotIn(["2027-01-10", "Newcomer"], self.make("2027-02-20")[1]["groups"])
+
+    def test_every_group_is_filed_under_its_country_and_no_two_dots_overlap(self):
+        self.edit("profiles.json", lambda p: p["G0032"].update(country="CN"))   # 国の評価が変わった集団は移る
+        before = U.load("layout.json", source=self.src)
+        g = self.make()[0]
+        after = U.load("layout.json", source=self.src)
+        self.assertEqual([k for k in before if after[k] != before[k]], ["G0032"])
+        ids = {x[0]: x for x in g["g"]}
+        for k, p in U.load("profiles.json", source=self.src).items():
+            if k in after and p["name"] in ids:
+                self.assertEqual(after[k][3], B.galaxy(p["country"]), k)
+        dots = [tuple(v[:2]) for v in after.values()]
+        near = min(math.dist(a, b) for i, a in enumerate(dots) for b in dots[:i])
+        self.assertGreater(near, 11)
+
+    def test_units_and_reasons_say_whose_view_it_is(self):
+        g = self.make()[0]
+        names = {x[0] for x in g["g"]}
+        for u in g["n"]:
+            self.assertTrue(u[4] and u[5], u[1])
+            self.assertLessEqual(set(u[6]), names)
+            self.assertTrue(all(c[2] and c[3].startswith("https://") for c in u[7]))
+        src = B.load_all(self.src)
+        for change in (dict(by=""), dict(sources=[]), dict(groups=["X-none"]), dict(country="XX")):
+            s = copy.deepcopy(src)
+            s["units"]["units"][0].update(change)
+            self.assertTrue(any("units" in b for b in B.check(s)), change)
+
+    def test_many_new_things_find_free_places(self):
+        def add(a):
+            for i in range(30):
+                a["tools"][f"S99{i:02d}"] = [f"Thing {i}", 1]
+                for k in ("G0032", "G0016"):
+                    a["groups"][k]["tools"].append(f"S99{i:02d}")
+                a["groups"][f"G99{i:02d}"] = {"name": f"New {i}", "aliases": [], "tools": [], "cves": [], "reports": 0, "report_years": []}
+        self.edit("attack.json", add)
+        self.make()
+        dots = [tuple(v[:2]) for v in U.load("layout.json", source=self.src).values()]
+        self.assertGreater(min(math.dist(a, b) for i, a in enumerate(dots) for b in dots[:i]), 11)
 
     def test_retired_group_does_not_stop_the_build(self):
         at, ex = (U.load(n, source=self.src) for n in ("attack.json", "extra.json"))

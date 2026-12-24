@@ -1,0 +1,234 @@
+{
+ "note": "各国の公的なサイバー部隊と機関。本人の公表か、どの政府の評価かを by に必ず書く。groups は、その政府が同じ組織と評価した集団。claims はほかの政府による名指し（主張として出す）",
+ "units": [
+  {
+   "country": "JP",
+   "name": "自衛隊サイバー防衛隊",
+   "kind": "自衛隊",
+   "role": "自衛隊のサイバー防衛の専門部隊。専門部隊全体を2027年度をめどに約4,000人へ増やす。2026年10月から、一定の条件の下で、自衛隊は重大な攻撃の攻撃元に接続して無害化できる",
+   "by": "日本政府の公表",
+   "sources": [
+    [
+     "防衛白書（人員の計画）",
+     "https://www.mod.go.jp/j/press/wp/wp2025/html/n430201000.html"
+    ],
+    [
+     "防衛白書（無害化の権限）",
+     "https://www.mod.go.jp/j/press/wp/wp2026/html/nc019000.html"
+    ]
+   ],
+   "groups": [],
+   "claims": []
+  },
+  {
+   "country": "JP",
+   "name": "警察庁サイバー警察局・サイバー特別捜査部",
+   "kind": "警察",
+   "role": "重大なサイバー事件を国の機関として捜査。2026年10月から、一定の条件の下で、警察も攻撃元に接続して無害化できる",
+   "by": "日本政府の公表",
+   "sources": [
+    [
+     "警察白書（無害化の権限）",
+     "https://www.npa.go.jp/hakusyo/r08/honbun/html/ccf123000.html"
+    ],
+    [
+     "警察白書（捜査の体制）",
+     "https://www.npa.go.jp/hakusyo/r07/honbun/html/bb3321000.html"
+    ]
+   ],
+   "groups": [],
+   "claims": []
+  },
+  {
+   "country": "US",
+   "name": "サイバー軍",
+   "kind": "軍",
+   "role": "133のチームで、軍の網の防護、国の防衛、各軍の作戦の支援を担う。2022年に司令官が、ウクライナ支援で攻撃的な作戦も行ったと認めた",
+   "by": "米政府の公表",
+   "sources": [
+    [
+     "米サイバー軍（部隊の構成）",
+     "https://www.cybercom.mil/Media/News/Article/1524492/cyber-mission-force-achieves-full-operational-capability/"
+    ],
+    [
+     "司令官の発言（報道）",
+     "https://www.theregister.com/2022/06/02/nakasone_us_hacking_russia/"
+    ]
+   ],
+   "groups": [],
+   "claims": []
+  },
+  {
+   "country": "US",
+   "name": "NSA（国家安全保障局）",
+   "kind": "情報機関",
+   "role": "外国の通信や電波の情報収集と、政府の重要な網の防護。コンピューター網での作戦も支える",
+   "by": "米政府の公表",
+   "sources": [
+    [
+     "NSA（任務）",
+     "https://nsa.gov/about"
+    ]
+   ],
+   "groups": [],
+   "claims": [
+    {
+     "date": "2025-10",
+     "text": "国家授時センター（標準時を管理する機関）に2022年から侵入したと発表",
+     "by": "中国政府の主張",
+     "url": "https://www.xinhuanet.com/politics/20251019/fde66a9e067642cb843bc0b25b20ef5d/c.html"
+    }
+   ]
+  },
+  {
+   "country": "CN",
+   "name": "サイバー空間部隊",
+   "kind": "軍",
+   "role": "2024年4月、戦略支援部隊の廃止に伴って独立した軍の部隊。中国国防省は、網の防護と侵入への対処を任務に挙げる",
+   "by": "中国政府の公表と、米研究機関の分析",
+   "sources": [
+    [
+     "中国国防省の会見（2024年4月、報道）",
+     "https://m.bjnews.com.cn/detail/1713527997129015.html"
+    ],
+    [
+     "米ジェームズタウン財団の分析",
+     "https://jamestown.org/program/the-cyberspace-force-a-bellwether-for-conflict/"
+    ]
+   ],
+   "groups": [],
+   "claims": []
+  },
+  {
+   "country": "CN",
+   "name": "国家安全部",
+   "kind": "情報機関",
+   "role": "地方の部局の職員が、実体を隠す会社を通じて侵入を指揮したとされる",
+   "by": "米司法省の起訴",
+   "sources": [
+    [
+     "米司法省（2021年）",
+     "https://www.justice.gov/opa/pr/four-chinese-nationals-working-ministry-state-security-charged-global-computer-intrusion"
+    ],
+    [
+     "米司法省（2025年、民間企業への発注）",
+     "https://www.justice.gov/opa/pr/justice-department-charges-12-chinese-contract-hackers-and-law-enforcement-officers-global"
+    ]
+   ],
+   "groups": [
+    "G0065"
+   ],
+   "claims": []
+  },
+  {
+   "country": "RU",
+   "name": "軍参謀本部情報総局（GRU）",
+   "kind": "軍",
+   "role": "26165部隊が諜報、74455部隊と29155部隊が破壊・妨害を行ったとされる",
+   "by": "英政府の評価",
+   "sources": [
+    [
+     "英政府の資料",
+     "https://assets.publishing.service.gov.uk/media/687e5be89914d1f63267c616/Profile-GRU-cyber-and-hybrid-threat-operations.pdf"
+    ]
+   ],
+   "groups": [
+    "G0007",
+    "G0034",
+    "G1003"
+   ],
+   "claims": []
+  },
+  {
+   "country": "RU",
+   "name": "連邦保安庁（FSB）第16センター",
+   "kind": "情報機関",
+   "role": "各国の重要インフラの通信機器を10年以上狙ってきたとされる",
+   "by": "米 FBI の評価",
+   "sources": [
+    [
+     "米 FBI の注意喚起",
+     "https://www.ic3.gov/PSA/2025/PSA250820"
+    ]
+   ],
+   "groups": [
+    "G0035"
+   ],
+   "claims": []
+  },
+  {
+   "country": "RU",
+   "name": "対外情報庁（SVR）",
+   "kind": "情報機関",
+   "role": "政府や企業の網への侵入による情報収集を行うとされる",
+   "by": "米政府の評価",
+   "sources": [
+    [
+     "米政府の共同の注意喚起",
+     "https://cisa.gov/news-events/alerts/2021/04/26/fbi-dhs-cisa-joint-advisory-russian-foreign-intelligence-service"
+    ]
+   ],
+   "groups": [
+    "G0016"
+   ],
+   "claims": []
+  },
+  {
+   "country": "KP",
+   "name": "偵察総局",
+   "kind": "情報機関",
+   "role": "主要な情報機関。配下の技術偵察局と110号研究所が攻撃の手法と道具の開発を率いるとされる",
+   "by": "米財務省の評価",
+   "sources": [
+    [
+     "米財務省（2019年）",
+     "https://home.treasury.gov/news/press-releases/sm774"
+    ],
+    [
+     "米財務省（2025年）",
+     "https://home.treasury.gov/news/press-releases/sb0190"
+    ]
+   ],
+   "groups": [
+    "G0032",
+    "G0138"
+   ],
+   "claims": []
+  },
+  {
+   "country": "IR",
+   "name": "革命防衛隊サイバー電子戦司令部",
+   "kind": "軍",
+   "role": "2023年の水道などの制御装置への攻撃に関わったとされる",
+   "by": "米財務省の評価",
+   "sources": [
+    [
+     "米財務省",
+     "https://home.treasury.gov/news/press-releases/jy2072"
+    ]
+   ],
+   "groups": [
+    "G1027"
+   ],
+   "claims": []
+  },
+  {
+   "country": "IR",
+   "name": "情報省",
+   "kind": "情報機関",
+   "role": "2007年ごろから、配下の集団を通じて各国の政府と企業を狙ってきたとされる",
+   "by": "米財務省の評価",
+   "sources": [
+    [
+     "米財務省",
+     "https://home.treasury.gov/news/press-releases/jy0941"
+    ]
+   ],
+   "groups": [
+    "G0069",
+    "G0087"
+   ],
+   "claims": []
+  }
+ ]
+}

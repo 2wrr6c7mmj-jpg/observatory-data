@@ -126,7 +126,7 @@ flowchart LR
 | od/ais-eval | `ais-eval.yml`<br>AIS eval | workflow_run［Ocean monitor］（branches なし）<br>dispatch | — | — | ais-eval<br>30 分 | artifact:ais<br>od:docs/data/ocean/monitor/ | docs/data/ocean/ais_eval/ | health.py（workflow_run・workflow_dispatch） | tests.test_ocean_ais_eval |
 | od/briefing-publish | `briefing-publish.yml`<br>Briefing publish | dispatch [main] | claude/briefing（owner） | — | briefing-publish<br>15 分 | https://observatory-watch.pages.dev/api/feeds | docs/data/briefing/ | health.py（workflow_dispatch） | unittest discover -p test_briefing_*.py |
 | od/translate | `translate.yml`<br>Translate headlines | push（branches `probe/translate`）<br>dispatch | — | od/exercises（wr） | site-clock<br>60 分 | https://observatory-watch.pages.dev/api/feeds | docs/data/translations/ | なし：手動の予備（probe 枝への push と手動だけ）。見出しの訳は od/site-clock が 1 時間ごとに作り、その監視で見る | unittest discover |
-| od/test | `test.yml`<br>Tests | pull_request<br>push（branches `main`、paths `collectors/**`・`tests/**`・`jso/**`・`notam/**`・`sat/**`・`ocean/**`・`analysis/**`・`tools/**`・`translate/**`・`exercises/**`・`briefing/**`・`.github/**`・`ops/**`・`estimates/**`・`cyber/**`） [human_only] | — | — | 20 分 | — | — | — | nk/web_tests/*.test.mjs<br>notam/*.test.mjs<br>unittest discover |
+| od/test | `test.yml`<br>Tests | pull_request<br>push（branches `main`、paths `collectors/**`・`tests/**`・`jso/**`・`notam/**`・`sat/**`・`ocean/**`・`analysis/**`・`tools/**`・`translate/**`・`exercises/**`・`briefing/**`・`.github/**`・`ops/**`・`estimates/**`・`cyber/**`） [human_only] | — | — | 20 分 | — | — | — | nk/web_tests/*.test.mjs<br>cyber/web_tests/*.test.mjs<br>notam/*.test.mjs<br>unittest discover |
 | od/berth-osm-probe | `berth-osm-probe.yml`<br>PLAN berth class OSM probe | push（branches `probe/berth-osm-*`） | — | — | probe-berth-osm<br>60 分 | — | probe-raw/berth-osm/ | — | — |
 | od/briefing-probe | `briefing-probe.yml`<br>Briefing probe | push（branches `probe/briefing-*`） | — | — | probe-briefing-main<br>90 分 | https://observatory-watch.pages.dev/api/feeds | — | — | unittest discover |
 | od/notam-military-probe | `notam-military-probe.yml`<br>NOTAM military probe | push（branches `probe/notam-*`） | — | — | probe-notam<br>15 分 | https://notam-watch.pages.dev/data/manifest.json | probe-raw/notam/ | — | notam/*.test.mjs |
@@ -146,6 +146,8 @@ flowchart LR
 | od/github-pages | github-pages | — | — | — | — | od:docs/ | pages:https://2wrr6c7mmj-jpg.github.io/observatory-data/ | — | — |
 | od/nk-site | `nk-site.yml`<br>NK site publish | push（branches `main`、paths `nksite/**`・`nk/web_tests/**`・`.github/workflows/nk-site.yml`）<br>dispatch | — | — | nk-site-publish<br>15 分 | od:nksite/ | site:https://dprk-bm-log.pages.dev/ | なし：画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/github-pages の docs/data/nk/ で決まる | nk/web_tests/*.test.mjs |
 | od/nk-screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/nk/ | — | — | — |
+| od/cyber-site | `cyber-site.yml`<br>Cyber site publish | push（branches `main`、paths `cybersite/**`・`cyber/web_tests/**`・`.github/workflows/cyber-site.yml`）<br>dispatch | — | — | cyber-site-publish<br>15 分 | od:cybersite/ | site:https://cyber-watch-map.pages.dev/ | なし：画面のファイルを変えた main への push と手動だけで動く公開。失敗は push の後の Actions の結果で見る。画面のデータの鮮度は od/cyber-update で見る | cyber/web_tests/*.test.mjs |
+| od/cyber-screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/ | — | — | — |
 
 ## notam-collector
 

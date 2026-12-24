@@ -55,7 +55,7 @@
 "G1006":{"name":"Earth Lusca","country":"CN","start":2019,"who":"中国とみられる諜報集団","aims":"諜金","targets":"アジア・欧米の政府、報道、教育、通信、宗教団体、暗号資産","record":"","spread":"","japan":0},
 "G0066":{"name":"Elderwood","country":"CN","start":0,"who":"中国とみられる諜報集団","aims":"諜","targets":"防衛、部品供給、人権団体、IT","record":"2009年の Google への侵入（Operation Aurora）","spread":"","japan":0},
 "G1003":{"name":"Ember Bear","country":"RU","start":2020,"who":"ロシア軍参謀本部情報総局（GRU）29155部隊","aims":"諜壊","targets":"ウクライナの政府・通信、欧米の重要インフラ","record":"WhisperGate によるデータ破壊（2022年）","spread":"","japan":0},
-"G0020":{"name":"Equation","country":"","start":0,"who":"MITRE の説明に主体の記載なし","aims":"諜","targets":"","record":"ハードディスクの内部プログラムを書き換える能力を持つ","spread":"","japan":0},
+"G0020":{"name":"Equation","country":"US","start":2001,"who":"米 NSA（国家安全保障局）との関係が疑われている。発見した Kaspersky は実行者を名指ししていない","aims":"諜","targets":"各国の政府・外交、通信、航空宇宙、エネルギー、核の研究","record":"ハードディスクの内部プログラムを書き換える能力を持つ","spread":"42か国以上で約500台の感染を確認","japan":0},
 "G0120":{"name":"Evilnum","country":"","start":2018,"who":"犯罪集団","aims":"金","targets":"","record":"","spread":"","japan":0},
 "G1011":{"name":"EXOTIC LILY","country":"","start":2021,"who":"犯罪集団。Wizard Spider に近い","aims":"金","targets":"IT、セキュリティ、医療など","record":"身代金型の集団へ侵入口を渡す役とみられる","spread":"","japan":0},
 "G0137":{"name":"Ferocious Kitten","country":"","start":2015,"who":"MITRE の説明に主体の記載なし","aims":"監","targets":"イラン国内のペルシャ語話者","record":"","spread":"","japan":0},
@@ -128,7 +128,7 @@
 "G1031":{"name":"Saint Bear","country":"RU","start":2021,"who":"ロシア系とされる集団","aims":"諜","targets":"ウクライナ、ジョージア","record":"","spread":"","japan":0},
 "G1045":{"name":"Salt Typhoon","country":"CN","start":2019,"who":"中国の国家支援","aims":"諜","targets":"米国の大手通信会社、接続事業者","record":"通信網の設備に多数侵入","spread":"","japan":0},
 "G0034":{"name":"Sandworm Team","country":"RU","start":2009,"who":"ロシア軍参謀本部情報総局（GRU）74455部隊","aims":"壊諜","targets":"ウクライナの電力・政府など","record":"ウクライナの停電（2015・2016年）、NotPetya（2017年）。2020年に米国が将校6人を起訴","spread":"","japan":0},
-"G0029":{"name":"Scarlet Mimic","country":"CN","start":0,"who":"名指しはないが、動機は中国政府と重なる","aims":"監","targets":"少数派の権利を訴える活動家","record":"","spread":"","japan":0},
+"G0029":{"name":"Scarlet Mimic","country":"","start":0,"who":"名指しはないが、動機は中国政府と重なる","aims":"監","targets":"少数派の権利を訴える活動家","record":"","spread":"","japan":0},
 "G1015":{"name":"Scattered Spider","country":"","start":2022,"who":"英語を母語とする犯罪集団","aims":"金","targets":"通信、技術、ゲーム、宿泊、小売、金融","record":"社内の IT 担当になりすます","spread":"","japan":0},
 "G1041":{"name":"Sea Turtle","country":"TR","start":2017,"who":"トルコ系とされる集団","aims":"諜","targets":"アジア・欧州・北米。ドメインの管理会社","record":"ネットの住所録（DNS）を乗っ取る","spread":"","japan":0},
 "G1057":{"name":"ShinyHunters","country":"","start":2019,"who":"犯罪集団","aims":"金","targets":"多数の業種","record":"個人情報を盗み、転売や脅迫に使う","spread":"","japan":0},
@@ -142,7 +142,7 @@
 "G0038":{"name":"Stealth Falcon","country":"AE","start":2012,"who":"UAE 政府との関係を示す状況証拠がある","aims":"監","targets":"UAE の記者、活動家、反体制派","record":"","spread":"","japan":0},
 "G1053":{"name":"Storm-0501","country":"","start":2021,"who":"犯罪集団","aims":"金","targets":"企業全般","record":"複数の身代金型集団の実行役","spread":"","japan":0},
 "G1046":{"name":"Storm-1811","country":"","start":0,"who":"犯罪集団","aims":"金","targets":"企業全般","record":"迷惑メールを大量に送り、助けるふりをして侵入","spread":"","japan":0},
-"G0041":{"name":"Strider","country":"","start":2011,"who":"MITRE の説明に主体の記載なし","aims":"諜","targets":"ロシア、中国、スウェーデン、ベルギー、イラン、ルワンダ","record":"","spread":"","japan":0},
+"G0041":{"name":"Strider","country":"","start":2011,"who":"主体は定まっていない。米国とみる資料と、米国の同盟国とみる証言がある","aims":"諜","targets":"ロシア、中国、スウェーデン、ベルギー、イラン、ルワンダ","record":"","spread":"","japan":0},
 "G0039":{"name":"Suckfly","country":"CN","start":2014,"who":"中国を拠点とする集団","aims":"諜","targets":"","record":"","spread":"","japan":0},
 "G1018":{"name":"TA2541","country":"","start":2017,"who":"犯罪集団","aims":"金","targets":"航空、宇宙、運輸、製造、防衛","record":"航空や旅行を題材にした大量のメール","spread":"","japan":0},
 "G0062":{"name":"TA459","country":"CN","start":0,"who":"中国から活動とみられる集団","aims":"諜","targets":"ロシア、ベラルーシ、モンゴルなど","record":"","spread":"","japan":0},
@@ -178,5 +178,8 @@
 "G0102":{"name":"Wizard Spider","country":"RU","start":2016,"who":"ロシアを拠点とする犯罪集団","aims":"金","targets":"大企業から病院まで","record":"TrickBot を開発し、身代金型の攻撃を展開","spread":"","japan":0},
 "G0128":{"name":"ZIRCONIUM","country":"CN","start":2017,"who":"中国から活動する集団","aims":"諜","targets":"2020年米大統領選の関係者、国際問題の指導者","record":"","spread":"","japan":0},
 "X-APT-C-60":{"name":"APT-C-60","country":"KR","start":2021,"who":"韓国寄りの諜報集団（ESET の評価）","aims":"諜","targets":"日本など東アジア","record":"2024年から毎年、日本の組織への攻撃が確認されている","spread":"","japan":0},
-"X-Flax-Typhoon":{"name":"Flax Typhoon","country":"CN","start":2021,"who":"中国の国家支援。中国企業 ITG（永信至誠）が基盤と道具を提供（米政府の評価）","aims":"諜","targets":"台湾を中心に、米国の重要インフラなど","record":"乗っ取った機器20万台超の網を利用（2024年に米当局が停止）","spread":"","japan":0}
+"X-Flax-Typhoon":{"name":"Flax Typhoon","country":"CN","start":2021,"who":"中国の国家支援。中国企業 ITG（永信至誠）が基盤と道具を提供（米政府の評価）","aims":"諜","targets":"台湾を中心に、米国の重要インフラなど","record":"乗っ取った機器20万台超の網を利用（2024年に米当局が停止）","spread":"","japan":0},
+"G1027":{"name":"CyberAv3ngers","country":"IR","start":2020,"who":"イラン革命防衛隊のサイバー電子戦司令部（米政府の評価）","aims":"壊","targets":"水道、エネルギー、食品、医療","record":"2023年、水道などの制御装置の画面を世界各地で書き換え。初期の犯行声明には虚偽もあった","spread":"","japan":0},
+"G1060":{"name":"VAPOR PANDA","country":"CN","start":2021,"who":"中国とつながりのある集団（CrowdStrike の評価）","aims":"諜","targets":"政府、研究機関、エネルギー、資源","record":"2026年10月から、AIを使う攻撃用の道具で外務省や半導体、防衛分野へ標的を拡大","spread":"欧州、北米、オセアニア","japan":0},
+"X-Longhorn":{"name":"Longhorn","country":"US","start":2007,"who":"CIA のものとされる流出文書の道具と一致（Symantec の評価）。Symantec は CIA とは名指ししていない","aims":"諜","targets":"政府、国際機関、金融、通信、エネルギー、航空宇宙","record":"流出文書「Vault 7」の道具と同じ仕組みを使っていた","spread":"16か国以上の40の標的","japan":0}
 }
