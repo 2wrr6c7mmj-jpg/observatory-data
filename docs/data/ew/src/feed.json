@@ -2,7 +2,7 @@
  "covered": [
   [
    "2026-11-24T02:35Z",
-   "2026-12-24T06:38Z"
+   "2026-12-24T14:19Z"
   ]
  ],
  "items": {
@@ -43,6 +43,12 @@
     "source": "rti",
     "title": "[政治] 卓榮泰：AI發展機會與風險並存 政府強化數位韌性守護國安",
     "url": "https://www.rti.org.tw/news?uid=3&pid=1057614"
+   },
+   {
+    "date": "2026-12-24",
+    "source": "rti",
+    "title": "[政治] 全社會防衛韌性明年展望 總統：演訓深化軍民整合、擴大民間參與",
+    "url": "https://www.rti.org.tw/news?uid=3&pid=1059569"
    }
   ],
   "conscription": [],
@@ -61,7 +67,7 @@
    }
   ]
  },
- "retrieved_utc": "2026-12-24T06:38:59Z",
+ "retrieved_utc": "2026-12-24T14:19:40Z",
  "source": "東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語",
  "url": "https://observatory-watch.pages.dev/api/feeds"
 }
