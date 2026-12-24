@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-24T07:41:33Z",
+ "generated_utc": "2026-12-24T10:38:54Z",
  "today": "2026-12-24",
  "days": 31,
  "counts": {
-  "event": 0,
-  "notice": 7,
+  "event": 1,
+  "notice": 6,
   "forecast": 0
  },
  "rules": {
@@ -13,6 +13,36 @@
   "forecast": "定例の演習の見込み（forecast.json）。根拠は過去の記録"
  },
  "items": [
+  {
+   "id": "event:fd189c512dc17336",
+   "kind": "event",
+   "name": "Lien Yung Exercises",
+   "countries": [
+    "米国"
+   ],
+   "start": "2026-12-14",
+   "end": "2026-12-25",
+   "lat": 23.7,
+   "lon": 121.0,
+   "region": "台湾周辺",
+   "confidence": "低",
+   "confidenceBasis": "1 系列のみ：中央通訊社（台湾）英語版",
+   "content": "陸軍坦克與空軍戰機進行實彈射擊演習",
+   "forces": "陸軍第584裝甲師、海軍沱江級艦艇、空軍自製防衛戰機",
+   "sources": [
+    {
+     "url": "https://focustaiwan.tw/politics/202612240013",
+     "title": "President Lai invokes 'peace through strength' at joint military live-fire drill",
+     "titleJa": "ライ総統、共同軍事演習で「強さによる平和」を主張",
+     "source": "focustaiwan",
+     "sourceName": "中央通訊社（台湾）英語版",
+     "kind": "通信社",
+     "publishedAt": 1798103817000
+    }
+   ],
+   "notices": [],
+   "event_id": "fd189c512dc17336"
+  },
   {
    "id": "notice:maritime:LN451/2026",
    "kind": "notice",
@@ -152,105 +182,6 @@
      ],
      "text": "辽航警539/26，黄海北部，自12月23日0600时至24日2000时在38-43.33N122-05.67E、38-43.33N122-07.33E、38-39.67N122-07.33E、38-39.67N122-05.67E诸点连线范围内执行军事任务。禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/3af83babaafc48bfa0dbd79fe5546299.html",
-     "location": null
-    }
-   ]
-  },
-  {
-   "id": "notice:maritime:GD797/2026",
-   "kind": "notice",
-   "name": "射撃（珠海海事局）",
-   "countries": [
-    "中国"
-   ],
-   "start": "2026-12-22",
-   "end": "2026-12-24",
-   "lat": 21.76,
-   "lon": 113.66,
-   "region": null,
-   "notices": [
-    {
-     "key": "maritime:GD797/2026",
-     "id": "GD797/2026",
-     "issuer": "珠海海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-22T00:00:00Z",
-     "end_utc": "2026-12-24T09:00:00Z",
-     "periods": [
-      [
-       "2026-12-22T00:00:00Z",
-       "2026-12-22T09:00:00Z"
-      ],
-      [
-       "2026-12-24T00:00:00Z",
-       "2026-12-24T09:00:00Z"
-      ]
-     ],
-     "polygons": [
-      [
-       [
-        21.7833,
-        113.6333
-       ],
-       [
-        21.7833,
-        113.6833
-       ],
-       [
-        21.7333,
-        113.6833
-       ],
-       [
-        21.7333,
-        113.6333
-       ]
-      ]
-     ],
-     "text": "GD797/26 SOUTH CHINA SEA GUN FIRING IN AREA BOUNDED BY 21-47.00N 113-38.00E，21-47.00N 113-41.00E，21-44.00N 113-41.00E AND 21-44.00N 113-38.00E. FROM 220000 UTC TO 220900 UTC AND FROM 240000 UTC TO 240900 UTC DEC. ENTERING PROHIBITED. GUANGDONG MSA CHINA.",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c086c098483cb8b0.html",
-     "location": null
-    },
-    {
-     "key": "maritime:粤航警925/2026",
-     "id": "粤航警925/2026",
-     "issuer": "珠海海事局",
-     "country": "CN",
-     "category": "firing",
-     "start_utc": "2026-12-22T00:00:00Z",
-     "end_utc": "2026-12-24T09:00:00Z",
-     "periods": [
-      [
-       "2026-12-22T00:00:00Z",
-       "2026-12-22T09:00:00Z"
-      ],
-      [
-       "2026-12-24T00:00:00Z",
-       "2026-12-24T09:00:00Z"
-      ]
-     ],
-     "polygons": [
-      [
-       [
-        21.7833,
-        113.6333
-       ],
-       [
-        21.7833,
-        113.6833
-       ],
-       [
-        21.7333,
-        113.6833
-       ],
-       [
-        21.7333,
-        113.6333
-       ]
-      ]
-     ],
-     "text": "粤航警925/26，南海，12月22日和24日每天0800时至1700时，在以下四点连线海域内进行实弹射击： （1）21-47.00N 113-38.00E； （2）21-47.00N 113-41.00E； （3）21-44.00N 113-41.00E； （4）21-44.00N 113-38.00E。禁止驶入。",
-     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/ab2029c88609423aa9fcbabb492b9dc7.html",
      "location": null
     }
    ]
