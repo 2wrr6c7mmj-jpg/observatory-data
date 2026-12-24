@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1798058157319,
+ "createdAt": 1798144229834,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,29 +14,29 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 102.32,
-  "bytes": 819072
+  "seconds": 104.21,
+  "bytes": 834048
  },
  "counts": {
-  "records": 773,
-  "sources": 72,
-  "clusters": 628,
-  "multiSource": 36
+  "records": 710,
+  "sources": 67,
+  "clusters": 587,
+  "multiSource": 37
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 97.4,
+  "start": 99.28,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 24.31,
+   "end": 15.65,
    "category": "military",
-   "label": "軍事 · 台湾",
+   "label": "軍事 · 台湾周辺",
    "country": "TW",
    "countries": [
     "TW",
@@ -44,109 +44,405 @@
    ],
    "place": null,
    "anim": {
-    "kind": "aircraft",
-    "count": 22,
-    "over": 18,
-    "line": "tw-median",
-    "by": "CN",
-    "at": 8.7
+    "kind": "alert"
    },
    "rows": [
     {
      "k": "発表",
-     "v": "台湾国防部",
-     "at": 2.92
+     "v": "台湾の国防部長",
+     "at": 3.92
     },
     {
-     "k": "出た機数",
-     "v": "22",
-     "unit": "機",
-     "at": 4.95
+     "k": "動き",
+     "v": "合同の戦闘準備の巡航",
+     "at": 8.41
     },
     {
-     "k": "中間線越え",
-     "v": "18",
-     "unit": "機",
-     "hot": true,
-     "at": 7.29
+     "k": "期間",
+     "v": "連日",
+     "at": 6.58
     },
     {
-     "k": "ふだん",
-     "v": "1日 3機（30日の中央値）",
-     "note": "ふだんの機数：PLA Activity Tracker（Adam Pan、CC BY 4.0）から計算",
-     "url": "https://pla-tracker.skyfaring.net/",
-     "at": 7.29
-    },
-    {
-     "k": "機種",
-     "v": "戦闘機・早期警戒機・給油機",
-     "at": 11.34
+     "k": "評価",
+     "v": "威圧に緩む兆し無し",
+     "at": 13.91
     }
    ],
-   "headline": "中国軍機18機が中間線越え",
+   "headline": "中国軍、台湾周辺で連日の戦備警戒の巡航",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "台湾国防部は、中国軍機など22機が台湾の周辺に出て、うち18機が台湾海峡の中間線を越えたと発表しました。"
+     "text": "台湾の顧立雄国防部長は、中国軍が台湾の周辺で連日、合同の戦闘準備の巡航を行ったと述べました。"
     },
     {
-     "start": 11.34,
+     "start": 10.87,
      "sub": "",
-     "text": "戦闘機や早期警戒機、空中給油機などが、中国艦艇の「合同戦備警戒パトロール」に合わせて動きました。"
-    },
-    {
-     "start": 18.49,
-     "sub": "",
-     "text": "中国軍機は、台湾の北部、中部、南西部、東部の空域に入りました。"
+     "text": "顧氏は、台湾への中国の軍事的な威圧に、緩む兆しは無いと述べました。"
     }
    ],
    "sources": {
     "count": 1,
     "countries": 1,
     "names": [
-     "中央広播電台"
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "rti",
-      "title": "[政治] 18架次共機越中線配合共艦戰備警巡 國軍嚴密監控",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1059273"
+      "source": "focustaiwan",
+      "title": "China shows no sign of easing military pressure on Taiwan: Minister",
+      "url": "https://focustaiwan.tw/politics/202612240015"
      }
     ]
    },
    "debug": {
     "rank": 1,
     "families": [
+     "cna-tw"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 16.55,
+   "end": 35.19,
+   "category": "military",
+   "label": "軍事 · 台湾東方海域",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "中国の交通運輸部",
+     "at": 17.0
+    },
+    {
+     "k": "場所",
+     "v": "台湾島の東の海域",
+     "at": 18.66
+    },
+    {
+     "k": "回数",
+     "v": "2回目",
+     "at": 19.56
+    },
+    {
+     "k": "台湾の対応",
+     "v": "海巡署と海軍が備え",
+     "at": 28.9
+    }
+   ],
+   "headline": "中国、台湾東方の海域で2回目の執法",
+   "lines": [
+    {
+     "start": 16.55,
+     "sub": "",
+     "text": "中国の交通運輸部は、台湾島の東の海域で、2回目となる海上交通の「専項執法」を始めると発表しました。"
+    },
+    {
+     "start": 24.22,
+     "sub": "",
+     "text": "台湾の大陸委員会の報道官は、東部の海域は台湾の管轄で、海巡署と海軍が備えていると述べました。"
+    },
+    {
+     "start": 31.46,
+     "sub": "",
+     "text": "海巡署は、この措置は国際法に反すると表明しました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[兩岸] 中國宣稱對台灣東部海域執法 陸委會：無視雙城論壇呼籲只能表遺憾",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059581"
+     },
+     {
+      "source": "cna-mainland",
+      "title": "陸委會：遺憾中國宣稱對台灣東部海域執法",
+      "url": "https://www.cna.com.tw/news/acn/202612240297.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "cna-tw",
      "rti"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": [
-     {
-      "class": "aircraft",
-      "values": {
-       "18": [
-        "cna-tw",
-        "rti"
-       ],
-       "22": [
-        "rti"
-       ]
-      }
-     }
-    ]
+    "numberConflicts": []
    }
   },
   {
-   "start": 25.21,
-   "end": 42.18,
-   "category": "diplomacy",
-   "label": "外交 · 北朝鮮",
-   "country": "KP",
+   "start": 36.09,
+   "end": 47.92,
+   "category": "military",
+   "label": "軍事 · 金門",
+   "country": "TW",
    "countries": [
-    "KP",
-    "JP"
+    "TW",
+    "CN"
+   ],
+   "place": {
+    "name": "金門",
+    "lon": 118.35,
+    "lat": 24.44
+   },
+   "anim": {
+    "kind": "ship",
+    "count": 4,
+    "by": "CN",
+    "at": 40.68
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "台湾の海巡署",
+     "at": 36.56
+    },
+    {
+     "k": "船",
+     "v": "4",
+     "unit": "隻",
+     "hot": true,
+     "at": 38.46
+    },
+    {
+     "k": "場所",
+     "v": "金門の制限水域",
+     "at": 38.94
+    },
+    {
+     "k": "対応",
+     "v": "巡視艇が並走",
+     "at": 46.04
+    }
+   ],
+   "headline": "中国海警の船4隻、金門の制限水域へ",
+   "lines": [
+    {
+     "start": 36.09,
+     "sub": "",
+     "text": "台湾の海巡署は、中国海警局の船4隻が金門の制限水域に編隊で入ったと発表しました。"
+    },
+    {
+     "start": 42.72,
+     "sub": "",
+     "text": "4隻は2隻ずつに分かれて入り、海巡署の巡視艇が並走して退去を求めました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[政治] 4中國海警船侵擾金門水域 海巡巡防艇併航監控",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059550"
+     },
+     {
+      "source": "cna-mainland",
+      "title": "4中國海警船侵擾金門水域 海巡巡防艇併航監控",
+      "url": "https://www.cna.com.tw/news/acn/202612240299.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "cna-tw",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 48.82,
+   "end": 67.91,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "部隊",
+     "v": "陸軍第584旅団",
+     "at": 49.63
+    },
+    {
+     "k": "場所",
+     "v": "屏東の訓練基地",
+     "at": 51.41
+    },
+    {
+     "k": "新しさ",
+     "v": "M1A2T戦車の初参加",
+     "at": 57.22
+    },
+    {
+     "k": "装備",
+     "v": "装甲車・F-16V",
+     "at": 60.17
+    },
+    {
+     "k": "視察",
+     "v": "頼清徳総統",
+     "at": 64.82
+    }
+   ],
+   "headline": "台湾三軍の実弾射撃にM1A2T初参加",
+   "lines": [
+    {
+     "start": 48.82,
+     "sub": "",
+     "text": "台湾陸軍の第584旅団は、南部の屏東の訓練基地で、陸海空軍の合同の実弾射撃の試験を初めて行いました。"
+    },
+    {
+     "start": 57.22,
+     "sub": "",
+     "text": "M1A2T戦車が初めて加わり、装甲車やF-16V戦闘機、ヘリコプターも投入されました。"
+    },
+    {
+     "start": 64.2,
+     "sub": "",
+     "text": "視察した頼清徳総統は、力による平和を掲げました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "公共電視"
+    ],
+    "items": [
+     {
+      "source": "pts",
+      "title": "三軍聯合火力實彈測考 M1A2T首度參與聯勇操演",
+      "url": "https://news.pts.org.tw/article/841532"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "pts"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 68.81,
+   "end": 81.77,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "ship",
+    "by": "TW"
+   },
+   "rows": [
+    {
+     "k": "建造",
+     "v": "台湾国際造船",
+     "at": 68.81
+    },
+    {
+     "k": "艦",
+     "v": "原型艦「海鯤」",
+     "at": 72.08
+    },
+    {
+     "k": "試験",
+     "v": "初の深い潜航",
+     "at": 73.33
+    },
+    {
+     "k": "段階",
+     "v": "浅い水深の試験を完了",
+     "at": 76.74
+    }
+   ],
+   "headline": "国産潜水艦「海鯤」、初の深い潜航試験",
+   "lines": [
+    {
+     "start": 68.81,
+     "sub": "",
+     "text": "台湾国際造船が建造する国産潜水艦の原型艦「海鯤」が、初めて深い水深での潜航試験を行いました。"
+    },
+    {
+     "start": 76.28,
+     "sub": "",
+     "text": "試験は浅い水深の段階を終え、設計上の最大の深さへ向かう段階に入りました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "新頭殼"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "新！海鯤軍艦今日首度執行深水潛航測試",
+      "url": "https://newtalk.tw/news/view/2026-12-24/1078697"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "newtalk"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 82.67,
+   "end": 98.38,
+   "category": "military",
+   "label": "軍事 · トルコ",
+   "country": "TR",
+   "countries": [
+    "TR",
+    "RU"
    ],
    "place": null,
    "anim": {
@@ -154,400 +450,73 @@
    },
    "rows": [
     {
-     "k": "発表",
-     "v": "北朝鮮外務省報道官",
-     "at": 25.21
+     "k": "装備",
+     "v": "防空システムS-400",
+     "at": 85.41
     },
     {
-     "k": "対象",
-     "v": "日本の安保3文書の改定",
-     "at": 27.49
+     "k": "動き",
+     "v": "移転の開始",
+     "at": 86.24
     },
     {
-     "k": "警告",
-     "v": "日本列島全体を攻撃の標的に",
-     "at": 30.37
+     "k": "狙い",
+     "v": "米国の制裁の解除",
+     "at": 90.85
     },
     {
-     "k": "名指し",
-     "v": "長距離攻撃兵器の配備地域",
-     "at": 34.78
+     "k": "相手",
+     "v": "ロシアと協議",
+     "at": 96.73
     }
    ],
-   "headline": "北朝鮮、日本列島全体を標的と警告",
+   "headline": "トルコ、ロシア製S-400の移転を開始",
    "lines": [
     {
-     "start": 25.21,
+     "start": 82.67,
      "sub": "",
-     "text": "北朝鮮外務省の報道官は、日本の安保3文書の改定を批判する声明を出し、日本列島全体が攻撃の標的になると警告しました。"
+     "text": "トルコは、ロシアから導入した防空システムS-400の移転を始めたと発表しました。"
     },
     {
-     "start": 34.16,
+     "start": 88.46,
      "sub": "",
-     "text": "声明は、長距離攻撃の兵器を配備する地域を、戦略兵器の重要な攻撃目標にすると、すでに警告したと述べました。"
+     "text": "トルコ政府は、移転が終われば、米国の制裁を解く手続きに進めると述べました。"
+    },
+    {
+     "start": 93.67,
+     "sub": "",
+     "text": "エルドアン大統領は、再輸出についてロシアと緊密に協議していると述べました。"
     }
    ],
    "sources": {
-    "count": 3,
+    "count": 2,
     "countries": 2,
     "names": [
-     "中央通訊社",
-     "朝日新聞 速報",
-     "時事通信"
-    ],
-    "items": [
-     {
-      "source": "cna-intl",
-      "title": "北韓警告日本列島恐成打擊目標 批日擴軍魯莽",
-      "url": "https://www.cna.com.tw/news/aopl/202612230015.aspx"
-     },
-     {
-      "source": "asahi",
-      "title": "北朝鮮、日本の安保3文書を批判 「列島全体を標的に」と警告",
-      "url": "http://www.asahi.com/articles/ASVDQ7JMYVDQUHBI00FM.html?ref=rss"
-     },
-     {
-      "source": "jiji",
-      "title": "「日本全体が標的に」 北朝鮮外務省、安保３文書改定を非難",
-      "url": "https://www.jiji.com/jc/article?k=2026122300249&g=int&m=rss"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "asahi",
-     "cna-tw",
-     "jiji"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 43.08,
-   "end": 61.32,
-   "category": "conflict",
-   "label": "紛争 · フィンランド",
-   "country": "FI",
-   "countries": [
-    "FI",
-    "RU"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "strike",
-    "at": 47.31
-   },
-   "rows": [
-    {
-     "k": "発表",
-     "v": "フィンランド当局",
-     "at": 43.08
-    },
-    {
-     "k": "場所",
-     "v": "ロシアとの東部国境",
-     "at": 45.06
-    },
-    {
-     "k": "物体",
-     "v": "無人機かミサイル",
-     "at": 50.17
-    },
-    {
-     "k": "迎撃",
-     "v": "戦闘機による空対空の交戦",
-     "at": 57.11
-    }
-   ],
-   "headline": "フィンランド、越境の無人物体を撃墜",
-   "lines": [
-    {
-     "start": 43.08,
-     "sub": "",
-     "text": "フィンランド当局は、ロシアとの東部国境を越えて入った無人の物体を撃墜したと発表しました。"
-    },
-    {
-     "start": 49.2,
-     "sub": "",
-     "text": "当局は、物体は無人機かミサイルの可能性が高いと述べました。"
-    },
-    {
-     "start": 53.51,
-     "sub": "",
-     "text": "米国の専門誌によると、撃墜したのはフィンランドの戦闘機で、第二次世界大戦の後で初めての空対空の交戦です。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "ザ・ウォー・ゾーン"
-    ],
-    "items": [
-     {
-      "source": "twz",
-      "title": "Finnish F/A-18 Hornet Shot Down Unidentified Craft In First Air-To-Air Engagement Since World War II",
-      "url": "https://www.twz.com/air/finnish-f-a-18-hornet-shot-down-unidentified-craft-in-first-air-to-air-engagement-since-world-war-ii"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 3,
-    "families": [
-     "twz"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 62.22,
-   "end": 80.79,
-   "category": "conflict",
-   "label": "紛争 · ウクライナ",
-   "country": "UA",
-   "countries": [
-    "UA",
-    "RU"
-   ],
-   "place": {
-    "name": "キーウ",
-    "lon": 30.52,
-    "lat": 50.45
-   },
-   "anim": {
-    "kind": "missile",
-    "to": [
-     30.52,
-     50.45
-    ],
-    "by": "RU",
-    "at": 64.59
-   },
-   "rows": [
-    {
-     "k": "発表",
-     "v": "ゼレンスキー大統領",
-     "at": 62.22
-    },
-    {
-     "k": "弾道ミサイル",
-     "v": "30発近く",
-     "at": 64.59
-    },
-    {
-     "k": "停電",
-     "v": "33万人以上",
-     "at": 72.7
-    },
-    {
-     "k": "時期",
-     "v": "クリスマスの停戦の直前",
-     "at": 76.67
-    }
-   ],
-   "headline": "ロシア、停戦前にウクライナへ大規模攻撃",
-   "lines": [
-    {
-     "start": 62.22,
-     "sub": "",
-     "text": "ゼレンスキー大統領は、ロシアが前夜から弾道ミサイル30発近くとドローンで攻撃したと述べました。"
-    },
-    {
-     "start": 68.39,
-     "sub": "",
-     "text": "キーウの当局によると、首都では橋が狙われ、33万人以上が停電しました。"
-    },
-    {
-     "start": 74.08,
-     "sub": "",
-     "text": "攻撃は、クリスマスに合わせた3回の停戦のうち、最初の停戦が始まる数時間前に行われました。"
-    }
-   ],
-   "sources": {
-    "count": 6,
-    "countries": 6,
-    "names": [
-     "英国公共放送 国際",
-     "メドゥーザ 英語版",
-     "ザ・ヒンドゥー 国際"
-    ],
-    "items": [
-     {
-      "source": "bbc",
-      "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo"
-     },
-     {
-      "source": "meduza",
-      "title": "Russia pounds Ukraine with missiles and drones all day long — right before Christmas ceasefire begins. Seven killed in Kyiv alone.",
-      "url": "https://meduza.io/en/feature/2026/12/23/russia-pounds-ukraine-with-missiles-and-drones-all-day-long-right-before-christmas-ceasefire-begins-seven-killed-in-kyiv-alone"
-     },
-     {
-      "source": "thehindu",
-      "title": "Russian attacks kill 17 in Ukraine hours before Christmas truce",
-      "url": "https://www.thehindu.com/news/international/russian-attacks-kill-10-in-ukraine-hours-before-christmas-truce/article71847954.ece"
-     },
-     {
-      "source": "kyivindependent",
-      "title": "Russian attacks kill at least 15, injure 66 across Ukraine as mass attack continues ahead of Christmas ceasefire",
-      "url": "https://kyivindependent.com/russian-attacks-kill-at-least-15-injure-66-across-ukraine-as-mass-attack-continues-ahead-of-christmas-ceasefire/"
-     },
-     {
-      "source": "aj",
-      "title": "Deadly Russian strikes hit Ukraine ahead of Christmas ceasefire",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/deadly-russian-strikes-hit-ukraine-ahead-of-christmas-ceasefire?traffic_source=rss"
-     },
-     {
-      "source": "sputnik",
-      "title": "Upcoming Christmas Truce Between Russia, Ukraine May Be Successful - Kremlin",
-      "url": "https://sputnikglobe.com/20261223/upcoming-christmas-truce-between-russia-ukraine-may-be-successful---kremlin-1125297961.html"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 4,
-    "families": [
-     "aj",
-     "bbc",
-     "kyivindependent",
-     "meduza",
-     "ru-state",
-     "thehindu"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": [
-     {
-      "class": "aircraft",
-      "values": {
-       "140": [
-        "kyivindependent"
-       ],
-       "800": [
-        "rti"
-       ],
-       "852": [
-        "moscowtimes"
-       ]
-      }
-     }
-    ]
-   }
-  },
-  {
-   "start": 81.69,
-   "end": 96.5,
-   "category": "conflict",
-   "label": "紛争 · アフガニスタン",
-   "country": "AF",
-   "countries": [
-    "AF",
-    "PK"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "strike",
-    "at": 84.52
-   },
-   "rows": [
-    {
-     "k": "発表",
-     "v": "タリバン政権",
-     "at": 82.72
-    },
-    {
-     "k": "死者",
-     "v": "12",
-     "unit": "人",
-     "at": 87.73
-    },
-    {
-     "k": "パキスタン側",
-     "v": "戦闘員19人を殺害と発表",
-     "at": 91.85
-    }
-   ],
-   "headline": "パキスタン、アフガニスタンを空爆",
-   "lines": [
-    {
-     "start": 81.69,
-     "sub": "",
-     "text": "アフガニスタンのタリバン政権は、パキスタンの空爆で東部の民家3軒が被害を受け、女性や子どもなど12人が死亡したと発表しました。"
-    },
-    {
-     "start": 90.09,
-     "sub": "",
-     "text": "パキスタン側は、戦闘員19人を殺害し、標的は戦闘員の隠れ家だったと発表しました。"
-    }
-   ],
-   "sources": {
-    "count": 5,
-    "countries": 5,
-    "names": [
-     "アルモニター",
      "アルジャジーラ",
-     "ザ・ヒンドゥー 国際"
+     "タス通信"
     ],
     "items": [
      {
-      "source": "almonitor",
-      "title": "Pakistani airstrike in Afghanistan kills 12, Taliban says, amid mine attack tensions",
-      "url": "https://www.al-monitor.com/originals/2026/12/pakistani-airstrike-afghanistan-kills-12-taliban-says-amid-mine-attack-tensions"
-     },
-     {
       "source": "aj",
-      "title": "Children killed in Pakistani attack on Afghanistan, says Taliban",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/children-killed-in-pakistani-attack-on-afghanistan-says-taliban?traffic_source=rss"
+      "title": "Turkiye begins transfer of Russian S-400 missile systems",
+      "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss"
      },
      {
-      "source": "thehindu",
-      "title": "At least 12 killed in Pakistani airstrikes on civilian homes in Afghanistan",
-      "url": "https://www.thehindu.com/news/international/new-pakistani-airstrikes-in-afghanistan-many-killed-scores-injured/article71847749.ece"
-     },
-     {
-      "source": "straitstimes",
-      "title": "Pakistani air strike in Afghanistan kills 12, says Taliban government",
-      "url": "https://www.straitstimes.com/asia/south-asia/pakistani-airstrike-in-afghanistan-kills-12-taliban-government-says"
-     },
-     {
-      "source": "rt",
-      "title": "Pakistani airstrikes kill Afghan women and children – Taliban",
-      "url": "https://rt-english.com/news/650492-pakistan-afghanistan-airstrikes/"
+      "source": "tass",
+      "title": "Turkey begins procedures to relinquish ownership of S-400 air defense systems — top brass",
+      "url": "https://tass.com/world/2240583"
      }
     ]
    },
    "debug": {
-    "rank": 5,
+    "rank": 6,
     "families": [
      "aj",
-     "almonitor",
-     "ru-state",
-     "straitstimes",
-     "thehindu"
+     "ru-state"
     ],
     "notes": [],
     "tries": [],
-    "numberConflicts": [
-     {
-      "class": "people",
-      "values": {
-       "12": [
-        "aj",
-        "almonitor",
-        "ru-state",
-        "thehindu"
-       ],
-       "19": [
-        "almonitor"
-       ]
-      }
-     }
-    ]
+    "numberConflicts": []
    }
   }
  ],
@@ -557,27 +526,29 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.06,
+   "clusterSec": 0.04,
    "scriptSec": 0.0,
-   "audioSec": 22.0,
-   "totalSec": 23.5
+   "audioSec": 18.8,
+   "totalSec": 20.2
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "タイワ'ンコクボオブワ、チュウゴクグ'ンキナド/ニジュウニ'キガ/タイワ'ンノ/シュウヘンニ'/デテ'、ウチ'/ジュウハ'ッキガ/タイワンカ'イキョオノ/チュウカンセンオ'/コエタ'ト/ハッピョオ'/シマ'_シタ",
-   "0.1": "セントオ'キヤ/ソオ_キケエカイ'キ、クウチュウキュウユ'キナドガ、チュウゴ_クカ'ンテエノ/ゴオドオセンビケエカイパトロ'オルニ/アワセ'テ/ウゴキマ'_シタ",
-   "0.2": "チュウゴクグ'ンキワ、タイワ'ンノ/ホ'クブ、チュ'ウブ、ナンセエ'ブ、ト'オブノ/クウイキニ'/ハイリマ'_シタ",
-   "1.0": "_キタチョオセンガイム'ショオノ/ホオドオ'カンワ、ニッポ'ンノ/アンポサンブ'ンショノ/カイテエオ'/ヒハン'/スル'/セエメエオ'/ダ'シ、ニッポンレ'ットオ/ゼンタイガ'/コオゲキノ'/ヒョオテキニ'/ナ'ルト/ケエコ_ク'/シマ'_シタ",
-   "1.1": "セエメエワ'、チョオキョリコ'オゲキノ/ヘ'エキオ/ハ'イビ/スル'/チ'イキオ、センリャ_クヘ'エキノ/ジュウヨオナ'/コオゲキモ'_クヒョオニ/スルト'、ス'デニ/ケエコク'/_シタ'ト/ノベマ'_シタ",
-   "2.0": "フィンランドト'オキョクワ、ロ'シアトノ/トオブコ'ッキョオオ/コエテ'/ハ'イッタ/ムジンノ'/ブッタイオ'/ゲ_キツイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "2.1": "ト'オキョクワ、ブッタイワ'/ムジン'_キカ/ミサ'イルノ/カノオセエガ'/タカ'イト/ノベマ'_シタ",
-   "2.2": "ベエコクノ'/センモン'シニ/ヨルト'、ゲ_キツイ'/_シタ'/ノワ'/フィ'ンランドノ/セントオ'キデ、ダイニ'ジ/セカイタ'イセンノ/ア'トデ/ハジ'メテノ/クウタイクウノ'/コオセンデ'_ス",
-   "3.0": "ゼレン_スキイダイト'オリョオワ、ロ'シアガ/ゼ'ンヤカラ/ダンドオミサ'イル/サンジュ'ッパ_ツ/チカ'_クト/ドロ'オンデ/コオゲキ'/_シタ'ト/ノベマ'_シタ",
-   "3.1": "キ'イウノ/ト'オキョクニ/ヨルト'、シュ'トデワ/ハシ'ガ/ネラワレ'、サンジュウサンマ'ンニン/イ'ジョオガ/テエデン'/シマ'_シタ",
-   "3.2": "コオゲキワ'、クリス'マスニ/アワセ'タ/サン'カイノ/テエセンノ'/ウチ'、サイショノ'/テエセンガ'/ハジマル'/スウジ'カン/マ'エニ/オコナワレマ'_シタ",
-   "4.0": "アフガニ'_スタンノ/タ'リバン/セ'エケンワ、パキ'_スタンノ/クウバクデ'/ト'オブノ/ミ'ンカ/サン'ゲンガ/ヒ'ガイオ/ウケ'、ジョセエヤ'/コドモナ'ド/ジュウニ'ニンガ/シボオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "4.1": "パ_キスタンガワワ'、セントオ'イン/ジュウキュ'ウニンオ/サツガイ'/シ'、ヒョオテキワ'/セントオ'インノ/カクレ'ガダッタト/ハッピョオ'/シマ'_シタ",
+   "0.0": "タイワ'ンノ/コ'リツユウ/コクボオブ'チョオワ、チュウゴク'グンガ/タイワ'ンノ/シュウヘンデ'/レンジツ'、ゴオドオノ'/セントオジュ'ンビノ/ジュンコオオ'/オコナッタ'ト/ノベマ'_シタ",
+   "0.1": "コ'シワ、タイワ'ンエノ/チュ'ウゴクノ/グンジ'テキナ/イアツニ'、ユル'ム/キザシワ'/ナ'イト/ノベマ'_シタ",
+   "1.0": "チュ'ウゴクノ/コオツウウンユ'ブワ、タイワントオノ'/ヒガシノ'/カイイキデ'、ニカイ'メト/ナ'ル/カイジョオコ'オツウノ/センコオシ'ッポオオ/ハジメルト'/ハッピョオ'/シマ'_シタ",
+   "1.1": "タイワ'ンノ/タイリクイイン'カイノ/ホオドオ'カンワ、ト'オブノ/カイイキワ'/タイワ'ンノ/カンカツデ'、カイジュン'ショト/カ'イグンガ/ソナエ'テ/イルト'/ノベマ'_シタ",
+   "1.2": "カイジュン'ショワ、コノ'/ソ'チワ/コ_クサイ'ホオニ/ハンス'ルト/ヒョオメエ'/シマ'_シタ",
+   "2.0": "タイワ'ンノ/カイジュン'ショワ、チュウゴ_クカイケイキョクノ'/フ'ネ/ヨン'セキガ/キン'モンノ/セエゲンス'イイキニ/ヘンタイデ'/ハ'イッタト/ハッピョオ'/シマ'_シタ",
+   "2.1": "ヨン'セキワ/ニセキズ'ツニ/ワカレ'テ/ハイリ'、カイジュン'ショノ/ジュン_シテエガ'/ヘエソオ'/_シテ'/タ'イキョオ/モトメマ'_シタ",
+   "3.0": "タイワンリク'グンノ/ダ'イ/ゴヒャク'/ハチジュウ'/ヨン'リョダンワ、ナ'ンブノ/ヘイトウノ'/クンレン'_キチデ、リ_クカイクウ'グンノ/ゴオドオノ'/ジツダンシャ'ゲキノ/_シケ'ンオ/ハジ'メテ/オコナイマ'_シタ",
+   "3.1": "エムイチエイニ'/ティ'イ/セ'ンシャガ/ハジ'メテ/クワワリ'、ソオコ'オシャヤ/エフジュウロクブ'イ/セントオ'キ、ヘリコ'_プタアモ/トオニュウ'/サレマ'_シタ",
+   "3.2": "_シサツ'/_シタ'/ライセイト_クソ'オトオワ、_チカラ'ニ/ヨル'/ヘエワオ'/カカゲマ'_シタ",
+   "4.0": "タイワンコ_クサイゾ'オセンガ/ケンゾオ'/スル'/コ_クサンセンスイカンノ'/ゲンケエカン'/カ'イコンガ、ハジ'メテ/_フカ'イ/スイシンデノ'/センコオ_シケ'ンオ/オコナイマ'_シタ",
+   "4.1": "_シケ'ンワ/アサイ'/スイシンノ'/ダンカイオ'/オエ'、セッケエジョオノ'/サイダイノ'/_フカ'サエ/ムカウ'/ダンカイニ'/ハイリマ'_シタ",
+   "5.0": "ト'ルコワ、ロ'シアカラ/ドオニュウ'/_シタ'/ボオクウシ'_ステム/エ'ス、ヨンヒャ'クノ/イテンオ'/ハジメタ'ト/ハッピョオ'/シマ'_シタ",
+   "5.1": "トルコセ'エフワ、イテンガ'/オワレ'バ、ベエコクノ'/セエサイオ'/ト'_ク/テツ'ズキニ/ススメルト'/ノベマ'_シタ",
+   "5.2": "エルドアンダイト'オリョオワ、サイユ'_シュツニ/ツ'イテ/ロ'シアト/キンミツニ'/キョ'オギ/_シテ'/イルト'/ノベマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
