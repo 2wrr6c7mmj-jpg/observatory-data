@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-24T16:40:12Z",
+ "generated_utc": "2026-12-24T17:56:57Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1678,6 +1678,22 @@
    ]
   },
   {
+   "window_start_utc": "2026-12-25T12:00Z",
+   "window_end_utc": "2026-12-25T12:20Z",
+   "areas": [
+    [
+     41.546,
+     86.373
+    ]
+   ],
+   "notices": [
+    "aviation:A6710/26"
+   ],
+   "method": "none",
+   "site": null,
+   "country": "CN"
+  },
+  {
    "window_start_utc": "2026-12-26T11:32Z",
    "window_end_utc": "2026-12-26T12:01Z",
    "areas": [
@@ -2349,7 +2365,7 @@
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
    "slug": "long-march-4b-unknown-payload",
-   "event_index": 64
+   "event_index": 65
   },
   {
    "ll2_id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
@@ -2367,7 +2383,7 @@
    "lon": 121.198361,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
    "slug": "smart-dragon-3-geely-constellation-group-07",
-   "event_index": 65
+   "event_index": 66
   },
   {
    "ll2_id": "4ca86de3-2ff8-4fd3-a22c-35b7fc618610",
@@ -2511,7 +2527,7 @@
    "lon": 110.936481,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
    "slug": "long-march-12-satnet-leo-group-tbd",
-   "event_index": 66
+   "event_index": 67
   },
   {
    "ll2_id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
