@@ -268,8 +268,12 @@ class Build(unittest.TestCase):
         out = B.stories(src)
         self.assertEqual({e[0] for e in out["e"]}, {i, "d-new"})
         self.assertEqual([e[9] for e in out["e"]], ["大", "大"])
+        self.assertEqual({e[1] for e in out["e"]}, {"2020-01"})   # 詳しい頁に書いた時期・標的・種類が画面に出る
         bad = lambda: [b for b in B.check(src) if b.startswith("deep")]
         self.assertEqual(bad(), [])
+        src["deep"]["events"][0]["nums"] = [["最大3,500万ドル", "損害"]]
+        self.assertEqual(len(bad()), 1)
+        src["deep"]["events"][0]["nums"] = []
         src["deep"]["events"][0]["event"] = "zzz"
         src["deep"]["events"][1]["sources"] = []
         self.assertEqual(len(bad()), 2)
