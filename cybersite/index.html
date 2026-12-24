@@ -6,7 +6,7 @@
 <title>Cyber-Watch — サイバー攻撃の集団・道具・弱点のつながり</title>
 <meta name="description" content="サイバー攻撃をする集団、使われる道具、突かれる弱点のつながりを1枚の図で見るサイト。集団ごとの推定主体・意図・活動の歴史、日本が標的になった事件、悪用が確認された弱点の追加が分かります。">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M8 10 22 7 24 23 8 10' fill='none' stroke='%23a29e99' stroke-width='2'/%3E%3Ccircle cx='8' cy='10' r='5' fill='%23ff4b45'/%3E%3Cpath d='m22 2 5 5-5 5-5-5z' fill='%23ff4fa3'/%3E%3Cpath d='M20 19h8v8h-8z' fill='%23f1efec'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M8 10 22 7 24 23 8 10' fill='none' stroke='%2358d7e8' stroke-width='2'/%3E%3Ccircle cx='8' cy='10' r='5' fill='%23ff3b5c'/%3E%3Cpath d='m22 2 5 5-5 5-5-5z' fill='%23ffffff'/%3E%3Cpath d='M20 19h8v8h-8z' fill='%2358d7e8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/cyber.css">
 <script type="module" src="js/app.mjs"></script>
 </head>
@@ -22,7 +22,7 @@
 <main>
   <div id="map">
     <canvas id="cv" role="img" aria-label="集団、道具、弱点のつながりの図。同じ内容は下の一覧でも見られます。"></canvas>
-    <div class="key" aria-hidden="true"><span><i class="d"></i>集団</span><span><i class="d s"></i>ウイルス</span><span><i class="d s pub"></i>一般の道具</span><span><i class="d v"></i>弱点</span></div>
+    <div class="key" aria-hidden="true"><span><i class="d g"></i>集団</span><span><i class="d s"></i>ウイルス</span><span><i class="d s pub"></i>一般の道具</span><span><i class="d v"></i>弱点</span></div>
     <p class="hint" id="hint" hidden>図は2本指で動かせます</p>
     <div class="zoom"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="fit">全体</button></div>
   </div>

@@ -47,7 +47,7 @@ function start(D, C, I) {
   addEventListener('popstate', (e) => { depth = e.state?.depth || 0; render(e.state?.y || 0); body.querySelector('h2')?.focus({ preventScroll: true }); });
   const keep = () => { clearTimeout(note); note = setTimeout(save, 200); };   // 読んでいる位置を控える（再読み込みと「進む」のため）
   addEventListener('scroll', keep, { passive: true }); panel.addEventListener('scroll', keep, { passive: true });
-  $('fit').addEventListener('click', () => G.fit(null)); $('zin').addEventListener('click', () => G.step(1.6)); $('zout').addEventListener('click', () => G.step(1 / 1.6));
+  $('fit').addEventListener('click', () => G.fit()); $('zin').addEventListener('click', () => G.step(1.6)); $('zout').addEventListener('click', () => G.step(1 / 1.6));
 
   const look = () => {
     const L = search(M, q.value, C.cves); hits.hidden = !q.value.trim();

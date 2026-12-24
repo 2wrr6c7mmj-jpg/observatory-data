@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { VIEWS, alike, bundle, japanEvents, maker, model, next, route, safeUrl, search, slug } from '../../cybersite/js/model.mjs';
 import { views } from '../../cybersite/js/views.mjs';
+import { sectors } from '../../cybersite/js/graph.mjs';
 
 const at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const data = (n) => JSON.parse(at(`docs/data/cyber/${n}.json`));
@@ -82,4 +83,14 @@ test('道具の解説へのリンクと、裏方の言葉を画面に出さな�
   const text = [at('cybersite/index.html').replace(/<head>[\s\S]*<\/head>/, ''), S.about(), ...Object.keys(VIEWS).map((v) => S.show({ view: v }).html)].join('').replace(/<[^>]*>/g, '');
   for (const w of ['GitHub', 'リポジトリ', 'KEV', '試作', 'とは限']) assert.ok(!text.includes(w), w);
   assert.equal(slug('admin@338'), 'admin-338');
+});
+
+test('円周：国の範囲は重ならず 1 周に収まり、選んだ国は狭くならず向きも変わらない', () => {
+  const n = { CN: 55, RU: 14, IR: 19, none: 68, other: 18, KP: 8 }, base = sectors(n), mid = (a) => (a[0] + a[1]) / 2;
+  for (const f of ['', ...Object.keys(n)]) {
+    const T = sectors(n, f), L = Object.values(T).sort((a, b) => a[0] - b[0]);
+    L.forEach((a, i) => { assert.ok(a[1] > a[0]); if (i) assert.ok(a[0] > L[i - 1][1]); }); assert.ok(L.at(-1)[1] - L[0][0] < 360);
+    if (f) { assert.ok(T[f][1] - T[f][0] >= base[f][1] - base[f][0] - 1e-9); assert.ok(Math.abs(mid(T[f]) - mid(base[f])) < 1e-9); }
+  }
+  assert.deepEqual(Object.keys(sectors({ CN: 3, KP: 0 }, 'CN')), ['CN']);
 });
