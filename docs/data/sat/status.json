@@ -15768,10 +15768,174 @@
     "version": "naval-1"
    },
    "quay_result": "counted"
+  },
+  {
+   "site_id": "STU",
+   "acquired_utc": "2026-12-23T10:16:48Z",
+   "platform": "sentinel-1d",
+   "orbit_direction": "ascending",
+   "relative_orbit": 40,
+   "mask_version": "STU-land-v1",
+   "catalog_ids": [
+    "S1D_IW_GRDH_1SDV_20261223T101648_20261223T101717_006031_00BAAA_57E0_COG.SAFE"
+   ],
+   "retrieved_utc": "2026-12-24T12:50:14Z",
+   "processing_units": 1.66363525390625,
+   "coverage": 0.954,
+   "quay_band_excluded": {
+    "off_berth": 3,
+    "coastline": 21
+   },
+   "fixed": {
+    "structure": 3,
+    "registry": 0,
+    "registry_over_guard": 0,
+    "guarded": 0,
+    "point": 1,
+    "field": 0,
+    "high": 9,
+    "medium": 30,
+    "low": 9,
+    "no_baseline": 0,
+    "guarded_by": {
+     "naval_long": 0,
+     "naval_near": 0,
+     "yard_site": 0,
+     "yard_sector": 0,
+     "yard_line": 0
+    },
+    "version": "fix-2",
+    "revision": 2,
+    "registry_hash": ""
+   },
+   "window_excluded": {
+    "land": 0,
+    "pond": 1,
+    "enclosed": 1,
+    "anchorage": 18,
+    "version": "win-1"
+   },
+   "naval_excluded": {
+    "civil": 4,
+    "unknown": 1,
+    "version": "naval-1"
+   },
+   "result": "counted",
+   "detector_info": {
+    "valid_fraction": 0.8949,
+    "water_fraction": 0.2693,
+    "threshold_sigma": 4.265,
+    "guard_px": 8,
+    "outer_px": 24,
+    "hit_pixels": 552,
+    "clusters": 115,
+    "dropped_small": 55,
+    "dropped_vh": 9
+   },
+   "quay_excluded": {
+    "segments": 3,
+    "length_m": 160,
+    "max": 3,
+    "berth_version": "berth-1"
+   },
+   "quay_naval_excluded": {
+    "civil": {
+     "segments": 1,
+     "max": 1
+    },
+    "unknown": {
+     "segments": 1,
+     "max": 1
+    },
+    "version": "naval-1"
+   },
+   "quay_result": "counted"
+  },
+  {
+   "site_id": "XMN",
+   "acquired_utc": "2026-12-23T10:16:48Z",
+   "platform": "sentinel-1d",
+   "orbit_direction": "ascending",
+   "relative_orbit": 40,
+   "mask_version": "XMN-land-v1",
+   "catalog_ids": [
+    "S1D_IW_GRDH_1SDV_20261223T101648_20261223T101717_006031_00BAAA_57E0_COG.SAFE"
+   ],
+   "retrieved_utc": "2026-12-24T12:49:58Z",
+   "processing_units": 1.349853515625,
+   "coverage": 0.984,
+   "quay_band_excluded": {
+    "off_berth": 0,
+    "coastline": 15
+   },
+   "fixed": {
+    "structure": 2,
+    "registry": 0,
+    "registry_over_guard": 0,
+    "guarded": 0,
+    "point": 0,
+    "field": 0,
+    "high": 12,
+    "medium": 21,
+    "low": 3,
+    "no_baseline": 0,
+    "guarded_by": {
+     "naval_long": 0,
+     "naval_near": 0,
+     "yard_site": 0,
+     "yard_sector": 0,
+     "yard_line": 0
+    },
+    "version": "fix-2",
+    "revision": 2,
+    "registry_hash": ""
+   },
+   "window_excluded": {
+    "land": 1,
+    "pond": 0,
+    "enclosed": 1,
+    "anchorage": 13,
+    "version": "win-1"
+   },
+   "naval_excluded": {
+    "civil": 7,
+    "unknown": 0,
+    "version": "naval-1"
+   },
+   "result": "counted",
+   "detector_info": {
+    "valid_fraction": 0.9669,
+    "water_fraction": 0.252,
+    "threshold_sigma": 4.265,
+    "guard_px": 8,
+    "outer_px": 24,
+    "hit_pixels": 628,
+    "clusters": 73,
+    "dropped_small": 28,
+    "dropped_vh": 7
+   },
+   "quay_excluded": {
+    "segments": 1,
+    "length_m": 140,
+    "max": 3,
+    "berth_version": "berth-1"
+   },
+   "quay_naval_excluded": {
+    "civil": {
+     "segments": 8,
+     "max": 8
+    },
+    "unknown": {
+     "segments": 0,
+     "max": 0
+    },
+    "version": "naval-1"
+   },
+   "quay_result": "counted"
   }
  ],
  "last_run": {
-  "run_utc": "2026-12-23T12:37:44Z",
+  "run_utc": "2026-12-24T12:49:50Z",
   "sites": [
    {
     "site_id": "ZJG",
@@ -15782,7 +15946,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "SYL",
@@ -15793,7 +15957,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "SLP",
@@ -15804,7 +15968,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "QGZ",
@@ -15815,7 +15979,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "ZDH",
@@ -15826,7 +15990,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "QDH",
@@ -15837,7 +16001,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "XSN",
@@ -15848,7 +16012,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "SWS",
@@ -15859,7 +16023,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "QJG",
@@ -15870,7 +16034,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "LSN",
@@ -15881,21 +16045,32 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 859.01
    },
    {
     "site_id": "XMN",
     "lookback_days": 6,
     "catalog_items": 1,
     "acquisitions": 1,
-    "new": 0,
-    "counted": 0,
+    "new": 1,
+    "counted": 1,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 857.66
    },
    {
     "site_id": "STU",
+    "lookback_days": 6,
+    "catalog_items": 1,
+    "acquisitions": 1,
+    "new": 1,
+    "counted": 1,
+    "skipped": 0,
+    "errors": 0,
+    "budget_left_pu": 856.0
+   },
+   {
+    "site_id": "MAW",
     "lookback_days": 6,
     "catalog_items": 0,
     "acquisitions": 0,
@@ -15903,18 +16078,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
-   },
-   {
-    "site_id": "MAW",
-    "lookback_days": 6,
-    "catalog_items": 1,
-    "acquisitions": 1,
-    "new": 0,
-    "counted": 0,
-    "skipped": 0,
-    "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "PDG",
@@ -15925,18 +16089,18 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "NDS",
     "lookback_days": 6,
-    "catalog_items": 1,
-    "acquisitions": 1,
+    "catalog_items": 0,
+    "acquisitions": 0,
     "new": 0,
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "DXE",
@@ -15947,7 +16111,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "BHI",
@@ -15958,7 +16122,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "XCD",
@@ -15969,7 +16133,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "LYG",
@@ -15980,7 +16144,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "JMN",
@@ -15991,7 +16155,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "HPU",
@@ -16002,7 +16166,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "HKG",
@@ -16013,7 +16177,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    },
    {
     "site_id": "WHI",
@@ -16024,7 +16188,7 @@
     "counted": 0,
     "skipped": 0,
     "errors": 0,
-    "budget_left_pu": 860.62
+    "budget_left_pu": 856.0
    }
   ],
   "s2": [
@@ -16085,14 +16249,14 @@
    },
    {
     "site_id": "QDH",
-    "days": 1,
-    "clear": 1,
+    "days": 0,
+    "clear": 0,
     "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 1.292,
-    "requests": 3
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "XSN",
@@ -16107,10 +16271,10 @@
    },
    {
     "site_id": "SWS",
-    "days": 1,
+    "days": 0,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 1,
+    "skipped": 0,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -16118,36 +16282,36 @@
    },
    {
     "site_id": "QJG",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "LSN",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.008,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "XMN",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.006,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "STU",
@@ -16162,21 +16326,21 @@
    },
    {
     "site_id": "MAW",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "PDG",
-    "days": 1,
+    "days": 0,
     "clear": 0,
     "cloudy": 0,
-    "skipped": 1,
+    "skipped": 0,
     "deferred": 0,
     "errors": 0,
     "processing_units": 0.0,
@@ -16184,14 +16348,14 @@
    },
    {
     "site_id": "NDS",
-    "days": 1,
+    "days": 0,
     "clear": 0,
-    "cloudy": 1,
+    "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.005,
-    "requests": 2
+    "processing_units": 0.0,
+    "requests": 1
    },
    {
     "site_id": "DXE",
@@ -16217,14 +16381,14 @@
    },
    {
     "site_id": "XCD",
-    "days": 0,
+    "days": 1,
     "clear": 0,
-    "cloudy": 0,
+    "cloudy": 1,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.0,
-    "requests": 1
+    "processing_units": 0.005,
+    "requests": 2
    },
    {
     "site_id": "LYG",
@@ -16239,59 +16403,59 @@
    },
    {
     "site_id": "JMN",
-    "days": 0,
+    "days": 1,
     "clear": 0,
-    "cloudy": 0,
+    "cloudy": 1,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.0,
-    "requests": 1
+    "processing_units": 0.005,
+    "requests": 2
    },
    {
     "site_id": "HPU",
-    "days": 0,
+    "days": 1,
     "clear": 0,
-    "cloudy": 0,
+    "cloudy": 1,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.0,
-    "requests": 1
+    "processing_units": 0.005,
+    "requests": 2
    },
    {
     "site_id": "HKG",
-    "days": 0,
-    "clear": 0,
-    "cloudy": 0,
-    "skipped": 0,
-    "deferred": 0,
-    "errors": 0,
-    "processing_units": 0.0,
-    "requests": 1
-   },
-   {
-    "site_id": "WHI",
     "days": 1,
     "clear": 1,
     "cloudy": 0,
     "skipped": 0,
     "deferred": 0,
     "errors": 0,
-    "processing_units": 0.289,
+    "processing_units": 0.28,
     "requests": 3
+   },
+   {
+    "site_id": "WHI",
+    "days": 0,
+    "clear": 0,
+    "cloudy": 0,
+    "skipped": 0,
+    "deferred": 0,
+    "errors": 0,
+    "processing_units": 0.0,
+    "requests": 1
    }
   ],
-  "s2_requests": 32,
-  "s2_processing_units": 1.61,
-  "requests": 55,
-  "processing_units": 1.61,
+  "s2_requests": 28,
+  "s2_processing_units": 0.295,
+  "requests": 53,
+  "processing_units": 3.309,
   "pu_source": "header",
-  "scenes": 0,
-  "month_pu_before": 139.378,
+  "scenes": 2,
+  "month_pu_before": 140.988,
   "month_pu_cap": 1000.0
  },
- "updated_utc": "2026-12-23T12:37:44Z",
+ "updated_utc": "2026-12-24T12:49:50Z",
  "series_breaks": [
   {
    "site_id": "ZJG",

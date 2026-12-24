@@ -183,3 +183,5 @@ HKG,2026-12-21T10:32:45Z,sentinel-1d,ascending,11,HKG-land-v1,win-1,4,A1:0;B:4,3
 JMN,2026-12-21T10:32:45Z,sentinel-1d,ascending,11,JMN-land-v1,win-1,4,A1:0;B:4,2,2
 XCD,2026-12-21T10:32:45Z,sentinel-1d,ascending,11,XCD-land-v1,win-1,2,A1:2;B:0,2,0
 HPU,2026-12-21T10:33:14Z,sentinel-1d,ascending,11,HPU-land-v2,win-1,10,A1:0;A2:2;B:8,5,5
+STU,2026-12-23T10:16:48Z,sentinel-1d,ascending,40,STU-land-v1,win-1,18,A1:0;A2:0;A3:0;B:18,13,5
+XMN,2026-12-23T10:16:48Z,sentinel-1d,ascending,40,XMN-land-v1,win-1,13,A1:0;B:13,7,6
