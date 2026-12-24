@@ -1,6 +1,6 @@
 @font-face { font-family: Rajdhani; font-weight: 500; font-display: swap; src: url(rajdhani-500.woff2) format("woff2"); }
 @font-face { font-family: Rajdhani; font-weight: 600; font-display: swap; src: url(rajdhani-600.woff2) format("woff2"); }
-:root { color-scheme: dark; --bg: #000; --ink: #e8f3f7; --dim: #8fa6b1; --line: #16262d; --face: #03080b; --hot: #58d7e8; --CN: #ff3b5c; --RU: #a585ff; --IR: #2fe3a2; --KP: #ffc53d; --o: #7f9fb2; --num: Rajdhani, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
+:root { color-scheme: dark; --bg: #000; --ink: #e8f3f7; --dim: #8fa6b1; --line: #16262d; --face: #03080b; --hot: #58d7e8; --CN: #ff3b5c; --RU: #a585ff; --IR: #2fe3a2; --KP: #ffc53d; --US: #4b9dff; --o: #7f9fb2; --num: Rajdhani, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 46px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif; }
@@ -77,6 +77,13 @@ dd { margin: 0; }
 .ev small { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; font-size: 13px; color: var(--dim); }
 .ev small a, .ev small button { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
 .ev small em { font-style: normal; flex-basis: 100%; }
+.ev.full { grid-template-columns: minmax(0, 1fr); }
+.unit { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.unit > b { font-weight: 600; }
+.unit > span { color: var(--dim); font-size: 13px; margin-inline-start: 10px; }
+.unit > small { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 13px; color: var(--dim); align-items: center; }
+.unit > small a { display: inline-flex; align-items: center; min-height: 32px; }
+.unit .ev { border: 0; padding: 6px 0 0; }
 .fam { display: grid; border-bottom: 1px solid var(--line); padding-top: 8px; }
 .fam > span { font-size: 14px; color: var(--dim); }
 .mon { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; height: 120px; align-items: end; margin-top: 12px; text-align: center; font-size: 13px; }

@@ -215,6 +215,19 @@ class Build(unittest.TestCase):
         near = min(math.dist(a, b) for i, a in enumerate(dots) for b in dots[:i])
         self.assertGreater(near, 11)
 
+    def test_units_and_reasons_say_whose_view_it_is(self):
+        g = self.make()[0]
+        names = {x[0] for x in g["g"]}
+        for u in g["n"]:
+            self.assertTrue(u[4] and u[5], u[1])
+            self.assertLessEqual(set(u[6]), names)
+            self.assertTrue(all(c[2] and c[3].startswith("https://") for c in u[7]))
+        src = B.load_all(self.src)
+        for change in (dict(by=""), dict(sources=[]), dict(groups=["X-none"]), dict(country="XX")):
+            s = copy.deepcopy(src)
+            s["units"]["units"][0].update(change)
+            self.assertTrue(any("units" in b for b in B.check(s)), change)
+
     def test_retired_group_does_not_stop_the_build(self):
         at, ex = (U.load(n, source=self.src) for n in ("attack.json", "extra.json"))
         gid = next(r["group"] for r in U.load("recent.json", source=self.src)["events"] if r["group"] in at["groups"])

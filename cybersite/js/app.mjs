@@ -1,5 +1,5 @@
 // 読み込みと、画面の切り替え・検索・戻る。
-import { VIEWS, esc, model, route, search } from './model.mjs';
+import { SIDES, VIEWS, esc, model, route, search } from './model.mjs';
 import { views } from './views.mjs';
 import { Graph } from './graph.mjs';
 
@@ -16,7 +16,7 @@ async function get(name) {
 function start(D, C, I) {
   const M = model(D), S = views(D, C, I, M), wide = matchMedia('(min-width: 760px)'), panel = $('panel'), body = $('body'), q = $('q'), hits = $('hits');
   let timer = 0, note = 0, depth = history.state?.depth || 0;
-  const G = new Graph($('cv'), M, { pick: (id) => open(M.nodes[id].path), country: (k) => { if (!['CN', 'RU', 'IR', 'KP'].includes(k)) return false; open(k); return true; }, onefinger() { $('hint').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('hint').hidden = true; }, 1600); } });
+  const G = new Graph($('cv'), M, { pick: (id) => open(M.nodes[id].path), country: (k) => { if (!SIDES.includes(k)) return false; open(k); return true; }, onefinger() { $('hint').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('hint').hidden = true; }, 1600); } });
   const where = () => (wide.matches ? panel.scrollTop : scrollY);
   const scroll = (y) => { if (wide.matches) panel.scrollTop = y; else scrollTo(0, y); };
   const save = () => { clearTimeout(note); history.replaceState({ depth, y: where() }, ''); };

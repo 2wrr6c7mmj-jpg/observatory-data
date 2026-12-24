@@ -25,16 +25,16 @@ AIMS = "諜金壊監宣準"
 WINDOW = 30
 COUNTRY = {"CN": "中国", "RU": "ロシア", "IR": "イラン", "KP": "北朝鮮", "KR": "韓国", "PS": "パレスチナ", "IN": "インド",
            "PK": "パキスタン", "VN": "ベトナム", "LB": "レバノン", "RO": "ルーマニア", "BY": "ベラルーシ", "BR": "ブラジル",
-           "TR": "トルコ", "US": "米国", "UA": "ウクライナ", "NG": "ナイジェリア", "IL": "イスラエル", "KZ": "カザフスタン"}
+           "TR": "トルコ", "JP": "日本", "US": "米国", "UA": "ウクライナ", "NG": "ナイジェリア", "IL": "イスラエル", "KZ": "カザフスタン"}
 # 図の銀河：中心 x, y と、環の半径。core は 2 つ以上の銀河の集団が使う道具と弱点
 GALAXY = {"core": (0, 0, 0), "CN": (-300, -120, 155), "none": (305, 130, 168), "RU": (20, -285, 92), "IR": (275, -215, 100),
-          "KP": (45, 275, 78), "other": (-235, 230, 100)}
+          "KP": (45, 275, 78), "other": (-235, 230, 100), "US": (0, 620, 70)}
 STEP = 17
 
 
 def galaxy(c):
     """国 → 図の銀河の名前。"""
-    return c if c in ("CN", "RU", "IR", "KP") else "other" if c else "none"
+    return c if c in ("CN", "RU", "IR", "KP", "US") else "other" if c else "none"
 
 
 def _star(g, n):
@@ -134,7 +134,7 @@ def assemble(src, layout, day):
         c = p["country"] if p else ""
         who = p["who"] if p else PENDING
         hint = src["country"].get(gid)
-        if not c and hint in COUNTRY:
+        if not c and hint in COUNTRY and gid not in extra.get("basis", {}):
             who += f"。{COUNTRY[hint]}と結びつける資料もある"
         japan = 1 if p and p["japan"] else 2 if any(e[6] for e in ev) else 0
         years = collections.Counter(int(e[0][:4]) for e in ev)
@@ -144,6 +144,8 @@ def assemble(src, layout, day):
                 "k": int(gid in src["recent"]["searched"])}
         if official[gid]:
             info["o"] = sorted(official[gid])
+        if extra.get("basis", {}).get(gid):
+            info["b"] = extra["basis"][gid]
         if g.get("url"):
             info["u"] = g["url"]
         if not p:
@@ -157,7 +159,9 @@ def assemble(src, layout, day):
     months = collections.Counter(r[3][:7] for r in src["kev"]["rows"])
     graph = {"g": G, "s": S, "c": CV, "f": names, "k": src["kev"]["rows"][:40],
              "m": [[m, months[m]] for m in sorted(months)[-12:]], "kt": len(kev),
-             "u": {k: list(v) for k, v in GALAXY.items()}}
+             "u": {k: list(v) for k, v in GALAXY.items()},
+             "n": [[u["country"], u["name"], u["kind"], u["role"], u["by"], u["sources"], [groups[i]["name"] for i in u["groups"]],
+                    [[c["date"], c["text"], c["by"], c["url"]] for c in u["claims"]]] for u in src["units"]["units"]]}
     since = (datetime.date.fromisoformat(day) - datetime.timedelta(days=WINDOW)).isoformat()
     new = lambda d: bool(d) and since < d <= day
     changes = {"since": since, "until": day,
@@ -169,7 +173,7 @@ def assemble(src, layout, day):
 
 
 def load_all(source=SOURCE):
-    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra")
+    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra", "units")
     return {n: load(n + ".json", source=source) for n in names}
 
 
@@ -188,7 +192,8 @@ def drop_retired(src):
     trim = lambda g: {**g, "tools": [t for t in g["tools"] if tool(t)]} if "tools" in g else g
     src["recent"] = {**rec, **{k: [r for r in rec[k] if group(r.get("group"))] for k in ("events", "official")}}
     src["events"] = {g: v for g, v in src["events"].items() if group(g)}
-    src["extra"] = {**ex, "groups": {g: trim(v) for g, v in ex["groups"].items()},
+    src["units"] = {**src["units"], "units": [{**u, "groups": [g for g in u["groups"] if group(g)]} for u in src["units"]["units"]]}
+    src["extra"] = {**ex, "basis": {g: v for g, v in ex.get("basis", {}).items() if group(g)}, "groups": {g: trim(v) for g, v in ex["groups"].items()},
                     "links": {g: trim(v) for g, v in ex["links"].items() if group(g)}}
     return sorted(lost)
 
@@ -228,6 +233,15 @@ def check(src):
     for gid, m in src["extra"]["links"].items():
         if gid not in ids:
             bad.append(f"extra links {gid}：集団の番号が無い")
+    for gid, rows in src["extra"].get("basis", {}).items():
+        if gid not in ids or not all(len(r) == 2 and r[0] and https(r[1]) for r in rows):
+            bad.append(f"extra basis {gid}：集団か出典が無い")
+    for u in src["units"]["units"]:
+        links = [s[1] for s in u["sources"]] + [c["url"] for c in u["claims"]]
+        if not u["by"] or not u["sources"] or not all(https(x) for x in links) or not all(c["by"] for c in u["claims"]):
+            bad.append(f"units {u['name']}：誰の評価かか出典が無い")
+        if u["country"] not in COUNTRY or set(u["groups"]) - set(ids):
+            bad.append(f"units {u['name']}：国か集団の番号が無い")
     known = {**src["attack"]["tools"], **src["extra"]["tools"]}
     for gid, g in [*src["extra"]["groups"].items(), *src["extra"]["links"].items()]:
         bad += [f"extra {gid}：道具 {t} が無い" for t in g.get("tools", []) if t not in known]

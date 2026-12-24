@@ -1,9 +1,9 @@
 // 画面の文と一覧（HTML の文字列）。返り値の main は図で強く、lit は図で光らせる点。lit が null なら全部。
-import { AIM, COUNTRY, VIEWS, alike, bundle, counts, esc, japanEvents, jd, md, next, safeUrl, ym } from './model.mjs';
+import { AIM, COUNTRY, SIDES, VIEWS, alike, bundle, counts, esc, japanEvents, jd, md, next, safeUrl, ym } from './model.mjs';
 
 export function views(D, C, I, M) {
   const { nodes: N, near } = M, NOW = +I.updated.slice(0, 4);
-  const mark = (n) => (n.t === 'g' ? `<i class="d" style="--c:var(--${['CN', 'RU', 'IR', 'KP'].includes(n.cc) ? n.cc : 'o'})"></i>` : n.t === 'c' ? '<i class="d v"></i>' : `<i class="d s${n.virus ? '' : ' pub'}"></i>`);
+  const mark = (n) => (n.t === 'g' ? `<i class="d" style="--c:var(--${SIDES.includes(n.cc) ? n.cc : 'o'})"></i>` : n.t === 'c' ? '<i class="d v"></i>' : `<i class="d s${n.virus ? '' : ' pub'}"></i>`);
   const row = (id, right = '', sub = '', bar = 0) => `<button type="button" class="row" data-id="${id}"><b>${mark(N[id])}${esc(N[id].name)}</b><span class="n">${right}</span>${sub ? `<small>${sub}</small>` : ''}${bar ? `<u style="width:${bar}%"></u>` : ''}</button>`;
   const tag = (id, quiet) => `<button type="button" data-id="${id}"${quiet ? ' class="q"' : ''}>${mark(N[id])}${esc(N[id].name)}</button>`;
   const head = (t, s) => `<div class="top"><div><h2 tabindex="-1">${esc(t)}</h2><p>${s}</p></div><button type="button" data-back hidden>戻る</button></div>`;
@@ -64,6 +64,16 @@ export function views(D, C, I, M) {
         + `<h3>月ごとの追加<span>${last.length === 3 && !last.some(Number.isNaN) ? `${last[1]}月は${last[2]}日まで` : ''}</span></h3><div class="mon n">${D.m.map(([m, v]) => `<div>${v}<s style="height:${v / top * 70}%"></s><em>${+m.slice(5)}</em></div>`).join('')}</div><p>累計 ${D.kt.toLocaleString('ja-JP')} 件。</p>` };
     },
     CN: () => country('CN', '同じウイルスを使い回すつながりが濃く出ます。'), RU: () => country('RU'), KP: () => country('KP'), IR: () => country('IR'),
+    US: () => country('US', '米国との結びつきは、どれも調査会社や研究機関の評価です。'),
+    unit() {
+      const id = Object.fromEntries(M.groups.map((g) => [g.name, g.id])), L = D.n || [], main = new Set(L.flatMap((u) => u[6].map((g) => id[g])).filter(Boolean));
+      const one = ([, name, kind, role, by, src, groups, claims]) => `<div class="unit"><b>${esc(name)}</b><span>${esc(kind)}</span><p>${esc(role)}。</p><small><span>${esc(by)}</span>${src.map((s) => link(s[1], s[0])).join('')}</small>`
+        + (groups.length ? `<div class="tags">${groups.filter((g) => id[g]).map((g) => tag(id[g])).join('')}</div>` : '')
+        + claims.map((c) => `<div class="ev"><time>${ym(c[0])}</time><div>${esc(c[1])}<small><span>${esc(c[2])}</span>${link(c[3], '出典')}</small></div></div>`).join('') + '</div>';
+      return { main, lit: main.size ? new Set([...main, ...[...main].flatMap((i) => near[i].filter((o) => N[o].x != null))]) : null,
+        html: head('各国の部隊', '国の組織として知られる部隊と機関。その国の公表か、ほかの国の評価かを、それぞれに書いています。集団の名前は、評価した政府が同じ組織とみているものです。')
+          + [...new Set(L.map((u) => u[0]))].map((c) => `<h3>${esc(COUNTRY[c] || c)}</h3>${L.filter((u) => u[0] === c).map(one).join('')}`).join('') };
+    },
     tool: () => rank('s', 'よく使われる道具', '数字は使った集団の数です。'),
     vul: () => rank('c', 'よく突かれる弱点', '数字は突いた集団の数です。'),
     all: () => ({ main: new Set(), lit: null, html: head('全体', `${M.groups.length}の集団、${M.tools}の道具、${M.cves}の弱点。円周の線が集団で、長いほど多くの道具と弱点を使っています。中心にあるのは、国をまたいで使われるものです。国の名前を押すと、その国が広がります。`) + '<h3>つながりの多い集団</h3>' + [...M.groups].sort((a, b) => near[b.id].length - near[a.id].length).slice(0, 10).map((g) => row(g.id, near[g.id].length)).join('') }),
@@ -78,6 +88,7 @@ export function views(D, C, I, M) {
     return head(n.name, `${who(n)}${n.jp ? '。日本が標的になった記録あり' : ''}${n.aka.length ? `<br>別名：${esc(n.aka.join('、'))}` : ''}`)
       + `<dl>${items}<dt>規模</dt><dd>${p.r ? `${esc(p.r)}。` : ''}記録は道具 ${S.length}、事件 ${p.e.length}、公開の報告 ${p.n}</dd>${p.d ? `<dt>実績</dt><dd>${esc(p.d)}</dd>` : ''}</dl>` + years(p)
       + (p.o ? `<h3>公式の発表</h3>${p.o.toReversed().map((o) => `<div class="ev"><time>${ym(o[0])}</time><div>${link(o[2], o[1])}</div></div>`).join('')}` : '')
+      + (p.b ? `<h3>${n.cc ? `${esc(COUNTRY[n.cc] || n.cc)}と結びつける根拠` : '国についての見方'}</h3>${p.b.map((o) => `<div class="ev full"><div>${link(o[1], o[0])}</div></div>`).join('')}` : '')
       + events(p.e)
       + (p.c.length ? `<h3>名前の付いた作戦</h3>${p.c.map((c) => `<div class="ev"><time>${ym(c[0])}</time><div>${esc(c[3] || c[2])}<small>${esc(c[2])}（${ym(c[1])}まで）</small></div></div>`).join('')}` : '')
       + (K.length ? `<h3>似た集団<span>重なる道具と弱点</span></h3>${K.map((o) => row(o.g.id, '', o.both.slice(0, 4).map((i) => esc(N[i].name)).join('、') + (o.both.length > 4 ? ` ほか${o.both.length - 4}` : ''))).join('')}` : '')

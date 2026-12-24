@@ -1,13 +1,16 @@
 // 公開データ（graph・changes・meta）を、点と線と、画面で使う数に直す。画面には触らない（試験は cyber/web_tests/）。
-export const COUNTRY = { CN: '中国', RU: 'ロシア', IR: 'イラン', KP: '北朝鮮', KR: '韓国', IN: 'インド', PK: 'パキスタン', VN: 'ベトナム', LB: 'レバノン', PS: 'パレスチナ', TR: 'トルコ', NG: 'ナイジェリア', AE: 'UAE', US: '米国', RO: 'ルーマニア', BY: 'ベラルーシ', BR: 'ブラジル', UA: 'ウクライナ', IL: 'イスラエル', KZ: 'カザフスタン' };
+export const COUNTRY = { CN: '中国', RU: 'ロシア', IR: 'イラン', KP: '北朝鮮', KR: '韓国', IN: 'インド', PK: 'パキスタン', VN: 'ベトナム', LB: 'レバノン', PS: 'パレスチナ', TR: 'トルコ', NG: 'ナイジェリア', AE: 'UAE', JP: '日本', US: '米国', RO: 'ルーマニア', BY: 'ベラルーシ', BR: 'ブラジル', UA: 'ウクライナ', IL: 'イスラエル', KZ: 'カザフスタン' };
 export const AIM = { 諜: '情報収集', 金: '金銭', 壊: '破壊・妨害', 監: '個人の監視', 宣: '世論への働きかけ', 準: '有事に備えた潜入' };
 export const BUILTIN = 'OS標準の機能';
-export const VIEWS = { all: '全体', jp: '日本が標的', new: '新着', CN: '中国', RU: 'ロシア', KP: '北朝鮮', IR: 'イラン', tool: 'よく使う道具', vul: 'よく突かれる弱点' };
+export const VIEWS = { all: '全体', jp: '日本が標的', new: '新着', CN: '中国', RU: 'ロシア', KP: '北朝鮮', IR: 'イラン', US: '米国', unit: '各国の部隊', tool: 'よく使う道具', vul: 'よく突かれる弱点' };
+
+/** 図と切り替えで 1 つの国として扱う国 */
+export const SIDES = ['CN', 'RU', 'IR', 'KP', 'US'];
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '');
 // よく使われる片仮名の呼び名
-const KANA = { ラザルス: 'Lazarus Group', キムスキー: 'Kimsuky', サンドワーム: 'Sandworm Team', ミラーフェイス: 'MirrorFace', ボルトタイフーン: 'Volt Typhoon', ソルトタイフーン: 'Salt Typhoon', フラックスタイフーン: 'Flax Typhoon', ファンシーベア: 'APT28', コージーベア: 'APT29', ミミカッツ: 'Mimikatz', コバルトストライク: 'Cobalt Strike' };
+const KANA = { ラザルス: 'Lazarus Group', キムスキー: 'Kimsuky', サンドワーム: 'Sandworm Team', ミラーフェイス: 'MirrorFace', ボルトタイフーン: 'Volt Typhoon', ソルトタイフーン: 'Salt Typhoon', フラックスタイフーン: 'Flax Typhoon', ファンシーベア: 'APT28', コージーベア: 'APT29', エクエーション: 'Equation', ロングホーン: 'Longhorn', ミミカッツ: 'Mimikatz', コバルトストライク: 'Cobalt Strike' };
 export const fold = (s) => String(s).toLowerCase().replace(/[\s_\-.]/g, '');
 export const slug = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 export const ym = (d) => { if (!/^\d{4}(-\d\d)?$/.test(d)) return '時期不明'; const [y, m] = String(d).split('-'); return m ? `${y}年${+m}月` : `${y}年`; };

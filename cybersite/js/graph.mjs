@@ -1,8 +1,10 @@
 // つながりの図（canvas）。円周の目盛りが集団（長さ＝使う道具と弱点の数）、内側の列がその国だけの道具と弱点、中心が国をまたいで使われるもの。
 // 国を選ぶと、その国の目盛りが広がる。動かない絵は 1 枚に描いて持ち、線の上を走る光だけを上に重ねる。
+import { SIDES } from './model.mjs';
+
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--${n}`).trim();
 const FONT = 'Rajdhani,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif';
-const NAME = { CN: '中国', RU: 'ロシア', IR: 'イラン', none: '国の名指しなし', other: 'そのほかの国', KP: '北朝鮮' };   // 時計回りの順
+const NAME = { CN: '中国', RU: 'ロシア', IR: 'イラン', US: '米国', none: '国の名指しなし', other: 'そのほかの国', KP: '北朝鮮' };   // 時計回りの順
 const R = 300, GAP = 3.2, DEG = Math.PI / 180;
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join();
 const len = (c) => 5 + c * 1.15;
@@ -21,7 +23,7 @@ export class Graph {
   constructor(cv, M, { pick, onefinger, country }) {
     Object.assign(this, { cv, M, pick, onefinger, country, x: cv.getContext('2d'), W: 0, H: 0, V: { x: 0, y: 0, k: .3 }, lit: null, main: new Set(), raf: 0, an: 0, pt: new Map(), moved: 0, multi: false, last: null, runs: [], beat: 0, spots: [], seen: true });
     this.base = document.createElement('canvas'); this.b = this.base.getContext('2d');
-    this.color = { INK: css('ink'), HOT: css('hot'), DIM: css('dim'), none: '#5f86a3', other: '#9db4c0', CN: css('CN'), RU: css('RU'), IR: css('IR'), KP: css('KP') };
+    this.color = { INK: css('ink'), HOT: css('hot'), DIM: css('dim'), none: '#5f86a3', other: '#9db4c0', CN: css('CN'), RU: css('RU'), IR: css('IR'), KP: css('KP'), US: css('US') };
     this.still = matchMedia('(prefers-reduced-motion:reduce)').matches;
     this.glow = Object.fromEntries(Object.entries(this.color).map(([k, c]) => [k, this.sprite(c)]));
     const N = M.nodes, deg = (n) => M.near[n.id].length;
@@ -42,7 +44,7 @@ export class Graph {
     document.addEventListener('visibilitychange', () => this.pulse());
     document.fonts?.load(`600 16px Rajdhani`).then(() => this.paint(), () => {});
   }
-  home(n) { return ['CN', 'RU', 'IR', 'KP'].includes(n.cc) ? n.cc : n.cc ? 'other' : 'none'; }
+  home(n) { return SIDES.includes(n.cc) ? n.cc : n.cc ? 'other' : 'none'; }
   where(n) { return Object.entries(this.M.galaxies).reduce((m, [k, g]) => { const d = Math.hypot(n.x - g[0], n.y - g[1]); return d < m[1] ? [k, d] : m; }, ['', 1e9])[0]; }
   sprite(c) {
     const s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), v = rgb(c);
