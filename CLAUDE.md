@@ -41,6 +41,7 @@
 - 「未記入」の警告は、新しい集団・道具・作戦の日本語がまだ無い知らせ。画面には「準備中」「未分類」で出ている。`profiles.json`・`tool_types.json`・`campaigns.json` に足す。
 - 2025 年以降の事件は `recent.json` に 1 件ずつ足す。発表元とリンクは必須、報道経由は「（報道）」、`added` は足した日。探索だけの記録を侵入と書かない。個別に検索した集団は、見つからなくても `searched` に足す。ATT&CK に無い集団は `extra.json`。
 - 画面は `cybersite/`（Cloudflare Pages の cyber-watch-map、`cyber-site.yml`。main への push で公開）。データは画面が GitHub Pages から直接読む。公開の前の見本は `node cyber/tools/preview.mjs <出す先>`。スマホの図は 1 本指でページを送り 2 本指で動かす。集団の住所（`#g=<名前>`）を変えない。
+- 日本が標的の事件は、被害先の名前（`victim`）と何が起きたか（`detail`）を書く（所有者の指示、2026-12-24「具体的な被害対象」）。2025 年以降と名前の分かる事件は `recent.json`、`events.json` の事件は `japan.json` に日付と URL で結ぶ。名前は、被害側か当局の公表か、報道にあるものだけ。標的に挙がっただけの名前は、侵入の有無が分からないことを書く。
 - 各国の公的な部隊は `units.json`（攻撃集団の輪には混ぜない）。`by` に「誰の公表か・誰の評価か」を必ず書き、ほかの政府による名指しは `claims` に「○○政府の主張」として入れる。`groups` は、その政府が同じ組織と評価した集団だけ。国の評価が割れる集団の根拠は `extra.json` の `basis`。見方が割れる集団は国を空にする（Strider は米国説と同盟国説がある）。
 - `events.json` は EuRepoC 1.3（CC BY-NC 4.0）から作った写し。非営利の条件がかかる。
 
