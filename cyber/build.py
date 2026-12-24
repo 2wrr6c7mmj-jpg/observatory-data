@@ -187,6 +187,11 @@ def event_id(date, country, target, kind, url):
     return hashlib.sha1("|".join((date, country, target, kind, url)).encode()).hexdigest()[:8]
 
 
+def _event_ids(src):
+    ids = {event_id(*r[:5]) for rows in src["events"].values() for r in rows}
+    return ids | {event_id(*(r.get(k, "") for k in ("date", "country", "target", "kind", "url"))) for r in src["recent"]["events"]}
+
+
 def stories(src):
     """事件の一覧と詳しい頁。同じ事件に複数の集団が載っていれば 1 件にまとめる。
 
@@ -244,6 +249,8 @@ def drop_retired(src):
     trim = lambda g: {**g, "tools": [t for t in g["tools"] if tool(t)]} if "tools" in g else g
     src["recent"] = {**rec, **{k: [r for r in rec[k] if group(r.get("group"))] for k in ("events", "official")}}
     src["events"] = {g: v for g, v in src["events"].items() if group(g)}
+    left = _event_ids(src)
+    src["deep"] = {**src["deep"], "events": [d for d in src["deep"]["events"] if not lost or not d.get("event") or d["event"] in left]}
     src["units"] = {**src["units"], "units": [{**u, "groups": [g for g in u["groups"] if group(g)]} for u in src["units"]["units"]]}
     src["extra"] = {**ex, "basis": {g: v for g, v in ex.get("basis", {}).items() if group(g)}, "groups": {g: trim(v) for g, v in ex["groups"].items()},
                     "links": {g: trim(v) for g, v in ex["links"].items() if group(g)}}
@@ -297,8 +304,7 @@ def check(src):
             bad.append(f"units {u['name']}：誰の評価かか出典が無い")
         if u["country"] not in COUNTRY or set(u["groups"]) - set(ids):
             bad.append(f"units {u['name']}：国か集団の番号が無い")
-    seen = {event_id(*r[:5]) for rows in src["events"].values() for r in rows}
-    seen |= {event_id(*(r.get(k, "") for k in ("date", "country", "target", "kind", "url"))) for r in src["recent"]["events"]}
+    seen = _event_ids(src)
     for d in src["deep"]["events"]:
         if not all(d.get(k) for k in ("key", "group", "victim", "title", "steps", "basis")) or not re.fullmatch(r"20\d\d-\d\d", d["date"]):
             bad.append(f"deep {d.get('key')}：欄が足りない")
@@ -311,6 +317,10 @@ def check(src):
     for gid, g in [*src["extra"]["groups"].items(), *src["extra"]["links"].items()]:
         bad += [f"extra {gid}：道具 {t} が無い" for t in g.get("tools", []) if t not in known]
     return bad
+
+
+def graph_names(src):
+    return [*src["attack"]["groups"].values(), *src["extra"]["groups"].values()]
 
 
 def build(source=SOURCE, out=OUT, day=None):
@@ -346,6 +356,7 @@ def build(source=SOURCE, out=OUT, day=None):
             "道具の種類": [src["attack"]["tools"][t][0] for t in src["attack"]["tools"] if t not in src["tool_types"]],
             "作戦の一言": [c["name"] for i, c in src["attack"]["campaigns"].items() if i not in src["campaigns"]],
             "事件の見出し": [e[0] for e in tales["e"] if not e[9]],
+            "詳しい頁の集団（名前が変わったか取り下げ）": sorted({d.get("group") or d["name"] for d in [*src["deep"]["events"], *src["deep"]["groups"]]} - {g["name"] for g in graph_names(src)}),
             "ATT&CK の番号（取り下げ）": retired}
     return meta["counts"], {k: v for k, v in todo.items() if v}
 

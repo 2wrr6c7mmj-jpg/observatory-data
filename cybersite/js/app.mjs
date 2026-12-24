@@ -16,12 +16,13 @@ function start(D, T, C, I) {
   const M = model(D, T), S = views(D, C, I, M), body = $('body'), q = $('q'), hits = $('hits');
   let note = 0, now = null, key = '', opened = 40;
   const url = (k) => `#${encodeURIComponent(k).replaceAll('%3D', '=')}`;
-  const save = () => { clearTimeout(note); history.replaceState({ y: scrollY, opened }, ''); };
+  const save = () => { clearTimeout(note); history.replaceState({ y: scrollY, opened, folds: [...body.querySelectorAll('details')].flatMap((d, i) => (d.open ? [i] : [])) }, ''); };
 
   function render(state, focus) {
     const r = route(location.hash, M); now = S.show(r); key = r.key; opened = 40;
     body.innerHTML = now.html;
     while (state?.opened > opened && more()) { /* 開いていた所まで戻す */ }
+    body.querySelectorAll('details').forEach((d, i) => { d.open = Boolean(state?.folds?.includes(i)); });
     document.title = `${now.title ? `${now.title} — ` : ''}Cyber-Watch`;
     for (const a of $('nav').children) { const on = a.dataset.p === r.tab; if (on) { a.setAttribute('aria-current', 'page'); $('nav').scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); }
     if (focus) body.querySelector('h1')?.focus({ preventScroll: true });

@@ -41,8 +41,8 @@ export function views(D, C, I, M) {
   const VIEW = {
     all() {
       const jp = M.events.filter((e) => e.jp).length, door = (k, t, n) => to(k, `${t}${n ? `<b class="n">${num(n)}</b>` : ''}`);
-      return { title: '', html: `<h1 class="sr" tabindex="-1">Cyber-Watch</h1><nav class="doors" aria-label="入口">${door('events', '事件', M.events.length)}${door('groups', '集団', M.groups.length)}${door('targets', '標的の国と分野')}${door('jp', '日本の被害', jp)}${door('tool', 'マルウェア・ソフト', M.tools)}${door('vul', '脆弱性', M.cves)}</nav><div class="cols"><div>`
-        + sec('最近の事件', M.events.filter((e) => e.how || e.result).slice(0, 5).map(card).join('') + to('events', '事件をすべて見る', 'btn')) + '</div><div>' + sec('6年前と比べた変化', trend(M.events), '3年ごとの、公表された事件の数')
+      return { title: '', html: `<h1 class="sr" tabindex="-1">Cyber-Watch</h1><nav class="doors" aria-label="入口">${door('events', '事件', M.events.length)}${door('groups', '集団', M.groups.length)}${door('targets', '標的の国と分野')}${door('jp', '日本が標的', jp)}${door('tool', 'マルウェア・ソフト', M.tools)}${door('vul', '脆弱性', M.cves)}</nav><div class="cols"><div>`
+        + sec('最近の事件', M.events.filter((e) => e.how || e.result).slice(0, 5).map(card).join('') + to('events', '事件をすべて見る', 'btn')) + '</div><div>' + sec(`${SPANS[0].join('〜')}年と${SPANS.at(-1).join('〜')}年の変化`, trend(M.events), '3年ごとの、公表された事件の数')
         + sec('よく狙われる国', bars(tally(M.events, (e) => e.to).slice(0, 6), (k) => `to=${k}`)) + sec('詳しく読める事件', M.events.filter((e) => e.deep).slice(0, 8).map((e) => row(e)).join('')) + '</div></div>' };
     },
     events: () => events(),
@@ -55,7 +55,7 @@ export function views(D, C, I, M) {
     targets: () => ({ title: '標的', html: head('標的', '国と分野ごとの事件の数です。') + '<div class="cols"><div>' + sec('国', cutBars(tally(M.events, (e) => e.to), 'to')) + '</div><div>' + sec('分野', cutBars(tally(M.events, (e) => e.at), 'at')) + '</div></div>' }),
     jp() {
       const L = M.events.filter((e) => e.jp), named = L.filter((e) => e.victim), rest = L.filter((e) => !e.victim);
-      return { title: '日本の被害', html: head('日本の被害', `日本が標的に入った事件は${L.length}件。`) + byYear(L) + sec('被害先の名前が分かる事件', cut(named, 12, card), `${named.length}件`)
+      return { title: '日本が標的', html: head('日本が標的', `事件${L.length}件。狙われただけで、侵入が確かめられていないものも入っています。`) + byYear(L) + sec('被害先の名前が分かる事件', cut(named, 12, card), `${named.length}件`)
         + sec('誰が狙ったか', bars(tally(L, (e) => e.who.map((g) => g.cc || 'none')).map(([k, n]) => [k, n, COUNTRY[k] || '名指しなし']), (k) => listUrl({ from: k, to: '日本' }))) + sec('狙われた分野', bars(tally(L, (e) => e.at).slice(0, 8), (k) => listUrl({ to: '日本', at: k })))
         + sec('ほかの事件', cut(rest, 10, (e) => row(e)), `${rest.length}件`) + sec('日本を狙った集団', tags(groupList(M.groups.filter((g) => g.jp)))) };
     },

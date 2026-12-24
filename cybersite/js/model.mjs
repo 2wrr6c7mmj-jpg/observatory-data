@@ -126,7 +126,7 @@ export function search(M, text, fresh = [], max = 14) {
   const nodes = Object.values(M.nodes).filter((n) => kana.includes(n.name) || fold([n.name, ...(n.aka || []), n.product || '', n.kind || '', COUNTRY[n.cc] || ''].join('|')).includes(s))
     .sort((a, b) => score(b) - score(a) || M.near[b.id].length - M.near[a.id].length);
   out.push(...nodes.map((n) => ({ key: n.path, node: n, name: n.name, sub: n.kind || n.product || '' })));
-  const hit = M.events.filter((e) => fold(`${e.victim}|${e.title}|${e.country}`).includes(s)).sort((a, b) => fold(b.victim).includes(s) - fold(a.victim).includes(s));
+  const hit = M.events.filter((e) => fold(`${e.victim}|${e.title}|${e.country}|${e.target}`).includes(s)).sort((a, b) => fold(b.victim + b.target).includes(s) - fold(a.victim + a.target).includes(s));
   out.splice(6, 0, ...hit.slice(0, 6).map((e) => ({ key: `e=${e.id}`, name: e.title, sub: `${ym(e.date)}の事件` })));
   const seen = new Set(nodes.map((n) => n.name));
   for (const o of bundle(fresh.filter((k) => !seen.has(k[0]) && fold(`${k[0]}|${k[1]} ${k[2]}`).includes(s)))) out.push({ key: 'new', name: o.name, sub: `新着の脆弱性 ${o.list.length > 1 ? `${o.list.length}件` : o.list[0][0]}` });

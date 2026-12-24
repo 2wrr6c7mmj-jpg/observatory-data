@@ -274,6 +274,14 @@ class Build(unittest.TestCase):
         src["deep"]["events"][1]["sources"] = []
         self.assertEqual(len(bad()), 2)
 
+    def test_retired_group_takes_its_detailed_pages_with_it(self):
+        src = B.load_all(self.src)
+        row = ["2020", "日本", "企業", "侵入", "https://a.example/", 1, 1]
+        src["events"], src["recent"] = {"G9998": [row]}, {**src["recent"], "events": [], "official": []}
+        src["deep"] = {"events": [{"key": "k", "event": B.event_id(*row[:5])}], "groups": []}
+        self.assertIn("G9998", B.drop_retired(src))
+        self.assertEqual(src["deep"]["events"], [])
+
     def test_every_written_story_finds_its_event(self):
         src = B.load_all(self.src)
         have = {B.event_id(*r[:5]) for rows in src["events"].values() for r in rows}
