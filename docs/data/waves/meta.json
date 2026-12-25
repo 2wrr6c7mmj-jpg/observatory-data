@@ -1,0 +1,22 @@
+{
+ "dataset": "waves",
+ "title": "東アジアの波の高さの予報（有義波高と波の来る向き、6 時間ごと、168 時間先まで）",
+ "source": {
+  "name": "米国海洋大気庁（NOAA）GFS-Wave、全球 0.25 度",
+  "urls": ["https://registry.opendata.aws/noaa-gfs-bdp-pds/", "https://polar.ncep.noaa.gov/waves/"],
+  "license": "米国政府の著作物（公有）。出典として NOAA を示す。"
+ },
+ "definition": {
+  "height": "有義波高（m）。高い方から 3 分の 1 の波の高さの平均。風浪とうねりを合わせた値。",
+  "from": "卓越する波が来る向き（真北から時計回りの度）。進む向きは 180 度を足す。"
+ },
+ "coverage": {"west": 99, "east": 167, "south": 4, "north": 58},
+ "limits": ["元の計算は約 25 km の格子で、公開する波高は 0.5 度・0.1 m 刻み。湾内・島陰・幅の狭い水道の波は表さない。", "陸・海氷・計算の範囲の外は値なし（255）。", "有義波高の 1.5〜2 倍の高さの波が混じる。"],
+ "format": {
+  "file": "forecast.json",
+  "run": "初期値の時刻（UTC）。frames の i 番目は run から i × step_h 時間後。",
+  "frames": "nx × ny の 8 ビットの格子（北から南、西から東）を、行ごとに左隣との差（256 を法、行の頭は 0 との差）にして base64 にしたもの。",
+  "value": "height は値 ÷ scale が m。from は値 × scale が度。255 は値なし。"
+ },
+ "update": "1 日 1 回（03:33 JST ごろ）"
+}

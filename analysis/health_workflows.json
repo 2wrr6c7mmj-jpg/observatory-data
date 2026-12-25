@@ -103,6 +103,19 @@
   ]
  },
  {
+  "file": "waves.yml",
+  "label": "波浪予報",
+  "event": [
+   "schedule",
+   "workflow_dispatch"
+  ],
+  "sources": [],
+  "heartbeat_h": {
+   "warn": 30,
+   "alert": 72
+  }
+ },
+ {
   "file": "pla-tracker.yml",
   "label": "PLA Activity Tracker",
   "event": [
