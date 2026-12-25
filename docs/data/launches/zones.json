@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T07:09:08Z",
+ "generated_utc": "2026-12-25T08:56:40Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -220,8 +220,8 @@
      "location": "RJJJ"
     },
     {
-     "key": "maritime:ZJ458/26",
-     "id": "ZJ458/26",
+     "key": "maritime:浙航警1169/2026",
+     "id": "浙航警1169/2026",
      "dataset": "maritime",
      "kind": "fall",
      "kind_ja": "落下区域",
@@ -233,6 +233,11 @@
      "slot_end_utc": "2026-12-26T12:17:00Z",
      "role": "main",
      "reserve_slots": 0,
+     "also": [
+      "ZJ458/2026",
+      "ZJ458/26",
+      "浙航警1169/26"
+     ],
      "place": "track",
      "axis_gap_deg": 0.2,
      "polygons": [
@@ -256,9 +261,9 @@
       ]
      ],
      "circles": [],
-     "text": "ZJ458/26 EAST CHINA SEA ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E AND 30-34.68N 125-59.82E （CGCS2000）FROM 261140UTC TO 261217UTC DEC.ENTERING PROHIBITED. ZHEJIANG MSA CHINA.",
-     "url": "https://www.zj.msa.gov.cn/ZJ/wszw/bmcx/hsskcx/hxjg/202612/t20261225_22953.html",
-     "location": "中国沿海"
+     "text": "浙航警1169/26，东海，12月26日1940时至2017时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/091a240c03d447708333adc4e2d60ea1.html",
+     "location": "东海"
     }
    ]
   },
