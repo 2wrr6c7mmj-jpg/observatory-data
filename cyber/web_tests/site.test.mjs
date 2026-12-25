@@ -2,8 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { LANDS, VIEWS, bundle, deed, entries, field, flow, listUrl, maker, model, next, parts, pick, route, safeUrl, search, shifts, slug, ties, word } from '../../cybersite/js/model.mjs';
-import { lanes } from '../../cybersite/js/flow.mjs';
+import { LANDS, VIEWS, bundle, deed, entries, field, listUrl, maker, model, next, parts, pick, route, safeUrl, search, shifts, slug, ties, word } from '../../cybersite/js/model.mjs';
+import { camera, plane, trails } from '../../cybersite/js/atlas.mjs';
+import { PLACE } from '../../cybersite/js/places.mjs';
 import { views } from '../../cybersite/js/views.mjs';
 
 const at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
@@ -108,16 +109,10 @@ test('身代金型の被害は別に数える：変化と入口の割合に混�
   const h = S.show({ event: 'r0' }).html; assert.ok(h.includes('犯人側の主張') && h.includes('認めていない'));
 });
 
-test('流れの図：身代金型を混ぜず、年を替えても名前の位置は動かず、帯は名前の枠からはみ出さない', () => {
-  const M = model(data('graph'), data('events')), years = [...new Set(M.events.map((e) => e.date.slice(0, 4)))];
-  for (const o of [{ by: 'to' }, { by: 'at' }, { by: 'at', to: '日本' }]) {
-    const all = flow(M, o); assert.equal(all.total, pick(M, { to: o.to }).filter((e) => !e.crime).length);
-    for (const year of ['', ...years]) {
-      const F = flow(M, { ...o, year }), H = 440, L = lanes(F, H);
-      assert.deepEqual(F.left.concat(F.right).map((n) => [n.k, n.y, n.h]), all.left.concat(all.right).map((n) => [n.k, n.y, n.h]));
-      for (const l of L) for (const [n, at] of [[F.left[l.i], l.a], [F.right[l.j], l.b]]) assert.ok(at - l.w / 2 >= n.y * H - .01 && at + l.w / 2 <= (n.y + n.h) * H + .01);
-      for (const n of F.left.concat(F.right)) assert.ok(n.y + n.h <= 1.001);
-    }
-  }
-  const E = model(small(), { e: [], d: {}, g: {} }); assert.deepEqual(flow(E).links, []);
+test('地図：線は事件と標的の国ごとに 1 本、位置の決められない標的は引かず、主な国がどの画面の幅にも収まる', () => {
+  const M = model(data('graph'), data('events')), S = views(data('graph'), data('changes'), data('meta'), M), L = S.ops.list({ from: '', to: '', year: '' });
+  assert.ok(L.every((e) => !e.crime)); const T = trails(L); assert.ok(T.length); assert.ok(T.every((o) => PLACE[o.to] && o.e.who.length));
+  assert.equal(new Set(T.map((o) => o.e.id + o.to)).size, T.length);
+  assert.deepEqual(trails([{ id: 'x', who: [{ cc: 'CN' }], to: ['世界'] }, { id: 'y', who: [], to: ['日本'] }]), []);
+  for (const [w, h] of [[320, 380], [375, 390], [640, 520], [1200, 600]]) for (const k of ['日本', '中国', 'ロシア', '北朝鮮', 'イラン', '米国', 'イスラエル', 'インド', 'ウクライナ']) { const [x, y] = camera({}, w, h)(...plane(PLACE[k])); assert.ok(x > 6 && x < w - 6 && y > 6 && y < h - 6, `${w} ${k} ${x} ${y}`); }
 });

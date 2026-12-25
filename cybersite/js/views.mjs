@@ -1,5 +1,5 @@
 // 画面の文と一覧（HTML の文字列）。show(住所) が { title, html } を返す。
-import { AIM, COUNTRY, LANDS, SIDE, SPANS, VIEWS, WAYS, bundle, counts, entries, esc, flow, jd, listUrl, md, next, pick, safeUrl, shifts, sides, tally, ties, word, ym } from './model.mjs';
+import { AIM, COUNTRY, LANDS, SIDE, SPANS, VIEWS, WAYS, bundle, counts, entries, esc, jd, listUrl, md, next, pick, safeUrl, shifts, sides, tally, ties, word, ym } from './model.mjs';
 
 export function views(D, C, I, M) {
   const { nodes: N, near } = M, NOW = +I.updated.slice(0, 4), num = (n) => n.toLocaleString('ja-JP');
@@ -33,17 +33,26 @@ const FROM = Math.min(NOW, ...M.events.map((e) => +e.date.slice(0, 4) || NOW));
   const byYear = (list, c = 'hot') => { const T = Object.fromEntries(tally(list, (e) => e.date.slice(0, 4))), Y = Object.keys(T).map(Number); if (Y.length < 3 || list.length < 6) return ''; const a = Math.min(...Y), max = Math.max(...Object.values(T)); return `<div class="yr" style="--c:var(--${c})" role="img" aria-label="${Y.map((y) => `${y}年 ${T[y]}件`).join('、')}">${Array.from({ length: NOW - a + 1 }, (_, i) => a + i).map((y) => `<div><s style="height:${(T[y] || 0) / max * 84}px"></s><em>${y === a || (y % 5 === 0 && y - a > 2) ? y : ''}</em></div>`).join('')}</div>`; };
   // 集団の活動の跡：2005 年から今年まで、事件のあった年に線を立てる
   const trace = (g) => { if (!g.ev.length) return ''; const T = Object.fromEntries(tally(g.ev, (e) => e.date.slice(0, 4))); return `<svg class="trace" viewBox="0 0 ${(NOW - FROM + 1) * 4} 20" aria-hidden="true">${Array.from({ length: NOW - FROM + 1 }, (_, i) => { const n = T[FROM + i] || 0, h = n ? Math.min(20, 6 + n * 3) : 1; return `<rect x="${i * 4}" y="${20 - h}" width="2" height="${h}"${n ? '' : ' class="z"'}/>`; }).join('')}</svg>`; };
-  function flowParts(o) {
-    const F = flow(M, o), base = { year: o.year, to: o.to };
-    const go = (side, n) => (side === 'l' ? (n.k === 'other' ? '' : listUrl({ from: n.k, ...base })) : !n.k ? '' : listUrl({ ...base, [o.by]: n.k }));
-    const col = (side, L) => L.map((n, i) => { const k = n.n ? go(side, n) : '', at = `class="${side}${n.n ? '' : ' off'}" data-s="${side}" data-k="${i}" style="top:${(n.y * 100).toFixed(2)}%;height:${(n.h * 100).toFixed(2)}%;--c:var(--${n.c})"`, t = `<span>${esc(n.name)}</span><b class="n">${n.n}</b>`; return k ? `<a href="#${esc(encodeURIComponent(k).replaceAll('%3D', '='))}" ${at}>${t}</a>` : `<div ${at}>${t}</div>`; }).join('');
-    return { flow: F, names: col('l', F.left) + col('r', F.right), count: `<b class="n">${num(F.total)}</b>件<span>${o.year ? `${o.year}年` : `${F.span.join('〜')}年`}</span>` };
-  }
-  function flowBox(o, title, tail = '') {
-    const v = flowParts(o), list = M.events.filter((e) => !e.crime && (!o.to || e.to.includes(o.to))), T = Object.fromEntries(tally(list, (e) => e.date.slice(0, 4))), max = Math.max(1, ...Object.values(T)); if (!list.length) return '';
-    const bar = (y) => { const E = list.filter((e) => e.date.startsWith(y)), T1 = Object.fromEntries(tally(E, (e) => (LANDS[e.who[0]?.cc] ? e.who[0].cc : 'o'))), by = ['CN', 'RU', 'KP', 'IR', 'US', 'o'].filter((k) => T1[k]).map((k) => [k, T1[k]]); return `<button type="button" data-y="${y}" aria-pressed="false" aria-label="${y}年 ${E.length}件"><i style="height:${E.length / max * 100}%">${by.map(([k, n]) => `<u style="flex:${n};background:var(--${k})"></u>`).join('')}</i></button>`; };
-    return `<section class="flow" data-by="${o.by}" data-to="${esc(o.to || '')}" data-year="" data-flow="${esc(JSON.stringify(v.flow))}"><h2>${title}</h2><div class="fh">${o.to ? '' : '<div class="pickby"><button type="button" data-by="to" aria-pressed="true">国</button><button type="button" data-by="at" aria-pressed="false">分野</button></div>'}<p class="count" aria-live="polite">${v.count}</p></div><div class="stage"><canvas aria-hidden="true"></canvas><div class="names">${v.names}</div></div>`
-      + `<div class="years">${Array.from({ length: NOW - FROM + 1 }, (_, i) => bar(String(FROM + i))).join('')}</div><div class="ybar"><span class="n">${FROM}</span><button type="button" class="play">年ごとに再生</button><span class="n">${NOW}</span></div><p class="sub">左が攻撃したとされる側、右が標的。太さは公表された事件の数で、標的が複数なら、それぞれに数えます。2025年からは主な事件だけを集めています。${tail}</p></section>`;
+  // 最初の画面の部品（ops.mjs が、選んだものに合わせて差し替える）
+  const MAIN = ['CN', 'RU', 'KP', 'IR'];
+  const ops = {
+    list: (f) => M.events.filter((e) => !e.crime && (!f.from || (f.from === 'other' ? !e.who.some((g) => MAIN.includes(g.cc)) : sides(e).includes(f.from))) && (!f.to || e.to.includes(f.to)) && (!f.year || e.date.startsWith(f.year))),
+    years: (f) => Object.fromEntries(tally(ops.list({ ...f, year: '' }), (e) => e.date.slice(0, 4))),
+    now: (f, L) => `<b class="n">${num(L.length)}</b>件<span>${[f.year ? `${f.year}年` : '', f.from ? (LANDS[f.from] ? `${LANDS[f.from]}から` : 'ほかの国、名指しなし') : '', f.to ? `${esc(f.to)}へ` : ''].filter(Boolean).join(' ') || `${FROM}〜${NOW}年`}</span>`,
+    log: (L, i) => { const a = Math.max(0, Math.min(i - 2, L.length - 8)); return L.slice(a, a + 8).map((e) => `<button type="button" data-id="${e.id}"${e === L[i] ? ' aria-current="true"' : ''} style="--c:var(--${cc(e.who[0])})"><time>${e.date.replace('-', '.')}</time><span>${esc(e.title)}</span></button>`).join('') || '<p>当てはまる事件はありません。</p>'; },
+    brief(e, i, L) {
+      if (!e) return ''; const go = (t, o) => `<button type="button"${o ? ` data-id="${o.id}"` : ' disabled'}>${t}</button>`;
+      return `<div class="step">${go('‹ 前の事件', L[i + 1])}${go('次の事件 ›', L[i - 1])}</div><p class="when">${ym(e.date)}</p><h2>${esc(e.title)}</h2>${route(e)}${dl([['手口', esc(e.how)], ['被害', esc(e.result || e.kind)]])}${to(`e=${e.id}`, 'この事件を詳しく', 'btn')}`;
+    },
+  };
+  const press = (set, t, n = '', c = '') => `<button type="button" data-set="${set}" aria-pressed="false"${c ? ` style="--c:var(--${c})"` : ''}>${t}${n !== '' ? `<b class="n">${num(n)}</b>` : ''}</button>`;
+  function opsBox() {
+    const all = ops.list({}), T = Object.fromEntries(tally(all, (e) => e.date.slice(0, 4))), top = Math.max(1, ...Object.values(T)), n = Object.fromEntries(tally(all, sides));
+    return `<div class="ops"><div class="fil"><div class="set" role="group" aria-label="誰が">${press('from:', 'すべて', all.length)}${MAIN.map((k) => press(`from:${k}`, LANDS[k], n[k] || 0, k)).join('')}${press('from:other', 'ほか', ops.list({ from: 'other' }).length, 'o')}</div><div class="set two" role="group" aria-label="誰を">${press('to:', '標的：すべて')}${press('to:日本', '標的：日本', '', 'JP')}</div></div>`
+      + `<div class="stage"><canvas role="img" aria-label="日本の近くを中心にした世界の地図。攻撃したとされる国から標的の国へ、事件を1件ずつ線で描いている。横になぞると回り、線を押すとその事件を選ぶ"></canvas><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><p class="now" aria-live="polite"></p><div class="ctrl"><button type="button" data-view='{"zoom":1.35}' aria-label="拡大">＋</button><button type="button" data-view='{"zoom":0.74}' aria-label="縮小">−</button><button type="button" data-view='{"home":1}' aria-label="初めの向きに戻す">⌂</button></div></div>`
+      + `<div class="time"><h2>年ごとの事件</h2><div class="years" data-on="">${Array.from({ length: NOW - FROM + 1 }, (_, i) => String(FROM + i)).map((y) => `<button type="button" data-set="year:${y}" aria-pressed="false" aria-label="${y}年 ${T[y] || 0}件"><em>${T[y] || 0}</em><s style="--v:${((T[y] || 0) / top).toFixed(3)}"></s><small>${y.slice(2)}</small></button>`).join('')}</div></div>`
+      + '<aside class="brief" aria-label="選んだ事件"></aside><div class="logbox"><h2>事件の一覧</h2><div class="log"></div></div></div>'
+      + '<p class="sub key">線1本が、事件1件と標的1か国です。◆は攻撃したとされる側、○は標的、数字は事件の数。攻撃した側の国が分からない事件と、世界やアジアのように広い標的には、線を引いていません。2025年からは主な事件だけを集めています。日本の身代金型の被害は、別の画面で数えています。</p>';
   }
 
   const trend = (list) => shifts(list).map((o) => { const [a, , c] = o.n, max = Math.max(...o.n), k = o.of === 'at' ? `${o.name}を狙う事件` : (o.name.endsWith('攻撃') ? o.name : `${o.name}の事件`); return `<div class="shift"><h3>${esc(k)}が、${c > a ? '増えた' : '減った'}</h3>${o.n.map((n, i) => `<div><span class="n">${SPANS[i].join('–')}</span><u style="width:${n / max * 72}%"${i === 2 ? ' class="hot"' : ''}></u><b class="n">${n}</b></div>`).join('')}</div>`; }).join('');
@@ -60,12 +69,11 @@ const FROM = Math.min(NOW, ...M.events.map((e) => +e.date.slice(0, 4) || NOW));
   }
 
   const VIEW = {
-    all() {
-      const jp = M.events.filter((e) => e.jp).length, door = (k, t, n) => to(k, `<b class="n">${num(n)}</b><span>${t}</span>`);
-      const lands = tally(M.events, (e) => e.to).length, way = entries(M.events), top = way.rows[0];
-      return { title: '', html: `<h1 class="sr" tabindex="-1">Cyber-Watch</h1>${flowBox({ by: 'to' }, '誰が、誰を狙ったか', '日本の身代金型の被害は、別の画面で数えています。')}<nav class="doors" aria-label="入口">${door('events', '事件', M.events.length)}${door('groups', '集団', M.groups.length)}${door('targets', '標的の国と地域', lands)}${door('jp', '日本が標的', jp)}${door('ransom', '身代金型の被害', M.events.filter((e) => e.crime).length)}${door('way', '入口が分かる事件', way.known.reduce((a, b) => a + b, 0))}${door('tool', 'マルウェア・ソフト', M.tools)}${door('vul', '脆弱性', M.cves)}${door('unit', '組織に結び付いた集団', M.org.flatMap((o) => o[1]).flatMap(function f(u) { return [...u[2], ...u[3].flatMap(f)]; }).length)}${door('new', '新着の脆弱性', C.cves.length)}</nav><div class="cols"><div>`
-        + sec('最近の事件', M.events.filter((e) => e.how || e.result).slice(0, 5).map(card).join('') + to('events', '事件をすべて見る', 'btn')) + '</div><div>' + sec(`${SPANS[0].join('〜')}年と${SPANS.at(-1).join('〜')}年の変化`, trend(M.events), '3年ごとの、公表された事件の数')
-        + sec('よく狙われる国', bars(tally(M.events, (e) => e.to).slice(0, 6), (k) => `to=${k}`)) + sec('詳しく読める事件', M.events.filter((e) => e.deep?.steps).slice(0, 8).map((e) => row(e)).join('')) + '</div></div>' };
+    all: () => ({ title: '', html: `<h1 class="sr" tabindex="-1">Cyber-Watch</h1>${opsBox()}` }),
+    menu() {
+      const jp = M.events.filter((e) => e.jp).length, lands = tally(M.events, (e) => e.to).length, known = entries(M.events).known.reduce((a, b) => a + b, 0), under = (u) => [...u[2], ...u[3].flatMap(under)], door = (k, t, d) => to(k, `<b>${t}</b><small>${d}</small>`);
+      return { title: '一覧', html: head('一覧') + `<nav class="doors" aria-label="入口">${door('events', '事件', `${num(M.events.length)}件`)}${door('groups', '集団', `${M.groups.length}集団`)}${door('jp', '日本が標的', `${jp}件`)}${door('ransom', '身代金型の被害', `日本の${M.events.filter((e) => e.crime).length}件`)}${door('targets', '標的の国と分野', `${lands}の国と地域`)}${door('way', '入口', `${num(known)}件を分類`)}${door('unit', '背後の組織', `${M.org.flatMap((o) => o[1]).flatMap(under).length}集団のつながり`)}${door('tool', 'マルウェア・ソフト', `${num(M.tools)}種類`)}${door('vul', '脆弱性', `${num(M.cves)}件`)}${door('new', '新着', '直近30日')}</nav>`
+        + sec('詳しく読める事件', M.events.filter((e) => e.deep?.steps).map((e) => row(e)).join('')) };
     },
     events: () => events(),
     groups() {
@@ -74,10 +82,10 @@ const FROM = Math.min(NOW, ...M.events.map((e) => +e.date.slice(0, 4) || NOW));
         const L = groupList(M.groups.filter((g) => (LANDS[g.cc] ? g.cc : g.cc ? 'other' : 'none') === k)); return sec(LANDS[k] ? to(k, `${label[k]}とされる集団`) : label[k], cut(L, 6, groupRow), `${n}集団`);
       }).join('') };
     },
-    targets: () => ({ title: '標的', html: head('標的', '国と分野ごとの事件の数です。') + '<div class="cols"><div>' + sec('国', cutBars(tally(M.events, (e) => e.to), 'to')) + '</div><div>' + sec('分野', cutBars(tally(M.events, (e) => e.at), 'at')) + '</div></div>' }),
+    targets: () => ({ title: '標的', html: head('標的', '国と分野ごとの事件の数です。') + sec(`${SPANS[0].join('〜')}年と${SPANS.at(-1).join('〜')}年の変化`, trend(M.events), '3年ごとの、公表された事件の数') + '<div class="cols"><div>' + sec('国', cutBars(tally(M.events, (e) => e.to), 'to')) + '</div><div>' + sec('分野', cutBars(tally(M.events, (e) => e.at), 'at')) + '</div></div>' }),
     jp() {
       const L = M.events.filter((e) => e.jp), crime = L.filter((e) => e.crime), named = L.filter((e) => e.victim && !e.crime), rest = L.filter((e) => !e.victim);
-      return { title: '日本が標的', html: head('日本が標的', `事件${L.length}件。狙われただけで、侵入が確かめられていないものも入っています。`) + flowBox({ by: 'at', to: '日本' }, '日本のどこが狙われたか') + sec('被害先の名前が分かる事件', cut(named, 12, card), `${named.length}件`)
+      return { title: '日本が標的', html: head('日本が標的', `事件${L.length}件。狙われただけで、侵入が確かめられていないものも入っています。`) + byYear(L, 'JP') + sec('被害先の名前が分かる事件', cut(named, 12, card), `${named.length}件`)
         + sec('身代金型の被害', crime.length ? crime.slice(0, 6).map((e) => row(e)).join('') + to('ransom', `${crime.length}件をすべて見る`, 'btn') : '', `${crime.length}件`)
         + sec('誰が狙ったか', bars(tally(L, sides).map(([k, n]) => [k, n, SIDE(k)]), (k) => listUrl({ from: k, to: '日本' }))) + sec('狙われた分野', bars(tally(L, (e) => e.at).slice(0, 8), (k) => listUrl({ to: '日本', at: k })))
         + sec('ほかの事件', cut(rest, 10, (e) => row(e)), `${rest.length}件`) + sec('日本を狙った集団', tags(groupList(M.groups.filter((g) => g.jp)))) };
@@ -172,9 +180,9 @@ const FROM = Math.min(NOW, ...M.events.map((e) => +e.date.slice(0, 4) || NOW));
       + sec(n.t === 'c' ? '突いた集団' : '使った集団', groupList(L).map(groupRow).join(''), `${L.length}集団。${by.map(([k, v]) => `${esc(k)} ${v}`).join('、')}`) + (n.t === 'c' ? src([out(`https://nvd.nist.gov/vuln/detail/${encodeURIComponent(n.name)}`, 'NVD（英語）')]) : '') };
   }
 
-  const about = () => `<p>集団とマルウェアのつながりは MITRE ATT&CK、2024年までの事件は EuRepoC、2025年以降の事件と詳しい説明は各国当局、企業の発表、報道から作っています。国の名前は、どこかの政府か調査会社がそう名指ししている、という意味です。事件の数は、公表されて記録に載ったものを数えています。</p>`
+  const about = () => `<p>集団とマルウェアのつながりは MITRE ATT&CK、2024年までの事件は EuRepoC、2025年以降の事件と詳しい説明は各国当局、企業の発表、報道から作っています。国の名前は、どこかの政府か調査会社がそう名指ししている、という意味です。事件の数は、公表されて記録に載ったものを数えています。地図の陸地は Natural Earth のデータ（パブリックドメイン）を、world-atlas（ISC ライセンス）から切り出しました。</p>`
     + I.sources.map((s) => `<p>${s.url ? out(s.url, s.name) : esc(s.name)}：${esc(word(s.use).replaceAll('弱点', '脆弱性'))}${s.terms ? `。${esc(s.terms)}` : ''}</p>`).join('') + `<p>最後に確かめた日：脆弱性 ${jd(I.checked.kev || I.updated)}、集団 ${jd(I.checked.attack || I.updated)}（ATT&CK ${esc(I.attack_version)}）</p>`;
 
   const show = (r) => (r.node ? (N[r.node].t === 'g' ? group(N[r.node]) : item(N[r.node])) : r.event ? event(M.event[r.event]) : r.to ? target('to', r.to) : r.at ? target('at', r.at) : r.f ? events(r.f) : LANDS[r.view] ? land_(r.view) : VIEW[r.view]());
-  return { show, about, flow: flowParts, nav: Object.entries(VIEWS) };
+  return { show, about, ops, nav: Object.entries(VIEWS) };
 }
