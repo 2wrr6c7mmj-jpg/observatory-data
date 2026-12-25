@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { LANDS, VIEWS, bundle, deed, field, listUrl, maker, model, next, parts, pick, route, safeUrl, search, shifts, slug, ties, word } from '../../cybersite/js/model.mjs';
+import { LANDS, VIEWS, bundle, deed, entries, field, listUrl, maker, model, next, parts, pick, route, safeUrl, search, shifts, slug, ties, word } from '../../cybersite/js/model.mjs';
 import { views } from '../../cybersite/js/views.mjs';
 
 const at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
@@ -95,4 +95,13 @@ test('道具の解説へのリンクと、裏方の言葉、前の言い方を�
   const text = [at('cybersite/index.html').replace(/<head>[\s\S]*<\/head>/, ''), ...all(S, M).map(([, v]) => v.html), S.about().replace(/The MITRE[\s\S]*?<\/p>/, '')].join('\n').replace(/<[^>]*>/g, '');
   for (const w of ['GitHub', 'リポジトリ', 'KEV', '試作', 'とは限', '道具', '弱点', '星図']) { const i = text.indexOf(w); assert.ok(i < 0, `${w}：${text.slice(Math.max(0, i - 30), i + 30)}`); }
   assert.equal(slug('admin@338'), 'admin-338');
+});
+
+test('身代金型の被害は別に数える：変化と入口の割合に混ぜず、名乗った集団の名前で探せる', () => {
+  const T = tales(), n = shifts(model(small(), T).events), way = entries(model(small(), T).events);
+  const extra = Array.from({ length: 30 }, (_, i) => [`r${i}`, '2023-05', '日本', '製造', '身代金型の攻撃', 'https://a.example/', '某社', [], '某社', '工場が止まった', '', '止まった。', 99, '', 'hole', { a: '甲団', c: '盗んだと主張した。', f: '認めていない。' }]);
+  const M = model(small(), { ...T, e: [...T.e, ...extra] }), S = views(small(), C, I, M);
+  assert.deepEqual(shifts(M.events), n); assert.deepEqual(entries(M.events), way);
+  assert.equal(pick(M, { from: 'crime' }).length, 30); assert.equal(pick(M, { q: '甲団' }).length, 30);
+  const h = S.show({ event: 'r0' }).html; assert.ok(h.includes('犯人側の主張') && h.includes('認めていない'));
 });

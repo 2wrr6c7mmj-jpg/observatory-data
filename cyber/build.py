@@ -24,6 +24,11 @@ OUT = Path(__file__).resolve().parent.parent / "docs" / "data" / "cyber"
 UNSORTED = "未分類"
 PENDING = "準備中"
 AIMS = "諜金壊監宣準"
+RANSOM = "身代金型の攻撃"
+# 入口。左が事件の表（entries.json）の印、右が ransom.json の書き方
+WAYS = {"mail": "メール", "hole": "境目の機器", "supply": "取引先経由", "login": "盗まれたログイン情報", "trap": "", "other": "その他"}
+ENTRIES = {v: k for k, v in WAYS.items() if v} | {"不明": ""}
+RANSOM_KEYS = {"key", "date", "victim", "target", "title", "how", "entry", "result", "actor", "claim", "confirmed", "paid", "after", "gaps", "sources", "url", "by", "added"}
 WINDOW = 30
 COUNTRY = {"CN": "中国", "RU": "ロシア", "IR": "イラン", "KP": "北朝鮮", "KR": "韓国", "PS": "パレスチナ", "IN": "インド",
            "PK": "パキスタン", "VN": "ベトナム", "LB": "レバノン", "RO": "ルーマニア", "BY": "ベラルーシ", "BR": "ブラジル",
@@ -177,14 +182,19 @@ def assemble(src, layout, day):
     changes = {"since": since, "until": day,
                "groups": sorted([layout[i][2], groups[i]["name"]] for i in groups if new(layout[i][2])),
                "cves": [r for r in src["kev"]["rows"] if new(r[3])],
-               "events": sorted([r["added"], groups[r["group"]]["name"], r["date"], r["country"], r["target"], r["kind"],
-                                 r["url"], r["by"], event_id(*(r[k] for k in ("date", "country", "target", "kind", "url")))] for r in src["recent"]["events"] if new(r.get("added")))}
+               "events": sorted([[r["added"], groups[r["group"]]["name"], r["date"], r["country"], r["target"], r["kind"],
+                                 r["url"], r["by"], event_id(*(r[k] for k in ("date", "country", "target", "kind", "url")))] for r in src["recent"]["events"] if new(r.get("added"))]
+                                + [[r["added"], "", r["date"], "日本", r["target"], RANSOM, r["url"], r["by"], ransom_id(r)] for r in src["ransom"]["events"] if new(r["added"])])}
     return graph, changes
 
 
 def event_id(date, country, target, kind, url):
     """事件の頁の住所。元の行の 5 つの欄から決まるので、行を直さない限り変わらない。"""
     return hashlib.sha1("|".join((date, country, target, kind, url)).encode()).hexdigest()[:8]
+
+
+def ransom_id(r):
+    return event_id(r["date"], "日本", r["key"], RANSOM, "")
 
 
 def _event_ids(src):
@@ -195,7 +205,8 @@ def _event_ids(src):
 def stories(src):
     """事件の一覧と詳しい頁。同じ事件に複数の集団が載っていれば 1 件にまとめる。
 
-    1 件は [住所, 時期, 国, 標的, 種類, 出典, 誰の公表・評価か, 集団, 被害先, 見出し, 手口, 被害, 影響, 補足]。
+    1 件は [住所, 時期, 国, 標的, 種類, 出典, 誰の公表・評価か, 集団, 被害先, 見出し, 手口, 被害, 影響, 補足, 入口]。
+    身代金型の被害（ransom.json）は集団が空で、最後に { a: 名乗った集団, c: 犯人側の主張, f: 被害側が認めたこと, p: 身代金 } が付く。
     """
     ids = {**src["attack"]["groups"], **src["extra"]["groups"]}
     told = {(d["date"], d["url"]): d for d in src["japan"]["details"]}
@@ -206,7 +217,7 @@ def stories(src):
         if i not in out:
             t, d = text.get(i, {}), told.get((date, url), {}) if "日本" in country else {}
             out[i] = [i, date, country, target, kind, d.get("link", url), d.get("by", by), [],
-                      victim or d.get("victim", "") or t.get("names", ""), t.get("title", ""), t.get("how", ""), t.get("result", ""), impact, note]
+                      victim or d.get("victim", "") or t.get("names", ""), t.get("title", ""), t.get("how", ""), t.get("result", ""), impact, note, src["entries"].get(i, "")]
         name = ids[gid]["name"]
         if name not in out[i][7]:
             out[i][7].append(name)
@@ -221,17 +232,24 @@ def stories(src):
         if d["group"] not in by_name:
             continue
         i = d.get("event") or "d-" + d["key"]
-        base = out.get(i) or [i, d["date"], d["country"], d["target"], d["kind"], d["sources"][0][1], d["sources"][0][0], [d["group"]], "", "", "", "", 99, ""]
+        base = out.get(i) or [i, d["date"], d["country"], d["target"], d["kind"], d["sources"][0][1], d["sources"][0][0], [d["group"]], "", "", "", "", 99, "", src["entries"].get(i, "")]
         base[1:5] = d["date"], d["country"], d["target"], d["kind"]   # 番号は元の行から決めてあるので、住所は変わらない
         base[8:12] = d["victim"], d["title"], d["how"], d["result"]
         out[i] = base
         pages[i] = {k: d[k] for k in ("nums", "steps", "after", "gaps", "basis", "sources") if d.get(k)}
-    return {"e": sorted(out.values(), key=lambda e: (e[1], e[0]), reverse=True), "d": pages,
+    for r in src["ransom"]["events"]:
+        i = ransom_id(r)
+        crime = {k: r[n] for k, n in (("a", "actor"), ("c", "claim"), ("f", "confirmed"), ("p", "paid")) if r[n]}
+        out[i] = [i, r["date"], "日本", r["target"], RANSOM, r["url"], r["by"], [], r["victim"], r["title"], r["how"], r["result"], 99, "", ENTRIES[r["entry"]], crime]
+        pages[i] = {k: r[k] for k in ("after", "gaps", "sources") if r[k]}
+    def org(o):
+        return [o["name"], o["note"], [[ids[g]["name"], by, url] for g, by, url in o["groups"]], [org(u) for u in o["units"]]]
+    return {"r": src["ransom"]["stats"], "o": [[t["country"], [org(o) for o in t["orgs"]]] for t in src["org"]["tree"]], "e": sorted(out.values(), key=lambda e: (e[1], e[0]), reverse=True), "d": pages,
             "g": {g["name"]: {k: v for k, v in g.items() if k != "name"} for g in deep["groups"] if g["name"] in by_name}}
 
 
 def load_all(source=SOURCE):
-    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra", "units", "japan", "stories", "deep")
+    names = ("attack", "country", "kev", "profiles", "campaigns", "tool_types", "events", "recent", "extra", "units", "japan", "stories", "deep", "ransom", "entries", "org")
     return {n: load(n + ".json", source=source) for n in names}
 
 
@@ -251,6 +269,12 @@ def drop_retired(src):
     src["recent"] = {**rec, **{k: [r for r in rec[k] if group(r.get("group"))] for k in ("events", "official")}}
     src["events"] = {g: v for g, v in src["events"].items() if group(g)}
     left = _event_ids(src)
+    if lost:
+        src["entries"] = {i: k for i, k in src["entries"].items() if i in left or i.startswith("d-")}
+
+    def prune(o):
+        return {**o, "groups": [g for g in o["groups"] if group(g[0])], "units": [prune(u) for u in o["units"]]}
+    src["org"] = {**src["org"], "tree": [{**t, "orgs": [prune(o) for o in t["orgs"]]} for t in src["org"]["tree"]]}
     src["deep"] = {**src["deep"], "events": [d for d in src["deep"]["events"] if not lost or not d.get("event") or d["event"] in left]}
     src["units"] = {**src["units"], "units": [{**u, "groups": [g for g in u["groups"] if group(g)]} for u in src["units"]["units"]]}
     src["extra"] = {**ex, "basis": {g: v for g, v in ex.get("basis", {}).items() if group(g)}, "groups": {g: trim(v) for g, v in ex["groups"].items()},
@@ -316,6 +340,36 @@ def check(src):
     for d in [*src["deep"]["events"], *src["deep"]["groups"]]:
         if len(d.get("sources", [])) < 2 or not all(s[0] and https(s[1]) for s in d["sources"]):
             bad.append(f"deep {d.get('key') or d.get('name')}：出典が足りない")
+    keys = [r.get("key") for r in src["ransom"]["events"]]
+    if len(set(keys)) != len(keys):
+        bad.append("ransom：key が重なっている")
+    for r in src["ransom"]["events"]:
+        w = f"ransom {r.get('key')}："
+        if set(r) != RANSOM_KEYS:
+            bad.append(w + "欄が違う")
+            continue
+        if not all(r[k] for k in ("key", "victim", "target", "title", "result", "by")) or not re.fullmatch(r"20\d\d-\d\d", r["date"]) or not re.fullmatch(r"20\d\d-\d\d-\d\d", r["added"]):
+            bad.append(w + "欄が足りない")
+        if r["entry"] not in ENTRIES:
+            bad.append(w + "入口の呼び方が違う")
+        if len(r["sources"]) < 2 or not all(s[0] and https(s[1]) for s in r["sources"]) or not https(r["url"]):
+            bad.append(w + "出典が足りない")
+        if len(r["title"]) > 35 or (r["actor"] and r["actor"] in r["title"]):
+            bad.append(w + "見出しが長いか、名乗った集団の名前が入っている")
+        if r["claim"] and not r["confirmed"]:
+            bad.append(w + "犯人側の主張に、被害側が認めたことが付いていない")
+    pages = seen | {"d-" + d["key"] for d in src["deep"]["events"]}
+    bad += [f"entries {i}：事件が無いか、入口の印が違う" for i, k in src["entries"].items() if k not in WAYS or not (i in pages or i.startswith("d-"))]
+
+    def orgs(o, where):
+        for g, by, url in o["groups"]:
+            if g not in ids or not by or not https(url):
+                bad.append(f"org {where} {o['name']} {g}：集団か、誰の評価か、出典が無い")
+        for u in o["units"]:
+            orgs(u, where)
+    for t in src["org"]["tree"]:
+        for o in t["orgs"]:
+            orgs(o, t["country"])
     known = {**src["attack"]["tools"], **src["extra"]["tools"]}
     for gid, g in [*src["extra"]["groups"].items(), *src["extra"]["links"].items()]:
         bad += [f"extra {gid}：道具 {t} が無い" for t in g.get("tools", []) if t not in known]
