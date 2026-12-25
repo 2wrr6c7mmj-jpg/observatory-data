@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T16:53:18Z",
+ "generated_utc": "2026-12-25T17:57:28Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -458,6 +458,134 @@
      "text": "P6508/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2652N13212E064\r\nA)RJJJ B)2612270043 C)2612270117\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 27 2026.\r\n\r\nAREA1:\r\n2716N13107E - 2748N13139E - 2649N13252E - 2616N13219E - 2716N13107E\r\n\r\nAREA2:\r\n2656N13133E - 2728N13205E - 2629N13317E - 2557N13245E - 2656N13133E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
+    }
+   ]
+  },
+  {
+   "id": "notice:2026-12-28T02:39Z:unknown:A6718/26",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-28T02:39:00Z",
+   "window_end_utc": "2026-12-28T03:56:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "vehicle_candidates": [],
+   "estimated_window": {
+    "start_utc": "2026-12-28T02:39:00Z",
+    "end_utc": "2026-12-28T03:56:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6718/26",
+     "id": "A6718/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZWUQ）",
+     "country": "CN",
+     "start_utc": "2026-12-28T02:39:00Z",
+     "end_utc": "2026-12-28T03:56:00Z",
+     "slot_start_utc": "2026-12-28T02:39:00Z",
+     "slot_end_utc": "2026-12-28T03:56:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        39.2192,
+        89.0406
+       ],
+       [
+        39.2844,
+        88.56
+       ],
+       [
+        39.0728,
+        88.5033
+       ],
+       [
+        38.9908,
+        88.9781
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6718/26 NOTAMN\r\nQ)ZWUQ/QRDCA/IV/BO/W/000/999/3909N08846E013\r\nA)ZWUQ B)2612280239 C)2612280356 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY: \r\nN391309E0890226-N391704E0883336-N390422E0883012-N385927E0885841,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZWUQ"
+    }
+   ]
+  },
+  {
+   "id": "notice:2026-12-28T07:14Z:unknown:A6719/26",
+   "basis": "notices",
+   "name": null,
+   "rocket": null,
+   "rocket_ja": null,
+   "provider": null,
+   "status": null,
+   "net_utc": null,
+   "window_start_utc": "2026-12-28T07:14:00Z",
+   "window_end_utc": "2026-12-28T08:31:00Z",
+   "orbit": null,
+   "mission_type": null,
+   "url": null,
+   "slug": null,
+   "site": null,
+   "vehicle_candidates": [],
+   "estimated_window": {
+    "start_utc": "2026-12-28T07:14:00Z",
+    "end_utc": "2026-12-28T08:31:00Z"
+   },
+   "notice_state": "matched",
+   "notices": [
+    {
+     "key": "aviation:A6719/26",
+     "id": "A6719/26",
+     "dataset": "aviation",
+     "kind": "closure",
+     "kind_ja": "飛行制限区域",
+     "issuer": "中国（航空当局 ZWUQ）",
+     "country": "CN",
+     "start_utc": "2026-12-28T07:14:00Z",
+     "end_utc": "2026-12-28T08:31:00Z",
+     "slot_start_utc": "2026-12-28T07:14:00Z",
+     "slot_end_utc": "2026-12-28T08:31:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "polygons": [
+      [
+       [
+        39.2192,
+        89.0406
+       ],
+       [
+        39.2844,
+        88.56
+       ],
+       [
+        39.0728,
+        88.5033
+       ],
+       [
+        38.9908,
+        88.9781
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "A6719/26 NOTAMN\r\nQ)ZWUQ/QRDCA/IV/BO/W/000/999/3909N08846E013\r\nA)ZWUQ B)2612280714 C)2612280831 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY: \r\nN391309E0890226-N391704E0883336-N390422E0883012-N385927E0885841,\r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
+     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
+     "location": "ZWUQ"
     }
    ]
   },
