@@ -102,6 +102,7 @@ test('身代金型の被害は別に数える：変化と入口の割合に混�
   const extra = Array.from({ length: 30 }, (_, i) => [`r${i}`, '2023-05', '日本', '製造', '身代金型の攻撃', 'https://a.example/', '某社', [], '某社', '工場が止まった', '', '止まった。', 99, '', 'hole', { a: '甲団', c: '盗んだと主張した。', f: '認めていない。' }]);
   const M = model(small(), { ...T, e: [...T.e, ...extra] }), S = views(small(), C, I, M);
   assert.deepEqual(shifts(M.events), n); assert.deepEqual(entries(M.events), way);
+  assert.ok(S.show({ view: 'way' }).html.includes(`入口が分かる事件${way.known.reduce((x, y) => x + y, 0)}件`));
   assert.equal(pick(M, { from: 'crime' }).length, 30); assert.equal(pick(M, { q: '甲団' }).length, 30);
   const h = S.show({ event: 'r0' }).html; assert.ok(h.includes('犯人側の主張') && h.includes('認めていない'));
 });

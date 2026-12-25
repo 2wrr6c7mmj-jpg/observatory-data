@@ -243,7 +243,7 @@ def stories(src):
         out[i] = [i, r["date"], "日本", r["target"], RANSOM, r["url"], r["by"], [], r["victim"], r["title"], r["how"], r["result"], 99, "", ENTRIES[r["entry"]], crime]
         pages[i] = {k: r[k] for k in ("after", "gaps", "sources") if r[k]}
     def org(o):
-        return [o["name"], o["note"], [[ids[g]["name"], by, url] for g, by, url in o["groups"]], [org(u) for u in o["units"]]]
+        return [o["name"], o["note"], [[ids[g]["name"], *rest] for g, *rest in o["groups"]], [org(u) for u in o["units"]]]
     return {"r": src["ransom"]["stats"], "o": [[t["country"], [org(o) for o in t["orgs"]]] for t in src["org"]["tree"]], "e": sorted(out.values(), key=lambda e: (e[1], e[0]), reverse=True), "d": pages,
             "g": {g["name"]: {k: v for k, v in g.items() if k != "name"} for g in deep["groups"] if g["name"] in by_name}}
 
@@ -362,8 +362,8 @@ def check(src):
     bad += [f"entries {i}：事件が無いか、入口の印が違う" for i, k in src["entries"].items() if k not in WAYS or not (i in pages or i.startswith("d-"))]
 
     def orgs(o, where):
-        for g, by, url in o["groups"]:
-            if g not in ids or not by or not https(url):
+        for g, by, *urls in o["groups"]:
+            if g not in ids or not by or not urls or not all(https(u) for u in urls):
                 bad.append(f"org {where} {o['name']} {g}：集団か、誰の評価か、出典が無い")
         for u in o["units"]:
             orgs(u, where)

@@ -68,14 +68,14 @@ export function views(D, C, I, M) {
       return { title: '身代金型の攻撃', html: head('身代金型の攻撃', 'データを使えなくしたり盗んだりして、金を要求する攻撃です。ここには日本で起きた主な被害を載せています。')
         + sec('警察に届いた被害の件数', R ? `<div class="mon n" style="grid-template-columns:repeat(${R.half.length},minmax(0,1fr))">${R.half.map(([h, n]) => `<div>${n}<s style="height:${n / top * 70}%"></s><em>${h.endsWith('上') ? h.slice(2, 4) : '&nbsp;'}</em></div>`).join('')}</div>${by}` : '', '半年ごと。下の数字は年（21は2021年）で、その上が1〜6月、右どなりが7〜12月')
         + (R ? '<div class="cols"><div>' + sec('どこから入られたか', share(R.entry), R.entry_note) + '</div><div>' + sec('被害を受けた組織', share(R.size), R.size_note) + '</div></div><div class="cols"><div>' + sec('元に戻るまでの期間', share(R.time), R.time_note) + '</div><div>' + sec('かかった費用', share(R.cost), R.cost_note) + '</div></div>' : '')
-        + sec('主な被害', cut(L, 8, card), `${L.length}件`)
+        + sec('主な被害', cut(L, 8, card), `${L.length}件。会社が身代金型と公表していない、HOYA、日本交通、ニチレイを含みます`)
         + '<div class="cols"><div>' + sec('被害を受けた分野', bars(tally(L, (e) => e.at).slice(0, 8), (k) => listUrl({ from: 'crime', at: k }))) + '</div><div>' + sec('名前の挙がった犯罪集団', share(tally(L, (e) => e.crime.a)), 'この一覧の事件の数') + '</div></div>' };
     },
     way() {
       const { rows, known, all } = entries(M.events), span = SPANS.map((s) => s.join('–')), pct = (n, i) => Math.round(n / Math.max(1, known[i]) * 100);
-      return { title: '入口', html: head('どこから入られたか', `${span[2]}年に最も多いのは「${rows.length ? WAYS[rows[0][0]][0] : ''}」で、${rows.length ? pct(rows[0][1][2], 2) : 0}%です。入口が分かる事件${num(M.events.filter((e) => e.way).length)}件を分けました。割合は、入口が分かる事件の中での割合です。`)
+      return { title: '入口', html: head('どこから入られたか', `${span[2]}年に最も多いのは「${rows.length ? WAYS[rows[0][0]][0] : ''}」で、${rows.length ? pct(rows[0][1][2], 2) : 0}%です。${SPANS[0][0]}〜${SPANS.at(-1)[1]}年の、入口が分かる事件${num(known.reduce((a, b) => a + b, 0))}件を分けました。`)
         + rows.filter(([k]) => k !== 'other').map(([k, n]) => `<section class="way"><h2>${to(listUrl({ way: k }), WAYS[k][0])}</h2><p>${WAYS[k][1]}</p><div class="shift">${n.map((v, i) => `<div><span class="n">${span[i]}</span><u style="width:${pct(v, i) * .6}%"${i === 2 ? ' class="hot"' : ''}></u><b class="n">${pct(v, i)}%</b><small>${v}件</small></div>`).join('')}</div><p class="sub">防ぐには：${WAYS[k][2]}</p></section>`).join('')
-        + sec('数えた事件', `<p>${span.map((s, i) => `${s}年は${num(all[i])}件のうち${num(known[i])}件`).join('、')}で入口が分かっています。手口が複数ある事件は、最初に使われたものに入れています。日本の身代金型の被害はここに含めず、${to('ransom', '身代金型')}の画面で数えています。</p>`) };
+        + sec('数えた事件', `<p>${span.map((s, i) => `${s}年は${num(all[i])}件のうち${num(known[i])}件`).join('、')}で入口が分かっています。手口が複数ある事件は、最初に使われたものに入れています。日本の身代金型の被害はここに含めず、${to('ransom', '身代金型')}の画面で数えています。見出しを押すと、ほかの年と身代金型も含めた一覧が開きます。</p>`) };
     },
     tool: () => ({ title: 'マルウェア・ソフト', html: head('マルウェア・ソフト', '数字は使った集団の数です。') + '<div class="cols"><div>' + ['マルウェア', '悪用されたソフト'].map((t, i) => { const L = Object.values(N).filter((n) => n.t === 's' && n.virus === !i).sort((a, b) => near[b.id].length - near[a.id].length || a.name.localeCompare(b.name)); return sec(t, cut(L, 20, (n) => thing(n.id, near[n.id].length)), `${num(L.length)}種類`); }).join('</div><div>') + '</div></div>' }),
     vul: () => { const L = Object.values(N).filter((n) => n.t === 'c').sort((a, b) => near[b.id].length - near[a.id].length || b.name.localeCompare(a.name)); return { title: '脆弱性', html: head('脆弱性', '攻撃に使われた、ソフトや機器の弱い所です。数字は突いた集団の数です。') + cut(L, 20, (n) => thing(n.id, near[n.id].length)) }; },
@@ -89,10 +89,10 @@ export function views(D, C, I, M) {
     },
     unit() {
       const L = D.n || [], one = ([, n, kind, role, by, s, groups, claims]) => `<div class="unit"><h3>${esc(n)}<small>${esc(kind)}</small></h3><p>${esc(role)}。</p><p class="sub">${esc(by)} ${s.map((x) => out(x[1], x[0])).join(' ')}</p>${groups.length ? tags(groups.map((g) => M.byName[g]).filter(Boolean)) : ''}${claims.map((c) => `<p class="sub">${ym(c[0])}：${esc(c[1])}（${esc(c[2])}） ${out(c[3], '出典')}</p>`).join('')}</div>`;
-      const leaf = ([g, by, url]) => (M.byName[g] ? `<li class="leaf">${to(M.byName[g].path, `${dot(M.byName[g])}${esc(g)}`)}<small>${esc(by)} ${out(url, '出典')}</small></li>` : '');
+      const leaf = ([g, by, url, more]) => (M.byName[g] ? `<li class="leaf">${to(M.byName[g].path, `${dot(M.byName[g])}${esc(g)}`)}<small>${esc(by)} ${out(url, '出典')} ${out(more, '出典2')}</small></li>` : '');
       const org = ([n, note, groups, units]) => `<li><b>${esc(n)}</b>${note ? `<small>${esc(note)}</small>` : ''}${groups.length + units.length ? `<ul>${groups.map(leaf).join('')}${units.map(org).join('')}</ul>` : ''}</li>`;
       const names = (o) => [...o[2].map((g) => g[0]), ...o[3].flatMap(names)];
-      const chart = M.org.map(([c, os]) => { const has = new Set(os.flatMap(names)), rest = M.groups.filter((g) => g.cc === c && !has.has(g.name)).length; return sec(`${esc(COUNTRY[c])}`, `<ul class="org" style="--c:var(--${LANDS[c] ? c : 'o'})">${os.map(org).join('')}</ul>${rest && LANDS[c] ? to(c, `組織まで分かっていない集団 ${rest}`, 'btn') : ''}`); }).join('');
+      const chart = M.org.map(([c, os]) => { const has = new Set(os.flatMap(names)), rest = M.groups.filter((g) => g.cc === c && !has.has(g.name)).length; return sec(`${esc(COUNTRY[c])}`, `<ul class="org" style="--c:var(--${LANDS[c] ? c : 'o'})">${os.map(org).join('')}</ul>${rest && LANDS[c] ? to(c, `この図に載せていない集団 ${rest}`, 'btn') : ''}`); }).join('');
       return { title: '背後の組織', html: head('背後の組織', '攻撃集団が、どの国のどの組織の下にいるとみられているか。集団ごとに、誰の評価かを添えています。') + chart + '<div class="top"><h1>部隊と機関の説明</h1><p>国の組織として知られる部隊と機関です。その国の公表か、ほかの国の評価かを書いています。</p></div>' + [...new Set(L.map((u) => u[0]))].map((c) => sec(esc(COUNTRY[c] || c), L.filter((u) => u[0] === c).map(one).join(''))).join('') };
     },
   };
