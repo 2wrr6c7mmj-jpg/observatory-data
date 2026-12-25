@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-24T23:49:12Z",
+ "generated_utc": "2026-12-25T00:06:28Z",
  "state": "warn",
  "summary": {
-  "ok": 26,
-  "warn": 2,
+  "ok": 27,
+  "warn": 1,
   "alert": 0,
   "halt": 1,
   "info": 1,
@@ -79,21 +79,21 @@
    "kind": "daily",
    "workflow": "sat-ships.yml",
    "heartbeat_utc": "2026-12-24T12:49:50Z",
-   "heartbeat_age_h": 11.0,
+   "heartbeat_age_h": 11.3,
    "data_date": "2026-12-23",
    "data_date_tz": "UTC",
-   "data_age_days": 1,
+   "data_age_days": 2,
    "state": "warn",
    "reasons": [
     {
      "level": "warn",
      "code": "scene_old",
-     "text": "SLP：最新の撮影 2026-12-13 から 11 日（撮影の抜け）"
+     "text": "SLP：最新の撮影 2026-12-13 から 12 日（撮影の抜け）"
     },
     {
      "level": "warn",
      "code": "scene_old",
-     "text": "WHI：最新の撮影 2026-12-15 から 9 日（撮影の抜け）"
+     "text": "WHI：最新の撮影 2026-12-15 から 10 日（撮影の抜け）"
     }
    ],
    "values": {
@@ -109,7 +109,7 @@
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
    "heartbeat_utc": "2026-12-24T10:58:10Z",
-   "heartbeat_age_h": 12.9,
+   "heartbeat_age_h": 13.1,
    "data_date": "2026-12-23",
    "data_date_tz": "JST",
    "data_age_days": 2,
@@ -132,7 +132,7 @@
    "kind": "daily",
    "workflow": "pla-tracker.yml",
    "heartbeat_utc": "2026-12-24T14:20:26Z",
-   "heartbeat_age_h": 9.5,
+   "heartbeat_age_h": 9.8,
    "data_date": "2026-12-24",
    "data_date_tz": "TWT",
    "data_age_days": 1,
@@ -176,7 +176,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-24T07:37:17Z",
-   "heartbeat_age_h": 16.2,
+   "heartbeat_age_h": 16.5,
    "data_date": "2026-12-23",
    "data_date_tz": "JST",
    "data_age_days": 2,
@@ -194,10 +194,10 @@
    "kind": "daily",
    "workflow": "notam-military.yml",
    "heartbeat_utc": "2026-12-24T23:48:03Z",
-   "heartbeat_age_h": 0.0,
+   "heartbeat_age_h": 0.3,
    "data_date": "2026-12-24",
    "data_date_tz": "UTC",
-   "data_age_days": 0,
+   "data_age_days": 1,
    "state": "ok",
    "reasons": [],
    "values": {
@@ -211,19 +211,13 @@
    "name": "分析の試作（proto）",
    "kind": "derived",
    "workflow": "proto.yml",
-   "heartbeat_utc": "2026-12-24T23:33:04Z",
+   "heartbeat_utc": "2026-12-24T23:48:08Z",
    "heartbeat_age_h": 0.3,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
-   "state": "warn",
-   "reasons": [
-    {
-     "level": "warn",
-     "code": "older_than_input",
-     "text": "最後の成功 2026-12-24T23:33:04Z が入力の更新 2026-12-24T23:48:03Z より前"
-    }
-   ],
+   "state": "ok",
+   "reasons": [],
    "values": {
     "files": 10,
     "computed_utc_max": "2026-12-24T11:03:32Z",
@@ -251,8 +245,8 @@
    "name": "演習・訓練（ニュースと公式発表）",
    "kind": "derived",
    "workflow": "exercises.yml",
-   "heartbeat_utc": "2026-12-24T21:33:57Z",
-   "heartbeat_age_h": 2.3,
+   "heartbeat_utc": "2026-12-24T23:53:11Z",
+   "heartbeat_age_h": 0.2,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
@@ -271,7 +265,7 @@
    "kind": "daily",
    "workflow": "briefing-publish.yml",
    "heartbeat_utc": "2026-12-24T20:30:29Z",
-   "heartbeat_age_h": 3.3,
+   "heartbeat_age_h": 3.6,
    "data_date": "2026-12-25",
    "data_date_tz": "JST",
    "data_age_days": 0,
@@ -825,14 +819,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-24T23:31:30Z",
+   "last_success_started_utc": "2026-12-25T00:03:09Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 51686789698,
-    "started_utc": "2026-12-24T23:31:30Z",
+    "id": 51690803434,
+    "started_utc": "2026-12-25T00:03:09Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51686789698"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51690803434"
    },
    "consecutive_failures": 0
   },
@@ -847,14 +841,14 @@
    "sources": [],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-24T22:56:40Z",
+   "last_success_started_utc": "2026-12-24T23:56:58Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 51682157302,
-    "started_utc": "2026-12-24T22:56:40Z",
+    "id": 51690020234,
+    "started_utc": "2026-12-24T23:56:58Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51682157302"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51690020234"
    },
    "consecutive_failures": 0
   },
@@ -990,13 +984,13 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-24T23:33:04Z",
+   "last_success_started_utc": "2026-12-24T23:48:08Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
     "id": 51688924137,
     "started_utc": "2026-12-24T23:48:08Z",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51688924137"
    },
    "consecutive_failures": 0
@@ -1062,14 +1056,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-24T23:12:57Z",
+   "last_success_started_utc": "2026-12-24T23:53:31Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 51684347516,
-    "started_utc": "2026-12-24T23:12:57Z",
+    "id": 51689599112,
+    "started_utc": "2026-12-24T23:53:31Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51684347516"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51689599112"
    },
    "consecutive_failures": 0
   },
@@ -1205,13 +1199,13 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-23T23:57:31Z",
+   "last_success_started_utc": "2026-12-24T23:49:03Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
     "id": 51689037815,
     "started_utc": "2026-12-24T23:49:03Z",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/51689037815"
    },
    "consecutive_failures": 0
