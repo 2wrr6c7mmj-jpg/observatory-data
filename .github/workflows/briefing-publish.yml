@@ -1,6 +1,6 @@
 name: Briefing publish
 # 東アジア情勢観測「報道のまとめ」の公開。毎朝の定期タスク（Claude）が書いた台本を受け取り、確かめ → 音声（VOICEVOX コア）→
-# docs/data/briefing/ の latest.json と latest.mp3 を main に書く。台本の書き方と起動の手順は briefing/EDITOR.md。
+# docs/data/briefing/ の latest.json と latest.mp3 と、日ごとの写し days/（30 日分）を main に書く。台本の書き方と起動の手順は briefing/EDITOR.md。
 # モデルサーバーは使わない（数分で終わる）。読める出来事が足りないときは失敗で終わり、公開のファイルは書き換えない
 # （前日のまとめが残り、画面は作成から 36 時間で出さなくなる）。
 on:
@@ -93,6 +93,7 @@ jobs:
           dest=docs/data/briefing
           mkdir -p "$dest"
           cp -f "$RUNNER_TEMP/out/latest.json" "$RUNNER_TEMP/out/latest.mp3" "$RUNNER_TEMP/out/credits.txt" "$dest"/
+          python -m briefing.days "$dest"   # 日ごとの写し（30 日分）。共有のリンクが読む
           git add "$dest"
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           export GIT_AUTHOR_NAME="observatory-data bot" GIT_COMMITTER_NAME="observatory-data bot"
