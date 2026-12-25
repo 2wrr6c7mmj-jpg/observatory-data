@@ -493,6 +493,49 @@
    },
    "started_by": []
   },
+  "od/waves": {
+   "repo": "observatory-data",
+   "file": "waves.yml",
+   "name": "Collect wave forecast",
+   "concurrency": "waves",
+   "timeout_min": 15,
+   "starts": [
+    {
+     "schedule": "33 18 * * *"
+    },
+    {
+     "dispatch": true
+    }
+   ],
+   "reads": [
+    "https://noaa-gfs-bdp-pds.s3.amazonaws.com/"
+   ],
+   "writes": [
+    "docs/data/waves/"
+   ],
+   "code": [
+    "waves/**"
+   ],
+   "gate": [
+    "tests.test_waves"
+   ],
+   "note": "NOAA の波浪予報から東アジアを切り出す。1 日 1 回、12 UTC の予報が出そろった後。欠けがあれば書かない。",
+   "monitor": {
+    "health": {
+     "label": "波浪予報",
+     "event": [
+      "schedule",
+      "workflow_dispatch"
+     ],
+     "sources": [],
+     "heartbeat_h": {
+      "warn": 30,
+      "alert": 72
+     }
+    }
+   },
+   "started_by": []
+  },
   "od/pla-tracker": {
    "repo": "observatory-data",
    "file": "pla-tracker.yml",
@@ -2863,6 +2906,7 @@
    "od:docs/data/transits/events.json",
    "od:docs/data/sat/ship_counts.csv",
    "od:docs/data/health.json",
+   "od:docs/data/waves/forecast.json",
    "ow:/api/naval"
   ],
   "ow/区域": [
@@ -3177,6 +3221,19 @@
    "sources": [
     "jcg-senkaku"
    ]
+  },
+  {
+   "file": "waves.yml",
+   "label": "波浪予報",
+   "event": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "sources": [],
+   "heartbeat_h": {
+    "warn": 30,
+    "alert": 72
+   }
   },
   {
    "file": "pla-tracker.yml",

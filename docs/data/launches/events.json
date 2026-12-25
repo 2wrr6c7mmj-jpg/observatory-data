@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T07:09:08Z",
+ "generated_utc": "2026-12-25T13:07:27Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1714,7 +1714,7 @@
     "aviation:A6619/26",
     "aviation:A6620/26",
     "aviation:P6477/26",
-    "maritime:ZJ458/26"
+    "maritime:浙航警1169/2026"
    ],
    "method": "schedule",
    "site": "酒泉",
@@ -2364,7 +2364,7 @@
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
    "slug": "long-march-4b-unknown-payload",
    "event_index": 65
   },
@@ -2382,7 +2382,7 @@
    "country": "CHN",
    "lat": 36.631333,
    "lon": 121.198361,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/?format=json",
    "slug": "smart-dragon-3-geely-constellation-group-07",
    "event_index": 66
   },

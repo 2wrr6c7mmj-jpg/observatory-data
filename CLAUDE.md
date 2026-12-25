@@ -63,6 +63,10 @@
 - 画面の公開（`nk-site.yml`）は、`nk/tools/site_pack.mjs` が `js/`・`css/` を中身で決まる名前に写し、公開中の版のファイルを抱えて 2 段で出す（切り替えの途中で版が混ざると画面が止まるため）。段の間の待ちを外さない。`js-*`・`css-*` に長いキャッシュを付けない（無いパスは `index.html` が 200 で返る）。公開中の版が読めずに組み立てで止まったら、`nk-site.yml` を手動で起動し `skip_live` を入れて 1 段で出す。`nk/tools/site_pack.mjs` だけの変更では公開が動かないので、手動で起動する。戻す時は画面の PR だけを戻す（この仕組みごと戻すと、切り替えの間に画面が止まる）。
 - 失敗の読み方（check-run の注釈の題）：`nk-update blocked`＝robots.txt・ボット対策のページ（回り込まない）、`nk-update index`＝防衛省の一覧が読めない・作りが変わった（`nk/mod_collect.py` の見出しの形を見る）、`nk-update cns`＝nk-missile-tests が壊れている・欄が変わった・行か値が 8 割未満に減った（防衛省の分は公開済み）、`nk-update unread`＝一覧に見出しの形が読めない発表がある（公開済み。同じく `nk/mod_collect.py`）、`nk-update signs`＝出来事の表の形が悪い（公開済み。`signs2.json` だけ前のまま）。どれも今の写しは変わらない。
 
+## 波浪予報（`waves/`）
+- `waves.yml`（1 日 1 回、03:33 JST）が NOAA の GFS-Wave から東アジアを切り出し、`docs/data/waves/forecast.json` を差し替える。欠けや異常があれば書かずに失敗し、前の予報が残る。定義と形は `meta.json`。止めるときはリポジトリの変数 `WAVES` を `off` にする。
+- 履歴が太るので、1 日 1 回・0.5 度・0.1 m 刻みより細かくしない（1 回 約 190 KB）。
+
 ## 見積もり（`estimates/`）
 - 読んだ人が「何が変わり、なぜできて、何を意味するか」を持ち帰れるように書く（所有者の指示、2026-12-23：「〜日まで出てこない、なんて知っても仕方ない」）。
 - 過去と比べて変化がある群だけ、1 件を `estimates/items/<id>.json` に第 2 版（`schema: 2`）で書く。戻って休養中など変化の無い群は書かない（画面の「艦の所在」に自動で出る）。欄と判定の規則は `docs/data/estimates/meta.json`。形は `python -m estimates.judge check --base origin/main` が確かめる。
