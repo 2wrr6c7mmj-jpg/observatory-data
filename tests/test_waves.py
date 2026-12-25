@@ -1,7 +1,9 @@
 """波浪予報の切り出し（waves/collect.py）。通信も numpy も使わない。"""
+import http.client
 import unittest
 import urllib.error
 from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 from waves import collect as w
 
@@ -44,6 +46,19 @@ class Waves(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError):
             w.latest_run(RUN, down)
 
+    def test_a_cut_off_answer_is_asked_again(self):
+        class Answer:
+            status = 206
+            def __init__(self, body): self.body = body
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self):
+                if self.body is None:
+                    raise http.client.IncompleteRead(b"x")
+                return self.body
+        with mock.patch.object(w.time, "sleep"), mock.patch.object(w.urllib.request, "urlopen", side_effect=[Answer(None), Answer(b"ab"), Answer(b"abc")]):
+            self.assertEqual(w.get("https://example.org/", (0, 2)), b"abc")
+
     def test_values(self):
         cells = sea()
         cells[0][0], cells[0][1], cells[0][2] = None, 12.34, 0.04
@@ -58,6 +73,8 @@ class Waves(unittest.TestCase):
                 w.heights(cells)
         with self.assertRaises(w.Bad):
             w.directions(way(400.0))
+        with self.assertRaises(w.Bad):
+            w.directions([[None] * w.DX for _ in range(w.DY)])
 
     def test_all_hours_or_nothing(self):
         frames = [(sea(), way())] * len(w.HOURS)

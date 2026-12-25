@@ -11,6 +11,7 @@ GRIB を開く eccodes と numpy は、取得のときだけ読み込む（試�
 from __future__ import annotations
 
 import base64
+import http.client
 import json
 import sys
 import time
@@ -49,11 +50,14 @@ def get(url: str, span: tuple[int, int | None] | None = None, tries: int = 3) ->
             with urllib.request.urlopen(urllib.request.Request(url, headers=head), timeout=90) as r:
                 if span and r.status != 206:
                     raise Bad("範囲を指定した取得ができない")
-                return r.read()
+                body = r.read()
+                if span and span[1] is not None and len(body) != span[1] - span[0] + 1:
+                    raise http.client.IncompleteRead(body)
+                return body
         except urllib.error.HTTPError as e:
             if e.code in (403, 404) or n == tries - 1:
                 raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
             if n == tries - 1:
                 raise
         time.sleep(5 * (n + 1))
@@ -129,6 +133,8 @@ def heights(cells: list[list[float | None]]) -> list[list[int]]:
 def directions(cells: list[list[float | None]]) -> list[list[int]]:
     if len(cells) != DY or any(len(row) != DX for row in cells):
         raise Bad("波向の格子の大きさが違う")
+    if sum(v is not None for row in cells for v in row) < DX * DY * 0.3:
+        raise Bad("波向の値が少ない")
     if any(v is not None and not 0 <= v <= 360 for row in cells for v in row):
         raise Bad("波向があり得ない値")
     return [[NONE if v is None else round(v / 5) % 72 for v in row] for row in cells]
@@ -191,6 +197,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (Bad, urllib.error.URLError, TimeoutError, ConnectionError) as e:
+    except (Bad, urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
         print(f"::error title=waves::{type(e).__name__} {e}")
         sys.exit(1)
