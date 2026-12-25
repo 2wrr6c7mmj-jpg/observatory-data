@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T10:47:35Z",
+ "generated_utc": "2026-12-25T11:08:45Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -78,7 +78,7 @@
    "window_end_utc": "2026-12-26T11:54:00Z",
    "orbit": "N/A",
    "mission_type": "Unknown",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
    "slug": "long-march-4b-unknown-payload",
    "site": {
     "name": "酒泉",
@@ -280,7 +280,7 @@
    "window_end_utc": "2026-12-27T01:02:00Z",
    "orbit": "LEO",
    "mission_type": "Communications",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/?format=json",
    "slug": "smart-dragon-3-geely-constellation-group-07",
    "site": {
     "name": "海陽（海上発射）",
