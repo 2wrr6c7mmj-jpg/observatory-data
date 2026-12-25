@@ -848,7 +848,7 @@ screens:
            'od:docs/data/ocean/gfw/*', od:docs/data/ref/port-roster.json, od:docs/data/health.json]
   ow/艦艇: [od:docs/data/taiwan-mnd/daily.json, 'od:docs/data/jcg-senkaku/*', od:docs/data/jso/passages.json,
            od:docs/data/jso/status.json, 'od:docs/data/pla-tracker/*', od:docs/data/transits/events.json,
-           od:docs/data/sat/ship_counts.csv, od:docs/data/health.json, ow:/api/naval]
+           od:docs/data/sat/ship_counts.csv, od:docs/data/health.json, od:docs/data/waves/forecast.json, ow:/api/naval]
   ow/区域: [od:docs/data/launches/zones.json]
   ow/報道: [ow:/api/feeds, od:docs/data/translations/headlines-ja.json, od:docs/data/briefing/latest.json,
            od:docs/data/briefing/latest.mp3]

@@ -208,7 +208,7 @@ flowchart LR
 | タブ | 読むもの |
 | --- | --- |
 | ow/衛星 | od:docs/data/sat/meta.json<br>od:docs/data/sat/ship_counts.csv<br>od:docs/data/sat/quay_naval50*<br>od:docs/data/sat/s2_scenes.csv<br>od:docs/data/sat/confirm/latest.json<br>od:docs/data/ocean/monitor/*<br>od:docs/data/ocean/gfw/*<br>od:docs/data/ref/port-roster.json<br>od:docs/data/health.json |
-| ow/艦艇 | od:docs/data/taiwan-mnd/daily.json<br>od:docs/data/jcg-senkaku/*<br>od:docs/data/jso/passages.json<br>od:docs/data/jso/status.json<br>od:docs/data/pla-tracker/*<br>od:docs/data/transits/events.json<br>od:docs/data/sat/ship_counts.csv<br>od:docs/data/health.json<br>ow:/api/naval |
+| ow/艦艇 | od:docs/data/taiwan-mnd/daily.json<br>od:docs/data/jcg-senkaku/*<br>od:docs/data/jso/passages.json<br>od:docs/data/jso/status.json<br>od:docs/data/pla-tracker/*<br>od:docs/data/transits/events.json<br>od:docs/data/sat/ship_counts.csv<br>od:docs/data/health.json<br>od:docs/data/waves/forecast.json<br>ow:/api/naval |
 | ow/区域 | od:docs/data/launches/zones.json |
 | ow/報道 | ow:/api/feeds<br>od:docs/data/translations/headlines-ja.json<br>od:docs/data/briefing/latest.json<br>od:docs/data/briefing/latest.mp3 |
 | ow/演習 | od:docs/data/exercises/current.json<br>od:docs/data/exercises/board.json<br>od:docs/data/exercises/events/*<br>od:docs/data/jso/context.csv<br>ow:/api/exercises |
