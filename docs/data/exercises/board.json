@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-25T14:23:19Z",
- "today": "2026-12-25",
+ "generated_utc": "2026-12-25T15:46:09Z",
+ "today": "2026-12-26",
  "days": 31,
  "counts": {
-  "event": 1,
+  "event": 0,
   "notice": 4,
   "forecast": 0
  },
@@ -13,36 +13,6 @@
   "forecast": "定例の演習の見込み（forecast.json）。根拠は過去の記録"
  },
  "items": [
-  {
-   "id": "event:fd189c512dc17336",
-   "kind": "event",
-   "name": "Lien Yung Exercises",
-   "countries": [
-    "米国"
-   ],
-   "start": "2026-12-14",
-   "end": "2026-12-25",
-   "lat": 23.7,
-   "lon": 121.0,
-   "region": "台湾周辺",
-   "confidence": "低",
-   "confidenceBasis": "1 系列のみ：中央通訊社（台湾）英語版",
-   "content": "陸軍坦克與空軍戰機進行實彈射擊演習",
-   "forces": "陸軍第584裝甲師、海軍沱江級艦艇、空軍自製防衛戰機",
-   "sources": [
-    {
-     "url": "https://focustaiwan.tw/politics/202612240013",
-     "title": "President Lai invokes 'peace through strength' at joint military live-fire drill",
-     "titleJa": "ライ総統、共同軍事演習で「強さによる平和」を主張",
-     "source": "focustaiwan",
-     "sourceName": "中央通訊社（台湾）英語版",
-     "kind": "通信社",
-     "publishedAt": 1798103817000
-    }
-   ],
-   "notices": [],
-   "event_id": "fd189c512dc17336"
-  },
   {
    "id": "notice:maritime:LN451/2026",
    "kind": "notice",
