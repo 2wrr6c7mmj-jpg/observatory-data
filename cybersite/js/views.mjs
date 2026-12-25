@@ -19,7 +19,7 @@ export function views(D, C, I, M) {
   const product = (n) => esc(n.product || '悪用の確認済み一覧に無い脆弱性');
 
   // 事件：上から 誰が → 手口 → 誰に、どうなった
-  const card = (e) => { const g = e.who[0]; return `<article class="case" style="--c:var(--${cc(g)})"><time>${ym(e.date)}</time><div class="run"><div class="by">${e.crime ? `<span class="who">${actor(e)}</span>${e.crime.a ? '<small>身代金型の犯罪集団</small>' : ''}` : `${e.who.slice(0, 2).map(name).join('、')}<small>${esc(land(g))}</small>`}</div>${e.how ? `<p>${esc(e.how)}</p>` : ''}</div><h3>${to(`e=${e.id}`, esc(e.title))}</h3>${e.result ? `<p class="end">${esc(e.result)}</p>` : ''}</article>`; };
+  const card = (e) => { const g = e.who[0]; return `<article class="case" style="--c:var(--${cc(g)})"><time>${ym(e.date)}</time><div class="run"><div class="by">${e.crime ? `<span class="who">${actor(e)}</span>${e.crime.a ? `<small>${e.crime.c ? 'と名乗る集団' : '身代金型の犯罪集団'}</small>` : ''}` : `${e.who.slice(0, 2).map(name).join('、')}<small>${esc(land(g))}</small>`}</div>${e.how ? `<p>${esc(e.how)}</p>` : ''}</div><h3>${to(`e=${e.id}`, esc(e.title))}</h3>${e.result ? `<p class="end">${esc(e.result)}</p>` : ''}</article>`; };
   const actor = (e) => (e.crime.a ? `${esc(e.crime.a)}` : '犯人の公表なし');
   const row = (e, who = true) => to(`e=${e.id}`, `<time>${ym(e.date)}</time><span><b>${esc(e.title)}</b><small>${e.crime ? `<i class="d" style="--c:var(--o)"></i>${who ? actor(e) : ''}` : who ? `${e.who.slice(0, 1).map((g) => `${dot(g)}${esc(g.name)}`).join('')}` : ''}<em>${esc(e.kind)}</em></small></span>`, 'line');
   const thing = (id, right = '') => to(N[id].path, `<span><b>${esc(N[id].name)}</b><small>${N[id].t === 'c' ? product(N[id]) : esc(N[id].kind)}</small></span>${right ? `<b class="n">${right}</b>` : ''}`, 'line two');
@@ -119,7 +119,7 @@ export function views(D, C, I, M) {
     const S = d.sources ? d.sources.map((s) => out(s[1], s[0])) : [out(e.url, e.by || '元の資料を読む')].filter(Boolean);
     const aim = [e.to.map((c) => to(`to=${c}`, esc(c))).join('、'), e.at.map((t) => to(`at=${t}`, esc(t))).join('、')].filter(Boolean).join('の');
     return { title: e.title, html: `<div class="top" style="--c:var(--${cc(g)})"><time>${ym(e.date)}</time><h1 tabindex="-1">${esc(e.title)}</h1></div>`
-      + dl([['誰が', x ? (x.a ? `<strong>${esc(x.a)}</strong>（身代金型の犯罪集団）` : '公表されていません') : e.who.map((o) => `${name(o)}（${esc(land(o))}）`).join('、')], ['誰に', e.victim ? `<strong>${esc(e.victim)}</strong>${aim ? `（${aim}）` : ''}` : aim || '不明'], ['手口', esc(e.how)], ['入口', e.way && e.way !== 'other' ? to(listUrl({ way: e.way }), WAYS[e.way][0]) : ''], [x ? '被害' : '何をした', esc(e.result || e.kind)], ['補足', e.deep ? '' : esc(e.note)]])
+      + dl([['誰が', x ? (x.a ? `<strong>${esc(x.a)}</strong>${x.c ? ' と名乗る集団' : ''}（身代金型の犯罪集団）` : '公表されていません') : e.who.map((o) => `${name(o)}（${esc(land(o))}）`).join('、')], ['誰に', e.victim ? `<strong>${esc(e.victim)}</strong>${aim ? `（${aim}）` : ''}` : aim || '不明'], ['手口', esc(e.how)], ['入口', e.way && e.way !== 'other' ? to(listUrl({ way: e.way }), WAYS[e.way][0]) : ''], [x ? '被害' : '何をした', esc(e.result || e.kind)], ['補足', e.deep ? '' : esc(e.note)]])
       + (d.nums ? `<div class="nums">${d.nums.map(([v, k]) => `<div><b class="n">${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>` : '')
       + (x ? sec('犯人側の主張と、認められた被害', notes([['犯人側の主張', x.c], ['被害を受けた側の公表', x.f], ['身代金', x.p]].filter((r) => r[1]))) : '')
       + sec('どう進んだか', d.steps ? `<ol class="steps" style="--c:var(--${cc(g)})">${d.steps.map(step).join('')}</ol>` : '')
