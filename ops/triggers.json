@@ -2419,6 +2419,33 @@
    "note": "PR は単体試験だけ、main は通し試験の後に公開。",
    "started_by": []
   },
+  "ow/share-cards": {
+   "repo": "observatory-watch",
+   "timeout_min": 8,
+   "state": "planned",
+   "until": "2027-01-15",
+   "starts": [
+    {
+     "schedule": "13 22 * * *"
+    },
+    {
+     "dispatch": true
+    }
+   ],
+   "reads": [
+    "両非公開リポジトリの Actions の使用分数",
+    "od:docs/data/sat/",
+    "od:docs/data/launches/zones.json"
+   ],
+   "writes": [
+    "site:https://observatory-watch.pages.dev/"
+   ],
+   "monitor": {
+    "none": "共有のリンクに出る絵の入れ替え。出なかった日は前の日の絵か共通の絵が出る"
+   },
+   "note": "毎朝 07:13 JST。最後に公開に成功した版を組み立て直し、港と打上げの絵を描き直して載せる（約 2 分）。止めるには変数 SHARE_CARDS=off。",
+   "started_by": []
+  },
   "ow/screens": {
    "repo": "observatory-watch",
    "kind": "site",
@@ -2916,7 +2943,8 @@
    "ow:/api/feeds",
    "od:docs/data/translations/headlines-ja.json",
    "od:docs/data/briefing/latest.json",
-   "od:docs/data/briefing/latest.mp3"
+   "od:docs/data/briefing/latest.mp3",
+   "od:docs/data/briefing/days/*"
   ],
   "ow/演習": [
    "od:docs/data/exercises/current.json",

@@ -189,6 +189,7 @@ flowchart LR
 | ノード | ファイル・name | 起動 | 起こされる | 起こすもの | 待ち合わせ・timeout | 読む | 書く | 監視 | 試験の門 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ow/publish |  | push（branches `main`）<br>pull_request<br>dispatch | — | — | 20 分 | 両非公開リポジトリの Actions の使用分数 | site:https://observatory-watch.pages.dev/ | — | — |
+| ow/share-cards | <br>**予定**（〜2027-01-15） | schedule `13 22 * * *`<br>dispatch | — | — | 8 分 | 両非公開リポジトリの Actions の使用分数<br>od:docs/data/sat/<br>od:docs/data/launches/zones.json | site:https://observatory-watch.pages.dev/ | なし：共有のリンクに出る絵の入れ替え。出なかった日は前の日の絵か共通の絵が出る | — |
 | ow/screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/<br>https://2wrr6c7mmj-jpg.github.io/observatory-data/data/translations/headlines-ja.json<br>同じサイトの /api/feeds・/api/naval・/api/exercises | — | — | — |
 | ow/api-maintenance | pages-function | — | — | — | — | 各報道源 | D1:報道・演習・艦艇（/api/feeds・/api/exercises・/api/naval が読む） | — | — |
 | ow/api-translations | pages-function | — | — | — | — | — | D1:見出しの日本語訳（japanese_texts・public_records） | — | — |
@@ -210,7 +211,7 @@ flowchart LR
 | ow/衛星 | od:docs/data/sat/meta.json<br>od:docs/data/sat/ship_counts.csv<br>od:docs/data/sat/quay_naval50*<br>od:docs/data/sat/s2_scenes.csv<br>od:docs/data/sat/confirm/latest.json<br>od:docs/data/ocean/monitor/*<br>od:docs/data/ocean/gfw/*<br>od:docs/data/ref/port-roster.json<br>od:docs/data/health.json |
 | ow/艦艇 | od:docs/data/taiwan-mnd/daily.json<br>od:docs/data/jcg-senkaku/*<br>od:docs/data/jso/passages.json<br>od:docs/data/jso/status.json<br>od:docs/data/pla-tracker/*<br>od:docs/data/transits/events.json<br>od:docs/data/sat/ship_counts.csv<br>od:docs/data/health.json<br>od:docs/data/waves/forecast.json<br>ow:/api/naval |
 | ow/区域 | od:docs/data/launches/zones.json |
-| ow/報道 | ow:/api/feeds<br>od:docs/data/translations/headlines-ja.json<br>od:docs/data/briefing/latest.json<br>od:docs/data/briefing/latest.mp3 |
+| ow/報道 | ow:/api/feeds<br>od:docs/data/translations/headlines-ja.json<br>od:docs/data/briefing/latest.json<br>od:docs/data/briefing/latest.mp3<br>od:docs/data/briefing/days/* |
 | ow/演習 | od:docs/data/exercises/current.json<br>od:docs/data/exercises/board.json<br>od:docs/data/exercises/events/*<br>od:docs/data/jso/context.csv<br>ow:/api/exercises |
 | ow/警戒 | od:docs/data/ew/indicators.json<br>od:docs/data/ew/backtest.json |
 | ow/起動演出 | od:docs/data/notam/meta.json<br>od:docs/data/health.json |
