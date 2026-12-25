@@ -7,6 +7,7 @@ from shapely.geometry import LineString, shape
 from shapely.ops import unary_union
 
 LAT, LON, FAR = 36, 132, 118
+ISC = '''/* world-atlas：Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */'''
 R = math.pi / 180
 
 
@@ -70,6 +71,7 @@ def main(path):
             for k, g in every.items():
                 if contains_xy(g, lon, lat): dots += [round(x * 100), round(y * 100), mark.get(k, 0)]; break
     text = ('// 地図の材料（cyber/tools/world.py が作る）。Natural Earth 1:50m の陸地（world-atlas 2.0.2、ISC ライセンス、Copyright 2013-2019 Michael Bostock）\n'
+            f'{ISC}\n'
             f'export const CENTER = [{LAT}, {LON}];\nexport const COAST = {json.dumps(out, separators=(",", ":"))};\nexport const DOTS = {json.dumps(dots, separators=(",", ":"))};\n')
     open('cybersite/js/world.mjs', 'w').write(text); print(len(text), len(out), len(dots) // 3)
 
