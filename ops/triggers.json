@@ -2906,6 +2906,7 @@
    "od:docs/data/transits/events.json",
    "od:docs/data/sat/ship_counts.csv",
    "od:docs/data/health.json",
+   "od:docs/data/waves/forecast.json",
    "ow:/api/naval"
   ],
   "ow/区域": [
