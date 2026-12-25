@@ -1,0 +1,598 @@
+{
+ "version": 1,
+ "createdAt": 1798230665100,
+ "windowHours": 24,
+ "hold": false,
+ "holdReason": "",
+ "generated": "machine",
+ "model": "Claude",
+ "voice": {
+  "credit": "VOICEVOX:もち子(cv 明日葉よもぎ)",
+  "styleId": 20,
+  "speaker": "もち子さん",
+  "style": "ノーマル"
+ },
+ "audio": {
+  "file": "latest.mp3",
+  "seconds": 104.02,
+  "bytes": 832704
+ },
+ "counts": {
+  "records": 485,
+  "sources": 58,
+  "clusters": 404,
+  "multiSource": 31
+ },
+ "intro": {
+  "start": 0,
+  "text": "本日の主要トピックを紹介します。"
+ },
+ "outro": {
+  "start": 99.1,
+  "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
+ },
+ "events": [
+  {
+   "start": 2.92,
+   "end": 20.61,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "実施",
+     "v": "中国の交通運輸省",
+     "at": 3.4
+    },
+    {
+     "k": "開始",
+     "v": "12月23日",
+     "at": 4.36
+    },
+    {
+     "k": "背景",
+     "v": "日本とフィリピンの交渉",
+     "at": 12.38
+    },
+    {
+     "k": "台湾の対応",
+     "v": "指示に従わないよう要請",
+     "at": 18.5
+    }
+   ],
+   "headline": "中国が海上で作戦と演習、台湾が非難",
+   "lines": [
+    {
+     "start": 2.92,
+     "sub": "",
+     "text": "中国の交通運輸省が12月23日に海上での作戦と演習を始め、台湾はこれを非難しました。"
+    },
+    {
+     "start": 9.94,
+     "sub": "",
+     "text": "北京は、日本とフィリピンが台湾の東で海洋境界の交渉を始めたことへの対応だとしています。"
+    },
+    {
+     "start": 16.08,
+     "sub": "",
+     "text": "台湾は船舶に対し、中国側の指示に従わないよう呼びかけました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "ザ・ヒンドゥー 国際",
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
+     {
+      "source": "thehindu",
+      "title": "Taiwan condemns China maritime drills, urges ships to disregard orders",
+      "url": "https://www.thehindu.com/news/international/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders/article71857149.ece"
+     },
+     {
+      "source": "straitstimes",
+      "title": "Taiwan condemns China maritime drills, urges ships to disregard orders",
+      "url": "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "straitstimes",
+     "thehindu"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 21.51,
+   "end": 34.45,
+   "category": "military",
+   "label": "軍事 · 中国",
+   "country": "CN",
+   "countries": [
+    "CN"
+   ],
+   "place": {
+    "name": "楡林",
+    "lon": 109.69,
+    "lat": 18.21
+   },
+   "anim": {
+    "kind": "ship",
+    "by": "CN",
+    "at": 24.74
+   },
+   "rows": [
+    {
+     "k": "艦",
+     "v": "空母「山東」",
+     "at": 22.92
+    },
+    {
+     "k": "場所",
+     "v": "楡林の海軍基地",
+     "at": 23.62
+    },
+    {
+     "k": "状況",
+     "v": "ドックから半分ほど出る",
+     "at": 25.45
+    },
+    {
+     "k": "根拠",
+     "v": "商業衛星の画像",
+     "at": 26.71
+    },
+    {
+     "k": "整備",
+     "v": "1年近く",
+     "at": 30.24
+    }
+   ],
+   "headline": "空母「山東」が楡林でドックを出る",
+   "lines": [
+    {
+     "start": 21.51,
+     "sub": "",
+     "text": "中国の2隻目の空母「山東」が、楡林の海軍基地のドックから半分ほど出た姿が、商業衛星の画像に写っていました。"
+    },
+    {
+     "start": 29.26,
+     "sub": "",
+     "text": "香港の新聞は、1年近く続いた整備の完了に向けた大きな一歩だと伝えています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "サウスチャイナ・モーニング・ポスト 中国"
+    ],
+    "items": [
+     {
+      "source": "scmp-china",
+      "title": "Stealth-ready? China’s Shandong appears to have left dry dock after a year-long overhaul",
+      "url": "https://www.scmp.com/news/china/military/article/3379329/stealth-ready-chinas-shandong-appears-have-left-dry-dock-after-year-long-overhaul"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "scmp"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 35.35,
+   "end": 50.85,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": {
+    "name": "志航基地",
+    "lon": 121.18,
+    "lat": 22.79
+   },
+   "anim": {
+    "kind": "aircraft",
+    "by": "TW"
+   },
+   "rows": [
+    {
+     "k": "視察",
+     "v": "顧立雄国防部長",
+     "at": 35.8
+    },
+    {
+     "k": "場所",
+     "v": "台東の志航基地",
+     "at": 37.58
+    },
+    {
+     "k": "機種",
+     "v": "F-16V戦闘機",
+     "at": 40.11
+    },
+    {
+     "k": "内容",
+     "v": "要員の訓練と後方支援",
+     "at": 47.19
+    }
+   ],
+   "headline": "台湾国防部長、新しいF-16Vの配備を視察",
+   "lines": [
+    {
+     "start": 35.35,
+     "sub": "",
+     "text": "台湾の顧立雄国防部長は、台東の志航基地を訪れ、新しく届いた新型のF16戦闘機の受け入れの状況を視察しました。"
+    },
+    {
+     "start": 43.69,
+     "sub": "",
+     "text": "空軍の第7戦術戦闘機連隊で、飛行と整備の要員の訓練や、後方支援の準備について説明を受けました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "新頭殼"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "剛交接空軍司令陪同！ 顧立雄赴台東視察新到F-16V換裝進度",
+      "url": "https://newtalk.tw/news/view/2026-12-25/1078804"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "newtalk"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 51.75,
+   "end": 70.42,
+   "category": "military",
+   "label": "軍事 · FI",
+   "country": "FI",
+   "countries": [
+    "FI",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "missile",
+    "by": "RU"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "ストゥブ大統領",
+     "at": 52.64
+    },
+    {
+     "k": "撃墜した物",
+     "v": "巡航ミサイル「Kh-101」",
+     "at": 55.97
+    },
+    {
+     "k": "外交",
+     "v": "ロシアの大使を呼び出し",
+     "at": 63.19
+    },
+    {
+     "k": "大統領の見方",
+     "v": "意図的な行為の理由なし",
+     "at": 66.88
+    }
+   ],
+   "headline": "フィンランドが領空で撃墜、ロシアの巡航ミサイル",
+   "lines": [
+    {
+     "start": 51.75,
+     "sub": "",
+     "text": "フィンランドのストゥブ大統領は、領空で撃ち落とした物体が、ロシアの巡航ミサイルの可能性が高いと述べました。"
+    },
+    {
+     "start": 58.82,
+     "sub": "",
+     "text": "フィンランド外務省は、重大で例外的な領空の侵犯だとして、ロシアの大使を呼び出しました。"
+    },
+    {
+     "start": 64.99,
+     "sub": "",
+     "text": "大統領は、フィンランドを狙った意図的な行為と考える理由は、今のところ無いとしています。"
+    }
+   ],
+   "sources": {
+    "count": 8,
+    "countries": 7,
+    "names": [
+     "アルジャジーラ",
+     "ザ・ヒンドゥー 国際",
+     "キーウ・インディペンデント"
+    ],
+    "items": [
+     {
+      "source": "aj",
+      "title": "Finland says it likely shot down an armed Russian cruise missile",
+      "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss"
+     },
+     {
+      "source": "thehindu",
+      "title": "Finnish President says downed object was likely Russian cruise missile",
+      "url": "https://www.thehindu.com/news/international/finnish-president-says-downed-object-was-likely-russian-cruise-missile/article71856784.ece"
+     },
+     {
+      "source": "kyivindependent",
+      "title": "Object shot down in Finnish airspace 'highly likely' Russian Kh-101 cruise missile, Stubb says",
+      "url": "https://kyivindependent.com/object-shot-down-in-finnish-airspace-highly-likely-russian-kh-101-cruise-missile-stubb-says/"
+     },
+     {
+      "source": "jiji",
+      "title": "ロシア巡航ミサイル撃墜か ＮＡＴＯが連帯表明―フィンランド",
+      "url": "https://www.jiji.com/jc/article?k=2026122500953&g=int&m=rss"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 芬蘭戰機擊落不明飛行物 總統：極可能為俄飛彈",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059752"
+     },
+     {
+      "source": "ukdj",
+      "title": "Finnish jets shot down likely Russian cruise missile",
+      "url": "https://ukdefencejournal.org.uk/finnish-jets-shot-down-likely-russian-cruise-missile/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "aj",
+     "jiji",
+     "kyivindependent",
+     "moscowtimes",
+     "rti",
+     "thehindu",
+     "ua-state",
+     "ukdj"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 71.32,
+   "end": 84.95,
+   "category": "military",
+   "label": "軍事 · ロシア",
+   "country": "RU",
+   "countries": [
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "署名",
+     "v": "プーチン大統領",
+     "at": 71.92
+    },
+    {
+     "k": "対象",
+     "v": "2027年の兵役",
+     "at": 73.26
+    },
+    {
+     "k": "招集",
+     "v": "28万6000人",
+     "hot": true,
+     "at": 74.15
+    },
+    {
+     "k": "前年の目標比",
+     "v": "増加",
+     "at": 80.17
+    }
+   ],
+   "headline": "ロシア、2027年に28万6000人を招集",
+   "lines": [
+    {
+     "start": 71.32,
+     "sub": "",
+     "text": "ロシアのプーチン大統領は、2027年に28万6000人を兵役に招集する大統領令に署名しました。"
+    },
+    {
+     "start": 78.63,
+     "sub": "",
+     "text": "2026年の目標より多い数で、ロシア当局は招集の拡大と戦争の関係を否定しています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "メドゥーザ 英語版"
+    ],
+    "items": [
+     {
+      "source": "meduza",
+      "title": "Putin signs decree to draft 286,000 Russians for mandatory military service in 2027",
+      "url": "https://meduza.io/en/news/2026/12/25/putin-signs-decree-to-draft-286-000-russians-for-mandatory-military-service-in-2027"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "meduza"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 85.85,
+   "end": 98.2,
+   "category": "military",
+   "label": "軍事 · TR",
+   "country": "TR",
+   "countries": [
+    "TR",
+    "ID"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "報道",
+     "v": "ロイター通信",
+     "at": 85.85
+    },
+    {
+     "k": "装備",
+     "v": "防空ミサイル「S-400」",
+     "at": 88.85
+    },
+    {
+     "k": "移す先",
+     "v": "インドネシア",
+     "at": 89.73
+    },
+    {
+     "k": "トルコ国防省",
+     "v": "手放す手続きの開始を確認",
+     "at": 93.23
+    }
+   ],
+   "headline": "トルコ、ロシア製S400をインドネシアへ",
+   "lines": [
+    {
+     "start": 85.85,
+     "sub": "",
+     "text": "ロイター通信は、トルコがロシア製の防空ミサイル「S400」を、インドネシアへ移す作業を始めると伝えました。"
+    },
+    {
+     "start": 92.78,
+     "sub": "",
+     "text": "トルコ国防省は12月24日、S400を手放す手続きを始めたと認めました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 3,
+    "names": [
+     "新頭殼",
+     "アルモニター",
+     "RT"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "為買美國F-35割捨俄製武器！《路透》：土耳其將S-400飛彈系統轉手印尼",
+      "url": "https://newtalk.tw/news/view/2026-12-25/1078759"
+     },
+     {
+      "source": "almonitor",
+      "title": "Turkey to begin transfer of Russian S-400s to Indonesia in coming hours, sources say",
+      "url": "https://www.al-monitor.com/originals/2026/12/turkey-begin-transfer-russian-s-400s-indonesia-coming-hours-sources-say"
+     },
+     {
+      "source": "rt",
+      "title": "What Türkiye risks by giving up Russian S-400s for Trump’s F-35 promises",
+      "url": "https://rt-english.com/news/650580-turkiye-russia-us-f35-s400/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "almonitor",
+     "newtalk",
+     "ru-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": [
+     {
+      "class": "aircraft",
+      "values": {
+       "156": [
+        "newtalk"
+       ],
+       "35": [
+        "almonitor"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": [],
+ "build": {
+  "schema": "briefing-1",
+  "tokenizer": "fugashi",
+  "threshold": 0.45,
+  "timing": {
+   "clusterSec": 0.04,
+   "scriptSec": 0.1,
+   "audioSec": 33.5,
+   "totalSec": 34.8
+  },
+  "candidates": 0,
+  "kana": {
+   "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
+   "0.0": "チュ'ウゴクノ/コオツウウンユ'ショオガ/ジュウニガツ'/ニ'ジュウ/サン'ニチニ/カイジョオデノ'/サ_クセント'/エンシュウオ'/ハジメ'、タイワ'ンワ/コレオ'/ヒ'ナン/シマ'_シタ",
+   "0.1": "ペ'キンワ、ニッポ'ント/フィ'リピンガ/タイワ'ンノ/ヒガシデ'/カイヨオキョ'オカイノ/コオショオオ'/ハジメタ'/コト'エノ/タイオオダト'/_シテ'/イマ'_ス",
+   "0.2": "タイワ'ンワ/セ'ンパクニ/タ'イシ、チュウゴクガワノ'/シ'ジニ/_シタガワ'ナイ/ヨ'オ/ヨビカケマ'_シタ",
+   "1.0": "チュ'ウゴクノ/ニセキ'メノ/ク'ウボサントンガ、ユ'リンノ/カイグン'_キチノ/ド'ッ_クカラ/ハンブンホド'/デタ'/ス'ガタガ、ショオギョオエ'エセエノ/ガゾオニ'/ウツ'ッテ/イマ'_シタ",
+   "1.1": "ホ'ンコンノ/シンブンワ'、イチ'ネン/チ'カ_クツズイタ/セ'エビノ/カンリョオニ'/ムケタ'/オ'オキナ/イッ'ポダト/_ツタエテ'/イマ'_ス",
+   "2.0": "タイワ'ンノ/コ'リツユウ/コクボオブ'チョオワ、タイトオノ'/_シコウ'_キチオ/オトズ'レ、アタラシ'_クトドイタ/シンガタノ'/エフジュ'ウロク/セントオ'キノ/ウケイレノ'/ジョオキョオオ'/_シサ_ツ'/シマ'_シタ",
+   "2.1": "クウグンノ'/ダイナナセンジュ_ツセントオ'キ/レンタイデ'、_ヒコオト'/セ'エビノ/ヨオインノ'/ク'ンレンヤ、コオホオシ'エンノ/ジュ'ンビニ/ツ'イテ/セツメエオ'/ウケマ'_シタ",
+   "3.0": "フィ'ンランドノ/_ストウブダイト'オリョオワ、リョオクウデ'/ウチオト'_シタ/ブッタイガ'、ロ'シアノ/ジュンコオミサ'イルノ/カノオセエガ'/タカ'イト/ノベマ'_シタ",
+   "3.1": "フィンランドガイム'ショオワ、ジュウダイデ'/レエガイ'テキナ/リョオクウノ'/シンパンダト'/_シテ'、ロ'シアノ/タ'イシオ/ヨビダシマ'_シタ",
+   "3.2": "ダイト'オリョオワ、フィ'ンランドオ/ネラッタ'/イト'テキナ/コ'オイト/カンガ'エル/リユウワ'、イ'マノ/トコロ'/ナ'イト/_シテ'/イマ'_ス",
+   "4.0": "ロ'シアノ/プ'ウチン/ダイト'オリョオワ、ニセ'ン/ニ'ジュウ/ナナ'ネンニ/ニ'ジュウ/ハチマ'ン/ロ_クセン'ニンオ/ヘエエキニ'/ショオシュウ'/スル'/ダイトオリョオ'レエニ/ショメエ'/シマ'_シタ",
+   "4.1": "ニセ'ン/ニ'ジュウ/ロク'ネンノ/モ_クヒョオヨ'リ/オ'オイ/カ'ズデ、ロシアト'オキョクワ/ショオシュウノ'/カクダイト'/センソオノ'/カンケエオ'/_ヒテエ'/_シテ'/イマ'_ス",
+   "5.0": "ロイタアツ'ウシンワ、ト'ルコガ/ロシアセエノ'/ボオクウミサ'イル/エスヨ'ンヒャクオ、インドネ'シアエ/ウツ'ス/サ'ギョオオ/ハジメルト'/_ツタエマ'_シタ",
+   "5.1": "トルココクボ'オショオワ/ジュウニガツ'/ニ'ジュウ/ヨッカ'、エスヨ'ンヒャクオ/テバナ'_ス/テツ'ズキオ/ハジメタ'ト/ミトメマ'_シタ",
+   "outro": "イ'ジョオデ_ス",
+   "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
+  }
+ }
+}
