@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T13:07:27Z",
+ "generated_utc": "2026-12-25T15:06:13Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -243,6 +243,123 @@
    },
    "notice_state": "matched",
    "notices": [
+    {
+     "key": "maritime:SD1037/2026",
+     "id": "SD1037/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-26T00:30:00Z",
+     "end_utc": "2026-12-27T02:00:00Z",
+     "slot_start_utc": "2026-12-26T00:30:00Z",
+     "slot_end_utc": "2026-12-27T02:00:00Z",
+     "role": "main",
+     "reserve_slots": 1,
+     "place": "pad",
+     "polygons": [
+      [
+       [
+        36.631,
+        121.198
+       ],
+       [
+        36.6117,
+        121.2488
+       ],
+       [
+        36.5913,
+        121.225
+       ],
+       [
+        36.1047,
+        121.5087
+       ],
+       [
+        36.2713,
+        121.7712
+       ],
+       [
+        35.9167,
+        122.1122
+       ],
+       [
+        35.75,
+        121.8503
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "SD1037/26 YELLOW SEA FROM 260030UTC TO 270200UTC DEC,ROCKET FIRING BY DONG FANG HANG TIAN GANG IN AREA WITHIN 2000 METERS RADIUS OF 36-37.86N 121-11.88E AND AREA BOUNDED BY THE LINES JOINING 36-37.86N 121-11.88E,36-36.70N 121-14.93E,36-35.48N 121-13.50E.ROCKET WRECKAGE WILL FALL IN THE AREA BOUNDED BY THE LINES JOINING 36-06.28N 121-30.52E,36-16.28N 121-46.27E,35-55.00N 122-06.73E,35-45.00N 121-51.02E FROM 270030UTC TO 270200UTC DEC.ENTERING PROHIBITED.SHANDONG MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/62125d2180f70edf.html",
+     "location": "中国沿海"
+    },
+    {
+     "key": "maritime:鲁航警1133/2026",
+     "id": "鲁航警1133/2026",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-26T00:30:00Z",
+     "end_utc": "2026-12-27T02:00:00Z",
+     "slot_start_utc": "2026-12-26T00:30:00Z",
+     "slot_end_utc": "2026-12-27T02:00:00Z",
+     "role": "main",
+     "reserve_slots": 1,
+     "place": "pad",
+     "polygons": [
+      [
+       [
+        36.631,
+        121.198
+       ],
+       [
+        36.6117,
+        121.2488
+       ],
+       [
+        36.5913,
+        121.225
+       ]
+      ],
+      [
+       [
+        36.1047,
+        121.5087
+       ],
+       [
+        36.2713,
+        121.7712
+       ],
+       [
+        35.9167,
+        122.1122
+       ],
+       [
+        35.75,
+        121.8503
+       ]
+      ]
+     ],
+     "circles": [
+      {
+       "kind": "circle",
+       "points": [
+        [
+         36.631,
+         121.198
+        ]
+       ],
+       "radius": 2000
+      }
+     ],
+     "text": "鲁航警1133/26，黄海，自12月26日0830时至27日1000时，东方航天港轮在以36-37.86N 121-11.88E为中心，2千米为半径的圆形水域内和由36-37.86N 121-11.88E、36-36.70N 121-14.93E、36-35.48N 121-13.50E三点连线围成的区域内进行火箭发射。12月27日0830时至1000时，火箭残骸落于由36-06.28N 121-30.52E、36-16.28N 121-46.27E、35-55.00N 122-06.73E、35-45.00N 121-51.02E四点连线围成的区域内。其他船舶禁止驶入。",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/94778cfea3e44f9d8789c5065b37f80f.html",
+     "location": "黄海"
+    },
     {
      "key": "aviation:A6660/26",
      "id": "A6660/26",
