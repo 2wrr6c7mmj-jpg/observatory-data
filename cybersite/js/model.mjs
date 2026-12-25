@@ -2,7 +2,10 @@
 export const COUNTRY = { CN: '中国', RU: 'ロシア', IR: 'イラン', KP: '北朝鮮', KR: '韓国', IN: 'インド', PK: 'パキスタン', VN: 'ベトナム', LB: 'レバノン', PS: 'パレスチナ', TR: 'トルコ', NG: 'ナイジェリア', AE: 'UAE', JP: '日本', US: '米国', RO: 'ルーマニア', BY: 'ベラルーシ', BR: 'ブラジル', UA: 'ウクライナ', IL: 'イスラエル', KZ: 'カザフスタン' };
 export const AIM = { 諜: '情報収集', 金: '金銭', 壊: '破壊・妨害', 監: '個人の監視', 宣: '世論への働きかけ', 準: '有事に備えた潜入' };
 /** 上の帯に並ぶ画面。国の画面（CN など）は住所だけ持つ */
-export const VIEWS = { all: '最初', events: '事件', groups: '集団', targets: '標的', jp: '日本', tool: 'マルウェア・ソフト', vul: '脆弱性', new: '新着', unit: '各国の部隊' };
+export const VIEWS = { all: '最初', events: '事件', groups: '集団', targets: '標的', jp: '日本', ransom: '身代金型', way: '入口', tool: 'マルウェア・ソフト', vul: '脆弱性', new: '新着', unit: '背後の組織' };
+/** 絞り込みの「誰が」に使う印。身代金型の犯罪集団は国でなく crime、国の名指しが無い集団は none */
+export const sides = (e) => (e.crime ? ['crime'] : e.who.map((g) => g.cc || 'none'));
+export const SIDE = (k) => (k === 'crime' ? '犯罪集団' : COUNTRY[k] || '名指しなし');
 export const LANDS = { CN: '中国', RU: 'ロシア', KP: '北朝鮮', IR: 'イラン', US: '米国' };
 
 /** 色を持つ国 */
@@ -53,16 +56,16 @@ export function model(D, T) {
     for (const [k, list] of [['s', g[4]], ['c', g[5]]]) for (const j of list) { near[id].push(k + j); near[k + j].push(id); }
   });
   const groups = Object.values(nodes).filter((n) => n.t === 'g'), byName = Object.fromEntries(groups.map((g) => [g.name, g]));
-  const events = T.e.map(([id, date, country, target, act, url, by, who, victim, title, how, result, impact, note]) => {
-    const kind = deed(act), e = { id, date, country, target, kind, url, by, who: who.map((n) => byName[n]).filter(Boolean), victim, title: title || `${[country, target].filter(Boolean).join('の') || '標的は不明'}（${kind}）`, how, result, impact, note, deep: T.d[id], jp: country.includes('日本'), to: parts(country), at: [...new Set(parts(target).map(field))] };
+  const events = T.e.map(([id, date, country, target, act, url, by, who, victim, title, how, result, impact, note, way, crime]) => {
+    const kind = deed(act), e = { id, crime, way: way || '', date, country, target, kind, url, by, who: who.map((n) => byName[n]).filter(Boolean), victim, title: title || `${[country, target].filter(Boolean).join('の') || '標的は不明'}（${kind}）`, how, result, impact, note, deep: T.d[id], jp: country.includes('日本'), to: parts(country), at: [...new Set(parts(target).map(field))] };
     for (const g of e.who) g.ev.push(e);
     return e;
   });
   for (const g of groups) g.jp = g.ev.some((e) => e.jp) || Boolean(D.g[+g.id.slice(1)][6]);
-  return { nodes, near, path, groups, byName, events, event: Object.fromEntries(events.map((e) => [e.id, e])), tools: D.s.length, cves: D.c.length };
+  return { nodes, near, path, groups, byName, events, stats: T.r, org: T.o || [], event: Object.fromEntries(events.map((e) => [e.id, e])), tools: D.s.length, cves: D.c.length };
 }
 
-const FILTERS = ['from', 'to', 'at', 'kind', 'year', 'q'];
+const FILTERS = ['from', 'to', 'at', 'kind', 'way', 'year', 'q'];
 /** 住所（# の後ろ）→ { view, f? } か { node } か { event } か { to } か { at }。知らない住所は最初の画面 */
 export function route(hash, M) {
   let k = ''; try { k = decodeURIComponent(String(hash).replace(/^#/, '')); } catch { /* 壊れた住所 */ }
@@ -78,8 +81,8 @@ export function route(hash, M) {
 export const listUrl = (f) => { const u = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString(); return u ? `events?${u}` : 'events'; };
 
 /** 絞り込み。from は国の記号（none は名指しなし） */
-export const pick = (M, f) => M.events.filter((e) => (!f.from || e.who.some((g) => (g.cc || 'none') === f.from)) && (!f.to || e.to.includes(f.to)) && (!f.at || e.at.includes(f.at))
-  && (!f.kind || e.kind === f.kind) && (!f.year || e.date.startsWith(f.year)) && (!f.q || fold([e.title, e.victim, e.country, e.target, e.how, e.result, ...e.who.map((g) => g.name)].join('|')).includes(fold(f.q))));
+export const pick = (M, f) => M.events.filter((e) => (!f.from || sides(e).includes(f.from)) && (!f.to || e.to.includes(f.to)) && (!f.at || e.at.includes(f.at))
+  && (!f.kind || e.kind === f.kind) && (!f.way || e.way === f.way) && (!f.year || e.date.startsWith(f.year)) && (!f.q || fold([e.title, e.victim, e.country, e.target, e.how, e.result, e.crime?.a, ...e.who.map((g) => g.name)].join('|')).includes(fold(f.q))));
 
 /** 値ごとの件数。多い順 [[値, 件数]] */
 export function tally(list, get) {
@@ -87,9 +90,25 @@ export function tally(list, get) {
   return Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+/** どこから入られたか：[呼び名, 手口, 防ぎ方] */
+export const WAYS = {
+  mail: ['メールやSNSでだます', '取引先、記者、採用担当者などになりすまし、ファイルやリンクを開かせる。', '頼みごとの連絡は、別の手段で本人に確かめる。'],
+  hole: ['機器やソフトの隙', '外から社内につなぐ機器や、仕事で使うソフトの弱い所から入る。', '使っている機器を一覧にし、更新が出たらすぐ当てる。古くなった機器は替える。'],
+  supply: ['取引先や更新を経由', '守りの弱い取引先や、ソフトの更新の仕組みを先に乗っ取る。', '取引先に渡す権限を絞り、つながりを定期的に見直す。'],
+  login: ['ログイン情報の悪用', '盗んだり当てたりしたパスワードで、本人のふりをして入る。', 'ログインの確認を二重にする。パスワードを使い回さない。'],
+  trap: ['わなのサイトやアプリ', '標的がよく見るサイトを改ざんしたり、本物に似せたアプリを配ったりする。', 'アプリは公式の配信元から入れ、閲覧ソフトを新しく保つ。'],
+  other: ['そのほか', '', ''],
+};
+/** 入口ごとの 3 年ごとの件数。{ rows: [[印, [前, 中, 後]]], known: [入口の分かる件数], all: [全部の件数] } */
+export function entries(all) {
+  const part = SPANS.map(([a, b]) => all.filter((e) => !e.crime && +e.date.slice(0, 4) >= a && +e.date.slice(0, 4) <= b)), has = part.map((l) => l.filter((e) => e.way));
+  return { rows: Object.keys(WAYS).map((k) => [k, has.map((l) => l.filter((e) => e.way === k).length)]).filter((r) => r[1].some(Boolean)).sort((a, b) => b[1][2] - a[1][2]), known: has.map((l) => l.length), all: part.map((l) => l.length) };
+}
+
 /** 3 年ごとの変化。増えた 2 つと減った 1 つ：[{ name, of: 'at' | 'kind', n: [前, 中, 後] }] */
 export const SPANS = [[2016, 2018], [2019, 2021], [2022, 2024]];
-export function shifts(list) {
+export function shifts(all) {
+  const list = all.filter((e) => !e.crime);   // 日本の身代金型の被害は 2021 年から別に集めたもの。混ぜると増えたように見える
   const part = SPANS.map(([a, b]) => list.filter((e) => +e.date.slice(0, 4) >= a && +e.date.slice(0, 4) <= b)), out = [];
   for (const of of ['at', 'kind']) {
     const T = part.map((l) => Object.fromEntries(tally(l, (e) => e[of])));
@@ -126,7 +145,7 @@ export function search(M, text, fresh = [], max = 14) {
   const nodes = Object.values(M.nodes).filter((n) => kana.includes(n.name) || fold([n.name, ...(n.aka || []), n.product || '', n.kind || '', COUNTRY[n.cc] || ''].join('|')).includes(s))
     .sort((a, b) => score(b) - score(a) || M.near[b.id].length - M.near[a.id].length);
   out.push(...nodes.map((n) => ({ key: n.path, node: n, name: n.name, sub: n.kind || n.product || '' })));
-  const hit = M.events.filter((e) => fold(`${e.victim}|${e.title}|${e.country}|${e.target}`).includes(s)).sort((a, b) => fold(b.victim + b.target).includes(s) - fold(a.victim + a.target).includes(s));
+  const hit = M.events.filter((e) => fold(`${e.victim}|${e.title}|${e.country}|${e.target}|${e.crime?.a || ''}`).includes(s)).sort((a, b) => fold(b.victim + b.target).includes(s) - fold(a.victim + a.target).includes(s));
   out.splice(6, 0, ...hit.slice(0, 6).map((e) => ({ key: `e=${e.id}`, name: e.title, sub: `${ym(e.date)}の事件` })));
   const seen = new Set(nodes.map((n) => n.name));
   for (const o of bundle(fresh.filter((k) => !seen.has(k[0]) && fold(`${k[0]}|${k[1]} ${k[2]}`).includes(s)))) out.push({ key: 'new', name: o.name, sub: `新着の脆弱性 ${o.list.length > 1 ? `${o.list.length}件` : o.list[0][0]}` });

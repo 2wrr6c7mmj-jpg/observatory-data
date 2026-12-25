@@ -257,6 +257,7 @@ class Build(unittest.TestCase):
         i = B.event_id(*row[:5])
         src["events"] = {g: [row] for g in gs}
         src["recent"]["events"] = []
+        src["ransom"]["events"] = []
         src["stories"] = {i: {"title": "題", "how": "手口。", "result": "", "names": "某社"}}
         name = src["attack"]["groups"][gs[0]]["name"]
         page = {"key": "k", "group": name, "date": "2020-01", "country": "日本", "target": "企業", "kind": "侵入", "victim": "大社", "title": "大", "how": "", "result": "",
@@ -277,6 +278,31 @@ class Build(unittest.TestCase):
         src["deep"]["events"][0]["event"] = "zzz"
         src["deep"]["events"][1]["sources"] = []
         self.assertEqual(len(bad()), 2)
+
+    def test_ransom_keeps_the_claim_apart_from_what_the_victim_admits(self):
+        src = B.load_all(self.src)
+        B.drop_retired(src)
+        row = {"key": "k", "date": "2025-01", "victim": "某社", "target": "製造", "title": "題", "how": "", "entry": "境目の機器", "result": "止まった。", "actor": "甲", "claim": "甲が盗んだと主張した。",
+               "confirmed": "会社は流出を認めていない。", "paid": "", "after": [], "gaps": [], "sources": [["a", "https://a.example/"], ["b", "https://b.example/"]], "url": "https://a.example/", "by": "某社の公表", "added": "2026-12-25"}
+        src["ransom"] = {"stats": None, "events": [row]}
+        i, bad = B.ransom_id(row), lambda: [b for b in B.check(src) if b.startswith("ransom")]
+        out = B.stories(src)
+        e = next(e for e in out["e"] if e[0] == i)
+        self.assertEqual((e[7], e[14], e[15]), ([], "hole", {"a": "甲", "c": row["claim"], "f": row["confirmed"]}))
+        self.assertNotIn(row["claim"], e[11])
+        self.assertEqual(list(out["d"][i]), ["sources"])
+        self.assertEqual(bad(), [])
+        for k, v in (("confirmed", ""), ("entry", "うわさ"), ("sources", []), ("title", "甲の攻撃"), ("result", "")):
+            src["ransom"]["events"] = [{**row, k: v}]
+            self.assertEqual(len(bad()), 1, k)
+
+    def test_entries_and_organisations_say_what_they_point_at(self):
+        src = B.load_all(self.src)
+        B.drop_retired(src)
+        self.assertEqual([b for b in B.check(src) if b.startswith(("entries", "org"))], [])
+        src["entries"] = {**src["entries"], "zzz": "mail"}
+        src["org"]["tree"][0]["orgs"][0]["groups"] = [["G0001", "", "https://a.example/"]]
+        self.assertEqual(len([b for b in B.check(src) if b.startswith(("entries", "org"))]), 2)
 
     def test_retired_group_takes_its_detailed_pages_with_it(self):
         src = B.load_all(self.src)
