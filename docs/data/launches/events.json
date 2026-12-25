@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T03:26:47Z",
+ "generated_utc": "2026-12-25T05:22:15Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1695,7 +1695,7 @@
   },
   {
    "window_start_utc": "2026-12-26T11:32Z",
-   "window_end_utc": "2026-12-26T12:01Z",
+   "window_end_utc": "2026-12-26T12:17Z",
    "areas": [
     [
      39.184,
@@ -1713,7 +1713,8 @@
    "notices": [
     "aviation:A6619/26",
     "aviation:A6620/26",
-    "aviation:P6477/26"
+    "aviation:P6477/26",
+    "maritime:ZJ458/26"
    ],
    "method": "schedule",
    "site": "酒泉",
@@ -1722,8 +1723,8 @@
     40.960482,
     100.298059
    ],
-   "azimuth_deg": 106.9,
-   "inclination_deg": 43.7,
+   "azimuth_deg": 107.4,
+   "inclination_deg": 43.9,
    "recorded_launches": [
     {
      "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
@@ -2507,7 +2508,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/",
    "slug": "h3-30-igs-optical-time-diversification-1",
    "event_index": null
   },
@@ -2525,7 +2526,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
    "slug": "long-march-12-satnet-leo-group-tbd",
    "event_index": 67
   },
@@ -2543,7 +2544,7 @@
    "country": "JPN",
    "lat": 33.544224,
    "lon": 135.889502,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
    "slug": "kairos-jsdf-sda-demonstration-satellite",
    "event_index": null
   },
@@ -2561,7 +2562,7 @@
    "country": "JPN",
    "lat": 31.2509794,
    "lon": 131.0821319,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
    "slug": "epsilon-s-demo-flight",
    "event_index": null
   },
@@ -2579,7 +2580,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/",
    "slug": "h3-22-jsdf-sda-satellite",
    "event_index": null
   },

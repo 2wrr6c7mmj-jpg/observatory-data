@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T03:26:47Z",
+ "generated_utc": "2026-12-25T05:22:15Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -89,10 +89,10 @@
     "pad": "Launch Area 94 (SLS-2 / 603)",
     "method": "schedule"
    },
-   "azimuth_deg": 106.9,
-   "inclination_deg": 43.7,
+   "azimuth_deg": 107.4,
+   "inclination_deg": 43.9,
    "estimated_window": {
-    "start_utc": "2026-12-26T11:34:00Z",
+    "start_utc": "2026-12-26T11:40:00Z",
     "end_utc": "2026-12-26T11:54:00Z"
    },
    "notice_state": "matched",
@@ -218,6 +218,47 @@
      "text": "P6477/26 NOTAMN\r\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/3006N12615E033\r\nA)RJJJ B)2612261134 C)2612261201\r\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\r\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 26 2026, 1134-1201.\r\n\r\nAREA:\r\n3035N12559E - 3004N12652E - 2937N12631E - 3008N12538E - 3035N12559E\r\n\r\nALTITUDE:\r\nSFC - UNL\r\n\r\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\r\nF)SFC G)UNL",
      "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
      "location": "RJJJ"
+    },
+    {
+     "key": "maritime:ZJ458/26",
+     "id": "ZJ458/26",
+     "dataset": "maritime",
+     "kind": "fall",
+     "kind_ja": "落下区域",
+     "issuer": "中国（海事局）",
+     "country": "CN",
+     "start_utc": "2026-12-26T11:40:00Z",
+     "end_utc": "2026-12-26T12:17:00Z",
+     "slot_start_utc": "2026-12-26T11:40:00Z",
+     "slot_end_utc": "2026-12-26T12:17:00Z",
+     "role": "main",
+     "reserve_slots": 0,
+     "place": "track",
+     "axis_gap_deg": 0.2,
+     "polygons": [
+      [
+       [
+        30.578,
+        125.997
+       ],
+       [
+        30.068,
+        126.855
+       ],
+       [
+        29.622,
+        126.503
+       ],
+       [
+        30.129,
+        125.647
+       ]
+      ]
+     ],
+     "circles": [],
+     "text": "ZJ458/26 EAST CHINA SEA ROCKET DEBRIS FALL IN AREA BOUNDED BY THE LINES JOINING 30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E AND 30-34.68N 125-59.82E （CGCS2000）FROM 261140UTC TO 261217UTC DEC.ENTERING PROHIBITED. ZHEJIANG MSA CHINA.",
+     "url": "https://www.zj.msa.gov.cn/ZJ/wszw/bmcx/hsskcx/hxjg/202612/t20261225_22953.html",
+     "location": "中国沿海"
     }
    ]
   },
