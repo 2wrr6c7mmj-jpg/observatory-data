@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T05:22:12Z",
+ "generated_utc": "2026-12-25T07:09:06Z",
  "snapshot": "snapshot-fa93e3ab50438017.json",
  "items": [
   {
@@ -1598,7 +1598,7 @@
     "site": "酒泉",
     "method": "schedule",
     "window_start_utc": "2026-12-26T11:32Z",
-    "window_end_utc": "2026-12-26T12:01Z"
+    "window_end_utc": "2026-12-26T12:17Z"
    }
   },
   {
@@ -1683,7 +1683,14 @@
     "id": "ZJ458/26",
     "snapshot": "snapshot-fa93e3ab50438017.json"
    },
-   "launch": null
+   "launch": {
+    "notice_key": "maritime:ZJ458/26",
+    "event_index": 65,
+    "site": "酒泉",
+    "method": "schedule",
+    "window_start_utc": "2026-12-26T11:32Z",
+    "window_end_utc": "2026-12-26T12:17Z"
+   }
   },
   {
    "key": "aviation:Q3066/26",
@@ -27223,176 +27230,6 @@
    "launch": null
   },
   {
-   "key": "maritime:SD1024/2026",
-   "id": "SD1024/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "董家口海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "firing",
-   "categories": [
-    "firing"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "firing",
-     "rule": "firing",
-     "matched": "GUN FIRING"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-24T04:00:00Z",
-    "end_utc": "2026-12-25T05:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "activity-period",
-    "periods": [
-     {
-      "start_utc": "2026-12-24T04:00:00Z",
-      "end_utc": "2026-12-24T09:00:00Z"
-     },
-     {
-      "start_utc": "2026-12-25T00:30:00Z",
-      "end_utc": "2026-12-25T05:30:00Z"
-     }
-    ],
-    "periods_from_text": 1,
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        35.2667,
-        120.15
-       ],
-       [
-        35.5,
-        120.15
-       ],
-       [
-        35.5,
-        120.5667
-       ],
-       [
-        35.2667,
-        120.5667
-       ]
-      ],
-      "joined": true
-     }
-    ]
-   },
-   "original": {
-    "text": "SD1024/26 YELLOW SEA GUN FIRING IN AREA BOUNDED BY THE LINES JOINING 35-16N 120-09E;35-30N 120-09E;35-30N 120-34E;35-16N 120-34E FROM 240400UTC TO 240900UTC DEC AND 250030UTC TO 250530UTC DEC. ENTERING PROHIBITED."
-   },
-   "source": {
-    "name": "董家口海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/0a7bec2bdffd0a4f.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "SD1024/2026",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:鲁航警1119/2026",
-   "id": "鲁航警1119/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "董家口海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "firing",
-   "categories": [
-    "firing"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "firing",
-     "rule": "firing",
-     "matched": "实弹射击"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-24T04:00:00Z",
-    "end_utc": "2026-12-25T05:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "periods": [
-     {
-      "start_utc": "2026-12-24T04:00:00Z",
-      "end_utc": "2026-12-24T09:00:00Z"
-     },
-     {
-      "start_utc": "2026-12-25T00:30:00Z",
-      "end_utc": "2026-12-25T05:30:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        35.2667,
-        120.15
-       ],
-       [
-        35.5,
-        120.15
-       ],
-       [
-        35.5,
-        120.5667
-       ],
-       [
-        35.2667,
-        120.5667
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "鲁航警1119/26，黄海，12月24日1200时至1700时，12月25日0830时至1330时，在35-16N 120-09E;35-30N 120-09E;35-30N 120-34E;35-16N 120-34E四点连线范围内进行实弹射击。禁止驶入。"
-   },
-   "source": {
-    "name": "董家口海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/c4366177731242e9a74c3dd6dbe7d06f.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "鲁航警1119/2026",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:A4984/26",
    "id": "A4984/26",
    "dataset": "aviation",
@@ -41252,69 +41089,6 @@
    "launch": null
   },
   {
-   "key": "aviation:P5947/26",
-   "id": "P5947/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWELW",
-   "category": "exercise",
-   "categories": [
-    "exercise"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "exercise",
-     "rule": "Q-WE",
-     "matched": "QWELW"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-10T03:00:00Z",
-    "end_utc": "2026-12-25T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "10 15 17 21-22 25 0300/0700"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "circle",
-      "points": [
-       [
-        35.685,
-        140.7464
-       ]
-      ],
-      "radius_m": 500
-     }
-    ]
-   },
-   "original": {
-    "text": "P5947/26 NOTAMN\r\nQ)RJJJ/QWELW/IV/BO/W/000/011/3541N14045E001\r\nA)RJJJ B)2612100300 C)2612250700\r\nD)10 15 17 21-22 25 0300/0700\r\nE)SIGNAL FLARE:\r\nAREA: RADIUS 500M CENTER 354106N1404447E\r\n(ON THE SEA OF ASAHI-SHI IN CHIBA)\r\nF)SFC G)1083FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P5947/26",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:U3187/26",
    "id": "U3187/26",
    "dataset": "aviation",
@@ -42540,238 +42314,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "U3348/26",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:浙航警1153/2026",
-   "id": "浙航警1153/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "舟山海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "exercise",
-   "categories": [
-    "exercise",
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "军事活动"
-    },
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-activity",
-     "matched": "军事活动"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-23T03:30:00Z",
-    "end_utc": "2026-12-25T06:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "periods": [
-     {
-      "start_utc": "2026-12-23T03:30:00Z",
-      "end_utc": "2026-12-23T08:00:00Z"
-     },
-     {
-      "start_utc": "2026-12-24T03:00:00Z",
-      "end_utc": "2026-12-24T06:30:00Z"
-     },
-     {
-      "start_utc": "2026-12-25T04:30:00Z",
-      "end_utc": "2026-12-25T06:00:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        30.5,
-        122
-       ],
-       [
-        30.5,
-        122.1778
-       ],
-       [
-        30.4,
-        122.1778
-       ],
-       [
-        30.4,
-        122
-       ]
-      ]
-     },
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        30.325,
-        122.6667
-       ],
-       [
-        30.325,
-        122.8333
-       ],
-       [
-        30.2583,
-        122.8333
-       ],
-       [
-        30.2583,
-        122.6667
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "浙航警1153/26，东海，2026年12月23日1130时至1600时、12月25日1230时至1400 时在30-30N 122-00E，30-30N 122-10.67E，30-24N 122-10.67E，30-24N 122-00E诸点连线范围内水域；2026年12月24日1100时至1430时在30-19.50N 122-40E，30-19.50N 122-50E，30-15.50N 122-50E，30-15.50N、122-40E诸点连线范围内水域，进行军事活动，禁止驶入。"
-   },
-   "source": {
-    "name": "舟山海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/22250a2d2f9342688a18d11a161c716c.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "浙航警1153/2026",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:浙航警1153/26",
-   "id": "浙航警1153/26",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "舟山海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "exercise",
-   "categories": [
-    "exercise",
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "exercise",
-     "rule": "military-exercise",
-     "matched": "军事活动"
-    },
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-activity",
-     "matched": "军事活动"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-23T03:30:00Z",
-    "end_utc": "2026-12-25T06:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "periods": [
-     {
-      "start_utc": "2026-12-23T03:30:00Z",
-      "end_utc": "2026-12-23T08:00:00Z"
-     },
-     {
-      "start_utc": "2026-12-24T03:00:00Z",
-      "end_utc": "2026-12-24T06:30:00Z"
-     },
-     {
-      "start_utc": "2026-12-25T04:30:00Z",
-      "end_utc": "2026-12-25T06:00:00Z"
-     }
-    ],
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        30.5,
-        122
-       ],
-       [
-        30.5,
-        122.1778
-       ],
-       [
-        30.4,
-        122.1778
-       ],
-       [
-        30.4,
-        122
-       ]
-      ]
-     },
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        30.325,
-        122.6667
-       ],
-       [
-        30.325,
-        122.8333
-       ],
-       [
-        30.2583,
-        122.8333
-       ],
-       [
-        30.2583,
-        122.6667
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "浙航警1153/26，东海，2026年12月23日1130时至1600时、12月25日1230时至1400 时在30-30N 122-00E，30-30N 122-10.67E，30-24N 122-10.67E，30-24N 122-00E诸点连线范围内水域；2026年12月24日1100时至1430时在30-19.50N 122-40E，30-19.50N 122-50E，30-15.50N 122-50E，30-15.50N、122-40E诸点连线范围内水域，进行军事活动，禁止驶入。"
-   },
-   "source": {
-    "name": "舟山海事局",
-    "url": "https://www.zj.msa.gov.cn/ZJ/wszw/bmcx/hsskcx/hxjg/202612/t20261222_22873.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "浙航警1153/26",
     "snapshot": "snapshot-fa93e3ab50438017.json"
    },
    "launch": null
@@ -50231,88 +49773,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "P6022/26",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:P6023/26",
-   "id": "P6023/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "RJJJ",
-    "name": null,
-    "country": "JP"
-   },
-   "q_code": "QWVLW",
-   "category": "military",
-   "categories": [
-    "military"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "military",
-     "rule": "military-source",
-     "matched": "SOURCE/JSDF"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-11-30T23:00:00Z",
-    "end_utc": "2026-12-25T05:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "FLT DATE AND TIME:\r\nNOV 30TH      2300/0000\r\nDEC 01ST-03RD 0130/0230 0430/0530 2300/0000\r\n    04TH      0130/0230 0430/0530\r\n    06TH      2300/0000\r\n    07TH-10TH 0130/0230 0430/0530 2300/0000\r\n    11TH      0130/0230 0430/0530\r\n    13TH      2300/0000\r\n    14TH-17TH 0130/0230 0430/0530 2300/0000\r\n    18TH      0130/0230 0430/0530\r\n    20TH      2300/0000\r\n    21ST-24TH 0130/0230 0430/0530 2300/0000\r\n    25TH      0130/0230 0430/0530"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        38.3703,
-        141.4333
-       ],
-       [
-        38.3486,
-        141.5664
-       ],
-       [
-        38.2781,
-        141.5797
-       ],
-       [
-        38.1656,
-        141.4672
-       ],
-       [
-        38.2733,
-        141.3589
-       ],
-       [
-        38.3703,
-        141.4333
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "P6023/26 NOTAMN\r\nQ)RJJJ/QWVLW/IV/M/W/000/060/3816N14129E007\r\nA)RJJJ B)2611302300 C)2612250530\r\nE)GROUP FLT:\r\n1.FLT AREA  : BOUNDED BY FLW POINTS\r\n382213N1412600E - 382055N1413359E - 381641N1413447E -\r\n380956N1412802E - 381624N1412132E - 382213N1412600E\r\n(KINKASAN/ISHINOMAKI-SHI IN MIYAGI)\r\n2.FLT DATE AND TIME:\r\nNOV 30TH      2300/0000\r\nDEC 01ST-03RD 0130/0230 0430/0530 2300/0000\r\n    04TH      0130/0230 0430/0530\r\n    06TH      2300/0000\r\n    07TH-10TH 0130/0230 0430/0530 2300/0000\r\n    11TH      0130/0230 0430/0530\r\n    13TH      2300/0000\r\n    14TH-17TH 0130/0230 0430/0530 2300/0000\r\n    18TH      0130/0230 0430/0530\r\n    20TH      2300/0000\r\n    21ST-24TH 0130/0230 0430/0530 2300/0000\r\n    25TH      0130/0230 0430/0530\r\n3.USING ACFT: T4(MAX 7 ACFT)\r\n4.RMK       : SOURCE/JSDF-A(RJST)\r\nF)SFC G)6000FT AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "P6023/26",
     "snapshot": "snapshot-fa93e3ab50438017.json"
    },
    "launch": null
@@ -86114,84 +85574,6 @@
    "launch": null
   },
   {
-   "key": "aviation:Y1491/26",
-   "id": "Y1491/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-21T23:00:00Z",
-    "end_utc": "2026-12-25T07:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "DAILY 2300-0700"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        43.7333,
-        132.0333
-       ],
-       [
-        43.7667,
-        131.9833
-       ],
-       [
-        43.8,
-        132.0333
-       ],
-       [
-        43.7667,
-        132.0833
-       ],
-       [
-        43.7333,
-        132.0333
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "Y1491/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/100/4346N13202E003\r\nA)UHHH B)2612212300 C)2612250700\r\nD)DAILY 2300-0700\r\nE)AIRSPACE CLSD WI AREA:\r\n434400N1320200E-434600N1315900E-434800N1320200E-\r\n434600N1320500E-434400N1320200E\r\nF)SFC  G)3000M AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y1491/26",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:E5917/26",
    "id": "E5917/26",
    "dataset": "aviation",
@@ -86946,102 +86328,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "Y1618/26",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:Y1619/26",
-   "id": "Y1619/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-23T00:00:00Z",
-    "end_utc": "2026-12-25T06:30:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "DAILY 0000-0630"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        46.8617,
-        142.8719
-       ],
-       [
-        46.835,
-        142.915
-       ],
-       [
-        46.7936,
-        142.9039
-       ],
-       [
-        46.7794,
-        142.8919
-       ],
-       [
-        46.7767,
-        142.8544
-       ],
-       [
-        46.8133,
-        142.8283
-       ],
-       [
-        46.8617,
-        142.8719
-       ]
-      ]
-     },
-     {
-      "kind": "circle",
-      "points": [
-       [
-        46.8281,
-        142.8597
-       ]
-      ],
-      "radius_m": 100
-     }
-    ]
-   },
-   "original": {
-    "text": "Y1619/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/010/4649N14252E003\r\nA)UHHH B)2612230000 C)2612250630\r\nD)DAILY 0000-0630\r\nE)AIRSPACE CLSD AS FLW:\r\n1. AREA: 465142N1425219E-465006N1425454E-464737N1425414E-\r\n         464646N1425331E-464636N1425116E-464848N1424942E-\r\n         465142N1425219E\r\n   100M AMSL-150M AMSL.\r\n2. WI CIRCLE RADIUS 0.1KM CENTRE 464941N1425135E\r\n   GND-150M AMSL.\r\nF)GND  G)150M AMSL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y1619/26",
     "snapshot": "snapshot-fa93e3ab50438017.json"
    },
    "launch": null
@@ -87847,84 +87133,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "Y1602/26",
-    "snapshot": "snapshot-fa93e3ab50438017.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:Y1702/26",
-   "id": "Y1702/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "UHHH",
-    "name": null,
-    "country": "RU"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-24T00:05:00Z",
-    "end_utc": "2026-12-25T06:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "24 25 0005-0600"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        46.9433,
-        142.7708
-       ],
-       [
-        46.9264,
-        142.7628
-       ],
-       [
-        46.9261,
-        142.7611
-       ],
-       [
-        46.9422,
-        142.7594
-       ],
-       [
-        46.9433,
-        142.7708
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "Y1702/26 NOTAMN\r\nQ)UHHH/QRTCA/IV/BO/W/000/999/4656N14246E001\r\nA)UHHH B)2612240005 C)2612250600\r\nD)24 25 0005-0600\r\nE)AIRSPACE CLSD WI AREA:\r\n465636N1424615E-465535N1424546E-465534N1424540E-\r\n465632N1424534E-465636N1424615E.\r\nF)GND  G)50M AGL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "Y1702/26",
     "snapshot": "snapshot-fa93e3ab50438017.json"
    },
    "launch": null
@@ -88798,7 +88006,7 @@
     "site": "酒泉",
     "method": "schedule",
     "window_start_utc": "2026-12-26T11:32Z",
-    "window_end_utc": "2026-12-26T12:01Z"
+    "window_end_utc": "2026-12-26T12:17Z"
    }
   },
   {
@@ -88883,7 +88091,7 @@
     "site": "酒泉",
     "method": "schedule",
     "window_start_utc": "2026-12-26T11:32Z",
-    "window_end_utc": "2026-12-26T12:01Z"
+    "window_end_utc": "2026-12-26T12:17Z"
    }
   },
   {
