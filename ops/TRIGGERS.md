@@ -189,7 +189,7 @@ flowchart LR
 | ノード | ファイル・name | 起動 | 起こされる | 起こすもの | 待ち合わせ・timeout | 読む | 書く | 監視 | 試験の門 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ow/publish |  | push（branches `main`）<br>pull_request<br>dispatch | — | — | 20 分 | 両非公開リポジトリの Actions の使用分数 | site:https://observatory-watch.pages.dev/ | — | — |
-| ow/share-cards | <br>**予定**（〜2027-01-15） | schedule `13 22 * * *`<br>dispatch | — | — | 8 分 | 両非公開リポジトリの Actions の使用分数<br>od:docs/data/sat/<br>od:docs/data/launches/zones.json | site:https://observatory-watch.pages.dev/ | なし：共有のリンクに出る絵の入れ替え。出なかった日は前の日の絵か共通の絵が出る | — |
+| ow/share-cards |  | schedule `13 22 * * *`<br>dispatch | — | — | 8 分 | 両非公開リポジトリの Actions の使用分数<br>od:docs/data/sat/<br>od:docs/data/launches/zones.json | site:https://observatory-watch.pages.dev/ | なし：共有のリンクに出る絵の入れ替え。出なかった日は前の日の絵か共通の絵が出る | — |
 | ow/screens | site | — | — | — | — | https://2wrr6c7mmj-jpg.github.io/observatory-data/data/<br>https://2wrr6c7mmj-jpg.github.io/observatory-data/data/translations/headlines-ja.json<br>同じサイトの /api/feeds・/api/naval・/api/exercises | — | — | — |
 | ow/api-maintenance | pages-function | — | — | — | — | 各報道源 | D1:報道・演習・艦艇（/api/feeds・/api/exercises・/api/naval が読む） | — | — |
 | ow/api-translations | pages-function | — | — | — | — | — | D1:見出しの日本語訳（japanese_texts・public_records） | — | — |

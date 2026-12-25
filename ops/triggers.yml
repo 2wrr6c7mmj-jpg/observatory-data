@@ -800,8 +800,6 @@ nodes:
   ow/share-cards:
     repo: observatory-watch
     timeout_min: 8
-    state: planned
-    until: 2027-01-15
     starts:
       - {schedule: '13 22 * * *'}
       - {dispatch: true}
