@@ -2,7 +2,7 @@
 export const COUNTRY = { CN: '中国', RU: 'ロシア', IR: 'イラン', KP: '北朝鮮', KR: '韓国', IN: 'インド', PK: 'パキスタン', VN: 'ベトナム', LB: 'レバノン', PS: 'パレスチナ', TR: 'トルコ', NG: 'ナイジェリア', AE: 'UAE', JP: '日本', US: '米国', RO: 'ルーマニア', BY: 'ベラルーシ', BR: 'ブラジル', UA: 'ウクライナ', IL: 'イスラエル', KZ: 'カザフスタン' };
 export const AIM = { 諜: '情報収集', 金: '金銭', 壊: '破壊・妨害', 監: '個人の監視', 宣: '世論への働きかけ', 準: '有事に備えた潜入' };
 /** 上の帯に並ぶ画面。国の画面（CN など）は住所だけ持つ */
-export const VIEWS = { all: '最初', events: '事件', groups: '集団', targets: '標的', jp: '日本', ransom: '身代金型', way: '入口', tool: 'マルウェア・ソフト', vul: '脆弱性', new: '新着', unit: '背後の組織' };
+export const VIEWS = { all: '地図', events: '事件', groups: '集団', targets: '標的', jp: '日本', ransom: '身代金型', way: '入口', tool: 'マルウェア・ソフト', vul: '脆弱性', new: '新着', unit: '背後の組織', menu: '一覧' };
 /** 絞り込みの「誰が」に使う印。身代金型の犯罪集団は国でなく crime、国の名指しが無い集団は none */
 export const sides = (e) => (e.crime ? ['crime'] : e.who.map((g) => g.cc || 'none'));
 export const SIDE = (k) => (k === 'crime' ? '犯罪集団' : COUNTRY[k] || '名指しなし');

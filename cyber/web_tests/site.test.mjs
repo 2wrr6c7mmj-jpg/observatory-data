@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { LANDS, VIEWS, bundle, deed, entries, field, listUrl, maker, model, next, parts, pick, route, safeUrl, search, shifts, slug, ties, word } from '../../cybersite/js/model.mjs';
+import { camera, plane, trails } from '../../cybersite/js/atlas.mjs';
+import { PLACE } from '../../cybersite/js/places.mjs';
 import { views } from '../../cybersite/js/views.mjs';
 
 const at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
@@ -105,4 +107,12 @@ test('身代金型の被害は別に数える：変化と入口の割合に混�
   assert.ok(S.show({ view: 'way' }).html.includes(`入口が分かる事件${way.known.reduce((x, y) => x + y, 0)}件`));
   assert.equal(pick(M, { from: 'crime' }).length, 30); assert.equal(pick(M, { q: '甲団' }).length, 30);
   const h = S.show({ event: 'r0' }).html; assert.ok(h.includes('犯人側の主張') && h.includes('認めていない'));
+});
+
+test('地図：線は事件と標的の国ごとに 1 本、位置の決められない標的は引かず、主な国がどの画面の幅にも収まる', () => {
+  const M = model(data('graph'), data('events')), S = views(data('graph'), data('changes'), data('meta'), M), L = S.ops.list({ from: '', to: '', year: '' });
+  assert.ok(L.every((e) => !e.crime)); const T = trails(L); assert.ok(T.length); assert.ok(T.every((o) => PLACE[o.to] && o.e.who.length));
+  assert.equal(new Set(T.map((o) => o.e.id + o.to)).size, T.length);
+  assert.deepEqual(trails([{ id: 'x', who: [{ cc: 'CN' }], to: ['世界'] }, { id: 'y', who: [], to: ['日本'] }]), []);
+  for (const [w, h] of [[320, 380], [375, 390], [640, 520], [1200, 600]]) for (const k of ['日本', '中国', 'ロシア', '北朝鮮', 'イラン', '米国', 'イスラエル', 'インド', 'ウクライナ']) { const [x, y] = camera({}, w, h)(...plane(PLACE[k])); assert.ok(x > 6 && x < w - 6 && y > 6 && y < h - 6, `${w} ${k} ${x} ${y}`); }
 });

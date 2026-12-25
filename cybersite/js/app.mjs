@@ -1,6 +1,7 @@
 // 読み込みと、画面の切り替え・検索・絞り込み。画面の移動は普通のリンク（#住所）。
 import { esc, listUrl, model, route, search } from './model.mjs';
 import { views } from './views.mjs';
+import { operate } from './ops.mjs';
 
 const BASE = 'https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/';
 const $ = (id) => document.getElementById(id);
@@ -21,9 +22,10 @@ function start(D, T, C, I) {
   function render(state, focus) {
     const r = route(location.hash, M); now = S.show(r); key = r.key; opened = 40;
     body.innerHTML = now.html;
+    const box = body.querySelector('.ops'); if (box) operate(box, S.ops);
     while (state?.opened > opened && more()) { /* 開いていた所まで戻す */ }
     body.querySelectorAll('details').forEach((d, i) => { d.open = Boolean(state?.folds?.includes(i)); });
-    document.title = `${now.title ? `${now.title} — ` : ''}Cyber-Watch`;
+    $('nav').dataset.on = r.tab; document.title = `${now.title ? `${now.title} — ` : ''}Cyber-Watch`;
     for (const a of $('nav').children) { const on = a.dataset.p === r.tab; if (on) { a.setAttribute('aria-current', 'page'); $('nav').scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); }
     if (focus) body.querySelector('h1')?.focus({ preventScroll: true });
     scrollTo(0, state?.y || 0);
@@ -35,6 +37,7 @@ function start(D, T, C, I) {
     return left > 0;
   }
 
+  // スマホの下の帯は 5 つだけ。ほかの画面では「一覧」に印を付ける（cyber.css）
   $('nav').innerHTML = S.nav.map(([k, t]) => `<a href="${url(k)}" data-p="${k}">${t}</a>`).join('');
   $('about').innerHTML = S.about();
   history.scrollRestoration = 'manual';
