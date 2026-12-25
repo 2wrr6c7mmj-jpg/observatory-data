@@ -2,7 +2,7 @@
 import { CENTER, COAST, DOTS } from './world.mjs';
 import { HOME, PLACE } from './places.mjs';
 
-const RAD = Math.PI / 180, FAR = 118, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RAD = Math.PI / 180, FAR = 118;
 const mix = (h, a) => `rgba(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',')},${a})`;
 /** 緯度と経度 → 中心からの距離と方位をそのまま保つ平面（度） */
 export function plane([lat, lon]) {
@@ -27,22 +27,22 @@ const along = (o, u) => { const dx = o.b[0] - o.a[0], dy = o.b[1] - o.a[1], d = 
 
 export class Atlas {
   constructor(cv, onSelect) {
-    this.cv = cv; this.g = cv.getContext('2d'); this.back = document.createElement('canvas'); this.over = document.createElement('canvas'); this.view = { rot: 0, zoom: 1 }; this.lines = []; this.sel = null; this.raf = 0; this.seen = false; this.onSelect = onSelect;
+    this.cv = cv; this.g = cv.getContext('2d'); this.back = document.createElement('canvas'); this.over = document.createElement('canvas'); this.view = { rot: 0, zoom: 1 }; this.lines = []; this.sel = null; this.raf = 0; this.onSelect = onSelect;
     const css = getComputedStyle(document.documentElement); this.tint = (k) => css.getPropertyValue(`--${k}`).trim() || '#8f8f8f';
-    this.ro = new ResizeObserver(() => this.size()); this.ro.observe(cv); this.io = new IntersectionObserver(([x]) => { this.seen = x.isIntersecting; this.go(); }); this.io.observe(cv);
+    this.ro = new ResizeObserver(() => this.size()); this.ro.observe(cv);
     let p = null;
     cv.addEventListener('pointerdown', (e) => { p = { x: e.clientX, y: e.clientY, r: this.view.rot, m: false }; });
     cv.addEventListener('pointermove', (e) => { if (!p) return; const d = e.clientX - p.x; if (!p.m && Math.abs(d) < 6) return; if (!p.m) { p.m = true; cv.setPointerCapture(e.pointerId); } this.view.rot = p.r - d * .3; this.stale = true; this.go(); });
     cv.addEventListener('pointerup', (e) => { if (p && !p.m) this.pick(e); p = null; }); cv.addEventListener('pointercancel', () => { p = null; });
   }
-  stop() { this.ro.disconnect(); this.io.disconnect(); this.dead = true; }
+  stop() { this.ro.disconnect(); this.dead = true; }
   size() { const r = this.cv.getBoundingClientRect(); if (!r.width) return; this.W = r.width; this.H = r.height; this.D = Math.min(2, devicePixelRatio || 1); for (const c of [this.cv, this.back, this.over]) { c.width = this.W * this.D; c.height = this.H * this.D; } this.stale = true; this.go(); }
   set(events, sel, focus) {
-    if (events !== this.src) { this.src = events; this.lines = trails(events); const L = this.lines, n = Math.min(46, L.length); this.shots = Array.from({ length: n }, (_, i) => ({ o: L[Math.floor(i * L.length / n)], p: (i * .618) % 1, v: .16 + (i * .37 % 1) * .12 })); }
+    if (events !== this.src) { this.src = events; this.lines = trails(events); }
     this.sel = sel; this.focus = focus; this.stale = true; this.go();
   }
   move(o) { if (o.home) this.view = { rot: 0, zoom: 1 }; if (o.zoom) this.view.zoom = Math.max(.7, Math.min(4, this.view.zoom * o.zoom)); if (o.rot) this.view.rot += o.rot; this.stale = true; this.go(); }
-  go() { if (!this.raf && !this.dead) this.raf = requestAnimationFrame((t) => this.frame(t)); }
+  go() { if (!this.raf && !this.dead) this.raf = requestAnimationFrame(() => this.frame()); }
   path(c, o, a = 0, b = 1, n = 26) { c.beginPath(); let on = false; for (let i = 0; i <= n; i++) { const q = this.at(...along(o, a + (b - a) * i / n)); if (!q) { on = false; continue; } if (on) c.lineTo(...q); else c.moveTo(...q); on = true; } }
 
   ground() {
@@ -82,19 +82,14 @@ export class Atlas {
       }
     }
   }
-  frame(t) {
+  frame() {
     this.raf = 0; if (this.dead || !this.W) return; if (!this.cv.isConnected) return this.stop(); if (this.stale) { this.ground(); this.stale = false; }
-    const c = this.g, { W, H, D, at } = this, still = calm(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.cv.width, this.cv.height); c.drawImage(this.back, 0, 0); c.setTransform(D, 0, 0, D, 0, 0); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-    if (!still) for (const s of this.shots || []) {
-      const p = (s.p + t / 1000 * s.v) % 1.25, u = Math.min(1, p), col = this.tint(COLORED[s.o.cc] ? s.o.cc : 'o');
-      if (p < 1) { c.strokeStyle = mix(col, .95); c.lineWidth = 1.7; this.path(c, s.o, Math.max(0, u - .13), u, 7); c.stroke(); const q = at(...along(s.o, u)); if (q) { c.fillStyle = '#fff'; c.beginPath(); c.arc(...q, 1.5, 0, 7); c.fill(); } }
-      else { const q = at(...s.o.b), k = (p - 1) / .25; if (q) { c.strokeStyle = mix(col, .8 * (1 - k)); c.lineWidth = 1.2; c.beginPath(); c.ellipse(...q, 3 + k * 13, (3 + k * 13) * .62, 0, 0, 7); c.stroke(); } }
-    }
+    const c = this.g, { W, H, D, at } = this; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.cv.width, this.cv.height); c.drawImage(this.back, 0, 0); c.setTransform(D, 0, 0, D, 0, 0); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
     for (const o of this.lines) if (o.e === this.sel) {
-      const col = this.tint(COLORED[o.cc] ? o.cc : 'o'), u = still ? 1 : (t / 1900) % 1.3; for (const [w, a] of [[6, .2], [2.8, .8]]) { c.strokeStyle = mix(col, a); c.lineWidth = w; this.path(c, o); c.stroke(); } c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 1.2; this.path(c, o); c.stroke();
-      const q = at(...along(o, Math.min(1, u))), z = at(...o.b); if (q && u < 1) { c.fillStyle = '#fff'; c.beginPath(); c.arc(...q, 3.4, 0, 7); c.fill(); } if (z) { c.strokeStyle = '#fff'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(...z, 11, 7, 0, 0, 7); c.stroke(); }
+      const col = this.tint(COLORED[o.cc] ? o.cc : 'o'); for (const [w, a] of [[6, .2], [2.8, .8]]) { c.strokeStyle = mix(col, a); c.lineWidth = w; this.path(c, o); c.stroke(); } c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 1.2; this.path(c, o); c.stroke();
+      const z = at(...o.b); if (z) { c.strokeStyle = '#fff'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(...z, 11, 7, 0, 0, 7); c.stroke(); }
     }
-    c.globalCompositeOperation = 'source-over'; c.drawImage(this.over, 0, 0, W, H); if (this.seen && !still) this.go();
+    c.globalCompositeOperation = 'source-over'; c.drawImage(this.over, 0, 0, W, H);
   }
   pick(e) {
     const r = this.cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = 18, hit = null;

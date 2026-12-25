@@ -117,8 +117,6 @@ summary { min-height: 48px; display: flex; align-items: center; cursor: pointer;
 .path { margin-top: 16px; }
 .wire { display: flex; align-items: center; position: relative; overflow: hidden; height: 26px; }
 .wire::before { content: ""; position: absolute; inset: 12px 6px; background: linear-gradient(90deg, var(--c), var(--t)); }
-.wire::after { content: ""; position: absolute; inset: 11px 0; background: linear-gradient(90deg, transparent 78%, #fff); transform: translateX(-100%); animation: run 3.4s cubic-bezier(.5, 0, .5, 1) infinite; }
-@keyframes run { 70%, 100% { transform: translateX(0); opacity: 0; } 60% { opacity: 1; } }
 .wire i { position: relative; z-index: 1; flex: none; width: 13px; height: 13px; border-radius: 50%; background: var(--c); }
 .wire i:last-child { background: var(--bg); border: 2px solid var(--t); }
 .wire span { position: relative; z-index: 1; margin: auto; padding: 0 10px; background: var(--bg); font-size: 14px; line-height: 1.6; color: var(--ink); }
@@ -233,4 +231,4 @@ footer details p { font-size: 14px; color: var(--dim); margin: 8px 0; max-width:
   .fil { grid-area: fil; } .stage { grid-area: stage; height: auto; } .time { grid-area: time; } .brief { grid-area: brief; overflow: auto; } .logbox { grid-area: log; overflow: auto; margin: 0; }
   .ops .set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .wire::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
