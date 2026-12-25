@@ -1,6 +1,7 @@
 // 読み込みと、画面の切り替え・検索・絞り込み。画面の移動は普通のリンク（#住所）。
 import { esc, listUrl, model, route, search } from './model.mjs';
 import { views } from './views.mjs';
+import { mount } from './flow.mjs';
 
 const BASE = 'https://2wrr6c7mmj-jpg.github.io/observatory-data/data/cyber/';
 const $ = (id) => document.getElementById(id);
@@ -21,6 +22,7 @@ function start(D, T, C, I) {
   function render(state, focus) {
     const r = route(location.hash, M); now = S.show(r); key = r.key; opened = 40;
     body.innerHTML = now.html;
+    const fl = body.querySelector('.flow'); if (fl) mount(fl, S.flow);
     while (state?.opened > opened && more()) { /* 開いていた所まで戻す */ }
     body.querySelectorAll('details').forEach((d, i) => { d.open = Boolean(state?.folds?.includes(i)); });
     document.title = `${now.title ? `${now.title} — ` : ''}Cyber-Watch`;

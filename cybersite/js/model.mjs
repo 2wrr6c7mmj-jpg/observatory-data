@@ -90,6 +90,22 @@ export function tally(list, get) {
   return Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+/** 誰が誰を狙ったか：流れの図の材料。名前の位置は全期間の数で決め、年を替えても動かさない。身代金型の被害は日本の分だけなので混ぜない。
+    { left, right: [{ k, name, c, n, y, h }], links: [[左, 右, 件数]], total }（y・h は 0〜1） */
+export function flow(M, { by = 'to', to = '', year = '' } = {}) {
+  const base = M.events.filter((e) => !e.crime && (!to || e.to.includes(to))), list = base.filter((e) => !year || e.date.startsWith(year)), side = (e) => [...new Set(sides(e).map((k) => (k === 'none' || LANDS[k] ? k : 'other')))];
+  const lk = ['CN', 'RU', 'KP', 'IR', 'US', 'other', 'none'].filter((k) => base.some((e) => side(e).includes(k)));
+  const top = tally(base, (e) => e[by]).map((r) => r[0]).filter((k) => k !== to).slice(0, 7); if (by === 'to' && !to && !top.includes('日本') && base.some((e) => e.jp)) top[6] = '日本';
+  const rk = [...top, ''], ends = (e) => { const r = new Set(e[by].filter((k) => k !== to).map((k) => (top.includes(k) ? k : ''))); return r.size ? [...r] : ['']; };
+  const place = (keys, get) => {
+    const v = keys.map((k) => base.filter((e) => get(e).includes(k)).length), min = .076, gap = .012, rest = 1 - keys.length * min - (keys.length - 1) * gap, sum = Math.max(1, v.reduce((a, b) => a + b, 0)); let y = 0;
+    return keys.map((k, i) => { const h = min + rest * v[i] / sum, o = { k, n: list.filter((e) => get(e).includes(k)).length, y, h }; y += h + gap; return o; });
+  };
+  const left = place(lk, side).map((o) => ({ ...o, c: LANDS[o.k] ? o.k : 'o', name: { other: 'ほかの国', none: '名指しなし' }[o.k] || LANDS[o.k] })), right = place(rk, ends).map((o) => ({ ...o, c: o.k === '日本' ? 'JP' : 'w', name: o.k || 'ほか・不明' }));
+  const n = {}; for (const e of list) for (const a of side(e)) for (const b of ends(e)) { const k = `${lk.indexOf(a)},${rk.indexOf(b)}`; n[k] = (n[k] || 0) + 1; }
+  return { left, right, links: Object.entries(n).map(([k, v]) => [...k.split(',').map(Number), v]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), total: list.length, span: [base.at(-1)?.date.slice(0, 4), base[0]?.date.slice(0, 4)] };
+}
+
 /** どこから入られたか：[呼び名, 手口, 防ぎ方] */
 export const WAYS = {
   mail: ['メールやSNSでだます', '取引先、記者、採用担当者などになりすまし、ファイルやリンクを開かせる。', '頼みごとの連絡は、別の手段で本人に確かめる。'],

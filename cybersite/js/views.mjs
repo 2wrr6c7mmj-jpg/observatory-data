@@ -1,5 +1,5 @@
 // 画面の文と一覧（HTML の文字列）。show(住所) が { title, html } を返す。
-import { AIM, COUNTRY, LANDS, SIDE, SPANS, VIEWS, WAYS, bundle, counts, entries, esc, jd, listUrl, md, next, pick, safeUrl, shifts, sides, tally, ties, word, ym } from './model.mjs';
+import { AIM, COUNTRY, LANDS, SIDE, SPANS, VIEWS, WAYS, bundle, counts, entries, esc, flow, jd, listUrl, md, next, pick, safeUrl, shifts, sides, tally, ties, word, ym } from './model.mjs';
 
 export function views(D, C, I, M) {
   const { nodes: N, near } = M, NOW = +I.updated.slice(0, 4), num = (n) => n.toLocaleString('ja-JP');
@@ -19,16 +19,36 @@ export function views(D, C, I, M) {
   const product = (n) => esc(n.product || '悪用の確認済み一覧に無い脆弱性');
 
   // 事件：上から 誰が → 手口 → 誰に、どうなった
-  const card = (e) => { const g = e.who[0]; return `<article class="case" style="--c:var(--${cc(g)})"><time>${ym(e.date)}</time><div class="run"><div class="by">${e.crime ? `<span class="who">${actor(e)}</span>${e.crime.a ? `<small>${e.crime.c ? 'と名乗る集団' : '身代金型の犯罪集団'}</small>` : ''}` : `${e.who.slice(0, 2).map(name).join('、')}<small>${esc(land(g))}</small>`}</div>${e.how ? `<p>${esc(e.how)}</p>` : ''}</div><h3>${to(`e=${e.id}`, esc(e.title))}</h3>${e.result ? `<p class="end">${esc(e.result)}</p>` : ''}</article>`; };
+  const route = (e, big) => {
+    const g = e.who[0], x = e.crime, who = x ? `<b>${actor(e)}</b><small>${x.a ? (x.c ? 'と名乗る集団' : '身代金型の犯罪集団') : ''}</small>` : `<b>${(big ? e.who : e.who.slice(0, 2)).map(name).join('、')}</b><small>${esc([...new Set(e.who.map(land))].join('、'))}</small>`;
+    const lands = big ? e.to.map((c) => to(`to=${c}`, esc(c))) : e.to.slice(0, 3).map(esc), fields = big ? e.at.map((t) => to(`at=${t}`, esc(t))) : e.at.slice(0, 2).map(esc), aim = [lands.join('、') + (lands.length < e.to.length ? 'ほか' : ''), fields.join('、')].filter(Boolean);
+    return `<div class="path${big ? ' big' : ''}" style="--c:var(--${cc(g)});--t:var(--${e.jp ? 'JP' : 'w'})"><div class="wire"><i></i><span>${e.way && e.way !== 'other' ? WAYS[e.way][0] : esc(e.kind)}</span><i></i></div><div class="ends"><p><span class="sr">誰が：</span>${who}</p><p><span class="sr">誰に：</span><b>${esc(e.victim) || aim[0] || '標的は不明'}</b><small>${(e.victim ? aim : aim.slice(1)).join('・')}</small></p></div></div>`;
+  };
+  const card = (e) => `<article class="case"><time>${ym(e.date)}</time><h3>${to(`e=${e.id}`, esc(e.title))}</h3>${route(e)}${e.how ? `<p>${esc(e.how)}</p>` : ''}${e.result ? `<p class="end">${esc(e.result)}</p>` : ''}</article>`;
   const actor = (e) => (e.crime.a ? `${esc(e.crime.a)}` : '犯人の公表なし');
   const row = (e, who = true) => to(`e=${e.id}`, `<time>${ym(e.date)}</time><span><b>${esc(e.title)}</b><small>${e.crime ? `<i class="d" style="--c:var(--o)"></i>${who ? actor(e) : ''}` : who ? `${e.who.slice(0, 1).map((g) => `${dot(g)}${esc(g.name)}`).join('')}` : ''}<em>${esc(e.kind)}</em></small></span>`, 'line');
   const thing = (id, right = '') => to(N[id].path, `<span><b>${esc(N[id].name)}</b><small>${N[id].t === 'c' ? product(N[id]) : esc(N[id].kind)}</small></span>${right ? `<b class="n">${right}</b>` : ''}`, 'line two');
   const tags = (list) => `<div class="tags">${list.map((g) => to(g.path, `${dot(g)}${esc(g.name)}`)).join('')}</div>`;
-  const byYear = (list) => { const T = Object.fromEntries(tally(list, (e) => e.date.slice(0, 4))), Y = Object.keys(T).map(Number); if (Y.length < 3 || list.length < 6) return ''; const a = Math.min(...Y), max = Math.max(...Object.values(T)); return `<div class="yr" role="img" aria-label="${Y.map((y) => `${y}年 ${T[y]}件`).join('、')}">${Array.from({ length: NOW - a + 1 }, (_, i) => a + i).map((y) => `<div><s style="height:${(T[y] || 0) / max * 64}px"></s><em>${y === a || (y % 5 === 0 && y - a > 2) ? y : ''}</em></div>`).join('')}</div>`; };
+const FROM = Math.min(NOW, ...M.events.map((e) => +e.date.slice(0, 4) || NOW));
+  const byYear = (list, c = 'hot') => { const T = Object.fromEntries(tally(list, (e) => e.date.slice(0, 4))), Y = Object.keys(T).map(Number); if (Y.length < 3 || list.length < 6) return ''; const a = Math.min(...Y), max = Math.max(...Object.values(T)); return `<div class="yr" style="--c:var(--${c})" role="img" aria-label="${Y.map((y) => `${y}年 ${T[y]}件`).join('、')}">${Array.from({ length: NOW - a + 1 }, (_, i) => a + i).map((y) => `<div><s style="height:${(T[y] || 0) / max * 84}px"></s><em>${y === a || (y % 5 === 0 && y - a > 2) ? y : ''}</em></div>`).join('')}</div>`; };
+  // 集団の活動の跡：2005 年から今年まで、事件のあった年に線を立てる
+  const trace = (g) => { if (!g.ev.length) return ''; const T = Object.fromEntries(tally(g.ev, (e) => e.date.slice(0, 4))); return `<svg class="trace" viewBox="0 0 ${(NOW - FROM + 1) * 4} 20" aria-hidden="true">${Array.from({ length: NOW - FROM + 1 }, (_, i) => { const n = T[FROM + i] || 0, h = n ? Math.min(20, 6 + n * 3) : 1; return `<rect x="${i * 4}" y="${20 - h}" width="2" height="${h}"${n ? '' : ' class="z"'}/>`; }).join('')}</svg>`; };
+  function flowParts(o) {
+    const F = flow(M, o), base = { year: o.year, to: o.to };
+    const go = (side, n) => (side === 'l' ? (n.k === 'other' ? '' : listUrl({ from: n.k, ...base })) : !n.k ? '' : listUrl({ ...base, [o.by]: n.k }));
+    const col = (side, L) => L.map((n, i) => { const k = n.n ? go(side, n) : '', at = `class="${side}${n.n ? '' : ' off'}" data-s="${side}" data-k="${i}" style="top:${(n.y * 100).toFixed(2)}%;height:${(n.h * 100).toFixed(2)}%;--c:var(--${n.c})"`, t = `<span>${esc(n.name)}</span><b class="n">${n.n}</b>`; return k ? `<a href="#${esc(encodeURIComponent(k).replaceAll('%3D', '='))}" ${at}>${t}</a>` : `<div ${at}>${t}</div>`; }).join('');
+    return { flow: F, names: col('l', F.left) + col('r', F.right), count: `<b class="n">${num(F.total)}</b>件<span>${o.year ? `${o.year}年` : `${F.span.join('〜')}年`}</span>` };
+  }
+  function flowBox(o, title, tail = '') {
+    const v = flowParts(o), list = M.events.filter((e) => !e.crime && (!o.to || e.to.includes(o.to))), T = Object.fromEntries(tally(list, (e) => e.date.slice(0, 4))), max = Math.max(1, ...Object.values(T)); if (!list.length) return '';
+    const bar = (y) => { const E = list.filter((e) => e.date.startsWith(y)), T1 = Object.fromEntries(tally(E, (e) => (LANDS[e.who[0]?.cc] ? e.who[0].cc : 'o'))), by = ['CN', 'RU', 'KP', 'IR', 'US', 'o'].filter((k) => T1[k]).map((k) => [k, T1[k]]); return `<button type="button" data-y="${y}" aria-pressed="false" aria-label="${y}年 ${E.length}件"><i style="height:${E.length / max * 100}%">${by.map(([k, n]) => `<u style="flex:${n};background:var(--${k})"></u>`).join('')}</i></button>`; };
+    return `<section class="flow" data-by="${o.by}" data-to="${esc(o.to || '')}" data-year="" data-flow="${esc(JSON.stringify(v.flow))}"><h2>${title}</h2><div class="fh">${o.to ? '' : '<div class="pickby"><button type="button" data-by="to" aria-pressed="true">国</button><button type="button" data-by="at" aria-pressed="false">分野</button></div>'}<p class="count" aria-live="polite">${v.count}</p></div><div class="stage"><canvas aria-hidden="true"></canvas><div class="names">${v.names}</div></div>`
+      + `<div class="years">${Array.from({ length: NOW - FROM + 1 }, (_, i) => bar(String(FROM + i))).join('')}</div><div class="ybar"><span class="n">${FROM}</span><button type="button" class="play">年ごとに再生</button><span class="n">${NOW}</span></div><p class="sub">左が攻撃したとされる側、右が標的。太さは公表された事件の数で、標的が複数なら、それぞれに数えます。2025年からは主な事件だけを集めています。${tail}</p></section>`;
+  }
 
   const trend = (list) => shifts(list).map((o) => { const [a, , c] = o.n, max = Math.max(...o.n), k = o.of === 'at' ? `${o.name}を狙う事件` : (o.name.endsWith('攻撃') ? o.name : `${o.name}の事件`); return `<div class="shift"><h3>${esc(k)}が、${c > a ? '増えた' : '減った'}</h3>${o.n.map((n, i) => `<div><span class="n">${SPANS[i].join('–')}</span><u style="width:${n / max * 72}%"${i === 2 ? ' class="hot"' : ''}></u><b class="n">${n}</b></div>`).join('')}</div>`; }).join('');
   const groupList = (list) => [...list].sort((a, b) => b.ev.length - a.ev.length || a.name.localeCompare(b.name));
-  const groupRow = (g) => to(g.path, `<span><b>${dot(g)}${esc(g.name)}</b><small>${esc(g.deep?.lead || g.p.w)}</small></span>${g.ev.length ? `<b class="n">${g.ev.length}</b>` : ''}`, 'line two');
+  const groupRow = (g) => to(g.path, `<span><b>${dot(g)}${esc(g.name)}</b><small>${esc(g.deep?.lead || g.p.w)}</small></span>${g.ev.length ? `<span class="act" style="--c:var(--${cc(g)})">${trace(g)}<b class="n">${g.ev.length}</b></span>` : ''}`, 'line two');
   const kindOf = (list) => bars(tally(list, (e) => e.kind).slice(0, 6), (k) => listUrl({ kind: k }));
 
   function events(f = {}) {
@@ -41,8 +61,9 @@ export function views(D, C, I, M) {
 
   const VIEW = {
     all() {
-      const jp = M.events.filter((e) => e.jp).length, door = (k, t, n) => to(k, `${t}${n ? `<b class="n">${num(n)}</b>` : ''}`);
-      return { title: '', html: `<h1 class="sr" tabindex="-1">Cyber-Watch</h1><nav class="doors" aria-label="入口">${door('events', '事件', M.events.length)}${door('groups', '集団', M.groups.length)}${door('targets', '標的の国と分野')}${door('jp', '日本が標的', jp)}${door('ransom', '身代金型の被害', M.events.filter((e) => e.crime).length)}${door('way', '入口の傾向')}${door('tool', 'マルウェア・ソフト', M.tools)}${door('vul', '脆弱性', M.cves)}${door('unit', '背後の組織')}${door('new', '新着')}</nav><div class="cols"><div>`
+      const jp = M.events.filter((e) => e.jp).length, door = (k, t, n) => to(k, `<b class="n">${num(n)}</b><span>${t}</span>`);
+      const lands = tally(M.events, (e) => e.to).length, way = entries(M.events), top = way.rows[0];
+      return { title: '', html: `<h1 class="sr" tabindex="-1">Cyber-Watch</h1>${flowBox({ by: 'to' }, '誰が、誰を狙ったか', '日本の身代金型の被害は、別の画面で数えています。')}<nav class="doors" aria-label="入口">${door('events', '事件', M.events.length)}${door('groups', '集団', M.groups.length)}${door('targets', '標的の国と地域', lands)}${door('jp', '日本が標的', jp)}${door('ransom', '身代金型の被害', M.events.filter((e) => e.crime).length)}${door('way', '入口が分かる事件', way.known.reduce((a, b) => a + b, 0))}${door('tool', 'マルウェア・ソフト', M.tools)}${door('vul', '脆弱性', M.cves)}${door('unit', '組織に結び付いた集団', M.org.flatMap((o) => o[1]).flatMap(function f(u) { return [...u[2], ...u[3].flatMap(f)]; }).length)}${door('new', '新着の脆弱性', C.cves.length)}</nav><div class="cols"><div>`
         + sec('最近の事件', M.events.filter((e) => e.how || e.result).slice(0, 5).map(card).join('') + to('events', '事件をすべて見る', 'btn')) + '</div><div>' + sec(`${SPANS[0].join('〜')}年と${SPANS.at(-1).join('〜')}年の変化`, trend(M.events), '3年ごとの、公表された事件の数')
         + sec('よく狙われる国', bars(tally(M.events, (e) => e.to).slice(0, 6), (k) => `to=${k}`)) + sec('詳しく読める事件', M.events.filter((e) => e.deep?.steps).slice(0, 8).map((e) => row(e)).join('')) + '</div></div>' };
     },
@@ -56,7 +77,7 @@ export function views(D, C, I, M) {
     targets: () => ({ title: '標的', html: head('標的', '国と分野ごとの事件の数です。') + '<div class="cols"><div>' + sec('国', cutBars(tally(M.events, (e) => e.to), 'to')) + '</div><div>' + sec('分野', cutBars(tally(M.events, (e) => e.at), 'at')) + '</div></div>' }),
     jp() {
       const L = M.events.filter((e) => e.jp), crime = L.filter((e) => e.crime), named = L.filter((e) => e.victim && !e.crime), rest = L.filter((e) => !e.victim);
-      return { title: '日本が標的', html: head('日本が標的', `事件${L.length}件。狙われただけで、侵入が確かめられていないものも入っています。`) + byYear(L) + sec('被害先の名前が分かる事件', cut(named, 12, card), `${named.length}件`)
+      return { title: '日本が標的', html: head('日本が標的', `事件${L.length}件。狙われただけで、侵入が確かめられていないものも入っています。`) + flowBox({ by: 'at', to: '日本' }, '日本のどこが狙われたか') + sec('被害先の名前が分かる事件', cut(named, 12, card), `${named.length}件`)
         + sec('身代金型の被害', crime.length ? crime.slice(0, 6).map((e) => row(e)).join('') + to('ransom', `${crime.length}件をすべて見る`, 'btn') : '', `${crime.length}件`)
         + sec('誰が狙ったか', bars(tally(L, sides).map(([k, n]) => [k, n, SIDE(k)]), (k) => listUrl({ from: k, to: '日本' }))) + sec('狙われた分野', bars(tally(L, (e) => e.at).slice(0, 8), (k) => listUrl({ to: '日本', at: k })))
         + sec('ほかの事件', cut(rest, 10, (e) => row(e)), `${rest.length}件`) + sec('日本を狙った集団', tags(groupList(M.groups.filter((g) => g.jp)))) };
@@ -101,7 +122,7 @@ export function views(D, C, I, M) {
   function land_(k) {
     const L = M.groups.filter((g) => g.cc === k), E = M.events.filter((e) => e.who.some((g) => g.cc === k)), aims = tally(L, (g) => [...g.p.a]);
     const note = k === 'US' ? '米国との結びつきは、どれも調査会社、研究機関、報道の評価です。' : '';
-    return { title: `${LANDS[k]}とされる集団`, html: head(`${LANDS[k]}とされる集団`, `${L.length}集団、事件${num(E.length)}件。${note}`) + dl([['狙い', aims.map(([a, n]) => `${AIM[a]} ${n}`).join('、')]]) + byYear(E) + sec('変化', trend(E), '3年ごとの、公表された事件の数')
+    return { title: `${LANDS[k]}とされる集団`, html: head(`${LANDS[k]}とされる集団`, `${L.length}集団、事件${num(E.length)}件。${note}`) + dl([['狙い', aims.map(([a, n]) => `${AIM[a]} ${n}`).join('、')]]) + byYear(E, k) + sec('変化', trend(E), '3年ごとの、公表された事件の数')
       + '<div class="cols"><div>' + sec('狙った国', bars(tally(E, (e) => e.to).slice(0, 8), (t) => listUrl({ from: k, to: t }))) + '</div><div>' + sec('狙った分野', bars(tally(E, (e) => e.at).slice(0, 8), (t) => listUrl({ from: k, at: t }))) + '</div></div>'
       + sec('集団', cut(groupList(L), 12, groupRow)) + sec('最近の事件', E.slice(0, 8).map((e) => row(e)).join('') + (E.length > 8 ? to(listUrl({ from: k }), `${num(E.length)}件をすべて見る`, 'btn') : '')) + sec('よく使うマルウェア・ソフト', counts(M, L, 's').filter((t) => t[1] > 1).slice(0, 8).map(([o, n]) => thing(o, n)).join('')) + sec('突いた脆弱性', counts(M, L, 'c').slice(0, 6).map(([o, n]) => thing(o, n)).join('')) };
   }
@@ -117,9 +138,8 @@ export function views(D, C, I, M) {
     const d = e.deep || {}, g = e.who[0], step = (s) => `<li><time>${esc(s[0])}</time><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`;
     const x = e.crime, mine = g ? g.ev.filter((o) => o !== e) : x?.a ? M.events.filter((o) => o !== e && o.crime?.a === x.a) : [], near_ = M.events.filter((o) => o !== e && !mine.includes(o) && o.to.some((c) => e.to.includes(c)) && o.at.some((t) => e.at.includes(t)));
     const S = d.sources ? d.sources.map((s) => out(s[1], s[0])) : [out(e.url, e.by || '元の資料を読む')].filter(Boolean);
-    const aim = [e.to.map((c) => to(`to=${c}`, esc(c))).join('、'), e.at.map((t) => to(`at=${t}`, esc(t))).join('、')].filter(Boolean).join('の');
-    return { title: e.title, html: `<div class="top" style="--c:var(--${cc(g)})"><time>${ym(e.date)}</time><h1 tabindex="-1">${esc(e.title)}</h1></div>`
-      + dl([['誰が', x ? (x.a ? `<strong>${esc(x.a)}</strong>${x.c ? ' と名乗る集団' : ''}（身代金型の犯罪集団）` : '公表されていません') : e.who.map((o) => `${name(o)}（${esc(land(o))}）`).join('、')], ['誰に', e.victim ? `<strong>${esc(e.victim)}</strong>${aim ? `（${aim}）` : ''}` : aim || '不明'], ['手口', esc(e.how)], ['入口', e.way && e.way !== 'other' ? to(listUrl({ way: e.way }), WAYS[e.way][0]) : ''], [x ? '被害' : '何をした', esc(e.result || e.kind)], ['補足', e.deep ? '' : esc(e.note)]])
+    return { title: e.title, html: `<div class="top" style="--c:var(--${cc(g)})"><time>${ym(e.date)}</time><h1 tabindex="-1">${esc(e.title)}</h1></div>${route(e, true)}`
+      + dl([['手口', esc(e.how)], ['入口', e.way && e.way !== 'other' ? to(listUrl({ way: e.way }), WAYS[e.way][0]) : ''], [x ? '被害' : '何をした', esc(e.result || e.kind)], ['補足', e.deep ? '' : esc(e.note)]])
       + (d.nums ? `<div class="nums">${d.nums.map(([v, k]) => `<div><b class="n">${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>` : '')
       + (x ? sec('犯人側の主張と、認められた被害', notes([['犯人側の主張', x.c], ['被害を受けた側の公表', x.f], ['身代金', x.p]].filter((r) => r[1]))) : '')
       + sec('どう進んだか', d.steps ? `<ol class="steps" style="--c:var(--${cc(g)})">${d.steps.map(step).join('')}</ol>` : '')
@@ -137,7 +157,7 @@ export function views(D, C, I, M) {
       ...T.aim.length ? [['同じ相手を狙う', '', T.aim.map((o) => to(o.g.path, `<span><b>${dot(o.g)}${esc(o.g.name)}</b><small>${esc(o.why.slice(0, 3).join('、'))}</small></span>`, 'line two')).join('')]] : []];
     return { title: g.name, html: `<div class="top" style="--c:var(--${cc(g)})"><h1 class="g" tabindex="-1">${esc(g.name)}</h1>${g.aka.length ? `<p>別名 ${esc(g.aka.join('、'))}</p>` : ''}${d.lead ? `<p class="lead">${esc(d.lead)}</p>` : ''}</div>`
       + dl(p.p && !d.lead ? [['説明', '日本語の説明は準備中です。']] : [['背後', esc(d.behind || word(p.w))], ['狙い', esc(d.want || aims || '記載なし')], ['相手', esc(d.who || word(p.t))], ['活動', esc(d.active || (p.s ? `${p.s}年から` : ''))], ['規模', esc(word(p.r))], ['実績', d.lead ? '' : esc(word(p.d))]])
-      + sec('起こしたとされる事件', g.ev.length ? byYear(g.ev) + cut(g.ev, 6, (e) => `<li><time>${ym(e.date)}</time><h3>${to(`e=${e.id}`, esc(e.title))}</h3>${e.how || e.result ? `<p>${esc(e.how)}${esc(e.result)}</p>` : ''}</li>`, (s) => (s ? `<ol class="steps" style="--c:var(--${cc(g)})">${s}</ol>` : '')) : '', g.ev.length ? `${g.ev.length}件` : '')
+      + sec('起こしたとされる事件', g.ev.length ? byYear(g.ev, cc(g)) + cut(g.ev, 6, (e) => `<li><time>${ym(e.date)}</time><h3>${to(`e=${e.id}`, esc(e.title))}</h3>${e.how || e.result ? `<p>${esc(e.how)}${esc(e.result)}</p>` : ''}</li>`, (s) => (s ? `<ol class="steps" style="--c:var(--${cc(g)})">${s}</ol>` : '')) : '', g.ev.length ? `${g.ev.length}件` : '')
       + sec('攻め方の癖', notes(d.habits)) + sec('誰の犯行と言えるか', notes(basis) + (p.b ? `<div class="src">${p.b.map((o) => out(o[1], o[0])).join('')}</div>` : ''))
       + sec('ほかの集団とのつながり', tie.map(([t, s, h]) => `<div class="tie"><h3>${t}</h3>${s ? `<p>${s}</p>` : ''}${h}</div>`).join(''))
       + (g.ev.length > 5 ? '<div class="cols"><div>' + sec('狙った国', bars(tally(g.ev, (e) => e.to).slice(0, 6), (k) => `to=${k}`)) + '</div><div>' + sec('狙った分野', bars(tally(g.ev, (e) => e.at).slice(0, 6), (k) => `at=${k}`)) + '</div></div>' : '')
@@ -156,5 +176,5 @@ export function views(D, C, I, M) {
     + I.sources.map((s) => `<p>${s.url ? out(s.url, s.name) : esc(s.name)}：${esc(word(s.use).replaceAll('弱点', '脆弱性'))}${s.terms ? `。${esc(s.terms)}` : ''}</p>`).join('') + `<p>最後に確かめた日：脆弱性 ${jd(I.checked.kev || I.updated)}、集団 ${jd(I.checked.attack || I.updated)}（ATT&CK ${esc(I.attack_version)}）</p>`;
 
   const show = (r) => (r.node ? (N[r.node].t === 'g' ? group(N[r.node]) : item(N[r.node])) : r.event ? event(M.event[r.event]) : r.to ? target('to', r.to) : r.at ? target('at', r.at) : r.f ? events(r.f) : LANDS[r.view] ? land_(r.view) : VIEW[r.view]());
-  return { show, about, nav: Object.entries(VIEWS) };
+  return { show, about, flow: flowParts, nav: Object.entries(VIEWS) };
 }

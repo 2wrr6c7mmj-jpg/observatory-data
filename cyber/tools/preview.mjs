@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const data = Object.fromEntries(['graph', 'events', 'changes', 'meta'].map((n) => [n, JSON.parse(at(`docs/data/cyber/${n}.json`))]));
-const js = ['model', 'views', 'app'].map((n) => at(`cybersite/js/${n}.mjs`).replace(/^import .*$/gm, '').replace(/^export /gm, '')).join('\n');
+const js = ['model', 'views', 'flow', 'app'].map((n) => at(`cybersite/js/${n}.mjs`).replace(/^import .*$/gm, '').replace(/^export /gm, '')).join('\n');
 const html = at('cybersite/index.html')
   .replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${at('cybersite/css/cyber.css').replace(/url\(([\w-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${readFileSync(new URL(`../../cybersite/css/${f}`, import.meta.url)).toString('base64')})`)}</style>`)
   .replace(/<script type="module"[^>]*><\/script>/, '')
