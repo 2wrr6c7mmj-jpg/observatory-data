@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T10:39:11Z",
+ "generated_utc": "2026-12-26T12:32:55Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1728,11 +1728,11 @@
    "recorded_launches": [
     {
      "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
-     "name": "Long March 4B | Unknown Payload",
-     "status": "Go",
+     "name": "Long March 4B | Yaogan 56-04 to 09",
+     "status": "Success",
      "net_utc": "2026-12-26T11:40:00Z",
      "rocket": "Long March 4B",
-     "orbit": "N/A",
+     "orbit": "LEO",
      "pad": "Launch Area 94 (SLS-2 / 603)"
     }
    ]
@@ -2410,20 +2410,20 @@
   },
   {
    "ll2_id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
-   "name": "Long March 4B | Unknown Payload",
-   "status": "Go",
+   "name": "Long March 4B | Yaogan 56-04 to 09",
+   "status": "Success",
    "net_utc": "2026-12-26T11:40:00Z",
    "rocket": "Long March 4B",
    "provider": "China Aerospace Science and Technology Corporation",
-   "orbit": "N/A",
-   "mission_type": "Unknown",
+   "orbit": "LEO",
+   "mission_type": "Government/Top Secret",
    "pad": "Launch Area 94 (SLS-2 / 603)",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
-   "slug": "long-march-4b-unknown-payload",
+   "slug": "long-march-4b-yaogan-56-04-to-09",
    "event_index": 65
   },
   {
