@@ -197,3 +197,10 @@ XCD,2026-12-21T10:32:45Z,sentinel-1d,ascending,11,XCD-land-v1,naval-1,0,0,0,0,0,
 HPU,2026-12-21T10:33:14Z,sentinel-1d,ascending,11,HPU-land-v2,naval-1,0,0,0,6,2,1,12,0,0,19,0,0
 STU,2026-12-23T10:16:48Z,sentinel-1d,ascending,40,STU-land-v1,naval-1,0,0,0,3,4,1,4,1,1,5,1,1
 XMN,2026-12-23T10:16:48Z,sentinel-1d,ascending,40,XMN-land-v1,naval-1,0,0,0,1,7,0,2,8,0,2,8,0
+NDS,2026-12-25T10:01:20Z,sentinel-1d,ascending,69,NDS-land-v1,naval-1,0,0,0,4,0,1,,,,,,
+LYG,2026-12-25T10:03:25Z,sentinel-1d,ascending,69,LYG-land-v1,naval-1,0,0,0,3,3,0,2,3,0,2,7,0
+QGZ,2026-12-25T10:03:50Z,sentinel-1d,ascending,69,QGZ-land-v3,naval-1,0,0,1,25,0,5,28,0,8,87,0,13
+SLP,2026-12-25T10:48:14Z,sentinel-1c,ascending,157,SLP-land-v2,naval-1,0,0,0,10,0,0,15,0,0,31,0,0
+SYL,2026-12-25T10:48:14Z,sentinel-1c,ascending,157,SYL-land-v3,naval-1,3,0,0,18,0,4,15,0,3,45,0,6
+BHI,2026-12-25T10:48:43Z,sentinel-1c,ascending,157,BHI-land-v1,naval-1,1,0,0,1,0,2,3,0,2,4,0,2
+ZJG,2026-12-25T10:48:43Z,sentinel-1c,ascending,157,ZJG-land-v3,naval-1,0,0,0,13,0,1,15,0,0,55,0,0

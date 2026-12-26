@@ -48,6 +48,16 @@
       "state": "absent",
       "run_m": 0.0
      }
+    },
+    "2026-12-25T10:03:50Z": {
+     "west": {
+      "state": "present",
+      "run_m": 260.0
+     },
+     "east": {
+      "state": "absent",
+      "run_m": 0.0
+     }
     }
    }
   },
@@ -68,6 +78,12 @@
    ],
    "scenes": {
     "2026-12-13T10:48:14Z": {
+     "north": {
+      "state": "absent",
+      "run_m": 0.0
+     }
+    },
+    "2026-12-25T10:48:14Z": {
      "north": {
       "state": "absent",
       "run_m": 0.0
