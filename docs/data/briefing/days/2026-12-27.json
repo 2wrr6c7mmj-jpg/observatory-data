@@ -1,0 +1,675 @@
+{
+ "version": 1,
+ "createdAt": 1798317392453,
+ "windowHours": 24,
+ "hold": false,
+ "holdReason": "",
+ "generated": "machine",
+ "model": "Claude",
+ "voice": {
+  "credit": "VOICEVOX:もち子(cv 明日葉よもぎ)",
+  "styleId": 20,
+  "speaker": "もち子さん",
+  "style": "ノーマル"
+ },
+ "audio": {
+  "file": "latest.mp3",
+  "seconds": 95.45,
+  "bytes": 763968
+ },
+ "counts": {
+  "records": 397,
+  "sources": 57,
+  "clusters": 306,
+  "multiSource": 33
+ },
+ "intro": {
+  "start": 0,
+  "text": "本日の主要トピックを紹介します。"
+ },
+ "outro": {
+  "start": 90.52,
+  "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
+ },
+ "events": [
+  {
+   "start": 2.92,
+   "end": 18.8,
+   "category": "military",
+   "label": "軍事 · 台湾東方",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": {
+    "name": "三貂角",
+    "lon": 121.998,
+    "lat": 25.008
+   },
+   "anim": {
+    "kind": "ship",
+    "count": 3,
+    "by": "CN",
+    "at": 13.11
+   },
+   "rows": [
+    {
+     "k": "中国",
+     "v": "2回目の特別法執行",
+     "at": 5.05
+    },
+    {
+     "k": "発表",
+     "v": "台湾の海巡署",
+     "at": 9.79
+    },
+    {
+     "k": "公船",
+     "v": "3",
+     "unit": "隻",
+     "hot": true,
+     "at": 11.85
+    },
+    {
+     "k": "呼びかけ",
+     "v": "商船2隻",
+     "at": 16.75
+    }
+   ],
+   "headline": "中国公船、台湾東方の「法執行」終える",
+   "lines": [
+    {
+     "start": 2.92,
+     "sub": "",
+     "text": "中国は、台湾の東の海域で行った2回目の「海上交通の特別法執行」を終えたと発表しました。"
+    },
+    {
+     "start": 9.32,
+     "sub": "",
+     "text": "台湾の海巡署によると、中国の公船3隻が台湾の東を北へ航行し、うち「海巡06」が排他的経済水域で商船2隻に呼びかけました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 1,
+    "names": [
+     "新頭殼",
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "中國宣布結束台灣東部海域「專項執法」 海巡全程監控反制",
+      "url": "https://newtalk.tw/news/view/2026-12-26/1078906"
+     },
+     {
+      "source": "rti",
+      "title": "[政治] 中國結束侵擾台灣東部海域 海巡署：全程監控反制",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059856"
+     },
+     {
+      "source": "cna-mainland",
+      "title": "中國結束侵擾台灣東部海域 海巡署：全程監控反制",
+      "url": "https://www.cna.com.tw/news/acn/202612260162.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "cna-tw",
+     "newtalk",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 19.7,
+   "end": 29.37,
+   "category": "military",
+   "label": "軍事 · 中国",
+   "country": "CN",
+   "countries": [
+    "CN",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "発注",
+     "v": "中国空軍",
+     "at": 19.7
+    },
+    {
+     "k": "機種",
+     "v": "Il-78MK-90A 空中給油機",
+     "at": 21.69
+    },
+    {
+     "k": "目的",
+     "v": "航続距離と滞空時間",
+     "at": 26.48
+    }
+   ],
+   "headline": "中国、ロシアの空中給油機を発注と報道",
+   "lines": [
+    {
+     "start": 19.7,
+     "sub": "",
+     "text": "中国空軍が、ロシアの改良型の空中給油機を発注したと報じられました。"
+    },
+    {
+     "start": 24.69,
+     "sub": "",
+     "text": "中国は、増え続ける軍用機の航続距離と滞空時間を延ばそうとしています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "サウスチャイナ・モーニング・ポスト 中国"
+    ],
+    "items": [
+     {
+      "source": "scmp-china",
+      "title": "China reportedly buys Russian Il-78MK-90A flying tankers as PLA Air Force expands range",
+      "url": "https://www.scmp.com/news/china/military/article/3379408/china-reportedly-buys-russian-il-78mk-90a-flying-tankers-pla-air-force-expands-range"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "scmp"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 30.27,
+   "end": 45.57,
+   "category": "military",
+   "label": "軍事 · フィンランド",
+   "country": "FI",
+   "countries": [
+    "FI",
+    "RU"
+   ],
+   "place": {
+    "name": "ポルボー",
+    "lon": 25.66,
+    "lat": 60.39
+   },
+   "anim": {
+    "kind": "aircraft",
+    "by": "RU",
+    "at": 35.53
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "フィンランド国防省",
+     "at": 31.04
+    },
+    {
+     "k": "場所",
+     "v": "フィンランド湾・ポルボー付近",
+     "at": 33.09
+    },
+    {
+     "k": "撃墜物",
+     "v": "巡航ミサイル Kh-101 の可能性",
+     "hot": true,
+     "at": 42.31
+    }
+   ],
+   "headline": "ロシア軍機、フィンランド領空侵犯の疑い",
+   "lines": [
+    {
+     "start": 30.27,
+     "sub": "",
+     "text": "フィンランド国防省は、ロシアの軍用機が南部のポルボーに近いフィンランド湾の上空で、領空を侵犯した疑いがあると発表しました。"
+    },
+    {
+     "start": 38.39,
+     "sub": "",
+     "text": "ストゥブ大統領は、中部で軍が撃ち落とした飛行物体が、ロシアの巡航ミサイルだった可能性が非常に高いと述べました。"
+    }
+   ],
+   "sources": {
+    "count": 5,
+    "countries": 4,
+    "names": [
+     "英国公共放送 国際",
+     "キーウ・インディペンデント",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "bbc",
+      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo"
+     },
+     {
+      "source": "kyivindependent",
+      "title": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
+      "url": "https://kyivindependent.com/finland-investigates-suspected-russian-airspace-violation-on-christmas-evening-minister-says/"
+     },
+     {
+      "source": "cna-intl",
+      "title": "芬蘭稱擊落物很可能是俄巡弋飛彈 再傳俄軍機侵領空",
+      "url": "https://www.cna.com.tw/news/aopl/202612260015.aspx"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 芬蘭擊落疑似俄羅斯飛彈後 又傳俄軍機侵犯領空",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059777"
+     },
+     {
+      "source": "nhk",
+      "title": "フィンランド大統領“領空侵入はロシア巡航ミサイルの可能性”",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261226de97945"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "bbc",
+     "cna-tw",
+     "kyivindependent",
+     "nhk",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 46.47,
+   "end": 59.3,
+   "category": "conflict",
+   "label": "紛争 · ウクライナ",
+   "country": "UA",
+   "countries": [
+    "UA",
+    "RU"
+   ],
+   "place": {
+    "name": "キーウ",
+    "lon": 30.52,
+    "lat": 50.45
+   },
+   "anim": {
+    "kind": "missile",
+    "by": "RU",
+    "at": 52.04
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "ウクライナ当局",
+     "at": 46.47
+    },
+    {
+     "k": "時期",
+     "v": "停戦終了の約1時間後",
+     "at": 49.78
+    },
+    {
+     "k": "標的",
+     "v": "キーウの発電所",
+     "at": 55.56
+    },
+    {
+     "k": "兵器",
+     "v": "北朝鮮製のミサイル",
+     "at": 56.56
+    }
+   ],
+   "headline": "停戦明けにキーウへ弾道ミサイル",
+   "lines": [
+    {
+     "start": 46.47,
+     "sub": "",
+     "text": "ウクライナ当局によると、クリスマスの停戦が終わった約1時間後、ロシアが首都のキーウを弾道ミサイルで攻撃しました。"
+    },
+    {
+     "start": 54.19,
+     "sub": "",
+     "text": "ウクライナは、キーウの発電所への攻撃に北朝鮮製のミサイルが使われたと非難しました。"
+    }
+   ],
+   "sources": {
+    "count": 13,
+    "countries": 10,
+    "names": [
+     "フランス24",
+     "朝日新聞 速報",
+     "ガーディアン ロシア"
+    ],
+    "items": [
+     {
+      "source": "f24",
+      "title": "Ukraine: One killed, 13 wounded in Kyiv as Christmas ceasefire ends",
+      "url": "https://www.france24.com/en/ukraine-one-killed-13-wounded-in-kyiv-as-christmas-ceasefire-ends"
+     },
+     {
+      "source": "asahi",
+      "title": "ウクライナ、クリスマス停戦が終了 直後に首都キーウにミサイル攻撃",
+      "url": "http://www.asahi.com/articles/ASVDV35BLVDVUHBI014M.html?ref=rss"
+     },
+     {
+      "source": "guardian-russia",
+      "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+      "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia"
+     },
+     {
+      "source": "kyivindependent",
+      "title": "Russian attacks across Ukraine kill 4, injure 25 as Moscow targets energy infrastructure in Kyiv",
+      "url": "https://kyivindependent.com/russian-attacks-across-ukraine-kill-4-injure-25-as-moscow-targets-energy-infrastructure-in-kyiv/"
+     },
+     {
+      "source": "moscowtimes",
+      "title": "One Killed as Kyiv Hit by Missiles After Christmas Ceasefire",
+      "url": "https://www.themoscowtimes.com/2026/12/26/one-killed-as-kyiv-hit-by-missiles-after-christmas-ceasefire-a812620"
+     },
+     {
+      "source": "meduza",
+      "title": "Russia attacks Kyiv immediately after first Christmas ceasefire ends",
+      "url": "https://meduza.io/en/feature/2026/12/26/russia-attacks-kyiv-immediately-after-first-christmas-ceasefire-ends"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "aj",
+     "asahi",
+     "cna-tw",
+     "france24",
+     "guardian",
+     "japantimes",
+     "kyivindependent",
+     "meduza",
+     "moscowtimes",
+     "nhk",
+     "ru-state",
+     "thehindu",
+     "ua-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": [
+     {
+      "class": "people",
+      "values": {
+       "12": [
+        "guardian"
+       ],
+       "13": [
+        "france24"
+       ]
+      }
+     },
+     {
+      "class": "missile",
+      "values": {
+       "11": [
+        "ua-state"
+       ],
+       "23": [
+        "kyivindependent"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "start": 60.2,
+   "end": 74.1,
+   "category": "military",
+   "label": "軍事 · キューバ",
+   "country": "CU",
+   "countries": [
+    "CU",
+    "US"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "ship",
+    "by": "US",
+    "at": 64.47
+   },
+   "rows": [
+    {
+     "k": "艦",
+     "v": "遠征海上基地艦",
+     "at": 61.16
+    },
+    {
+     "k": "距離",
+     "v": "12",
+     "unit": "キロ",
+     "hot": true,
+     "at": 63.78
+    },
+    {
+     "k": "確認",
+     "v": "ロイター通信",
+     "at": 65.71
+    },
+    {
+     "k": "米側",
+     "v": "軍事行動を数週間で判断",
+     "at": 72.05
+    }
+   ],
+   "headline": "米海軍艦、キューバ沖12キロに",
+   "lines": [
+    {
+     "start": 60.2,
+     "sub": "",
+     "text": "アメリカ海軍の遠征海上基地艦が、キューバの海岸から約12キロの沖合にいる映像を、ロイター通信が確かめました。"
+    },
+    {
+     "start": 67.94,
+     "sub": "",
+     "text": "トランプ大統領は、キューバへの軍事行動が必要かどうかを、今後数週間で判断すると述べました。"
+    }
+   ],
+   "sources": {
+    "count": 5,
+    "countries": 5,
+    "names": [
+     "ディフェンス・ニュース",
+     "アルジャジーラ",
+     "ザ・ヒンドゥー 国際"
+    ],
+    "items": [
+     {
+      "source": "defensenews",
+      "title": "US Navy ship spotted off Cuba as fears of military strike mount",
+      "url": "https://www.defensenews.com/news/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/"
+     },
+     {
+      "source": "aj",
+      "title": "US warship spotted near Cuba as military tensions escalate",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions?traffic_source=rss"
+     },
+     {
+      "source": "thehindu",
+      "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+      "url": "https://www.thehindu.com/news/international/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/article71858402.ece"
+     },
+     {
+      "source": "cna-intl",
+      "title": "美國軍艦現蹤古巴外海 軍事打擊疑慮升溫",
+      "url": "https://www.cna.com.tw/news/aopl/202612260047.aspx"
+     },
+     {
+      "source": "japantimes",
+      "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+      "url": "https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "aj",
+     "cna-tw",
+     "japantimes",
+     "sightline",
+     "thehindu"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 75.0,
+   "end": 89.62,
+   "category": "military",
+   "label": "軍事 · 韓国",
+   "country": "KR",
+   "countries": [
+    "KR",
+    "KP"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "イ・ジェミョン大統領",
+     "at": 76.51
+    },
+    {
+     "k": "段階",
+     "v": "予算の確保と詳細な設計",
+     "at": 80.74
+    },
+    {
+     "k": "燃料",
+     "v": "アメリカの濃縮ウラン",
+     "at": 84.32
+    }
+   ],
+   "headline": "韓国、原子力潜水艦の建造に着手",
+   "lines": [
+    {
+     "start": 75.0,
+     "sub": "",
+     "text": "韓国のイ・ジェミョン大統領は、原子力潜水艦の建造の手続きを始め、予算の確保と詳細な設計に入ったと明らかにしました。"
+    },
+    {
+     "start": 83.91,
+     "sub": "",
+     "text": "燃料の濃縮ウランは、両国の協定によりアメリカから得る必要があり、協議を続けています。"
+    }
+   ],
+   "sources": {
+    "count": 6,
+    "countries": 5,
+    "names": [
+     "ザ・ヒンドゥー 国際",
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "thehindu",
+      "title": "South Korean begins work on nuclear submarine, seeks fuel from U.S.",
+      "url": "https://www.thehindu.com/news/international/south-korean-begins-work-on-nuclear-submarine-seeks-fuel-from-us/article71859818.ece"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 南韓著手打造核動力潛艦 持續與美協商燃料供應",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059808"
+     },
+     {
+      "source": "cna-intl",
+      "title": "南韓著手打造核動力潛艦 持續與美協商燃料供應",
+      "url": "https://www.cna.com.tw/news/aopl/202612260063.aspx"
+     },
+     {
+      "source": "yonhap",
+      "title": "Lee says S. Korea began process to build nuclear-powered submarines",
+      "url": "https://en.yna.co.kr/view/AEN20261226001400315"
+     },
+     {
+      "source": "japantimes",
+      "title": "South Korea to begin work on nuclear-powered submarine, seeking U.S. fuel",
+      "url": "https://www.japantimes.co.jp/news/2026/12/26/asia-pacific/south-korea-work-nuclear-submarine/"
+     },
+     {
+      "source": "straitstimes",
+      "title": "South Korea to begin work on nuclear-powered submarine, seeks US fuel",
+      "url": "https://www.straitstimes.com/asia/east-asia/south-korea-to-begin-work-on-nuclear-powered-submarine-seeks-us-fuel"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "cna-tw",
+     "japantimes",
+     "rti",
+     "straitstimes",
+     "thehindu",
+     "yonhap"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  }
+ ],
+ "dropped": [],
+ "build": {
+  "schema": "briefing-1",
+  "tokenizer": "fugashi",
+  "threshold": 0.45,
+  "timing": {
+   "clusterSec": 0.03,
+   "scriptSec": 0.1,
+   "audioSec": 29.0,
+   "totalSec": 29.9
+  },
+  "candidates": 0,
+  "kana": {
+   "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
+   "0.0": "チュ'ウゴクワ、タイワ'ンノ/ヒガシノ'/カイイキデ'/イッタ'/ニカイ'メノ/カイジョオコ'オツウノ/トクベ_ツ'/ホオシ'ッコオオ/オエタ'ト/ハッピョオ'/シマ'_シタ",
+   "0.1": "タイワ'ンノ/カイジュンショニ'/ヨルト'、チュ'ウゴクノ/コウセン'/サン'セキガ/タイワ'ンノ/ヒガシオ'/_キタエ'/コ'オコオ/シ'、ウ_チカイジュンゼロロクガ'/ハイタ'テ_キ/ケエザイス'イイキデ/ショオセン'/ニ'セキニ/ヨビカケマ'_シタ",
+   "1.0": "チュウゴ_クク'ウグンガ、ロ'シアノ/カイリョオガタノ'/クウチュウキュウユ'キオ/ハッチュウ'/_シタ'ト/ホオジラレマ'_シタ",
+   "1.1": "チュ'ウゴクワ、フエツズケ'ル/グンヨオ'キノ/コオゾク'キョリト/タイクウ'/ジカンオ'/ノバ'ソオト/_シテ'/イマ'_ス",
+   "2.0": "フィンランドコクボ'オショオワ、ロ'シアノ/グンヨオ'キガ/ナ'ンブノ/ポル'ボオニ/_チカ'イ/フィンランド'ワンノ/ジョオクウデ'、リョオクウオ'/シンパン'/_シタ'/ウタガイガ'/ア'ルト/ハッピョオ'/シマ'_シタ",
+   "2.1": "_ストウブダイト'オリョオワ、チュ'ウブデ/グ'ンガ/ウチオト'_シタ/_ヒコオブ'ッタイガ、ロ'シアノ/ジュンコオミサ'イルダッタ/カノオセエガ'/ヒジョオニ'/タカ'イト/ノベマ'_シタ",
+   "3.0": "ウクライナト'オキョクニ/ヨルト'、クリス'マスノ/テエセンガ'/オワッタ'/ヤ'ク/イチジカン'ゴ、ロ'シアガ/シュ'トノ/キ'イウオ/ダンドオミサ'イルデ/コオゲ_キ'/シマ'_シタ",
+   "3.1": "ウクラ'イナワ、キ'イウノ/ハツデンショ'エノ/コオゲキニ'/_キタチョオセンセエノ'/ミサ'イルガ/_ツカワレタ'ト/ヒ'ナン/シマ'_シタ",
+   "4.0": "アメリカカ'イグンノ/エンセエカイジョオ_キチカンガ'、キュ'ウバノ/カイガンカラ'/ヤ'クジュウ/ニ'キロノ/オキアイニ'/イル'/エエゾオオ'、ロイタアツ'ウシンガ/タ_シカメマ'_シタ",
+   "4.1": "トランプダイト'オリョオワ、キュ'ウバエノ/グンジコ'オドオガ/_ヒツヨオカ'/ド'オカオ、コンゴ'/スウシュ'ウカンデ/ハ'ンダン/スルト'/ノベマ'_シタ",
+   "5.0": "カ'ンコクノ/イ'、ジェミョンダイト'オリョオワ、ゲンシリョ_クセンスイカンノ'/ケンゾオノ'/テツ'ズキオ/ハジメ'、ヨ'サンノ/カ'_クホト/ショオサイナ'/セッケエニ'/ハ'イッタト/アキ'ラカニ/シマ'_シタ",
+   "5.1": "ネンリョ'オノ/ノオ_シュクウ'ランワ、リョ'オコクノ/キョオテエニ'/ヨリ'/アメリカカラ'/エ'ル/_ヒツヨオガ'/ア'リ、キョ'オギオ/ツズケテ'/イマ'_ス",
+   "outro": "イ'ジョオデ_ス",
+   "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
+  }
+ }
+}
