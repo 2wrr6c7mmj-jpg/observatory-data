@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T03:24:47Z",
+ "generated_utc": "2026-12-26T05:11:31Z",
  "snapshot": "snapshot-c80d6b119475cb7f.json",
  "items": [
   {
@@ -27874,92 +27874,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "P6196/26",
-    "snapshot": "snapshot-c80d6b119475cb7f.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "maritime:HN240/2026",
-   "id": "HN240/2026",
-   "dataset": "maritime",
-   "type": "海上",
-   "issuer": {
-    "code": null,
-    "name": "洋浦海事局",
-    "country": "CN"
-   },
-   "q_code": null,
-   "category": "firing",
-   "categories": [
-    "firing"
-   ],
-   "basis": [
-    {
-     "by": "keyword",
-     "category": "firing",
-     "rule": "firing",
-     "matched": "GUNFIRING"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-24T02:00:00Z",
-    "end_utc": "2026-12-26T05:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "activity-period",
-    "periods": [
-     {
-      "start_utc": "2026-12-24T02:00:00Z",
-      "end_utc": "2026-12-24T10:00:00Z"
-     },
-     {
-      "start_utc": "2026-12-26T00:00:00Z",
-      "end_utc": "2026-12-26T05:00:00Z"
-     }
-    ],
-    "periods_from_text": 1,
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        19.8333,
-        108.9
-       ],
-       [
-        20,
-        108.9
-       ],
-       [
-        20,
-        108.55
-       ],
-       [
-        19.8333,
-        108.55
-       ]
-      ],
-      "joined": true
-     }
-    ]
-   },
-   "original": {
-    "text": "HN240/26 BEIBU BAY GUNFIRING IN AREA BOUNDED BY THE LINES JOINING 19-50N 108-54E、20-00N 108-54E、20-00N 108-33E AND 19-50N 108-33E FROM 240200 UTC TO 241000 UTC AND FROM 260000 UTC TO 260500 UTC DEC. ENTERING PROHIBITED.HAINAN MSA CHINA."
-   },
-   "source": {
-    "name": "洋浦海事局",
-    "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/5e04dad98e406941.html",
-    "country": "CN",
-    "via": "NOTAM Watch"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "maritime",
-    "id": "HN240/2026",
     "snapshot": "snapshot-c80d6b119475cb7f.json"
    },
    "launch": null
@@ -83334,213 +83248,6 @@
    "launch": null
   },
   {
-   "key": "aviation:A3773/26",
-   "id": "A3773/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "WSJC",
-    "name": null,
-    "country": "SG"
-   },
-   "q_code": "QRDCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RD",
-     "matched": "QRDCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-21T00:01:00Z",
-    "end_utc": "2026-12-26T05:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": "DEC 21-25 0001-1100, 26 0001-0500"
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        2.5827,
-        104.7667
-       ],
-       [
-        2.5777,
-        104.8245
-       ],
-       [
-        2.5627,
-        104.8806
-       ],
-       [
-        2.5381,
-        104.9332
-       ],
-       [
-        2.5049,
-        104.9807
-       ],
-       [
-        2.4639,
-        105.0218
-       ],
-       [
-        2.4163,
-        105.0551
-       ],
-       [
-        2.3638,
-        105.0796
-       ],
-       [
-        2.3077,
-        105.0946
-       ],
-       [
-        2.25,
-        105.0997
-       ],
-       [
-        2.1922,
-        105.0946
-       ],
-       [
-        2.1362,
-        105.0796
-       ],
-       [
-        2.0836,
-        105.055
-       ],
-       [
-        2.0361,
-        105.0217
-       ],
-       [
-        1.9951,
-        104.9807
-       ],
-       [
-        1.9618,
-        104.9331
-       ],
-       [
-        1.9373,
-        104.8805
-       ],
-       [
-        1.9223,
-        104.8245
-       ],
-       [
-        1.9173,
-        104.7667
-       ],
-       [
-        1.9223,
-        104.7089
-       ],
-       [
-        1.9373,
-        104.6528
-       ],
-       [
-        1.9618,
-        104.6002
-       ],
-       [
-        1.9951,
-        104.5527
-       ],
-       [
-        2.0361,
-        104.5116
-       ],
-       [
-        2.0836,
-        104.4783
-       ],
-       [
-        2.1362,
-        104.4538
-       ],
-       [
-        2.1922,
-        104.4387
-       ],
-       [
-        2.25,
-        104.4337
-       ],
-       [
-        2.3077,
-        104.4387
-       ],
-       [
-        2.3638,
-        104.4537
-       ],
-       [
-        2.4163,
-        104.4783
-       ],
-       [
-        2.4639,
-        104.5115
-       ],
-       [
-        2.5049,
-        104.5526
-       ],
-       [
-        2.5381,
-        104.6001
-       ],
-       [
-        2.5627,
-        104.6528
-       ],
-       [
-        2.5777,
-        104.7088
-       ],
-       [
-        2.5827,
-        104.7667
-       ]
-      ],
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "A3773/26 NOTAMN\r\nQ)WSJC/QRDCA/IV/BO/W/000/400/0215N10446E020\r\nA)WSJC B)2612210001 C)2612260500\r\nD)DEC 21-25 0001-1100, 26 0001-0500\r\nE)DANGER AREA WSD13 ACT.\r\nF)SFC G)FL400"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "A3773/26",
-    "snapshot": "snapshot-c80d6b119475cb7f.json"
-   },
-   "launch": null
-  },
-  {
    "key": "aviation:D3852/26",
    "id": "D3852/26",
    "dataset": "aviation",
@@ -86082,7 +85789,7 @@
     "start_utc": "2026-12-26T04:00:00Z",
     "end_utc": "2026-12-31T10:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "26-31 0400-1000"
    },
@@ -86145,7 +85852,7 @@
     "start_utc": "2026-12-26T05:00:00Z",
     "end_utc": "2026-12-27T08:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "0500-0800"
    },
