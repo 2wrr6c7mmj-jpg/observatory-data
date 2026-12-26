@@ -1,10 +1,10 @@
 {
- "generated_utc": "2026-12-26T05:51:02Z",
+ "generated_utc": "2026-12-26T07:14:54Z",
  "today": "2026-12-26",
  "days": 31,
  "counts": {
   "event": 0,
-  "notice": 4,
+  "notice": 5,
   "forecast": 0
  },
  "rules": {
@@ -231,6 +231,53 @@
      ],
      "text": "琼航警289/26，南海，2026年12月23日至2027年1月5日，在18-08.00N 109-40.00E，18-03.00N 109-40.00E，18-03.00N 109-48.00E，18-08.00N 109-48.00E四点连线水域范围内进行军事训练，禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/8141663333eb4a99b5fc5431652c7122.html",
+     "location": null
+    }
+   ]
+  },
+  {
+   "id": "notice:maritime:HB164/2026",
+   "kind": "notice",
+   "name": "軍事活動（秦皇島海事局）",
+   "countries": [
+    "中国"
+   ],
+   "start": "2026-12-26",
+   "end": "2026-12-29",
+   "lat": 39.67,
+   "lon": 119.75,
+   "region": null,
+   "notices": [
+    {
+     "key": "maritime:HB164/2026",
+     "id": "HB164/2026",
+     "issuer": "秦皇島海事局",
+     "country": "CN",
+     "category": "military",
+     "start_utc": "2026-12-26T16:00:00Z",
+     "end_utc": "2026-12-29T16:00:00Z",
+     "polygons": [
+      [
+       [
+        39.7333,
+        119.7
+       ],
+       [
+        39.7333,
+        119.8
+       ],
+       [
+        39.6,
+        119.8
+       ],
+       [
+        39.6,
+        119.7
+       ]
+      ]
+     ],
+     "text": "HB164/26 BOHAI SEA MILITARY MISSION FROM 261600UTC TO 291600UTC DEC. IN AREA BOUNDED BY THE LINES JOINING: （1）39-44.00N 119-42.00E；（2）39-44.00N 119-48.00E； （3）39-36.00N 119-48.00E；（4）39-36.00N 119-42.00E. ENTERING PROHIBITED. HEBEI MSA CHINA.",
+     "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/602f1ff545af5fca.html",
      "location": null
     }
    ]
