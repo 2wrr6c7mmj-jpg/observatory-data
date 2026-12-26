@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-26T12:01:32Z",
- "today_jst": "2026-12-26",
+ "generated_utc": "2026-12-26T19:42:38Z",
+ "today_jst": "2026-12-27",
  "items": 18,
  "v2_items": 9,
  "by_status": {
@@ -10,7 +10,7 @@
  },
  "invalid": [],
  "failed": [],
- "tracks": 12,
+ "tracks": 11,
  "settled": 5,
  "data": {
   "passages_last_date": "2026-12-23",
