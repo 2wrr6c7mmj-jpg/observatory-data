@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T16:59:35Z",
+ "generated_utc": "2026-12-26T18:56:37Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2694,6 +2694,24 @@
    "lon": 130.97564,
    "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
    "slug": "h3-22-ets-9",
+   "event_index": null
+  },
+  {
+   "ll2_id": "ba9e5260-f058-4239-ab47-cfe13762e36a",
+   "name": "H3 | Mid-Inclination Rideshare",
+   "status": "TBD",
+   "net_utc": "2027-12-31T00:00:00Z",
+   "rocket": "H3",
+   "provider": "Mitsubishi Heavy Industries",
+   "orbit": "LEO",
+   "mission_type": "Dedicated Rideshare",
+   "pad": "Yoshinobu Launch Complex LP-2",
+   "location": "Tanegashima Space Center, Japan",
+   "country": "JPN",
+   "lat": 30.400938,
+   "lon": 130.97564,
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ba9e5260-f058-4239-ab47-cfe13762e36a/",
+   "slug": "h3-mid-inclination-rideshare",
    "event_index": null
   }
  ]
