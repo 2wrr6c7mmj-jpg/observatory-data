@@ -1,0 +1,649 @@
+{
+ "version": 1,
+ "createdAt": 1798403729388,
+ "windowHours": 24,
+ "hold": false,
+ "holdReason": "",
+ "generated": "machine",
+ "model": "Claude",
+ "voice": {
+  "credit": "VOICEVOX:もち子(cv 明日葉よもぎ)",
+  "styleId": 20,
+  "speaker": "もち子さん",
+  "style": "ノーマル"
+ },
+ "audio": {
+  "file": "latest.mp3",
+  "seconds": 81.81,
+  "bytes": 654912
+ },
+ "counts": {
+  "records": 395,
+  "sources": 55,
+  "clusters": 309,
+  "multiSource": 29
+ },
+ "intro": {
+  "start": 0,
+  "text": "本日の主要トピックを紹介します。"
+ },
+ "outro": {
+  "start": 76.88,
+  "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
+ },
+ "events": [
+  {
+   "start": 2.92,
+   "end": 8.82,
+   "category": "military",
+   "label": "軍事 · 中国",
+   "country": "CN",
+   "countries": [
+    "CN"
+   ],
+   "place": {
+    "name": "渤海海峡",
+    "lon": 121.0,
+    "lat": 38.3
+   },
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "中国",
+     "at": 2.92
+    },
+    {
+     "k": "区域",
+     "v": "渤海海峡・黄海北部",
+     "at": 3.56
+    },
+    {
+     "k": "期間",
+     "v": "2週間",
+     "hot": true,
+     "at": 5.31
+    },
+    {
+     "k": "内容",
+     "v": "軍事任務",
+     "at": 6.43
+    }
+   ],
+   "headline": "中国、渤海と黄海北部で軍事任務を予告",
+   "lines": [
+    {
+     "start": 2.92,
+     "sub": "",
+     "text": "中国は、渤海海峡と黄海北部で、2週間にわたり軍事任務を行うと予告しました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[兩岸] 中國預告渤海海峽黃海北部 執行軍事任務兩週",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059938"
+     },
+     {
+      "source": "cna-mainland",
+      "title": "中國預告渤海海峽黃海北部 執行軍事任務兩週",
+      "url": "https://www.cna.com.tw/news/acn/202612270151.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "cna-tw",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 9.72,
+   "end": 19.1,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": {
+    "name": "澎湖",
+    "lon": 119.58,
+    "lat": 23.57
+   },
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "場所",
+     "v": "澎湖の海岸",
+     "at": 10.15
+    },
+    {
+     "k": "物",
+     "v": "水中無人機",
+     "at": 12.43
+    },
+    {
+     "k": "疑い",
+     "v": "中国製",
+     "at": 11.15
+    },
+    {
+     "k": "対応",
+     "v": "台北で鑑定",
+     "at": 17.35
+    }
+   ],
+   "headline": "澎湖に中国製の疑いの水中無人機",
+   "lines": [
+    {
+     "start": 9.72,
+     "sub": "",
+     "text": "台湾の澎湖の海岸で、中国製の疑いがある水中無人機が見つかりました。"
+    },
+    {
+     "start": 14.73,
+     "sub": "",
+     "text": "台湾の海巡署は、無人機を台北に運んで鑑定すると発表しました。"
+    }
+   ],
+   "sources": {
+    "count": 4,
+    "countries": 1,
+    "names": [
+     "新頭殼",
+     "公共電視",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "澎湖驚見疑中國水下無人載具 專家：恐頻繁測繪台海海底",
+      "url": "https://newtalk.tw/news/view/2026-12-27/1078998"
+     },
+     {
+      "source": "pts",
+      "title": "澎湖發現疑中製水下無人載具 海巡署：將送回台北鑑定",
+      "url": "https://news.pts.org.tw/article/841828"
+     },
+     {
+      "source": "focustaiwan",
+      "title": "Suspected Chinese-made underwater drone found on Penghu shore",
+      "url": "https://focustaiwan.tw/society/202612270013"
+     },
+     {
+      "source": "rti",
+      "title": "[政治] 澎湖海域發現疑似中國水下無人載具 海巡運回調查",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059923"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "cna-tw",
+     "newtalk",
+     "pts",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 20.0,
+   "end": 29.57,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "船",
+     "v": "中国の公務船",
+     "at": 20.48
+    },
+    {
+     "k": "海域",
+     "v": "台湾東部の経済水域",
+     "at": 22.07
+    },
+    {
+     "k": "行為",
+     "v": "商船への放送",
+     "at": 25.09
+    },
+    {
+     "k": "台湾",
+     "v": "外交部が非難",
+     "at": 27.1
+    }
+   ],
+   "headline": "中国公務船、台湾東部で商船に呼びかけ",
+   "lines": [
+    {
+     "start": 20.0,
+     "sub": "",
+     "text": "中国の公務船が、台湾東部の排他的経済水域で、商船や貨物船に放送で呼びかけました。"
+    },
+    {
+     "start": 26.66,
+     "sub": "",
+     "text": "台湾の外交部は、この行為を非難しました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "中央広播電台"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[政治] 中國公務船在我東部經濟海域廣播呼叫商貨輪 外交部嚴正譴責",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059888"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 30.47,
+   "end": 41.54,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "ship",
+    "by": "TW"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "台湾国際造船",
+     "at": 30.47
+    },
+    {
+     "k": "艦",
+     "v": "国産潜水艦「海鯤」",
+     "at": 32.65
+    },
+    {
+     "k": "試験",
+     "v": "初の深海潜航",
+     "at": 33.9
+    },
+    {
+     "k": "潜航試験",
+     "v": "21回目",
+     "at": 38.09
+    },
+    {
+     "k": "海上試験",
+     "v": "27回目",
+     "at": 40.27
+    }
+   ],
+   "headline": "台湾の潜水艦「海鯤」、初の深海潜航",
+   "lines": [
+    {
+     "start": 30.47,
+     "sub": "",
+     "text": "台湾国際造船は、国産潜水艦「海鯤」が初めての深海潜航試験を行ったと発表しました。"
+    },
+    {
+     "start": 37.0,
+     "sub": "",
+     "text": "潜航の試験は21回目、海上での試験は27回目です。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "Naval News"
+    ],
+    "items": [
+     {
+      "source": "navalnews",
+      "title": "Taiwan’s Hai Kun Submarine Conducts First Deep-Submergence Trial",
+      "url": "https://www.navalnews.com/naval-news/2026/12/taiwan-hai-kun-submarine-first-deep-submergence-trial/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "navalnews"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 42.44,
+   "end": 54.01,
+   "category": "military",
+   "label": "軍事 · フィンランド",
+   "country": "FI",
+   "countries": [
+    "FI",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "missile",
+    "by": "RU"
+   },
+   "rows": [
+    {
+     "k": "国",
+     "v": "フィンランド",
+     "at": 42.44
+    },
+    {
+     "k": "判断",
+     "v": "ロシアのミサイル",
+     "at": 45.76
+    },
+    {
+     "k": "撃墜",
+     "v": "戦闘機",
+     "at": 48.82
+    },
+    {
+     "k": "発射",
+     "v": "航空機からの巡航ミサイル",
+     "at": 50.64
+    }
+   ],
+   "headline": "撃墜のミサイル、ロシアのものと断定",
+   "lines": [
+    {
+     "start": 42.44,
+     "sub": "",
+     "text": "フィンランドは、領空を飛んだ後に撃墜したミサイルを、ロシアのものと断定しました。"
+    },
+    {
+     "start": 47.84,
+     "sub": "",
+     "text": "フィンランドの戦闘機が撃墜し、大統領は、航空機から発射された巡航ミサイルだと述べました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "日本放送協会 国際"
+    ],
+    "items": [
+     {
+      "source": "nhk",
+      "title": "フィンランド上空飛行後に撃墜のミサイル ロシアのものと断定",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261227de98695"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "nhk"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 54.91,
+   "end": 64.52,
+   "category": "military",
+   "label": "軍事 · ポーランド",
+   "country": "PL",
+   "countries": [
+    "PL",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "aircraft",
+    "by": "RU"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "ポーランド軍",
+     "at": 54.91
+    },
+    {
+     "k": "物",
+     "v": "ロシアの無人機",
+     "at": 56.46
+    },
+    {
+     "k": "状況",
+     "v": "領空に進入",
+     "at": 56.98
+    },
+    {
+     "k": "結果",
+     "v": "ポーランド国内に墜落",
+     "at": 63.06
+    }
+   ],
+   "headline": "ロシアの無人機、ポーランドに墜落",
+   "lines": [
+    {
+     "start": 54.91,
+     "sub": "",
+     "text": "ポーランド軍は、ロシアの無人機が領空に入ったと発表しました。"
+    },
+    {
+     "start": 59.09,
+     "sub": "",
+     "text": "ポーランドの国防相は、ロシアの無人機の疑いがある物体が国内に墜落したと述べました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 1,
+    "names": [
+     "新頭殼",
+     "中央通訊社",
+     "中央広播電台"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "俄無人機闖波蘭空域 北約東翼遭入侵事件頻傳",
+      "url": "https://newtalk.tw/news/view/2026-12-27/1078919"
+     },
+     {
+      "source": "cna-intl",
+      "title": "俄無人機闖波蘭空域 北約東翼遭入侵事件頻傳",
+      "url": "https://www.cna.com.tw/news/aopl/202612270014.aspx"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 波蘭稱俄羅斯無人機入侵領空 北約：持續監控中",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059877"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "cna-tw",
+     "newtalk",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 65.42,
+   "end": 75.98,
+   "category": "conflict",
+   "label": "紛争 · レバノン",
+   "country": "LB",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "strike"
+   },
+   "rows": [
+    {
+     "k": "攻撃",
+     "v": "イスラエル",
+     "at": 66.39
+    },
+    {
+     "k": "場所",
+     "v": "レバノン東部",
+     "at": 67.21
+    },
+    {
+     "k": "死亡",
+     "v": "ヒズボラの参謀長",
+     "at": 73.89
+    },
+    {
+     "k": "発表",
+     "v": "ヒズボラ",
+     "at": 75.07
+    }
+   ],
+   "headline": "イスラエル、レバノン東部を空爆",
+   "lines": [
+    {
+     "start": 65.42,
+     "sub": "",
+     "text": "報道によると、イスラエルはレバノン東部で一連の空爆を行い、ヒズボラへの攻撃を強めています。"
+    },
+    {
+     "start": 71.93,
+     "sub": "",
+     "text": "ヒズボラは、イスラエルの攻撃で参謀長が死亡したと発表しました。"
+    }
+   ],
+   "sources": {
+    "count": 4,
+    "countries": 4,
+    "names": [
+     "英国公共放送 国際",
+     "アルジャジーラ",
+     "フランス24"
+    ],
+    "items": [
+     {
+      "source": "bbc",
+      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o"
+     },
+     {
+      "source": "aj",
+      "title": "Hezbollah holds funeral for commander killed in Israeli strike",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/hezbollah-holds-funeral-for-commander-killed-in-israeli-strike?traffic_source=rss"
+     },
+     {
+      "source": "f24",
+      "title": "Hezbollah confirms death of chief of staff in Israeli strike",
+      "url": "https://www.france24.com/en/hezbollah-confirms-death-of-chief-of-staff-in-israeli-strike"
+     },
+     {
+      "source": "tass",
+      "title": "Hezbollah confirmes death of its commander in Israeli airstrike",
+      "url": "https://tass.com/world/2241623"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 7,
+    "families": [
+     "aj",
+     "bbc",
+     "france24",
+     "ru-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  }
+ ],
+ "dropped": [],
+ "build": {
+  "schema": "briefing-1",
+  "tokenizer": "fugashi",
+  "threshold": 0.45,
+  "timing": {
+   "clusterSec": 0.04,
+   "scriptSec": 0.1,
+   "audioSec": 25.0,
+   "totalSec": 26.1
+  },
+  "candidates": 0,
+  "kana": {
+   "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
+   "0.0": "チュ'ウゴクワ、ボッカイカ'イキョオト/コオカイホ'クブデ、ニシュ'ウカンニ/ワタリ'/グンジニ'ンムオ/オコナウト'/ヨコ_ク'/シマ'_シタ",
+   "1.0": "タイワ'ンノ/ホ'オコノ/カイガンデ'、チュウゴ_クセエノ'/ウタガイガ'/ア'ル/スイチュウムジン'キガ/ミ_ツカリマ'_シタ",
+   "1.1": "タイワ'ンノ/カイジュ'ンショワ、ムジン'キオ/タイペエニ'/ハコンデ'/カンテエ'/スルト'/ハッピョオ'/シマ'_シタ",
+   "2.0": "チュ'ウゴクノ/コオム'センガ、タイワント'オブノ/ハイタ'テ_キ/ケエザイス'イイキデ、ショオセンヤ'/カモツ'センニ/ホオソオデ'/ヨビカケマ'_シタ",
+   "2.1": "タイワ'ンノ/ガイコオ'ブワ、コノ'/コ'オイオ/ヒ'ナン/シマ'_シタ",
+   "3.0": "タイワンコ_クサイゾ'オセンワ、コ_クサンセンスイカン'/ハイクンガ'/ハジ'メテノ/シンカイセンコオ_シケ'ンオ/オコナッタ'ト/ハッピョオ'/シマ'_シタ",
+   "3.1": "センコオノ'/_シケ'ンワ/ニ'ジュウ/イッカイ'メ、カイジョオデノ'/_シケ'ンワ/ニ'ジュウ/ナナカイ'メデ_ス",
+   "4.0": "フィ'ンランドワ、リョオクウオ'/トンダ'/ア'トニ/ゲ_キツイ'/_シタ'/ミサ'イルオ、ロ'シアノ/モノ'ト/ダンテエ'/シマ'_シタ",
+   "4.1": "フィ'ンランドノ/セントオ'キガ/ゲ_キツイ'/シ'、ダイト'オリョオワ、コオク'ウ_キカラ/ハッシャ'/サレタ'/ジュンコオミサ'イルダト/ノベマ'_シタ",
+   "5.0": "ポオランド'グンワ、ロ'シアノ/ムジン'キガ/リョオクウニ'/ハ'イッタト/ハッピョオ'/シマ'_シタ",
+   "5.1": "ポ'オランドノ/コクボオ'ショオワ、ロ'シアノ/ムジン'キノ/ウタガイガ'/ア'ル/ブッタイガ'/コク'ナイニ/ツイラク'/_シタ'ト/ノベマ'_シタ",
+   "6.0": "ホオドオニ'/ヨルト'、イスラ'エルワ/レバノント'オブデ/イチレンノ'/クウバクオ'/オコナイ'、ヒズボラエノ'/コオゲキオ'/ツヨメ'テ/イマ'_ス",
+   "6.1": "ヒズボラワ'、イスラ'エルノ/コオゲキデ'/サンボオ'チョオガ/シボオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "outro": "イ'ジョオデ_ス",
+   "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
+  }
+ }
+}
