@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T23:00:57Z",
+ "generated_utc": "2026-12-27T01:01:17Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -12,12 +12,12 @@
   {
    "id": "ll2:fa12ae06-9a43-447b-836b-977e5a3fdc97",
    "basis": "ll2",
-   "name": "Smart Dragon 3 | Geely Constellation Group 07?",
+   "name": "Smart Dragon 3 | Geely Constellation Group 07",
    "rocket": "Smart Dragon 3",
    "rocket_ja": "Smart Dragon 3",
    "provider": "China Rocket Co. Ltd.",
-   "status": "Go",
-   "net_utc": "2026-12-27T00:50:00Z",
+   "status": "In Flight",
+   "net_utc": "2026-12-27T00:51:00Z",
    "window_start_utc": "2026-12-27T00:41:00Z",
    "window_end_utc": "2026-12-27T01:02:00Z",
    "orbit": "LEO",
