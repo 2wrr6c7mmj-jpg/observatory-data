@@ -1,0 +1,137 @@
+{
+ "version": "raw-1",
+ "site_id": "XCD",
+ "acquired_utc": "2026-12-26T10:40:58Z",
+ "platform": "sentinel-1d",
+ "orbit_direction": "ascending",
+ "relative_orbit": 84,
+ "catalog_ids": [
+  "S1D_IW_GRDH_1SDV_20261226T104058_20261226T104123_006075_00BC3E_248A_COG.SAFE"
+ ],
+ "retrieved_utc": "2026-12-27T12:07:57Z",
+ "processing_units": 0.3316497802734375,
+ "chip": "2026-12-26T10-40-58Z.png",
+ "encoding": {
+  "format": "PNG 16-bit RGBA",
+  "bands": [
+   "VV",
+   "VH",
+   "localIncidenceAngle",
+   "dataMask"
+  ],
+  "db": "value / 800 - 50 (0 = no data)",
+  "lia_deg": "value / 100",
+  "with_lia": true
+ },
+ "bbox": [
+  112.54,
+  21.59,
+  112.56,
+  21.609
+ ],
+ "width": 207,
+ "height": 210,
+ "pixel_m": [
+  10.017969717483613,
+  10.004790742840635
+ ],
+ "mask": "../masks/XCD-land-v1.png",
+ "mask_version": "XCD-land-v1",
+ "coverage": 0.996,
+ "detector_version": "cfar-v1",
+ "detector_params": {
+  "pfa": 1e-05,
+  "guard_m": 70.0,
+  "background_m": 150.0,
+  "min_background_fraction": 0.25,
+  "min_pixels": 3,
+  "vh_min_ratio": 2.0,
+  "quay_band_m": 50.0
+ },
+ "detector_info": {
+  "valid_fraction": 0.7059,
+  "water_fraction": 0.465,
+  "threshold_sigma": 4.265,
+  "guard_px": 7,
+  "outer_px": 22,
+  "hit_pixels": 101,
+  "clusters": 57,
+  "dropped_small": 49,
+  "dropped_vh": 4
+ },
+ "candidates": [
+  {
+   "row": 87.0,
+   "col": 102.33333333333333,
+   "rmin": 86,
+   "rmax": 88,
+   "cmin": 102,
+   "cmax": 103,
+   "pixels": 3,
+   "length_m": 32,
+   "width_m": 15,
+   "length_class": "lt50",
+   "zone": "quay",
+   "peak_vv_db": -7.7,
+   "contrast_vv_db": 10.3,
+   "vh_ratio_db": 6.8,
+   "lon": 112.54993558776168,
+   "lat": 21.601083333333335
+  },
+  {
+   "row": 132.46153846153845,
+   "col": 99.6923076923077,
+   "rmin": 132,
+   "rmax": 133,
+   "cmin": 96,
+   "cmax": 103,
+   "pixels": 13,
+   "length_m": 81,
+   "width_m": 24,
+   "length_class": "50_100",
+   "zone": "quay",
+   "peak_vv_db": 2.1,
+   "contrast_vv_db": 16.9,
+   "vh_ratio_db": 14.0,
+   "lon": 112.54968041620216,
+   "lat": 21.596970146520146
+  },
+  {
+   "row": 135.66666666666666,
+   "col": 197.0,
+   "rmin": 135,
+   "rmax": 136,
+   "cmin": 196,
+   "cmax": 198,
+   "pixels": 3,
+   "length_m": 32,
+   "width_m": 15,
+   "length_class": "lt50",
+   "zone": "harbour",
+   "peak_vv_db": -12.9,
+   "contrast_vv_db": 6.7,
+   "vh_ratio_db": 3.4,
+   "lon": 112.55908212560387,
+   "lat": 21.59668015873016
+  },
+  {
+   "row": 192.5,
+   "col": 64.5,
+   "rmin": 192,
+   "rmax": 193,
+   "cmin": 64,
+   "cmax": 65,
+   "pixels": 4,
+   "length_m": 20,
+   "width_m": 20,
+   "length_class": "lt50",
+   "zone": "quay",
+   "peak_vv_db": -3.7,
+   "contrast_vv_db": 11.2,
+   "vh_ratio_db": 6.9,
+   "lon": 112.54628019323673,
+   "lat": 21.591538095238096
+  }
+ ],
+ "attribution": "Contains modified Copernicus Sentinel data 2026; land mask (c) OpenStreetMap contributors, ODbL 1.0"
+}
