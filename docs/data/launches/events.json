@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T11:35:26Z",
+ "generated_utc": "2026-12-27T13:22:13Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2278,7 +2278,7 @@
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/?format=json",
    "slug": "long-march-4b-yaogan-56-22-to-27",
    "event_index": 42
   },
@@ -2296,7 +2296,7 @@
    "country": "CHN",
    "lat": 38.863128,
    "lon": 111.589567,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/?format=json",
    "slug": "long-march-4b-gaofen-7-02",
    "event_index": 45
   },
@@ -2368,7 +2368,7 @@
    "country": "CHN",
    "lat": 19.597275,
    "lon": 110.930753,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=json",
    "slug": "long-march-8a-satnet-leo-group-32",
    "event_index": 55
   },
@@ -2386,7 +2386,7 @@
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
    "slug": "kuaizhou-1a-centispace-1-group-07-01-02",
    "event_index": 57
   },
@@ -2404,7 +2404,7 @@
    "country": "CHN",
    "lat": 28.247059,
    "lon": 102.029008,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/?format=json",
    "slug": "long-march-2c-yaogan-51-01-to-03",
    "event_index": 63
   },
@@ -2422,7 +2422,7 @@
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
    "slug": "long-march-4b-yaogan-56-04-to-09",
    "event_index": 65
   },
@@ -2602,7 +2602,7 @@
    "country": "JPN",
    "lat": 33.544224,
    "lon": 135.889502,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
    "slug": "kairos-jsdf-sda-demonstration-satellite",
    "event_index": null
   },
@@ -2620,7 +2620,7 @@
    "country": "JPN",
    "lat": 31.2509794,
    "lon": 131.0821319,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/?format=json",
    "slug": "epsilon-s-demo-flight",
    "event_index": null
   },
