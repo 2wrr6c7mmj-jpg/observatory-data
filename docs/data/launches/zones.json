@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T01:01:17Z",
+ "generated_utc": "2026-12-27T01:02:55Z",
  "kinds": {
   "rocket": "ロケット打上げ",
   "fall": "落下区域",
@@ -37,7 +37,7 @@
    "inclination_deg": 54.2,
    "estimated_window": {
     "start_utc": "2026-12-27T00:43:00Z",
-    "end_utc": "2026-12-27T01:02:00Z"
+    "end_utc": "2026-12-27T01:17:00Z"
    },
    "notice_state": "matched",
    "notices": [
@@ -157,46 +157,6 @@
      "text": "鲁航警1133/26，黄海，自12月26日0830时至27日1000时，东方航天港轮在以36-37.86N 121-11.88E为中心，2千米为半径的圆形水域内和由36-37.86N 121-11.88E、36-36.70N 121-14.93E、36-35.48N 121-13.50E三点连线围成的区域内进行火箭发射。12月27日0830时至1000时，火箭残骸落于由36-06.28N 121-30.52E、36-16.28N 121-46.27E、35-55.00N 122-06.73E、35-45.00N 121-51.02E四点连线围成的区域内。其他船舶禁止驶入。",
      "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/94778cfea3e44f9d8789c5065b37f80f.html",
      "location": "黄海"
-    },
-    {
-     "key": "aviation:A6660/26",
-     "id": "A6660/26",
-     "dataset": "aviation",
-     "kind": "closure",
-     "kind_ja": "飛行制限区域",
-     "issuer": "中国（航空当局 ZSHA）",
-     "country": "CN",
-     "start_utc": "2026-12-27T00:41:00Z",
-     "end_utc": "2026-12-27T01:02:00Z",
-     "slot_start_utc": "2026-12-27T00:41:00Z",
-     "slot_end_utc": "2026-12-27T01:02:00Z",
-     "role": "main",
-     "reserve_slots": 0,
-     "place": "pad",
-     "polygons": [
-      [
-       [
-        36.1167,
-        121.5
-       ],
-       [
-        36.2833,
-        121.7667
-       ],
-       [
-        35.9167,
-        122.1167
-       ],
-       [
-        35.75,
-        121.8667
-       ]
-      ]
-     ],
-     "circles": [],
-     "text": "A6660/26 NOTAMN\r\nQ)ZSHA/QRDCA/IV/BO/W/000/999/3601N12149E016\r\nA)ZSHA B)2612270041 C)2612270102 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN360700E1213000-N361700E1214600-N355500E1220700-N354500E1215200, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL",
-     "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-     "location": "ZSHA"
     },
     {
      "key": "aviation:P6508/26",

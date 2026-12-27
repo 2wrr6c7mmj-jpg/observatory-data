@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T01:01:14Z",
+ "generated_utc": "2026-12-27T01:02:52Z",
  "snapshot": "snapshot-05d2bd4ab7ba0446.json",
  "items": [
   {
@@ -83013,91 +83013,6 @@
     "snapshot": "snapshot-05d2bd4ab7ba0446.json"
    },
    "launch": null
-  },
-  {
-   "key": "aviation:A6660/26",
-   "id": "A6660/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "ZSHA",
-    "name": null,
-    "country": "CN"
-   },
-   "q_code": "QRDCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RD",
-     "matched": "QRDCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-27T00:41:00Z",
-    "end_utc": "2026-12-27T01:02:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "polygon",
-      "points": [
-       [
-        36.1167,
-        121.5
-       ],
-       [
-        36.2833,
-        121.7667
-       ],
-       [
-        35.9167,
-        122.1167
-       ],
-       [
-        35.75,
-        121.8667
-       ],
-       [
-        36.1167,
-        121.5
-       ]
-      ]
-     }
-    ]
-   },
-   "original": {
-    "text": "A6660/26 NOTAMN\r\nQ)ZSHA/QRDCA/IV/BO/W/000/999/3601N12149E016\r\nA)ZSHA B)2612270041 C)2612270102 \r\nE) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:\r\nN360700E1213000-N361700E1214600-N355500E1220700-N354500E1215200, \r\nBACK TO START.VERTICAL LIMITS:SFC-UNL.\r\nAIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.\r\nF)SFC G)UNL"
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "A6660/26",
-    "snapshot": "snapshot-05d2bd4ab7ba0446.json"
-   },
-   "launch": {
-    "notice_key": "aviation:A6660/26",
-    "event_index": 67,
-    "site": "海陽（海上発射）",
-    "method": "schedule",
-    "window_start_utc": "2026-12-27T00:30Z",
-    "window_end_utc": "2026-12-27T02:00Z"
-   }
   },
   {
    "key": "aviation:Y0983/26",
