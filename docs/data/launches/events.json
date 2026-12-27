@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T16:50:09Z",
+ "generated_utc": "2026-12-27T18:37:59Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -1808,14 +1808,25 @@
     [
      39.142,
      88.771
+    ],
+    [
+     38.99,
+     89.541
     ]
    ],
    "notices": [
-    "aviation:A6718/26"
+    "aviation:A6718/26",
+    "aviation:A6745/26"
    ],
-   "method": "none",
-   "site": null,
-   "country": "CN"
+   "method": "aligned",
+   "site": "太原",
+   "country": "CN",
+   "site_latlon": [
+    38.85,
+    111.61
+   ],
+   "azimuth_deg": 277.8,
+   "inclination_deg": 140.5
   },
   {
    "window_start_utc": "2026-12-28T07:14Z",
@@ -1824,14 +1835,25 @@
     [
      39.142,
      88.771
+    ],
+    [
+     38.99,
+     89.541
     ]
    ],
    "notices": [
-    "aviation:A6719/26"
+    "aviation:A6719/26",
+    "aviation:A6746/26"
    ],
-   "method": "none",
-   "site": null,
-   "country": "CN"
+   "method": "aligned",
+   "site": "太原",
+   "country": "CN",
+   "site_latlon": [
+    38.85,
+    111.61
+   ],
+   "azimuth_deg": 277.8,
+   "inclination_deg": 140.5
   },
   {
    "window_start_utc": "2027-01-16T14:00Z",
