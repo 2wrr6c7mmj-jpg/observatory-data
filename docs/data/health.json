@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-28T08:35:34Z",
+ "generated_utc": "2026-12-28T08:36:01Z",
  "state": "warn",
  "summary": {
   "ok": 26,
@@ -266,7 +266,7 @@
    "reasons": [],
    "values": {
     "files": 10,
-    "computed_utc_max": "2026-12-27T10:48:37Z",
+    "computed_utc_max": "2026-12-28T08:30:49Z",
     "newest_input_utc": "2026-12-28T08:27:53Z"
    }
   },
