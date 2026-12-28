@@ -219,6 +219,14 @@ print(json.dumps({"rc": rc, "files": files, "class_rows": class_rows, "naval_can
 '''
 
 
+def data_driven(k: str) -> bool:
+    """Outputs left out of the file comparisons because they follow the published data, not the code: chips/ (the site's chip
+    index) and close_pairs.csv / close_pairs/<site>.json, written by eval_presence.write_naval50 next to quay_naval50 when a
+    stored S1 scene of the site has a clear S2 image within a day (sat/close_pairs.py). Zhanjiang's first such pair in the
+    copied records (2026-12-28) made them appear in the scenario; they come and go as the stored scenes rotate."""
+    return k.startswith("chips/") or k == "close_pairs.csv" or k.startswith("close_pairs/")
+
+
 def rotated_out(old: dict, new: dict) -> set:
     """Colour images of the scenario's scenes that the new code no longer keeps: color/ holds the newest 10 scenes of a site
     (2026-11-11), counted with the published scenes copied in. Zhanjiang's daily scenes keep coming (the 10th stored one on
@@ -310,7 +318,7 @@ def main() -> int:
         old, new = compare(Path(d))
     o, n = old["files"], new["files"]
     differ = sorted(k for k in set(o) & set(n) if o[k] != n[k])
-    added = sorted(k for k in set(n) - set(o) if not k.startswith("chips/"))  # chips/ = the site's chip index (new)
+    added = sorted(k for k in set(n) - set(o) if not data_driven(k))  # chips/, close_pairs: follow the data
     removed = sorted(set(o) - set(n) - rotated_out(o, n))
     unexpected = sorted(set(differ) - BERTH_CHANGED)
     ok = (not unexpected and added == sorted(NEW_FILES) and not removed and old["past"] == new["past"]
@@ -324,8 +332,8 @@ def main() -> int:
         return 1
     with tempfile.TemporaryDirectory() as d:
         a, b = compare_naval(Path(d))
-    differ = sorted(k for k in set(a["files"]) & set(b["files"]) if a["files"][k] != b["files"][k] and not k.startswith("chips/"))
-    added = sorted(k for k in set(b["files"]) - set(a["files"]) if not k.startswith("chips/"))
+    differ = sorted(k for k in set(a["files"]) & set(b["files"]) if a["files"][k] != b["files"][k] and not data_driven(k))
+    added = sorted(k for k in set(b["files"]) - set(a["files"]) if not data_driven(k))
     unexpected = sorted(set(differ) - NAVAL_CHANGED)
     ok = (not unexpected and added == sorted(NAVAL_NEW_FILES) and a["past"] == b["past"]
           and all(a["past_kept"].values()) and all(b["past_kept"].values()))

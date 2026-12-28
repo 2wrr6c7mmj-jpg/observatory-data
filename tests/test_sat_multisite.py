@@ -64,7 +64,7 @@ class ZhanjiangUnchangedTest(unittest.TestCase):
         self.assertEqual(new["window_excluded"], [None, None])
         self.assertEqual(new["anchorage_rows"], [])
         # chips/ (index and per-scene files for the site) is new; nothing else is added but NEW_FILES
-        added = sorted(k for k in set(new["files"]) - set(old["files"]) if not k.startswith("chips/"))
+        added = sorted(k for k in set(new["files"]) - set(old["files"]) if not sat_zjg_golden.data_driven(k))
         self.assertEqual(added, sorted(sat_zjg_golden.NEW_FILES))
         self.assertIn("chips/index.json", new["files"])
         # meta.json: Zhanjiang's entry is the same but for the new role of each sector
@@ -95,12 +95,12 @@ class ZhanjiangWindowsTest(unittest.TestCase):
         self.assertEqual((old["rc"], new["rc"]), (0, 0))
         self.assertEqual(new["quay_results"], ["counted", "counted"])
         rotated = sat_zjg_golden.rotated_out(old["files"], new["files"])
-        changed = sorted(k for k in old["files"] if new["files"].get(k) != old["files"][k] and not k.startswith("chips/") and k not in rotated)
+        changed = sorted(k for k in old["files"] if new["files"].get(k) != old["files"][k] and not sat_zjg_golden.data_driven(k) and k not in rotated)
         unexpected = sorted(set(changed) - sat_zjg_golden.BERTH_CHANGED - sat_zjg_golden.WINDOW_CHANGED)
         if unexpected:
             print("::error::Zhanjiang outputs differ beyond berth-1 and win-1: " + ", ".join(unexpected))
         self.assertEqual(unexpected, [])
-        added = sorted(k for k in set(new["files"]) - set(old["files"]) if not k.startswith("chips/"))
+        added = sorted(k for k in set(new["files"]) - set(old["files"]) if not sat_zjg_golden.data_driven(k))
         self.assertEqual(added, sorted(sat_zjg_golden.NEW_FILES | sat_zjg_golden.WINDOW_NEW_FILES))
         self.assertEqual(old["past"], new["past"])            # rows of the earlier scenes never rewritten
         self.assertEqual(new["past_kept"], {"quay_counts.csv": True, "ship_counts.csv": True})
@@ -137,12 +137,12 @@ class ZhanjiangNavalTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             a, b = sat_zjg_golden.compare_naval(Path(d))
         self.assertEqual((a["rc"], b["rc"]), (0, 0))
-        differ = sorted(k for k in set(a["files"]) & set(b["files"]) if a["files"][k] != b["files"][k] and not k.startswith("chips/"))
+        differ = sorted(k for k in set(a["files"]) & set(b["files"]) if a["files"][k] != b["files"][k] and not sat_zjg_golden.data_driven(k))
         unexpected = sorted(set(differ) - sat_zjg_golden.NAVAL_CHANGED)
         if unexpected:
             print("::error::Zhanjiang outputs differ beyond naval-1: " + ", ".join(unexpected))
         self.assertEqual(unexpected, [])
-        added = sorted(k for k in set(b["files"]) - set(a["files"]) if not k.startswith("chips/"))
+        added = sorted(k for k in set(b["files"]) - set(a["files"]) if not sat_zjg_golden.data_driven(k))
         self.assertEqual(added, sorted(sat_zjg_golden.NAVAL_NEW_FILES))
         self.assertEqual(a["past"], b["past"])                    # rows of the earlier scenes never rewritten
         self.assertEqual(a["class_rows"], [])
