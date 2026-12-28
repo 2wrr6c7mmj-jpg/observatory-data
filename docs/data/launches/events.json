@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T12:31:01Z",
+ "generated_utc": "2026-12-28T14:19:51Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2253,7 +2253,7 @@
    "country": "CHN",
    "lat": 21.133333,
    "lon": 112.683333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/",
    "slug": "kinetica-1-tiangang-group-01",
    "event_index": 38
   },
@@ -2325,7 +2325,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
    "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
