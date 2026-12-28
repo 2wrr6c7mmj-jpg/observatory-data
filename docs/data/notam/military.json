@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T19:47:05Z",
+ "generated_utc": "2026-12-28T20:22:35Z",
  "snapshot": "snapshot-d6f1f497b89e2644.json",
  "items": [
   {
@@ -85058,69 +85058,6 @@
     "url": "https://notam-watch.pages.dev/",
     "dataset": "aviation",
     "id": "D3889/26",
-    "snapshot": "snapshot-d6f1f497b89e2644.json"
-   },
-   "launch": null
-  },
-  {
-   "key": "aviation:A2992/26",
-   "id": "A2992/26",
-   "dataset": "aviation",
-   "type": "航空",
-   "issuer": {
-    "code": "VHHK",
-    "name": null,
-    "country": "HK"
-   },
-   "q_code": "QRTCA",
-   "category": "danger_area",
-   "categories": [
-    "danger_area"
-   ],
-   "basis": [
-    {
-     "by": "q-code",
-     "category": "danger_area",
-     "rule": "Q-RT",
-     "matched": "QRTCA"
-    }
-   ],
-   "valid": {
-    "start_utc": "2026-12-28T19:00:00Z",
-    "end_utc": "2026-12-28T20:00:00Z",
-    "permanent": false,
-    "status": "active",
-    "basis": "item",
-    "schedule": null
-   },
-   "area": {
-    "basis": "shape",
-    "shapes": [
-     {
-      "kind": "point",
-      "points": [
-       [
-        20.05,
-        115
-       ]
-      ],
-      "approximate": true
-     }
-    ]
-   },
-   "original": {
-    "text": "A2992/26 NOTAMN\r\nQ) VHHK/QRTCA/IV/NBO/W /000/999/2003N11500E214\r\nA) VHHK B) 2612281900 C) 2612282000\r\nE) DUE AIRSPACE CAPACITY MANAGEMENT, ALL SABNO TRAFFIC (EXCEPT \r\nLANDING \r\nVHHH, VMMC, ZGSZ AND ZGGG) ENTERING HONG KONG FIR SHALL USE F300 OR \r\nABOVE.\r\n\r\nRMK: LEVEL RESTRICTION MAY BE ADJUSTED SUBJECT TO SITUATION AND \r\nDISCRETION OF HONG KONG ATS WATCH SUPERVISOR."
-   },
-   "source": {
-    "name": "FAA NOTAM Search（各国の航空当局が出した NOTAM）",
-    "url": "https://notams.aim.faa.gov/notamSearch/nsapp.html#/",
-    "via": "NOTAM Watch",
-    "note": "NOTAM Watch の詳細画面の「公式原文」と同じ参照先"
-   },
-   "notam_watch": {
-    "url": "https://notam-watch.pages.dev/",
-    "dataset": "aviation",
-    "id": "A2992/26",
     "snapshot": "snapshot-d6f1f497b89e2644.json"
    },
    "launch": null

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T19:47:07Z",
+ "generated_utc": "2026-12-28T20:22:38Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2325,7 +2325,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
    "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
@@ -2343,7 +2343,7 @@
    "country": "CHN",
    "lat": 35.15,
    "lon": 120.766667,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
    "slug": "kinetica-1-2-satellites",
    "event_index": 46
   },
@@ -2613,7 +2613,7 @@
    "country": "JPN",
    "lat": 33.544224,
    "lon": 135.889502,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/?format=json",
    "slug": "kairos-jsdf-sda-demonstration-satellite",
    "event_index": null
   },
@@ -2631,7 +2631,7 @@
    "country": "JPN",
    "lat": 31.2509794,
    "lon": 131.0821319,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/?format=json",
    "slug": "epsilon-s-demo-flight",
    "event_index": null
   },
@@ -2649,7 +2649,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/?format=json",
    "slug": "h3-22-jsdf-sda-satellite",
    "event_index": null
   },
