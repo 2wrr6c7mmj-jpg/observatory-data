@@ -7,7 +7,27 @@
   },
   "2026-12-09-cn109-unreported": {
    "registered_utc": "2026-12-09T00:17:46Z",
-   "item_sha": "bbe09c74283bbbf1"
+   "item_sha": "bbe09c74283bbbf1",
+   "result": {
+    "status": "miss",
+    "reason": "期間内に条件に合う通過",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-28",
+      "strait": "miyako",
+      "strait_jp": "宮古海峡",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "109 133 530",
+      "units": "レンハイ級ミサイル駆逐艦(109) / ルーヤンⅢ級ミサイル駆逐艦(133) / ジャンカイⅡ級フリゲート(530)",
+      "release_id": "2026/p20261228_02",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+     }
+    ],
+    "due": "2027-01-10",
+    "settled_utc": "2026-12-28T09:31:12Z"
+   }
   },
   "2026-12-09-cn16-unreported": {
    "registered_utc": "2026-12-09T00:17:46Z",
@@ -160,7 +180,27 @@
   },
   "2026-12-16-cn109#a": {
    "registered_utc": "2026-12-15T17:14:02Z",
-   "item_sha": "d520a1173281bc3d"
+   "item_sha": "d520a1173281bc3d",
+   "result": {
+    "status": "miss",
+    "reason": "期間内に条件に合う通過",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-28",
+      "strait": "miyako",
+      "strait_jp": "宮古海峡",
+      "waters_from": "太平洋",
+      "waters_to": "東シナ海",
+      "hulls": "109 133 530",
+      "units": "レンハイ級ミサイル駆逐艦(109) / ルーヤンⅢ級ミサイル駆逐艦(133) / ジャンカイⅡ級フリゲート(530)",
+      "release_id": "2026/p20261228_02",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+     }
+    ],
+    "due": "2027-01-25",
+    "settled_utc": "2026-12-28T09:31:12Z"
+   }
   },
   "2026-12-16-cn16": {
    "registered_utc": "2026-12-15T17:14:02Z",
@@ -285,7 +325,27 @@
   },
   "2026-12-23-ru543#a": {
    "registered_utc": "2026-12-23T11:04:39Z",
-   "item_sha": "c668ddb972f11008"
+   "item_sha": "c668ddb972f11008",
+   "result": {
+    "status": "hit",
+    "reason": "期間内に条件に合う通過",
+    "evidence": [
+     {
+      "kind": "passage",
+      "date": "2026-12-25",
+      "strait": "tsushima",
+      "strait_jp": "対馬海峡",
+      "waters_from": "東シナ海",
+      "waters_to": "日本海",
+      "hulls": "543 564",
+      "units": "ウダロイⅢ級駆逐艦(543) / ウダロイⅠ級駆逐艦(564) / ドゥブナ級補給艦",
+      "release_id": "2026/p20261228_01",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_01.pdf"
+     }
+    ],
+    "due": "2027-01-20",
+    "settled_utc": "2026-12-28T09:31:12Z"
+   }
   },
   "2026-12-23-ru543#b": {
    "registered_utc": "2026-12-23T11:04:39Z",

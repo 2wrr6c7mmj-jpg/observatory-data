@@ -1,20 +1,21 @@
 {
- "generated_utc": "2026-12-27T20:00:03Z",
+ "generated_utc": "2026-12-28T09:31:12Z",
  "today_jst": "2026-12-28",
  "items": 18,
  "v2_items": 9,
  "by_status": {
-  "open": 7,
+  "hit": 1,
+  "open": 5,
   "superseded": 7,
-  "miss": 4
+  "miss": 5
  },
  "invalid": [],
  "failed": [],
- "tracks": 11,
- "settled": 5,
+ "tracks": 12,
+ "settled": 8,
  "data": {
-  "passages_last_date": "2026-12-23",
-  "jso_last_release": "2026-12-25",
+  "passages_last_date": "2026-12-28",
+  "jso_last_release": "2026-12-28",
   "sat_last_scene": "2026-12-26T10:40:58Z"
  }
 }
