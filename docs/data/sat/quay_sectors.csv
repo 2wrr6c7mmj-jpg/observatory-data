@@ -500,3 +500,5 @@ XCD,2026-12-26T10:40:58Z,84,XCD-land-v1,A1,防波堤の内の桟橋 4 本,naval,
 XCD,2026-12-26T10:40:58Z,84,XCD-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
 ZJG,2026-12-26T10:40:58Z,84,ZJG-land-v3,A,軍港区画,naval,25,62,est-1,33,28,39,est-2.2,22,18,26,self,quay-v2
 ZJG,2026-12-26T10:40:58Z,84,ZJG-land-v3,B,水道,other,0,0,est-1,0,0,0,est-2.2,0,0,0,self,quay-v2
+HKG,2026-12-28T10:24:48Z,113,HKG-land-v1,A1,昂船洲の南岸の四角い港池,naval,2,7,est-1,4,3,7,est-2.2,2,1,4,ZJG,quay-v2
+HKG,2026-12-28T10:24:48Z,113,HKG-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
