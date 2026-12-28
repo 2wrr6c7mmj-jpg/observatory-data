@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-28T11:45:11Z",
+ "generated_utc": "2026-12-28T12:28:26Z",
  "state": "warn",
  "summary": {
   "ok": 26,
@@ -79,7 +79,7 @@
    "kind": "daily",
    "workflow": "sat-ships.yml",
    "heartbeat_utc": "2026-12-27T12:07:28Z",
-   "heartbeat_age_h": 23.6,
+   "heartbeat_age_h": 24.3,
    "data_date": "2026-12-26",
    "data_date_tz": "UTC",
    "data_age_days": 2,
@@ -148,28 +148,22 @@
    "name": "海上保安庁 尖閣周辺",
    "kind": "daily",
    "workflow": "jcg-senkaku.yml",
-   "heartbeat_utc": "2026-12-27T10:45:18Z",
-   "heartbeat_age_h": 25.0,
-   "data_date": "2026-12-24",
+   "heartbeat_utc": "2026-12-28T12:28:09Z",
+   "heartbeat_age_h": 0.0,
+   "data_date": "2026-12-27",
    "data_date_tz": "JST",
-   "data_age_days": 4,
-   "state": "warn",
-   "reasons": [
-    {
-     "level": "warn",
-     "code": "data_old",
-     "text": "最新の日 2026-12-24（JST 今日−4。週末・祝日の可能性）"
-    }
-   ],
+   "data_age_days": 1,
+   "state": "ok",
+   "reasons": [],
    "values": {
-    "last_ok_utc": "2026-12-27T10:45:18Z",
-    "last_run_started_utc": "2026-12-27T10:45:06Z",
+    "last_ok_utc": "2026-12-28T12:28:09Z",
+    "last_run_started_utc": "2026-12-28T12:27:57Z",
     "last_run_result": "ok",
     "not_ok_runs": 0,
     "robots": "https://www.kaiho.mlit.go.jp/robots.txt: HTTP 404, no robots.txt (all allowed)",
-    "days": 5215,
-    "fetched": 0,
-    "not_modified": 1
+    "days": 5218,
+    "fetched": 1,
+    "not_modified": 0
    }
   },
   {
@@ -178,7 +172,7 @@
    "kind": "daily",
    "workflow": "pla-tracker.yml",
    "heartbeat_utc": "2026-12-27T13:57:08Z",
-   "heartbeat_age_h": 21.8,
+   "heartbeat_age_h": 22.5,
    "data_date": "2026-12-27",
    "data_date_tz": "TWT",
    "data_age_days": 1,
@@ -222,7 +216,7 @@
    "kind": "daily",
    "workflow": "jso-update.yml",
    "heartbeat_utc": "2026-12-28T09:30:57Z",
-   "heartbeat_age_h": 2.2,
+   "heartbeat_age_h": 3.0,
    "data_date": "2026-12-28",
    "data_date_tz": "JST",
    "data_age_days": 0,
@@ -240,7 +234,7 @@
    "kind": "daily",
    "workflow": "notam-military.yml",
    "heartbeat_utc": "2026-12-28T10:38:24Z",
-   "heartbeat_age_h": 1.1,
+   "heartbeat_age_h": 1.8,
    "data_date": "2026-12-28",
    "data_date_tz": "UTC",
    "data_age_days": 0,
@@ -258,16 +252,22 @@
    "kind": "derived",
    "workflow": "proto.yml",
    "heartbeat_utc": "2026-12-28T11:41:51Z",
-   "heartbeat_age_h": 0.1,
+   "heartbeat_age_h": 0.8,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
-   "state": "ok",
-   "reasons": [],
+   "state": "warn",
+   "reasons": [
+    {
+     "level": "warn",
+     "code": "older_than_input",
+     "text": "最後の成功 2026-12-28T11:41:51Z が入力の更新 2026-12-28T12:28:09Z より前"
+    }
+   ],
    "values": {
     "files": 10,
     "computed_utc_max": "2026-12-28T09:33:43Z",
-    "newest_input_utc": "2026-12-28T10:38:24Z"
+    "newest_input_utc": "2026-12-28T12:28:09Z"
    }
   },
   {
@@ -291,16 +291,16 @@
    "name": "演習・訓練（ニュースと公式発表）",
    "kind": "derived",
    "workflow": "exercises.yml",
-   "heartbeat_utc": "2026-12-28T08:31:51Z",
-   "heartbeat_age_h": 3.2,
+   "heartbeat_utc": "2026-12-28T11:50:09Z",
+   "heartbeat_age_h": 0.6,
    "data_date": null,
    "data_date_tz": null,
    "data_age_days": null,
    "state": "ok",
    "reasons": [],
    "values": {
-    "events": 87,
-    "current": 34,
+    "events": 88,
+    "current": 35,
     "failed": 0,
     "fetch_failed": 0
    }
@@ -311,7 +311,7 @@
    "kind": "daily",
    "workflow": "briefing-publish.yml",
    "heartbeat_utc": "2026-12-27T20:35:29Z",
-   "heartbeat_age_h": 15.2,
+   "heartbeat_age_h": 15.9,
    "data_date": "2026-12-28",
    "data_date_tz": "JST",
    "data_age_days": 0,
@@ -776,13 +776,13 @@
    }
   ],
   "jcg": {
-   "date": "2026-12-24",
+   "date": "2026-12-27",
    "date_tz": "JST",
    "contiguous_zone": 4,
    "territorial_sea": 0,
    "ts_entries": null,
    "check": "match",
-   "as_of": "2026-12-24",
+   "as_of": "2026-12-27",
    "source_url": "https://www.kaiho.mlit.go.jp/mission/senkaku/data_R8_12.pdf",
    "note": "null は不明、0 は原文に明記"
   },
@@ -824,11 +824,11 @@
    "last_success_started_utc": "2026-12-28T03:18:04Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 52260423279,
-    "started_utc": "2026-12-28T08:51:53Z",
-    "status": "in_progress",
+    "id": 52294127209,
+    "started_utc": "2026-12-28T12:23:03Z",
+    "status": "pending",
     "conclusion": null,
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52260423279"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52294127209"
    },
    "consecutive_failures": 0
   },
@@ -865,14 +865,14 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-28T11:38:35Z",
-   "last_success_event": "schedule",
+   "last_success_started_utc": "2026-12-28T12:01:07Z",
+   "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 52285871679,
-    "started_utc": "2026-12-28T11:30:47Z",
+    "id": 52290558083,
+    "started_utc": "2026-12-28T12:01:07Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52285871679"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52290558083"
    },
    "consecutive_failures": 0
   },
@@ -887,14 +887,14 @@
    "sources": [],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-28T11:00:13Z",
+   "last_success_started_utc": "2026-12-28T12:00:36Z",
    "last_success_event": "workflow_dispatch",
    "last_scheduled": {
-    "id": 52280893283,
-    "started_utc": "2026-12-28T11:00:13Z",
+    "id": 52290465674,
+    "started_utc": "2026-12-28T12:00:36Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52280893283"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52290465674"
    },
    "consecutive_failures": 0
   },
@@ -909,14 +909,14 @@
    "sources": [],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-27T22:58:44Z",
+   "last_success_started_utc": "2026-12-28T11:54:53Z",
    "last_success_event": "schedule",
    "last_scheduled": {
-    "id": 52184720838,
-    "started_utc": "2026-12-27T22:58:44Z",
+    "id": 52289593517,
+    "started_utc": "2026-12-28T11:54:53Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52184720838"
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52289593517"
    },
    "consecutive_failures": 0
   },
@@ -981,15 +981,15 @@
    ],
    "state": "ok",
    "reasons": [],
-   "last_success_started_utc": "2026-12-27T10:42:10Z",
+   "last_success_started_utc": "2026-12-28T12:25:05Z",
    "last_success_event": "schedule",
    "last_scheduled": {
-    "id": 52096515491,
-    "started_utc": "2026-12-27T10:42:10Z",
+    "id": 52294463652,
+    "started_utc": "2026-12-28T12:25:05Z",
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52096515491",
-    "delay_h": 7.0
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52294463652",
+    "delay_h": 8.7
    },
    "consecutive_failures": 0
   },
@@ -1056,11 +1056,11 @@
    "last_success_started_utc": "2026-12-28T11:41:51Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 52287591255,
-    "started_utc": "2026-12-28T11:41:51Z",
-    "status": "completed",
-    "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52287591255"
+    "id": 52294983266,
+    "started_utc": "2026-12-28T12:28:17Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52294983266"
    },
    "consecutive_failures": 0
   },
@@ -1127,11 +1127,11 @@
    "last_success_started_utc": "2026-12-28T11:41:51Z",
    "last_success_event": "workflow_run",
    "last_scheduled": {
-    "id": 52287591236,
-    "started_utc": "2026-12-28T11:41:51Z",
-    "status": "completed",
-    "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52287591236"
+    "id": 52294983312,
+    "started_utc": "2026-12-28T12:28:17Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52294983312"
    },
    "consecutive_failures": 0
   },
@@ -1228,12 +1228,12 @@
    "last_success_started_utc": "2026-12-27T10:43:22Z",
    "last_success_event": "schedule",
    "last_scheduled": {
-    "id": 52096648191,
-    "started_utc": "2026-12-27T10:43:22Z",
-    "status": "completed",
-    "conclusion": "success",
-    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52096648191",
-    "delay_h": 6.9
+    "id": 52294983213,
+    "started_utc": "2026-12-28T12:28:17Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/2wrr6c7mmj-jpg/observatory-data/actions/runs/52294983213",
+    "delay_h": 8.7
    },
    "consecutive_failures": 0
   },
@@ -1658,7 +1658,7 @@
      "text": "演習の E1 が 1 件：a93f2cf3f1f81ba3"
     }
    ],
-   "events": 34,
+   "events": 35,
    "notices": 9,
    "checks": {
     "E1": {
