@@ -348,6 +348,44 @@
    "added": "2026-12-24",
    "victim": "ホンダ（狭山工場）",
    "detail": "身代金型ウイルス WannaCry に感染し、生産ラインが止まった。約1,000台の生産に影響した"
+  },
+  {
+   "group": "G0035",
+   "date": "2026-06",
+   "country": "英国",
+   "target": "エネルギー",
+   "kind": "妨害",
+   "url": "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+   "japan": 0,
+   "by": "英政府",
+   "note": "英政府が名指ししたのは FSB 第16センター。英政府は2022年の資料で、この集団を同センターのものとしている",
+   "added": "2026-12-28"
+  },
+  {
+   "group": "G0035",
+   "date": "2025-12",
+   "country": "ポーランド",
+   "target": "エネルギー、製造",
+   "kind": "妨害・破壊",
+   "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
+   "japan": 0,
+   "by": "ポーランドの CERT Polska",
+   "note": "英国と EU は2026年7月、FSB 第16センターの犯行と発表した。ESET は、別の集団 Sandworm Team の犯行とみている",
+   "added": "2026-12-28"
+  },
+  {
+   "group": "G1060",
+   "date": "2026-10",
+   "country": "日本、米国、台湾ほか",
+   "target": "政府、半導体、通信、鉱物資源ほか",
+   "kind": "侵入",
+   "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+   "japan": 1,
+   "by": "CrowdStrike",
+   "note": "",
+   "added": "2026-12-28",
+   "victim": "",
+   "detail": "約60の国と地域の約290の組織が標的になった。日本は、重要鉱物とレアアースの採掘の分野で標的にされた国の一つに挙がっている。日本の組織の名前と、侵入があったかどうかは書かれていない"
   }
  ],
  "official": [
@@ -410,6 +448,24 @@
    "date": "2026-10",
    "text": "日本を含む7か国が、ITG の支援する活動に共同で注意喚起",
    "url": "https://www.npa.go.jp/bureau/cyber/koho/caution.html"
+  },
+  {
+   "group": "G0035",
+   "date": "2026-07",
+   "text": "英国と EU が、2025年12月のポーランドの電力網への攻撃を FSB 第16センターの犯行と発表",
+   "url": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions"
+  },
+  {
+   "group": "G0035",
+   "date": "2026-12",
+   "text": "英政府が、国内のエネルギー分野への攻撃を FSB 第16センターの犯行と発表し、制裁",
+   "url": "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain"
+  },
+  {
+   "group": "G0032",
+   "date": "2026-12",
+   "text": "FBI が、架空の会社「CITA Lab」の求人を装う手口に注意喚起",
+   "url": "https://www.ic3.gov/PSA/2026/PSA261217"
   }
  ]
 }
