@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T05:35:57Z",
+ "generated_utc": "2026-12-28T07:30:10Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2235,7 +2235,7 @@
    "country": "CHN",
    "lat": 38.86913,
    "lon": 111.57956,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/13270554-4bdb-42ae-916f-1bb54492204f/",
    "slug": "long-march-6c-4-satellites",
    "event_index": 37
   },
@@ -2253,7 +2253,7 @@
    "country": "CHN",
    "lat": 21.133333,
    "lon": 112.683333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/8b46d360-6b3b-423f-9036-d5568e485624/?format=json",
    "slug": "kinetica-1-tiangang-group-01",
    "event_index": 38
   },
@@ -2325,7 +2325,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
    "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
@@ -2343,7 +2343,7 @@
    "country": "CHN",
    "lat": 35.15,
    "lon": 120.766667,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
    "slug": "kinetica-1-2-satellites",
    "event_index": 46
   },
@@ -2361,7 +2361,7 @@
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
    "slug": "long-march-6a-yaogan-50-05",
    "event_index": 52
   },
