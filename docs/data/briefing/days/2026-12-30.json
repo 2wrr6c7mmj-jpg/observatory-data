@@ -1,0 +1,464 @@
+{
+ "version": 1,
+ "createdAt": 1798576533960,
+ "windowHours": 24,
+ "hold": false,
+ "holdReason": "",
+ "generated": "machine",
+ "model": "Claude",
+ "voice": {
+  "credit": "VOICEVOX:もち子(cv 明日葉よもぎ)",
+  "styleId": 20,
+  "speaker": "もち子さん",
+  "style": "ノーマル"
+ },
+ "audio": {
+  "file": "latest.mp3",
+  "seconds": 71.46,
+  "bytes": 572160
+ },
+ "counts": {
+  "records": 828,
+  "sources": 78,
+  "clusters": 684,
+  "multiSource": 52
+ },
+ "intro": {
+  "start": 0,
+  "text": "本日の主要トピックを紹介します。"
+ },
+ "outro": {
+  "start": 66.53,
+  "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
+ },
+ "events": [
+  {
+   "start": 2.92,
+   "end": 16.26,
+   "category": "military",
+   "label": "軍事 · 金門",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": {
+    "name": "金門",
+    "lon": 118.38,
+    "lat": 24.44
+   },
+   "anim": {
+    "kind": "ship",
+    "count": 4,
+    "by": "CN",
+    "at": 7.34
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "台湾の海巡署",
+     "at": 3.39
+    },
+    {
+     "k": "隻数",
+     "v": "4",
+     "unit": "隻",
+     "hot": true,
+     "at": 5.29
+    },
+    {
+     "k": "場所",
+     "v": "金門の制限水域",
+     "at": 7.34
+    },
+    {
+     "k": "台湾の対応",
+     "v": "巡視艇の並走と無線の警告",
+     "at": 13.28
+    }
+   ],
+   "headline": "中国海警船4隻が金門の制限水域に進入",
+   "lines": [
+    {
+     "start": 2.92,
+     "sub": "",
+     "text": "台湾の海巡署は、中国海警局の船4隻が編隊を組んで、金門の制限水域に入ったと発表しました。"
+    },
+    {
+     "start": 10.16,
+     "sub": "",
+     "text": "4隻は2隻ずつの組で入り、海巡署の巡視艇が並んで航行して、無線で退去を求めました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 1,
+    "names": [
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "rti",
+      "title": "[政治] 中國海警侵擾金門 海巡署：破壞區域和平穩定",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1060389"
+     },
+     {
+      "source": "cna-mainland",
+      "title": "中國海警侵擾金門 海巡署：增添兩岸紛擾、破壞區域和平穩定",
+      "url": "https://www.cna.com.tw/news/acn/202612290266.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "cna-tw",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 17.16,
+   "end": 33.44,
+   "category": "military",
+   "label": "軍事 · フィンランド",
+   "country": "FI",
+   "countries": [
+    "FI",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "発言",
+     "v": "プーチン大統領",
+     "at": 17.68
+    },
+    {
+     "k": "事案",
+     "v": "巡航ミサイルの領空進入",
+     "at": 18.84
+    },
+    {
+     "k": "原因の説明",
+     "v": "技術的な故障",
+     "at": 26.07
+    },
+    {
+     "k": "購入",
+     "v": "無人機の探知レーダー",
+     "at": 32.13
+    }
+   ],
+   "headline": "プーチン氏、フィンランド領空のミサイルで責任認める",
+   "lines": [
+    {
+     "start": 17.16,
+     "sub": "",
+     "text": "ロシアのプーチン大統領は、巡航ミサイルがフィンランドの領空に入ったことについて、ロシアの責任を認めました。"
+    },
+    {
+     "start": 24.31,
+     "sub": "",
+     "text": "プーチン大統領は、原因を技術的な故障と説明しました。"
+    },
+    {
+     "start": 28.43,
+     "sub": "",
+     "text": "ミサイルを撃ち落としたフィンランドは、無人機を探知する高性能のレーダーを購入します。"
+    }
+   ],
+   "sources": {
+    "count": 12,
+    "countries": 4,
+    "names": [
+     "英国公共放送 国際",
+     "公共電視",
+     "フランス24"
+    ],
+    "items": [
+     {
+      "source": "bbc",
+      "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+      "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o"
+     },
+     {
+      "source": "pts",
+      "title": "俄飛彈侵犯芬蘭領空 蒲亭稱技術故障罕見致電致歉",
+      "url": "https://news.pts.org.tw/article/842234"
+     },
+     {
+      "source": "f24",
+      "title": "Putin admits 'responsibility' for missile entering Finland",
+      "url": "https://www.france24.com/en/video/20261229-putin-admits-responsibility-for-missile-entering-finland"
+     },
+     {
+      "source": "airforcetech",
+      "title": "Putin acknowledges responsibility for Finnish airspace missile incursion",
+      "url": "https://www.airforce-technology.com/news/russia-missile-incursion-finland/"
+     },
+     {
+      "source": "newtalk",
+      "title": "俄飛彈闖芬蘭領空遭擊落! 普丁罕見致歉稱無心之過：技術故障導致偏離航線",
+      "url": "https://newtalk.tw/news/view/2026-12-29/1079287"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 俄飛彈闖芬蘭領空遭擊落 普丁認責致歉稱故障",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1060223"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "asahi",
+     "bbc",
+     "cna-tw",
+     "france24",
+     "globaldata",
+     "guardian",
+     "japantimes",
+     "jiji",
+     "newtalk",
+     "nhk",
+     "pts",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 34.34,
+   "end": 49.33,
+   "category": "conflict",
+   "label": "紛争 · キューバ",
+   "country": "CU",
+   "countries": [
+    "CU",
+    "US"
+   ],
+   "place": {
+    "name": "ハバナ",
+    "lon": -82.37,
+    "lat": 23.13
+   },
+   "anim": {
+    "kind": "strike",
+    "at": 41.31
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "ロドリゲス外相",
+     "at": 34.98
+    },
+    {
+     "k": "決定",
+     "v": "アメリカとの断交",
+     "at": 36.88
+    },
+    {
+     "k": "空爆の標的",
+     "v": "ハバナの海軍の造船所",
+     "at": 40.85
+    },
+    {
+     "k": "大統領",
+     "v": "限定的な空爆と説明",
+     "at": 45.36
+    }
+   ],
+   "headline": "キューバがアメリカと断交、造船所空爆受け",
+   "lines": [
+    {
+     "start": 34.34,
+     "sub": "",
+     "text": "キューバのロドリゲス外相は、アメリカとの外交関係を断つと発表しました。"
+    },
+    {
+     "start": 39.09,
+     "sub": "",
+     "text": "アメリカ軍が首都ハバナの海軍の造船所を空爆したことを受けた措置です。"
+    },
+    {
+     "start": 43.37,
+     "sub": "",
+     "text": "ディアスカネル大統領は、空爆を限定的なものだと述べ、国民にふだんどおりの生活を求めました。"
+    }
+   ],
+   "sources": {
+    "count": 4,
+    "countries": 4,
+    "names": [
+     "ザ・ヒンドゥー 国際",
+     "サウスチャイナ・モーニング・ポスト 中国",
+     "VnExpress 英語版"
+    ],
+    "items": [
+     {
+      "source": "thehindu",
+      "title": "Cuba breaks off diplomatic ties with U.S.: Foreign Minister",
+      "url": "https://www.thehindu.com/news/international/cuba-breaks-off-diplomatic-ties-with-us-foreign-minister/article71867160.ece"
+     },
+     {
+      "source": "scmp-china",
+      "title": "What happens to US diplomats in Havana after Cuba cut ties?",
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3379632/what-happens-us-diplomats-havana-after-cuba-cut-ties"
+     },
+     {
+      "source": "vnexpress",
+      "title": "Cuba breaks off diplomatic ties with US",
+      "url": "https://e.vnexpress.net/news/news/cuba-breaks-off-diplomatic-ties-with-us-5161252.html"
+     },
+     {
+      "source": "ecns",
+      "title": "Cuba severs diplomatic ties with U.S.",
+      "url": "http://www.ecns.cn/photo/2026-12-29/detail-ihfpneat0560093.shtml"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "cn-state",
+     "scmp",
+     "thehindu",
+     "vnexpress"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 50.23,
+   "end": 65.63,
+   "category": "conflict",
+   "label": "紛争 · スーダン",
+   "country": "SD",
+   "countries": [
+    "SD",
+    "ET"
+   ],
+   "place": {
+    "name": "ガダーレフ",
+    "lon": 35.38,
+    "lat": 14.03
+   },
+   "anim": {
+    "kind": "strike",
+    "at": 55.95
+   },
+   "rows": [
+    {
+     "k": "証言",
+     "v": "目撃者",
+     "at": 50.23
+    },
+    {
+     "k": "場所",
+     "v": "ガダーレフ州",
+     "at": 52.27
+    },
+    {
+     "k": "スーダン政府",
+     "v": "エチオピアを「侵略国」と宣言",
+     "at": 63.0
+    },
+    {
+     "k": "対応",
+     "v": "大使を召還",
+     "at": 64.25
+    }
+   ],
+   "headline": "スーダン東部、エチオピア兵が攻撃に加わる",
+   "lines": [
+    {
+     "start": 50.23,
+     "sub": "",
+     "text": "目撃者によると、スーダン東部のガダーレフ州で、エチオピアの兵士が即応支援部隊とともに攻撃しています。"
+    },
+    {
+     "start": 57.34,
+     "sub": "",
+     "text": "スーダン政府は、即応支援部隊がエチオピアから越境して攻撃したとして、エチオピアを「侵略国」と宣言し、大使を召還しました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 3,
+    "names": [
+     "ミドル・イースト・アイ",
+     "アルジャジーラ",
+     "フランス24"
+    ],
+    "items": [
+     {
+      "source": "mee",
+      "title": "Ethiopian soldiers attacking Sudan’s Gedaref alongside RSF, witnesses say",
+      "url": "https://www.middleeasteye.net/news/ethiopian-soldiers-attacking-sudans-gedaref-alongside-rsf-witnesses-say"
+     },
+     {
+      "source": "aj",
+      "title": "Why has Sudan’s army accused Ethiopia of supporting rebel RSF?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/why-has-sudans-army-accused-ethiopia-of-supporting-rebel-rsf?traffic_source=rss"
+     },
+     {
+      "source": "f24",
+      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "aj",
+     "france24",
+     "mee"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  }
+ ],
+ "dropped": [],
+ "build": {
+  "schema": "briefing-1",
+  "tokenizer": "fugashi",
+  "threshold": 0.45,
+  "timing": {
+   "clusterSec": 0.06,
+   "scriptSec": 0.1,
+   "audioSec": 23.7,
+   "totalSec": 25.2
+  },
+  "candidates": 0,
+  "kana": {
+   "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
+   "0.0": "タイワ'ンノ/カイジュ'ンショワ、チュウゴ_クカイケイキョクノ'/フ'ネ/ヨン'セキガ/ヘンタイオ'/ク'ンデ、キン'モンノ/セエゲンス'イイキニ/ハ'イッタト/ハッピョオ'/シマ'_シタ",
+   "0.1": "ヨン'セキワ/ニセキズ'ツノ/クミ'デ/ハイリ'、カイジュ'ンショノ/ジュン_シテエガ'/ナランデ'/コ'オコオ/_シテ'、ムセンデ'/タ'イキョオ/モトメマ'_シタ",
+   "1.0": "ロ'シアノ/プ'ウチン/ダイト'オリョオワ、ジュンコオミサ'イルガ/フィ'ンランドノ/リョオクウニ'/ハ'イッタ/コト'ニ/ツ'イテ、ロ'シアノ/セキニンオ'/ミトメマ'_シタ",
+   "1.1": "プ'ウチン/ダイト'オリョオワ、ゲンインオ'/ギジュツ'テキナ/コショオト'/セツメエ'/シマ'_シタ",
+   "1.2": "ミサ'イルオ/ウチオト'_シタ/フィ'ンランドワ、ムジン'キオ/タ'ン_チ/スル'/コオセ'エノオノ/レ'エダアオ/コオニュウ'/シマ'_ス",
+   "2.0": "キュ'ウバノ/ロドリ'ゲス/ガイショオワ'、アメリカトノ'/ガイコオカ'ンケエオ/タ'_ツト/ハッピョオ'/シマ'_シタ",
+   "2.1": "アメリカ'グンガ/_シュトハ'バナノ/カ'イグンノ/ゾオセンショ'オ/クウバク'/_シタ'/コト'オ/ウケ'タ/ソ'チデ_ス",
+   "2.2": "ディア'_ス/カネ'ル/ダイト'オリョオワ、クウバクオ'/ゲンテエ'テキナ/モノ'ダト/ノベ'、コクミンニ'/フダン'ドオリノ/セエカツオ'/モトメマ'_シタ",
+   "3.0": "モクゲ_キシャニ'/ヨルト'、ス'ウダン/トオブノ'/ガダアレフ'シュウデ、エチオピアノ'/ヘ'エシガ/ソクオオシエンブ'タイト/トモニ'/コオゲキ'/_シテ'/イマ'_ス",
+   "3.1": "ス'ウダン/セエフワ'、ソクオオシエンブ'タイガ/エチオピアカラ'/エッキョオ'/_シテ'/コオゲキ'/_シタ'ト/_シテ'、エチオピアオ'/シンリャク'コ_クト/センゲ'ン/シ'、タ'イシオ/ショオカン'/シマ'_シタ",
+   "outro": "イ'ジョオデ_ス",
+   "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "createdAt": 1798489882651,
+ "createdAt": 1798576533960,
  "windowHours": 24,
  "hold": false,
  "holdReason": "",
@@ -14,91 +14,107 @@
  },
  "audio": {
   "file": "latest.mp3",
-  "seconds": 89.19,
-  "bytes": 714048
+  "seconds": 71.46,
+  "bytes": 572160
  },
  "counts": {
-  "records": 738,
-  "sources": 79,
-  "clusters": 591,
-  "multiSource": 51
+  "records": 828,
+  "sources": 78,
+  "clusters": 684,
+  "multiSource": 52
  },
  "intro": {
   "start": 0,
   "text": "本日の主要トピックを紹介します。"
  },
  "outro": {
-  "start": 84.27,
+  "start": 66.53,
   "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
  },
  "events": [
   {
    "start": 2.92,
-   "end": 16.14,
+   "end": 16.26,
    "category": "military",
-   "label": "軍事 · 台湾",
+   "label": "軍事 · 金門",
    "country": "TW",
    "countries": [
     "TW",
     "CN"
    ],
-   "place": null,
+   "place": {
+    "name": "金門",
+    "lon": 118.38,
+    "lat": 24.44
+   },
    "anim": {
-    "kind": "none"
+    "kind": "ship",
+    "count": 4,
+    "by": "CN",
+    "at": 7.34
    },
    "rows": [
     {
-     "k": "主体",
+     "k": "発表",
      "v": "台湾の海巡署",
-     "at": 3.37
+     "at": 3.39
     },
     {
-     "k": "相手",
-     "v": "中国の海上民兵の船",
-     "at": 4.56
+     "k": "隻数",
+     "v": "4",
+     "unit": "隻",
+     "hot": true,
+     "at": 5.29
     },
     {
-     "k": "装備",
-     "v": "致死性の低い装備",
-     "at": 6.65
+     "k": "場所",
+     "v": "金門の制限水域",
+     "at": 7.34
     },
     {
-     "k": "背景",
-     "v": "周辺海域での管轄権の主張",
-     "at": 13.29
+     "k": "台湾の対応",
+     "v": "巡視艇の並走と無線の警告",
+     "at": 13.28
     }
    ],
-   "headline": "台湾海巡署、致死性の低い装備を拡充",
+   "headline": "中国海警船4隻が金門の制限水域に進入",
    "lines": [
     {
      "start": 2.92,
      "sub": "",
-     "text": "台湾の海巡署は、中国の海上民兵の船に対抗するため、致死性の低い装備を増やしています。"
+     "text": "台湾の海巡署は、中国海警局の船4隻が編隊を組んで、金門の制限水域に入ったと発表しました。"
     },
     {
-     "start": 9.48,
+     "start": 10.16,
      "sub": "",
-     "text": "中国は、民間や政府の船を使い、台湾の周辺の海域で管轄権を主張する動きを強めています。"
+     "text": "4隻は2隻ずつの組で入り、海巡署の巡視艇が並んで航行して、無線で退去を求めました。"
     }
    ],
    "sources": {
-    "count": 1,
+    "count": 2,
     "countries": 1,
     "names": [
-     "サウスチャイナ・モーニング・ポスト 中国"
+     "中央広播電台",
+     "中央通訊社"
     ],
     "items": [
      {
-      "source": "scmp-china",
-      "title": "Taiwan expands arsenal of less-lethal weapons to counter Beijing’s maritime militia",
-      "url": "https://www.scmp.com/news/china/military/article/3379543/taiwan-expands-arsenal-less-lethal-weapons-counter-beijings-maritime-militia"
+      "source": "rti",
+      "title": "[政治] 中國海警侵擾金門 海巡署：破壞區域和平穩定",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1060389"
+     },
+     {
+      "source": "cna-mainland",
+      "title": "中國海警侵擾金門 海巡署：增添兩岸紛擾、破壞區域和平穩定",
+      "url": "https://www.cna.com.tw/news/acn/202612290266.aspx"
      }
     ]
    },
    "debug": {
     "rank": 1,
     "families": [
-     "scmp"
+     "cna-tw",
+     "rti"
     ],
     "notes": [],
     "tries": [],
@@ -106,90 +122,8 @@
    }
   },
   {
-   "start": 17.04,
-   "end": 27.52,
-   "category": "military",
-   "label": "軍事 · 韓国",
-   "country": "KR",
-   "countries": [
-    "KR"
-   ],
-   "place": {
-    "name": "釜山",
-    "lon": 129.04,
-    "lat": 35.1
-   },
-   "anim": {
-    "kind": "ship",
-    "to": [
-     129.04,
-     35.1
-    ],
-    "by": "KR",
-    "at": 20.83
-   },
-   "rows": [
-    {
-     "k": "艦名",
-     "v": "タサンチョンヤギョン",
-     "at": 19.21
-    },
-    {
-     "k": "種別",
-     "v": "イージス駆逐艦",
-     "at": 18.12
-    },
-    {
-     "k": "状況",
-     "v": "就役、正式な戦力に",
-     "at": 20.83
-    },
-    {
-     "k": "想定",
-     "v": "北朝鮮の核とミサイル",
-     "at": 24.14
-    }
-   ],
-   "headline": "韓国海軍、最新のイージス駆逐艦が就役",
-   "lines": [
-    {
-     "start": 17.04,
-     "sub": "",
-     "text": "韓国海軍の最新のイージス駆逐艦「タサンチョンヤギョン」が就役し、正式な戦力に加わりました。"
-    },
-    {
-     "start": 23.43,
-     "sub": "",
-     "text": "この艦は、北朝鮮の核とミサイルに対応できる能力を持ちます。"
-    }
-   ],
-   "sources": {
-    "count": 1,
-    "countries": 1,
-    "names": [
-     "聯合ニュース 政治"
-    ],
-    "items": [
-     {
-      "source": "yna-politics",
-      "title": "최신예 이지스구축함 '다산정약용함' 취역…해군 전력 편입",
-      "url": "https://www.yna.co.kr/view/AKR20261228086100051"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 2,
-    "families": [
-     "yonhap"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": []
-   }
-  },
-  {
-   "start": 28.42,
-   "end": 46.63,
+   "start": 17.16,
+   "end": 33.44,
    "category": "military",
    "label": "軍事 · フィンランド",
    "country": "FI",
@@ -199,93 +133,104 @@
    ],
    "place": null,
    "anim": {
-    "kind": "missile",
-    "by": "RU"
+    "kind": "alert"
    },
    "rows": [
     {
-     "k": "発表",
-     "v": "フィンランド大統領府",
-     "at": 28.42
+     "k": "発言",
+     "v": "プーチン大統領",
+     "at": 17.68
     },
     {
-     "k": "装備",
-     "v": "ロシアの巡航ミサイル",
-     "at": 32.55
+     "k": "事案",
+     "v": "巡航ミサイルの領空進入",
+     "at": 18.84
     },
     {
-     "k": "場所",
-     "v": "フィンランド中部で撃墜",
-     "at": 36.66
+     "k": "原因の説明",
+     "v": "技術的な故障",
+     "at": 26.07
     },
     {
-     "k": "説明",
-     "v": "技術的な不具合",
-     "at": 40.57
+     "k": "購入",
+     "v": "無人機の探知レーダー",
+     "at": 32.13
     }
    ],
-   "headline": "プーチン大統領、ミサイルの領空侵入を認める",
+   "headline": "プーチン氏、フィンランド領空のミサイルで責任認める",
    "lines": [
     {
-     "start": 28.42,
+     "start": 17.16,
      "sub": "",
-     "text": "フィンランド大統領府は、プーチン大統領が電話会談で、ロシアの巡航ミサイルの領空侵入を認めたと発表しました。"
+     "text": "ロシアのプーチン大統領は、巡航ミサイルがフィンランドの領空に入ったことについて、ロシアの責任を認めました。"
     },
     {
-     "start": 36.01,
+     "start": 24.31,
      "sub": "",
-     "text": "ミサイルはフィンランド中部で撃墜されたもので、プーチン大統領は技術的な不具合が原因だと説明しました。"
+     "text": "プーチン大統領は、原因を技術的な故障と説明しました。"
     },
     {
-     "start": 42.82,
+     "start": 28.43,
      "sub": "",
-     "text": "大統領府によると、プーチン大統領は責任を認めました。"
+     "text": "ミサイルを撃ち落としたフィンランドは、無人機を探知する高性能のレーダーを購入します。"
     }
    ],
    "sources": {
-    "count": 5,
+    "count": 12,
     "countries": 4,
     "names": [
-     "アルジャジーラ",
-     "キーウ・インディペンデント",
-     "メドゥーザ 英語版"
+     "英国公共放送 国際",
+     "公共電視",
+     "フランス24"
     ],
     "items": [
      {
-      "source": "aj",
-      "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
-      "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss"
+      "source": "bbc",
+      "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+      "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o"
      },
      {
-      "source": "kyivindependent",
-      "title": "Putin tells Finnish president Russian missile entered its airspace by mistake",
-      "url": "https://kyivindependent.com/putin-tells-finnish-president-russian-missile-entered-its-airspace-by-mistake/"
+      "source": "pts",
+      "title": "俄飛彈侵犯芬蘭領空 蒲亭稱技術故障罕見致電致歉",
+      "url": "https://news.pts.org.tw/article/842234"
      },
      {
-      "source": "meduza",
-      "title": "Putin called Finnish President Alexander Stubb about a Russian missile shot down in Finland and blamed the incident on a ‘technical malfunction,’ Helsinki says",
-      "url": "https://meduza.io/en/news/2026/12/28/putin-called-finnish-president-alexander-stubb-about-a-russian-missile-shot-down-in-finland-and-blamed-the-incident-on-a-technical-malfunction-helsinki-says"
+      "source": "f24",
+      "title": "Putin admits 'responsibility' for missile entering Finland",
+      "url": "https://www.france24.com/en/video/20261229-putin-admits-responsibility-for-missile-entering-finland"
      },
      {
-      "source": "moscowtimes",
-      "title": "Putin Blames ‘Technical Malfunction’ for Missile Entering Finland in Call With Finnish President",
-      "url": "https://www.themoscowtimes.com/2026/12/28/putin-blames-technical-malfunction-for-missile-entering-finland-in-call-with-a812625"
+      "source": "airforcetech",
+      "title": "Putin acknowledges responsibility for Finnish airspace missile incursion",
+      "url": "https://www.airforce-technology.com/news/russia-missile-incursion-finland/"
      },
      {
-      "source": "ukrinform",
-      "title": "Putin tells Stubb Russian missile entered Finnish airspace due to technical malfunction",
-      "url": "https://www.ukrinform.net/rubric-polytics/4199683-putin-tells-stubb-russian-missile-entered-finnish-airspace-due-to-technical-malfunction.html"
+      "source": "newtalk",
+      "title": "俄飛彈闖芬蘭領空遭擊落! 普丁罕見致歉稱無心之過：技術故障導致偏離航線",
+      "url": "https://newtalk.tw/news/view/2026-12-29/1079287"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 俄飛彈闖芬蘭領空遭擊落 普丁認責致歉稱故障",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1060223"
      }
     ]
    },
    "debug": {
-    "rank": 3,
+    "rank": 2,
     "families": [
-     "aj",
-     "kyivindependent",
-     "meduza",
-     "moscowtimes",
-     "ua-state"
+     "asahi",
+     "bbc",
+     "cna-tw",
+     "france24",
+     "globaldata",
+     "guardian",
+     "japantimes",
+     "jiji",
+     "newtalk",
+     "nhk",
+     "pts",
+     "rti"
     ],
     "notes": [],
     "tries": [],
@@ -293,8 +238,8 @@
    }
   },
   {
-   "start": 47.53,
-   "end": 67.49,
+   "start": 34.34,
+   "end": 49.33,
    "category": "conflict",
    "label": "紛争 · キューバ",
    "country": "CU",
@@ -304,229 +249,183 @@
    ],
    "place": {
     "name": "ハバナ",
-    "lon": -82.36,
-    "lat": 23.14
+    "lon": -82.37,
+    "lat": 23.13
    },
    "anim": {
     "kind": "strike",
-    "by": "US",
-    "at": 54.06
+    "at": 41.31
    },
    "rows": [
     {
      "k": "発表",
-     "v": "トランプ大統領",
-     "at": 47.53
+     "v": "ロドリゲス外相",
+     "at": 34.98
     },
     {
-     "k": "場所",
-     "v": "ハバナの港",
-     "at": 50.52
+     "k": "決定",
+     "v": "アメリカとの断交",
+     "at": 36.88
     },
     {
-     "k": "標的の倉庫",
-     "v": "4か所",
-     "hot": true,
-     "at": 59.21
+     "k": "空爆の標的",
+     "v": "ハバナの海軍の造船所",
+     "at": 40.85
     },
     {
-     "k": "警告",
-     "v": "報復には圧倒的な力で反撃",
-     "at": 64.06
+     "k": "大統領",
+     "v": "限定的な空爆と説明",
+     "at": 45.36
     }
    ],
-   "headline": "米軍、キューバの首都ハバナを攻撃",
+   "headline": "キューバがアメリカと断交、造船所空爆受け",
    "lines": [
     {
-     "start": 47.53,
+     "start": 34.34,
      "sub": "",
-     "text": "トランプ大統領は、アメリカ軍がキューバの首都ハバナの港にある軍事施設と海軍の造船所を、精密攻撃で破壊したと発表しました。"
+     "text": "キューバのロドリゲス外相は、アメリカとの外交関係を断つと発表しました。"
     },
     {
-     "start": 55.99,
+     "start": 39.09,
      "sub": "",
-     "text": "アメリカ当局者によると、標的は無人機を保管する倉庫4か所でした。"
+     "text": "アメリカ軍が首都ハバナの海軍の造船所を空爆したことを受けた措置です。"
     },
     {
-     "start": 60.77,
+     "start": 43.37,
      "sub": "",
-     "text": "ヘグセス国防長官は、戦闘機が攻撃したと述べ、報復すれば圧倒的な力で反撃すると警告しました。"
+     "text": "ディアスカネル大統領は、空爆を限定的なものだと述べ、国民にふだんどおりの生活を求めました。"
     }
    ],
    "sources": {
-    "count": 12,
-    "countries": 5,
+    "count": 4,
+    "countries": 4,
     "names": [
-     "朝日新聞 速報",
-     "ディフェンス・ニュース",
-     "マニラ・タイムズ"
+     "ザ・ヒンドゥー 国際",
+     "サウスチャイナ・モーニング・ポスト 中国",
+     "VnExpress 英語版"
     ],
     "items": [
      {
-      "source": "asahi",
-      "title": "米がキューバ攻撃 トランプ氏、国際法違反指摘に「聞いたことない」",
-      "url": "http://www.asahi.com/articles/ASVDX62BZVDXUHBI02BM.html?ref=rss"
+      "source": "thehindu",
+      "title": "Cuba breaks off diplomatic ties with U.S.: Foreign Minister",
+      "url": "https://www.thehindu.com/news/international/cuba-breaks-off-diplomatic-ties-with-us-foreign-minister/article71867160.ece"
      },
      {
-      "source": "defensenews",
-      "title": "Trump, officials outline Cuba strikes",
-      "url": "https://www.defensenews.com/video/2026/12/28/trump-officials-outline-cuba-strikes/"
+      "source": "scmp-china",
+      "title": "What happens to US diplomats in Havana after Cuba cut ties?",
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3379632/what-happens-us-diplomats-havana-after-cuba-cut-ties"
      },
      {
-      "source": "manilatimes",
-      "title": "US airstrikes destroy Cuban base, shipyard",
-      "url": "https://www.manilatimes.net/2026/12/29/news/us-airstrikes-destroy-cuban-base-shipyard/2498261"
+      "source": "vnexpress",
+      "title": "Cuba breaks off diplomatic ties with US",
+      "url": "https://e.vnexpress.net/news/news/cuba-breaks-off-diplomatic-ties-with-us-5161252.html"
      },
      {
-      "source": "almonitor",
-      "title": "Trump invokes Iran, drone threats to explain US attack on Cuba",
-      "url": "https://www.al-monitor.com/originals/2026/12/trump-invokes-iran-drone-threats-explain-us-attack-cuba"
+      "source": "ecns",
+      "title": "Cuba severs diplomatic ties with U.S.",
+      "url": "http://www.ecns.cn/photo/2026-12-29/detail-ihfpneat0560093.shtml"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "cn-state",
+     "scmp",
+     "thehindu",
+     "vnexpress"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 50.23,
+   "end": 65.63,
+   "category": "conflict",
+   "label": "紛争 · スーダン",
+   "country": "SD",
+   "countries": [
+    "SD",
+    "ET"
+   ],
+   "place": {
+    "name": "ガダーレフ",
+    "lon": 35.38,
+    "lat": 14.03
+   },
+   "anim": {
+    "kind": "strike",
+    "at": 55.95
+   },
+   "rows": [
+    {
+     "k": "証言",
+     "v": "目撃者",
+     "at": 50.23
+    },
+    {
+     "k": "場所",
+     "v": "ガダーレフ州",
+     "at": 52.27
+    },
+    {
+     "k": "スーダン政府",
+     "v": "エチオピアを「侵略国」と宣言",
+     "at": 63.0
+    },
+    {
+     "k": "対応",
+     "v": "大使を召還",
+     "at": 64.25
+    }
+   ],
+   "headline": "スーダン東部、エチオピア兵が攻撃に加わる",
+   "lines": [
+    {
+     "start": 50.23,
+     "sub": "",
+     "text": "目撃者によると、スーダン東部のガダーレフ州で、エチオピアの兵士が即応支援部隊とともに攻撃しています。"
+    },
+    {
+     "start": 57.34,
+     "sub": "",
+     "text": "スーダン政府は、即応支援部隊がエチオピアから越境して攻撃したとして、エチオピアを「侵略国」と宣言し、大使を召還しました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 3,
+    "names": [
+     "ミドル・イースト・アイ",
+     "アルジャジーラ",
+     "フランス24"
+    ],
+    "items": [
+     {
+      "source": "mee",
+      "title": "Ethiopian soldiers attacking Sudan’s Gedaref alongside RSF, witnesses say",
+      "url": "https://www.middleeasteye.net/news/ethiopian-soldiers-attacking-sudans-gedaref-alongside-rsf-witnesses-say"
      },
      {
-      "source": "cna-intl",
-      "title": "美空襲哈瓦那軍事設施 古巴批違反國際法並與美斷交",
-      "url": "https://www.cna.com.tw/news/aopl/202612280317.aspx"
+      "source": "aj",
+      "title": "Why has Sudan’s army accused Ethiopia of supporting rebel RSF?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/why-has-sudans-army-accused-ethiopia-of-supporting-rebel-rsf?traffic_source=rss"
      },
      {
-      "source": "rti",
-      "title": "[國際] 美攻擊哈瓦那軍事設施 古巴宣布與美斷交",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1060178"
+      "source": "f24",
+      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks"
      }
     ]
    },
    "debug": {
     "rank": 4,
     "families": [
-     "almonitor",
-     "asahi",
-     "breakingdefense",
-     "cna-tw",
-     "japantimes",
-     "jiji",
-     "manilatimes",
-     "newtalk",
-     "pts",
-     "rti",
-     "ru-state",
-     "sightline"
-    ],
-    "notes": [],
-    "tries": [],
-    "numberConflicts": [
-     {
-      "class": "aircraft",
-      "values": {
-       "22": [
-        "newtalk",
-        "rti"
-       ],
-       "35": [
-        "sightline"
-       ]
-      }
-     }
-    ]
-   }
-  },
-  {
-   "start": 68.39,
-   "end": 83.37,
-   "category": "diplomacy",
-   "label": "外交 · キューバ",
-   "country": "CU",
-   "countries": [
-    "CU",
-    "US"
-   ],
-   "place": null,
-   "anim": {
-    "kind": "alert"
-   },
-   "rows": [
-    {
-     "k": "発表",
-     "v": "ロドリゲス外相",
-     "at": 69.04
-    },
-    {
-     "k": "外交",
-     "v": "アメリカと断交",
-     "at": 71.63
-    },
-    {
-     "k": "軍",
-     "v": "完全な戦闘態勢",
-     "at": 75.73
-    },
-    {
-     "k": "負傷者",
-     "v": "1",
-     "unit": "人",
-     "at": 81.77
-    }
-   ],
-   "headline": "キューバ、アメリカとの外交関係を断絶",
-   "lines": [
-    {
-     "start": 68.39,
-     "sub": "",
-     "text": "キューバのロドリゲス外相は、アメリカとの外交関係を断絶すると発表しました。"
-    },
-    {
-     "start": 73.48,
-     "sub": "",
-     "text": "ディアスカネル大統領は、軍が完全な戦闘態勢にあると述べました。"
-    },
-    {
-     "start": 77.89,
-     "sub": "",
-     "text": "ディアスカネル大統領は、アメリカの攻撃は限定的で、負傷者は1人だったと述べました。"
-    }
-   ],
-   "sources": {
-    "count": 5,
-    "countries": 4,
-    "names": [
-     "アルジャジーラ",
-     "フランス24",
-     "時事通信"
-    ],
-    "items": [
-     {
-      "source": "aj",
-      "title": "‘Treacherous attack’: Cuba severs diplomatic ties with US",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss"
-     },
-     {
-      "source": "f24",
-      "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
-      "url": "https://www.france24.com/en/video/20261228-us-strikes-cuba-in-a-major-escalation-leading-to-a-diplomatic-rupture"
-     },
-     {
-      "source": "jiji",
-      "title": "キューバ、米との外交関係断絶を発表",
-      "url": "https://www.jiji.com/jc/article?k=2026122801088&g=int&m=rss"
-     },
-     {
-      "source": "nhk",
-      "title": "キューバ外相 アメリカとの外交関係の断絶を表明",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261228de99129"
-     },
-     {
-      "source": "ukrinform",
-      "title": "Cuba cuts diplomatic ties with US",
-      "url": "https://www.ukrinform.net/rubric-polytics/4199649-cuba-cuts-diplomatic-ties-with-us.html"
-     }
-    ]
-   },
-   "debug": {
-    "rank": 5,
-    "families": [
      "aj",
      "france24",
-     "jiji",
-     "nhk",
-     "ua-state"
+     "mee"
     ],
     "notes": [],
     "tries": [],
@@ -540,27 +439,24 @@
   "tokenizer": "fugashi",
   "threshold": 0.45,
   "timing": {
-   "clusterSec": 0.05,
+   "clusterSec": 0.06,
    "scriptSec": 0.1,
-   "audioSec": 16.9,
-   "totalSec": 18.0
+   "audioSec": 23.7,
+   "totalSec": 25.2
   },
   "candidates": 0,
   "kana": {
    "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
-   "0.0": "タイワ'ンノ/カイジュン'ショワ、チュ'ウゴクノ/カイジョオミ'ンペエノ/フ'ネニ/タイコオ'/スル'/タメ'、_チシセエノ'/_ヒク'イ/ソ'オビオ/フヤ'_シテ/イマ'_ス",
-   "0.1": "チュ'ウゴクワ、ミンカンヤ'/セ'エフノ/フ'ネオ/_ツカイ'、タイワ'ンノ/シュウヘンノ'/カイイキデ'/カンカツ'ケンオ/_シュチョオ'/スル'/ウゴキ'オ/ツヨメ'テ/イマ'_ス",
-   "1.0": "カンコ_クカ'イグンノ/サイシンノ'/イイジ_スク_チクカン'/タサンチョンヤギョンガ'/シュウエ_キ'/シ'、セエ_シキナ'/セ'ンリョクニ/クワワリマ'_シタ",
-   "1.1": "コノ'/カ'ンワ、_キタチョオセ'ンノ/カ'_クト/ミサ'イルニ/タイオオ'/デキ'ル/ノ'オリョクオ/モチマ'_ス",
-   "2.0": "フィンランドダイトオリョオ'フワ、プ'ウチン/ダイト'オリョオガ/デンワカ'イダンデ、ロ'シアノ/ジュンコオミサ'イルノ/リョオクウシ'ンニュウオ/ミトメタ'ト/ハッピョオ'/シマ'_シタ",
-   "2.1": "ミサ'イルワ/フィンランドチュ'ウブデ/ゲ_キツイ'/サレタ'/モノ'デ、プ'ウチン/ダイト'オリョオワ/ギジュツ'テキナ/フグ'アイガ/ゲンインダト'/セツメエ'/シマ'_シタ",
-   "2.2": "ダイトオリョオ'フニ/ヨルト'、プ'ウチン/ダイト'オリョオワ/セキニンオ'/ミトメマ'_シタ",
-   "3.0": "トランプダイト'オリョオワ、アメリカ'グンガ/キュ'ウバノ/_シュ'ト/ハ'バナノ/ミナトニ'/ア'ル/グンジシ'セ_ツト/カ'イグンノ/ゾオセンショ'オ、セエミ_ツ'/コオゲキデ'/ハカイ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
-   "3.1": "アメリカトオキョ_クシャニ'/ヨルト'、ヒョオテキワ'/ムジン'キオ/ホカン'/スル'/ソ'オコ/ヨンカ'ショデ_シタ",
-   "3.2": "ヘ'グセ_ス/コクボオチョ'オカンワ、セントオ'キガ/コオゲキ'/_シタ'ト/ノベ'、ホオ_フク'/スレ'バ/アットオテキナ'/_チカラ'デ/ハンゲ_キ'/スルト'/ケエコ_ク'/シマ'_シタ",
-   "4.0": "キュ'ウバノ/ロドリ'ゲス/ガイショオワ'、アメリカトノ'/ガイコオカ'ンケエオ/ダンゼ_ツ'/スルト'/ハッピョオ'/シマ'_シタ",
-   "4.1": "ディアスカ'ネル/ダイト'オリョオワ、グ'ンガ/カンゼンナ'/セントオタ'イセエニ/ア'ルト/ノベマ'_シタ",
-   "4.2": "ディアスカ'ネル/ダイト'オリョオワ、アメリカノ'/コオゲキワ'/ゲンテエ'テキデ、_フショオシャワ'/_ヒト'リダッタト/ノベマ'_シタ",
+   "0.0": "タイワ'ンノ/カイジュ'ンショワ、チュウゴ_クカイケイキョクノ'/フ'ネ/ヨン'セキガ/ヘンタイオ'/ク'ンデ、キン'モンノ/セエゲンス'イイキニ/ハ'イッタト/ハッピョオ'/シマ'_シタ",
+   "0.1": "ヨン'セキワ/ニセキズ'ツノ/クミ'デ/ハイリ'、カイジュ'ンショノ/ジュン_シテエガ'/ナランデ'/コ'オコオ/_シテ'、ムセンデ'/タ'イキョオ/モトメマ'_シタ",
+   "1.0": "ロ'シアノ/プ'ウチン/ダイト'オリョオワ、ジュンコオミサ'イルガ/フィ'ンランドノ/リョオクウニ'/ハ'イッタ/コト'ニ/ツ'イテ、ロ'シアノ/セキニンオ'/ミトメマ'_シタ",
+   "1.1": "プ'ウチン/ダイト'オリョオワ、ゲンインオ'/ギジュツ'テキナ/コショオト'/セツメエ'/シマ'_シタ",
+   "1.2": "ミサ'イルオ/ウチオト'_シタ/フィ'ンランドワ、ムジン'キオ/タ'ン_チ/スル'/コオセ'エノオノ/レ'エダアオ/コオニュウ'/シマ'_ス",
+   "2.0": "キュ'ウバノ/ロドリ'ゲス/ガイショオワ'、アメリカトノ'/ガイコオカ'ンケエオ/タ'_ツト/ハッピョオ'/シマ'_シタ",
+   "2.1": "アメリカ'グンガ/_シュトハ'バナノ/カ'イグンノ/ゾオセンショ'オ/クウバク'/_シタ'/コト'オ/ウケ'タ/ソ'チデ_ス",
+   "2.2": "ディア'_ス/カネ'ル/ダイト'オリョオワ、クウバクオ'/ゲンテエ'テキナ/モノ'ダト/ノベ'、コクミンニ'/フダン'ドオリノ/セエカツオ'/モトメマ'_シタ",
+   "3.0": "モクゲ_キシャニ'/ヨルト'、ス'ウダン/トオブノ'/ガダアレフ'シュウデ、エチオピアノ'/ヘ'エシガ/ソクオオシエンブ'タイト/トモニ'/コオゲキ'/_シテ'/イマ'_ス",
+   "3.1": "ス'ウダン/セエフワ'、ソクオオシエンブ'タイガ/エチオピアカラ'/エッキョオ'/_シテ'/コオゲキ'/_シタ'ト/_シテ'、エチオピアオ'/シンリャク'コ_クト/センゲ'ン/シ'、タ'イシオ/ショオカン'/シマ'_シタ",
    "outro": "イ'ジョオデ_ス",
    "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
   }
