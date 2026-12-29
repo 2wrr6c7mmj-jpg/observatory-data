@@ -2,7 +2,7 @@
  "covered": [
   [
    "2026-11-24T02:35Z",
-   "2026-12-29T07:37Z"
+   "2026-12-29T20:24Z"
   ]
  ],
  "items": {
@@ -49,6 +49,12 @@
     "source": "rti",
     "title": "[政治] 全社會防衛韌性明年展望 總統：演訓深化軍民整合、擴大民間參與",
     "url": "https://www.rti.org.tw/news?uid=3&pid=1059569"
+   },
+   {
+    "date": "2026-12-29",
+    "source": "newtalk",
+    "title": "中國科考船呂宋海峽活動激增近6倍 專家憂為斷纜孤立台灣與潛艦戰場經營",
+    "url": "https://newtalk.tw/news/view/2026-12-29/1079365"
    }
   ],
   "conscription": [],
@@ -67,7 +73,7 @@
    }
   ]
  },
- "retrieved_utc": "2026-12-29T07:37:22Z",
+ "retrieved_utc": "2026-12-29T20:24:56Z",
  "source": "東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語",
  "url": "https://observatory-watch.pages.dev/api/feeds"
 }
