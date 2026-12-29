@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T00:07:27Z",
+ "generated_utc": "2026-12-29T02:05:41Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2325,7 +2325,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
    "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
@@ -2343,7 +2343,7 @@
    "country": "CHN",
    "lat": 35.15,
    "lon": 120.766667,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
    "slug": "kinetica-1-2-satellites",
    "event_index": 46
   },
@@ -2595,7 +2595,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/?format=json",
    "slug": "long-march-12-satnet-leo-group-tbd",
    "event_index": 70
   },
@@ -2667,7 +2667,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/a2234679-5efe-4a00-9aff-cf82dbac22b0/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/a2234679-5efe-4a00-9aff-cf82dbac22b0/?format=json",
    "slug": "h3-24-htv-x2",
    "event_index": null
   },
@@ -2685,7 +2685,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb926da0-0247-4534-845f-76c1d3e093f4/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/cb926da0-0247-4534-845f-76c1d3e093f4/?format=json",
    "slug": "h3-30-igs-optical-9",
    "event_index": null
   },
@@ -2703,7 +2703,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/?format=json",
    "slug": "h3-22-ets-9",
    "event_index": null
   },
@@ -2721,7 +2721,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ba9e5260-f058-4239-ab47-cfe13762e36a/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ba9e5260-f058-4239-ab47-cfe13762e36a/?format=json",
    "slug": "h3-mid-inclination-rideshare",
    "event_index": null
   }
