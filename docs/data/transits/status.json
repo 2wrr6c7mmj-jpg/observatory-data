@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-29T14:02:26Z",
+ "built_utc": "2026-12-29T15:30:20Z",
  "events": 48,
  "by_strait": {
   "luzon": 25,
@@ -51,11 +51,11 @@
  "dropped": [],
  "jso_passages_with_hulls": 1076,
  "auto_last_run": {
-  "at": 1798552944101,
-  "generated_utc": "2026-12-29T14:02:25Z",
+  "at": 1798558219265,
+  "generated_utc": "2026-12-29T15:30:20Z",
   "model": "unsloth/Qwen3-8B-GGUF:Q4_K_M",
   "feed": {
-   "records": 849,
+   "records": 832,
    "candidates": 1
   },
   "new": 0,
