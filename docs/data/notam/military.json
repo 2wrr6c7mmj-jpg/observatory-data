@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T19:27:05Z",
+ "generated_utc": "2026-12-29T21:15:38Z",
  "snapshot": "snapshot-65975b3f0c3fda89.json",
  "items": [
   {
@@ -84330,7 +84330,7 @@
     "start_utc": "2026-12-29T20:00:00Z",
     "end_utc": "2027-01-03T11:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DEC 29 2000-2245, 30 31 0800-1100 2000-2245, JAN 01 02 0800-1100 \r\n2000-2245, 03 0800-1100"
    },
@@ -84393,7 +84393,7 @@
     "start_utc": "2026-12-29T20:00:00Z",
     "end_utc": "2027-01-03T11:00:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": "DEC 29 2000-2245, 30 31 0800-1100 2000-2245, JAN 01 02 0800-1100 \r\n2000-2245, 03 0800-1100"
    },
@@ -84456,7 +84456,7 @@
     "start_utc": "2026-12-29T21:00:00Z",
     "end_utc": "2027-01-03T20:59:00Z",
     "permanent": false,
-    "status": "upcoming",
+    "status": "active",
     "basis": "item",
     "schedule": null
    },
