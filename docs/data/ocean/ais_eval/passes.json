@@ -204,6 +204,20 @@
    },
    "length_diff_m": {},
    "rv_s": 120.0
+  },
+  {
+   "area": "HKS",
+   "acquired_utc": "2026-12-28T10:24:48Z",
+   "platform": "sentinel-1d",
+   "relative_orbit": 113,
+   "orbit_direction": "ascending",
+   "recorded_window_utc": [
+    "2026-12-28T10:04:55Z",
+    "2026-12-28T10:44:55Z"
+   ],
+   "evaluated_utc": "2026-12-29T02:42:26Z",
+   "status": "not_evaluated",
+   "reason": "AIS を受信できなかった（認証・接続・船なし）"
   }
  ]
 }
