@@ -1,6 +1,6 @@
 {
  "version": "confirm-1",
- "generated_utc": "2026-12-28T18:14:59Z",
+ "generated_utc": "2026-12-29T16:04:25Z",
  "rule_version": "confirm-v1x",
  "frozen_utc": "2026-11-22T00:00:00Z",
  "auto_display": false,
@@ -1418,8 +1418,8 @@
      "waiting": 0
     },
     "unconfirmed": {
-     "expired": 126,
-     "superseded": 361
+     "expired": 180,
+     "superseded": 307
     },
     "new_sections": {
      "cells": 82,
@@ -1505,8 +1505,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 37,
-      "superseded": 83
+      "expired": 56,
+      "superseded": 64
      },
      "new_sections": {
       "cells": 0,
@@ -1596,8 +1596,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 38,
-      "superseded": 97
+      "expired": 57,
+      "superseded": 78
      },
      "new_sections": {
       "cells": 0,
@@ -1764,8 +1764,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 12,
-      "superseded": 38
+      "expired": 19,
+      "superseded": 31
      },
      "new_sections": {
       "cells": 0,
@@ -2010,8 +2010,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 0,
-      "superseded": 17
+      "expired": 8,
+      "superseded": 9
      },
      "new_sections": {
       "cells": 12,
@@ -2096,8 +2096,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 0,
-      "superseded": 4
+      "expired": 1,
+      "superseded": 3
      },
      "new_sections": {
       "cells": 0,
@@ -2271,8 +2271,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 122,
-      "superseded": 357
+      "expired": 172,
+      "superseded": 307
      },
      "new_sections": {
       "cells": 0,
@@ -2353,8 +2353,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 4,
-      "superseded": 4
+      "expired": 8,
+      "superseded": 0
      },
      "new_sections": {
       "cells": 82,
@@ -2535,8 +2535,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 0,
-      "superseded": 146
+      "expired": 54,
+      "superseded": 92
      },
      "new_sections": {
       "cells": 18,
@@ -2897,9 +2897,9 @@
   }
  },
  "pictures": {
-  "as_of": "2026-12-28T18:14:59Z",
-  "needed": 7,
-  "drawn_from_this_run": 7,
+  "as_of": "2026-12-29T16:04:25Z",
+  "needed": 0,
+  "drawn_from_this_run": 0,
   "drawn_again": 0,
   "left_for_the_limits": 0,
   "not_found": [],
