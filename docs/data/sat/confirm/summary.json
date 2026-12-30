@@ -1,6 +1,6 @@
 {
  "version": "confirm-1",
- "generated_utc": "2026-12-29T16:04:25Z",
+ "generated_utc": "2026-12-30T15:43:27Z",
  "rule_version": "confirm-v1x",
  "frozen_utc": "2026-11-22T00:00:00Z",
  "auto_display": false,
@@ -1354,8 +1354,8 @@
     "states": {
      "auto": 0,
      "human": 30,
-     "pending": 151,
-     "unconfirmed": 487,
+     "pending": 135,
+     "unconfirmed": 503,
      "unsure": 7,
      "no_image": 458,
      "excluded": 1276
@@ -1364,8 +1364,8 @@
      "of_cells_with_image": {
       "auto": 0.0,
       "human": 0.0444,
-      "pending": 0.2237,
-      "unconfirmed": 0.7215,
+      "pending": 0.2,
+      "unconfirmed": 0.7452,
       "unsure": 0.0104
      },
      "no_image_of_all": 0.1901,
@@ -1418,15 +1418,15 @@
      "waiting": 0
     },
     "unconfirmed": {
-     "expired": 180,
-     "superseded": 307
+     "expired": 231,
+     "superseded": 272
     },
     "new_sections": {
      "cells": 82,
      "states": {
       "no_image": 56,
-      "unconfirmed": 8,
-      "pending": 18
+      "unconfirmed": 22,
+      "pending": 4
      }
     },
     "excluded": {
@@ -1442,7 +1442,7 @@
      "n": 11,
      "routed": 11
     },
-    "C_total_owner_counted_correct": 0.4954
+    "C_total_owner_counted_correct": 0.4945
    },
    "by_site": {
     "LSN": {
@@ -1505,8 +1505,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 56,
-      "superseded": 64
+      "expired": 66,
+      "superseded": 54
      },
      "new_sections": {
       "cells": 0,
@@ -1596,8 +1596,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 57,
-      "superseded": 78
+      "expired": 72,
+      "superseded": 63
      },
      "new_sections": {
       "cells": 0,
@@ -1623,8 +1623,8 @@
      "states": {
       "auto": 0,
       "human": 5,
-      "pending": 28,
-      "unconfirmed": 21,
+      "pending": 12,
+      "unconfirmed": 37,
       "unsure": 0,
       "no_image": 96,
       "excluded": 40
@@ -1633,8 +1633,8 @@
       "of_cells_with_image": {
        "auto": 0.0,
        "human": 0.0926,
-       "pending": 0.5185,
-       "unconfirmed": 0.3889,
+       "pending": 0.2222,
+       "unconfirmed": 0.6852,
        "unsure": 0.0
       },
       "no_image_of_all": 0.5053,
@@ -1678,15 +1678,14 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 13,
-      "superseded": 8
+      "expired": 33,
+      "superseded": 4
      },
      "new_sections": {
       "cells": 70,
       "states": {
        "no_image": 52,
-       "unconfirmed": 4,
-       "pending": 14
+       "unconfirmed": 18
       }
      },
      "excluded": {
@@ -1702,7 +1701,7 @@
       "n": 2,
       "routed": 2
      },
-     "C_total_owner_counted_correct": 0.5154
+     "C_total_owner_counted_correct": 0.4714
     },
     "QJG": {
      "cells": 264,
@@ -1764,8 +1763,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 19,
-      "superseded": 31
+      "expired": 25,
+      "superseded": 25
      },
      "new_sections": {
       "cells": 0,
@@ -2207,8 +2206,8 @@
      "states": {
       "auto": 0,
       "human": 30,
-      "pending": 133,
-      "unconfirmed": 479,
+      "pending": 131,
+      "unconfirmed": 481,
       "unsure": 7,
       "no_image": 402,
       "excluded": 1276
@@ -2217,8 +2216,8 @@
       "of_cells_with_image": {
        "auto": 0.0,
        "human": 0.0462,
-       "pending": 0.2049,
-       "unconfirmed": 0.7381,
+       "pending": 0.2018,
+       "unconfirmed": 0.7411,
        "unsure": 0.0108
       },
       "no_image_of_all": 0.1728,
@@ -2271,8 +2270,8 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 172,
-      "superseded": 307
+      "expired": 209,
+      "superseded": 272
      },
      "new_sections": {
       "cells": 0,
@@ -2291,15 +2290,15 @@
       "n": 11,
       "routed": 11
      },
-     "C_total_owner_counted_correct": 0.4959
+     "C_total_owner_counted_correct": 0.4958
     },
     "confirm-v1x|pres3o-202611|sections-2": {
      "cells": 82,
      "states": {
       "auto": 0,
       "human": 0,
-      "pending": 18,
-      "unconfirmed": 8,
+      "pending": 4,
+      "unconfirmed": 22,
       "unsure": 0,
       "no_image": 56,
       "excluded": 0
@@ -2308,8 +2307,8 @@
       "of_cells_with_image": {
        "auto": 0.0,
        "human": 0.0,
-       "pending": 0.6923,
-       "unconfirmed": 0.3077,
+       "pending": 0.1538,
+       "unconfirmed": 0.8462,
        "unsure": 0.0
       },
       "no_image_of_all": 0.6829,
@@ -2353,15 +2352,15 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 8,
+      "expired": 22,
       "superseded": 0
      },
      "new_sections": {
       "cells": 82,
       "states": {
        "no_image": 56,
-       "unconfirmed": 8,
-       "pending": 18
+       "unconfirmed": 22,
+       "pending": 4
       }
      },
      "excluded": {
@@ -2471,8 +2470,8 @@
      "states": {
       "auto": 0,
       "human": 19,
-      "pending": 16,
-      "unconfirmed": 146,
+      "pending": 0,
+      "unconfirmed": 162,
       "unsure": 1,
       "no_image": 65,
       "excluded": 295
@@ -2481,8 +2480,8 @@
       "of_cells_with_image": {
        "auto": 0.0,
        "human": 0.1044,
-       "pending": 0.0879,
-       "unconfirmed": 0.8022,
+       "pending": 0.0,
+       "unconfirmed": 0.8901,
        "unsure": 0.0055
       },
       "no_image_of_all": 0.1199,
@@ -2535,14 +2534,13 @@
       "waiting": 0
      },
      "unconfirmed": {
-      "expired": 54,
-      "superseded": 92
+      "expired": 105,
+      "superseded": 57
      },
      "new_sections": {
       "cells": 18,
       "states": {
-       "pending": 14,
-       "unconfirmed": 4
+       "unconfirmed": 18
       }
      },
      "excluded": {
@@ -2558,7 +2556,7 @@
       "n": 5,
       "routed": 5
      },
-     "C_total_owner_counted_correct": 0.4795
+     "C_total_owner_counted_correct": 0.4735
     },
     "2026-W50": {
      "cells": 425,
@@ -2897,7 +2895,7 @@
   }
  },
  "pictures": {
-  "as_of": "2026-12-29T16:04:25Z",
+  "as_of": "2026-12-30T15:43:27Z",
   "needed": 0,
   "drawn_from_this_run": 0,
   "drawn_again": 0,

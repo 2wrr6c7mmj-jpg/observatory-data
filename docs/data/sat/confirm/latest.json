@@ -1,6 +1,6 @@
 {
  "version": "confirm-latest-1",
- "generated_utc": "2026-12-29T16:04:25Z",
+ "generated_utc": "2026-12-30T15:43:27Z",
  "rule_version": "confirm-v1x",
  "auto_display": false,
  "frozen_utc": "2026-11-22T00:00:00Z",
@@ -33,8 +33,8 @@
   "composition": {
    "auto": 0.0,
    "human": 0.0444,
-   "pending": 0.2237,
-   "unconfirmed": 0.7215,
+   "pending": 0.2,
+   "unconfirmed": 0.7452,
    "unsure": 0.0104
   },
   "no_image_of_all": 0.1901,
@@ -44,8 +44,8 @@
   "states": {
    "auto": 0,
    "human": 30,
-   "pending": 151,
-   "unconfirmed": 487,
+   "pending": 135,
+   "unconfirmed": 503,
    "unsure": 7,
    "no_image": 458,
    "excluded": 1276
@@ -1358,8 +1358,8 @@
     "composition": {
      "auto": 0.0,
      "human": 0.0926,
-     "pending": 0.5185,
-     "unconfirmed": 0.3889,
+     "pending": 0.2222,
+     "unconfirmed": 0.6852,
      "unsure": 0.0
     },
     "no_image_of_all": 0.5053,
@@ -1369,8 +1369,8 @@
     "states": {
      "auto": 0,
      "human": 5,
-     "pending": 28,
-     "unconfirmed": 21,
+     "pending": 12,
+     "unconfirmed": 37,
      "unsure": 0,
      "no_image": 96,
      "excluded": 40
