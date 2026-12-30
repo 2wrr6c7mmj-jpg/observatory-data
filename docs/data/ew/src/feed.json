@@ -2,7 +2,7 @@
  "covered": [
   [
    "2026-11-24T02:35Z",
-   "2026-12-30T07:09Z"
+   "2026-12-30T19:51Z"
   ]
  ],
  "items": {
@@ -79,7 +79,7 @@
    }
   ]
  },
- "retrieved_utc": "2026-12-30T07:09:57Z",
+ "retrieved_utc": "2026-12-30T19:51:55Z",
  "source": "東アジア情勢観測の報道の一覧（/api/feeds、約 48 源）の見出しと要約の語",
  "url": "https://observatory-watch.pages.dev/api/feeds"
 }
