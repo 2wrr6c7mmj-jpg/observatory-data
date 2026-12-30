@@ -1,36 +1,36 @@
 {
- "days": 1505,
+ "days": 1506,
  "first_day": "2022-11-16",
- "generated_utc": "2026-12-29T15:25:58Z",
- "last_day": "2026-12-29",
- "last_request_utc": "2026-12-29T15:25:58Z",
+ "generated_utc": "2026-12-30T14:42:55Z",
+ "last_day": "2026-12-30",
+ "last_request_utc": "2026-12-30T14:42:55Z",
  "last_run": {
   "access": "robots",
   "added": 1,
   "added_range": [
-   "2026-12-29",
-   "2026-12-29"
+   "2026-12-30",
+   "2026-12-30"
   ],
-  "finished_utc": "2026-12-29T15:25:58Z",
+  "finished_utc": "2026-12-30T14:42:55Z",
   "kept_not_in_source": [],
   "kept_not_in_source_count": 0,
   "result": "ok",
   "revised": [],
   "revised_count": 0,
   "robots": "https://pla-tracker.skyfaring.net/robots.txt: allowed",
-  "started_utc": "2026-12-29T15:25:58Z"
+  "started_utc": "2026-12-30T14:42:55Z"
  },
- "last_success_utc": "2026-12-29T15:25:58Z",
+ "last_success_utc": "2026-12-30T14:42:55Z",
  "source": {
-  "bytes": 107258,
+  "bytes": 107318,
   "content_type": "text/csv; charset=utf-8",
-  "etag": "\"7c8817faeed06f597903c750b1b780d9\"",
+  "etag": "\"5257d141d41de08cd298cf00a64dc699\"",
   "first_day": "2022-11-16",
   "http": 200,
-  "last_day": "2026-12-29",
+  "last_day": "2026-12-30",
   "last_modified": null,
-  "rows": 1505,
-  "sha256": "7c14f450101ef918f86bcbfdc24ed42eb2c7315c292e60c474c06008a4ffd944",
+  "rows": 1506,
+  "sha256": "b0400a413a828a0ebccaa6392f69b46f5e66ef7e95a2ec4f1e0dbf9a457ee763",
   "skipped_count": 0,
   "skipped_rows": [],
   "url": "https://pla-tracker.skyfaring.net/data/records.csv"
