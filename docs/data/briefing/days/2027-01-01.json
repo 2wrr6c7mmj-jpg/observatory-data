@@ -1,0 +1,638 @@
+{
+ "version": 1,
+ "createdAt": 1798749175728,
+ "windowHours": 24,
+ "hold": false,
+ "holdReason": "",
+ "generated": "machine",
+ "model": "Claude",
+ "voice": {
+  "credit": "VOICEVOX:もち子(cv 明日葉よもぎ)",
+  "styleId": 20,
+  "speaker": "もち子さん",
+  "style": "ノーマル"
+ },
+ "audio": {
+  "file": "latest.mp3",
+  "seconds": 107.92,
+  "bytes": 863808
+ },
+ "counts": {
+  "records": 677,
+  "sources": 71,
+  "clusters": 554,
+  "multiSource": 30
+ },
+ "intro": {
+  "start": 0,
+  "text": "本日の主要トピックを紹介します。"
+ },
+ "outro": {
+  "start": 102.99,
+  "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
+ },
+ "events": [
+  {
+   "start": 2.92,
+   "end": 20.87,
+   "category": "military",
+   "label": "軍事 · 日本",
+   "country": "JP",
+   "countries": [
+    "JP",
+    "CN"
+   ],
+   "place": {
+    "name": "尖閣諸島",
+    "lon": 123.47,
+    "lat": 25.75
+   },
+   "anim": {
+    "kind": "ship",
+    "to": [
+     123.47,
+     25.75
+    ],
+    "by": "CN",
+    "at": 8.76
+   },
+   "rows": [
+    {
+     "k": "場所",
+     "v": "尖閣諸島の接続水域",
+     "at": 6.88
+    },
+    {
+     "k": "航行",
+     "v": "358",
+     "unit": "日間",
+     "hot": true,
+     "at": 7.82
+    },
+    {
+     "k": "前の年",
+     "v": "357",
+     "unit": "日間",
+     "at": 12.6
+    },
+    {
+     "k": "広がり",
+     "v": "与那国島の南の海域",
+     "at": 16.19
+    }
+   ],
+   "headline": "中国海警、尖閣の航行日数が過去最多",
+   "lines": [
+    {
+     "start": 2.92,
+     "sub": "",
+     "text": "中国海警局の船は、2026年に、尖閣諸島の接続水域を358日間航行し、過去最多となりました。"
+    },
+    {
+     "start": 11.89,
+     "sub": "",
+     "text": "前の年の357日間を上回りました。"
+    },
+    {
+     "start": 15.22,
+     "sub": "",
+     "text": "6月からは、与那国島の南の排他的経済水域にも、交代で船を送っています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "新頭殼"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "極大化、創新高！日海保統計：2026年中國海警船出現釣魚台周邊358天",
+      "url": "https://newtalk.tw/news/view/2026-12-31/1079734"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "newtalk"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 21.77,
+   "end": 33.65,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "CN"
+   ],
+   "place": {
+    "name": "東沙島",
+    "lon": 116.72,
+    "lat": 20.7
+   },
+   "anim": {
+    "kind": "ship",
+    "to": [
+     116.72,
+     20.7
+    ],
+    "by": "CN",
+    "at": 27.1
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "台湾 国家安全会議",
+     "at": 22.24
+    },
+    {
+     "k": "船",
+     "v": "中国海警局の3107艦",
+     "hot": true,
+     "at": 24.91
+    },
+    {
+     "k": "場所",
+     "v": "東沙島の周り",
+     "at": 26.01
+    },
+    {
+     "k": "経路",
+     "v": "領海の外縁に沿って周回",
+     "at": 30.35
+    }
+   ],
+   "headline": "中国海警の船、東沙島の周りを航行",
+   "lines": [
+    {
+     "start": 21.77,
+     "sub": "",
+     "text": "台湾の国家安全会議の高官は、中国海警局の3107艦が、東沙島の周りを航行したと明らかにしました。"
+    },
+    {
+     "start": 29.6,
+     "sub": "",
+     "text": "早朝から、領海の外縁に沿って、島を回ったとしています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "cna",
+      "title": "中國海警跨年前再擾東沙 吳釗燮批霸凌",
+      "url": "https://www.cna.com.tw/news/aipl/202612310109.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "cna-tw"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 34.55,
+   "end": 49.82,
+   "category": "military",
+   "label": "軍事 · 中国",
+   "country": "CN",
+   "countries": [
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "中国軍 東部戦区",
+     "at": 35.16
+    },
+    {
+     "k": "発射機",
+     "v": "12連装",
+     "hot": true,
+     "at": 36.07
+    },
+    {
+     "k": "役割",
+     "v": "戦車への攻撃",
+     "at": 42.01
+    },
+    {
+     "k": "演習",
+     "v": "戦車揚陸艦が参加",
+     "at": 47.69
+    }
+   ],
+   "headline": "中国軍、新型の水陸両用ミサイル車両を公開",
+   "lines": [
+    {
+     "start": 34.55,
+     "sub": "",
+     "text": "中国軍の東部戦区は、12連装のミサイル発射機を載せた、新しい水陸両用車両の映像を公開しました。"
+    },
+    {
+     "start": 42.01,
+     "sub": "",
+     "text": "戦車を攻撃するための車両で、姿を見せたのは初めてです。"
+    },
+    {
+     "start": 46.17,
+     "sub": "",
+     "text": "映像は演習のもので、戦車揚陸艦も加わっています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "サウスチャイナ・モーニング・ポスト 中国"
+    ],
+    "items": [
+     {
+      "source": "scmp-china",
+      "title": "PLA showcases missile-bristled amphibious ‘tank killer’ in Taiwan landing force video",
+      "url": "https://www.scmp.com/news/china/military/article/3379880/pla-showcases-missile-bristled-amphibious-tank-killer-taiwan-landing-force-video"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "scmp"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 50.72,
+   "end": 70.03,
+   "category": "military",
+   "label": "軍事 · 台湾",
+   "country": "TW",
+   "countries": [
+    "TW",
+    "US"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "署名",
+     "v": "トランプ大統領",
+     "at": 51.39
+    },
+    {
+     "k": "扱い",
+     "v": "日本・韓国などと同じ",
+     "at": 56.87
+    },
+    {
+     "k": "議会の審査",
+     "v": "15",
+     "unit": "日間",
+     "hot": true,
+     "at": 61.9
+    },
+    {
+     "k": "第三国から",
+     "v": "大統領の承認が不要に",
+     "at": 63.82
+    }
+   ],
+   "headline": "台湾への武器売却を速める米国の法律が成立",
+   "lines": [
+    {
+     "start": 50.72,
+     "sub": "",
+     "text": "アメリカのトランプ大統領は、台湾への武器売却の手続きを速める法律に署名しました。"
+    },
+    {
+     "start": 56.38,
+     "sub": "",
+     "text": "台湾を日本や韓国などと同じ扱いにし、議会の審査の期間を、30日間から15日間に縮めます。"
+    },
+    {
+     "start": 63.82,
+     "sub": "",
+     "text": "ほかの国が、アメリカ製の装備を台湾に渡すとき、大統領の事前の承認も要らなくなります。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 1,
+    "names": [
+     "新頭殼",
+     "中央広播電台",
+     "中央通訊社"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "川普簽豪豬法案將加速對台軍售流程 汪浩揭背後意義",
+      "url": "https://newtalk.tw/news/view/2026-12-31/1079626"
+     },
+     {
+      "source": "rti",
+      "title": "[國際] 川普簽署豪豬法案 加速對台軍售流程",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1060648"
+     },
+     {
+      "source": "cna",
+      "title": "川普簽署豪豬法案 加速對台軍售流程",
+      "url": "https://www.cna.com.tw/news/aipl/202612310016.aspx"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "cna-tw",
+     "newtalk",
+     "rti"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 70.93,
+   "end": 89.12,
+   "category": "military",
+   "label": "軍事 · 日本",
+   "country": "JP",
+   "countries": [
+    "JP",
+    "US"
+   ],
+   "place": {
+    "name": "岩国基地",
+    "lon": 132.24,
+    "lat": 34.14
+   },
+   "anim": {
+    "kind": "alert"
+   },
+   "rows": [
+    {
+     "k": "場所",
+     "v": "岩国基地",
+     "at": 72.86
+    },
+    {
+     "k": "数",
+     "v": "2",
+     "unit": "発",
+     "hot": true,
+     "at": 75.99
+    },
+    {
+     "k": "装備",
+     "v": "AGM-158C LRASM",
+     "at": 80.22
+    },
+    {
+     "k": "公表",
+     "v": "西太平洋で初めて",
+     "at": 83.61
+    }
+   ],
+   "headline": "米海兵隊F-35B、岩国で対艦ミサイル搭載訓練",
+   "lines": [
+    {
+     "start": 70.93,
+     "sub": "",
+     "text": "アメリカ海兵隊は、山口県の岩国基地で、F-35B戦闘機に対艦ミサイル2発を取り付ける訓練を行いました。"
+    },
+    {
+     "start": 78.82,
+     "sub": "",
+     "text": "ミサイルは射程の長いAGM-158Cで、翼の下に取り付けました。"
+    },
+    {
+     "start": 83.61,
+     "sub": "",
+     "text": "西太平洋で、F-35Bへのこのミサイルの搭載訓練が公表されたのは初めてです。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "Naval News",
+     "ジ・アビエーショニスト"
+    ],
+    "items": [
+     {
+      "source": "navalnews",
+      "title": "U.S. Marine Corps F-35B Loads LRASM in Japan",
+      "url": "https://www.navalnews.com/naval-news/2026/12/u-s-marine-corps-f-35b-loads-lrasm-in-japan/"
+     },
+     {
+      "source": "theaviationist",
+      "title": "USMC F-35B in Japan Seen Carrying Live AGM-158C LRASM",
+      "url": "https://theaviationist.com/2026/12/30/usmc-f-35b-japan-live-agm-158c-lrasm/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "navalnews",
+     "theaviationist"
+    ],
+    "notes": [
+     "読みの表に無い英字: AGM-"
+    ],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 90.02,
+   "end": 102.09,
+   "category": "conflict",
+   "label": "紛争 · ウクライナ",
+   "country": "UA",
+   "countries": [
+    "UA",
+    "RU"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "仲介",
+     "v": "アメリカ",
+     "at": 91.9
+    },
+    {
+     "k": "期間",
+     "v": "48時間",
+     "hot": true,
+     "at": 93.2
+    },
+    {
+     "k": "捕虜",
+     "v": "双方が交換",
+     "at": 97.71
+    },
+    {
+     "k": "状況",
+     "v": "双方が違反を主張",
+     "at": 100.19
+    }
+   ],
+   "headline": "ロシアとウクライナ、48時間の新年停戦",
+   "lines": [
+    {
+     "start": 90.02,
+     "sub": "",
+     "text": "ロシア軍とウクライナ軍は、アメリカの仲介で、48時間の新年の停戦に入ったと発表しました。"
+    },
+    {
+     "start": 96.69,
+     "sub": "",
+     "text": "双方は数百人の捕虜を交換した一方で、相手が停戦に違反したと主張しています。"
+    }
+   ],
+   "sources": {
+    "count": 13,
+    "countries": 9,
+    "names": [
+     "メドゥーザ 英語版",
+     "アルジャジーラ",
+     "英国公共放送 国際"
+    ],
+    "items": [
+     {
+      "source": "meduza",
+      "title": "Moscow and Kyiv begin New Year’s truce a day after Ukrainian strike kills 23 in Russian city",
+      "url": "https://meduza.io/en/feature/2026/12/31/moscow-and-kyiv-begin-new-year-s-truce-a-day-after-ukrainian-strike-kills-23-in-russian-city"
+     },
+     {
+      "source": "aj",
+      "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
+      "url": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss"
+     },
+     {
+      "source": "bbc",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo"
+     },
+     {
+      "source": "f24",
+      "title": "Russia-Ukraine New Year's truce appears to hold",
+      "url": "https://www.france24.com/en/video/20261231-russia-ukraine-new-year-s-truce-appears-to-hold"
+     },
+     {
+      "source": "jiji",
+      "title": "ウクライナで新年停戦 捕虜１４００人交換",
+      "url": "https://www.jiji.com/jc/article?k=2026123100132&g=int&m=rss"
+     },
+     {
+      "source": "kyivindependent",
+      "title": "Ukraine returns 350 POWs from Russian captivity in 2nd stage of New Year's exchange",
+      "url": "https://kyivindependent.com/ukraine-returns-350-pows-from-russian-captivity-in-2nd-stage-of-new-years-exchange/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "aj",
+     "bbc",
+     "france24",
+     "guardian",
+     "japantimes",
+     "jiji",
+     "kyivindependent",
+     "meduza",
+     "moscowtimes",
+     "nhk",
+     "ru-state",
+     "thehindu",
+     "ua-state"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": [
+     {
+      "class": "people",
+      "values": {
+       "1400": [
+        "jiji"
+       ],
+       "20": [
+        "france24"
+       ],
+       "350": [
+        "kyivindependent"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": [],
+ "build": {
+  "schema": "briefing-1",
+  "tokenizer": "fugashi",
+  "threshold": 0.45,
+  "timing": {
+   "clusterSec": 0.04,
+   "scriptSec": 0.0,
+   "audioSec": 18.6,
+   "totalSec": 20.1
+  },
+  "candidates": 0,
+  "kana": {
+   "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
+   "0.0": "チュウゴ_クカイケイキョクノ'/フ'ネワ、ニセ'ン/ニ'ジュウ/ロク'ネンニ、センカクショ'トオノ/セツゾ_クス'イイキオ/サ'ンビャク/ゴジュウハチニチ'カン/コオコオ'/シ'、カ'コ/サイタト'/ナリマ'_シタ",
+   "0.1": "マ'エノ/トシ'ノ/サ'ンビャク/ゴジュウ_シチニチ'カンオ/ウワマワリマ'_シタ",
+   "0.2": "ロクガツ'カラワ、ヨナグニジマノ'/ミナミノ'/ハイタテ_キ'/ケエザイス'イイキニモ、コオタイデ'/フ'ネオ/オクッテ'/イマ'_ス",
+   "1.0": "タイワ'ンノ/コ'ッカ/アンゼンカ'イギノ/コオカンワ'、チュウゴ_クカイケイキョクノ'/サンゼンヒャクナナ'カンガ、トウサ'トウノ/マワリオ'/コオコオ'/_シタ'ト/アキ'ラカニ/シマ'_シタ",
+   "1.1": "ソオチョオカラ'、リョオカイノ'/ガイエンニ'/ソ'ッテ、シマ'オ/マワッタ'ト/_シテ'/イマ'_ス",
+   "2.0": "チュウゴク'グンノ/トオブ'センクワ、ジュウニレ'ンソウノ/ミサイルハッシャ'キオ/ノセタ'、アタラシ'イ/スイリクリョオヨオシャ'リョオノ/エエゾオオ'/コオカイ'/シマ'_シタ",
+   "2.1": "セ'ンシャオ/コオゲ_キ'/スル'/タメ'ノ/シャリョオデ'、ス'ガタオ/ミセ'タ/ノワ'/ハジ'メテデ_ス",
+   "2.2": "エエゾオワ'/エンシュウノ'/モノ'デ、センシャヨオリ_クカンモ'/クワワッテ'/イマ'_ス",
+   "3.0": "アメリカノ'/トランプダイト'オリョオワ、タイワ'ンエノ/ブキバ'イキャクノ/テツ'ズキオ/ハヤメ'ル/ホオリツニ'/ショメエ'/シマ'_シタ",
+   "3.1": "タイワ'ンオ/ニッポ'ンヤ/カ'ンコクナドト/オナジ'/ア_ツカイニ'/シ'、ギ'カイノ/シ'ンサノ/キ'カンオ、サンジュウニチ'カンカラ/ジュウゴニチ'カンニ/チジメマ'_ス",
+   "3.2": "ホカノ'/クニガ'、アメリカセエノ'/ソ'オビオ/タイワ'ンニ/ワタ_ス'/ト'キ、ダイト'オリョオノ/ジゼンノ'/ショオニンモ'/イラナク'/ナリマ'_ス",
+   "4.0": "アメリカカイヘエタイワ'、ヤマグチ'ケンノ/イワクニ'_キチデ、エフサンゴオビ'イ/セントオ'キニ/タイカンミサ'イル/ニ'ハツオ/トリ_ツケ'ル/ク'ンレンオ/オコナイマ'_シタ",
+   "4.1": "ミサ'イルワ/シャテエノ'/ナガ'イ/エイジイエ'ム/イチゴオハチシ'イデ、ツバサノ'/_シタニ'/トリ_ツケマ'_シタ",
+   "4.2": "ニ_シタイヘ'エヨオデ、エフサンゴオビ'イエノ/コノ'/ミサ'イルノ/トオサイク'ンレンガ/コオヒョオ'/サレタ'/ノワ'/ハジ'メテデ_ス",
+   "5.0": "ロシア'グント/ウクライナ'グンワ、アメリカノ'/チュウカイデ'、ヨ'ンジュウ/ハチジ'カンノ/シ'ンネンノ/テエセンニ'/ハ'イッタト/ハッピョオ'/シマ'_シタ",
+   "5.1": "ソ'オホオワ/スウヒャク'ニンノ/ホ'リョオ/コオカン'/_シタ'/イッポ'オデ、アイテ'ガ/テエセンニ'/イハン'/_シタ'ト/_シュチョオ'/_シテ'/イマ'_ス",
+   "outro": "イ'ジョオデ_ス",
+   "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
+  }
+ }
+}
