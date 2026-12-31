@@ -1,6 +1,7 @@
 {
-"version":"2026.12.30",
+"version":"2026.12.31",
 "rows":[
+["CVE-2026-160777","Halo Service Solutions","HaloPSA","2026-12-31",0],
 ["CVE-2026-94182","PaperCut","PaperCut NG/MF","2026-12-30",0],
 ["CVE-2026-160619","PaperCut","MF","2026-12-30",0],
 ["CVE-2026-160618","PaperCut","NG/MF","2026-12-30",0],
