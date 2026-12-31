@@ -1,6 +1,14 @@
 {
-"version":"2026.12.29",
+"version":"2026.12.30",
 "rows":[
+["CVE-2026-94182","PaperCut","PaperCut NG/MF","2026-12-30",0],
+["CVE-2026-160619","PaperCut","MF","2026-12-30",0],
+["CVE-2026-160618","PaperCut","NG/MF","2026-12-30",0],
+["CVE-2026-160616","PaperCut","PaperCut NG/MF","2026-12-30",0],
+["CVE-2026-149566","Broadcom","VMware vCenter","2026-12-30",0],
+["CVE-2026-13403","Trellix","Trellix HX Console","2026-12-30",0],
+["CVE-2026-107105","Trellix","Trellix HX Console","2026-12-30",0],
+["CVE-2026-107101","Trellix","Trellix HX Console","2026-12-30",0],
 ["CVE-2026-52728","pluginsGLPI","GenericObject","2026-12-29",0],
 ["CVE-2026-161211","Validator","Nu.Validator","2026-12-29",0],
 ["CVE-2026-149358","CAREL","boss Supervisors","2026-12-29",0],
