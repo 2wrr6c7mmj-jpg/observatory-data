@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T04:29:56Z",
+ "generated_utc": "2026-12-31T06:20:02Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2736,7 +2736,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/?format=json",
    "slug": "h3-22-ets-9",
    "event_index": null
   },
