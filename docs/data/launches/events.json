@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T10:30:35Z",
+ "generated_utc": "2026-12-31T12:17:11Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2322,7 +2322,7 @@
    "country": "CHN",
    "lat": 40.960482,
    "lon": 100.298059,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/?format=json",
    "slug": "long-march-4b-yaogan-56-22-to-27",
    "event_index": 42
   },
@@ -2340,7 +2340,7 @@
    "country": "CHN",
    "lat": 38.863128,
    "lon": 111.589567,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/?format=json",
    "slug": "long-march-4b-gaofen-7-02",
    "event_index": 45
   },
@@ -2358,7 +2358,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
    "slug": "long-march-12-satnet-leo-group-31",
    "event_index": 47
   },
@@ -2376,7 +2376,7 @@
    "country": "CHN",
    "lat": 35.15,
    "lon": 120.766667,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
    "slug": "kinetica-1-2-satellites",
    "event_index": 46
   },
@@ -2394,7 +2394,7 @@
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
    "slug": "long-march-6a-yaogan-50-05",
    "event_index": 52
   },
@@ -2412,7 +2412,7 @@
    "country": "CHN",
    "lat": 19.597275,
    "lon": 110.930753,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=json",
    "slug": "long-march-8a-satnet-leo-group-32",
    "event_index": 55
   },
@@ -2700,7 +2700,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/a2234679-5efe-4a00-9aff-cf82dbac22b0/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/a2234679-5efe-4a00-9aff-cf82dbac22b0/?format=json",
    "slug": "h3-24-htv-x2",
    "event_index": null
   },
@@ -2736,7 +2736,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ac02da00-6e8b-45a0-b829-09d614891e6a/",
    "slug": "h3-22-ets-9",
    "event_index": null
   },
