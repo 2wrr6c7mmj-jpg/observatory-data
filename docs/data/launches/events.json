@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T07:50:07Z",
+ "generated_utc": "2027-01-01T09:36:52Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2304,7 +2304,7 @@
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/?format=json",
    "slug": "kuaizhou-11-dear-6-dear-11",
    "event_index": 41
   },
@@ -2394,7 +2394,7 @@
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
    "slug": "long-march-6a-yaogan-50-05",
    "event_index": 52
   },
@@ -2430,7 +2430,7 @@
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
    "slug": "kuaizhou-1a-centispace-1-group-07-01-02",
    "event_index": 57
   },
@@ -2448,7 +2448,7 @@
    "country": "CHN",
    "lat": 28.247059,
    "lon": 102.029008,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/?format=json",
    "slug": "long-march-2c-yaogan-51-01-to-03",
    "event_index": 63
   },
@@ -2610,7 +2610,7 @@
    "country": "JPN",
    "lat": 30.400938,
    "lon": 130.97564,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/?format=json",
    "slug": "h3-30-igs-optical-time-diversification-1",
    "event_index": null
   },
