@@ -58,6 +58,16 @@
       "state": "absent",
       "run_m": 0.0
      }
+    },
+    "2026-12-31T22:04:58Z": {
+     "west": {
+      "state": "present",
+      "run_m": 300.0
+     },
+     "east": {
+      "state": "present",
+      "run_m": 150.0
+     }
     }
    }
   },

@@ -508,3 +508,7 @@ MAW,2026-12-30T10:09:23Z,142,MAW-land-v2,A1,馬尾造船所の岸壁（OSM way/4
 MAW,2026-12-30T10:09:23Z,142,MAW-land-v2,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
 NDS,2026-12-30T10:09:23Z,142,NDS-land-v1,A1,南岸（城澳）の桟橋（約 850 m、連絡橋 3 本）,naval,8,16,est-1,7,5,10,est-2.2,3,2,4,ZJG,quay-v2
 NDS,2026-12-30T10:09:23Z,142,NDS-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
+ZJG,2026-12-31T10:48:58Z,157,ZJG-land-v3,A,軍港区画,naval,24,68,est-1,36,30,42,est-2.2,29,25,34,self,quay-v2
+ZJG,2026-12-31T10:48:58Z,157,ZJG-land-v3,B,水道,other,0,0,est-1,0,0,0,est-2.2,0,0,0,self,quay-v2
+BHI,2026-12-31T10:49:23Z,157,BHI-land-v1,A1,地角の北端の T 字の桟橋,naval,3,3,est-1,2,2,3,est-2.2,0,0,1,ZJG,quay-v2
+BHI,2026-12-31T10:49:23Z,157,BHI-land-v1,B,それ以外,other,0,0,est-1,0,0,0,est-2.2,0,0,0,ZJG,quay-v2
