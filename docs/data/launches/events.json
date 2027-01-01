@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T13:58:47Z",
+ "generated_utc": "2027-01-01T15:50:09Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2430,7 +2430,7 @@
    "country": "CHN",
    "lat": 40.969117,
    "lon": 100.343333,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
    "slug": "kuaizhou-1a-centispace-1-group-07-01-02",
    "event_index": 57
   },
@@ -2448,7 +2448,7 @@
    "country": "CHN",
    "lat": 28.247059,
    "lon": 102.029008,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
    "slug": "long-march-2c-yaogan-51-01-to-03",
    "event_index": 63
   },
@@ -2628,7 +2628,7 @@
    "country": "CHN",
    "lat": 19.59755,
    "lon": 110.936481,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/2827cda3-4066-4607-a3f5-2baac564cafd/?format=json",
    "slug": "long-march-12-satnet-leo-group-tbd",
    "event_index": 71
   },
