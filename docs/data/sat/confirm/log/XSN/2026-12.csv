@@ -67,3 +67,5 @@ XSN,XSN-W-L:L:00,2026-12-27,2026-12-28T18:14:59Z,pres3o-202611,confirm-v1x,,no_i
 XSN,XSN-W-L:L:01,2026-12-27,2026-12-28T18:14:59Z,pres3o-202611,confirm-v1x,,no_image,,,no_image,no_image,,,0,0,,,0,,0,,,2
 XSN,XSN-W-L:R:00,2026-12-27,2026-12-28T18:14:59Z,pres3o-202611,confirm-v1x,,no_image,,,no_image,no_image,,,0,0,,,0,,0,,,2
 XSN,XSN-W-L:R:01,2026-12-27,2026-12-28T18:14:59Z,pres3o-202611,confirm-v1x,,no_image,,,no_image,no_image,,,0,0,,,0,,0,,,2
+XSN,286601551:R:02,2026-12-07,2027-01-01T16:11:16Z,pres3o-202611,confirm-v1x,0.007359,excluded,,,excluded:berth_false,pending,,2026-09-18,8,8,2026-09-18,0,0,,0,,,1
+XSN,286601557:L:00,2026-12-07,2027-01-01T16:11:16Z,pres3o-202611,confirm-v1x,0.014476,pending,,,sample,pending,,2026-11-15,9,9,2026-11-15,0,0,,0,,,1
