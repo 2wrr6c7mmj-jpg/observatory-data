@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T00:43:44Z",
+ "generated_utc": "2027-01-01T02:34:31Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2394,7 +2394,7 @@
    "country": "CHN",
    "lat": 38.8583,
    "lon": 111.5802,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
    "slug": "long-march-6a-yaogan-50-05",
    "event_index": 52
   },
