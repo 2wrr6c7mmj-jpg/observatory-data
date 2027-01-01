@@ -1,0 +1,617 @@
+{
+ "version": 1,
+ "createdAt": 1798835802867,
+ "windowHours": 24,
+ "hold": false,
+ "holdReason": "",
+ "generated": "machine",
+ "model": "Claude",
+ "voice": {
+  "credit": "VOICEVOX:もち子(cv 明日葉よもぎ)",
+  "styleId": 20,
+  "speaker": "もち子さん",
+  "style": "ノーマル"
+ },
+ "audio": {
+  "file": "latest.mp3",
+  "seconds": 104.59,
+  "bytes": 837120
+ },
+ "counts": {
+  "records": 431,
+  "sources": 61,
+  "clusters": 357,
+  "multiSource": 32
+ },
+ "intro": {
+  "start": 0,
+  "text": "本日の主要トピックを紹介します。"
+ },
+ "outro": {
+  "start": 99.66,
+  "text": "以上です。報道の見出しと要約を、機械でまとめて読み上げました。"
+ },
+ "events": [
+  {
+   "start": 2.92,
+   "end": 20.75,
+   "category": "conflict",
+   "label": "紛争 · アラブ首長国連邦",
+   "country": "AE",
+   "countries": [
+    "AE",
+    "CN"
+   ],
+   "place": {
+    "name": "フジャイラ沖",
+    "lon": 56.45,
+    "lat": 25.17
+   },
+   "anim": {
+    "kind": "strike",
+    "at": 9.84
+   },
+   "rows": [
+    {
+     "k": "場所",
+     "v": "UAE フジャイラ沖",
+     "at": 5.38
+    },
+    {
+     "k": "船",
+     "v": "中国資本の自動車運搬船",
+     "at": 7.38
+    },
+    {
+     "k": "岸から",
+     "v": "9",
+     "unit": "キロ",
+     "hot": true,
+     "at": 12.27
+    },
+    {
+     "k": "被害",
+     "v": "側面に大きな穴、火災",
+     "at": 13.91
+    },
+    {
+     "k": "確認",
+     "v": "イギリスの海事当局",
+     "at": 17.2
+    }
+   ],
+   "headline": "中国資本の車運搬船、UAE沖で攻撃受ける",
+   "lines": [
+    {
+     "start": 2.92,
+     "sub": "",
+     "text": "12月30日、アラブ首長国連邦のフジャイラ沖で、中国資本の自動車運搬船に、飛んできた物体が命中しました。"
+    },
+    {
+     "start": 11.22,
+     "sub": "",
+     "text": "船は沖合およそ9キロに停泊していて、側面に大きな穴が開き、火災が起きました。"
+    },
+    {
+     "start": 17.2,
+     "sub": "",
+     "text": "イギリスの海事当局も、攻撃があったと発表しました。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "新頭殼"
+    ],
+    "items": [
+     {
+      "source": "newtalk",
+      "title": "3千輛中國汽車毀了? 中資運輸船阿聯酋外海遭飛彈擊中起火 船體嚴重毀損",
+      "url": "https://newtalk.tw/news/view/2027-01-01/1079873"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 1,
+    "families": [
+     "newtalk"
+    ],
+    "notes": [
+     "読みの表に無い英字: UAE"
+    ],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 21.65,
+   "end": 39.24,
+   "category": "conflict",
+   "label": "紛争 · キューバ",
+   "country": "CU",
+   "countries": [
+    "CU",
+    "NI",
+    "CN"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "評価",
+     "v": "米国の情報機関",
+     "at": 21.65
+    },
+    {
+     "k": "対象",
+     "v": "キューバ、ニカラグア",
+     "at": 23.71
+    },
+    {
+     "k": "依存先",
+     "v": "中国",
+     "at": 25.51
+    },
+    {
+     "k": "支援",
+     "v": "ロシアなどの技術",
+     "at": 30.77
+    },
+    {
+     "k": "公表",
+     "v": "ホワイトハウス",
+     "at": 37.56
+    }
+   ],
+   "headline": "米情報機関、キューバの無人機「中国に依存」",
+   "lines": [
+    {
+     "start": 21.65,
+     "sub": "",
+     "text": "アメリカの情報機関は、キューバとニカラグアが、無人機の開発で中国に大きく依存しているとの評価を公表しました。"
+    },
+    {
+     "start": 28.89,
+     "sub": "",
+     "text": "中国からの部品の供給に加え、ロシアなどからも技術の支援を受けているとしています。"
+    },
+    {
+     "start": 34.55,
+     "sub": "",
+     "text": "アメリカ軍のキューバ攻撃に疑問の声が上がるなかで、ホワイトハウスが出しました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "アルジャジーラ",
+     "ストレーツ・タイムズ アジア"
+    ],
+    "items": [
+     {
+      "source": "aj",
+      "title": "Cuba relying on China to develop drones, US intel assessment claims",
+      "url": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report?traffic_source=rss"
+     },
+     {
+      "source": "straitstimes",
+      "title": "Cuba, Nicaragua depending on China for drone systems, US intelligence says",
+      "url": "https://www.straitstimes.com/asia/cuba-nicaragua-depending-on-china-for-drone-systems-us-intelligence-says"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 2,
+    "families": [
+     "aj",
+     "straitstimes"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 40.14,
+   "end": 46.27,
+   "category": "military",
+   "label": "軍事 · 南シナ海",
+   "country": "CN",
+   "countries": [
+    "CN",
+    "US"
+   ],
+   "place": {
+    "name": "南シナ海",
+    "lon": 114.0,
+    "lat": 13.0
+   },
+   "anim": {
+    "kind": "ship",
+    "by": "US",
+    "at": 45.18
+   },
+   "rows": [
+    {
+     "k": "部隊",
+     "v": "米海軍の水陸両用部隊",
+     "at": 40.14
+    },
+    {
+     "k": "中心",
+     "v": "強襲揚陸艦ボクサー",
+     "at": 41.91
+    },
+    {
+     "k": "場所",
+     "v": "南シナ海",
+     "at": 44.5
+    }
+   ],
+   "headline": "米海軍の強襲揚陸艦部隊、南シナ海を通過",
+   "lines": [
+    {
+     "start": 40.14,
+     "sub": "",
+     "text": "アメリカ海軍の強襲揚陸艦「ボクサー」を中心とする水陸両用部隊が、南シナ海を通過しています。"
+    }
+   ],
+   "sources": {
+    "count": 1,
+    "countries": 1,
+    "names": [
+     "USNI News"
+    ],
+    "items": [
+     {
+      "source": "usni",
+      "title": "USNI News Western Pacific Pulse: Jan. 1, 2027",
+      "url": "https://news.usni.org/2027/01/01/usni-news-western-pacific-pulse-jan-1-2027"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 3,
+    "families": [
+     "usni"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 47.17,
+   "end": 66.59,
+   "category": "military",
+   "label": "軍事 · 北朝鮮",
+   "country": "KP",
+   "countries": [
+    "KP"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "none"
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "北朝鮮のメディア",
+     "at": 47.17
+    },
+    {
+     "k": "装備",
+     "v": "新型の地対空ミサイル",
+     "at": 50.11
+    },
+    {
+     "k": "視察",
+     "v": "金総書記が軍需工場を",
+     "at": 51.51
+    },
+    {
+     "k": "主張",
+     "v": "弾道ミサイルの迎撃に成功",
+     "hot": true,
+     "at": 57.82
+    },
+    {
+     "k": "外国の支援",
+     "v": "金総書記が否定",
+     "at": 63.52
+    }
+   ],
+   "headline": "北朝鮮、弾道ミサイルの迎撃に成功と主張",
+   "lines": [
+    {
+     "start": 47.17,
+     "sub": "",
+     "text": "北朝鮮のメディアは、金正恩総書記が、新型の地対空ミサイルを作る軍需工場を視察したと伝えました。"
+    },
+    {
+     "start": 54.05,
+     "sub": "",
+     "text": "この工場で作ったミサイルで、12月に、弾道ミサイルの迎撃に成功したと主張しています。"
+    },
+    {
+     "start": 60.44,
+     "sub": "",
+     "text": "金総書記は、技術は自国で開発したと強調し、外国の支援を受けたとの見方を否定しました。"
+    }
+   ],
+   "sources": {
+    "count": 3,
+    "countries": 2,
+    "names": [
+     "聯合ニュース 北朝鮮",
+     "時事通信",
+     "朝鮮日報 政治"
+    ],
+    "items": [
+     {
+      "source": "yna-nk-ko",
+      "title": "北, 지대공미사일 공장 공개…김정은 \"탄도미사일 요격 성공\"(종합)",
+      "url": "https://www.yna.co.kr/view/AKR20270101024151504"
+     },
+     {
+      "source": "jiji",
+      "title": "金正恩氏、重要軍需工場を視察 弾道ミサイル迎撃成功と主張―北朝鮮",
+      "url": "https://www.jiji.com/jc/article?k=2027010100275&g=int&m=rss"
+     },
+     {
+      "source": "chosun",
+      "title": "北, 새해 첫날 ‘탄도미사일 요격 성공’ 주장…방공 능력 과시",
+      "url": "https://www.chosun.com/politics/diplomacy-defense/2027/01/01/KG4LCINFHNF5PHZP2CANSKBDUQ/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 4,
+    "families": [
+     "chosun",
+     "jiji",
+     "yonhap"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 67.49,
+   "end": 85.67,
+   "category": "diplomacy",
+   "label": "外交 · イスラエル",
+   "country": "IL",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "place": null,
+   "anim": {
+    "kind": "aircraft",
+    "by": "US",
+    "at": 71.42
+   },
+   "rows": [
+    {
+     "k": "部隊",
+     "v": "米空軍の空中給油機",
+     "at": 68.8
+    },
+    {
+     "k": "経路",
+     "v": "本土から欧州と中東へ",
+     "at": 69.72
+    },
+    {
+     "k": "根拠",
+     "v": "公開の飛行データ",
+     "at": 76.03
+    },
+    {
+     "k": "到着",
+     "v": "イスラエル",
+     "at": 77.58
+    },
+    {
+     "k": "米大統領",
+     "v": "差し迫った計画はない",
+     "hot": true,
+     "at": 83.37
+    }
+   ],
+   "headline": "米軍の空中給油機、多数が欧州と中東へ",
+   "lines": [
+    {
+     "start": 67.49,
+     "sub": "",
+     "text": "アメリカ空軍の多数の空中給油機が、本土からヨーロッパと中東へ向かっていると、アメリカの軍事専門サイトが伝えました。"
+    },
+    {
+     "start": 75.26,
+     "sub": "",
+     "text": "公開されている飛行データにもとづくもので、イスラエルに着いた機体もあると報じられています。"
+    },
+    {
+     "start": 80.53,
+     "sub": "",
+     "text": "トランプ大統領は、イランへの攻撃について、差し迫った計画はないと述べました。"
+    }
+   ],
+   "sources": {
+    "count": 5,
+    "countries": 5,
+    "names": [
+     "ミドル・イースト・アイ",
+     "ザ・ヒンドゥー 国際",
+     "アルモニター"
+    ],
+    "items": [
+     {
+      "source": "mee",
+      "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks"
+     },
+     {
+      "source": "thehindu",
+      "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+      "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece"
+     },
+     {
+      "source": "almonitor",
+      "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+      "url": "https://www.al-monitor.com/originals/2026/12/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks"
+     },
+     {
+      "source": "japantimes",
+      "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
+      "url": "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks/"
+     },
+     {
+      "source": "rappler",
+      "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
+      "url": "https://www.rappler.com/world/middle-east/iran-ready-war-trump-weighs-resuming-strikes/"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 5,
+    "families": [
+     "almonitor",
+     "japantimes",
+     "mee",
+     "rappler",
+     "thehindu"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  },
+  {
+   "start": 86.57,
+   "end": 98.76,
+   "category": "conflict",
+   "label": "紛争 · ガザ地区",
+   "country": "PS",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "place": {
+    "name": "ガザ地区",
+    "lon": 34.4,
+    "lat": 31.42
+   },
+   "anim": {
+    "kind": "strike",
+    "at": 88.95
+   },
+   "rows": [
+    {
+     "k": "発表",
+     "v": "パレスチナの当局者",
+     "at": 86.57
+    },
+    {
+     "k": "場所",
+     "v": "ガザ地区",
+     "at": 89.48
+    },
+    {
+     "k": "死者",
+     "v": "18",
+     "unit": "人",
+     "at": 90.81
+    },
+    {
+     "k": "状況",
+     "v": "現首相の就任後で最多",
+     "at": 97.47
+    }
+   ],
+   "headline": "ガザ、現政権で1日最多の死者",
+   "lines": [
+    {
+     "start": 86.57,
+     "sub": "",
+     "text": "パレスチナの当局者は、イスラエル軍の攻撃で、ガザ地区の少なくとも18人が死亡したと発表しました。"
+    },
+    {
+     "start": 93.23,
+     "sub": "",
+     "text": "12月10日にアイゼンコット首相が就任してから、1日の死者としては最も多くなりました。"
+    }
+   ],
+   "sources": {
+    "count": 2,
+    "countries": 2,
+    "names": [
+     "ザ・ヒンドゥー 国際",
+     "アルモニター"
+    ],
+    "items": [
+     {
+      "source": "thehindu",
+      "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot",
+      "url": "https://www.thehindu.com/news/international/israeli-strikes-in-gaza-kill-13-including-two-children-rescue-services/article71879624.ece"
+     },
+     {
+      "source": "almonitor",
+      "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot",
+      "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-least-18-gaza-highest-daily-toll-under-eisenkot"
+     }
+    ]
+   },
+   "debug": {
+    "rank": 6,
+    "families": [
+     "almonitor",
+     "thehindu"
+    ],
+    "notes": [],
+    "tries": [],
+    "numberConflicts": []
+   }
+  }
+ ],
+ "dropped": [],
+ "build": {
+  "schema": "briefing-1",
+  "tokenizer": "fugashi",
+  "threshold": 0.45,
+  "timing": {
+   "clusterSec": 0.03,
+   "scriptSec": 0.1,
+   "audioSec": 32.2,
+   "totalSec": 32.7
+  },
+  "candidates": 0,
+  "kana": {
+   "intro": "ホ'ンジツノ/シュヨオ'/ト'ピックオ/ショオカイ'/シマ'_ス",
+   "0.0": "ジュウニガツ'/サンジュ'ウニチ、アラブ_シュチョオ'コク/レンポオノ'/フジャイラ'オキデ、チュウゴ_クシ'ホンノ/ジドオシャウ'ンパンセンニ、トンデ'/キ'タ/ブッタイガ'/メエチュウ'/シマ'_シタ",
+   "0.1": "フ'ネワ/オキアイ'/オヨソ'/キュ'ウキロニ/テエハク'/_シテ'/イテ'、ソクメンニ'/オ'オキナ/アナ'ガ/ヒラキ'、カサイガ'/オキマ'_シタ",
+   "0.2": "イギリスノ'/カイジト'オキョクモ、コオゲキガ'/ア'ッタト/ハッピョオ'/シマ'_シタ",
+   "1.0": "アメリカノ'/ジョオホオキ'カンワ、キュ'ウバト/ニカラ'グアガ、ムジ'ンキノ/カイハツデ'/チュ'ウゴクニ/オ'オ_キク/イゾン'/_シテ'/イルトノ'/ヒョ'オカオ/コオヒョオ'/シマ'_シタ",
+   "1.1": "チュ'ウゴ_クカラノ/ブヒンノ'/キョオキュウニ'/クワエ'、ロ'シアナドカラモ/ギ'ジュツノ/シエンオ'/ウケ'テ/イルト'/_シテ'/イマ'_ス",
+   "1.2": "アメリカ'グンノ/キュウバコ'オゲキニ/ギモンノ'/コ'エガ/アガル'/ナ'カデ、ホワイトハ'ウスガ/ダシマ'_シタ",
+   "2.0": "アメリカカ'イグンノ/キョオシュウヨオリ_クカン'/ボ'_クサアオ/チュウシント'/スル'/スイリクリョオヨオブ'タイガ、ミナミシナ'カイオ/ツウカ'/_シテ'/イマ'_ス",
+   "3.0": "_キタチョオセ'ンノ/メ'ディアワ、キムジョ'ンウン/ソオショ'キガ、シンガタノ'/_チタイクウミサ'イルオ/_ツク'ル/グンジュコオジョ'オオ/_シサツ'/_シタ'ト/_ツタエマ'_シタ",
+   "3.1": "コノ'/コオジョ'オデ/_ツク'ッタ/ミサ'イルデ、ジュウニガツ'ニ、ダンドオミサ'イルノ/ゲエゲキニ'/セエコオ'/_シタ'ト/_シュチョオ'/_シテ'/イマ'_ス",
+   "3.2": "キムソオショ'キワ、ギ'ジュツワ/ジコクデ'/カイハツ'/_シタ'ト/キョオチョオ'/シ'、ガイコクノ'/シエンオ'/ウケ'タトノ/ミカタ'オ/_ヒテエ'/シマ'_シタ",
+   "4.0": "アメリカク'ウグンノ/タス'ウノ/クウチュウキュウユ'キガ、ホ'ンドカラ/ヨオロ'ッパト/チュウトオエ'/ムカッテ'/イルト'、アメリカノ'/グンジセンモンサ'イトガ/_ツタエマ'_シタ",
+   "4.1": "コオカイ'/サレテ'/イル'/_ヒコオデ'エタニ/モトズ'ク/モノ'デ、イスラ'エルニ/ツ'イタ/_キタイモ'/ア'ルト/ホオジラレテ'/イマ'_ス",
+   "4.2": "トランプダイト'オリョオワ、イ'ランエノ/コオゲキニ'/ツ'イテ、サ_シセマ'ッタ/ケエカクワ'/ナ'イト/ノベマ'_シタ",
+   "5.0": "パレス'チナノ/トオキョ_クシャワ'、イスラエル'グンノ/コオゲキデ'、ガザ'_チクノ/_スクナ'_クトモ/ジュウハチ'ニンガ/シボオ'/_シタ'ト/ハッピョオ'/シマ'_シタ",
+   "5.1": "ジュウニガツ'/トオカニ'/アイゼンコットシュ'ショオガ/シュウニン'/_シテカラ'、イチニチ'ノ/シ'シャト/_シテワ'/モット'モ/オオクナリマ'_シタ",
+   "outro": "イ'ジョオデ_ス",
+   "outro+1": "ホオドオノ'/ミダ_シト'/ヨオヤクオ'、キ'カイデ/マトメテ'/ヨミアゲマ'_シタ"
+  }
+ }
+}
