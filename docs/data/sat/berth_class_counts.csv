@@ -217,3 +217,12 @@ QDH,2026-12-31T22:04:33Z,sentinel-1c,descending,76,QDH-land-v2,naval-1,0,0,0,6,1
 QJG,2026-12-31T22:04:33Z,sentinel-1c,descending,76,QJG-land-v1,naval-1,1,0,0,4,0,0,,,,,,
 LYG,2026-12-31T22:04:58Z,sentinel-1c,descending,76,LYG-land-v1,naval-1,0,0,0,4,1,1,,,,,,
 QGZ,2026-12-31T22:04:58Z,sentinel-1c,descending,76,QGZ-land-v3,naval-1,0,0,0,21,0,3,,,,,,
+DXE,2027-01-01T09:53:59Z,sentinel-1d,ascending,171,DXE-land-v1,naval-1,0,1,0,3,3,1,0,7,0,0,9,0
+XSN,2027-01-01T09:53:59Z,sentinel-1d,ascending,171,XSN-land-v1,naval-1,0,0,0,6,0,0,0,0,0,0,0,0
+ZDH,2027-01-01T09:53:59Z,sentinel-1d,ascending,171,ZDH-land-v2,naval-1,0,1,0,20,9,1,13,8,1,56,8,1
+PDG,2027-01-01T09:54:24Z,sentinel-1d,ascending,171,PDG-land-v1,naval-1,0,0,0,10,3,0,9,1,0,33,1,0
+SWS,2027-01-01T09:54:24Z,sentinel-1d,ascending,171,SWS-land-v2,naval-1,0,0,0,4,2,1,12,0,0,17,0,0
+QDH,2027-01-01T09:55:39Z,sentinel-1d,ascending,171,QDH-land-v2,naval-1,0,0,0,8,0,0,3,2,2,6,2,2
+QGZ,2027-01-01T09:55:39Z,sentinel-1d,ascending,171,QGZ-land-v3,naval-1,0,0,0,23,0,5,24,0,15,71,0,18
+QJG,2027-01-01T09:55:39Z,sentinel-1d,ascending,171,QJG-land-v1,naval-1,0,0,0,7,0,0,1,0,0,4,0,0
+LSN,2027-01-01T09:56:29Z,sentinel-1d,ascending,171,LSN-land-v1,naval-1,0,0,0,10,0,0,11,0,0,37,0,0

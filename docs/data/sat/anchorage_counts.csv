@@ -205,3 +205,12 @@ QDH,2026-12-31T22:04:33Z,sentinel-1c,descending,76,QDH-land-v2,win-1,9,A1:1;B:8,
 QJG,2026-12-31T22:04:33Z,sentinel-1c,descending,76,QJG-land-v1,win-1,7,A1:0;B:7,3,4
 LYG,2026-12-31T22:04:58Z,sentinel-1c,descending,76,LYG-land-v1,win-1,1,A1:0;B:1,0,1
 QGZ,2026-12-31T22:04:58Z,sentinel-1c,descending,76,QGZ-land-v3,win-1,10,A1:1;A2:1;A3:1;B:7,8,2
+DXE,2027-01-01T09:53:59Z,sentinel-1d,ascending,171,DXE-land-v1,win-1,7,A1:1;B:6,4,3
+XSN,2027-01-01T09:53:59Z,sentinel-1d,ascending,171,XSN-land-v1,win-1,28,A1:1;B:27,17,11
+ZDH,2027-01-01T09:53:59Z,sentinel-1d,ascending,171,ZDH-land-v2,win-1,21,A1:4;A2:0;B:17,9,12
+PDG,2027-01-01T09:54:24Z,sentinel-1d,ascending,171,PDG-land-v1,win-1,1,A1:0;B:1,1,0
+SWS,2027-01-01T09:54:24Z,sentinel-1d,ascending,171,SWS-land-v2,win-1,2,A1:0;B:2,2,0
+QDH,2027-01-01T09:55:39Z,sentinel-1d,ascending,171,QDH-land-v2,win-1,1,A1:0;B:1,0,1
+QGZ,2027-01-01T09:55:39Z,sentinel-1d,ascending,171,QGZ-land-v3,win-1,14,A1:0;A2:2;A3:5;B:7,10,4
+QJG,2027-01-01T09:55:39Z,sentinel-1d,ascending,171,QJG-land-v1,win-1,7,A1:0;B:7,4,3
+LSN,2027-01-01T09:56:29Z,sentinel-1d,ascending,171,LSN-land-v1,win-1,3,A1:0;A2:0;B:3,2,1

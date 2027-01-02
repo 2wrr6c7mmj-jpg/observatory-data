@@ -3986,8 +3986,8 @@
   "rating_note": "情報源は A（Copernicus 公式）。自動検出はすべて「候補」で、確度は 3（未確認）とする。"
  },
  "attribution": {
-  "credit": "Contains modified Copernicus Sentinel data 2026",
-  "sentinel2": "Contains modified Copernicus Sentinel data 2025-2026（s2/ の自然色。画像の下の帯にも描く）",
+  "credit": "Contains modified Copernicus Sentinel data 2026-2027",
+  "sentinel2": "Contains modified Copernicus Sentinel data 2025-2027（s2/ の自然色。画像の下の帯にも描く）",
   "land_mask": "陸マスク：(c) OpenStreetMap contributors, ODbL 1.0",
   "quay_lines": "岸壁の数に使う桟橋・岸壁・海岸線の線（sat/masks/<地点>-quay-v<版>.json）と、それに沿う quay/*.geojson の線：(c) OpenStreetMap contributors, ODbL 1.0",
   "processing": "observatory-data が σ0（地形補正済み、10 m）の切り出しから自動で数えた。数値は ESA・欧州委員会が作成したものではない。"
@@ -4088,7 +4088,7 @@
   "precheck": "カタログのタイル全体の雲量（eo:cloud_cover）が 90% を超える日は取得しない（tile_cloudy）。それ以外はまず SCL だけを 60 m で取得し（約 0.03 PU）、範囲 > 20% か区画 A > 6% なら 10 m は取らない（pre_cloudy）",
   "display": "自然色：R＝B4、G＝B3、B＝B2、反射率 0〜0.3 を 0〜1 に、γ 1/2.2。範囲は全日で固定。WebP（品質 80、下に撮影・雲量・出典の帯）と縮小版（320×320 に収める、品質 70）",
   "daily": "毎日の実行で直近 10 日の新しい撮影日だけを処理する（同じ日は 1 回だけ。error は 2 回まで取り直す、列 attempts）。probe（--probe）では取らない",
-  "credit": "Contains modified Copernicus Sentinel data 2025-2026",
+  "credit": "Contains modified Copernicus Sentinel data 2025-2027",
   "results": {
    "clear": "晴れ（画像あり）",
    "cloudy": "10 m の SCL で雲が多い",
