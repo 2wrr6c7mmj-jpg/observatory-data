@@ -2,15 +2,15 @@
  "dataset": "notam",
  "version": "military-1",
  "title": "東アジアの軍事演習・射撃・発射・危険区域の NOTAM と航行警報（NOTAM Watch 経由）",
- "retrieved_utc": "2027-01-02T12:48:41Z",
- "evaluated_at_utc": "2027-01-02T12:48:40Z",
+ "retrieved_utc": "2027-01-02T14:36:44Z",
+ "evaluated_at_utc": "2027-01-02T14:36:43Z",
  "source_snapshot": {
   "site": "https://notam-watch.pages.dev/",
-  "file": "snapshot-0fabf0a193b6aded.json",
-  "sha256": "0fabf0a193b6aded560a04e7ba525ba219ac2182c6c204a65c7b3d88678b15f4",
-  "built_utc": "2027-01-02T11:14:38.321Z",
+  "file": "snapshot-26235834bc402a06.json",
+  "sha256": "26235834bc402a0688a9ce43aa55ba48cb4c29abdcaacd57be04bec46941ac32",
+  "built_utc": "2027-01-02T13:14:29.765Z",
   "counts": {
-   "aviation": 4233,
+   "aviation": 4243,
    "maritime": 8450
   },
   "via": "gzip, 1 file(s)"
