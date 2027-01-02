@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T01:46:58Z",
+ "generated_utc": "2027-01-02T03:40:43Z",
  "sites": {
   "酒泉": [
    40.96,
@@ -2662,7 +2662,7 @@
    "country": "JPN",
    "lat": 33.544224,
    "lon": 135.889502,
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/?format=json",
    "slug": "kairos-jsdf-sda-demonstration-satellite",
    "event_index": null
   },
