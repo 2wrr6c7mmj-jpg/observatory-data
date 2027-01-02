@@ -1,7 +1,7 @@
 {
  "sources": {
   "feed": {
-   "at": "2027-01-01T20:25:03Z",
+   "at": "2027-01-02T02:44:23Z",
    "cables": 0,
    "cables_other": 10,
    "conscription": 0,
@@ -9,36 +9,34 @@
    "status": "ok"
   },
   "ferries": {
-   "at": "2027-01-01T02:51:57Z",
-   "bohai": 1233,
-   "fujian": 1233,
+   "at": "2027-01-02T02:44:34Z",
+   "bohai": 1234,
+   "fujian": 1234,
    "status": "ok"
   },
   "gold": {
-   "at": "2027-01-01T02:51:27Z",
+   "at": "2027-01-02T02:44:02Z",
    "months": 57,
-   "skipped": "fetched within 3 days",
    "status": "ok"
   },
   "ioda": {
-   "at": "2027-01-01T02:51:51Z",
+   "at": "2027-01-02T02:44:30Z",
    "events": 117,
    "status": "ok"
   },
   "jwc": {
-   "at": "2027-01-01T02:51:29Z",
+   "at": "2027-01-02T02:44:08Z",
    "circulars": 1,
    "status": "ok"
   },
   "oil": {
-   "at": "2027-01-01T02:51:27Z",
-   "months": 58,
-   "skipped": "fetched within 3 days",
-   "status": "ok"
+   "at": "2027-01-02T02:44:05Z",
+   "reason": "RuntimeError: https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2026.csv: HTTP 404",
+   "status": "error"
   },
   "rmrb": {
-   "at": "2027-01-01T02:51:44Z",
-   "days": 1237,
+   "at": "2027-01-02T02:44:22Z",
+   "days": 1238,
    "new": 2,
    "status": "ok"
   }
