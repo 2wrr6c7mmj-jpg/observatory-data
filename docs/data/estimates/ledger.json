@@ -64,7 +64,61 @@
   },
   "2026-12-09-qingdao-count": {
    "registered_utc": "2026-12-09T00:17:46Z",
-   "item_sha": "dae4476aff122d8f"
+   "item_sha": "dae4476aff122d8f",
+   "result": {
+    "status": "hit",
+    "reason": "期間内の中央値 4 隻、見積もり前 30 日の中央値 1 隻（揺れ p10〜p90 1〜2.6）、変化 +3（使った港 QDH、撮影がそろわず外した港 QGZ）、条件 2 隻以上の増え",
+    "evidence": [
+     {
+      "kind": "sat",
+      "site": "QGZ",
+      "scenes": 3,
+      "first": "2026-12-13T10:03:51Z",
+      "last": "2026-12-25T10:03:50Z",
+      "counts": [
+       17.0,
+       15.0,
+       28.0
+      ],
+      "median": 17.0,
+      "mask_version": "QGZ-land-v3",
+      "est2_version": "est-2.2",
+      "url": "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/sat/quay_est2/QGZ.csv"
+     },
+     {
+      "kind": "sat",
+      "site": "QDH",
+      "scenes": 1,
+      "first": "2026-12-20T09:55:40Z",
+      "last": "2026-12-20T09:55:40Z",
+      "counts": [
+       4.0
+      ],
+      "median": 4.0,
+      "mask_version": "QDH-land-v2",
+      "est2_version": "est-2.2",
+      "url": "https://2wrr6c7mmj-jpg.github.io/observatory-data/data/sat/quay_est2/QDH.csv"
+     },
+     {
+      "kind": "sat_baseline",
+      "site": "QDH",
+      "scenes": 3,
+      "since": "2026-11-09",
+      "until": "2026-12-09",
+      "counts": [
+       1.0,
+       1.0,
+       3.0
+      ],
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 2.6
+     }
+    ],
+    "due": "2027-01-10",
+    "value": 3.0,
+    "settled_utc": "2027-01-02T12:39:57Z"
+   }
   },
   "2026-12-09-ru339-no-early-return": {
    "registered_utc": "2026-12-09T00:17:46Z",
